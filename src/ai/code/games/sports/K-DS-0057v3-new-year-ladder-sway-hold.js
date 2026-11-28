@@ -362,13 +362,20 @@ var STYLE = { bg: ['#000055', '#0000aa'], main: ['#ffffff', '#55ffff', '#ff5555'
     // 安全網(両脇の柱に張る)
     game.draw.rect(80, 760, 12, 560, WHITE);
     game.draw.rect(988, 760, 12, 560, WHITE);
-    for (var n = 0; n <= 10; n++) {
-      var nx = 92 + n * 89.6;
-      game.draw.line(nx, 830, nx, 880 + Math.sin(n / 10 * Math.PI) * 50, WHITE + '99', 1);
+    // 網目: 上の綱はほぼまっすぐ、下へいくほどたるむ
+    var NN = 20;
+    for (var n = 0; n <= NN; n++) {
+      var u = n / NN, nx = 92 + u * 896, sg = Math.sin(u * Math.PI);
+      game.draw.line(nx, 820 + sg * 16, nx, 860 + sg * 80, WHITE + 'aa', 2);
     }
-    for (var m = 0; m < 4; m++) {
-      var my = 830 + m * 16;
-      game.draw.line(92, my, 988, my + 10 * m, WHITE + '99', 1);
+    for (var m = 0; m <= 4; m++) {
+      var f = m / 4;
+      for (var q = 0; q < NN; q++) {
+        var u1 = q / NN, u2 = (q + 1) / NN;
+        var y1 = 820 + Math.sin(u1 * Math.PI) * 16 + f * (40 + Math.sin(u1 * Math.PI) * 64);
+        var y2 = 820 + Math.sin(u2 * Math.PI) * 16 + f * (40 + Math.sin(u2 * Math.PI) * 64);
+        game.draw.line(92 + u1 * 896, y1, 92 + u2 * 896, y2, m === 0 ? YELLOW : WHITE + 'aa', m === 0 ? 4 : 2);
+      }
     }
   }
 
