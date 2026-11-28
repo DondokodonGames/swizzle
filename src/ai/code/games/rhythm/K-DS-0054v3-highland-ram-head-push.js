@@ -28,7 +28,8 @@ var STYLE = { bg: ['#3cb43c', '#2c902c'], main: ['#fcfcfc', '#3c3c3c', '#e4a45c'
   var READY_T = 0.8;
   var GOAL = 14, LOSE = -6;
   var TIME_LIMIT = 13;
-  var STEP_PX = 44;
+  var STEP_PX = 26;
+  var RAM_PX = 13, RAM_H = 15 * RAM_PX;
   var CONTACT_Y = Math.round(H * 0.45);
   var STRIP_Y = Math.round(H * 0.845);
 
@@ -265,8 +266,8 @@ var STYLE = { bg: ['#3cb43c', '#2c902c'], main: ['#fcfcfc', '#3c3c3c', '#e4a45c'
     // 押し合いの道(踏み固めた土)
     game.draw.rect(330, 0, 420, H, '#a87c3c', 0.35);
     // 奥の柵(ゴール)と手前の柵
-    drawFence(worldY(GOAL), C.gold, false, t);
-    drawFence(worldY(LOSE), C.red, pos <= LOSE + 3 && !over, t);
+    drawFence(worldY(GOAL) - RAM_H, C.gold, false, t);
+    drawFence(worldY(LOSE) + RAM_H, C.red, pos <= LOSE + 3 && !over, t);
     // 歩数の目盛り
     for (var s = LOSE; s <= GOAL; s += 2) {
       var y = worldY(s);
@@ -283,8 +284,9 @@ var STYLE = { bg: ['#3cb43c', '#2c902c'], main: ['#fcfcfc', '#3c3c3c', '#e4a45c'
     game.draw.rect(0, y - 26, W, 14, col);
     game.draw.rect(0, y + 6, W, 14, col);
     for (var x = 20; x < W; x += 120) game.draw.rect(x, y - 44, 24, 76, blink ? C.red : C.fenceL);
-    game.draw.rect(520, y - 110, 10, 90, C.fenceL);
-    game.draw.rect(530, y - 110, 60, 36, flagCol);
+    var fy = danger !== undefined && flagCol === C.red ? y + 20 : y - 110;
+    game.draw.rect(520, fy, 10, 90, C.fenceL);
+    game.draw.rect(530, flagCol === C.red ? fy + 54 : fy, 60, 36, flagCol);
   }
 
   function drawFlock(t) {
@@ -310,19 +312,19 @@ var STYLE = { bg: ['#3cb43c', '#2c902c'], main: ['#fcfcfc', '#3c3c3c', '#e4a45c'
     var warn = !over && warnSoon();
     var back = warn ? Math.min(1, (clock - (barStart[nextClash] - 0.65)) / 0.65) : 0;
     var gap = clashT > 0 ? 0 : back * 30;
-    var px = 10;
+    var px = RAM_PX, half = 6 * px;
     // 相手(下向き)
     var rSpr = rivalHurt > 0 ? RAM_OH : (walk ? RAM_A : RAM_B);
-    var rTop = CONTACT_Y - RAM_A.length * px - gap - (rivalHurt > 0 ? 10 : 0);
-    game.draw.rect(480, rTop + 20, 120, RAM_A.length * px, C.black, 0.15);
-    game.draw.sprite(rSpr, RIV_PAL, 540 - 60, rTop, px, { flipY: true });
-    if (warn && Math.floor(t * 12) % 2 === 0) game.draw.rect(470, rTop - 10, 140, RAM_A.length * px + 20, C.red, 0.3);
+    var rTop = CONTACT_Y - RAM_H - gap - (rivalHurt > 0 ? 10 : 0);
+    game.draw.rect(540 - half + 12, rTop + 24, half * 2, RAM_H, C.black, 0.15);
+    game.draw.sprite(rSpr, RIV_PAL, 540 - half, rTop, px, { flipY: true });
+    if (warn && Math.floor(t * 12) % 2 === 0) game.draw.rect(540 - half - 12, rTop - 10, half * 2 + 24, RAM_H + 20, C.red, 0.3);
     // 自分(上向き)
     var white = whiteT > 0;
     var mSpr = meHurt > 0 ? RAM_OH : (walk ? RAM_B : RAM_A);
-    var mPx = white ? 12 : px;
+    var mPx = white ? px + 3 : px;
     var mTop = CONTACT_Y + gap + (meHurt > 0 ? 10 : 0);
-    game.draw.rect(480, mTop + 20, 120, RAM_A.length * px, C.black, 0.15);
+    game.draw.rect(540 - half + 12, mTop + 24, half * 2, RAM_H, C.black, 0.15);
     game.draw.sprite(mSpr, white ? WHITE_PAL : ME_PAL, 540 - 6 * mPx, mTop, mPx);
     if (clashT > 0) {
       game.draw.circle(540, CONTACT_Y, 30 + (0.3 - clashT) * 200, C.snow, clashT * 2);
@@ -374,7 +376,7 @@ var STYLE = { bg: ['#3cb43c', '#2c902c'], main: ['#fcfcfc', '#3c3c3c', '#e4a45c'
       var on = i === barOf(clock);
       game.draw.rect(150 + i * 170, 176, 130, 34, on ? C.gold : (i < barOf(clock) ? C.horn : '#3c3c3c'));
     }
-    if (!over && clock > 0) label('あと' + Math.max(0, GOAL - pos) + '歩', W / 2, 194, 28, C.black);
+    if (!over && clock > 0) label('あと' + Math.max(0, GOAL - pos) + '歩', W / 2, 60, 36, C.gold);
   }
 
   function drawScene(dt) {

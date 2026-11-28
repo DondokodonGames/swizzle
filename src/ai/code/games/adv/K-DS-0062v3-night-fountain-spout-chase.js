@@ -62,7 +62,7 @@ var STYLE = { bg: ['#0c0c22', '#1d1f45'], main: ['#2c2f5c', '#6c70b0', '#9ff3ff'
   var KPAL = { p: C.pink, s: C.skin, k: C.night, y: C.lamp };
   var KPAL_HIT = { p: C.white, s: C.white, k: C.white, y: C.white };
   var GRATE = ['..ddd..', '.dLdLd.', 'dLdLdLd', 'ddLdLdd', 'dLdLdLd', '.dLdLd.', '..ddd..'];
-  var GPAL = { d: C.stone, L: C.night };
+  var GPAL = { d: C.stoneL, L: C.night };
   var GPAL_ON = { d: C.water, L: C.stone };
   var DROP = ['..w..', '.www.', 'wwwww', 'wwwww', '.www.'];
   var DPAL = { w: C.water };
@@ -359,7 +359,6 @@ var STYLE = { bg: ['#0c0c22', '#1d1f45'], main: ['#2c2f5c', '#6c70b0', '#9ff3ff'
           var ph = (t * 3 + b * 0.2) % 1;
           game.draw.rect(snap(q.x + (b - 2) * 22), snap(q.y - ph * 60), PX, PX, C.water, 1 - ph);
         }
-        game.audio.tone && null;
       }
       if (songT >= tj) {
         var u = clamp((T - songT) / (T - tj), 0, 1);

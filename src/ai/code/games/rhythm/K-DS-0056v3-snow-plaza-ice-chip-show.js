@@ -511,11 +511,11 @@ var STYLE = { bg: ['#000208', '#061026'], main: ['#7ff6ff', '#ffffff', '#b7a6ff'
     // 仕上げた氷細工: 星(小)と雪の結晶(大)が舞台の縁に並ぶ
     for (var i = 0; i < pieces.length; i++) {
       var pc = pieces[i];
-      var tx = 120 + (i % 16) * 56, ty = 1100 - Math.floor(i / 16) * 0;
+      var tx = 130 + i * 34, ty = 1096;
       var k = clamp(pc.t / 0.45, 0, 1);
       var x = CHX + (tx - CHX) * k, y = CHY + (ty - CHY) * k - Math.sin(k * Math.PI) * 220;
-      if (pc.big) flake(x, y, 22 + (1 - k) * 50, pc.rot, WHITE, 2);
-      else star(x, y, 18 + (1 - k) * 30, pc.rot, GOLD, 2);
+      if (pc.big) flake(x, y, 17 + (1 - k) * 55, pc.rot, WHITE, 2);
+      else star(x, y, 15 + (1 - k) * 33, pc.rot, GOLD, 2);
     }
   }
 
@@ -610,7 +610,7 @@ var STYLE = { bg: ['#000208', '#061026'], main: ['#7ff6ff', '#ffffff', '#b7a6ff'
     label(won ? 'CLEAR' : 'GAME OVER', W / 2, H * 0.3, 96, won ? GOLD : PINK);
     label('SCORE ' + score, W / 2, H * 0.36, 60, WHITE);
     label('PERFECT ' + perfects + '  GOOD ' + goods + '  MISS ' + misses, W / 2, H * 0.405, 34, CYAN);
-    label('MAX x' + maxMult + '   ' + made + ' / ' + notes.length, W / 2, H * 0.45, 46, WHITE);
+    label('COMBO x' + maxMult + '   ' + made + ' / ' + notes.length, W / 2, H * 0.45, 46, WHITE);
     label('BONUS x' + bonuses, W / 2, H * 0.495, 40, GOLD);
     if (won && score > prevBest) label('NEW RECORD', W / 2, H * 0.545, 58, GOLD);
     else label('BEST ' + Math.max(prevBest, won ? score : 0), W / 2, H * 0.545, 42, GOLD);

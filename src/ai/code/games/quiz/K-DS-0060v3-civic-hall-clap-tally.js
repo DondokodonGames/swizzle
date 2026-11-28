@@ -336,7 +336,7 @@ var STYLE = { bg: ['#fbf8f3', '#efe9f4'], main: ['#ff7a6b', '#3fc1b0', '#ffc94a'
     game.draw.sprite(USHER[fr], UPAL, x, y + bob, 15, { anchor: 'center' });
     // 記録板の拍手の数(正しく数えた回ごとに丸の列)
     for (var i = 0; i < tallies.length; i++) {
-      for (var d = 0; d < tallies[i]; d++) game.draw.circle(300 + d * 34, USHER_Y - 60 + i * 40, 12, [C.coral, C.teal, C.butter, C.violet][i % 4]);
+      for (var d = 0; d < tallies[i]; d++) game.draw.circle(290 + d * 34, USHER_Y + 30 + i * 32, 12, [C.coral, C.teal, C.butter, C.violet][i % 4]);
     }
   }
 
@@ -367,6 +367,13 @@ var STYLE = { bg: ['#fbf8f3', '#efe9f4'], main: ['#ff7a6b', '#3fc1b0', '#ffc94a'
       label(rd.cands[i] + '', p.x, y + wob + 30, 92 * (0.4 + rise * 0.6), i === rd.correct && rd.answered ? C.white : C.ink);
       if (rd.answered && i === rd.correct && rd.result !== 'ok') game.draw.circle(p.x, y, r + 20, C.ok, 0.25 + 0.2 * Math.sin(t * 14));
     }
+  }
+
+  // 文字の下敷き(白い丸角の帯)
+  function pill(y) {
+    game.draw.rect(W / 2 - 300, y - 80, 600, 120, C.white, 0.92);
+    game.draw.circle(W / 2 - 300, y - 20, 60, C.white, 0.92);
+    game.draw.circle(W / 2 + 300, y - 20, 60, C.white, 0.92);
   }
 
   function drawScene(t) {
@@ -426,6 +433,7 @@ var STYLE = { bg: ['#fbf8f3', '#efe9f4'], main: ['#ff7a6b', '#3fc1b0', '#ffc94a'
       game.draw.rect(0, 0, W, HUD_H, C.white, 0.85);
       label(GAME_TITLE, W / 2, 112, 88 + Math.sin(t * 3) * 3, C.violet);
       label('HI-SCORE ' + (game.best > 0 ? game.best : 0), W / 2, 192, 36, C.coral);
+      pill(MID_Y);
       if (Math.floor(t * 2) % 2 === 0) label('► 100円 投入 ◄', W / 2, MID_Y, 50, C.coral);
       else label('TAP TO START', W / 2, MID_Y, 46, C.violet);
       return;
@@ -465,8 +473,8 @@ var STYLE = { bg: ['#fbf8f3', '#efe9f4'], main: ['#ff7a6b', '#3fc1b0', '#ffc94a'
 
     drawScene(t);
     drawHud();
-    if (readyT > 0) label(readyT > 0.35 ? 'READY?' : 'GO!', W / 2, MID_Y, 110, C.coral);
-    if (over && won) label('FINISH', W / 2, MID_Y, 100, C.violet);
+    if (readyT > 0) { pill(MID_Y); label(readyT > 0.35 ? 'READY?' : 'GO!', W / 2, MID_Y + 20, 110, C.coral); }
+    if (over && won) { pill(MID_Y); label('FINISH', W / 2, MID_Y + 20, 100, C.violet); }
   });
 
   game.onStart(function() {
