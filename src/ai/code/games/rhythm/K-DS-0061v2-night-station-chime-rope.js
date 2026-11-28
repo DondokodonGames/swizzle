@@ -262,7 +262,7 @@ var STYLE = { bg: ['#070b1e', '#141d44', '#2b2c5c'], main: ['#ffb45a', '#5fd4ff'
 
   // 窓の外(層1 空と星 / 層2 街の灯 / 層3 ホームと列車)
   function drawWindow(t) {
-    game.draw.gradient(WIN_Y0, WIN_Y1 - WIN_Y0, [[0, C.night], [0.6, C.navy], [1, C.dusk]]);
+    game.draw.gradient(WIN_Y0, WIN_Y1, [[0, C.night], [0.6, C.navy], [1, C.dusk]]);
     for (var i = 0; i < stars.length; i++) {
       var st = stars[i];
       game.draw.rect(st[0], st[1], st[2], st[2], C.pale, 0.25 + 0.5 * Math.abs(Math.sin(t * 1.3 + st[3])));

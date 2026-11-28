@@ -251,6 +251,7 @@ var STYLE = { bg: ['#140c26', '#33194a', '#5e2848'], main: ['#ffd23f', '#3ec7ff'
     }
   }
 
+  var SCREEN_BANDS = ['#ffe7a8', '#ffe2a1', '#ffdd9a', '#ffd794', '#ffd28d', '#ffcd86', '#ffc87f', '#ffc279', '#ffbd72', '#ffb86b'];
   // 背景1層: 映写室の壁と映写窓。窓の向こうに客席とスクリーン
   function drawBooth(t) {
     game.draw.gradient(0, H, [[0, C.dark], [0.35, C.plum], [0.75, C.wall], [1, C.dark]]);
@@ -264,15 +265,15 @@ var STYLE = { bg: ['#140c26', '#33194a', '#5e2848'], main: ['#ffd23f', '#3ec7ff'
     var sx = px + 90, sy = PORT_Y + 30, sw = pw - 180, sh = 190;
     var flick = 0.85 + beatLamp * 0.15;
     game.draw.rect(sx - 8, sy - 8, sw + 16, sh + 16, '#2a1a30');
-    game.draw.gradient(sy, sy + sh, [[0, '#ffe7a8'], [1, '#ffb86b']]);
-    game.draw.rect(0, sy, sx, sh, '#0c0716');
-    game.draw.rect(sx + sw, sy, W - sx - sw, sh, '#0c0716');
+    for (var band = 0; band < 10; band++) game.draw.rect(sx, sy + band * sh / 10, sw, sh / 10 + 1, SCREEN_BANDS[band]);
     var drift = (t * 40) % (sw - 60);
     game.draw.circle(sx + sw - 40 - drift, sy + 50, 22, C.white, 0.7);
     game.draw.circle(sx + sw - 14 - drift, sy + 44, 16, C.white, 0.7);
     for (var h = 0; h < 5; h++) game.draw.circle(sx + 40 + h * 130, sy + sh + 30, 90, h % 2 ? '#7a4a3a' : '#5a3a3a');
     // 丘のはみ出しを映写窓の暗がりで覆う
-    game.draw.rect(sx - 120, sy + sh, sw + 240, 140, '#0c0716');
+    game.draw.rect(px, sy + sh, pw, 140, '#0c0716');
+    game.draw.rect(px, sy, sx - px, sh, '#0c0716');
+    game.draw.rect(sx + sw, sy, px + pw - sx - sw, sh, '#0c0716');
     game.draw.rect(sx - 8, sy + sh, sw + 16, 8, '#2a1a30');
     game.draw.rect(sx, sy, sw, sh, C.ink, 1 - flick);
     if (changeT > 0) game.draw.rect(sx, sy, sw, sh, C.white, 0.6 * changeT);
