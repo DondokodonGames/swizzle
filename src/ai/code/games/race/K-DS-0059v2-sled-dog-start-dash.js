@@ -1,7 +1,7 @@
 // K-DS-0059v2-sled-dog-start-dash.js
 // 犬ぞりの号令待ち — フェイントの合図が拍の頭で鳴るあいだ指を押し続けて走り出す力を溜め、本物の合図が半拍食い込んで灯った瞬間にちょうど離して一気に駆け出す
-// 操作: 下の大きなパッドを押し続けると先頭の犬が身を低くして力が溜まる(下の溜めゲージ: 1つ目の線で走れる、2つ目の線まで溜めるとPERFECTが出せる)。スタート台の旗手は拍の頭で旗を半分上げて短い角笛と黄色の灯(フェイント)、本物は拍の頭より半拍早い裏で旗を振り下ろし長い角笛と緑の灯。緑の瞬間に指を離すと駆け出す(離した瞬間で判定)。合図は下の帯を右から流れてきて0.8秒前に見える(黄の半旗=フェイント、緑の旗=本物)。フェイントや合図前に離すとフライングでMISS、緑を過ぎても押しっぱなし・押していない・溜めが1つ目の線に届かないのもMISS
-// 終わり: 前奏1小節+5本のスタート(120BPM・38拍・19秒)を走り出してCLEAR(判定点+溜め+連続+残りMISS)。MISS 2回でGAME OVER
+// 操作: 下の大きなパッドを押し続けると先頭の犬が身を低くして力が溜まる(下の溜めゲージ: 1つ目の線で走れる、2つ目の線まで溜めるとPERFECTが出せる)。スタート台の旗手は拍の頭で旗を半分上げて短い角笛と黄色の灯(フェイント)、本物は拍の頭より半拍早い裏で旗を振り下ろし長い角笛と緑の灯。緑の瞬間に指を離すと駆け出す(離した瞬間で判定)。合図は下の帯を右から流れてきて0.7秒前に見える(黄の半旗=フェイント、緑の旗=本物)。フェイントや合図前に離すとフライングでMISS、緑を過ぎても押しっぱなし・押していない・溜めが1つ目の線に届かないのもMISS
+// 終わり: 前奏1小節+5本のスタート(140BPM・34拍・約14.6秒)を走り出してCLEAR(判定点+溜め+連続+残りMISS)。MISS 2回でGAME OVER
 // @mechanic: hold_charge
 // @theme: sled_dog_start_dash
 // 世界観: 雪原の犬ぞりレースのスタート地点で、先頭の犬がそりを引く仲間と身を低くして力を溜め、旗手のフェイントに釣られず、食い込んで鳴る本物の角笛と旗の振り下ろしでちょうど飛び出す
@@ -20,30 +20,31 @@ var STYLE = { bg: ['#93a9c2', '#dfe7ee'], main: ['#f2f4f6', '#8796ab', '#4a5568'
   var RED = '#d9503a', INK = '#1d2430';
 
   var GAME_TITLE = 'SLED DASH';
-  var BPM = 120;
-  var SPB = 60 / BPM;              // 1拍 0.5秒
+  var BPM = 140;
+  var SPB = 60 / BPM;              // 1拍 約0.43秒
   var LEAD = 0.05;
   var PERFECT_W = 0.05, GOOD_W = 0.11;
   var READY_T = 0.8;
-  var TOTAL_BEATS = 38;            // 前奏4拍 + 5本 = 38拍 = 19秒
-  var TIME_LIMIT = 19;
+  var TOTAL_BEATS = 34;            // 前奏4拍 + 6拍×5本 = 34拍 = 約14.6秒
+  var TIME_LIMIT = 15;
   var MISS_MAX = 2;
   var MIN_CHARGE = 1, FULL_CHARGE = 2;   // 溜めの拍数
   var GROUND_Y = 1150, LINE_X = 640;
-  var TRACK_Y = 1300, NOW_X = 180, PXB = 420;   // 合図の帯: 1拍=420px、右から0.8秒先まで見える
+  var TRACK_Y = 1300, NOW_X = 180, PXB = 420;   // 合図の帯: 1拍=420px、右から1.6拍(約0.7秒)先まで見える
 
-  // スタート [始まり, フェイントの拍頭..., 本物(半拍食い込む), 終わり](単位: 拍)
+  // スタート [始まり, フェイントの拍頭..., 本物, 終わり](単位: 拍)。本物はいつも強拍(小節の頭か3拍目)の半拍前に食い込む。
+  // 4本目だけは長く溜めて、フェイント4回のあとの次の小節頭の食いで出る
   var HEATS = [
     { s: 4, f: [6], g: 7.5, e: 10 },
-    { s: 10, f: [12, 13], g: 13.5, e: 16 },
-    { s: 16, f: [18, 19, 20], g: 21.5, e: 24 },
-    { s: 24, f: [26, 27, 28, 29], g: 29.5, e: 32 },
-    { s: 32, f: [33, 34, 35], g: 35.5, e: 38 }
+    { s: 10, f: [11, 13], g: 13.5, e: 16 },
+    { s: 16, f: [17, 18, 19], g: 19.5, e: 22 },
+    { s: 22, f: [23, 24, 25, 26], g: 27.5, e: 28 },
+    { s: 28, f: [29, 30, 31], g: 31.5, e: 34 }
   ];
   // デモ: 1本目は2拍溜めて緑でPERFECT、2本目は2つ目のフェイントで離してフライング
   var DEMO_HEATS = [
     { s: 0, f: [2], g: 3.5, e: 6 },
-    { s: 6, f: [8, 9], g: 9.5, e: 12, fail: 9 }
+    { s: 6, f: [7, 9], g: 9.5, e: 12, fail: 9 }
   ];
   var DEMO_BEATS = 12;
 
@@ -187,7 +188,7 @@ var STYLE = { bg: ['#93a9c2', '#dfe7ee'], main: ['#f2f4f6', '#8796ab', '#4a5568'
     var bp = beatPos();
     for (var i = 0; i < heats.length; i++) {
       var h = heats[i];
-      if (bp >= h.s && !h.lined) { h.lined = true; teamX = -520; teamV = 0; sfx(660, 0.06, { wave: 'triangle', volume: 0.06 }); }
+      if (bp >= h.s && !h.lined) { h.lined = true; if (teamV <= 0) teamX = -520; sfx(660, 0.06, { wave: 'triangle', volume: 0.06 }); }
       for (var k = 0; k < h.f.length; k++) {
         if (!h.fired[k] && bp >= h.f[k]) {
           h.fired[k] = true;
@@ -294,8 +295,11 @@ var STYLE = { bg: ['#93a9c2', '#dfe7ee'], main: ['#f2f4f6', '#8796ab', '#4a5568'
   }
 
   function physics(dt) {
-    if (teamV > 0) { teamX += teamV * dt; teamV += 600 * dt; }
-    else teamX += (0 - teamX) * Math.min(1, dt * 7);
+    if (teamV > 0) {
+      teamX += teamV * dt; teamV += 600 * dt;
+      // 画面の右へ走り抜けたら、次のスタートのために左から整列し直す
+      if (teamX > 1300) { teamX = -520; teamV = 0; }
+    } else teamX += (0 - teamX) * Math.min(1, dt * 7);
     if (flagT > 0) flagT -= dt;
     if (lampT > 0) lampT -= dt;
     var ch = chargeBeats();
@@ -305,17 +309,17 @@ var STYLE = { bg: ['#93a9c2', '#dfe7ee'], main: ['#f2f4f6', '#8796ab', '#4a5568'
       p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 300 * dt; p.life -= dt;
       if (p.life <= 0) puffs.splice(i, 1);
     }
-    // 走り出した後、次のスタートの整列で戻る
-    var h = curHeat();
-    if (teamX > 1400 && h && h.res) { teamX = 1400; teamV = 0; }
   }
 
   game.onPress(function(x, y) {
     if (state !== S.PLAYING || over || readyT > 0 || y < 230) return;
+    game.audio.tone(240, 0.05, { wave: 'triangle', volume: 0.04 });
+    game.fx.burst(560, GROUND_Y + 10, { color: SNOW, count: 4, speed: 120 });
     startHold();
   });
   game.onRelease(function(x, y) {
-    if (state !== S.PLAYING) return;
+    if (state !== S.PLAYING || !holding) return;
+    game.audio.tone(520, 0.04, { wave: 'square', volume: 0.03 });
     releaseHold();
   });
   game.onTap(function(x, y) {
@@ -548,7 +552,7 @@ var STYLE = { bg: ['#93a9c2', '#dfe7ee'], main: ['#f2f4f6', '#8796ab', '#4a5568'
     label((bestMs < 999 ? bestMs + 'ms' : '-') + '   COMBO ' + maxCombo, W / 2, H * 0.49, 36, AMB);
     if (won && score > prevBest) label('NEW RECORD', W / 2, H * 0.54, 56, Math.floor(t * 6) % 2 ? AMB : GRN);
     else label('BEST ' + Math.max(prevBest, won ? score : 0), W / 2, H * 0.54, 40, AMB);
-    if (!won) label('あと' + Math.max(1, heats.length - starts - (misses >= MISS_MAX ? 0 : 0)) + '回', W / 2, H * 0.215, 56, RED);
+    if (!won) label('あと' + Math.max(1, heats.length - starts) + '回', W / 2, H * 0.215, 56, RED);
     if (Math.floor(t * 2) % 2 === 0) label('TAP TO CONTINUE', W / 2, H * 0.595, 34, SNOW);
   }
 
