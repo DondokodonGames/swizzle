@@ -277,7 +277,8 @@ var STYLE = { bg: ['#000004', '#030318'], main: ['#6ef7ff', '#ffd25a', '#ff6ad5'
   }
   function txt(str, x, y, sz, col, align) {
     var a = align || 'center';
-    game.draw.text(str, x, y, { size: sz + 4, color: col + '40', bold: true, align: a });
+    game.draw.text(str, x - 3, y, { size: sz, color: col + '45', bold: true, align: a });
+    game.draw.text(str, x + 3, y, { size: sz, color: col + '45', bold: true, align: a });
     game.draw.text(str, x, y, { size: sz, color: col, bold: true, align: a });
   }
 
@@ -455,7 +456,7 @@ var STYLE = { bg: ['#000004', '#030318'], main: ['#6ef7ff', '#ffd25a', '#ff6ad5'
       stepDemo(dt);
       drawScene();
       drawHud(false);
-      game.draw.hand(CX + 120, CY - R + 170 + (demo.press > 0 ? 0 : -30), { press: demo.press > 0, scale: 16 });
+      game.draw.hand(CX + 70, CY - R + 120 + (demo.press > 0 ? 0 : -30), { press: demo.press > 0, scale: 16 });
       txt(TITLE, W / 2, 96 + Math.sin(t * 3) * 5, 88, AMBER);
       txt('HI-SCORE ' + (game.best > 0 ? game.best : 0), W / 2, 160, 34, CYAN);
       if (Math.floor(t * 2) % 2 === 0) txt('► 100円 投入 ◄', W / 2, H - 50, 46, AMBER);
