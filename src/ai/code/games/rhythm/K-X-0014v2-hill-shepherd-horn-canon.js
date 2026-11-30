@@ -27,12 +27,12 @@ var STYLE = { bg: ['#f4f1e6', '#e6e1d2'], main: ['#141414', '#f4f1e6', '#6e6a60'
   var SWIPE_D = 46;
   var TIME_LIMIT = 22.4;         // 9小節 = 21.6秒。放置でも READY 0.8 + 22.4 + 余韻 1.6 = 24.8秒以内に終わる
 
-  var BEAT_Y = Math.round(H * 0.16);
+  var BEAT_Y = Math.round(H * 0.172);
   var LEADER_X = 812, LEADER_Y = Math.round(H * 0.335);
   var LSLOT = [{ x: 690, y: Math.round(H * 0.235) }, { x: 900, y: Math.round(H * 0.235) }];
   var MY_X = 300, MY_Y = Math.round(H * 0.6);
   var MSLOT = [{ x: 200, y: Math.round(H * 0.47) }, { x: 410, y: Math.round(H * 0.47) }];
-  var PAD_X = 540, PAD_Y = Math.round(H * 0.875);
+  var PAD_X = 540, PAD_Y = Math.round(H * 0.845);
 
   // 伴奏(オリジナル): 8分の牧歌 + 1・3拍目は低い鈴、2・4拍目は高い鈴のベース
   var MEL = [
@@ -134,13 +134,13 @@ var STYLE = { bg: ['#f4f1e6', '#e6e1d2'], main: ['#141414', '#f4f1e6', '#6e6a60'
     while (schedBar < bars && songT >= schedBar * BAR - LEAD) { playBar(schedBar); schedBar++; }
     while (songT >= (headN + 1) * SPB) {
       headN++; beatPulse = 1;
-      if (headN < bars * 4) sfx(headN % 2 === 0 ? 1175 : 1568, 0.03, { wave: 'square', volume: 0.025 });
+      if (!over && headN < bars * 4) sfx(headN % 2 === 0 ? 1175 : 1568, 0.03, { wave: 'square', volume: 0.025 });
     }
     for (var i = 0; i < lnotes.length; i++) {
       var ln = lnotes[i];
-      if (!ln.played && songT >= ln.t) { ln.played = true; leaderBlowT = 0.42; hornSound(ln.type, false); }
+      if (!ln.played && songT >= ln.t) { ln.played = true; if (!over) { leaderBlowT = 0.42; hornSound(ln.type, false); } }
     }
-    if (!demoMode && !mistTeleDone && songT >= MIST_BAR * BAR - MIST_TELE) {
+    if (!demoMode && !over && !mistTeleDone && songT >= MIST_BAR * BAR - MIST_TELE) {
       mistTeleDone = true;
       sfx(520, 0.6, { wave: 'sawtooth', volume: 0.04, slide: -300 });
       sfx(330, 0.5, { wave: 'triangle', volume: 0.05, slide: -120 });
@@ -343,7 +343,7 @@ var STYLE = { bg: ['#f4f1e6', '#e6e1d2'], main: ['#141414', '#f4f1e6', '#6e6a60'
       var x = 300 + i * 160;
       var cur = running && headN >= 0 && headN < bars * 4 && headN % 4 === i;
       var mine = i % 2 === 1;
-      game.draw.sprite(mine ? HAT_M : HAT_L, PAL, x, BEAT_Y - 70, mine ? 10 : 9, { anchor: 'center' });
+      game.draw.sprite(mine ? HAT_M : HAT_L, PAL, x, BEAT_Y - 62, mine ? 9 : 8, { anchor: 'center' });
       game.draw.circle(x, BEAT_Y, 40, INK);
       game.draw.circle(x, BEAT_Y, cur ? 26 - beatPulse * 10 : 34, cur ? INK : PAPER);
       if (cur) game.draw.circle(x, BEAT_Y, 50 + beatPulse * 16, INK, 0.25 * beatPulse);
@@ -385,9 +385,8 @@ var STYLE = { bg: ['#f4f1e6', '#e6e1d2'], main: ['#141414', '#f4f1e6', '#6e6a60'
       // 拍の頭へ縮む輪(自分の番の予告)
       if (!n.res && songT > n.t - SPB && songT < n.t + GOOD_W) {
         var u = Math.max(0, (n.t - songT) / SPB);
-        game.draw.circle(ms.x, ms.y, 90 + u * 120, INK, 0.12 + (1 - u) * 0.2);
-        game.draw.circle(ms.x, ms.y, 86 + u * 120, PAPER, 0.0);
-        ringOutline(ms.x, ms.y, 90 + u * 120);
+        ringOutline(ms.x, ms.y, 92 + u * 120);
+        if (u < 0.25) ringOutline(ms.x, ms.y, 104);
       }
     }
     // 相手の頭上の筆跡と、谷を渡る筆跡
@@ -435,8 +434,8 @@ var STYLE = { bg: ['#f4f1e6', '#e6e1d2'], main: ['#141414', '#f4f1e6', '#6e6a60'
     // 向かいの丘に残る羊
     var far = mnotes.length - hits;
     for (var s = 0; s < far; s++) {
-      var fx = 620 + (s % 8) * 52, fy = 770 + Math.floor(s / 8) * 34;
-      game.draw.sprite(Math.floor(t * 2 + s) % 2 ? SHEEP_A : SHEEP_B, PAL, fx, fy, 3, { anchor: 'center', flipX: true });
+      var fx = 610 + (s % 8) * 56, fy = 772 + Math.floor(s / 8) * 40;
+      game.draw.sprite(Math.floor(t * 2 + s) % 2 ? SHEEP_A : SHEEP_B, PAL, fx, fy, 4, { anchor: 'center', flipX: true });
     }
     // 自分の丘に呼び寄せた羊
     var restless = !over && misses >= MAX_MISS - 1;
@@ -452,17 +451,21 @@ var STYLE = { bg: ['#f4f1e6', '#e6e1d2'], main: ['#141414', '#f4f1e6', '#6e6a60'
     var mb = beatPulse * 5 + Math.sin(t * 2.2) * 3;
     var art = oopsT > 0 ? SHEP_OOPS : (myBlowT > 0 ? SHEP_BLOW : SHEP);
     game.draw.rect(MY_X - 90, MY_Y + 96, 180, 12, INK, 0.5);
-    game.draw.sprite(art, PAL, MY_X, MY_Y - mb, 14, { anchor: 'center' });
+    if (stopT > 0 && !stopNote) {
+      // ヒットストップ: 割り込んで吹いた自分を墨地に白く抜いて大きく見せる
+      game.draw.circle(MY_X, MY_Y, 150, INK);
+      game.draw.sprite(SHEP_BLOW, { K: WHITE, W: INK }, MY_X, MY_Y, 17, { anchor: 'center' });
+    } else game.draw.sprite(art, PAL, MY_X, MY_Y - mb, 14, { anchor: 'center' });
     if (myGlyph) glyph(myGlyph.type, MY_X + 170, MY_Y - 150 - (0.5 - myGlyph.life) * 120, 0.55, Math.min(1, myGlyph.life * 3));
   }
 
   function drawPad(pressing, gy) {
     var t = game.time.elapsed;
-    var r = 150 + Math.sin(t * 3) * 4;
+    var r = 110 + Math.sin(t * 3) * 4;
     ringOutline(PAD_X, PAD_Y, r);
     // 上の払い・下の払い・点
-    glyph('^', PAD_X, PAD_Y - 150 - 70, 0.55, 0.9);
-    glyph('v', PAD_X, PAD_Y + 150 + 50, 0.55, 0.9);
+    glyph('^', PAD_X, PAD_Y - 165, 0.45, 0.9);
+    glyph('v', PAD_X, PAD_Y + 160, 0.45, 0.9);
     game.draw.circle(PAD_X, PAD_Y, 26, INK);
     if (pressing) game.draw.circle(PAD_X, gy, 60, INK, 0.25);
   }
