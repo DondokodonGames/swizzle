@@ -175,8 +175,10 @@ var STYLE = { bg: ['#000004', '#030318'], main: ['#6ef7ff', '#ffd25a', '#ff6ad5'
   }
 
   function addMiss(g) {
+    if (!demoMode && misses >= MAX_MISS) return;
     misses++; layer = 0;
-    stopT = HIT_STOP; stopG = g; collapseT = 0.6; oopsT = 0.7;
+    if (stopT <= 0) { stopT = HIT_STOP; stopG = g; }
+    collapseT = 0.6; oopsT = 0.7;
     say('MISS');
     sfx(180, 0.2, { wave: 'sawtooth', volume: 0.08, slide: -80 });
     sfx(330, 0.1, { wave: 'square', volume: 0.04, slide: -150 });

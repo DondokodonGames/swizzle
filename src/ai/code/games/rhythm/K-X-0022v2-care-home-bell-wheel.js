@@ -196,8 +196,9 @@ var STYLE = { bg: ['#2b1d33', '#4a3352'], main: ['#f3e3c3', '#5fa8a0', '#d9a440'
   }
 
   function addMiss(card, s) {
+    if (!demoMode && misses >= MAX_MISS) return;
     misses++; combo = 0;
-    stopT = HIT_STOP; stopRef = card; stopX = CX; stopY = CY + SLOT_R[Math.max(0, s)];
+    if (stopT <= 0) { stopT = HIT_STOP; stopRef = card; stopX = CX; stopY = CY + SLOT_R[Math.max(0, s)]; }
     lockT = 0.18; oopsT = 0.6;
     say('MISS');
     sfx(150, 0.2, { wave: 'sawtooth', volume: 0.08, slide: -60 });
