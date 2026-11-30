@@ -40,9 +40,9 @@ var STYLE = { bg: ['#fbfaf4', '#e6f2e2'], main: ['#5cc98a', '#4aa8ff', '#ffb547'
   var DEMO_PLAN = ['', 'A', 'A'];
   var DEMO_TARGET = [0, 3, 2];
 
-  var WX = 540, WY = Math.round(H * 0.82), WR = 200;           // 円盤
-  var GL = 400, GR = 680, GBOT = Math.round(H * 0.55), RUNG = 58;  // 水口の柱と板
-  var CARD_Y = Math.round(H * 0.632);
+  var WX = 540, WY = Math.round(H * 0.8), WR = 185;            // 円盤
+  var GL = 400, GR = 680, GBOT = Math.round(H * 0.52), RUNG = 58;  // 水口の柱と板
+  var CARD_Y = Math.round(H * 0.625);
   var TERR_Y = Math.round(H * 0.137);
   var BANNER_Y = Math.round(H * 0.4);
 
@@ -545,7 +545,7 @@ var STYLE = { bg: ['#fbfaf4', '#e6f2e2'], main: ['#5cc98a', '#4aa8ff', '#ffb547'
       stepDemo(dt);
       drawScene();
       drawHud(false);
-      game.draw.hand(demo.x, demo.y, { press: true, scale: 14 });
+      game.draw.hand(demo.x, demo.y, { press: true, scale: 12 });
       txt(TITLE, W / 2, 84 + Math.sin(t * 3) * 4, 92, C.waterD);
       txt('HI-SCORE ' + (game.best > 0 ? game.best : 0), W / 2, 174, 38, C.woodD);
       if (Math.floor(t * 2) % 2 === 0) txt('► 100円 投入 ◄', W / 2, H * 0.965, 52, C.red);

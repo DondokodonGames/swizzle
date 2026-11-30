@@ -180,7 +180,7 @@ var STYLE = { bg: ['#140c1c', '#2a1838'], main: ['#a86a32', '#8a6a78', '#ffd05a'
       }
     } else {
       miss(lampX, lampY);
-      if (n % 4 === 0) breakHits = 0;
+      breakHits = 0;
     }
   }
 
