@@ -336,8 +336,8 @@ var STYLE = { bg: ['#f3eee5', '#ece5d8', '#dccfb9'], main: ['#2e6e68', '#e48a46'
       for (var p = 0; p < sl.n; p++) {
         var gone = bp >= sl.s + p + 1;
         var lit = !gone && bp >= sl.s + p;
-        var px = x - (sl.n - 1) * 22 + p * 44;
-        game.draw.circle(px, SEAL_Y + 50, lit ? 15 : 12, gone ? C.waxDk : (lit ? C.white : C.cream));
+        var px = x - (sl.n - 1) * 26 + p * 52;
+        game.draw.circle(px, SEAL_Y - r - 74, lit ? 17 : 13, gone ? C.waxDk : (lit ? C.white : C.cream));
       }
     }
     if (failed) {
@@ -378,14 +378,16 @@ var STYLE = { bg: ['#f3eee5', '#ece5d8', '#dccfb9'], main: ['#2e6e68', '#e48a46'
     var spr = fl ? REST_OOPS : (mood > 0 ? REST_HAPPY : (blink ? REST_BLINK : REST));
     var sc = 13 * (fl ? 1 + (flashT / HIT_STOP) * 0.2 : 1);
     var bob = fl ? 0 : Math.sin(t * 2.4) * 3 + (rub.down ? Math.sin(t * 18) * 2 : 0);
+    rrect(REST_X - 78, REST_Y + 70, 156, TABLE_Y - REST_Y - 60, 34, fl ? C.white : C.apron);
+    game.draw.rect(REST_X - 34, REST_Y + 110, 68, 60, C.cream);
     game.draw.sprite(spr, fl && Math.floor(t * 20) % 2 === 0 ? RPAL_FLASH : RPAL, REST_X, REST_Y + bob, sc, { anchor: 'center' });
     // 腕と布
     var cx = clothX();
-    var cy = SEAL_Y + (rub.down ? 0 : 40);
+    var cy = SEAL_Y + (rub.down ? 44 : 90);
     game.draw.line(REST_X + 60, REST_Y + 40 + bob, cx - 30, cy + 20, C.apron, 26);
     game.draw.circle(cx - 30, cy + 20, 18, C.skin);
-    rrect(cx - 54, cy - 34, 108, 68, 20, rub.down ? C.cream : C.off);
-    game.draw.rect(cx - 40, cy - 6, 80, 8, C.sand);
+    rrect(cx - 46, cy - 26, 92, 52, 18, rub.down ? C.cream : C.off);
+    game.draw.rect(cx - 32, cy - 4, 64, 8, C.sand);
   }
 
   // 布の台(親指ゾーン)と跳ねる拍の灯
