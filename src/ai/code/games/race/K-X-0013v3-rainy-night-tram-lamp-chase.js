@@ -261,7 +261,6 @@ var STYLE = { bg: ['#0c0a2c', '#2a1460', '#4a1a6a'], main: ['#ffd23f', '#22e3ff'
 
   function tickWorld(dt) {
     stepClock(dt);
-    var t = game.time.elapsed;
     if (beatPulse > 0) beatPulse = Math.max(0, beatPulse - dt * 4);
     if (judgeT > 0) judgeT -= dt;
     if (oopsT > 0) oopsT -= dt;
@@ -323,7 +322,6 @@ var STYLE = { bg: ['#0c0a2c', '#2a1460', '#4a1a6a'], main: ['#ffd23f', '#22e3ff'
     }
     if (!demoMode && songT >= endT && stopT <= 0) finish(misses < MAX_MISS);
     if (!demoMode && songT > TIME_LIMIT + 0.6) finish(false);
-    void t;
   }
 
   // ---- 描画(太い縁取り) ----
@@ -395,7 +393,7 @@ var STYLE = { bg: ['#0c0a2c', '#2a1460', '#4a1a6a'], main: ['#ffd23f', '#22e3ff'
       var L = lamps[i];
       if (i > tip.seg) break;
       var col = STAGE_COL[L.stage % 4];
-      var old = L.stage < stageNow - 0 && L.stage !== stageNow;
+      var old = L.stage < stageNow;
       if (old && songT - beatT[L.k] > 1.5) continue;
       if (i < tip.seg) fatLine(L.px, L.py, L.x, L.y, col, 16);
       else if (songT >= beatT[L.k - 1]) fatLine(L.px, L.py, tip.x, tip.y, col, 16);
@@ -558,6 +556,7 @@ var STYLE = { bg: ['#0c0a2c', '#2a1460', '#4a1a6a'], main: ['#ffd23f', '#22e3ff'
   game.onMove(function (x, y) {
     if (state !== S.PLAYING || over) return;
     dragMove(x, y);
+    if (finger.on && Math.random() < 0.15) game.fx.burst(x, y, { color: C.cyan, count: 1, speed: 40 });
   });
   game.onRelease(function () {
     if (state !== S.PLAYING) return;

@@ -255,7 +255,7 @@ var STYLE = { bg: ['#8c836a', '#2e2c24'], main: ['#c9c1a2', '#7a8a5a', '#9e7a5c'
     game.draw.gradient(0, H, [[0, C.haze], [0.35, '#6e6a52'], [0.75, C.deep], [1, '#1e1c16']]);
     // 朝日(右上のブルーム)と光の筋
     bloom(900, 330, 120, C.light, dim);
-    for (var r = 0; r < 4; r++) game.draw.line(900, 330, 300 + r * 120, 1400, C.light, 26);
+    for (var r = 0; r < 4; r++) game.draw.line(900, 330, 300 + r * 120, 1400, dim < 1 ? '#f2e8ca10' : '#f2e8ca24', 26);
     game.draw.rect(0, 230, W, H - 230, C.deep, 0.35 + (1 - dim) * 0.4);
     // ぼけた遠景の玉
     for (var b = 0; b < 9; b++) {
@@ -343,8 +343,8 @@ var STYLE = { bg: ['#8c836a', '#2e2c24'], main: ['#c9c1a2', '#7a8a5a', '#9e7a5c'
     var sx = from.x + (to.x - from.x) * k2, sy = from.y + (to.y - from.y) * k2 - Math.sin(Math.PI * k2) * 60;
     var art = oopsT > 0 ? SPIDER_OOPS : Math.floor(t * 6) % 2 ? SPIDER_A : SPIDER_B;
     var bob = happyT > 0 ? -16 : -beatPulse * (brk ? 0 : 8);
-    game.draw.circle(sx, sy + 10, 46, C.ink, 0.2);
-    game.draw.sprite(art, SP_PAL, sx, sy - 6 + bob, 8, { anchor: 'center' });
+    game.draw.circle(sx, sy + 12, 56, C.ink, 0.2);
+    game.draw.sprite(art, SP_PAL, sx, sy - 8 + bob, 10, { anchor: 'center' });
   }
 
   function drawLamps() {

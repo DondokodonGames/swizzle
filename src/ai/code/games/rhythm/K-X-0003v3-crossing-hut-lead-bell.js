@@ -334,6 +334,11 @@ var STYLE = { bg: ['#f4b26a', '#7a5a8c'], main: ['#5f8f4a', '#d97a2a', '#ffd84a'
     game.draw.circle(bx, by + 110, 24, INK);
     if (ready) game.draw.circle(bx, by - 10, 120 + beatPulse * 10, WHITE, 0.15 + beatPulse * 0.2);
     if (clankT > 0) game.draw.circle(bx, by - 10, 120, RED, 0.35);
+    if (stopT > 0 && !stopCar) {
+      // ヒットストップ: ガチャついた・空振りの鐘を白く光らせて大きく見せる
+      game.draw.circle(bx, by - 10, 126, WHITE);
+      game.draw.rect(bx - 146, by + 60, 292, 46, WHITE);
+    }
     // 揺れの残り(クールダウン)を点の輪で
     for (var d = 0; d < 12; d++) {
       var on = cool > 0 && d < Math.ceil(12 * cool / coolMax);
