@@ -60,6 +60,7 @@ var STYLE = { bg: ['#fdf0f4', '#e6f0fb'], main: ['#a8d8c8', '#f7b9c4', '#b9c8f0'
 
   // ---- 配置 ----
   var TOP = { x: 36, y: 24, w: 1008, h: 966 };
+  var HUD_Y1 = Math.round(H * 0.043), HUD_Y2 = Math.round(H * 0.078), HUD_BAR = Math.round(H * 0.102);
   var BOT = { x: 36, y: 1058, w: 1008, h: 838 };
   var SCOPE = { x: 84, y: Math.round(H * 0.282), w: 912, h: 420 };
   var NOW_Y = Math.round(H * 0.47);
@@ -307,8 +308,10 @@ var STYLE = { bg: ['#fdf0f4', '#e6f0fb'], main: ['#a8d8c8', '#f7b9c4', '#b9c8f0'
     var before = dial;
     dial = Math.max(-STOP, Math.min(STOP, dial + d));
     clickAcc += Math.abs(dial - before);
-    if (clickAcc >= 15) { clickAcc = 0; blip(1400, 0.012, { wave: 'square', volume: lvl(0.025) }); }
-    if ((before < STOP && dial >= STOP) || (before > -STOP && dial <= -STOP)) blip(120, 0.06, { wave: 'square', volume: lvl(0.08) });
+    // 0=音なし 1=カチ(15°ごと) 2=止めに当たった
+    if ((before < STOP && dial >= STOP) || (before > -STOP && dial <= -STOP)) return 2;
+    if (clickAcc >= 15) { clickAcc = 0; return 1; }
+    return 0;
   }
 
   game.onPress(function(x, y, id) {
@@ -318,17 +321,19 @@ var STYLE = { bg: ['#fdf0f4', '#e6f0fb'], main: ['#a8d8c8', '#f7b9c4', '#b9c8f0'
     if (y > BOT.y && r > 50 && r < 470) {
       grab = { id: id };
       lastFA = fingerAng(x, y);
-      blip(880, 0.03, { wave: 'sine', volume: lvl(0.05) });
+      game.audio.tone(880, 0.03, { wave: 'sine', volume: lvl(0.05) });
     } else {
       game.audio.play('se_tap', 0.15);
     }
   });
   game.onMove(function(x, y, id) {
     if (!grab || state !== S.PLAYING || over) return;
-    turnTo(x, y);
+    var snd = turnTo(x, y);
+    if (snd === 2) game.audio.tone(120, 0.06, { wave: 'square', volume: lvl(0.08) });
+    else if (snd === 1) game.audio.tone(1400, 0.012, { wave: 'square', volume: lvl(0.025) });
   });
   game.onRelease(function(x, y, id) {
-    if (grab && state === S.PLAYING) blip(660, 0.03, { wave: 'sine', volume: lvl(0.04) });
+    if (grab && state === S.PLAYING) game.audio.tone(660, 0.03, { wave: 'sine', volume: lvl(0.04) });
     grab = null;
   });
   game.onTap(function(x, y) {
@@ -533,17 +538,17 @@ var STYLE = { bg: ['#fdf0f4', '#e6f0fb'], main: ['#a8d8c8', '#f7b9c4', '#b9c8f0'
   }
 
   function drawHud() {
-    game.draw.text('SCORE ' + score, 90, 82, { size: 48, color: C.ink, bold: true, align: 'left' });
-    game.draw.text('BEST ' + prevBest, 90, 150, { size: 32, color: C.mintDark, bold: true, align: 'left' });
+    game.draw.text('SCORE ' + score, 90, HUD_Y1, { size: 48, color: C.ink, bold: true, align: 'left' });
+    game.draw.text('BEST ' + prevBest, 90, HUD_Y2, { size: 32, color: C.mintDark, bold: true, align: 'left' });
     for (var m = 0; m < MISS_MAX; m++) {
       var hx = W - 110 - m * 70;
-      game.draw.circle(hx, 82, 26, C.white);
-      game.draw.circle(hx, 82, 20, m < misses ? C.coral : C.lav);
+      game.draw.circle(hx, HUD_Y1, 26, C.white);
+      game.draw.circle(hx, HUD_Y1, 20, m < misses ? C.coral : C.lav);
     }
-    if (combo >= 3) game.draw.text('x' + combo, W - 90, 150, { size: 46, color: C.coral, bold: true, align: 'right' });
+    if (combo >= 3) game.draw.text('x' + combo, W - 90, HUD_Y2, { size: 46, color: C.coral, bold: true, align: 'right' });
     var p = Math.max(0, Math.min(1, songT / (totalBeats * SPB)));
-    blob(90, 196, W - 180, 18, 9, C.lav, 0.5);
-    if (p > 0) blob(90, 196, Math.max(18, (W - 180) * p), 18, 9, C.mint);
+    blob(90, HUD_BAR, W - 180, 18, 9, C.lav, 0.5);
+    if (p > 0) blob(90, HUD_BAR, Math.max(18, (W - 180) * p), 18, 9, C.mint);
   }
 
   function drawAll(t) {
@@ -573,8 +578,8 @@ var STYLE = { bg: ['#fdf0f4', '#e6f0fb'], main: ['#a8d8c8', '#f7b9c4', '#b9c8f0'
   function demoLag(t) {
     var bt = t / SPB;
     if (bt < 2 * BAR + 1) return 0;
-    if (bt < 2 * BAR + 2) return 0.1 * (bt - (2 * BAR + 1));
-    return Math.min(0.32, 0.1 + 0.22 * (bt - (2 * BAR + 2)));
+    if (bt < 2 * BAR + 2) return 0.05 * (bt - (2 * BAR + 1));
+    return Math.min(0.32, 0.05 + 0.25 * (bt - (2 * BAR + 2)));
   }
   function stepDemo(dt) {
     demo.t += dt;
