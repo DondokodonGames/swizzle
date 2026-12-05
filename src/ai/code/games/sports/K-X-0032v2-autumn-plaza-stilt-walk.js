@@ -37,6 +37,8 @@ var STYLE = { bg: ['#3a4440', '#7a7458'], main: ['#d8b070', '#c86a3a', '#6a8a6a'
   var GX = W / 2, GROUND = Math.round(H * 0.73), STILT = 520, BODY = 150;
   var HEAD_Y = GROUND - STILT - BODY;
   var PAD_Y = Math.round(H * 0.86);
+  var HUD_H = Math.round(H * 0.12);
+  var BANNER_Y = Math.round(H * 0.3);
 
   // 伴奏(オリジナル): 祭りの行進。拍の頭に太鼓ではなく木の拍子
   var MEL = [
@@ -328,7 +330,7 @@ var STYLE = { bg: ['#3a4440', '#7a7458'], main: ['#d8b070', '#c86a3a', '#6a8a6a'
       }
       // 足台
       var pegX = GX + sin * STILT + px * -s * 55, pegY = GROUND - cos * STILT + py * -s * 55;
-      game.draw.rect(pegX - (s < 0 ? 40 : 0), pegY - 6, 40, 12, C.dark);
+      game.draw.rect(pegX - (s < 0 ? 0 : 40), pegY - 6, 40, 12, C.dark);
       game.draw.circle(fx, fy + 6, 22, C.dark, 0.35);
     }
     var b = topXY(BODY / 2 + 6);
@@ -384,8 +386,8 @@ var STYLE = { bg: ['#3a4440', '#7a7458'], main: ['#d8b070', '#c86a3a', '#6a8a6a'
   }
 
   function drawHud(play) {
-    game.draw.rect(0, 0, W, 226, C.dark);
-    game.draw.rect(0, 222, W, 8, C.bamboo);
+    game.draw.rect(0, 0, W, HUD_H - 4, C.dark);
+    game.draw.rect(0, HUD_H - 8, W, 8, C.bamboo);
     if (!play) return;
     txt('SCORE ' + score, 40, 62, 50, C.white, 'left');
     txt('BEST ' + prevBest, 40, 126, 30, C.cream, 'left');
@@ -486,8 +488,8 @@ var STYLE = { bg: ['#3a4440', '#7a7458'], main: ['#d8b070', '#c86a3a', '#6a8a6a'
 
     drawScene();
     drawHud(true);
-    if (readyT > 0) txt(readyT > 0.35 ? 'READY?' : 'GO!', W / 2, 560, 120, C.cream);
-    if (over) txt(won ? 'FINISH' : timeUp ? 'TIME UP' : 'GAME OVER', W / 2, 560, 110, won ? C.good : C.red);
+    if (readyT > 0) txt(readyT > 0.35 ? 'READY?' : 'GO!', W / 2, BANNER_Y, 120, C.cream);
+    if (over) txt(won ? 'FINISH' : timeUp ? 'TIME UP' : 'GAME OVER', W / 2, BANNER_Y, 110, won ? C.good : C.red);
   });
 
   game.onStart(function () {

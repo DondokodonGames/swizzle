@@ -338,10 +338,8 @@ var STYLE = { bg: ['#f6f8fc', '#dfe7f2'], main: ['#ff7a59', '#ffd23f', '#5bc0be'
     var t = game.time.elapsed;
     // 光の玉(逃げる側): 拍の頭で弧を描いて隣へ
     var op = orbHop.t, ox = sqX(orbHop.fc) + (sqX(light.c) - sqX(orbHop.fc)) * op, oy = sqY(orbHop.fr) + (sqY(light.r) - sqY(orbHop.fr)) * op;
-    var oLift = 70 + Math.sin(op * Math.PI) * 90 + Math.sin(t * 5) * 8;
-    softShadow(ox, oy + 30, 46, 0.18);
-    game.draw.circle(ox, oy - oLift, 64, C.light, 0.25);
-    game.draw.sprite(ORB, PAL, ox, oy - oLift, 12, { anchor: 'center' });
+    var oLift = 165 + Math.sin(op * Math.PI) * 80 + Math.sin(t * 5) * 10;
+    softShadow(ox, oy + 30, 40, 0.14);
     // 駒役の子: 跳ぶときは弧 + 影が縮む
     var hp = hop.t, kx = sqX(hop.fc) + (sqX(kid.c) - sqX(hop.fc)) * hp, ky = sqY(hop.fr) + (sqY(kid.r) - sqY(hop.fr)) * hp;
     var lift = Math.sin(hp * Math.PI) * 110;
@@ -350,11 +348,14 @@ var STYLE = { bg: ['#f6f8fc', '#dfe7f2'], main: ['#ff7a59', '#ffd23f', '#5bc0be'
     softShadow(kx, ky + 50, 64 * (1 - lift / 300), 0.25);
     var art = white || wobT > 0 ? KID_OOPS : (hp < 1 || beatPulse > 0.6 ? KID_B : KID_A);
     game.draw.sprite(art, white ? PAL_WHITE : PAL, kx + wob, ky - 20 - lift + (beatPulse > 0.6 ? 6 : 0), 15 * big, { anchor: 'center' });
+    // 玉は子の頭上に浮かぶ(同じマスでも隠れない)
+    game.draw.circle(ox, oy - oLift, 70, C.light, 0.3);
+    game.draw.sprite(ORB, PAL, ox, oy - oLift, 13, { anchor: 'center' });
     if (!same(kid, light) && running) {
       // 取り残されたときの距離(点線)
       for (var i = 1; i < 4; i++) game.draw.circle(kx + (sqX(light.c) - kx) * i / 4, ky + (sqY(light.r) - ky) * i / 4, 8, C.red, 0.7);
     }
-    if (judgeT > 0) txt(judgeW, kx, ky - 190, 60, judgeC);
+    if (judgeT > 0) txt(judgeW, kx, ky + 110, 56, judgeC);
   }
 
   function padPos(d) { return { x: PAD_CX + DIRS[d][0] * PAD_D * 1.15, y: PAD_CY + DIRS[d][1] * PAD_D * 0.82 }; }
