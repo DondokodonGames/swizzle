@@ -451,7 +451,6 @@ var STYLE = { bg: ['#141a3a', '#2b2f6b'], main: ['#b8743a', '#f2dfb0', '#3c9a70'
       if (hy < TAPE_TOP + 6 || hy > PRINT_Y + 64) continue;
       game.draw.rect(TAPE_X - TAPE_W / 2 + 8, hy, 10, 10, '#c8b488');
     }
-    game.draw.roundTop = null;
     game.draw.rect(TAPE_X - TAPE_W / 2 - 40, TAPE_TOP - 26, TAPE_W + 80, 34, DBRASS);
     game.draw.rect(TAPE_X - TAPE_W / 2 - 40, TAPE_TOP - 26, TAPE_W + 80, 8, BRASS);
     // 真鍮の枠(打つ位置)。打つ拍が近いと金に光る
