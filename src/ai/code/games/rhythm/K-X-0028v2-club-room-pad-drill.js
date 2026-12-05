@@ -1,6 +1,6 @@
 // K-X-0028v2-club-room-pad-drill.js
 // 部室の練習台ドリル — 譜面台の楽譜を一人でなぞり、メトロノームの針が真ん中を通る拍の頭で練習台を叩く。ずれた一打には必ず差が数字と扇形で残る
-// 操作: 画面のどこを押しても下の練習台を叩く(押した瞬間で判定)。楽譜は1小節4拍の表拍のみで、カーソルが音符に重なり、メトロノームの針が真ん中を通る瞬間が拍の頭。±0.035秒でPERFECT、それより外はGOODでも「あと0.05秒」(早い)/「+0.05秒」(遅い)の差がメトロノームの扇形と楽譜の印で必ず残る。±0.11秒(4小節目からは0.09秒)の外はMISS。休符の拍を叩くのもMISS(休符は次のページで先に見え、0.6秒前から赤く点滅して練習台の縁も赤くなる)。叩かずに半拍過ぎた音符もMISS。拍に近いほど点が伸び、PERFECTが3連続でx2、6連続でx3
+// 操作: 画面のどこを押しても下の練習台を叩く(指が触れた瞬間で判定)。楽譜は1小節4拍の表拍のみで、カーソルが音符に重なり、メトロノームの針が真ん中を通る瞬間が拍の頭。±0.035秒でPERFECT、それより外はGOODでも「あと0.05秒」(早い)/「+0.05秒」(遅い)の差がメトロノームの扇形と楽譜の印で必ず残る。±0.11秒(4小節目からは0.09秒)の外はMISS。休符の拍を叩くのもMISS(休符は次のページで先に見え、0.6秒前から赤く点滅して練習台の縁も赤くなる)。叩かずに半拍過ぎた音符もMISS。拍に近いほど点が伸び、PERFECTが3連続でx2、6連続でx3
 // 終わり: 120BPM・数え1小節+6小節(28拍・14秒・20打)を叩き切ればCLEAR(近さの点+倍率、最後のアクセントは2倍)。MISS 4回でGAME OVER
 // @mechanic: near_miss
 // @theme: club_room_pad_drill
@@ -25,6 +25,7 @@ var STYLE = { bg: ['#1c1830', '#3a2c4a'], main: ['#c07a40', '#e8b070', '#5aa0c8'
   var BEATS = 4;
   var PERFECT_W = 0.035;
   var GOOD_EARLY = 0.11, GOOD_LATE_BARS = 0.09;
+  var MISS_W = 0.2;              // これより外の打ちは判定しない(差だけ見せる)
   var MISS_MAX = 4;
   var STOP_T = 0.38;
 
@@ -47,15 +48,15 @@ var STYLE = { bg: ['#1c1830', '#3a2c4a'], main: ['#c07a40', '#e8b070', '#5aa0c8'
   var LOW = [['C3', 'C3', 'G2', 'C3'], ['F2', 'F2', 'C3', 'F2'], ['G2', 'G2', 'D3', 'G2'], ['C3', 'G2', 'C3', 'C3']];
 
   // ---- 配置 ----
-  var PAGE_X = 80, PAGE_Y = 246, PAGE_W = 920, PAGE_H = 360;
-  var STAFF_Y = 452;
+  var PAGE_X = 80, PAGE_Y = Math.round(H * 0.128), PAGE_W = 920, PAGE_H = 360;
+  var STAFF_Y = Math.round(H * 0.235);
   var SLOT = 160, NOTE_X0 = 210;
   var PREV_X0 = 840, PREV_SLOT = 40;
-  var FL = { cx: 540, cy: 1130, a: 560, b: 280 };
+  var FL = { cx: 540, cy: Math.round(H * 0.59), a: 560, b: 280 };
   var WALL_H = 300;
-  var MET_X = 790, MET_Y = 1060, MET_ARM = 236, MET_AMP = 0.42;
-  var PAD_X = 540, PAD_Y = 1690, PAD_R = 340;
-  var KID_X = 330, KID_Y = 1050;
+  var MET_X = 790, MET_Y = Math.round(H * 0.552), MET_ARM = 236, MET_AMP = 0.42;
+  var PAD_X = 540, PAD_Y = Math.round(H * 0.88), PAD_R = 340;
+  var KID_X = 330, KID_Y = Math.round(H * 0.547);
 
   var S = { ATTRACT: 0, PLAYING: 1, RESULT: 2 };
   var state = S.ATTRACT;
@@ -64,7 +65,7 @@ var STYLE = { bg: ['#1c1830', '#3a2c4a'], main: ['#c07a40', '#e8b070', '#5aa0c8'
 
   var isDemo, chart, preBars, notes, rests, songT, lastBeat, barCued, totalBeats, readyT;
   var score, perfects, goods, misses, streak, mult, gapSum, gapN, over, won, outroT, prevBest, halfShown;
-  var stopT, stopNote, wedge, popGap, padFlash, padCol, sticks, kidHit, kidOops, tickPulse, flipT;
+  var stopT, stopNote, wedge, popGap, padFlash, padCol, sticks, kidHit, kidOops, tickPulse;
 
   function initGame(demo) {
     isDemo = !!demo;
@@ -86,7 +87,7 @@ var STYLE = { bg: ['#1c1830', '#3a2c4a'], main: ['#c07a40', '#e8b070', '#5aa0c8'
     score = 0; perfects = 0; goods = 0; misses = 0; streak = 0; mult = 1; gapSum = 0; gapN = 0;
     over = false; won = false; outroT = 0; prevBest = game.best; halfShown = false;
     stopT = 0; stopNote = null; wedge = null; popGap = null; padFlash = 0; padCol = P.gold;
-    sticks = { L: 1, R: 1, next: 'L' }; kidHit = 0; kidOops = 0; tickPulse = 0; flipT = 0;
+    sticks = { L: 1, R: 1, next: 'L' }; kidHit = 0; kidOops = 0; tickPulse = 0;
   }
 
   function vol(v) { return isDemo ? v * 0.4 : v; }
@@ -115,8 +116,6 @@ var STYLE = { bg: ['#1c1830', '#3a2c4a'], main: ['#c07a40', '#e8b070', '#5aa0c8'
     tickPulse = 1;
     var down = beat % BEATS === 0;
     tone(down ? 1760 : 1320, 0.03, { wave: 'square', volume: vol(down ? 0.06 : 0.04) });
-    if (beat % BEATS === 2) flipT = 0;
-    // 休符の予告音は拍の0.6秒前に別途鳴らす(advance で)
   }
 
   function advance(dt) {
@@ -130,10 +129,10 @@ var STYLE = { bg: ['#1c1830', '#3a2c4a'], main: ['#c07a40', '#e8b070', '#5aa0c8'
       var rs = rests[r];
       if (!rs.warned && songT >= rs.beat * SPB - 0.6) { rs.warned = true; tone(220, 0.09, { wave: 'square', volume: vol(0.05) }); }
     }
-    // 叩かずに半拍過ぎた音符
+    // 叩かずに判定の外まで過ぎた音符
     for (var i = 0; i < notes.length; i++) {
       var n = notes[i];
-      if (!n.res && songT > n.beat * SPB + SPB * 0.5) {
+      if (!n.res && songT > n.beat * SPB + MISS_W) {
         n.res = 'miss'; n.d = 0; n.skipped = true;
         failHit(n, null);
       }
@@ -147,7 +146,8 @@ var STYLE = { bg: ['#1c1830', '#3a2c4a'], main: ['#c07a40', '#e8b070', '#5aa0c8'
     var bi = Math.round(songT / SPB);
     var d = songT - bi * SPB;
     var n = noteAt(bi);
-    if (n && !n.res) {
+    var inRange = Math.abs(d) <= MISS_W;
+    if (n && !n.res && inRange) {
       var ad = Math.abs(d);
       if (ad <= PERFECT_W) { hitPerfect(n, d); return; }
       if (ad <= goodW(n)) { hitGood(n, d); return; }
@@ -156,12 +156,12 @@ var STYLE = { bg: ['#1c1830', '#3a2c4a'], main: ['#c07a40', '#e8b070', '#5aa0c8'
       return;
     }
     var rs = restAt(bi);
-    if (rs && !rs.hit && bi >= preBars * BEATS) {
+    if (rs && !rs.hit && inRange && bi >= preBars * BEATS) {
       rs.hit = true; rs.d = d;
       failHit(rs, d);
       return;
     }
-    // 数えの小節・同じ拍への2打目: 減点なしで差だけ見せる
+    // 数えの小節・拍から遠い打ち・同じ拍への2打目: 減点なしで差だけ見せる
     showGap(d, P.sand);
     padFlash = 0.15; padCol = P.sand;
     tone(196, 0.05, { wave: 'square', volume: vol(0.08) });
@@ -180,7 +180,8 @@ var STYLE = { bg: ['#1c1830', '#3a2c4a'], main: ['#c07a40', '#e8b070', '#5aa0c8'
     var pts = addScore(100 + 50 * (1 - Math.abs(d) / PERFECT_W), n);
     raiseMult();
     padFlash = 0.22; padCol = P.gold; kidHit = 0.2;
-    game.feedback.good(PAD_X, PAD_Y - 220, { text: 'PERFECT', color: P.gold, size: 64, count: 16, volume: soundOn ? vol(0.3) : 0.001 });
+    game.feedback.good(NOTE_X0 + n.slot * SLOT, STAFF_Y + 110, { text: 'PERFECT', color: P.gold, size: 64, count: 16, volume: soundOn ? vol(0.3) : 0.001 });
+    game.fx.burst(PAD_X, PAD_Y, { color: P.gold, count: 10, speed: 360 });
     game.fx.popup('+' + pts, MET_X, MET_Y - 330, { color: P.gold, size: 46 });
     tone(784 * Math.pow(1.06, Math.min(streak, 10)), 0.07, { wave: 'square', volume: vol(0.07) });
     if (n.accent) game.fx.burst(NOTE_X0 + n.slot * SLOT, STAFF_Y, { color: P.gold, count: 24, speed: 520 });
@@ -193,7 +194,7 @@ var STYLE = { bg: ['#1c1830', '#3a2c4a'], main: ['#c07a40', '#e8b070', '#5aa0c8'
     var w = goodW(n);
     var pts = addScore(30 + 70 * (1 - (Math.abs(d) - PERFECT_W) / (w - PERFECT_W)), n);
     padFlash = 0.18; padCol = P.blue; kidHit = 0.2;
-    game.feedback.good(PAD_X, PAD_Y - 220, { text: 'GOOD', color: P.blue, size: 54, count: 8, volume: soundOn ? vol(0.24) : 0.001 });
+    game.feedback.good(NOTE_X0 + n.slot * SLOT, STAFF_Y + 110, { text: 'GOOD', color: P.blue, size: 54, count: 8, volume: soundOn ? vol(0.24) : 0.001 });
     game.fx.popup('+' + pts, MET_X, MET_Y - 330, { color: P.blue, size: 40 });
     showGap(d, d < 0 ? P.gold : P.red);
     checkHalf(n);
@@ -260,14 +261,17 @@ var STYLE = { bg: ['#1c1830', '#3a2c4a'], main: ['#c07a40', '#e8b070', '#5aa0c8'
     }
   }
 
-  // ---- 入力 ----
+  // ---- 入力: 叩く判定は指が触れた瞬間(onPress)。画面遷移は onTap ----
+  game.onPress(function(x, y, id) {
+    soundOn = true;
+    if (state !== S.PLAYING || over) return;
+    if (readyT > 0) { game.audio.play('se_tap', 0.2); return; }
+    strike();
+  });
   game.onTap(function(x, y) {
     soundOn = true;
     if (state === S.ATTRACT) { game.audio.play('se_coin'); state = S.PLAYING; initGame(false); return; }
     if (state === S.RESULT) { game.audio.play('se_tap', 0.3); state = S.ATTRACT; playCount++; initGame(true); demo.t = 0; return; }
-    if (state !== S.PLAYING || over) return;
-    if (readyT > 0) { game.audio.play('se_tap', 0.2); return; }
-    strike();
   });
 
   // ---- 見た目 ----
@@ -321,7 +325,7 @@ var STYLE = { bg: ['#1c1830', '#3a2c4a'], main: ['#c07a40', '#e8b070', '#5aa0c8'
       var ey2 = T.y + (x2 - T.x) * (FL.b / FL.a);
       game.draw.rect(x2, ey2 - WALL_H, 6, WALL_H, P.wood);
       game.draw.rect(x2, ey2 - 26, 6, 26, P.plum);
-      if (x2 > 650 && x2 < 930) {
+      if (x2 > 940 && x2 < 1080) {
         game.draw.rect(x2, ey2 - 250, 6, 150, P.gold);
         game.draw.rect(x2, ey2 - 170, 6, 70, P.red, 0.55 + 0.15 * Math.sin(t * 0.8));
         if (x2 % 72 < 6) game.draw.rect(x2, ey2 - 250, 6, 150, P.paper);
@@ -485,12 +489,12 @@ var STYLE = { bg: ['#1c1830', '#3a2c4a'], main: ['#c07a40', '#e8b070', '#5aa0c8'
     // スティック(打つと練習台へ下りる)
     var up = kidHit > 0 ? 0 : 1;
     game.draw.line(KID_X + 30, KID_Y + 10, KID_X + 110, KID_Y + 20 - up * 50, P.sand, 6);
-    game.draw.line(KID_X + 40, KID_Y + 20, KID_X + 150, KID_Y + 24 - (1 - up) * 0 - up * 30, P.sand, 6);
+    game.draw.line(KID_X + 40, KID_Y + 20, KID_X + 150, KID_Y + 24 - up * 30, P.sand, 6);
   }
 
   function drawPad(t) {
     // 親指ゾーン: 真上から(等角で)見た練習台。スティックの高さは影との距離
-    isoOval(PAD_X, PAD_Y + 190, PAD_R + 40, P.ink, 0.45);
+    isoOval(PAD_X, PAD_Y + 190, PAD_R - 40, P.ink, 0.3);
     game.draw.line(PAD_X - 120, PAD_Y + 80, PAD_X - 180, H - 10, P.plum, 10);
     game.draw.line(PAD_X + 120, PAD_Y + 80, PAD_X + 180, H - 10, P.plum, 10);
     game.draw.line(PAD_X, PAD_Y + 90, PAD_X, H - 10, P.plum, 10);
@@ -507,19 +511,21 @@ var STYLE = { bg: ['#1c1830', '#3a2c4a'], main: ['#c07a40', '#e8b070', '#5aa0c8'
     var beatGlow = tickPulse * 0.5;
     isoOval(PAD_X, PAD_Y, PAD_R * 0.2 + tickPulse * 30, P.gold, beatGlow);
     if (stopT > 0) isoOval(PAD_X, PAD_Y, PAD_R * (1 + (1 - stopT / STOP_T) * 0.15), '#ffffff', 0.4 * stopT / STOP_T);
-    drawStick(PAD_X - 110, PAD_Y - 10, 120, 1890, sticks.L);
-    drawStick(PAD_X + 110, PAD_Y - 10, 960, 1890, sticks.R);
+    drawStick(PAD_X - 120, PAD_Y - 10, 40, H + 60, sticks.L);
+    drawStick(PAD_X + 120, PAD_Y - 10, W - 40, H + 60, sticks.R);
   }
 
   function drawStick(gx, gy, hx, hy, lift) {
     var h = 20 + lift * 150;
     var tipY = gy - h;
     // 影(床=練習台の面)と先端の距離が高さ
-    isoOval(gx, gy, 30 - lift * 10, P.ink, 0.5);
-    game.draw.line(gx, gy, gx, tipY, P.ink, 2);
-    game.draw.line(hx, hy, gx, tipY, P.wood, 22);
-    game.draw.line(hx, hy, gx, tipY, P.sand, 12);
-    game.draw.circle(gx, tipY, 16, P.paper);
+    isoOval(gx, gy, 34 - lift * 12, P.ink, 0.55);
+    game.draw.line(gx, gy, gx, tipY, P.gold, 2);
+    game.draw.line(hx, hy, gx, tipY, P.ink, 34);
+    game.draw.line(hx, hy, gx, tipY, P.sand, 22);
+    game.draw.line(hx + (gx - hx) * 0.1, hy + (tipY - hy) * 0.1, gx, tipY, P.paper, 6);
+    game.draw.circle(gx, tipY, 20, P.ink);
+    game.draw.circle(gx, tipY, 14, P.paper);
   }
 
   function drawGapLabel() {
@@ -565,7 +571,6 @@ var STYLE = { bg: ['#1c1830', '#3a2c4a'], main: ['#c07a40', '#e8b070', '#5aa0c8'
     if (tickPulse > 0) tickPulse = Math.max(0, tickPulse - dt * 4);
     if (wedge && wedge.t > 0) wedge.t -= dt;
     if (popGap && popGap.t > 0) popGap.t -= dt;
-    if (flipT < 1) flipT += dt;
     sticks.L = Math.min(1, sticks.L + dt * 6);
     sticks.R = Math.min(1, sticks.R + dt * 6);
   }
