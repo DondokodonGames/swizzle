@@ -439,8 +439,8 @@
     game.draw.text(GAME_TITLE, W / 2 + 5, y + 5, { size: 92, color: P.B, bold: true, align: 'center', font: 'monospace' });
     game.draw.text(GAME_TITLE, W / 2, y, { size: 92, color: Math.floor(t * 3) % 2 === 0 ? P.Y : P.W, bold: true, align: 'center', font: 'monospace' });
     game.draw.text('HI-SCORE ' + game.best, W / 2, 180, { size: 38, color: P.C, bold: true, align: 'center', font: 'monospace' });
-    if (Math.floor(t * 1.8) % 2 === 0) txt('► 100円 投入 ◄', W / 2, H * 0.66, 46, P.Y);
-    else txt('TAP TO START', W / 2, H * 0.66, 44, P.W);
+    if (Math.floor(t * 1.8) % 2 === 0) txt('► 100円 投入 ◄', W / 2, H * 0.705, 46, P.Y);
+    else txt('TAP TO START', W / 2, H * 0.705, 44, P.W);
   }
 
   game.onUpdate(function (dt) {

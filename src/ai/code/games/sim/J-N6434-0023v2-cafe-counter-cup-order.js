@@ -132,7 +132,7 @@ var STYLE = { bg: ['#d8c8a0', '#a89878'], main: ['#7a5a40', '#c87860', '#6a8a7a'
   function cupX(c) {
     var cp = cups[c];
     var x = SLOT_X[cp.slot];
-    if (phase === 'swap' && (c === swapA || c === swapB)) {
+    if (phase === 'swap' && !meowed && (c === swapA || c === swapB)) {
       var f = Math.max(0, Math.min(1, (phT - 0.5) / 0.4));
       var other = c === swapA ? swapB : swapA;
       x = SLOT_X[cp.slot] + (SLOT_X[cups[other].slot] - SLOT_X[cp.slot]) * f;
@@ -141,7 +141,7 @@ var STYLE = { bg: ['#d8c8a0', '#a89878'], main: ['#7a5a40', '#c87860', '#6a8a7a'
     return x;
   }
   function cupLiftY(c) {
-    if (phase === 'swap' && (c === swapA || c === swapB)) {
+    if (phase === 'swap' && !meowed && (c === swapA || c === swapB)) {
       var f = Math.max(0, Math.min(1, (phT - 0.5) / 0.4));
       return -Math.sin(f * Math.PI) * (c === swapA ? 70 : -30);
     }
@@ -300,7 +300,7 @@ var STYLE = { bg: ['#d8c8a0', '#a89878'], main: ['#7a5a40', '#c87860', '#6a8a7a'
       var shake = ev && ev.c === i && ev.kind === 'shake' ? Math.sin(t * 50) * 10 : 0;
       var hop = mood[i] > 0 ? Math.abs(Math.sin(mood[i] * 10)) * 24 : 0;
       var slump = mood[i] < 0 ? 16 : 0;
-      var waiting = phase === 'answer' && idleT > IDLE_LIMIT - 0.7 && orderCust[inputIdx] === i;
+      var waiting = phase === 'answer' && idleT > IDLE_LIMIT - 0.7;
       game.draw.rect(x - 85, HEAD_Y + 70 + slump, 170, 220, BODY_COL[i]);
       game.draw.rect(x - 85, HEAD_Y + 70 + slump, 170, 14, '#000000', 0.12);
       game.draw.sprite(HEADS[i], HEAD_PAL[i], x + shake, HEAD_Y - hop + slump + Math.sin(t * 1.8 + i) * 3, 15, { anchor: 'center' });

@@ -28,7 +28,7 @@ var STYLE = { bg: ['#2a2238', '#4a3a52'], main: ['#c8b46a', '#8a9a48', '#e8d8a8'
   var FLY_T = 0.22;
   var WARN_T = 0.65;
   var BURST_T = [5.0, 4.4, 3.9, 3.5, 3.1, 2.9, 2.7, 2.6, 2.5, 2.4];
-  var WALL_Y = H * 0.225;
+  var WALL_Y = H * 0.12;
   var CORNER_Y = H * 0.3;
 
   // ── スプライト(座った人物) ─────────────────────────
@@ -57,7 +57,7 @@ var STYLE = { bg: ['#2a2238', '#4a3a52'], main: ['#c8b46a', '#8a9a48', '#e8d8a8'
     return {
       holder: 1, from: 1, to: 1, flyT: 0, f: 0.15, rate: 1 / BURST_T[0], bIdx: 0, holdT: 0, popT: 0, popSeat: -1,
       score: 0, passes: 0, perfects: 0, chain: 0, edge: 0, marks: [], clock: TIME_LIMIT, beepT: 0,
-      phase: 'ready', readyT: 0.8, stopT: 0, soakT: 0, partyT: 0, won: false, failPct: 0, milestone: false,
+      phase: 'ready', readyT: 0.8, stopT: 0, soakT: 0, partyT: 0, won: false, failSec: 0, milestone: false,
       squeeze: 0, react: [0, 0, 0, 0], flick: null
     };
   }
@@ -107,8 +107,7 @@ var STYLE = { bg: ['#2a2238', '#4a3a52'], main: ['#c8b46a', '#8a9a48', '#e8d8a8'
     if (seat === 0) {
       w.phase = 'stop';
       w.stopT = 0.45;
-      w.failPct = Math.max(1, Math.round(w.holdT * w.rate * 100 * 0 + 1));
-      w.failPct = Math.max(1, Math.min(99, Math.round(Math.min(w.holdT, WARN_T) / BURST_T[w.bIdx] * 100)));
+      w.failSec = Math.max(1, Math.ceil(w.clock));
       game.fx.flash('#ffffff', 0.14);
       game.audio.play('se_break', 0.5);
       return;
@@ -261,18 +260,19 @@ var STYLE = { bg: ['#2a2238', '#4a3a52'], main: ['#c8b46a', '#8a9a48', '#e8d8a8'
     // 床(畳の菱形グリッド)
     quad([[W / 2, CORNER_Y], [W + 600, CORNER_Y + 300 + 600 * 0.5], [W / 2, H * 0.76 + 200], [-600, CORNER_Y + 300 + 600 * 0.5]], TATAMI);
     game.draw.rect(0, H * 0.75, W, H * 0.25, INK);
+    var OFF = CORNER_Y - 430, FLOOR_END = H * 0.75;
     for (var k = 0; k < 16; k++) {
       var bb = 160 + k * 90;
-      var xs = Math.max(0, 700 - bb + (CORNER_Y - 430)), xe = Math.min(W, (H * 0.75 - bb) / 0.5);
-      if (xe > xs) game.draw.line(xs, 0.5 * xs + bb + (CORNER_Y - 430), xe, 0.5 * xe + bb + (CORNER_Y - 430), TATAMI_D, k % 2 ? 2 : 4);
+      var xs = Math.max(0, 700 - bb), xe = Math.min(W, (FLOOR_END - bb - OFF) / 0.5);
+      if (xe > xs) game.draw.line(xs, 0.5 * xs + bb + OFF, xe, 0.5 * xe + bb + OFF, TATAMI_D, k % 2 ? 2 : 4);
       var cc = 700 + k * 90;
-      var xs2 = Math.max(0, 2 * (cc - H * 0.75)), xe2 = Math.min(W, cc - 160);
-      if (xe2 > xs2) game.draw.line(xs2, -0.5 * xs2 + cc + (CORNER_Y - 430), xe2, -0.5 * xe2 + cc + (CORNER_Y - 430), TATAMI_D, k % 2 ? 2 : 4);
+      var xs2 = Math.max(0, 2 * (cc + OFF - FLOOR_END)), xe2 = Math.min(W, cc - 160);
+      if (xe2 > xs2) game.draw.line(xs2, -0.5 * xs2 + cc + OFF, xe2, -0.5 * xe2 + cc + OFF, TATAMI_D, k % 2 ? 2 : 4);
     }
     // 畳んだ布団の山(隅)
-    isoBox(W - 140, CORNER_Y + 330, 90, 40, '#f0e8d8', '#c8b8a8', '#a89888');
-    isoBox(W - 140, CORNER_Y + 290, 90, 40, '#a8d0f0', '#88a8c8', '#6888a8');
-    isoBox(W - 140, CORNER_Y + 250, 90, 40, '#f0b8c8', '#c898a8', '#a87888');
+    isoBox(W - 120, H * 0.66, 80, 36, '#f0e8d8', '#c8b8a8', '#a89888');
+    isoBox(W - 120, H * 0.66 - 36, 80, 36, '#a8d0f0', '#88a8c8', '#6888a8');
+    isoBox(W - 120, H * 0.66 - 72, 80, 36, '#f0b8c8', '#c898a8', '#a87888');
     // 輪の中央の送風機
     var bx = RING_X, by = RING_Y + 40;
     game.draw.sprite(['..xx..', '.xxxx.', 'xxxxxx', '.xxxx.', '..xx..'], { x: '#000000' }, bx, by + 30, 14, { anchor: 'center', alpha: 0.25 });
@@ -364,7 +364,7 @@ var STYLE = { bg: ['#2a2238', '#4a3a52'], main: ['#c8b46a', '#8a9a48', '#e8d8a8'
   }
 
   function drawHud() {
-    game.draw.rect(0, 0, W, WALL_Y, INK, 0.85);
+    game.draw.rect(0, 0, W, 222, INK, 0.85);
     label('SCORE ' + w.score, 40, 70, 46, GOLD, 'left');
     label(Math.ceil(w.clock) + ' / ' + TIME_LIMIT, W - 40, 70, 42, AQUA, 'right');
     var timeBar = clamp(w.clock / TIME_LIMIT, 0, 1);
@@ -436,7 +436,7 @@ var STYLE = { bg: ['#2a2238', '#4a3a52'], main: ['#c8b46a', '#8a9a48', '#e8d8a8'
       runDemo(dt);
       drawStage(w.phase === 'stop');
       game.draw.hand(demo.hx, demo.hy, { press: demo.press, scale: 14 });
-      game.draw.rect(0, 0, W, WALL_Y, INK, 0.75);
+      game.draw.rect(0, 0, W, 222, INK, 0.75);
       label(TITLE, W / 2, 95, 86, PINK);
       label('HI-SCORE ' + (game.best > 0 ? game.best : 0), W / 2, 180, 34, '#ffffff');
       if (Math.floor(game.time.elapsed * 2) % 2 === 0) label('► 100円 投入 ◄', W / 2, H * 0.965, 40, GOLD);
@@ -450,7 +450,7 @@ var STYLE = { bg: ['#2a2238', '#4a3a52'], main: ['#c8b46a', '#8a9a48', '#e8d8a8'
       label(w.won ? 'CLEAR' : 'GAME OVER', W / 2, H * 0.33, 88, w.won ? GOLD : RED);
       label('SCORE ' + w.score, W / 2, H * 0.4, 52, '#ffffff');
       label('PERFECT ' + w.perfects + '   ' + w.edge + '%', W / 2, H * 0.45, 36, AQUA);
-      if (!w.won) label('あと' + w.failPct + '%', W / 2, H * 0.51, 50, GOLD);
+      if (!w.won) label('あと' + w.failSec + '秒', W / 2, H * 0.51, 50, GOLD);
       else if (w.score > game.best) label('NEW RECORD', W / 2, H * 0.51, 50, GOLD);
       else label('BEST ' + game.best, W / 2, H * 0.51, 40, '#ffffff');
       if (Math.floor(game.time.elapsed * 2) % 2 === 0) label('TAP TO CONTINUE', W / 2, H * 0.965, 34, '#ffffff');

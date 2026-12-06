@@ -27,10 +27,10 @@ var STYLE = { bg: ['#000005', '#020a1a'], main: ['#5effc8', '#e8fff8', '#1f5a4c'
   var EXIT_X = 60;
   var TREADS = [
     { xl: 880, xr: 1200, y: Math.round(H * 0.22) },
-    { xl: 660, xr: 880, y: Math.round(H * 0.31) },
-    { xl: 440, xr: 660, y: Math.round(H * 0.405) },
-    { xl: 220, xr: 440, y: Math.round(H * 0.50) },
-    { xl: -400, xr: 220, y: Math.round(H * 0.595) }
+    { xl: 660, xr: 880, y: Math.round(H * 0.33) },
+    { xl: 440, xr: 660, y: Math.round(H * 0.44) },
+    { xl: 220, xr: 440, y: Math.round(H * 0.55) },
+    { xl: -400, xr: 220, y: Math.round(H * 0.66) }
   ];
   var HEAVY = { g: 3000, rest: 0.12 };
   var LIGHT = { g: 1500, rest: 0.6 };

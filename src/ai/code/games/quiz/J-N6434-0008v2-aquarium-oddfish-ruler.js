@@ -308,7 +308,7 @@
 
   function fishShapes(f, t) {
     var wag = Math.sin(t * 12 + f.ph) * 0.14;
-    var s = 30 * (0.82 + 0.22 * Math.sin(f.a));
+    var s = 36 * (0.82 + 0.22 * Math.sin(f.a));
     var tail = f.odd ? ODD_TAIL : NORM_TAIL;
     var tw = [];
     for (var i = 0; i < tail.length; i++) tw.push([tail[i][0], tail[i][1] + (i === 0 || i === tail.length - 1 ? 0 : wag)]);

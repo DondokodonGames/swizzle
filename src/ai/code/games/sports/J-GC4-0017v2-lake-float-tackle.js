@@ -24,7 +24,7 @@
   var TIME_LIMIT = 24;
   var NEEDED = 12;
   var LIVES = 2;
-  var FX = 540, FY = Math.round(H * 0.5), RX = 400, RY = 170;
+  var FX = 540, FY = Math.round(H * 0.5), RX = 380, RY = 165;
   var RIM = 0.72;
   var TILT_PX = 24;
   var HORIZON = Math.round(H * 0.25);
@@ -190,7 +190,7 @@
     var w = kidWorld(k);
     var pp = proj(w.x, w.y, k.phase === 'stand' || k.phase === 'charge');
     k.phase = 'off'; k.t = 0; k.kind = kind;
-    k.ox = w.x; k.oy = w.y; k.dx = DIR[dirIdx].x; k.dy = DIR[dirIdx].y;
+    k.ox = w.x; k.oy = w.y; k.dx = DIR[dirIdx].x * (DIR[dirIdx].x ? 0.4 : 1); k.dy = DIR[dirIdx].y;
     var nice = kind !== 'slam';
     game.feedback.good(pp.x, pp.y - 120, { text: nice ? 'NICE' : 'GOOD', color: nice ? C.yellow : C.good, count: 10 });
     if (isDemo) return;
@@ -284,7 +284,7 @@
     var w = playerWorld();
     hitStop = 0.45; hlKid = k; hlMe = true;
     playerOn = false; player.moving = false; buffered = null;
-    fallFx = { x: w.x, y: w.y, dx: DIR[dirIdx].x, dy: DIR[dirIdx].y, t: 0 };
+    fallFx = { x: w.x, y: w.y, dx: DIR[dirIdx].x * (DIR[dirIdx].x ? 0.55 : 1), dy: DIR[dirIdx].y, t: 0 };
     var pp = proj(w.x, w.y, true);
     game.feedback.bad(pp.x, pp.y - 140, { text: 'MISS', shake: 12 });
     respawnT = 1.4;

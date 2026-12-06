@@ -7,7 +7,7 @@
 // 世界観: 梅雨の大雨で床上まで水が上がってきた古本屋で、店主が水に浮いて流れてくる本の詰まった箱を崩さず積み上げ、その上に立って頭上の大事な一冊を濡らさず守り抜く
 // 残るもの: 正誤(CLEAR/GAME OVER) + 積んだ箱数・PERFECT数・水面との余裕のスコア
 // スタイル: HYPERCASUAL 3D
-var STYLE = { bg: ['#fbf7f0', '#efe6d8', '#e2d3bd'], main: ['#4fb0ff', '#d9a066', '#ffffff'], accent: ['#ff5a5f', '#ffc83d'] };
+var STYLE = { bg: ['#fbf7f0', '#efe6d8', '#e2d3bd'], main: ['#4fb0ff', '#e8904a', '#ffffff'], accent: ['#ff5a5f', '#ffc83d'] };
 
 (function(game) {
   var W = game.canvas.width;
@@ -16,7 +16,7 @@ var STYLE = { bg: ['#fbf7f0', '#efe6d8', '#e2d3bd'], main: ['#4fb0ff', '#d9a066'
   // HYPERCASUAL 3D: 淡い背景に単色の丸い塊、真下に柔らかい影。つまめる範囲は見た目どおり
   var P = {
     wall: STYLE.bg[0], wall2: STYLE.bg[1], wood: STYLE.bg[2], woodD: '#c9ad86', water: STYLE.main[0], waterL: '#a8dcff', waterD: '#2f86d6',
-    box: STYLE.main[1], boxL: '#ecc08a', boxD: '#b07a42', tape: '#f3e2b8', white: STYLE.main[2], red: STYLE.accent[0], gold: STYLE.accent[1],
+    box: STYLE.main[1], boxL: '#f8b87a', boxD: '#b0602a', tape: '#f3e2b8', white: STYLE.main[2], red: STYLE.accent[0], gold: STYLE.accent[1],
     ink: '#3a3442', shadow: '#5a4a3a', rain: '#9fb4c8'
   };
 
@@ -66,7 +66,7 @@ var STYLE = { bg: ['#fbf7f0', '#efe6d8', '#e2d3bd'], main: ['#4fb0ff', '#d9a066'
 
   function resetShop(isDemo) {
     f.t = 0; f.demo = !!isDemo;
-    f.waterY = FLOOR_Y - 20; f.camY = 0;
+    f.waterY = FLOOR_Y - 10; f.camY = 0; f.fast = false;
     f.stack = [{ w: BASE.w, h: BASE.h, off: 0 }];
     f.boxes = []; f.held = null; f.drop = null; f.gx = 0; f.gy = 0;
     f.spawnT = 0.2; f.kindN = 0;
@@ -81,7 +81,7 @@ var STYLE = { bg: ['#fbf7f0', '#efe6d8', '#e2d3bd'], main: ['#4fb0ff', '#d9a066'
   function waveAt(x) { return f.wave.amp * Math.exp(-Math.pow((x - f.wave.x) / 130, 2)); }
   function surfAt(x) { return f.waterY - waveAt(x) + Math.sin(x * 0.012 + f.t * 2.4) * 6; }
   function margin() { return surfAt(STACK_X) - topInfo().y; }
-  function riseRate() { return f.demo ? 44 : 26 + f.t * 1.6; }
+  function riseRate() { return f.demo ? (f.fast ? 90 : 40) : 30 + f.t * 2.2; }
 
   function comLean() {
     var m = 0, s = 0;
@@ -91,7 +91,8 @@ var STYLE = { bg: ['#fbf7f0', '#efe6d8', '#e2d3bd'], main: ['#4fb0ff', '#d9a066'
 
   function spawnBox(kind, x) {
     var k = KINDS[kind];
-    f.boxes.push({ w: k.w, h: k.h, x: x === undefined ? W + k.w / 2 + 10 : x, y: 0, vx: -(105 + f.t * 4), bob: game.random(0, 6), state: 'float', vy: 0 });
+    var bx = x === undefined ? W + k.w / 2 + 10 : x;
+    f.boxes.push({ w: k.w, h: k.h, x: bx, y: surfAt(bx) - k.h * 0.2, vx: -(105 + f.t * 4), bob: game.random(0, 6), state: 'float', vy: 0 });
   }
 
   function stepSpawner(dt) {
@@ -163,12 +164,11 @@ var STYLE = { bg: ['#fbf7f0', '#efe6d8', '#e2d3bd'], main: ['#4fb0ff', '#d9a066'
     var tp = topInfo();
     if (Math.abs(b.x - tp.x) < (tp.w + b.w) / 2 && b.y + b.h / 2 <= tp.y + 6) {
       b.state = 'drop'; b.vy = 0; f.drop = b;
-      if (live) game.audio.play('se_tap', 0.4);
-    } else {
-      b.state = 'float';
-      f.ripples.push({ x: b.x, t: 0 });
-      if (live) game.audio.tone('G3', 0.08, { wave: 'sine', volume: 0.08, slide: -120 });
+      return 'drop';
     }
+    b.state = 'float';
+    f.ripples.push({ x: b.x, t: 0 });
+    return 'water';
   }
 
   function stepDrop(dt, live) {
@@ -297,6 +297,7 @@ var STYLE = { bg: ['#fbf7f0', '#efe6d8', '#e2d3bd'], main: ['#4fb0ff', '#d9a066'
 
   function initGame() {
     resetShop(false);
+    spawnBox(0, 800);
     phase = 'ready'; ready = 0.8; hitStop = 0; outro = 0; ok = false; why = ''; score = 0;
     fiveShown = false; dripT = 0; bestAtStart = game.best || 0;
   }
@@ -326,17 +327,25 @@ var STYLE = { bg: ['#fbf7f0', '#efe6d8', '#e2d3bd'], main: ['#4fb0ff', '#d9a066'
     if (state !== S.PLAYING || !f.held) return;
     f.hx = x; f.hy = y;
     dragTo(x, y);
+    // 山の真上に重なった瞬間だけ小さく鳴らす(位置合わせの手ごたえ)
+    var aligned = Math.abs(f.held.x - topInfo().x) <= 14;
+    if (aligned && !f.aligned) game.audio.tone('E6', 0.04, { wave: 'sine', volume: 0.06 });
+    f.aligned = aligned;
   });
   game.onRelease(function(x, y) {
     if (state !== S.PLAYING || !f.held) return;
     if (phase !== 'play') { f.held.state = 'float'; f.held = null; return; }
-    releaseHeld(true);
+    var res = releaseHeld(true);
+    if (res === 'drop') game.audio.play('se_tap', 0.4);
+    else game.audio.tone('G3', 0.08, { wave: 'sine', volume: 0.08, slide: -120 });
+    f.aligned = false;
   });
 
   // ── ATTRACT demo: 実ロジックで箱を2つ運んで積み(真上=PERFECT / ずらし=GOOD)、手を止めると水が足元に届いて本がぬれる ──
   var demo = { t: 0, step: 0, hx: W * 0.7, hy: H * 0.8, press: false, wait: 0, end: 0, cycT: 0 };
   function setupDemo() {
     resetShop(true);
+    f.waterY = FLOOR_Y + 60;
     spawnBox(1, 760); spawnBox(0, 1020);
     f.boxes[0].vx = -60; f.boxes[1].vx = -60;
     demo.step = 0; demo.wait = 0.5; demo.end = 0; demo.cycT = 0; demo.press = false;
@@ -370,6 +379,7 @@ var STYLE = { bg: ['#fbf7f0', '#efe6d8', '#e2d3bd'], main: ['#4fb0ff', '#d9a066'
         releaseHeld(false); demo.press = false; demo.step++; demo.wait = 0.45;
       }
     } else {
+      f.fast = true;
       demo.hx += (W * 0.72 - demo.hx) * Math.min(1, dt * 3); demo.hy += (H * 0.62 - demo.hy) * Math.min(1, dt * 3);
     }
   }
@@ -393,8 +403,8 @@ var STYLE = { bg: ['#fbf7f0', '#efe6d8', '#e2d3bd'], main: ['#4fb0ff', '#d9a066'
         var bh = 120 + ((s * 37 + r * 11) % 60);
         var bw = 34 + ((s + r) % 3) * 4;
         var col = SPINE[(s * 3 + r * 5) % SPINE.length];
-        game.draw.rect(bx, yy + shelfH - 40 - bh, bw, bh, col, 0.55);
-        game.draw.rect(bx + 6, yy + shelfH - 40 - bh + 14, bw - 12, 6, P.white, 0.35);
+        game.draw.rect(bx, yy + shelfH - 40 - bh, bw, bh, col, 0.32);
+        game.draw.rect(bx + 6, yy + shelfH - 40 - bh + 14, bw - 12, 6, P.white, 0.3);
       }
     }
     // 雨の窓(固定。トラックのライトが予告)
@@ -433,16 +443,16 @@ var STYLE = { bg: ['#fbf7f0', '#efe6d8', '#e2d3bd'], main: ['#4fb0ff', '#d9a066'
     // 店主と本
     var tp = topInfo();
     var hopK = f.hop > 0 ? Math.sin((f.hop / 0.28) * Math.PI) : 0;
-    var kx = tp.x + sway, ky = sy(tp.y) - 70 - hopK * 50;
+    var kx = tp.x + sway, ky = sy(tp.y) - 84 - hopK * 50;
     game.draw.rect(kx - 50, sy(tp.y) - 8, 100, 10, P.shadow, 0.18);
     var m = margin();
     var worried = m < 90;
     var spr = f.hop > 0 ? KEEPER_HOP : KEEPER[worried ? Math.floor(t * 8) % 2 : Math.floor(t * 2) % 2];
-    game.draw.sprite(spr, KEEPER_PAL, kx, ky, 10, { anchor: 'center' });
+    game.draw.sprite(spr, KEEPER_PAL, kx, ky, 12, { anchor: 'center' });
     var hl = f.focusBook && phase === 'stop' && Math.floor(t * 14) % 2 === 0;
-    var bookY = ky - 100 - (worried ? 14 + Math.sin(t * 20) * 4 : 0);
+    var bookY = ky - 118 - (worried ? 14 + Math.sin(t * 20) * 4 : 0);
     if (hl) game.draw.circle(kx, bookY, 90, P.white, 0.6);
-    game.draw.sprite(BOOK, hl ? BOOK_HL : (f.wet ? BOOK_WET : BOOK_PAL), kx, bookY, hl ? 12 : 9, { anchor: 'center' });
+    game.draw.sprite(BOOK, hl ? BOOK_HL : (f.wet ? BOOK_WET : BOOK_PAL), kx, bookY, hl ? 13 : 10, { anchor: 'center' });
     if (!f.wet && !ok) game.draw.circle(kx, bookY, 70, P.gold, 0.12 + 0.06 * Math.sin(t * 4));
     // 足元の危険(水が近い): 赤い点滅と「!」
     if (worried && !f.wet && Math.floor(t * 8) % 2 === 0) {
@@ -499,8 +509,8 @@ var STYLE = { bg: ['#fbf7f0', '#efe6d8', '#e2d3bd'], main: ['#4fb0ff', '#d9a066'
   function drawHud() {
     game.draw.rect(0, 0, W, 226, P.white, 0.92);
     game.draw.rect(0, 222, W, 4, P.wood);
-    var left = Math.max(0, TIME_LIMIT - f.t);
-    label(String(Math.ceil(left)), 70, 80, 60, P.ink, 'left');
+    var timeLeft = Math.max(0, TIME_LIMIT - f.t);
+    label(String(Math.ceil(timeLeft)), 70, 80, 60, P.ink, 'left');
     label('x' + f.placed, W / 2, 80, 64, P.box);
     var m = Math.max(0, Math.round(margin()));
     game.draw.rect(W - 300, 56, 240, 44, P.wall2);
@@ -508,8 +518,8 @@ var STYLE = { bg: ['#fbf7f0', '#efe6d8', '#e2d3bd'], main: ['#4fb0ff', '#d9a066'
     game.draw.circle(W - 330, 78, 18, P.water);
     // 雨雲ゲージ(残り時間)
     game.draw.rect(60, 170, W - 120, 22, P.wall2);
-    game.draw.rect(60, 170, (W - 120) * (left / TIME_LIMIT), 22, left < 5 ? P.red : P.rain);
-    game.draw.circle(60 + (W - 120) * (left / TIME_LIMIT), 181, 26, P.rain);
+    game.draw.rect(60, 170, (W - 120) * (timeLeft / TIME_LIMIT), 22, timeLeft < 5 ? P.red : P.rain);
+    game.draw.circle(60 + (W - 120) * (timeLeft / TIME_LIMIT), 181, 26, P.rain);
   }
 
   function drawScene() {

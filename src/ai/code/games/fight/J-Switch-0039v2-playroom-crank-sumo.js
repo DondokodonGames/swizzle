@@ -24,7 +24,7 @@
   var NEEDED = 3;
   var LIVES = 2;
   var DX0 = 110, DX1 = 970, DY0 = Math.round(H * 0.229), DY1 = Math.round(H * 0.599);
-  var R = 48;
+  var R = 52;
   var V0 = 120, VK = 50, DRAIN = 1.6;
   var MAX_PIPS = 6, PIP_ANG = Math.PI;
   var PLANT = 0.5;
@@ -546,25 +546,25 @@
     var walking = d.walking;
     var f = walking ? Math.floor(t * 12) % 2 : 0;
     var hop = walking ? -Math.abs(Math.sin(t * 24)) * 6 : Math.sin(t * 2.4 + (isMe ? 0 : 1.7)) * 2;
-    var px = Math.round(8 * P.s);
+    var px = Math.round(10 * P.s);
     var flip = Math.cos(d.h) < 0;
     var tumble = d.fall ? Math.floor(d.fall.t * 8) % 2 === 1 : false;
     var squish = d.bump > 0 ? 6 : 0;
     // 接地影(柔らかく)
     if (!d.fall) {
-      game.draw.circle(P.x, P.y + 6, 46, '#000000', 0.16);
-      game.draw.circle(P.x, P.y + 6, 30, '#000000', 0.14);
+      game.draw.circle(P.x, P.y + 6, 56, '#000000', 0.16);
+      game.draw.circle(P.x, P.y + 6, 36, '#000000', 0.14);
     }
     var bx = P.x + (d.bump > 0 ? Math.sin(t * 60) * 4 : 0);
-    game.draw.sprite(spr[f], pal, bx, P.y - 44 + hop + squish, px, { anchor: 'center', flipX: flip, flipY: tumble, alpha: P.a });
+    game.draw.sprite(spr[f], pal, bx, P.y - 5.5 * px + hop + squish, px, { anchor: 'center', flipX: flip, flipY: tumble, alpha: P.a });
     if (hl === d && hitStop > 0) {
       var wp = {};
       for (var key in pal) wp[key] = '#ffffff';
-      game.draw.sprite(spr[f], wp, bx, P.y - 44, Math.round(px * 1.3), { anchor: 'center', flipX: flip, alpha: 0.75 });
+      game.draw.sprite(spr[f], wp, bx, P.y - 5.5 * px, Math.round(px * 1.3), { anchor: 'center', flipX: flip, alpha: 0.75 });
     }
     if (d.fall) return;
     // 背中のぜんまい(回る)
-    var kx = P.x + (flip ? 40 : -40), ky = P.y - 70 + hop;
+    var kx = P.x + (flip ? 50 : -50), ky = P.y - 88 + hop;
     var ka = d.keyA;
     game.draw.line(kx - Math.cos(ka) * 22, ky - Math.sin(ka) * 6, kx + Math.cos(ka) * 22, ky + Math.sin(ka) * 6, C.brass, 8);
     game.draw.circle(kx + Math.cos(ka) * 22, ky + Math.sin(ka) * 6, 9, C.brass, 1);
@@ -572,7 +572,7 @@
     // 巻きの残り(頭の上の粒)
     var n = d.walking ? Math.ceil(d.w) : d.pips;
     for (var i = 0; i < n; i++) {
-      game.draw.circle(P.x - (n - 1) * 11 + i * 22, P.y - 118 + hop, 8, isMe ? C.warm : C.sand, 1);
+      game.draw.circle(P.x - (n - 1) * 12 + i * 24, P.y - 145 + hop, 9, isMe ? C.warm : C.sand, 1);
     }
     // 向きの矢印(足もと)
     var ax = P.x + Math.cos(d.h) * 62, ay = P.y + 4 + Math.sin(d.h) * 30;
