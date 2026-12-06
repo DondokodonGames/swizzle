@@ -560,7 +560,7 @@
       ready -= dt;
       if (ready <= 0) { phase = 'play'; game.audio.play('se_tap', 0.5); }
     } else if (phase === 'play') {
-      if (hitStop <= 0) timeLeft -= dt;
+      timeLeft -= dt;
       stepTurn(dt);
       if (phase === 'play' && timeLeft <= 0) { timeLeft = 0; finish(kidsDown > myDown, true); }
     } else if (phase === 'stop') {
