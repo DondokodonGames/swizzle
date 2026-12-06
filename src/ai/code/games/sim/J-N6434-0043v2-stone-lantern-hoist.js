@@ -69,7 +69,7 @@ var STYLE = { bg: ['#2a2350', '#e8875a', '#5e5e6a'], main: ['#c4c0b4', '#7a766c'
     y.done = [];                // 展示済みの灯籠(部品列)
     y.cur = null;               // 吊っている/落ちている部品 {k,w,h,x,bot,state,t,vy,gapAtRelease}
     y.tx = 150; y.tdir = 1;     // トロリー位置と向き
-    y.speed = 360;
+    y.speed = 340;
     y.placed = 0; y.perfects = 0; y.misses = 0; y.pts = 0;
     y.away = null;              // 完成品を展示列へ運ぶ演出 {parts, t, slot}
     y.camZ = 0; y.lever = 0; y.nod = 0; y.shake = 0; y.junk = null; y.lit = 0;
@@ -144,7 +144,7 @@ var STYLE = { bg: ['#2a2350', '#e8875a', '#5e5e6a'], main: ['#c4c0b4', '#7a766c'
   function land(live) {
     var c = y.cur;
     var dx = c.x - topX();
-    var tol = Math.max(22, Math.min(c.w, topW()) * 0.35);
+    var tol = Math.max(30, Math.min(c.w, topW()) * 0.35);
     if (c.gap > HARD) { judgeMiss('crack', live); return; }
     if (Math.abs(dx) > tol) { judgeMiss('off', live); return; }
     var aligned = Math.abs(dx) <= 12, soft = c.gap <= SOFT;
@@ -155,7 +155,7 @@ var STYLE = { bg: ['#2a2350', '#e8875a', '#5e5e6a'], main: ['#c4c0b4', '#7a766c'
     var gain = perfect ? 150 : (soft || aligned ? 110 : 80);
     y.pts += gain;
     y.cur = null;
-    y.speed += 32;
+    y.speed += 22;
     var px = topX(), py = stackTop();
     if (live) {
       game.feedback.good(px, py - 70, { text: perfect ? 'PERFECT' : 'GOOD', color: perfect ? Q.glow : Q.stone, count: perfect ? 16 : 8 });

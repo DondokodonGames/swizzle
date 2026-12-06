@@ -543,7 +543,8 @@ var STYLE = { bg: ['#2b1b4a', '#4a2c6e'], main: ['#ff8c1a', '#7b3fbf', '#ffd9b8'
       if (g.pressing) { g.pressing = false; g.tracing = false; }
     } else if ((cyc >= 0.5 && cyc < 0.95) || cyc >= 1.6) {
       var speed = cyc < 0.95 ? 380 : 90;
-      if (!g.pressing && g.hitStop <= 0 && !g.hit && demo.phase < 2) {
+      var due = (demo.phase === 0 && cyc < 0.95) || (demo.phase === 1 && cyc >= 1.6);
+      if (!g.pressing && g.hitStop <= 0 && !g.hit && due) {
         var r2 = resumeScreen();
         demo.gx = r2[0]; demo.gy = r2[1]; demo.s = g.prog;
         pressAt(demo.gx, demo.gy);

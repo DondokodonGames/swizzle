@@ -163,7 +163,7 @@
     beep('G4', 0.08, { wave: 'triangle', volume: 0.05 });
   }
 
-  function kidPos(kid) { return kid === 'A' ? { x: kidShieldX(shClock), y: FAR_Y - 40 } : { x: 975, y: FAR_Y - 60 }; }
+  function kidPos(kid) { return kid === 'A' ? { x: kidShieldX(shClock) + 128, y: FAR_Y - 30 } : { x: 105, y: FAR_Y - 60 }; }
 
   function launchQueue(dt) {
     for (var i = 0; i < queue.length; i++) {
@@ -420,8 +420,9 @@
     for (var i = 0; i < 3; i++) drawTarget(LX[i], FAR_Y, 120, 150, farUp[i], false, t);
     // 帽子の子(盾持ち)とバンダナの子
     var bob = Math.sin(t * 6) * 4;
-    voxPerson(975, FAR_Y - 60 + bob, 52, gazeKid === 'B' && throwing ? -1 : 0, 'B', throwing && sub === 'defWind' && gazeKid === 'B');
-    voxPerson(sx, FAR_Y - 40 - bob, 54, 0, 'A', throwing && sub === 'defWind' && gazeKid === 'A');
+    voxPerson(105, FAR_Y - 60 + bob, 52, gazeKid === 'B' && throwing ? 1 : 0, 'B', throwing && sub === 'defWind' && gazeKid === 'B');
+    voxPerson(sx + 128, FAR_Y - 30 - bob, 54, -1, 'A', throwing && sub === 'defWind' && gazeKid === 'A');
+    cube(sx + 70, FAR_Y - 140, 30, 14, 10, C.skin, C.skin, C.skinS);
     cube(sx - 100, FAR_Y - 175, 200, 90, 20, C.woodT, C.woodF, C.woodS);
     game.draw.rect(sx - 100, FAR_Y - 140, 200, 6, C.woodS);
     // 目線(予告): 投げる子から見ている列へ
