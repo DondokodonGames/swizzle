@@ -73,7 +73,7 @@ var STYLE = { bg: ['#2a2350', '#e8875a', '#5e5e6a'], main: ['#c4c0b4', '#7a766c'
     y.placed = 0; y.perfects = 0; y.misses = 0; y.pts = 0;
     y.away = null;              // 完成品を展示列へ運ぶ演出 {parts, t, slot}
     y.camZ = 0; y.lever = 0; y.nod = 0; y.shake = 0; y.junk = null; y.lit = 0;
-    y.startSide = 0;
+    y.startSide = 0; y.respawn = 0;
     nextPart();
   }
 
@@ -274,7 +274,7 @@ var STYLE = { bg: ['#2a2350', '#e8875a', '#5e5e6a'], main: ['#c4c0b4', '#7a766c'
   });
 
   // ── ATTRACT demo: 実ロジックで遊ぶ。偶数周=真上で止めてそっと載せ、火袋と笠で一基完成 / 奇数周=高い所で離して竿を割る ──
-  var demo = { t: 0, n: 0, kind: 0, hx: W / 2, hy: PAD_Y, press: false, end: 0, cycT: 0 };
+  var demo = { t: 0, n: 0, kind: 0, hx: W / 2, hy: PAD_Y, press: false, end: 0, cycT: 0, prevDx: 0 };
   function setupDemo(kind) {
     resetYard();
     demo.kind = kind; demo.end = 0; demo.cycT = 0; demo.press = false;
@@ -290,12 +290,15 @@ var STYLE = { bg: ['#2a2350', '#e8875a', '#5e5e6a'], main: ['#c4c0b4', '#7a766c'
     if (demo.t <= dt || over) { if (demo.t > dt) demo.n++; setupDemo(demo.n % 2); }
     stepYard(dt, false);
     var c = y.cur;
-    if (y.junk || y.away) demo.end += dt;
-    if (!c) { demo.press = false; return; }
-    if (c.state === 'travel' && Math.abs(c.x - topX()) < 8) { brake(false); demo.press = true; }
+    if (y.junk || y.away || y.done.length) demo.end += dt;
+    if (!c) { demo.press = false; demo.prevDx = 0; return; }
+    var dxNow = c.x - topX();
+    var crossed = c.state === 'travel' && demo.prevDx !== 0 && (dxNow > 0) !== (demo.prevDx > 0);
+    demo.prevDx = c.state === 'travel' ? dxNow : 0;
+    if (c.state === 'travel' && (Math.abs(dxNow) < 8 || crossed)) { brake(false); demo.press = true; }
     if (c.state === 'lower') {
       var g = gapNow();
-      var early = demo.kind === 1 && g < 330;
+      var early = demo.kind === 1 && g < 250;
       if (g < 22 || early) { letGo(false); demo.press = false; }
     }
     demo.hx += (W / 2 - demo.hx) * Math.min(1, dt * 4);
