@@ -332,7 +332,7 @@ var STYLE = { bg: ['#2b1b4a', '#4a2c6e'], main: ['#ff8c1a', '#7b3fbf', '#ffd9b8'
     game.draw.circle(cx, cy, HEAD_R, SKIN);
     game.draw.circle(cx - 110, cy - 150, 70, '#ffffff', 0.18);
     // 前髪
-    for (var h = -4; h <= 4; h++) game.draw.circle(cx + h * 62, cy - 262 + Math.abs(h) * 14, 66, '#5a3825');
+    for (var h = -4; h <= 4; h++) game.draw.circle(cx + h * 62, cy - 292 + Math.abs(h) * 16, 60, '#5a3825');
     game.draw.circle(cx - 80, cy - 300, 20, '#8a5a3a');
     // 魔女の帽子
     game.draw.sprite(HAT, HAT_PAL, cx, cy - 400 + Math.sin(t * 2) * 4, 18, { anchor: 'center' });
@@ -428,7 +428,7 @@ var STYLE = { bg: ['#2b1b4a', '#4a2c6e'], main: ['#ff8c1a', '#7b3fbf', '#ffd9b8'
 
   function drawCard() {
     var t = game.time.elapsed;
-    var cx = 165, cy = 395;
+    var cx = 165, cy = Math.round(H * 0.205);
     game.draw.rect(28, 262, 274, 266, OUT);
     game.draw.rect(36, 270, 258, 250, '#fff3d6');
     game.draw.rect(36, 270, 258, 14, '#ffffff');
