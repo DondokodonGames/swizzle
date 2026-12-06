@@ -23,12 +23,12 @@
   var TIME_LIMIT = 24;
   var NEEDED = 3;
   var LIVES = 2;
-  var DX0 = 110, DX1 = 970, DY0 = 440, DY1 = 1150;
+  var DX0 = 110, DX1 = 970, DY0 = Math.round(H * 0.229), DY1 = Math.round(H * 0.599);
   var R = 48;
   var V0 = 120, VK = 50, DRAIN = 1.6;
   var MAX_PIPS = 6, PIP_ANG = Math.PI;
-  var PLANT = 0.6;
-  var CRX = 540, CRY = 1665, CRR = 165;
+  var PLANT = 0.5;
+  var CRX = 540, CRY = Math.round(H * 0.867), CRR = 165;
   var ME0 = { mx: 540, my: 960, fx: 540, fy: 640 };
 
   var S = { ATTRACT: 0, PLAYING: 1, RESULT: 2 };
@@ -65,8 +65,8 @@
   };
   // 子どもの性格: 0=慎重(ゆっくり巻いて真っすぐ、端の手前で止まる) 1=突進(速く満タンまで巻いて突っ込む) 2=回り込み(横へ回ってから押す)
   var KIDS = [
-    { hair: '#3b2f28', shirt: '#a7707a', rest: 0.8, windRate: 0.34, aimT: 0.75, plan: 'straight', careful: true, turn: 2.2 },
-    { hair: '#26262a', shirt: '#6b80a0', rest: 0.4, windRate: 0.18, aimT: 0.6, plan: 'rush', careful: false, turn: 3.0 },
+    { hair: '#3b2f28', shirt: '#a7707a', rest: 1.0, windRate: 0.34, aimT: 0.75, plan: 'straight', careful: true, turn: 2.2 },
+    { hair: '#26262a', shirt: '#6b80a0', rest: 0.5, windRate: 0.2, aimT: 0.6, plan: 'rush', careful: false, turn: 3.0 },
     { hair: '#5a4630', shirt: '#7f9a6a', rest: 0.45, windRate: 0.24, aimT: 0.62, plan: 'flank', careful: true, turn: 2.6 }
   ];
   function kidPal(i) { return { h: KIDS[i].hair, f: '#d6b592', k: '#2a221d', m: '#a8605a', c: KIDS[i].shirt }; }
@@ -130,9 +130,10 @@
     var p = Math.min(MAX_PIPS, Math.floor(crank.peak / PIP_ANG));
     if (p > me.pips) {
       me.pips = p; pipFlash = 0.15;
-      game.audio.tone(300 + p * 70, 0.05, { wave: 'square', volume: 0.06 });
       if (p === MAX_PIPS) game.audio.play('se_powerup', 0.3);
+      return true;
     }
+    return false;
   }
 
   function crankRelease() {
@@ -162,7 +163,7 @@
   function drive(d, nx, ny) {
     if (d.fall) return 0;
     var c = Math.cos(d.h) * nx + Math.sin(d.h) * ny;
-    if (d.walking) return Math.max(0, c) * (0.5 + d.w);
+    if (d.walking) return Math.max(0, c) * (0.8 + d.w);
     return PLANT * (0.4 + 0.6 * Math.max(0, c));
   }
 
@@ -211,7 +212,7 @@
   }
 
   function winBout(isDemo) {
-    after = 1.1; afterKind = 'win';
+    after = 0.95; afterKind = 'win';
     me.walking = false; me.w = 0; crank.on = false;
     sulk = 1.1;
     var fx = clamp(foe.fall.x0, DX0, DX1), fy = clamp(foe.fall.y0, DY0, DY1) - 90;
@@ -231,7 +232,7 @@
   }
 
   function loseBout(isDemo) {
-    after = 1.1; afterKind = 'lose';
+    after = 0.95; afterKind = 'lose';
     hitStop = 0.45; hl = me;
     foe.walking = false; foe.w = 0; foe.pips = 0; foe.ai.phase = 'rest'; foe.ai.t = 0;
     crank.on = false; me.pips = 0;
@@ -353,6 +354,7 @@
       if (after <= 0 && !isDemo) nextBout();
       return;
     }
+    if (me.fall || foe.fall) return;
     boutT += dt;
     stepAI(dt);
     stepDoll(me, dt); stepDoll(foe, dt);
@@ -697,7 +699,8 @@
       if (c < a0) ghostAt(endA - sweep);
       else if (c < a1) {
         ghostAt(endA - sweep * (1 - (c - a0) / (a1 - a0)));
-        if (!crank.on) crankPress(demo.gx, demo.gy); else crankMove(demo.gx, demo.gy);
+        if (!crank.on) crankPress(demo.gx, demo.gy);
+        else if (crankMove(demo.gx, demo.gy)) game.audio.tone(300 + me.pips * 70, 0.05, { wave: 'square', volume: 0.05 });
         demo.press = crank.on;
       } else if (crank.on) {
         ghostAt(endA);
@@ -736,7 +739,8 @@
     }
   });
   game.onMove(function(x, y) {
-    if (state === S.PLAYING) crankMove(x, y);
+    if (state !== S.PLAYING) return;
+    if (crankMove(x, y)) game.audio.tone(300 + me.pips * 70, 0.05, { wave: 'square', volume: 0.06 });
   });
   game.onRelease(function(x, y) {
     if (state !== S.PLAYING) return;

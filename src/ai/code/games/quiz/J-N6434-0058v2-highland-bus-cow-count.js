@@ -464,9 +464,10 @@ var STYLE = { bg: ['#6fb3e8', '#d8eefc'], main: ['#74ad45', '#8a5a2e', '#f4efe2'
     var x0 = 210, x1 = 560, x2 = 900, ly = 92;
     game.draw.rect(x0, ly - 5, x2 - x0, 10, C.frame);
     var prog;
-    if (phase === 'drive') prog = (leg === 0 ? x0 : x1) + (x1 - x0) * Math.min(1, dist / plan.D);
-    else if (phase === 'tunnel') prog = x1 + (tunSwap ? 0 : 0);
-    else prog = leg === 0 ? x1 : x2;
+    var fromX = leg === 0 ? x0 : x1, toX = leg === 0 ? x1 : x2;
+    if (phase === 'drive') prog = fromX + (toX - fromX) * Math.min(1, dist / plan.D);
+    else if (phase === 'tunnel') prog = x1;
+    else prog = toX;
     game.draw.rect(x0, ly - 5, prog - x0, 10, C.gold);
     game.draw.circle(x0, ly, 16, C.white);
     game.draw.circle(x1, ly, 18, answered >= 1 ? C.gold : C.white);
@@ -558,7 +559,7 @@ var STYLE = { bg: ['#6fb3e8', '#d8eefc'], main: ['#74ad45', '#8a5a2e', '#f4efe2'
     } else if (!finished) {
       timeLeft -= dt;
       stepPlay(dt, true);
-      if (!finished && timeLeft <= 0) { timeLeft = 0; pick = -1; phase = 'wrong'; finished = true; ok = false; hitStop = 0.45; }
+      if (!finished && timeLeft <= 0) { timeLeft = 0; pick = -1; phase = phase === 'quiz' ? 'wrong' : 'timeup'; finished = true; ok = false; hitStop = 0.45; }
     }
 
     drawScene(t);

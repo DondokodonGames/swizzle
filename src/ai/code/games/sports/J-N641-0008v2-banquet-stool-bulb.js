@@ -25,7 +25,7 @@ var STYLE = { bg: ['#140e10', '#2a1c1e', '#4a3428'], main: ['#c89850', '#8a2a2a'
   var NEEDED = 8;
   var LIVES = 3;
   var LANES = 5, LANE_W = 180;
-  var FLOOR_Y = 1440, DOLLY_H = 40, BASE_TOP = FLOOR_Y - DOLLY_H;
+  var FLOOR_Y = H * 0.75, DOLLY_H = 40, BASE_TOP = FLOOR_Y - DOLLY_H;
   var ST_H = 90, ST_W = 150;
   var CAT_Y = 400;
   var BULB_LANE = 3;
@@ -230,7 +230,7 @@ var STYLE = { bg: ['#140e10', '#2a1c1e', '#4a3428'], main: ['#c89850', '#8a2a2a'
       if (!halfShown && n >= NEEDED / 2) {
         halfShown = true;
         game.audio.play('se_milestone', 0.5);
-        game.fx.popup(n + ' / ' + NEEDED, W / 2, 330, { color: C.warm, size: 72 });
+        game.fx.popup(n + ' / ' + NEEDED, W / 2, H * 0.17, { color: C.warm, size: 72 });
       }
     }
     if (n >= NEEDED) {
@@ -351,13 +351,14 @@ var STYLE = { bg: ['#140e10', '#2a1c1e', '#4a3428'], main: ['#c89850', '#8a2a2a'
   });
 
   // ── ATTRACT demo: 実ロジックで遊ぶ。偶数周=早めに動いて受け、8脚目で照明の下へ運んで登る / 奇数周=動くのが遅れて取りこぼす ──
-  var demo = { t: 0, kind: 0, gx: W / 2, gy: PAD_Y, press: 0, cool: 0, after: 0 };
+  var demo = { t: 0, kind: 0, gx: W / 2, gy: PAD_Y, press: 0, cool: 0, after: 0, cycT: 0, n: 0 };
   function setupDemo(kind) {
     resetWorld();
-    demo.kind = kind; demo.cool = 0.4; demo.after = 0;
+    w.scriptOnly = true;
+    demo.kind = kind; demo.cool = 0.4; demo.after = 0; demo.cycT = 0;
     if (kind === 0) {
       w.stack = [0, 0, 6, -4, 0, 3]; w.lane = 1; w.dx = laneX(1);
-      w.script = [2, 0];
+      w.script = [2, 4];
     } else {
       w.stack = [0, 4]; w.lane = 2; w.dx = laneX(2);
       w.script = [3, 0];
@@ -371,8 +372,9 @@ var STYLE = { bg: ['#140e10', '#2a1c1e', '#4a3428'], main: ['#c89850', '#8a2a2a'
   }
   function stepDemo(dt) {
     demo.t += dt;
-    var cyc = demo.t % 9;
-    if (cyc < dt || demo.t <= dt) setupDemo(Math.floor(demo.t / 9) % 2);
+    demo.cycT += dt;
+    var over = (demo.kind === 0 && w.lit && demo.after > 1.4) || (demo.kind === 1 && demo.after > 1.5) || demo.cycT > 10;
+    if (demo.t <= dt || over) { if (demo.t > dt) demo.n++; setupDemo(demo.n % 2); }
     if (demo.press > 0) demo.press -= dt;
     demo.cool -= dt;
     stepWorld(dt, false);
@@ -494,7 +496,7 @@ var STYLE = { bg: ['#140e10', '#2a1c1e', '#4a3428'], main: ['#c89850', '#8a2a2a'
     if (s.phase === 'aim' || s.phase === 'walk') {
       var lx = laneX(s.lane);
       var blink = Math.floor(t * 12) % 2 === 0;
-      var al = s.phase === 'aim' ? (blink ? 0.22 : 0.1) : 0.06;
+      var al = s.phase === 'aim' ? (blink ? 0.3 : 0.14) : 0.1;
       game.draw.rect(lx - ST_W / 2, CAT_Y + 74, ST_W, FLOOR_Y - CAT_Y - 74, C.warm, al);
       var ty = topY();
       game.draw.rect(lx - ST_W / 2, ty - 6, ST_W, 6, s.phase === 'aim' && blink ? C.white : C.warm, 0.8);
