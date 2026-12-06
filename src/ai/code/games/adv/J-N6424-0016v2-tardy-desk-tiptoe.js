@@ -448,7 +448,7 @@
 
   function hud() {
     game.draw.rect(0, 0, W, 230, C.ink, 0.82);
-    label(String(score), 60, 86, 66, C.white, 'left');
+    label(String(score), 60, Math.round(H * 0.045), 66, C.white, 'left');
     var progress = dist / PATH_LEN;
     game.draw.rect(560, 64, 380, 34, C.navy);
     game.draw.rect(560, 64, 380 * progress, 34, C.red);
