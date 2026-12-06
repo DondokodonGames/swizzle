@@ -307,9 +307,10 @@
     }
     // 竹のざる(山の台)
     game.draw.rect(60, 380, W - 120, 820, IND);
-    game.draw.rect(76, 396, W - 152, 788, '#2c3160');
-    for (var sy = 412; sy < 1180; sy += 32) game.draw.rect(76, sy, W - 152, 6, IND);
-    for (var sx = 108; sx < W - 90; sx += 64) game.draw.rect(sx, 396, 6, 788, IND, 0.6);
+    // 笹の葉を敷いたざる(海苔の黒が沈まないように明るい地)
+    game.draw.rect(76, 396, W - 152, 788, SAGE);
+    for (var sy = 412; sy < 1180; sy += 32) game.draw.rect(76, sy, W - 152, 4, IND, 0.22);
+    for (var sx = 108; sx < W - 90; sx += 64) game.draw.rect(sx, 396, 4, 788, IND, 0.12);
     // 勘定台
     game.draw.rect(0, 1240, W, 24, IND);
     game.draw.rect(0, 1264, W, 140, WOOD);
