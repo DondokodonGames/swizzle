@@ -457,19 +457,23 @@
 
   function drawBg() {
     var t = game.time.elapsed;
-    game.draw.gradient(0, H, [[0, NAVY], [0.55, '#081448'], [1, BLACK]]);
-    // タイル反復のレンガ壁
-    for (var by = 240; by < 1400; by += 48) {
-      var off = (Math.round(by / 48) % 2) * 48;
-      for (var bx = -48; bx < W; bx += 96) game.draw.rect(bx + off, by, 88, 40, '#102070', 0.5);
-    }
-    // 高窓の夜明け
-    for (var wi = 0; wi < 3; wi++) {
-      var wx = 40 + wi * 230;
-      game.draw.rect(wx, 250, 190, 130, BLACK);
-      game.draw.rect(wx + 8, 258, 174, 114, YEL, 0.16 + 0.05 * Math.sin(t * 0.8 + wi));
-      game.draw.rect(wx + 91, 258, 8, 114, BLACK);
-      game.draw.rect(wx + 8, 312, 174, 8, BLACK);
+    if (game.draw.hasImage && game.draw.hasImage('scene')) {
+      game.draw.image('scene', 0, 0, W, H);
+    } else {
+      game.draw.gradient(0, H, [[0, NAVY], [0.55, '#081448'], [1, BLACK]]);
+      // タイル反復のレンガ壁
+      for (var by = 240; by < 1400; by += 48) {
+        var off = (Math.round(by / 48) % 2) * 48;
+        for (var bx = -48; bx < W; bx += 96) game.draw.rect(bx + off, by, 88, 40, '#102070', 0.5);
+      }
+      // 高窓の夜明け
+      for (var wi = 0; wi < 3; wi++) {
+        var wx = 40 + wi * 230;
+        game.draw.rect(wx, 250, 190, 130, BLACK);
+        game.draw.rect(wx + 8, 258, 174, 114, YEL, 0.16 + 0.05 * Math.sin(t * 0.8 + wi));
+        game.draw.rect(wx + 91, 258, 8, 114, BLACK);
+        game.draw.rect(wx + 8, 312, 174, 8, BLACK);
+      }
     }
     // 床とベルト(一方向スクロール)
     game.draw.rect(0, 1400, W, H - 1400, '#081040');

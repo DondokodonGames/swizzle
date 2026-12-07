@@ -321,9 +321,13 @@
   // ── 描画 ──
   function drawBack(r, el) {
     // ベタの2帯(空/中庭の地面)。gradient の段差で平面の帯を作る
-    game.draw.gradient(0, H, [[0, SKY], [0.12, SKY], [0.12, SKY2], [0.76, SKY2], [0.76, GROUND], [1, GROUND]]);
-    // 遠くの屋根(アイコン的な三角の代わりに段の矩形)
-    for (var i = 0; i < 6; i++) rr(i * 190 - 20, 210 + (i % 2) * 20, 160, 80, 16, '#f5a37e');
+    if (game.draw.hasImage && game.draw.hasImage('scene')) {
+      game.draw.image('scene', 0, 0, W, H);
+    } else {
+      game.draw.gradient(0, H, [[0, SKY], [0.12, SKY], [0.12, SKY2], [0.76, SKY2], [0.76, GROUND], [1, GROUND]]);
+      // 遠くの屋根(アイコン的な三角の代わりに段の矩形)
+      for (var i = 0; i < 6; i++) rr(i * 190 - 20, 210 + (i % 2) * 20, 160, 80, 16, '#f5a37e');
+    }
     // 洗濯ひもと旗
     game.draw.line(0, 270, W, 250, WHITE, 3);
     for (var f = 0; f < 9; f++) {

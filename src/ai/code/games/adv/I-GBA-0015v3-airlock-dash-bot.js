@@ -194,16 +194,20 @@
   // ── 描画(低ポリ: 面は横ストリップ、輪郭は line) ──
   function drawHall() {
     var t = game.time.elapsed;
-    game.draw.gradient(0, H, [[0, STYLE.bg[0]], [0.5, STYLE.bg[1]], [1, '#101a3a']]);
-    // 大窓の星と惑星
-    for (var i = 0; i < 30; i++) {
-      var sx = (i * 211) % W, sy = 240 + (i * 53) % 150;
-      game.draw.rect(sx, sy, 4, 4, '#ffffff', 0.3 + 0.3 * Math.sin(t * 3 + i));
+    if (game.draw.hasImage && game.draw.hasImage('scene')) {
+      game.draw.image('scene', 0, 0, W, H);
+    } else {
+      game.draw.gradient(0, H, [[0, STYLE.bg[0]], [0.5, STYLE.bg[1]], [1, '#101a3a']]);
+      // 大窓の星と惑星
+      for (var i = 0; i < 30; i++) {
+        var sx = (i * 211) % W, sy = 240 + (i * 53) % 150;
+        game.draw.rect(sx, sy, 4, 4, '#ffffff', 0.3 + 0.3 * Math.sin(t * 3 + i));
+      }
+      game.draw.circle(W * 0.82, 300, 90, '#3a5aa0', 1);
+      game.draw.circle(W * 0.80, 290, 90, '#5a7ac0', 0.6);
+      game.draw.sprite(SHIP, { '#': '#9ab0d0' }, W * 0.2 + Math.sin(t * 0.7) * 30, 310 + Math.sin(t * 1.3) * 6, 8, { anchor: 'center' });
+      game.draw.rect(0, 420, W, 14, '#34487a', 1);
     }
-    game.draw.circle(W * 0.82, 300, 90, '#3a5aa0', 1);
-    game.draw.circle(W * 0.80, 290, 90, '#5a7ac0', 0.6);
-    game.draw.sprite(SHIP, { '#': '#9ab0d0' }, W * 0.2 + Math.sin(t * 0.7) * 30, 310 + Math.sin(t * 1.3) * 6, 8, { anchor: 'center' });
-    game.draw.rect(0, 420, W, 14, '#34487a', 1);
     // 床(奥へ収束する横ストリップ)
     var vy = DY - 60;
     for (var y = Math.floor(DY + DOOR_H / 2); y < H * 0.95; y += 8) {

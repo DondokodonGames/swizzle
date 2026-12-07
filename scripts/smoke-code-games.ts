@@ -13,6 +13,7 @@
  *   npm run games:smoke -- --all                 # 全件(時間がかかる)
  *   npm run games:smoke -- --sample 50           # サンプル数指定
  *   npm run games:smoke -- --files 004-shooting-star.js 799-avalanche.js
+ *   npm run games:smoke -- --files <path> --pilot-assets  # パイロットの素材を付けて起動
  *   npm run games:smoke -- --quick               # 6秒打ち切り(GAME_END到達は検査しない)
  *   npm run games:smoke -- --workers 4 --out smoke-output
  *
@@ -26,7 +27,8 @@ import * as fs from 'fs';
 import * as path from 'path';
 import { fileURLToPath } from 'url';
 import { chromium, Browser, Page } from 'playwright';
-import { buildIframeHtml } from '../src/services/code-game/iframeTemplate.js';
+import { buildIframeHtml, type IframeAsset } from '../src/services/code-game/iframeTemplate.js';
+import { pilotGameAssets } from '../src/ai/code/pilotGameAssets.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const EXAMPLES_DIR = path.resolve(__dirname, '../src/ai/code/examples');
@@ -38,6 +40,7 @@ const FIXTURE = path.resolve(
 interface CliOpts {
   all: boolean;
   quick: boolean;
+  pilotAssets: boolean;
   sample: number;
   workers: number;
   out: string;
@@ -47,11 +50,12 @@ interface CliOpts {
 }
 
 function parseArgs(argv: string[]): CliOpts {
-  const o: CliOpts = { all: false, quick: false, sample: 20, workers: 4, out: 'smoke-output', files: [], dir: '' };
+  const o: CliOpts = { all: false, quick: false, pilotAssets: false, sample: 20, workers: 4, out: 'smoke-output', files: [], dir: '' };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === '--all') o.all = true;
     else if (a === '--quick') o.quick = true;
+    else if (a === '--pilot-assets') o.pilotAssets = true;
     else if (a === '--sample') o.sample = parseInt(argv[++i], 10) || 20;
     else if (a === '--workers') o.workers = parseInt(argv[++i], 10) || 4;
     else if (a === '--out') o.out = argv[++i];
@@ -254,9 +258,20 @@ async function smokeOne(
       { timeout: 5000 }
     )
     .catch(() => errors.push('READY timeout'));
-  await page.evaluate(() => {
-    window.postMessage({ type: 'INIT', assets: [], context: { gameId: 'smoke', bestScore: 1234 } }, '*');
-  });
+  const assets: IframeAsset[] = [];
+  if (opts.pilotAssets) {
+    const entry = pilotGameAssets.get(path.basename(file));
+    if (!entry) throw new Error('パイロット素材がありません: ' + file);
+    const dataUrl = (asset: string, mime: string) =>
+      'data:' + mime + ';base64,' + fs.readFileSync(path.resolve(__dirname, '../public/game-assets', asset)).toString('base64');
+    assets.push(
+      { id: entry.image.id, type: 'image', dataUrl: dataUrl(entry.image.file, 'image/webp') },
+      { id: entry.audio.id, type: 'audio', dataUrl: dataUrl(entry.audio.file, 'audio/ogg') },
+    );
+  }
+  await page.evaluate((assets) => {
+    window.postMessage({ type: 'INIT', assets, context: { gameId: 'smoke', bestScore: 1234 } }, '*');
+  }, assets);
   await page.waitForTimeout(150);
   const startAt = await page.evaluate(() => {
     (window as unknown as { __smokeStartAt?: number }).__smokeStartAt = performance.now();

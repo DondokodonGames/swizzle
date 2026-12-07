@@ -696,6 +696,10 @@ export function buildIframeHtml(gameCode: string, maxDurationMs: number): string
         }
         ctx.restore();
       },
+      hasImage: function(id) {
+        const img = imageCache[id];
+        return !!(img && img.complete && img.naturalWidth > 0);
+      },
       image: function(id, x, y, w, h, rotation) {
         const img = imageCache[id];
         if (!img || !img.complete) {
