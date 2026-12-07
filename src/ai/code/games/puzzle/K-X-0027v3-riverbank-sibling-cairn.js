@@ -53,7 +53,7 @@
 
   var demoMode, pat, endBeats, running, songT, beatN, schedBeat, hitStop, pendingBad, endSent;
   var mine, sib, falling, used, chkIdx, sibIdx, myTurns, score, perfects, goods, misses, collapses, combo, maxCombo;
-  var over, won, outroT, prevBest, judgeW, judgeT, beatPulse, flashStone, holdUp, lastBest, halfShown;
+  var over, won, playElapsed, outroT, prevBest, judgeW, judgeT, beatPulse, flashStone, holdUp, lastBest, halfShown;
 
   function initGame(isDemo) {
     demoMode = !!isDemo;
@@ -70,7 +70,7 @@
     myTurns = 0;
     for (var j = 0; j < endBeats; j++) if (ownerOf(j) === 'M') myTurns++;
     score = 0; perfects = 0; goods = 0; misses = 0; collapses = 0; combo = 0; maxCombo = 0;
-    over = false; won = false; outroT = 0; prevBest = game.best;
+    over = false; won = false; playElapsed = 0; outroT = 0; prevBest = game.best;
     judgeW = ''; judgeT = 0; beatPulse = 0; flashStone = null; holdUp = 0; halfShown = false; finishLater = false;
   }
 
@@ -273,7 +273,7 @@
 
   // ---- 入力 ----
   game.onPress(function(x, y) {
-    if (state !== S.PLAYING || over || hitStop > 0 || songT < -0.2) return;
+    if (state !== S.PLAYING || over || finishLater || hitStop > 0 || songT < -0.2) return;
     holdUp = 0.15;
     var r = dropMine(x);
     if (r === 'miss') game.fx.shake(6, 0.15);
@@ -500,7 +500,9 @@
       if (hitStop > 0) hitStop -= dt;
       if (outroT <= 0) state = S.RESULT;
     } else {
+      playElapsed += dt;
       tick(dt);
+      if (!over && playElapsed >= TIME_LIMIT + 0.8) finish(heightOf(mine) >= GOAL);
     }
 
     drawScene();

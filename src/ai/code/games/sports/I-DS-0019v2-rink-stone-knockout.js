@@ -499,6 +499,7 @@ var STYLE = { bg: ['#d8e4e6', '#b4c6cc'], main: ['#6f8fa8', '#b46a60', '#2e3a44'
     }
 
     // ── PLAYING ──
+    if (!done && ready <= 0) clock -= dt;
     if (done) {
       endT -= dt; celebT += dt;
       physics(dt, false);
@@ -515,12 +516,11 @@ var STYLE = { bg: ['#d8e4e6', '#b4c6cc'], main: ['#6f8fa8', '#b46a60', '#2e3a44'
       if (ready <= 0) game.audio.play('se_tap', 0.35);
     } else {
       simulate(dt, true);
-      if (phase === 'aim' || phase === 'slide') clock -= dt;
-      if (clock <= 0 && !done) {
-        clock = 0;
-        game.fx.popup('TIME UP', W * 0.5, H * 0.45, { color: C.red, size: 90 });
-        finish(false);
-      }
+    }
+    if (clock <= 0 && !done) {
+      clock = 0;
+      game.fx.popup('TIME UP', W * 0.5, H * 0.45, { color: C.red, size: 90 });
+      finish(false);
     }
 
     drawSheet();
