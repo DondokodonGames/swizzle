@@ -1,0 +1,538 @@
+id,file,verdict,issues,fix_summary,checked_by
+I-3DS-0001v2,src/ai/code/games/quiz/I-3DS-0001v2-signal-box-true-green.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,manual
+I-3DS-0002v2,src/ai/code/games/sports/I-3DS-0002v2-lagoon-canoe-stroke.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-3DS-0003v2,src/ai/code/games/sports/I-3DS-0003v2-sportsday-basket-arc.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-3DS-0003v3,src/ai/code/games/sim/I-3DS-0003v3-foglake-horn-reply.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-3DS-0004v2,src/ai/code/games/puzzle/I-3DS-0004v2-print-shop-card-register.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,manual
+I-3DS-0005v2,src/ai/code/games/sports/I-3DS-0005v2-bus-seat-maze-board.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-3DS-0005v3,src/ai/code/games/run/I-3DS-0005v3-port-slope-melon-dodge.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,manual
+I-3DS-0006v2,src/ai/code/games/puzzle/I-3DS-0006v2-watermill-sluice-route.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-3DS-0007v2,src/ai/code/games/sim/I-3DS-0007v2-girder-load-lean-walk.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-3DS-0008v2,src/ai/code/games/fish/I-3DS-0008v2-yacht-hull-slime-chase.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-3DS-0009v2,src/ai/code/games/sports/I-3DS-0009v2-yearend-three-usu-pound.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-3DS-0010v2,src/ai/code/games/luck/I-3DS-0010v2-tanabata-strip-flick-up.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,manual
+I-3DS-0011v2,src/ai/code/games/rhythm/I-3DS-0011v2-ballpark-337-drum-board.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,manual
+I-3DS-0012v2,src/ai/code/games/shoot/I-3DS-0012v2-fountain-plaza-lid-toss.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,manual
+I-3DS-0013v2,src/ai/code/games/puzzle/I-3DS-0013v2-rink-crack-hose-seal.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,manual
+I-3DS-0014v2,src/ai/code/games/quiz/I-3DS-0014v2-troupe-drill-streak.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,manual
+I-DS-0001v2,src/ai/code/games/run/I-DS-0001v2-seawall-trolley-gap-hop.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認,,manual
+I-DS-0001v3,src/ai/code/games/puzzle/I-DS-0001v3-village-pole-wire-link.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認,,auto
+I-DS-0002v2,src/ai/code/games/quiz/I-DS-0002v2-nighttrain-deer-tally.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認,,auto
+I-DS-0003v2,src/ai/code/games/shoot/I-DS-0003v2-garden-firefly-net.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認,,auto
+I-DS-0003v3,src/ai/code/games/quiz/I-DS-0003v3-fireworks-ledger-count.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認,,auto
+I-DS-0004v2,src/ai/code/games/puzzle/I-DS-0004v2-library-cart-book-stack.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認,,manual
+I-DS-0004v3,src/ai/code/games/sim/I-DS-0004v3-pharmacy-bottle-shelf.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認,,auto
+I-DS-0005v2,src/ai/code/games/board/I-DS-0005v2-lakeside-tarp-peg-turns.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認,,manual
+I-DS-0006v2,src/ai/code/games/sim/I-DS-0006v2-noodle-crank-exact.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認,,auto
+I-DS-0007v2,src/ai/code/games/adv/I-DS-0007v2-diner-candle-lean-sweep.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認,,manual
+I-DS-0008v2,src/ai/code/games/puzzle/I-DS-0008v2-calligraphy-dot-strokes.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認,,auto
+I-DS-0009v2,src/ai/code/games/sim/I-DS-0009v2-tofu-mark-chop.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認,,auto
+I-DS-0010v2,src/ai/code/games/puzzle/I-DS-0010v2-museum-sherd-pairs.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認,,auto
+I-DS-0010v3,src/ai/code/games/puzzle/I-DS-0010v3-mansion-parquet-reorder.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認,,auto
+I-DS-0011v2,src/ai/code/games/sim/I-DS-0011v2-shipyard-seam-weld.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認,,manual
+I-DS-0012v2,src/ai/code/games/puzzle/I-DS-0012v2-harbor-crane-swing-drop.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認,,auto
+I-DS-0012v3,src/ai/code/games/board/I-DS-0012v3-snowyard-kamakura-turns.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認,,auto
+I-DS-0013v2,src/ai/code/games/quiz/I-DS-0013v2-apothecary-drawer-recall.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認,,manual
+I-DS-0014v2,src/ai/code/games/adv/I-DS-0014v2-summit-camp-sleepbag-zip.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認,,manual
+I-DS-0015v2,src/ai/code/games/shoot/I-DS-0015v2-sportsday-sign-paintball.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認,,auto
+I-DS-0015v3,src/ai/code/games/puzzle/I-DS-0015v3-newhouse-fence-enclose.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認,,auto
+I-DS-0016v2,src/ai/code/games/quiz/I-DS-0016v2-bathhouse-board-scrub.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認,,manual
+I-DS-0017v2,src/ai/code/games/adv/I-DS-0017v2-bamboo-gold-frog-chase.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認,,manual
+I-DS-0017v3,src/ai/code/games/quiz/I-DS-0017v3-nightzoo-white-hedgehog-tally.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認,,auto
+I-DS-0018v2,src/ai/code/games/sim/I-DS-0018v2-lookout-star-plate-hold.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認,,manual
+I-DS-0019v2,src/ai/code/games/sports/I-DS-0019v2-rink-stone-knockout.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認,構えと滑走に加え停止・石の交換・ラウンド間でも制限時間を計時,auto
+I-DS-0019v3,src/ai/code/games/sports/I-DS-0019v3-plaza-boule-roll-read.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認,,auto
+I-DS-0020v2,src/ai/code/games/puzzle/I-DS-0020v2-well-bucket-flap-drop.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認,,auto
+I-DS-0021v2,src/ai/code/games/sim/I-DS-0021v2-udon-steam-pull-count.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認,,auto
+I-DS-0021v3,src/ai/code/games/sim/I-DS-0021v3-yarn-peg-draw-hold.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認,,auto
+I-DS-0022v2,src/ai/code/games/quiz/I-DS-0022v2-dango-ring-pick.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認,,manual
+I-DS-0022v3,src/ai/code/games/puzzle/I-DS-0022v3-mikan-sieve-board.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,manual
+I-DS-0023v2,src/ai/code/games/sim/I-DS-0023v2-bamboo-flame-bend-stop.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,manual
+I-DS-0023v3,src/ai/code/games/quiz/I-DS-0023v3-temple-timber-angle-pick.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-DS-0024v2,src/ai/code/games/sim/I-DS-0024v2-yearend-parcel-rip.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,manual
+I-DS-0025v2,src/ai/code/games/adv/I-DS-0025v2-tideflat-clam-spot.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,manual
+I-DS-0026v2,src/ai/code/games/fish/I-DS-0026v2-pond-medaka-bowl-chase.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-DS-0027v2,src/ai/code/games/sim/I-DS-0027v2-chestnut-burr-pinch-pull.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,manual
+I-DS-0027v3,src/ai/code/games/board/I-DS-0027v3-kotatsu-stick-pick-order.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認,結果パネルと実BESTを描画してから終了通知。時間切れ時の結果待ちを0.6秒に短縮,auto
+I-DS-0028v2,src/ai/code/games/sim/I-DS-0028v2-bamboo-grain-split.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-DS-0028v3,src/ai/code/games/sim/I-DS-0028v3-tanzaku-crease-pinch-tear.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-DS-0029v2,src/ai/code/games/run/I-DS-0029v2-ginkgo-pup-graze.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-DS-0029v3,src/ai/code/games/run/I-DS-0029v3-thatch-roof-snow-climb.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-DS-0030v2,src/ai/code/games/sim/I-DS-0030v2-highland-lamb-fold-herd.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,manual
+I-DS-0030v3,src/ai/code/games/quiz/I-DS-0030v3-pond-duckboat-tally.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-GBA-0001v2,src/ai/code/games/sim/I-GBA-0001v2-toy-arrow-graze.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-GBA-0001v3,src/ai/code/games/puzzle/I-GBA-0001v3-snowsuit-gap-slip.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-GBA-0002v2,src/ai/code/games/fish/I-GBA-0002v2-orchard-arc-basket.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,manual
+I-GBA-0002v3,src/ai/code/games/sim/I-GBA-0002v3-bakery-loaf-tower.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-GBA-0003v2,src/ai/code/games/adv/I-GBA-0003v2-curio-bowl-appraise.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-GBA-0004v2,src/ai/code/games/run/I-GBA-0004v2-mistbank-paper-run.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-GBA-0005v2,src/ai/code/games/rhythm/I-GBA-0005v2-harbor-rope-chant.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-GBA-0005v3,src/ai/code/games/sports/I-GBA-0005v3-rope-exam-count.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-GBA-0006v2,src/ai/code/games/sim/I-GBA-0006v2-soba-rest-roll.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-GBA-0006v3,src/ai/code/games/fish/I-GBA-0006v3-ice-hole-still.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-GBA-0007v2,src/ai/code/games/adv/I-GBA-0007v2-mural-cloth-pairs.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,manual
+I-GBA-0008v2,src/ai/code/games/sim/I-GBA-0008v2-gutter-leaf-puffer.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-GBA-0008v3,src/ai/code/games/sim/I-GBA-0008v3-chimney-soot-shove.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-GBA-0009v2,src/ai/code/games/board/I-GBA-0009v2-hive-odd-bee-tally.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,manual
+I-GBA-0010v2,src/ai/code/games/quiz/I-GBA-0010v2-bean-masu-glance.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-GBA-0011v2,src/ai/code/games/puzzle/I-GBA-0011v2-wagashi-layer-drop.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-GBA-0012v2,src/ai/code/games/sim/I-GBA-0012v2-windmill-gust-furl.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-GBA-0013v2,src/ai/code/games/run/I-GBA-0013v2-shiratama-chopstick-dodge.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-GBA-0013v3,src/ai/code/games/adv/I-GBA-0013v3-tin-doll-hideaway.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,manual
+I-GBA-0014v2,src/ai/code/games/sim/I-GBA-0014v2-anemometer-needle-log.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-GBA-0015v2,src/ai/code/games/run/I-GBA-0015v2-shutter-slide-post.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-GBA-0015v3,src/ai/code/games/adv/I-GBA-0015v3-airlock-dash-bot.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,manual
+I-GBA-0016v2,src/ai/code/games/run/I-GBA-0016v2-acorn-oak-climb.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-GBA-0017v2,src/ai/code/games/sports/I-GBA-0017v2-onsen-pingpong-rally.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-GBA-0018v2,src/ai/code/games/sports/I-GBA-0018v2-ice-stone-flick.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-GBA-0018v3,src/ai/code/games/sim/I-GBA-0018v3-hayloft-cart-toss.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-GBA-0019v2,src/ai/code/games/shoot/I-GBA-0019v2-garden-mole-squirt.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-GBA-0020v2,src/ai/code/games/sim/I-GBA-0020v2-archive-pole-reach.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-GBA-0021v2,src/ai/code/games/run/I-GBA-0021v2-balloon-port-net-climb.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-GBA-0021v3,src/ai/code/games/sports/I-GBA-0021v3-paddy-frog-leap.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-GBA-0022v2,src/ai/code/games/puzzle/I-GBA-0022v2-snowmelt-bud-string.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-GBA-0022v3,src/ai/code/games/sim/I-GBA-0022v3-summer-wheat-reap.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-GBA-0023v2,src/ai/code/games/quiz/I-GBA-0023v2-dome-constellation-recall.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-GBA-0024v2,src/ai/code/games/quiz/I-GBA-0024v2-postcard-stamp-sort.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-GBA-0024v3,src/ai/code/games/puzzle/I-GBA-0024v3-gallery-frame-order.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-GBA-0025v2,src/ai/code/games/shoot/I-GBA-0025v2-sandbox-flag-sling.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,manual
+I-GBA-0026v2,src/ai/code/games/puzzle/I-GBA-0026v2-riverbank-cairn-stack.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-GBA-0026v3,src/ai/code/games/sim/I-GBA-0026v3-truckbed-wardrobe-hold.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-GBA-0027v2,src/ai/code/games/fish/I-GBA-0027v2-paddy-tadpole-chase.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-GBA-0027v3,src/ai/code/games/fish/I-GBA-0027v3-hatchery-fry-sort.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-GBA-0028v2,src/ai/code/games/shoot/I-GBA-0028v2-houseboat-roof-plug-toss.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-GBA-0028v3,src/ai/code/games/adv/I-GBA-0028v3-basement-leak-chase.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-GBA-0029v2,src/ai/code/games/board/I-GBA-0029v2-toycafe-block-pull-turns.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-GBA-0030v2,src/ai/code/games/sim/I-GBA-0030v2-mikan-seam-slice.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-GBA-0030v3,src/ai/code/games/sim/I-GBA-0030v3-kaki-ribbon-peel.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,manual
+I-GBA-0031v2,src/ai/code/games/sim/I-GBA-0031v2-bindery-mark-cut.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-GBA-0032v2,src/ai/code/games/sports/I-GBA-0032v2-veranda-pup-catch.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-GBA-0032v3,src/ai/code/games/adv/I-GBA-0032v3-riverbank-petal-peck.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-GBA-0033v2,src/ai/code/games/sim/I-GBA-0033v2-oasis-canteen-gulp.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-GBA-0034v2,src/ai/code/games/puzzle/I-GBA-0034v2-ryokan-zori-pairs.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-GBA-0034v3,src/ai/code/games/board/I-GBA-0034v3-snowday-boot-lineup.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,manual
+I-GBA-0035v2,src/ai/code/games/quiz/I-GBA-0035v2-snowmorning-dress-order.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-GBA-0035v3,src/ai/code/games/puzzle/I-GBA-0035v3-greenroom-kasane-rack.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-GBA-0036v2,src/ai/code/games/sim/I-GBA-0036v2-harbor-wheel-stud-shine.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-GBA-0037v2,src/ai/code/games/sim/I-GBA-0037v2-teppan-char-scrape.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-GBA-0038v2,src/ai/code/games/adv/I-GBA-0038v2-teahouse-asagao-hush.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-GBA-0038v3,src/ai/code/games/adv/I-GBA-0038v3-seaside-inn-parasol-chase.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-GBA-0039v2,src/ai/code/games/sim/I-GBA-0039v2-harbor-oyster-pry-mash.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-GBA-0039v3,src/ai/code/games/sim/I-GBA-0039v3-spring-fava-pod-split.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-GBA-0040v2,src/ai/code/games/puzzle/I-GBA-0040v2-station-timetable-drop.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-GBA-0041v2,src/ai/code/games/adv/I-GBA-0041v2-classroom-window-peel.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-GBA-0042v2,src/ai/code/games/quiz/I-GBA-0042v2-airport-suitcase-bigfirst.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-GBA-0042v3,src/ai/code/games/sim/I-GBA-0042v3-grocer-veg-pyramid.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-GBA-0043v2,src/ai/code/games/puzzle/I-GBA-0043v2-button-tin-twins.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-GBA-0043v3,src/ai/code/games/quiz/I-GBA-0043v3-keyhole-blank-pick.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-GBA-0044v2,src/ai/code/games/sim/I-GBA-0044v2-egg-grade-roll.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-GBA-0045v2,src/ai/code/games/adv/I-GBA-0045v2-ferry-lantern-answer.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,manual
+I-GBA-0046v2,src/ai/code/games/board/I-GBA-0046v2-teaplate-glimpse-shelves.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-GBA-0046v3,src/ai/code/games/puzzle/I-GBA-0046v3-buoy-route-chart.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-GBA-0047v2,src/ai/code/games/quiz/I-GBA-0047v2-bon-dance-copy.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-GBA-0048v2,src/ai/code/games/rhythm/I-GBA-0048v2-paddy-flute-streak.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-GBA-0049v2,src/ai/code/games/adv/I-GBA-0049v2-indigo-crest-hunt.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-GBA-0050v2,src/ai/code/games/quiz/I-GBA-0050v2-bell-pitch-pairs.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-GBA-0051v2,src/ai/code/games/run/I-GBA-0051v2-straw-maze-bale-dash.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-GBA-0052v2,src/ai/code/games/run/I-GBA-0052v2-funpark-wall-hold-hop.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-GBA-0053v2,src/ai/code/games/sports/I-GBA-0053v2-dagashi-ohajiki-bank.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-GBA-0054v2,src/ai/code/games/sim/I-GBA-0054v2-sailship-helm-heading.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-GBA-0055v2,src/ai/code/games/sim/I-GBA-0055v2-yosegi-rocker-catch.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-GBA-0055v3,src/ai/code/games/sim/I-GBA-0055v3-park-bigball-pedestal-push.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-GBA-0056v2,src/ai/code/games/shoot/I-GBA-0056v2-attic-rubberband-marble.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-GBA-0056v3,src/ai/code/games/sports/I-GBA-0056v3-lodge-corridor-cup-roll.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-GBA-0057v2,src/ai/code/games/sim/I-GBA-0057v2-wet-dog-mudshake.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認,,manual
+I-GBA-0057v3,src/ai/code/games/sim/I-GBA-0057v3-alpine-cheese-string-cut.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認,,auto
+I-GBA-0058v2,src/ai/code/games/sim/I-GBA-0058v2-highrise-gondola-level.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認,,auto
+I-GBA-0058v3,src/ai/code/games/run/I-GBA-0058v3-monsoon-alley-fruit-basket.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認,,auto
+I-GBA-0059v2,src/ai/code/games/sim/I-GBA-0059v2-cafe-milk-line-pour.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認,,auto
+I-GBA-0060v2,src/ai/code/games/quiz/I-GBA-0060v2-plant-fair-pot-pick.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認,,auto
+I-GBA-0060v3,src/ai/code/games/puzzle/I-GBA-0060v3-birthday-box-tower.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認,停止中も制限時間を計時し失敗後の待ちを0.9秒に短縮,auto
+I-GBA-0061v2,src/ai/code/games/adv/I-GBA-0061v2-terrace-sluice-notch.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認,,auto
+I-GBA-0062v2,src/ai/code/games/sports/I-GBA-0062v2-newyear-kite-reel-mash.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認,,auto
+I-GBA-0063v2,src/ai/code/games/quiz/I-GBA-0063v2-exchange-dial-recall.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認,,auto
+I-GBA-0064v2,src/ai/code/games/run/I-GBA-0064v2-dune-board-kicker-hop.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認,,auto
+I-GBA-0065v2,src/ai/code/games/sim/I-GBA-0065v2-gorge-ropeway-ratchet.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認,,auto
+I-GBA-0065v3,src/ai/code/games/sports/I-GBA-0065v3-watchtower-pedal-lift.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認,,auto
+I-GBA-0066v2,src/ai/code/games/puzzle/I-GBA-0066v2-barn-egg-trolley-drop.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認,,auto
+I-GBA-0066v3,src/ai/code/games/sports/I-GBA-0066v3-hearth-chestnut-flick.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認,,auto
+I-GBA-0067v2,src/ai/code/games/sim/I-GBA-0067v2-ferry-kiosk-tumbler-streak.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認,,auto
+I-GBA-0067v3,src/ai/code/games/sim/I-GBA-0067v3-slipway-buoy-shove.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認,,auto
+I-Switch-0001v2,src/ai/code/games/run/I-Switch-0001v2-cedar-macaque-pull-leap.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-Switch-0001v3,src/ai/code/games/run/I-Switch-0001v3-snowtown-roof-eave-leap.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-Switch-0002v2,src/ai/code/games/sports/I-Switch-0002v2-ranch-ring-fence-rounds.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-Switch-0003v2,src/ai/code/games/sports/I-Switch-0003v2-park-disc-lead.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-Switch-0003v3,src/ai/code/games/shoot/I-Switch-0003v3-camp-balloon-sling.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-Switch-0004v2,src/ai/code/games/adv/I-Switch-0004v2-bookshelf-hook-sweep.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,manual
+I-Switch-0005v2,src/ai/code/games/run/I-Switch-0005v2-dawn-balloon-wind-climb.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-Switch-0005v3,src/ai/code/games/puzzle/I-Switch-0005v3-kelp-puffer-squeeze.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-Switch-0006v2,src/ai/code/games/sports/I-Switch-0006v2-brook-glider-hoop.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-Switch-0006v3,src/ai/code/games/race/I-Switch-0006v3-ski-jump-arc-read.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-Switch-0007v2,src/ai/code/games/run/I-Switch-0007v2-cape-windmill-gap.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-Switch-0007v3,src/ai/code/games/run/I-Switch-0007v3-forest-lane-swallow-graze.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-Switch-0008v2,src/ai/code/games/sports/I-Switch-0008v2-dusk-sidewalk-skate-hop.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-Switch-0008v3,src/ai/code/games/sports/I-Switch-0008v3-snowmelt-raft-shave.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-Switch-0009v2,src/ai/code/games/run/I-Switch-0009v2-schoolhall-duty-dash.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-Switch-0010v2,src/ai/code/games/sports/I-Switch-0010v2-schoolyard-otedama-swap.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-Switch-0010v3,src/ai/code/games/sim/I-Switch-0010v3-dimsum-twin-steamer-tower.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-Switch-0011v2,src/ai/code/games/sim/I-Switch-0011v2-market-cart-uphill-shove.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-Switch-0011v3,src/ai/code/games/adv/I-Switch-0011v3-teaslope-basket-ridge.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,manual
+I-Switch-0012v2,src/ai/code/games/puzzle/I-Switch-0012v2-park-kite-box-hop.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-Switch-0013v2,src/ai/code/games/sim/I-Switch-0013v2-vet-clinic-room-sort.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-Switch2-0001v2,src/ai/code/games/puzzle/I-Switch2-0001v2-taichi-pose-pairs.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-Switch2-0002v2,src/ai/code/games/sports/I-Switch2-0002v2-beach-sandring-float-shove.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-Switch2-0003v2,src/ai/code/games/adv/I-Switch2-0003v2-roji-stone-pace.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,manual
+I-Switch2-0003v3,src/ai/code/games/shoot/I-Switch2-0003v3-snowwood-whirl-throw.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-Switch2-0004v2,src/ai/code/games/sports/I-Switch2-0004v2-highland-rope-plank-drop.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-Switch2-0004v3,src/ai/code/games/run/I-Switch2-0004v3-gibbon-vine-lastgrab.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-Switch2-0005v2,src/ai/code/games/quiz/I-Switch2-0005v2-polar-hut-light-reply.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-Switch2-0006v2,src/ai/code/games/sim/I-Switch2-0006v2-yagura-drum-roll-count.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-Switch2-0007v2,src/ai/code/games/rhythm/I-Switch2-0007v2-clocktower-rope-pull-beat.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-Switch2-0007v3,src/ai/code/games/rhythm/I-Switch2-0007v3-harvest-drum-call-return.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-Switch2-0008v2,src/ai/code/games/sim/I-Switch2-0008v2-boarding-clock-pendulum-edge.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-Switch2-0008v3,src/ai/code/games/sim/I-Switch2-0008v3-science-hall-grand-pendulum-stop.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-Switch2-0009v2,src/ai/code/games/rhythm/I-Switch2-0009v2-campfire-echo-dance.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-Switch2-0010v2,src/ai/code/games/adv/I-Switch2-0010v2-depato-mirror-lag-spot.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-Switch2-0010v3,src/ai/code/games/quiz/I-Switch2-0010v3-gym-coach-dodge-card.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-Switch2-0011v2,src/ai/code/games/sports/I-Switch2-0011v2-seaside-putt-flick.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-Switch2-0011v3,src/ai/code/games/puzzle/I-Switch2-0011v3-toyclass-slot-chute.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-Switch2-0012v2,src/ai/code/games/puzzle/I-Switch2-0012v2-karakuri-sparkler-relay.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-Switch2-0013v2,src/ai/code/games/sim/I-Switch2-0013v2-snowhut-radio-peak-send.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-Switch2-0013v3,src/ai/code/games/quiz/I-Switch2-0013v3-port-isaribi-blink-count.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-Switch2-0014v2,src/ai/code/games/fish/I-Switch2-0014v2-bay-fishpen-yellowtail-netchase.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-Switch2-0014v3,src/ai/code/games/quiz/I-Switch2-0014v3-autumn-bridge-salmon-leap-tally.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-Wii-0001v2,src/ai/code/games/quiz/I-Wii-0001v2-dance-mirror-pose-match.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-Wii-0001v3,src/ai/code/games/adv/I-Wii-0001v3-shichigosan-flash-smile.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-Wii-0002v2,src/ai/code/games/shoot/I-Wii-0002v2-riverbank-paper-plane-wind.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-Wii-0003v2,src/ai/code/games/run/I-Wii-0003v2-rapeseed-whirlwind-basket.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-Wii-0003v3,src/ai/code/games/sim/I-Wii-0003v3-tofu-tenbin-slope-carry.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-Wii-0004v2,src/ai/code/games/adv/I-Wii-0004v2-midnight-cat-creep.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,manual
+I-Wii-0005v2,src/ai/code/games/sports/I-Wii-0005v2-newyear-hane-rally.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-Wii-0006v2,src/ai/code/games/puzzle/I-Wii-0006v2-stage-light-patch.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-Wii-0007v2,src/ai/code/games/fight/I-Wii-0007v2-dojo-grain-chop.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-Wii-0008v2,src/ai/code/games/fish/I-Wii-0008v2-gorge-inn-char-strike.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-Wii-0008v3,src/ai/code/games/fish/I-Wii-0008v3-pond-crayfish-flip.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,manual
+I-Wii-0009v2,src/ai/code/games/run/I-Wii-0009v2-lunch-okamochi-run.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-Wii-0009v3,src/ai/code/games/sim/I-Wii-0009v3-diner-bowl-tray-stack.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-Wii-0010v2,src/ai/code/games/rhythm/I-Wii-0010v2-paddy-treadle-wheel.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-Wii-0011v2,src/ai/code/games/quiz/I-Wii-0011v2-music-room-handbell-recall.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-Wii-0012v2,src/ai/code/games/quiz/I-Wii-0012v2-harbor-windsock-pick.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-Wii-0012v3,src/ai/code/games/run/I-Wii-0012v3-arcade-gust-bike.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-Wii-0013v2,src/ai/code/games/puzzle/I-Wii-0013v2-checkpoint-tag-twist-pairs.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-Wii-0013v3,src/ai/code/games/board/I-Wii-0013v3-goclub-stone-flip-turns.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-Wii-0014v2,src/ai/code/games/shoot/I-Wii-0014v2-reef-closest-shutter.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-Wii-0015v2,src/ai/code/games/fish/I-Wii-0015v2-pond-carp-tug-turns.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-Wii-0016v2,src/ai/code/games/puzzle/I-Wii-0016v2-onsen-source-tap-spot.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-Wii-0017v2,src/ai/code/games/sim/I-Wii-0017v2-ship-watch-bell-count.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-Wii-0018v2,src/ai/code/games/fish/I-Wii-0018v2-ayu-weir-arc-catch.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+I-Wii-0018v3,src/ai/code/games/sim/I-Wii-0018v3-gutter-marble-sieve.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,manual
+I-Wii-0019v2,src/ai/code/games/quiz/I-Wii-0019v2-rooftop-scope-pick.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認,,auto
+I-Wii-0019v3,src/ai/code/games/sim/I-Wii-0019v3-projector-iris-stop.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認,,auto
+I-Wii-0020v2,src/ai/code/games/sim/I-Wii-0020v2-nursery-swing-settle.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認,,auto
+I-Wii-0021v2,src/ai/code/games/sim/I-Wii-0021v2-ranch-lantern-arc.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認,,auto
+I-Wii-0021v3,src/ai/code/games/quiz/I-Wii-0021v3-screen-door-beetle-count.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認,,auto
+I-Wii-0022v2,src/ai/code/games/run/I-Wii-0022v2-beanstalk-leaf-hop.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認,,auto
+I-Wii-0022v3,src/ai/code/games/run/I-Wii-0022v3-waterfall-pebble-graze.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認,,auto
+I-Wii-0023v2,src/ai/code/games/sim/I-Wii-0023v2-pond-yacht-fan-moor.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認,,auto
+I-Wii-0024v2,src/ai/code/games/rhythm/I-Wii-0024v2-station-shoeshine-beat.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認,,manual
+I-Wii-0025v2,src/ai/code/games/rhythm/I-Wii-0025v2-drum-school-baton-split.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,manual
+J-3DSDSDSTOP10-0005v2,src/ai/code/games/quiz/J-3DSDSDSTOP10-0005v2-booth-bird-tally.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+J-GC4-0004v2,src/ai/code/games/sports/J-GC4-0004v2-dawn-rink-figure.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認,,auto
+J-GC4-0007v2,src/ai/code/games/board/J-GC4-0007v2-shrine-lantern-tiles.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,manual
+J-GC4-0012v2,src/ai/code/games/shoot/J-GC4-0012v2-creek-balloon-volley.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+J-GC4-0017v2,src/ai/code/games/sports/J-GC4-0017v2-lake-float-tackle.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+J-GC4-0021v2,src/ai/code/games/adv/J-GC4-0021v2-flooded-bookshop-boxes.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,manual
+J-GC4-0045v2,src/ai/code/games/sim/J-GC4-0045v2-greenhouse-care-cards.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+J-N641-0003v2,src/ai/code/games/sports/J-N641-0003v2-gym-cord-arch-limbo.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+J-N641-0008v2,src/ai/code/games/sports/J-N641-0008v2-banquet-stool-bulb.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+J-N641vs3-0004v2,src/ai/code/games/board/J-N641vs3-0004v2-sakura-burst-shutter.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,manual
+J-N6424-0016v2,src/ai/code/games/adv/J-N6424-0016v2-tardy-desk-tiptoe.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,manual
+J-N6424-0018v2,src/ai/code/games/adv/J-N6424-0018v2-cornfield-firework-maze.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,manual
+J-N6424-0023v2,src/ai/code/games/board/J-N6424-0023v2-beach-stake-sink.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+J-N6434-0001v2,src/ai/code/games/sim/J-N6434-0001v2-polar-base-pizza.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認,,auto
+J-N6434-0005v2,src/ai/code/games/puzzle/J-N6434-0005v2-estate-snowman-scoop.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+J-N6434-0006v2,src/ai/code/games/sports/J-N6434-0006v2-sunny-courtyard-bocce.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+J-N6434-0008v2,src/ai/code/games/quiz/J-N6434-0008v2-aquarium-oddfish-ruler.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+J-N6434-0012v2,src/ai/code/games/board/J-N6434-0012v2-stadium-number-lineup.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認,,manual
+J-N6434-0023v2,src/ai/code/games/sim/J-N6434-0023v2-cafe-counter-cup-order.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+J-N6434-0043v2,src/ai/code/games/sim/J-N6434-0043v2-stone-lantern-hoist.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+J-N6434-0056v2,src/ai/code/games/puzzle/J-N6434-0056v2-museum-light-floor.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+J-N6434-0058v2,src/ai/code/games/quiz/J-N6434-0058v2-highland-bus-cow-count.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+J-N6434-0062v2,src/ai/code/games/puzzle/J-N6434-0062v2-onigiri-peek-pack.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+J-N644-0002v2,src/ai/code/games/adv/J-N644-0002v2-asteroid-shard-airlock.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+J-N644-0003v2,src/ai/code/games/board/J-N644-0003v2-camp-balloon-pass-ring.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+J-N644-0006v2,src/ai/code/games/puzzle/J-N644-0006v2-costume-shop-face-paint.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認,,manual
+J-N644-0009v2,src/ai/code/games/race/J-N644-0009v2-ash-slope-graze-board.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+J-N644-0010v2,src/ai/code/games/sim/J-N644-0010v2-dawn-market-box-cut.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認,,auto
+J-N644-0023v2,src/ai/code/games/sim/J-N644-0023v2-garden-cake-bubble-swipe.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認,,auto
+J-Switch-0018v2,src/ai/code/games/board/J-Switch-0018v2-sock-line-rival.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,manual
+J-Switch-0025v2,src/ai/code/games/puzzle/J-Switch-0025v2-mask-store-swap.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,auto
+J-Switch-0027v2,src/ai/code/games/puzzle/J-Switch-0027v2-artroom-collage-mend.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認,,auto
+J-Switch-0030v2,src/ai/code/games/sim/J-Switch-0030v2-yearend-soba-cut.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認,,auto
+J-Switch-0039v2,src/ai/code/games/fight/J-Switch-0039v2-playroom-crank-sumo.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認; 放置終了までに実BESTを描画することを確認できず,,manual
+K-3DS-0001v2,src/ai/code/games/rhythm/K-3DS-0001v2-exchange-call-chain.js,ok,,,auto
+K-3DS-0001v3,src/ai/code/games/rhythm/K-3DS-0001v3-antique-stall-newcomer.js,ok,,,manual
+K-DS-0001v2,src/ai/code/games/sim/K-DS-0001v2-pencil-stock-color-sort.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認,,auto
+K-DS-0001v3,src/ai/code/games/puzzle/K-DS-0001v3-block-workshop-shape-insert.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認,,manual
+K-DS-0002v2,src/ai/code/games/board/K-DS-0002v2-kamakura-candle-chant.js,ok,,,auto
+K-DS-0002v3,src/ai/code/games/rhythm/K-DS-0002v3-hut-mug-relay.js,ok,,,manual
+K-DS-0003v2,src/ai/code/games/sports/K-DS-0003v2-beach-racket-rally.js,ok,,,auto
+K-DS-0003v3,src/ai/code/games/rhythm/K-DS-0003v3-fairground-clown-juggle.js,ok,,,manual
+K-DS-0004v2,src/ai/code/games/sports/K-DS-0004v2-station-wall-lob-rally.js,ok,,,manual
+K-DS-0004v3,src/ai/code/games/sports/K-DS-0004v3-meadow-wall-ball-flick.js,ok,,,auto
+K-DS-0005v2,src/ai/code/games/rhythm/K-DS-0005v2-flower-maze-lost-child-spot.js,ok,,,auto
+K-DS-0005v3,src/ai/code/games/adv/K-DS-0005v3-courtyard-window-cat-chase.js,ok,,,manual
+K-DS-0006v2,src/ai/code/games/rhythm/K-DS-0006v2-tideflat-kite-train.js,ok,,,auto
+K-DS-0006v3,src/ai/code/games/rhythm/K-DS-0006v3-thundercloud-pigeon-path.js,ok,,,manual
+K-DS-0007v2,src/ai/code/games/rhythm/K-DS-0007v2-ferry-boat-song-relay.js,ok,,,auto
+K-DS-0007v3,src/ai/code/games/rhythm/K-DS-0007v3-dawn-coop-rooster-crow.js,ok,,,auto
+K-DS-0008v2,src/ai/code/games/rhythm/K-DS-0008v2-red-soil-till-bot.js,ok,,,auto
+K-DS-0008v3,src/ai/code/games/sim/K-DS-0008v3-windy-hill-ox-sowing.js,ok,,,auto
+K-DS-0009v2,src/ai/code/games/sports/K-DS-0009v2-meadow-hopper-high-shot.js,ok,,,auto
+K-DS-0009v3,src/ai/code/games/sports/K-DS-0009v3-snow-jump-apex-press.js,ok,,,auto
+K-DS-0010v2,src/ai/code/games/sports/K-DS-0010v2-gorge-pool-brother-dive.js,ok,,,auto
+K-DS-0010v3,src/ai/code/games/rhythm/K-DS-0010v3-ice-shelf-penguin-cue.js,ok,,,manual
+K-DS-0011v2,src/ai/code/games/rhythm/K-DS-0011v2-hayloft-fiddle-swing-bow.js,ok,,,manual
+K-DS-0011v3,src/ai/code/games/rhythm/K-DS-0011v3-canal-gondola-waltz-pluck.js,ok,,,manual
+K-DS-0012v2,src/ai/code/games/rhythm/K-DS-0012v2-clockwork-hall-fan-parry.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認,,manual
+K-DS-0012v3,src/ai/code/games/rhythm/K-DS-0012v3-bamboo-grove-lean-cut.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認,,manual
+K-DS-0013v2,src/ai/code/games/rhythm/K-DS-0013v2-houseboat-bow-drum-roll.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認,,auto
+K-DS-0013v3,src/ai/code/games/rhythm/K-DS-0013v3-playhouse-geza-two-hand.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認,,manual
+K-DS-0014v2,src/ai/code/games/rhythm/K-DS-0014v2-canopy-gibbon-whoop.js,ok,,,auto
+K-DS-0014v3,src/ai/code/games/sports/K-DS-0014v3-pond-frog-croak-shove.js,ok,,,auto
+K-DS-0015v2,src/ai/code/games/sim/K-DS-0015v2-polar-camp-stake-count.js,ok,,,auto
+K-DS-0015v3,src/ai/code/games/rhythm/K-DS-0015v3-vineyard-post-waltz-drive.js,ok,,,auto
+K-DS-0016v2,src/ai/code/games/rhythm/K-DS-0016v2-potter-wheel-waltz.js,ok,,,manual
+K-DS-0016v3,src/ai/code/games/rhythm/K-DS-0016v3-abbey-board-damper.js,ok,,,auto
+K-DS-0017v2,src/ai/code/games/rhythm/K-DS-0017v2-snowfield-rabbit-hop.js,ok,,,auto
+K-DS-0017v3,src/ai/code/games/rhythm/K-DS-0017v3-toybox-jack-spring.js,ok,,,auto
+K-DS-0018v2,src/ai/code/games/sports/K-DS-0018v2-garden-kemari-arc-kick.js,ok,,,auto
+K-DS-0018v3,src/ai/code/games/sports/K-DS-0018v3-rainy-gym-target-kick.js,ok,,,auto
+K-DS-0019v2,src/ai/code/games/run/K-DS-0019v2-flower-stem-ant-climb.js,ok,,,manual
+K-DS-0019v3,src/ai/code/games/sports/K-DS-0019v3-shallow-sea-raft-stomp.js,ok,,,auto
+K-DS-0020v2,src/ai/code/games/rhythm/K-DS-0020v2-harbor-bell-fist-raise.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認,,auto
+K-DS-0020v3,src/ai/code/games/rhythm/K-DS-0020v3-sunflower-freeze-pump.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認,,auto
+K-DS-0021v2,src/ai/code/games/sports/K-DS-0021v2-danchi-shuttle-pull.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認,,auto
+K-DS-0021v3,src/ai/code/games/sports/K-DS-0021v3-fog-cricket-third-beat.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認,,auto
+K-DS-0022v2,src/ai/code/games/sports/K-DS-0022v2-outfield-wave-stand.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認,拍判定をonPressへ移し開始・結果はonTap,auto
+K-DS-0022v3,src/ai/code/games/rhythm/K-DS-0022v3-choir-riser-bow-count.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認,拍判定をonPressへ移し開始・結果はonTap,manual
+K-DS-0023v2,src/ai/code/games/rhythm/K-DS-0023v2-deepsea-tag-scanner.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認,拍判定をonPressへ移し開始・結果はonTap,manual
+K-DS-0023v3,src/ai/code/games/sports/K-DS-0023v3-pond-balloon-flag-toss.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認,,auto
+K-DS-0024v2,src/ai/code/games/sports/K-DS-0024v2-beach-ring-shove.js,ok,,,auto
+K-DS-0024v3,src/ai/code/games/sports/K-DS-0024v3-cloud-ledge-palm-wait.js,ok,,,auto
+K-DS-0025v2,src/ai/code/games/run/K-DS-0025v2-desert-tomb-trap-run.js,ok,,,manual
+K-DS-0025v3,src/ai/code/games/puzzle/K-DS-0025v3-carwash-brush-gap-bot.js,ok,,,auto
+K-DS-0026v2,src/ai/code/games/sim/K-DS-0026v2-moving-truck-box-stack.js,ok,,,auto
+K-DS-0026v3,src/ai/code/games/sim/K-DS-0026v3-florist-bench-waltz-sort.js,ok,,,auto
+K-DS-0027v2,src/ai/code/games/rhythm/K-DS-0027v2-clockwork-theater-twin-doors.js,ok,,,manual
+K-DS-0027v3,src/ai/code/games/rhythm/K-DS-0027v3-sundial-garden-lizard-peek.js,ok,,,auto
+K-DS-0028v2,src/ai/code/games/rhythm/K-DS-0028v2-paddle-steamer-crank.js,ok,,,auto
+K-DS-0028v3,src/ai/code/games/race/K-DS-0028v3-dragon-boat-drum-sprint.js,ok,,,manual
+K-DS-0029v2,src/ai/code/games/sim/K-DS-0029v2-apiary-jar-offbeat-drip.js,ok,,,auto
+K-DS-0029v3,src/ai/code/games/puzzle/K-DS-0029v3-banquet-honey-cake-tower.js,ok,,,auto
+K-DS-0030v2,src/ai/code/games/rhythm/K-DS-0030v2-bike-shop-spoke-break.js,ok,,,auto
+K-DS-0030v3,src/ai/code/games/rhythm/K-DS-0030v3-chair-shop-screw-echo.js,ok,,,auto
+K-DS-0031v2,src/ai/code/games/rhythm/K-DS-0031v2-highland-sky-lantern-flick.js,ok,,,manual
+K-DS-0031v3,src/ai/code/games/rhythm/K-DS-0031v3-rooftop-spring-balloon.js,ok,,,manual
+K-DS-0032v2,src/ai/code/games/rhythm/K-DS-0032v2-barber-chair-nod.js,ok,,,auto
+K-DS-0032v3,src/ai/code/games/quiz/K-DS-0032v3-radio-booth-pause-tally.js,ok,,,auto
+K-DS-0033v2,src/ai/code/games/fish/K-DS-0033v2-ice-hole-float-lift.js,ok,,,auto
+K-DS-0033v3,src/ai/code/games/fish/K-DS-0033v3-rental-boat-waltz-reel.js,ok,,,manual
+K-DS-0034v2,src/ai/code/games/rhythm/K-DS-0034v2-marble-shop-rubber-bed.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認,,auto
+K-DS-0034v3,src/ai/code/games/rhythm/K-DS-0034v3-balloon-plant-twin-bounce.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認,,auto
+K-DS-0035v2,src/ai/code/games/quiz/K-DS-0035v2-fork-works-long-ring.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認,,manual
+K-DS-0035v3,src/ai/code/games/sim/K-DS-0035v3-squirrel-larder-nut-sort.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認,,auto
+K-DS-0036v2,src/ai/code/games/rhythm/K-DS-0036v2-farrier-shoe-count.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認,,auto
+K-DS-0036v3,src/ai/code/games/sim/K-DS-0036v3-bell-mold-lid-ram.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認,,auto
+K-DS-0037v2,src/ai/code/games/rhythm/K-DS-0037v2-puppet-curtain-clapper.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認,,auto
+K-DS-0037v3,src/ai/code/games/rhythm/K-DS-0037v3-pass-gate-board-turns.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認,,auto
+K-DS-0038v2,src/ai/code/games/rhythm/K-DS-0038v2-dining-car-swing-snap.js,ok,,,auto
+K-DS-0038v3,src/ai/code/games/run/K-DS-0038v3-rainy-slope-shoeshine-walk.js,ok,,,auto
+K-DS-0039v2,src/ai/code/games/rhythm/K-DS-0039v2-winter-hall-rope-cheer.js,ok,,,auto
+K-DS-0039v3,src/ai/code/games/rhythm/K-DS-0039v3-ship-wedding-clap-medley.js,ok,,,auto
+K-DS-0040v2,src/ai/code/games/puzzle/K-DS-0040v2-noodle-mill-ribbon-cut.js,ok,,,manual
+K-DS-0040v3,src/ai/code/games/sports/K-DS-0040v3-charcoal-yard-log-split.js,ok,,,auto
+K-DS-0041v2,src/ai/code/games/puzzle/K-DS-0041v2-waterway-jet-gap-step.js,ok,,,auto
+K-DS-0041v3,src/ai/code/games/run/K-DS-0041v3-night-bog-lantern-post.js,ok,,,auto
+K-DS-0042v2,src/ai/code/games/puzzle/K-DS-0042v2-oasis-smoke-relay.js,ok,,,auto
+K-DS-0042v3,src/ai/code/games/rhythm/K-DS-0042v3-plateau-relay-orb-flick.js,ok,,,auto
+K-DS-0043v2,src/ai/code/games/sports/K-DS-0043v2-canopy-rope-nut-walk.js,ok,,,auto
+K-DS-0043v3,src/ai/code/games/sports/K-DS-0043v3-frozen-river-floe-hop.js,ok,,,auto
+K-DS-0044v2,src/ai/code/games/rhythm/K-DS-0044v2-fish-market-beat-cards.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認,,auto
+K-DS-0044v3,src/ai/code/games/rhythm/K-DS-0044v3-gorge-raft-paddle-call.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認,,auto
+K-DS-0045v2,src/ai/code/games/sim/K-DS-0045v2-highland-inn-flour-rub.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認,,auto
+K-DS-0045v3,src/ai/code/games/sim/K-DS-0045v3-school-kitchen-breading-sort.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認,,auto
+K-DS-0046v2,src/ai/code/games/rhythm/K-DS-0046v2-aerobatic-slot-follow.js,ok,,,auto
+K-DS-0046v3,src/ai/code/games/run/K-DS-0046v3-steel-tower-swing-climb.js,ok,,,auto
+K-DS-0047v2,src/ai/code/games/sports/K-DS-0047v2-dusk-river-nut-kick.js,ok,,,auto
+K-DS-0047v3,src/ai/code/games/sports/K-DS-0047v3-rain-pitch-rebound-volley.js,ok,,,auto
+K-DS-0048v2,src/ai/code/games/sim/K-DS-0048v2-pottery-fair-cup-stack.js,ok,,,auto
+K-DS-0048v3,src/ai/code/games/sports/K-DS-0048v3-chestnut-grove-big-catch.js,ok,,,auto
+K-DS-0049v2,src/ai/code/games/rhythm/K-DS-0049v2-snow-park-sled-echo.js,ok,,,manual
+K-DS-0049v3,src/ai/code/games/rhythm/K-DS-0049v3-dam-crane-hand-signal.js,ok,,,auto
+K-DS-0050v2,src/ai/code/games/run/K-DS-0050v2-library-tower-spring-climb.js,ok,,,auto
+K-DS-0050v3,src/ai/code/games/puzzle/K-DS-0050v3-dusk-forest-glider-gap.js,ok,,,auto
+K-DS-0051v2,src/ai/code/games/rhythm/K-DS-0051v2-island-beach-bell-drums.js,ok,,,auto
+K-DS-0051v3,src/ai/code/games/rhythm/K-DS-0051v3-railway-opening-tunnel-roll.js,ok,,,auto
+K-DS-0052v2,src/ai/code/games/adv/K-DS-0052v2-barn-kid-goat-chase.js,ok,,,auto
+K-DS-0052v3,src/ai/code/games/rhythm/K-DS-0052v3-shelter-puppy-paw-feint.js,ok,,,auto
+K-DS-0053v2,src/ai/code/games/rhythm/K-DS-0053v2-frozen-trough-crow-waltz.js,ok,,,auto
+K-DS-0053v3,src/ai/code/games/run/K-DS-0053v3-stump-forest-woodpecker-climb.js,ok,,,auto
+K-DS-0054v2,src/ai/code/games/sports/K-DS-0054v2-lake-float-palm-push.js,ok,,,auto
+K-DS-0054v3,src/ai/code/games/rhythm/K-DS-0054v3-highland-ram-head-push.js,ok,,,auto
+K-DS-0055v2,src/ai/code/games/rhythm/K-DS-0055v2-harbor-loft-foot-cards.js,ok,,,auto
+K-DS-0055v3,src/ai/code/games/sim/K-DS-0055v3-moon-beach-crane-waltz.js,ok,,,auto
+K-DS-0056v2,src/ai/code/games/rhythm/K-DS-0056v2-fruit-stall-toss-slice.js,ok,,,auto
+K-DS-0056v3,src/ai/code/games/rhythm/K-DS-0056v3-snow-plaza-ice-chip-show.js,ok,,,auto
+K-DS-0057v2,src/ai/code/games/sports/K-DS-0057v2-gym-mat-flip-spot.js,ok,,,auto
+K-DS-0057v3,src/ai/code/games/sports/K-DS-0057v3-new-year-ladder-sway-hold.js,ok,,,auto
+K-DS-0058v2,src/ai/code/games/rhythm/K-DS-0058v2-yarn-yoke-stack.js,ok,,,auto
+K-DS-0058v3,src/ai/code/games/rhythm/K-DS-0058v3-storehouse-temari-drop.js,ok,,,manual
+K-DS-0059v2,src/ai/code/games/race/K-DS-0059v2-sled-dog-start-dash.js,ok,,,manual
+K-DS-0059v3,src/ai/code/games/sports/K-DS-0059v3-trampoline-ring-bounce-out.js,ok,,,auto
+K-DS-0060v2,src/ai/code/games/rhythm/K-DS-0060v2-chapel-choir-clap-hush.js,ok,,,auto
+K-DS-0060v3,src/ai/code/games/quiz/K-DS-0060v3-civic-hall-clap-tally.js,ok,,,auto
+K-DS-0061v2,src/ai/code/games/rhythm/K-DS-0061v2-night-station-chime-rope.js,ok,,,auto
+K-DS-0061v3,src/ai/code/games/rhythm/K-DS-0061v3-projection-booth-reel-count.js,ok,,,auto
+K-DS-0062v2,src/ai/code/games/rhythm/K-DS-0062v2-underground-mall-glow-route.js,ok,,,auto
+K-DS-0062v3,src/ai/code/games/adv/K-DS-0062v3-night-fountain-spout-chase.js,ok,,,auto
+K-GBA-0001v2,src/ai/code/games/rhythm/K-GBA-0001v2-cloud-sling-return.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認,,auto
+K-GBA-0001v3,src/ai/code/games/sports/K-GBA-0001v3-snowball-beat-shove.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認,,auto
+K-GBA-0002v2,src/ai/code/games/sim/K-GBA-0002v2-moon-sprout-pinch.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認,,auto
+K-GBA-0002v3,src/ai/code/games/rhythm/K-GBA-0002v3-shearing-shed-tuft-spot.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認,,auto
+K-GBA-0003v2,src/ai/code/games/run/K-GBA-0003v2-puddle-avenue-drumline.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認,,auto
+K-GBA-0003v3,src/ai/code/games/sports/K-GBA-0003v3-beam-duckling-waltz.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認,,auto
+K-GBA-0004v2,src/ai/code/games/sports/K-GBA-0004v2-harbor-bigger-sack-bat.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認,,auto
+K-GBA-0004v3,src/ai/code/games/rhythm/K-GBA-0004v3-laundry-yard-wind-swat.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認,,auto
+K-GBA-0005v2,src/ai/code/games/sports/K-GBA-0005v2-riverbank-sandlot-swing.js,ok,,,auto
+K-GBA-0005v3,src/ai/code/games/sports/K-GBA-0005v3-night-gym-break-swing.js,ok,,,auto
+K-GBA-0006v2,src/ai/code/games/rhythm/K-GBA-0006v2-cobble-plaza-tile-break.js,ok,,,auto
+K-GBA-0006v3,src/ai/code/games/sim/K-GBA-0006v3-glacier-ice-wedge-call.js,ok,,,auto
+K-GBA-0007v2,src/ai/code/games/rhythm/K-GBA-0007v2-windmill-sail-duck.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認,,manual
+K-GBA-0007v3,src/ai/code/games/run/K-GBA-0007v3-sheepdog-fence-run.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認,,auto
+K-GBA-0008v2,src/ai/code/games/sim/K-GBA-0008v2-zero-g-signal-echo.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認,,auto
+K-GBA-0008v3,src/ai/code/games/rhythm/K-GBA-0008v3-shadow-puppet-trail.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認,,auto
+K-GBA-0009v2,src/ai/code/games/rhythm/K-GBA-0009v2-paddy-ridge-seedling-walk.js,ok,,,auto
+K-GBA-0009v3,src/ai/code/games/rhythm/K-GBA-0009v3-night-rink-blade-echo.js,ok,,,auto
+K-GBA-0010v2,src/ai/code/games/sports/K-GBA-0010v2-schoolyard-long-rope-count.js,ok,,,auto
+K-GBA-0010v3,src/ai/code/games/sports/K-GBA-0010v3-storm-deck-hawser-hop.js,ok,,,auto
+K-GBA-0011v2,src/ai/code/games/rhythm/K-GBA-0011v2-signshop-model-stroke.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認,,auto
+K-GBA-0011v3,src/ai/code/games/rhythm/K-GBA-0011v3-snowyard-broom-hold.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認,,auto
+K-GBA-0012v2,src/ai/code/games/rhythm/K-GBA-0012v2-cave-drip-stone-pair.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認,,auto
+K-GBA-0012v3,src/ai/code/games/rhythm/K-GBA-0012v3-pass-teahouse-clap-count.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認,,auto
+K-GBA-0013v2,src/ai/code/games/rhythm/K-GBA-0013v2-flower-field-hush-net.js,ok,,,auto
+K-GBA-0013v3,src/ai/code/games/adv/K-GBA-0013v3-orchard-beetle-chase.js,ok,,,auto
+K-GBA-0014v2,src/ai/code/games/sim/K-GBA-0014v2-sorting-room-parcel-flick.js,ok,,,auto
+K-GBA-0014v3,src/ai/code/games/sports/K-GBA-0014v3-pizza-oven-dough-relay.js,ok,,,auto
+K-GBA-0015v2,src/ai/code/games/rhythm/K-GBA-0015v2-library-storytime-hush.js,ok,,,auto
+K-GBA-0015v3,src/ai/code/games/quiz/K-GBA-0015v3-rooftop-star-count.js,ok,,,auto
+K-GBA-0016v2,src/ai/code/games/rhythm/K-GBA-0016v2-ice-palace-ring-carve.js,ok,,,auto
+K-GBA-0016v3,src/ai/code/games/rhythm/K-GBA-0016v3-caravan-sand-constellation.js,ok,,,auto
+K-GBA-0017v2,src/ai/code/games/run/K-GBA-0017v2-snow-alley-tofu-walk.js,ok,,,auto
+K-GBA-0017v3,src/ai/code/games/rhythm/K-GBA-0017v3-snow-forest-deer-hush.js,ok,,,auto
+K-GBA-0018v2,src/ai/code/games/rhythm/K-GBA-0018v2-pot-stall-sway-match.js,ok,,,auto
+K-GBA-0018v3,src/ai/code/games/rhythm/K-GBA-0018v3-greenhouse-gutter-drip-count.js,ok,,,auto
+K-GBA-0019v2,src/ai/code/games/shoot/K-GBA-0019v2-lakeside-acorn-sling.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認,,auto
+K-GBA-0019v3,src/ai/code/games/sim/K-GBA-0019v3-rooftop-seed-drop.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認,,auto
+K-GBA-0020v2,src/ai/code/games/puzzle/K-GBA-0020v2-mine-hoist-signal-wire.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認,,auto
+K-GBA-0020v3,src/ai/code/games/sim/K-GBA-0020v3-baggage-claim-tag-sort.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認,,auto
+K-GBA-0021v2,src/ai/code/games/sports/K-GBA-0021v2-steppe-cloth-target-sling.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認,,auto
+K-GBA-0021v3,src/ai/code/games/rhythm/K-GBA-0021v3-luthier-string-hold.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認,,auto
+K-GBA-0022v2,src/ai/code/games/rhythm/K-GBA-0022v2-theater-pit-flat-brush.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認,,auto
+K-GBA-0022v3,src/ai/code/games/rhythm/K-GBA-0022v3-bandstand-leaf-sweep.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認,,auto
+K-GBA-0023v2,src/ai/code/games/sports/K-GBA-0023v2-nestbox-rope-climb.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認,,auto
+K-GBA-0023v3,src/ai/code/games/run/K-GBA-0023v3-icefall-shard-sway.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認,,auto
+K-GBA-0024v2,src/ai/code/games/rhythm/K-GBA-0024v2-aquarium-signal-trace.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認,,auto
+K-GBA-0024v3,src/ai/code/games/puzzle/K-GBA-0024v3-sashiko-thread-connect.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認,,auto
+K-GBA-0025v2,src/ai/code/games/rhythm/K-GBA-0025v2-breakwater-bell-echo.js,ok,,,auto
+K-GBA-0025v3,src/ai/code/games/rhythm/K-GBA-0025v3-schoolroom-xylo-waltz.js,ok,,,auto
+K-GBA-0026v2,src/ai/code/games/run/K-GBA-0026v2-tidepool-crab-wave-hop.js,ok,,,auto
+K-GBA-0026v3,src/ai/code/games/sports/K-GBA-0026v3-roundpen-calf-push.js,ok,,,auto
+K-GBA-0027v2,src/ai/code/games/rhythm/K-GBA-0027v2-fog-raft-bell-tally.js,ok,,,auto
+K-GBA-0027v3,src/ai/code/games/puzzle/K-GBA-0027v3-clockshop-twin-pendulum.js,ok,,,auto
+K-GBA-0028v2,src/ai/code/games/rhythm/K-GBA-0028v2-brewery-hoop-drive.js,ok,,,auto
+K-GBA-0028v3,src/ai/code/games/sports/K-GBA-0028v3-shipyard-trenail-echo.js,ok,,,auto
+K-GBA-0029v2,src/ai/code/games/rhythm/K-GBA-0029v2-runway-wand-marshal.js,ok,,,auto
+K-GBA-0029v3,src/ai/code/games/rhythm/K-GBA-0029v3-lodge-whistle-turn.js,ok,,,manual
+K-GBA-0030v2,src/ai/code/games/sim/K-GBA-0030v2-subway-vine-chase.js,ok,,,auto
+K-GBA-0030v3,src/ai/code/games/sim/K-GBA-0030v3-tea-slope-swing-pick.js,ok,,,auto
+K-GBA-0031v2,src/ai/code/games/rhythm/K-GBA-0031v2-kitchen-pass-hand-signal.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認,,auto
+K-GBA-0031v3,src/ai/code/games/rhythm/K-GBA-0031v3-tailor-chalk-line-cut.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認,,auto
+K-Wii-0001v2,src/ai/code/games/rhythm/K-Wii-0001v2-mannequin-workshop-pose-check.js,ok,,,auto
+K-Wii-0001v3,src/ai/code/games/puzzle/K-Wii-0001v3-picture-book-atelier-sketch-pair.js,ok,,,auto
+K-X-0001v2,src/ai/code/games/rhythm/K-X-0001v2-harbor-taiko-lantern-pick.js,ok,,,auto
+K-X-0001v3,src/ai/code/games/rhythm/K-X-0001v3-estuary-ferry-drum-call.js,ok,,,auto
+K-X-0002v2,src/ai/code/games/rhythm/K-X-0002v2-mill-loft-pestle-drop.js,ok,,,auto
+K-X-0002v3,src/ai/code/games/rhythm/K-X-0002v3-woodcutter-stump-relay.js,ok,,,auto
+K-X-0003v2,src/ai/code/games/rhythm/K-X-0003v2-steam-cab-coal-stoke.js,ok,,,auto
+K-X-0003v3,src/ai/code/games/rhythm/K-X-0003v3-crossing-hut-lead-bell.js,ok,,,manual
+K-X-0004v2,src/ai/code/games/rhythm/K-X-0004v2-steamer-whistle-cord.js,ok,,,auto
+K-X-0004v3,src/ai/code/games/rhythm/K-X-0004v3-town-hall-stamp-count.js,ok,,,auto
+K-X-0005v2,src/ai/code/games/sim/K-X-0005v2-antique-pot-seal-rub.js,ok,,,auto
+K-X-0005v3,src/ai/code/games/sports/K-X-0005v3-dig-site-plug-push.js,ok,,,auto
+K-X-0006v2,src/ai/code/games/rhythm/K-X-0006v2-bridge-opening-drum-medley.js,ok,,,auto
+K-X-0006v3,src/ai/code/games/adv/K-X-0006v3-canal-lamplight-chase.js,ok,,,auto
+K-X-0007v2,src/ai/code/games/run/K-X-0007v2-key-stair-grain-dodge.js,ok,,,auto
+K-X-0007v3,src/ai/code/games/rhythm/K-X-0007v3-lobby-piano-chord-pinch.js,ok,,,auto
+K-X-0008v2,src/ai/code/games/rhythm/K-X-0008v2-music-box-cylinder-swing.js,ok,,,auto
+K-X-0008v3,src/ai/code/games/puzzle/K-X-0008v3-locksmith-bench-key-offbeat.js,ok,,,auto
+K-X-0009v2,src/ai/code/games/rhythm/K-X-0009v2-bus-stop-rain-gutter-drop.js,ok,,,auto
+K-X-0009v3,src/ai/code/games/puzzle/K-X-0009v3-dew-garden-spider-web.js,ok,,,auto
+K-X-0010v2,src/ai/code/games/sim/K-X-0010v2-highland-berry-basket-sort.js,ok,,,auto
+K-X-0010v3,src/ai/code/games/puzzle/K-X-0010v3-candy-shop-pair-bag.js,ok,,,auto
+K-X-0011v2,src/ai/code/games/rhythm/K-X-0011v2-snow-crossing-blinker-wave.js,ok,,,auto
+K-X-0011v3,src/ai/code/games/sim/K-X-0011v3-parking-tower-arrow-slam.js,ok,,,manual
+K-X-0012v2,src/ai/code/games/shoot/K-X-0012v2-spaceport-tower-signal-lock.js,ok,,,manual
+K-X-0012v3,src/ai/code/games/rhythm/K-X-0012v3-ice-cave-icicle-echo-cut.js,ok,,,auto
+K-X-0013v2,src/ai/code/games/sim/K-X-0013v2-spice-stall-scale-waltz.js,ok,,,manual
+K-X-0013v3,src/ai/code/games/race/K-X-0013v3-rainy-night-tram-lamp-chase.js,ok,,,manual
+K-X-0014v2,src/ai/code/games/rhythm/K-X-0014v2-hill-shepherd-horn-canon.js,ok,,,auto
+K-X-0014v3,src/ai/code/games/puzzle/K-X-0014v3-nursery-block-chant-tower.js,ok,,,auto
+K-X-0015v2,src/ai/code/games/rhythm/K-X-0015v2-runway-back-stage-pose.js,ok,,,auto
+K-X-0015v3,src/ai/code/games/rhythm/K-X-0015v3-neon-calligraphy-stage-ma.js,ok,,,auto
+K-X-0016v2,src/ai/code/games/rhythm/K-X-0016v2-bamboo-xylo-hand-echo.js,ok,,,auto
+K-X-0016v3,src/ai/code/games/rhythm/K-X-0016v3-onsen-hall-koto-dyad.js,ok,,,auto
+K-X-0017v2,src/ai/code/games/puzzle/K-X-0017v2-snowpeak-gate-pose-slalom.js,ok,,,auto
+K-X-0017v3,src/ai/code/games/run/K-X-0017v3-falls-cave-otter-log-hop.js,ok,,,auto
+K-X-0018v2,src/ai/code/games/run/K-X-0018v2-harbor-fireworks-climb.js,ok,,,auto
+K-X-0018v3,src/ai/code/games/puzzle/K-X-0018v3-sandcastle-hermit-shell-slip.js,ok,,,auto
+K-X-0019v2,src/ai/code/games/rhythm/K-X-0019v2-rain-garden-basin-ripple.js,ok,,,auto
+K-X-0019v3,src/ai/code/games/sports/K-X-0019v3-harbor-glass-globe-pick.js,ok,,,auto
+K-X-0020v2,src/ai/code/games/puzzle/K-X-0020v2-sign-back-offbeat-wiring.js,ok,,,auto
+K-X-0020v3,src/ai/code/games/rhythm/K-X-0020v3-salt-mine-lantern-pace.js,ok,,,auto
+K-X-0021v2,src/ai/code/games/sim/K-X-0021v2-iron-bridge-bolt-scrub.js,ok,,,auto
+K-X-0021v3,src/ai/code/games/sim/K-X-0021v3-terrace-inlet-crank-count.js,ok,,,auto
+K-X-0022v2,src/ai/code/games/rhythm/K-X-0022v2-care-home-bell-wheel.js,ok,,,auto
+K-X-0022v3,src/ai/code/games/rhythm/K-X-0022v3-wind-band-cymbal-wait.js,ok,,,auto
+K-X-0023v2,src/ai/code/games/rhythm/K-X-0023v2-ferris-wheel-summit-round.js,ok,,,auto
+K-X-0023v3,src/ai/code/games/rhythm/K-X-0023v3-sugar-turntable-cube-tower.js,ok,,,auto
+K-X-0024v2,src/ai/code/games/rhythm/K-X-0024v2-beach-shell-whistle-pair.js,ok,,,auto
+K-X-0024v3,src/ai/code/games/run/K-X-0024v3-tree-spiral-post-climb.js,ok,,,auto
+K-X-0025v2,src/ai/code/games/quiz/K-X-0025v2-forecast-room-sun-rain-drill.js,ok,,,manual
+K-X-0025v3,src/ai/code/games/sim/K-X-0025v3-dried-goods-heavy-bag.js,ok,,,auto
+K-X-0026v2,src/ai/code/games/rhythm/K-X-0026v2-underlake-string-rub.js,ok,,,auto
+K-X-0026v3,src/ai/code/games/rhythm/K-X-0026v3-courtyard-harp-release.js,ok,,,auto
+K-X-0027v2,src/ai/code/games/sim/K-X-0027v2-bookshop-shelf-split.js,ok,,,auto
+K-X-0027v3,src/ai/code/games/puzzle/K-X-0027v3-riverbank-sibling-cairn.js,fixed,,終了確定後の入力を止め拍の停止とは独立した経過時間に上限,auto
+K-X-0028v2,src/ai/code/games/rhythm/K-X-0028v2-club-room-pad-drill.js,ok,,,auto
+K-X-0029v2,src/ai/code/games/rhythm/K-X-0029v2-radio-room-dial-swing.js,ok,,,auto
+K-X-0029v3,src/ai/code/games/rhythm/K-X-0029v3-liner-bridge-helm-horn.js,ok,,,auto
+K-X-0030v2,src/ai/code/games/shoot/K-X-0030v2-vacant-lot-firefly-cage.js,ok,,,auto
+K-X-0030v3,src/ai/code/games/shoot/K-X-0030v3-moon-wheat-light-sling.js,ok,,,auto
+K-X-0031v2,src/ai/code/games/rhythm/K-X-0031v2-ring-wall-flag-guide.js,ok,,,auto
+K-X-0031v3,src/ai/code/games/rhythm/K-X-0031v3-spinning-wheel-spiral-waltz.js,ok,,,auto
+K-X-0032v2,src/ai/code/games/sports/K-X-0032v2-autumn-plaza-stilt-walk.js,ok,,,auto
+K-X-0032v3,src/ai/code/games/rhythm/K-X-0032v3-jungle-vine-glowstone-rub.js,ok,,,auto
+K-X-0033v2,src/ai/code/games/race/K-X-0033v2-copper-mine-trolley-swerve.js,ok,,,auto
+K-X-0033v3,src/ai/code/games/sim/K-X-0033v3-snow-base-chute-rope.js,ok,,,auto
+K-X-0034v2,src/ai/code/games/board/K-X-0034v2-giant-board-garden-hop.js,ok,,,auto
+K-X-0034v3,src/ai/code/games/rhythm/K-X-0034v3-temple-lotus-frog-drop.js,ok,,,auto
+K-X-0035v2,src/ai/code/games/rhythm/K-X-0035v2-radio-room-tone-cards.js,ok,,,auto
+K-X-0035v3,src/ai/code/games/puzzle/K-X-0035v3-snow-woodshed-log-stack.js,ok,,,auto
+K-X-0036v2,src/ai/code/games/rhythm/K-X-0036v2-drawbridge-brake-hold.js,ok,,,auto
+K-X-0036v3,src/ai/code/games/sports/K-X-0036v3-seaside-tandem-push.js,ok,,,auto
+K-X-0037v2,src/ai/code/games/rhythm/K-X-0037v2-starless-owl-hoot-echo.js,ok,,,auto
+K-X-0038v2,src/ai/code/games/run/K-X-0038v2-fog-lake-horn-row.js,ok,,,auto
+K-X-0038v3,src/ai/code/games/rhythm/K-X-0038v3-snowstorm-bell-trail.js,ok,,,auto
+K-X-0039v2,src/ai/code/games/puzzle/K-X-0039v2-net-shed-fishlight-thread.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認,,auto
+K-X-0039v3,src/ai/code/games/quiz/K-X-0039v3-riverbank-firework-tally.js,needs_human,初回入力前に音源APIを呼ぶため実機で発音確認,,auto
