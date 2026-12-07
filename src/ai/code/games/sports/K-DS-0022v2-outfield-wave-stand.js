@@ -539,9 +539,13 @@
   }
 
   // ── 入力 ───────────────────────────────────────────────
-  game.onTap(function(x, y) {
+  game.onTap(function() {
     if (state === S.ATTRACT) { game.audio.play('se_coin'); state = S.PLAYING; initGame(); return; }
     if (state === S.RESULT) { game.audio.play('se_tap', 0.3); state = S.ATTRACT; initGame(); demo.t = 0; demo.cyc = 0; return; }
+  });
+
+  game.onPress(function() {
+    if (state !== S.PLAYING) return;
     var res = standUp();
     if (res === 'locked') {
       game.audio.play('se_tap', 0.2);
