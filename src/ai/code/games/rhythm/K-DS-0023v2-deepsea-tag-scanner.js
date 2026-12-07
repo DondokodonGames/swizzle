@@ -234,11 +234,15 @@
   var VX0 = 70, VX1 = 1010, VY0 = 400, VY1 = 1180;
   function drawSea() {
     var e = game.time.elapsed;
-    game.draw.gradient(VY0, VY1, [[0, C.sea], [1, C.deep]]);
-    // 遠くの岩棚(大きいドット)
-    for (var x = VX0; x < VX1; x += DOT * 2) {
-      var hgt = 3 + Math.round(2 * Math.sin(x * 0.013) + Math.sin(x * 0.041));
-      game.draw.rect(x, VY1 - hgt * DOT * 2, DOT * 2, hgt * DOT * 2, C.hull);
+    if (game.draw.hasImage && game.draw.hasImage('scene')) {
+      game.draw.image('scene', 0, VY0, W, VY1 - VY0);
+    } else {
+      game.draw.gradient(VY0, VY1, [[0, C.sea], [1, C.deep]]);
+      // 遠くの岩棚(大きいドット)
+      for (var x = VX0; x < VX1; x += DOT * 2) {
+        var hgt = 3 + Math.round(2 * Math.sin(x * 0.013) + Math.sin(x * 0.041));
+        game.draw.rect(x, VY1 - hgt * DOT * 2, DOT * 2, hgt * DOT * 2, C.hull);
+      }
     }
     // マリンスノー
     for (var i = 0; i < SNOW.length; i++) {

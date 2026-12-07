@@ -250,9 +250,14 @@
   function drawCanal() {
     var t = game.time.elapsed, d = dist();
     var dark = running && isDark(beatN);
-    game.draw.gradient(0, H, [[0, C.sky], [0.2, C.dusk], [0.45, C.night], [1, C.night]]);
+    var hasCanalArt = game.draw.hasImage && game.draw.hasImage('scene');
+    if (hasCanalArt) {
+      game.draw.image('scene', 0, 0, W, H);
+    } else {
+      game.draw.gradient(0, H, [[0, C.sky], [0.2, C.dusk], [0.45, C.night], [1, C.night]]);
+    }
     // 水面(縦にのびる運河)と流れるひし形の波
-    game.draw.rect(250, 420, 580, 1060, '#3a6f8c');
+    game.draw.rect(250, 420, 580, 1060, '#3a6f8c', hasCanalArt ? 0.45 : 1);
     for (var r = 0; r < 14; r++) {
       var wy = 420 + ((r * 97 + d * 1.0) % 1060);
       var wx = 300 + hash(r) * 480;

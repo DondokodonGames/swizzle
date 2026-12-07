@@ -22,6 +22,7 @@ game.draw.rect(x, y, w, h, color, alpha?)
 game.draw.circle(x, y, r, color, alpha?)
 game.draw.text(str, x, y, {size, color, align, bold, font})
 game.draw.line(x1, y1, x2, y2, color, width?)
+game.draw.hasImage(id)                    // 画像が描画可能なとき true
 game.draw.image(id, x, y, w, h, rotation?)  // アセット登録時のみ
 game.end.success(score, stats?)          // stats は {goods: 5, ...} 任意
 game.end.failure(stats?)                 // スコアは 0 になる

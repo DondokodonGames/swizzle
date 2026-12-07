@@ -223,11 +223,16 @@
 
   function drawRink() {
     var t = game.time.elapsed;
-    game.draw.gradient(0, H, [[0, '#f8fbfd'], [1, C.bg]]);
+    var hasRinkArt = game.draw.hasImage && game.draw.hasImage('scene');
+    if (hasRinkArt) {
+      game.draw.image('scene', 0, 0, W, H);
+    } else {
+      game.draw.gradient(0, H, [[0, '#f8fbfd'], [1, C.bg]]);
+    }
     // 柔らかい影→フェンス→氷面
     game.draw.rect(RX0 - 10, RY0 + 24, RX1 - RX0 + 20, RY1 - RY0 + 10, '#5a7a90', 0.12);
-    game.draw.rect(RX0 - 24, RY0 - 24, RX1 - RX0 + 48, RY1 - RY0 + 48, C.rim);
-    game.draw.rect(RX0, RY0, RX1 - RX0, RY1 - RY0, C.ice);
+    game.draw.rect(RX0 - 24, RY0 - 24, RX1 - RX0 + 48, RY1 - RY0 + 48, C.rim, hasRinkArt ? 0.32 : 1);
+    game.draw.rect(RX0, RY0, RX1 - RX0, RY1 - RY0, C.ice, hasRinkArt ? 0.34 : 1);
     game.draw.circle(540, 850, 160, '#ffffff', 0.5);
     game.draw.rect(RX0, 846, RX1 - RX0, 8, '#c8e0f0');
     // 滑っている客(丸い塊)

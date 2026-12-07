@@ -1,0 +1,252 @@
+[
+  {
+    "game": "I-DS-0017v2-bamboo-gold-frog-chase.js",
+    "image": {
+      "id": "scene",
+      "file": "moonlit-bamboo/scene.webp",
+      "usage": "プレイ画面の背景",
+      "promptRef": "art-atlas",
+      "panel": [
+        1,
+        1
+      ]
+    },
+    "audio": {
+      "id": "se_coin",
+      "file": "moonlit-bamboo/start.ogg",
+      "usage": "開始ジングル（既存SE枠）",
+      "promptRef": "original-jingle",
+      "midi": [
+        76,
+        81,
+        83
+      ],
+      "timbre": "marimba"
+    }
+  },
+  {
+    "game": "I-GBA-0015v3-airlock-dash-bot.js",
+    "image": {
+      "id": "scene",
+      "file": "orbital-airlock/scene.webp",
+      "usage": "プレイ画面の背景",
+      "promptRef": "art-atlas",
+      "panel": [
+        1,
+        2
+      ]
+    },
+    "audio": {
+      "id": "se_coin",
+      "file": "orbital-airlock/start.ogg",
+      "usage": "開始ジングル（既存SE枠）",
+      "promptRef": "original-jingle",
+      "midi": [
+        57,
+        69,
+        76
+      ],
+      "timbre": "synth"
+    }
+  },
+  {
+    "game": "I-3DS-0013v2-rink-crack-hose-seal.js",
+    "image": {
+      "id": "scene",
+      "file": "daylight-rink/scene.webp",
+      "usage": "プレイ画面の背景",
+      "promptRef": "art-atlas",
+      "panel": [
+        1,
+        3
+      ]
+    },
+    "audio": {
+      "id": "se_coin",
+      "file": "daylight-rink/start.ogg",
+      "usage": "開始ジングル（既存SE枠）",
+      "promptRef": "original-jingle",
+      "midi": [
+        79,
+        76,
+        86
+      ],
+      "timbre": "glass"
+    }
+  },
+  {
+    "game": "J-N6424-0018v2-cornfield-firework-maze.js",
+    "image": {
+      "id": "scene",
+      "file": "festival-cornfield/scene.webp",
+      "usage": "プレイ画面の背景",
+      "promptRef": "art-atlas",
+      "panel": [
+        1,
+        4
+      ]
+    },
+    "audio": {
+      "id": "se_coin",
+      "file": "festival-cornfield/start.ogg",
+      "usage": "開始ジングル（既存SE枠）",
+      "promptRef": "original-jingle",
+      "midi": [
+        67,
+        70,
+        77
+      ],
+      "timbre": "marimba"
+    }
+  },
+  {
+    "game": "J-Switch-0018v2-sock-line-rival.js",
+    "image": {
+      "id": "scene",
+      "file": "moonlit-wash-yard/scene.webp",
+      "usage": "プレイ画面の背景",
+      "promptRef": "art-atlas",
+      "panel": [
+        1,
+        5
+      ]
+    },
+    "audio": {
+      "id": "se_coin",
+      "file": "moonlit-wash-yard/start.ogg",
+      "usage": "開始ジングル（既存SE枠）",
+      "promptRef": "original-jingle",
+      "midi": [
+        60,
+        64,
+        72
+      ],
+      "timbre": "pulse"
+    }
+  },
+  {
+    "game": "J-N644-0006v2-costume-shop-face-paint.js",
+    "image": {
+      "id": "scene",
+      "file": "plum-costume-room/scene.webp",
+      "usage": "プレイ画面の背景",
+      "promptRef": "art-atlas",
+      "panel": [
+        2,
+        1
+      ]
+    },
+    "audio": {
+      "id": "se_coin",
+      "file": "plum-costume-room/start.ogg",
+      "usage": "開始ジングル（既存SE枠）",
+      "promptRef": "original-jingle",
+      "midi": [
+        69,
+        72,
+        79
+      ],
+      "timbre": "glass"
+    }
+  },
+  {
+    "game": "K-DS-0005v3-courtyard-window-cat-chase.js",
+    "image": {
+      "id": "scene",
+      "file": "terracotta-courtyard/scene.webp",
+      "usage": "プレイ画面の背景",
+      "promptRef": "art-atlas",
+      "panel": [
+        2,
+        2
+      ]
+    },
+    "audio": {
+      "id": "se_coin",
+      "file": "terracotta-courtyard/start.ogg",
+      "usage": "開始ジングル（既存SE枠）",
+      "promptRef": "original-jingle",
+      "midi": [
+        67,
+        71,
+        74
+      ],
+      "timbre": "marimba"
+    }
+  },
+  {
+    "game": "K-DS-0023v2-deepsea-tag-scanner.js",
+    "image": {
+      "id": "scene",
+      "file": "deepsea-window/scene.webp",
+      "usage": "プレイ画面の背景",
+      "promptRef": "art-atlas",
+      "panel": [
+        2,
+        3
+      ]
+    },
+    "audio": {
+      "id": "se_coin",
+      "file": "deepsea-window/start.ogg",
+      "usage": "開始ジングル（既存SE枠）",
+      "promptRef": "original-jingle",
+      "midi": [
+        62,
+        65,
+        74
+      ],
+      "timbre": "synth"
+    }
+  },
+  {
+    "game": "K-DS-0011v3-canal-gondola-waltz-pluck.js",
+    "image": {
+      "id": "scene",
+      "file": "twilight-canal/scene.webp",
+      "usage": "プレイ画面の背景",
+      "promptRef": "art-atlas",
+      "panel": [
+        2,
+        4
+      ]
+    },
+    "audio": {
+      "id": "se_coin",
+      "file": "twilight-canal/start.ogg",
+      "usage": "開始ジングル（既存SE枠）",
+      "promptRef": "original-jingle",
+      "midi": [
+        65,
+        68,
+        77
+      ],
+      "timbre": "glass"
+    }
+  },
+  {
+    "game": "K-X-0003v3-crossing-hut-lead-bell.js",
+    "image": {
+      "id": "scene",
+      "file": "rail-valley/scene.webp",
+      "usage": "プレイ画面の背景",
+      "promptRef": "art-atlas",
+      "panel": [
+        2,
+        5
+      ]
+    },
+    "audio": {
+      "id": "se_coin",
+      "file": "rail-valley/start.ogg",
+      "usage": "開始ジングル（既存SE枠）",
+      "promptRef": "original-jingle",
+      "midi": [
+        64,
+        73,
+        76
+      ],
+      "timbre": "glass"
+    }
+  }
+]
