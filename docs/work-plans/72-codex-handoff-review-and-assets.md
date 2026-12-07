@@ -88,6 +88,9 @@ npm run games:ledger                                     # 台帳 docs/work-plan
 npm run test && npx tsc --noEmit --skipLibCheck && npm run build
 ```
 
+- smoke は **1 回に 20 本以下**で回すこと。数百本を 1 回で回すと、テスト用ブラウザの音声が壊れて
+  `The AudioContext encountered an error from the audio device or the WebAudio renderer.` で大量に失敗する
+  (2026-12-07 に 537 本を 1 回で回して 405 本がこれで失敗し、20 本ずつ回し直すと全部合格した)。ゲームの不具合ではない。
 - smoke の打ち切りは 15 秒で、それより長いゲームは「打ち切りで終了」と出る。不具合ではない。
 - smoke はランダムにタップするため、終わり方は GAME OVER になることが多い。これも想定どおり。
 - 重複検査で基準を超えている組は、既存の `GH-PS-0051` / `GH-PS-0062` の 1 組だけ(今回の 537 本とは無関係)。
