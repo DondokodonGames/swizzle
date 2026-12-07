@@ -15,11 +15,12 @@
 | 棚 | 目標 | 本数 | 残り |
 |---|---|---|---|
 | I(プチゲーム集風) | 400 | 400 | なし(完了) |
-| J(ボードパーティのミニゲーム集風) | 350 | 316 | `J-var.tsv` の34行(未着手) |
-| K(リズムゲーム集風) | 400 | 302(+第8波24本を制作中) | `K-var.tsv` の status が `built` でない行 |
+| J(ボードパーティのミニゲーム集風) | 350 | 350 | なし(完了) |
+| K(リズムゲーム集風) | 400 | 400 | なし(完了) |
 
-- 作業ブランチ: `claude/dreamy-einstein-dmr3y8`(main にはまだ入っていない)
-- `src/ai/code/games/` 配下のゲーム総数: `npm run ai:upload:games:dry` の最後に出る「合計」で確認できる
+- 3棚とも目標に到達した(2026-12-07)。棚バリエーション(v2/v3)は計537本で、`I-var.tsv` / `J-var.tsv` / `K-var.tsv` の全行が `built`。
+- 作業ブランチ: `claude/dreamy-einstein-dmr3y8`(PR #10 で main へ。マージは人間が行う)
+- `src/ai/code/games/` 配下のゲーム総数は 1,590 本。`npm run ai:upload:games:dry` の最後に出る「合計」でも確認できる
 - 進み具合の数え方:
   ```bash
   for s in I J K; do echo "$s: $(ls src/ai/code/games/*/$s-*.js | wc -l)"; done
