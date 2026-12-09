@@ -7,6 +7,7 @@
 // 世界観: 開演直前の劇場の照明室で、照明係が絡み合った灯具の線を目でたどり、焦げが灯具に届く前に一本ずつ調光盤の正しい口へ差し直して、舞台の役者たちに灯りを当てていく
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア(結んだ本数・結ぶ早さ・残った予備電球)
 // スタイル: 90s LOW POLY
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

@@ -7,6 +7,7 @@
 // 世界観: 道場での一本勝負。相手は構えてから打ち込む。早すぎれば空振り、遅ければ一本取られる
 // 残るもの: 勝敗(CLEAR/GAME OVER) + 何本目で決まったか
 // スタイル: 90s HANDHELD COLOR
+// @art-direction: fabric
 
 (function(game) {
   var W = game.canvas.width;   // 1080

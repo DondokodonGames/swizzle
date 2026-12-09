@@ -7,6 +7,7 @@
 // 世界観: 公民館の囲碁クラブの片隅で、少年が碁盤をはさんで老人と向かい合い、白黒両面の石を1枚ずつ裏返し合って、老人の黒の並びを崩していく
 // 残るもの: 正誤(CLEAR/GAME OVER) + 勝った面の数・しのいだ手数・スコア
 // スタイル: 1BIT INK
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

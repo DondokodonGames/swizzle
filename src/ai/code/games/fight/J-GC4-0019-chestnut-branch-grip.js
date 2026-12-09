@@ -7,6 +7,7 @@
 // 世界観: 秋の栗林の大木で、ムササビの子が揺すり合いの遊びに挑み、揺れのたびに枝のこぶを両手でつかんで耐え、ほかの枝の子たちを先に振り落とす
 // 残るもの: 正誤(CLEAR/GAME OVER) + 耐えた回数・ぎりぎり早づかみのスコア
 // スタイル: TOON SHADE
+// @art-direction: fabric
 
 (function(game) {
   var W = game.canvas.width;

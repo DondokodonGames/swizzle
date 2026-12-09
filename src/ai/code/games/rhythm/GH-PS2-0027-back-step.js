@@ -7,6 +7,7 @@
 // 世界観: 月夜のダンスフロア。4方向の矢が拍に灯る。裏拍にだけ偽の矢が灯り、それに乗ると崩れる
 // 残るもの: 精度%(SCORE)。16拍ぶんの判定列(PERFECT/GOOD/MISS)が結果画面に残る
 // スタイル: 2000s ARCADE POP
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;   // 1080

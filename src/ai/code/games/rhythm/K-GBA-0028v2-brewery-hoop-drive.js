@@ -7,6 +7,7 @@
 // 世界観: 雪の降る冬の酒蔵で、樽職人の若者が樽を押さえる相棒の掛け声に合わせ、仕込み樽の箍を上から一本ずつ木槌で叩き締める。一本ごとに掛け声が速くなる
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・締めた箍の数・PERFECT数・最大コンボ
 // スタイル: 90s HANDHELD COLOR
+// @art-direction: ice
 
 (function(game) {
   var STYLE = { bg: ['#cdc6a6', '#9c9678'], main: ['#a86a3c', '#4a4a3c', '#ece4c8'], accent: ['#c4604e', '#e2b04a'] };

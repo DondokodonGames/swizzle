@@ -7,6 +7,7 @@
 // 世界観: 山あいの養魚場の選別台で、作業員が水路を流れてくる稚魚を一匹ずつすくい上げ、放流前に大きさ別の桶へ手早く振り分ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 正しく振り分けた匹数と最大コンボ
 // スタイル: 2010s FLAT MOBILE
+// @art-direction: water
 
 (function(game) {
   var W = game.canvas.width;

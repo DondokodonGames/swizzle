@@ -7,6 +7,7 @@
 // 世界観: 落盤で塞がれた縦坑の救助隊。ロープに吊るしたランタンを慎重に下ろし、閉じた関門をくぐらせて最下段の足場に届ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 通過した関門数
 // スタイル: 1BIT INK
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

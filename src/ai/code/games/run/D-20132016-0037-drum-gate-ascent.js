@@ -7,6 +7,7 @@
 // 世界観: 地下遺跡の縦坑を昇る気球ゴンドラ。等間隔に並ぶ回転石ドラムの隙間だけを縫って頂上を目指す
 // 残るもの: 正誤(CLEAR/GAME OVER) + 通過したゲート数
 // スタイル: 80s ISO
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

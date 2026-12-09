@@ -7,6 +7,7 @@
 // 世界観: 木工職人が彫った傾斜盤ゲーム。指でつまんだ玉を転がし穴だらけの盤上を渡って目的の巣穴まで運ぶ遊び
 // 残るもの: 正誤(CLEAR/GAME OVER) + 到達した進行度%
 // スタイル: 90s LOW POLY
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

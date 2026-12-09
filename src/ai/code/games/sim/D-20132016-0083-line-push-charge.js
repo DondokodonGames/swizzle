@@ -7,6 +7,7 @@
 // 世界観: 荒れた国境の最前線、寄せ集めの義勇兵部隊を率いる指揮官が、たった一度の全軍突撃で膠着したラインを押し切る
 // 残るもの: 正誤(CLEAR/GAME OVER) + 到達した突撃力%
 // スタイル: 90s BIG SPRITE
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;

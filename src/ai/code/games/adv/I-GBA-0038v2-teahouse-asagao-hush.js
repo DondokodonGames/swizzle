@@ -7,6 +7,7 @@
 // 世界観: 峠の茶屋の朝顔棚で、看板娘が花を狙う見張り蜂に気づかれないよう止まっては動き、開いた朝顔をそっとすぼめて蜜を隠していく
 // 残るもの: 正誤(CLEAR/GAME OVER) + すぼめた花の数・ぎりぎり成功数・残り秒のスコア
 // スタイル: 90s HANDHELD COLOR
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;

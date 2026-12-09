@@ -7,6 +7,7 @@
 // 世界観: 荒野を渡る隊商を率いる旅の指揮官が、仲間を編成した護衛隊とともに、行く手を阻む魔物の弱点属性を見極めて的確な号令を放つ
 // 残るもの: 正誤(CLEAR/GAME OVER) + 号令成功数
 // スタイル: 90s LOW POLY
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

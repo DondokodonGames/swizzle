@@ -7,6 +7,7 @@
 // 世界観: 夜祭りの舞台に立つ踊り手見習いが、師の振り付けの光る型を目で覚え、消灯後に同じ順でなぞり返す稽古
 // 残るもの: 正誤(CLEAR/GAME OVER) + クリアしたラウンド数
 // スタイル: 2010s FLAT MOBILE
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

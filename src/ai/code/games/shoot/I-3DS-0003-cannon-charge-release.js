@@ -7,6 +7,7 @@
 // 世界観: 霧の港に据えられた合図砲。砲手が合図長の指示どおりに引き金を押し続け、正確な長さで離して合図弾を撃ち上げる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 規定通りに撃てた発数
 // スタイル: MODERN AD-GAME
+// @art-direction: water
 
 (function(game) {
   var W = game.canvas.width;

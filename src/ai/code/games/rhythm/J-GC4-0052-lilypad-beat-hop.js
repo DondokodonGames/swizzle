@@ -7,6 +7,7 @@
 // 世界観: 夏の夜の蓮池で、若い蛙が合唱団の拍に合わせて光る蓮の葉を渡る入団試験。拍を外すと葉を踏み損ねて池にどぼんと落ちる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 踏めた拍数・PERFECT数・最大コンボ
 // スタイル: HYPERCASUAL 3D
+// @art-direction: water
 
 (function (game) {
   var W = game.canvas.width;

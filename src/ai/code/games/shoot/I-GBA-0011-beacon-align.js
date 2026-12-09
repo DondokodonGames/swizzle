@@ -7,6 +7,7 @@
 // 世界観: 岬の灯台。主レンズと副レンズが別々の速さで回り続ける中、番人が2条の光が重なる刹那を狙って点火する
 // 残るもの: 正誤(CLEAR/GAME OVER) + 点火に成功した回数
 // スタイル: MODE7 PSEUDO
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

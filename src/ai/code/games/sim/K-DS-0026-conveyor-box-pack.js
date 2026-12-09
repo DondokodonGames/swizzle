@@ -7,6 +7,7 @@
 // 世界観: 独自デザインの梱包工。頭上のベルトを流れる品物の真下に、往復する箱を重ねた瞬間に落として詰めていく
 // 残るもの: 正誤(CLEAR/GAME OVER) + 梱包できた個数
 // スタイル: SKEUOMORPH
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;

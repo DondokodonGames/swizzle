@@ -7,6 +7,7 @@
 // 世界観: 見習い魔術師の塔の一室。三拍子の魔力の鼓動に合わせて杖を振り、一拍目だけで魔法陣を輝かせる詠唱術
 // 残るもの: 正誤(CLEAR/GAME OVER) + 捉えた強拍の回数
 // スタイル: 70s VECTOR
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

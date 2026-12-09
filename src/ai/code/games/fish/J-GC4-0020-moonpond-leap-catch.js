@@ -7,6 +7,7 @@
 // 世界観: 満月の夜の養魚池で、灯籠番の子が向こう岸のサギと早さを競い、跳ねた銀鱗の稚魚を素手で受け止めて生け簀へ移していく
 // 残るもの: 正誤(CLEAR/GAME OVER) + つかんだ数・最速反応(秒)のスコア
 // スタイル: 90s HANDHELD COLOR
+// @art-direction: water
 
 (function(game) {
   var W = game.canvas.width;

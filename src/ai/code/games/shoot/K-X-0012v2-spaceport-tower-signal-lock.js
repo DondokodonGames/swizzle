@@ -7,6 +7,7 @@
 // 世界観: 夜の宇宙港の管制塔で、ヘッドセットの若い管制官が、8つの航路から寄ってくる貨物船や連絡船の本物の応答信号だけを裏拍で捉え、港の発着台へ一隻ずつ誘導する
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・誘導した船の数・PERFECT/GOOD/MISS数・見送った偽信号の数・最大コンボ
 // スタイル: PIXEL HD
+// @art-direction: metal
 var STYLE = { bg: ['#090b26', '#211247', '#3b1d5e'], main: ['#3ee6d8', '#ffd25a', '#7d8cff'], accent: ['#ff4a6a', '#ffffff'] };
 
 (function (game) {

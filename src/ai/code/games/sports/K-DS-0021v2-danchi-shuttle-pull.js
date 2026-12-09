@@ -7,6 +7,7 @@
 // 世界観: 夕方の団地の公園で、姉が妹の打ってくる羽根を食い気味の拍に合わせて打点ぎりぎりまで引きつけ、何cm手前で打ち返せたかを数えながらラリーを続ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・PERFECT/GOOD/MISS数・一番近く引きつけた距離(cm)
 // スタイル: 2000s BILLBOARD 3D
+// @art-direction: foliage
 var STYLE = { bg: ['#f6a35c', '#c96a8a', '#5a4a8c'], main: ['#e8573f', '#3f8fd8', '#f5d04a'], accent: ['#ffffff', '#41c47a'] };
 
 (function(game) {

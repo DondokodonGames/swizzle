@@ -7,6 +7,7 @@
 // 世界観: 昼下がりの日時計の庭で、石像の陰に潜むトカゲたちが、影の針が金の印に届く拍の一瞬だけ顔を出して日を浴び、雲が日差しを遮った間も拍を数えて出番を待つ
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・PERFECT/GOOD/MISS数・最大コンボ・雲の間に顔を出せた回数
 // スタイル: 8bit HOME
+// @art-direction: foliage
 
 (function(game) {
   var STYLE = { bg: ['#3cbcfc', '#a4e4fc', '#00a800'], main: ['#00a800', '#bcbcbc', '#f8b800'], accent: ['#f83800', '#000000'] };

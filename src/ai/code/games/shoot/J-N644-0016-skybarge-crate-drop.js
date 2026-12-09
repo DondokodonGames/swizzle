@@ -7,6 +7,7 @@
 // 世界観: 左右に揺れながら進む救援飛行船の投下員が、地上に置かれた受け取り目印の真上を通過する一瞬だけを狙って荷箱を落とし続ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 命中させた個数
 // スタイル: MODE7 PSEUDO
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;

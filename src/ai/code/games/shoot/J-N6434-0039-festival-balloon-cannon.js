@@ -7,6 +7,7 @@
 // 世界観: 収穫祭の最後に、片付け係の見習いが紙吹雪砲を引き絞り、空を漂う巨大な張りぼて風船の光る空気弁を撃ち抜いて、夜までにしぼませて降ろす
 // 残るもの: 正誤(CLEAR/GAME OVER) + 命中数・発射数・命中率
 // スタイル: 90s BIG SPRITE
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

@@ -7,6 +7,7 @@
 // 世界観: 詰まった整備ハッチの前に立つ整備工が、指定順のボルトだけを円運動で緩めてハッチを解放する
 // 残るもの: 正誤(CLEAR/GAME OVER) + 緩めた本数
 // スタイル: SKEUOMORPH
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

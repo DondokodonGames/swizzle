@@ -7,6 +7,7 @@
 // 世界観: 古い看板屋の作業場で、親方が小太鼓で刻む三拍子に合わせ、見習いの看板書きが板に浮かぶ手本の筆線(文字ではない抽象の線形)を一息でなぞり写す
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・PERFECT/GOOD/MISS数・なぞり終えた本数
 // スタイル: HD POST 3D
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;

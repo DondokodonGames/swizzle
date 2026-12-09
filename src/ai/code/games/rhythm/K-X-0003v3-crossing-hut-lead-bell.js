@@ -7,6 +7,7 @@
 // 世界観: 夕方の鉄道の踏切番小屋で、番人が跳ねる拍で次々に通る貨車を見張り、ランタンを掲げた先頭車が来る拍の頭だけ鐘を打って、間を走る後続車には手を出さずに待つ
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・鐘を合わせた先頭車の数・PERFECT/GOOD/MISS数・見送れた後続車の数・ガチャついた回数・最大連続
 // スタイル: 2000s BILLBOARD 3D
+// @art-direction: metal
 var STYLE = { bg: ['#f4b26a', '#7a5a8c'], main: ['#5f8f4a', '#d97a2a', '#ffd84a'], accent: ['#3a3f4a', '#ffffff'] };
 
 (function (game) {

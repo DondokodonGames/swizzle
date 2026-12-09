@@ -7,6 +7,7 @@
 // 世界観: 古い映画館の映写室で、映写技師が上映中の曲の拍を数えてフィルムの拍数を記録し、巻の切れ目の拍でぴたりと手を止めて次の映写機へ切り替える。巻が進むほど曲が速くなる
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・正しく数えた巻の数・PERFECT/GOOD/MISS数
 // スタイル: 90s BIG SPRITE
+// @art-direction: light
 var STYLE = { bg: ['#140c26', '#33194a', '#5e2848'], main: ['#ffd23f', '#3ec7ff', '#ff6b3d'], accent: ['#ffffff', '#7cff6b'] };
 
 (function(game) {

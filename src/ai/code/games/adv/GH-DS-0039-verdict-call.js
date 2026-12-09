@@ -7,6 +7,7 @@
 // 世界観: 端末に表示される証拠ファイル。1つずつ出るたびに天秤が傾く。最後に自分の目で見た傾きどおりに決める
 // 残るもの: 正誤(CLEAR/GAME OVER)
 // スタイル: 8bit PC MONITOR
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;   // 1080

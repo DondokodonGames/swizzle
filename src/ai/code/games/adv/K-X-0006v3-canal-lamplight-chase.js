@@ -7,6 +7,7 @@
 // 世界観: 雪の降る冬の夜の運河沿いで、長い点灯棒を持った点灯係が、街灯から街灯へ跳び移って逃げる小さな光を岸から岸へ追いかけ、光の尾に触れて一本ずつ街灯を灯していく
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・灯した街灯の数・PERFECT/GOOD/MISS数・最大連続・到達テンポ
 // スタイル: 70s VECTOR
+// @art-direction: light
 var STYLE = { bg: ['#03050c', '#08122a'], main: ['#5ff6ff', '#e8ffff', '#ffc24a'], accent: ['#ff5a6a', '#7aa0ff'] };
 
 (function (game) {

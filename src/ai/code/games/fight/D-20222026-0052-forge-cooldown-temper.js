@@ -7,6 +7,7 @@
 // 世界観: 遠征前の野営鍛冶場を任された鍛冶見習いが、焼き戻しの白熱が戻る一瞬だけを狙って装備を打ち鍛える
 // 残るもの: 正誤(CLEAR/GAME OVER) + 打ち込めた回数
 // スタイル: 8bit HOME
+// @art-direction: fabric
 
 (function(game) {
   var W = game.canvas.width;

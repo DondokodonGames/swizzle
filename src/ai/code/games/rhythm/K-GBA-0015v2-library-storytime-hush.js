@@ -7,6 +7,7 @@
 // 世界観: 図書館の読み聞かせ会で、最前列の子が表拍で灯る出題ランプの間は手を膝に置いて身じろぎせず、裏拍に食い込む問いかけの合図が来た瞬間だけ手を挙げる
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・PERFECT/GOOD/MISS数・挙げられた合図の数
 // スタイル: 2000s HANDHELD PASTEL
+// @art-direction: wood
 
 (function(game) {
   var STYLE = { bg: ['#fdeef4', '#eaf1fd', '#f4effd'], main: ['#f7a8c4', '#9fd3ef', '#bfe3a8'], accent: ['#ffcf5e', '#6f5f9e'] };

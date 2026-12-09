@@ -7,6 +7,7 @@
 // 世界観: 引き潮の浜辺で、次の満ち潮が来る前に貝殻拾いの子供が散らばった貝を一つでも多く連続で拾い集める
 // 残るもの: 正誤(CLEAR/GAME OVER) + 拾った貝殻の数
 // スタイル: 2010s FLAT MOBILE
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

@@ -7,6 +7,7 @@
 // 世界観: 鍛冶場の職人が、真っ赤に熱した鉄を大槌で打つ。振り上げる強さが狙いの帯にぴったり合った時だけ良い一打になる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 決めた回数
 // スタイル: SKEUOMORPH
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;   // 1080

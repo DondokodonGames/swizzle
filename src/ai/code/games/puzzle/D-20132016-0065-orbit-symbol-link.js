@@ -7,6 +7,7 @@
 // 世界観: 円盤状の祭壇がゆっくり回転し続ける中、巫女見習いが同じ紋様のパネルを2枚選んでつなぎ、消すたびに傍らの守り手が敵へ攻撃を放つ
 // 残るもの: 正誤(CLEAR/GAME OVER) + 消した組数
 // スタイル: 2000s HANDHELD PASTEL
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

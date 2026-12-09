@@ -7,6 +7,7 @@
 // 世界観: 開店前のおもちゃ店のショーウィンドウ。棚から転げ落ちた木彫り人形を、開店の鐘までに大きい順へ並べ直す
 // 残るもの: 正誤(CLEAR/GAME OVER) + 並べ終えた人数
 // スタイル: 8bit HOME
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;

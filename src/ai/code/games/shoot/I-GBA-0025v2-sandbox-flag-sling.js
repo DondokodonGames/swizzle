@@ -7,6 +7,7 @@
 // 世界観: 雨上がりの公園の砂場で、少年がゴムのパチンコ玩具で拾った木の実を飛ばし、遠近の砂山に立てた小旗を水たまりを越えて倒していく
 // 残るもの: 正誤(CLEAR/GAME OVER) + 倒した旗の数・使った木の実の数・スコア
 // スタイル: 2000s BILLBOARD 3D
+// @art-direction: water
 
 (function (game) {
   var W = game.canvas.width;

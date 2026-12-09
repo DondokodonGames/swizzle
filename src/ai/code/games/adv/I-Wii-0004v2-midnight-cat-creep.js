@@ -7,6 +7,7 @@
 // 世界観: 真夜中の台所で、つまみ食いの三毛猫が、流しで洗い物をする家主が振り返る寸前まで床板を一歩ずつ忍び寄り、食卓の干物を狙う
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア(止まった遅さの合計・PERFECT数・歩数)
 // スタイル: HD POST 3D
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;

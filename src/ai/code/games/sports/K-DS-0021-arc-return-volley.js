@@ -7,6 +7,7 @@
 // 世界観: 夜間照明の屋外コート。独自デザインの選手が、弧を描いて次々飛んでくる球の軌道を読み、打点で正確に打ち返す
 // 残るもの: 正誤(CLEAR/GAME OVER) + 打ち返した本数
 // スタイル: MODE7 PSEUDO
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

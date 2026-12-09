@@ -7,6 +7,7 @@
 // 世界観: 夜の海藻の森で、まだ若いフグが体をふくらませたりしぼませたりして、垂れ下がる岩と海底の岩のあいだの大きさの違う隙間をぴったりの体でくぐり、森の奥の寝床へ帰る
 // 残るもの: 正誤(CLEAR/GAME OVER) + ぴったり数・PERFECT数・当たった数のスコア
 // スタイル: 80s NEON
+// @art-direction: water
 
 (function (game) {
   var W = game.canvas.width, H = game.canvas.height;

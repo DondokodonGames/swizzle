@@ -7,6 +7,7 @@
 // 世界観: 宇宙港の搭乗口で、乗り遅れそうな乗客ロボットが、開閉を繰り返す6重のエアロックの開いた一瞬に飛び込み続けて出発間際の船へ乗り込む
 // 残るもの: 正誤(CLEAR/GAME OVER) + 通過したエアロック数と PERFECT 数
 // スタイル: 90s LOW POLY
+// @art-direction: metal
 
 (function(game) {
   var STYLE = { bg: ['#0c1430', '#1c2a58', '#34487a'], main: ['#9ab0d0', '#5a6e96'], accent: ['#ffcf3a', '#ff4a5a'] };

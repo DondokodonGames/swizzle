@@ -7,6 +7,7 @@
 // 世界観: 閉館後の水族館、夜間清掃員が大水槽の曇ったガラスをこすり、中を泳ぐ魚が見えるまで磨き上げる
 // 残るもの: 正誤(CLEAR/TIME UP) + 磨き上げた枚数
 // スタイル: 90s HANDHELD COLOR
+// @art-direction: water
 (function(game) {
   var W = game.canvas.width;
   var H = game.canvas.height;

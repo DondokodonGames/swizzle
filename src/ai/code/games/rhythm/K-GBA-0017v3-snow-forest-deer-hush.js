@@ -7,6 +7,7 @@
 // 世界観: 雪の森を渡る鹿の群れ。若い鹿が裏拍で続く群れの足音に歩調を合わせ、枝の折れる音が森に響いた瞬間、群れの誰より早く立ち止まって耳を澄ます
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・一番に止まれた回数・最速の反応秒・PERFECT/GOOD/MISS数
 // スタイル: 70s VECTOR
+// @art-direction: foliage
 
 (function(game) {
   var STYLE = { bg: ['#02040c', '#0a1428'], main: ['#7ff6ff', '#ffb347', '#e8f4ff'], accent: ['#ff5a6e', '#ffffff'] };

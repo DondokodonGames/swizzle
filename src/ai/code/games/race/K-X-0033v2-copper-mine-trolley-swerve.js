@@ -7,6 +7,7 @@
 // 世界観: 夜明け前の銅山の地下深くを走る複線の坑道で、鉱石トロッコの運転手が、食い込んだ拍ごとに左右へ移る信号灯を追って光った側の線路へ車体を寄せ、積み出し場まで鉱石を運び出す
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・乗り換えた数・PERFECT/GOOD/MISS数(早すぎ/遅れ)・最大連続
 // スタイル: 90s PRE-RENDER
+// @art-direction: stone
 var STYLE = { bg: ['#07090d', '#231d1b'], main: ['#7d6650', '#a7b0b8', '#46e08a'], accent: ['#ffc85a', '#eef3f6'] };
 
 (function (game) {

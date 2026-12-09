@@ -7,6 +7,7 @@
 // 世界観: 白黒の墨絵で描かれた地下納骨堂を進む探索者。奥の扉は紋様札が示す順番でしか開かない。光る順を覚え、同じ順に叩いて封を解く
 // 残るもの: 正誤(CLEAR/GAME OVER) + 再現できた手数
 // スタイル: 1BIT INK
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;

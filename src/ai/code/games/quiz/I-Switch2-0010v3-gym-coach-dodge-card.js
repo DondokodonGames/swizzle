@@ -7,6 +7,7 @@
 // 世界観: 放課後の体育館で、ダンス部員が床板を踊りながら迫ってくるコーチの振りの向きを見て、手元の向き札からあえて違う向きの1枚を瞬時に選び、すれ違いざまにコーチを出し抜く
 // 残るもの: 正誤(CLEAR/GAME OVER) + 出し抜いた回数・PERFECT数・最大コンボ・スコア
 // スタイル: SKEUOMORPH
+// @art-direction: wood
 
 (function(game) {
   var STYLE = { bg: ['#e8dcc4', '#c89a5a', '#8a5a2a'], main: ['#2a5aa8', '#f4ead8', '#d8402a'], accent: ['#ffd23a', '#ffffff'] };

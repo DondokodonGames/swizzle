@@ -7,6 +7,7 @@
 // 世界観: 野球場の外野席で、列の端に座る観客の一人が、三拍子の場内オルガンに乗って横一列を伝ってくるウェーブの自分の番を待ち、その拍でだけ立ち上がる
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・PERFECT/GOOD/MISS数・我慢できた回数・最大コンボ
 // スタイル: 80s ISO
+// @art-direction: wood
 
 (function(game) {
   var STYLE = { bg: ['#4aa8e0', '#bfe8f8'], main: ['#3f9a3a', '#c83a2a', '#2a3c86'], accent: ['#ffd23a', '#ffffff'] };

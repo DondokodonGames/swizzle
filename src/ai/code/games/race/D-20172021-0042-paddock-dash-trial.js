@@ -7,6 +7,7 @@
 // 世界観: 牧場育ちの俊足の相棒獣を託された若い調教師が、出走直前の追い込み特訓で全力を絞り出し、直線コースの着順に賭ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 着順
 // スタイル: MODE7 PSEUDO
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;

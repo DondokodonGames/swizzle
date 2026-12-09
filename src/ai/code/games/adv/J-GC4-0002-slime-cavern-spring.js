@@ -7,6 +7,7 @@
 // 世界観: 菌床の洞窟に住む見習い採集係のカエルが、弾む粘液パッドだけを選んで踏み継ぎ、天井でいちばん高く実った水晶の実をもぎに行く
 // 残るもの: 正誤(CLEAR/GAME OVER) + 到達段数・金パッド数・残りタイムのスコア
 // スタイル: 2010s FLAT MOBILE
+// @art-direction: stone
 
 (function (game) {
   var W = game.canvas.width;

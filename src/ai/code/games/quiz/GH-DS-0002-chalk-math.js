@@ -7,6 +7,7 @@
 // 世界観: 黒板に問題が書かれ、チョークの粉が消していく。消える前に正しい数字を選べば次の問題へ
 // 残るもの: 正誤(CLEAR/GAME OVER) + 正解数
 // スタイル: 70s MONO
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;   // 1080

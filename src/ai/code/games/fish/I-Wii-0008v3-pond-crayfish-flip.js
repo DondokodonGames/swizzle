@@ -7,6 +7,7 @@
 // 世界観: 夏休みの溜め池のほとりで、ザリガニ釣りの子どもがスルメの餌に寄ってくるザリガニを待ち、竿をしならせて力を溜め、餌をはさんだ瞬間に跳ね上げて岸のバケツへ放り込む
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア(バケツに入れた数・落とし所の正確さ)
 // スタイル: 8bit HOME
+// @art-direction: water
 
 (function(game) {
   var W = game.canvas.width;

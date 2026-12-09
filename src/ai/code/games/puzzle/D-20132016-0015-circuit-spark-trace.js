@@ -7,6 +7,7 @@
 // 世界観: 過負荷寸前の巨大回路基盤。技師が一本道の回路を指でなぞって電流を通すが、逆走する警告火花に触れると回路が焼き切れる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 到達した進行度%
 // スタイル: 70s VECTOR
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;

@@ -7,6 +7,7 @@
 // 世界観: 熱帯雨林の樹の上で、若いテナガザルが群れの長の鳴き声の並び(短い声と長い声)を覚え、鳴き終わった直後の小節で同じ並びを鳴き返して群れに迎えられる
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・PERFECT/GOOD/MISS数・きれいに返せたラウンド数・最大連続
 // スタイル: 2000s HANDHELD PASTEL
+// @art-direction: water
 var STYLE = { bg: ['#fbe3ee', '#e2f4ec', '#f8f2d8'], main: ['#7cc9a6', '#f49bbb', '#9fc2ee'], accent: ['#ffffff', '#ff8a4c'] };
 
 (function(game) {

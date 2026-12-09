@@ -7,6 +7,7 @@
 // 世界観: 港町の古いダンスホールの閉店後、見習いのタップダンサーが、師匠が音を鳴らしながら踏んでみせた床板の順番を覚えて一枚ずつ同じ順に踏み直し、夜明けの初舞台に出る許しをもらう
 // 残るもの: 正誤(CLEAR/GAME OVER) + 正しく踏んだ歩数・すばやく続けて踏めたPERFECT数
 // スタイル: 70s VECTOR
+// @art-direction: water
 
 (function(game) {
   var W = game.canvas.width;

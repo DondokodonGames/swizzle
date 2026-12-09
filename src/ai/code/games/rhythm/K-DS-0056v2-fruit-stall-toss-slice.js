@@ -7,6 +7,7 @@
 // 世界観: 南国の朝市の果物屋台で、果物売りのおばさんが太鼓の拍ごとに放り上げるマンゴーや竜の実を、店番の少年が果物包丁で頂点の一瞬に切り分けて試食皿に並べていく
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・切り分けた果物の数・一筆切りの数・PERFECT/GOOD/MISS数・最大連続
 // スタイル: 90s 16bit
+// @art-direction: wood
 var STYLE = { bg: ['#3fa9f5', '#ffd27a'], main: ['#2b1a12', '#ff8a2a', '#2fae5a'], accent: ['#ff3d6e', '#ffe14d'] };
 
 (function(game) {

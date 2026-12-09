@@ -7,6 +7,7 @@
 // 世界観: パステル色の身だしなみブース。生えてくる一本一本を、鳴る電子音の拍にきっちり合わせてつまみ抜く仕事
 // 残るもの: 正誤(CLEAR/GAME OVER) + 抜けた本数
 // スタイル: 2000s HANDHELD PASTEL
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

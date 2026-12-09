@@ -7,6 +7,7 @@
 // 世界観: 上から敵の列が降りてくる。数が減るほど速くなる。最下段に3体到達すると突破される
 // 残るもの: 正誤(CLEAR/GAME OVER) + 倒した数
 // スタイル: 2010s FLAT MOBILE
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;   // 1080

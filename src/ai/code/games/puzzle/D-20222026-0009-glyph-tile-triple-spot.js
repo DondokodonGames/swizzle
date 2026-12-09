@@ -7,6 +7,7 @@
 // 世界観: 古文書の鑑定人が、示された紋様と同じ石板を雑然と並ぶ発掘品の山から3枚だけ見極めて拾い出す
 // 残るもの: 正誤(CLEAR/GAME OVER) + 見つけた枚数
 // スタイル: 1BIT INK
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

@@ -7,6 +7,7 @@
 // 世界観: 夕暮れの長い寺の回廊を、命を吹き込まれた紙の人形が駆け抜け、次々に迫る障子の切り抜き穴に合わせて体を細く高く・低く広く伸ばし、破らずに奥の間まで一番乗りを目指す
 // 残るもの: 正誤(CLEAR/GAME OVER) + 通り抜けた枚数・ぴったり(PERFECT)数・ゴールタイム
 // スタイル: 2000s BILLBOARD 3D
+// @art-direction: fabric
 
 (function (game) {
   var W = game.canvas.width;

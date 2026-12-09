@@ -7,6 +7,7 @@
 // 世界観: 旅の芸人が、風に揺れる岩場の上でつぎつぎと運ばれてくる動物たちを一人で積み上げ、崩さず目標の高さを目指す
 // 残るもの: 正誤(CLEAR/GAME OVER) + 積み上げた段数
 // スタイル: VOXEL BLOCK
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

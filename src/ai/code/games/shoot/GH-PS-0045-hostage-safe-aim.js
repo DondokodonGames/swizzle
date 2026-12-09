@@ -7,6 +7,7 @@
 // 世界観: 夜のビル屋上の対峙。手すりの陰から的と人質が交互にせり出す。人質は両手を挙げて見分けがつくが、迷いなく引き金を引けば巻き添えにする
 // 残るもの: 正誤(CLEAR/GAME OVER) + 撃破数のスコア
 // スタイル: 8bit HANDHELD
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;   // 1080

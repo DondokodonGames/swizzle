@@ -7,6 +7,7 @@
 // 世界観: 霧の晴れた高原のベリー摘み農園で、麦わら帽子の摘み手が、裏拍ごとに茂みからこぼれ落ちる5種の実を、拾い上げては種類ごとの5つのかごへ振り分けていく
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・PERFECT/GOOD/MISS数・最大コンボ・かごごとの粒数
 // スタイル: 8bit HANDHELD
+// @art-direction: wood
 var STYLE = { bg: ['#9bbc0f', '#8bac0f'], main: ['#0f380f', '#306230', '#8bac0f'], accent: ['#9bbc0f', '#0f380f'] };
 
 (function(game) {

@@ -7,6 +7,7 @@
 // 世界観: 霧の谷に並ぶ3体の石トーテム。谷の精霊が鳴らした音の並びを、そのまま石に触れて木霊のように返す儀式
 // 残るもの: 正誤(CLEAR/GAME OVER) + 到達ラウンド数
 // スタイル: 8bit HANDHELD
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

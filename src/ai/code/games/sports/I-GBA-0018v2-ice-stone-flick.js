@@ -7,6 +7,7 @@
 // 世界観: 冬の凍った湖で、村の子どもが平たい石を指で弾き、氷に描かれた輪がだんだん遠く小さくなる中で3個を輪の中に止める
 // 残るもの: 正誤(CLEAR/GAME OVER) + 輪に止めた数と中心からの近さ
 // スタイル: NEO-RETRO
+// @art-direction: ice
 
 (function(game) {
   var STYLE = { bg: ['#1e2447', '#3b4f8f', '#a8d8f0'], main: ['#eaf6ff', '#6f8fc8'], accent: ['#ff3d7f', '#ffd23f'] };

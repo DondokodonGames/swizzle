@@ -7,6 +7,7 @@
 // 世界観: 雨上がりの竹林で、たけのこ掘りの少女が水たまりを跳ね回るすばしこい金色の蛙だけを追いかけ、イボ蛙をよけながら籠に入れていく
 // 残るもの: 正誤(CLEAR/GAME OVER) + 籠に入れた金蛙の数・おさえた回数・最大コンボ
 // スタイル: NEO-RETRO
+// @art-direction: foliage
 var STYLE = { bg: ['#0e2219', '#1c4430'], main: ['#3d7a4c', '#b6d79a', '#f3efd6'], accent: ['#ffc83a', '#e8503a'] };
 
 (function (game) {

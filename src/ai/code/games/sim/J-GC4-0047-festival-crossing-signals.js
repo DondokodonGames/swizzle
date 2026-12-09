@@ -7,6 +7,7 @@
 // 世界観: 夏祭りの夜、花火職人の見習いが両手で二つの信号旗を操り、ぜんまい台車に載った花火玉を荷車の行き交う大通りの向こうの打ち上げ台まで一つも散らさずに渡す
 // 残るもの: 正誤(CLEAR/GAME OVER) + 渡した花火玉の数と散らした数
 // スタイル: 2000s BILLBOARD 3D
+// @art-direction: metal
 
 (function (game) {
   var W = game.canvas.width;

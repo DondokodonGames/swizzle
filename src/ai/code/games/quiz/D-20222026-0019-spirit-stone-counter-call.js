@@ -7,6 +7,7 @@
 // 世界観: 精霊石の見習い使い手が、次々に浮かぶ相手の石の属性を見極め、弱点となる属性ゾーンへ瞬時に打ち返す
 // 残るもの: 正誤(CLEAR/GAME OVER) + 打ち返した回数
 // スタイル: 80s NEON
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

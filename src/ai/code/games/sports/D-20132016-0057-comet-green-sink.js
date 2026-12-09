@@ -7,6 +7,7 @@
 // 世界観: 小さな衛星の観測員が、引いて放つ光る彗星球をクレーターだらけのグリーンへ打ち、奥のホールクレーターへ沈める
 // 残るもの: 正誤(CLEAR/GAME OVER) + 使用打数
 // スタイル: 90s 16bit
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

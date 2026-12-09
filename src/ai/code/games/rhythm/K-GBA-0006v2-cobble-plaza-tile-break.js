@@ -7,6 +7,7 @@
 // 世界観: 石畳の広場の瓦割り大会で、鉢巻を締めた挑戦者が太鼓の合図に合わせた連打で積んだ瓦を上から割り抜き、段ごとに速まる太鼓に食らいつく
 // 残るもの: 正誤(CLEAR/GAME OVER) + 割った枚数・PERFECT数・最大コンボ・スコア
 // スタイル: 90s PRE-RENDER
+// @art-direction: stone
 (function (game) {
   var W = game.canvas.width;
   var H = game.canvas.height;

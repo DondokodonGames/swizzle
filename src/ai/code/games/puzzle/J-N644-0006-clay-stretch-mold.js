@@ -7,6 +7,7 @@
 // 世界観: 見世物小屋の粘土細工師が、伸び縮みする自慢の粘土玉の突起を引っ張り、お客の前でお手本の枠に寸分たがわず合わせてみせる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 合わせられた突起数
 // スタイル: 2000s ARCADE POP
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

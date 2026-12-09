@@ -7,6 +7,7 @@
 // 世界観: 石造りの祭壇の前に立つ守り手。祭壇が放つ光の輪は徐々に広がり、広がりきった一瞬だけ手をかざすと灯が宿る
 // 残るもの: 正誤(CLEAR/GAME OVER) + 灯せた回数とSCORE
 // スタイル: 80s NEON
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

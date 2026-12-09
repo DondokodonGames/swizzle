@@ -7,6 +7,7 @@
 // 世界観: 二本の弦を両手で操る独自の弦楽器。師匠が奏でた手本のフレーズを聞き終えた直後、左手と右手の役割を同じ順に再現して弾き返す弟子の稽古
 // 残るもの: 正誤(CLEAR/GAME OVER) + 弾き返せた音数
 // スタイル: 1BIT INK
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

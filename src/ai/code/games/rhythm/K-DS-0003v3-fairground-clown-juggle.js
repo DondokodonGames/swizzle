@@ -7,6 +7,7 @@
 // 世界観: 夜の遊園地の回転木馬前の広場で、道化師ふうのパフォーマーが光る球を左右の手で弾き続け、拍に乗るほど客席の歓声と手拍子が高まっていく
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア(倍率込み)・最大倍率・PERFECT/GOOD/MISS数
 // スタイル: 70s MONO
+// @art-direction: light
 var STYLE = { bg: ['#000000', '#0b0b0b'], main: ['#ffffff', '#ffd23a', '#46e07a'], accent: ['#ff4a3a', '#8a8a8a'] };
 
 (function (game) {

@@ -7,6 +7,7 @@
 // 世界観: 夜祭りの軽業師が、竿から吊るされた高さのばらばらな景品袋を、トランポリンの沈め具合ひとつで跳ぶ高さを合わせて次々と掴み取る
 // 残るもの: 正誤(CLEAR/GAME OVER) + 掴んだ袋の数とPERFECT数
 // スタイル: MODERN AD-GAME
+// @art-direction: light
 
 (function (game) {
   var W = game.canvas.width;

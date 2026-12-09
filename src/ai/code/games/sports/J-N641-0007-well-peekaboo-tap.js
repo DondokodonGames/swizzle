@@ -7,6 +7,7 @@
 // 世界観: 古井戸を守る庭師が、穴から次々顔を出す小さな妖精たちを、光って見える窓の間だけタップして数える
 // 残るもの: 正誤(CLEAR/GAME OVER) + 当てた妖精数
 // スタイル: 8bit HANDHELD
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

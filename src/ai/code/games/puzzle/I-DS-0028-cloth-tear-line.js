@@ -7,6 +7,7 @@
 // 世界観: 反物を扱う織物工房。職人見習いが、織り目の線通りに布を両手で正確に引き裂いて仕分ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 裂けた枚数
 // スタイル: 1BIT INK
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;

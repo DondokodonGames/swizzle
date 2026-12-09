@@ -7,6 +7,7 @@
 // 世界観: 南の珊瑚礁の海で、水中写真家のダイバーが、岩陰を手前と奥に行き来して泳ぎ回る魚が一番近づいた瞬間を狙ってシャッターを切る
 // 残るもの: 正誤(CLEAR/GAME OVER) + 良い写真の枚数・PERFECT数・残りフィルム・スコア
 // スタイル: PIXEL HD
+// @art-direction: water
 
 (function(game) {
   var W = game.canvas.width;

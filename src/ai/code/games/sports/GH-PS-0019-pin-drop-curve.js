@@ -7,6 +7,7 @@
 // 世界観: 深夜営業のボウリングレーン。ピン精たちが並ぶ奥まで、風が吹く中で球を投げ切る一投勝負
 // 残るもの: 正誤(CLEAR/GAME OVER) + 3投合計の倒本数
 // スタイル: 2000s BILLBOARD 3D
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;   // 1080

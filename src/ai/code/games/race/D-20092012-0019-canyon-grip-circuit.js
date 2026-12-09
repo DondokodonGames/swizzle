@@ -7,6 +7,7 @@
 // 世界観: 岩壁に挟まれた峡谷の一本道サーキット。疑似3Dで流れる路面を、ハンドル操作とブレーキでコーナーごとに攻め抜くタイムアタック
 // 残るもの: 正誤(CLEAR/GAME OVER) + 抜けたコーナー数
 // スタイル: MODE7 PSEUDO
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

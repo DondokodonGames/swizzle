@@ -7,6 +7,7 @@
 // 世界観: 夜の路地裏。巾着袋を抱えた怪盗ネズミが逃げ込む。行き止まりで一瞬立ち止まる隙だけが捕まえる好機
 // 残るもの: 正誤(CLEAR/GAME OVER) + 確保できた数
 // スタイル: 2010s FLAT MOBILE
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;   // 1080

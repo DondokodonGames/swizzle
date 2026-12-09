@@ -7,6 +7,7 @@
 // 世界観: 夕暮れの遺跡の発掘現場で、日よけ帽の発掘者が石の台座の穴に詰まった石の栓に木の槌でのみを当て、三拍子の1拍目ごとに叩いて一歩ずつ押し出し、日が沈む前に台座の外の砂の穴へ落とす
 // 残るもの: 正誤(CLEAR/TIME UP) + スコア・押し出した歩数・PERFECT/GOOD/MISS数・残った小節数
 // スタイル: 90s 16bit
+// @art-direction: stone
 var STYLE = { bg: ['#2a1a4a', '#c8506a', '#f6a04a'], main: ['#d8b070', '#8a6a4a', '#5a8ac8'], accent: ['#ffe066', '#e83a3a'] };
 
 (function(game) {

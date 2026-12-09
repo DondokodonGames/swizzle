@@ -7,6 +7,7 @@
 // 世界観: 見下ろしの石造りの迷路。入口から出口まで一本の通路が曲がりくねる。通路の外は壁で、触れれば失格
 // 残るもの: 正誤(CLEAR/GAME OVER) + 到達した進行度%
 // スタイル: NEO-RETRO
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;   // 1080

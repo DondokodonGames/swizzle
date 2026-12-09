@@ -7,6 +7,7 @@
 // 世界観: 夏の貸切プールで、丸い浮き島に乗ったラッコの子が体を左右に揺すって大波を育て、向かいの浮き板で踏ん張るゴム人形たちを水面へ落とす
 // 残るもの: 正誤(CLEAR/GAME OVER) + 落とした人形の数・PERFECT数のスコア
 // スタイル: HYPERCASUAL 3D
+// @art-direction: water
 
 (function(game) {
   var W = game.canvas.width;

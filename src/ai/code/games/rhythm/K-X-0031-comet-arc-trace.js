@@ -7,6 +7,7 @@
 // 世界観: 丸いドームの天井を見上げる観測者。彗星が弧を描いて空を横切り、その光跡を指でなぞって記録する
 // 残るもの: 正誤(CLEAR/GAME OVER) + なぞり切った進行度%
 // スタイル: 70s VECTOR
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

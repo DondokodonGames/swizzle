@@ -7,6 +7,7 @@
 // 世界観: 洞穴の巣に住む小さな生き物。天井から吊るされた飴を、ロープをなぞり切って口元まで届ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 到達した落下進捗%
 // スタイル: 2000s HANDHELD PASTEL
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

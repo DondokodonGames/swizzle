@@ -7,6 +7,7 @@
 // 世界観: 収穫後の豆の選別小屋で、農家の娘が一瞬だけ開いた2つの升のどちらに豆が多いかを見抜き、多い方をざるに空けて選別を進める(後半は大粒の豆で少ない升が満杯に見える)
 // 残るもの: 正誤(CLEAR/GAME OVER) + 正解数・最速の見抜き時間・スコア
 // スタイル: HD POST 3D
+// @art-direction: fabric
 
 (function (game) {
   var W = game.canvas.width;

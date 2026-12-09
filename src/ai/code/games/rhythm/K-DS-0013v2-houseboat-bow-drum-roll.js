@@ -7,6 +7,7 @@
 // 世界観: 夜の海に浮かぶ屋形船の舳先で、若い太鼓打ちが笛と鉦の呼びかけに応え、寄せる波の拍に合わせて太鼓を連打して船の宴を盛り上げる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 判定スコア(PERFECT/GOOD/MISS数・打ち込んだ連打数・最大コンボ)
 // スタイル: MODE7 PSEUDO
+// @art-direction: water
 
 (function(game) {
   var STYLE = { bg: ['#0a0e2c', '#2c1c52'], main: ['#163478', '#3462b8', '#ece4cc'], accent: ['#ffb030', '#ff4a3a'] };

@@ -7,6 +7,7 @@
 // 世界観: おもちゃ箱の中で目覚めたゼンマイ仕掛けのバンパーカーが、盤上に並ぶ相手のおもちゃ車を次々と縁から弾き出していく
 // 残るもの: 正誤(CLEAR/GAME OVER) + 弾き出した台数
 // スタイル: VOXEL BLOCK
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;

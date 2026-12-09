@@ -7,6 +7,7 @@
 // 世界観: 夜の桟橋。浮きは何度か小さく揺れてから、本当の当たりで一気に沈む。揺れに反応すると早すぎて逃げる
 // 残るもの: 3投ぶんの結果(釣れた大きさ cm、または逃した/切れたの理由)。合計サイズがSCORE
 // スタイル: PIXEL HD
+// @art-direction: water
 
 (function(game) {
   var W = game.canvas.width;   // 1080

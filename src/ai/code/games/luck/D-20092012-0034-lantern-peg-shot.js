@@ -7,6 +7,7 @@
 // 世界観: 夜店の玉打ち台。台の提灯提灯マスコットが見守る中、盤面に並ぶ提灯釘のうち光る色だけを玉で撃ち落とす一発勝負の的当て
 // 残るもの: 正誤(CLEAR/GAME OVER) + 消せた光り釘の数
 // スタイル: 8bit HANDHELD
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

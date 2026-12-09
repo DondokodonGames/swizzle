@@ -7,6 +7,7 @@
 // 世界観: 収穫祭の樽職人見習いが両手の受け皿を吊り具ごと素早く動かし、降り注ぐ木の実を可能な限り多く受け止めて樽を満たす
 // 残るもの: 正誤(CLEAR/GAME OVER) + 受け止めた数
 // スタイル: SKEUOMORPH
+// @art-direction: foliage
 
 (function(game) {
   var W = game.canvas.width;

@@ -7,6 +7,7 @@
 // 世界観: 川辺の桟橋に立つ釣り人。浮きが消える一瞬のアタリを見極め、竿を力いっぱい引いて魚に針を掛ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 掛けられた匹数
 // スタイル: TOON SHADE
+// @art-direction: water
 
 (function(game) {
   var W = game.canvas.width;

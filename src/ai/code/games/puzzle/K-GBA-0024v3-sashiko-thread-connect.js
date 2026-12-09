@@ -7,6 +7,7 @@
 // 世界観: 刺し子の工房で、弟子が師の針が刺した点を同じ順に糸で結んで模様を仕上げる
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・PERFECT/GOOD/MISS数・仕上げた模様の数
 // スタイル: SKEUOMORPH
+// @art-direction: fabric
 
 (function(game) {
   var W = game.canvas.width;

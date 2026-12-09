@@ -7,6 +7,7 @@
 // 世界観: 大雨の夜、水門塔の見回りに来た水番の見習いが、塔の中でせり上がる水と壁から噴く放水をかわしながら、ブロック積みの足場を跳び登って屋上の見張り台を目指す
 // 残るもの: 正誤(CLEAR/GAME OVER) + 登った段数・水との最大差のスコア
 // スタイル: VOXEL BLOCK
+// @art-direction: water
 
 (function(game) {
   var W = game.canvas.width;

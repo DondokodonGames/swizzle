@@ -7,6 +7,7 @@
 // 世界観: 崖の上の弓場。弓を横に構えた射手が、揺れる吹き流しで風向きを読み、狙うべき的を瞬時に判断する
 // 残るもの: 正誤(CLEAR/GAME OVER) + 命中本数
 // スタイル: 70s VECTOR
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

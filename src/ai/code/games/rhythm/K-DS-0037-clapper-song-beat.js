@@ -7,6 +7,7 @@
 // 世界観: 舞台袖の進行係が、曲の拍に合わせて拍子木を打って場面転換の合図を出す
 // 残るもの: 正誤(CLEAR/GAME OVER) + PERFECT数と外した回数
 // スタイル: 1BIT INK
+// @art-direction: fabric
 
 (function(game) {
   var W = game.canvas.width;

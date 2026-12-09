@@ -7,6 +7,7 @@
 // 世界観: 縁日の的割りブース。相方役の左手で的を支え続けたまま、右手を太鼓の合図ぴったりに振り下ろして割る
 // 残るもの: 正誤(CLEAR/GAME OVER) + 割れた回数
 // スタイル: TOON SHADE
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

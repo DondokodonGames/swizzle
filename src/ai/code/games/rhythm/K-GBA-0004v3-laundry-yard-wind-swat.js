@@ -7,6 +7,7 @@
 // 世界観: 風の強い洗濯屋の干し場で、店番の少年がうちわを手に、飛んでくる洗濯物は足元のかごへ、木の実は軒下の木箱へと拍に合わせて払い分ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・PERFECT/GOOD/MISS数・最大コンボ
 // スタイル: 90s HANDHELD COLOR
+// @art-direction: fabric
 
 (function (game) {
   var W = game.canvas.width;

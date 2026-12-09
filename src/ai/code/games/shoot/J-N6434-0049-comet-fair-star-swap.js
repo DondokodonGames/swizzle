@@ -7,6 +7,7 @@
 // 世界観: 百年に一度の彗星市の夜、星見やぐらの見習い番が、向こうの丘をめぐるからくり鶴の星籠を星玉でゆらして星を分けてもらい、鶴が投げ返す彗星玉は撃ち落として自分の星壺を守る
 // 残るもの: 正誤(CLEAR/GAME OVER) + ためた星の数と撃ち落とした彗星玉の数
 // スタイル: MODE7 PSEUDO
+// @art-direction: light
 var STYLE = { bg: ['#0b0f2e', '#3a2a6e'], main: ['#6e5acf', '#2b2360', '#f0e6ff'], accent: ['#ffd84a', '#ff5f7e'] };
 
 (function(game) {

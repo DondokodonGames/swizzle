@@ -7,6 +7,7 @@
 // 世界観: 開演直前の小さな舞台裏で、進行係があらかじめ決まった編成表どおりに演者アイコンを各自のマークへ導き、音の並びを完成させる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 配置できた人数
 // スタイル: 2000s BILLBOARD 3D
+// @art-direction: fabric
 
 (function(game) {
   var W = game.canvas.width;

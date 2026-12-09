@@ -7,6 +7,7 @@
 // 世界観: 真っ暗な鐘楼に目隠しで立つ鐘つき番。合図の残響だけを頼りに、鳴った瞬間を逃さず撞木を打ち込む
 // 残るもの: 正誤(CLEAR/GAME OVER) + 正確に打てた回数
 // スタイル: 1BIT INK
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

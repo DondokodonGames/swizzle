@@ -7,6 +7,7 @@
 // 世界観: 夜市の灯り番のコウモリ。灯籠の明るさが揺れ動く中、光の窓に重なった瞬間だけ鐘綱を振り上げて鳴らす
 // 残るもの: 正誤(CLEAR/GAME OVER) + 鳴らせた回数
 // スタイル: 2000s HANDHELD PASTEL
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

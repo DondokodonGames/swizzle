@@ -7,6 +7,7 @@
 // 世界観: 保育園の園庭で、お迎えの時間に保育士が大きく揺れるブランコの後ろに回り、座面が戻ってくるたびに一度ずつ押さえて揺れを収め、園児を順に降ろしていく
 // 残るもの: 正誤(CLEAR/GAME OVER) + 降ろした園児数・残りハート・スコア
 // スタイル: 2000s HANDHELD PASTEL
+// @art-direction: wood
 
 (function (game) {
   var W = game.canvas.width;

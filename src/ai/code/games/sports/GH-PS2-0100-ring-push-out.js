@@ -7,6 +7,7 @@
 // 世界観: 丸い土俵の上、大きな力士どうしが組み合う。連打した分だけ押せるが、相手はときどき光って渾身の突っ張りを溜め、そこで押し負けると大きく押し戻される
 // 残るもの: 勝敗(CLEAR/GAME OVER) + 最大パワー + 押し返された回数
 // スタイル: 90s BIG SPRITE
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;   // 1080

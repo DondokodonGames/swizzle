@@ -7,6 +7,7 @@
 // 世界観: 寄木細工の工房で、職人が作業台に寝かせた木彫りの人形のゆらゆら揺れを見極め、一番起き上がった瞬間に指で支えて棚に立たせていく
 // 残るもの: 正誤(CLEAR/GAME OVER) + 立たせた数・PERFECT数・スコア
 // スタイル: NEO-RETRO
+// @art-direction: metal
 
 (function (game) {
   var W = game.canvas.width, H = game.canvas.height;

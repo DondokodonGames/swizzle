@@ -7,6 +7,7 @@
 // 世界観: 屋外プールの飛び込み板。上下に弾む板の反発力が最大になる一瞬を狙い澄まして跳ね上がるダイバー
 // 残るもの: 正誤(CLEAR/GAME OVER) + 頂点とのズレ精度%
 // スタイル: 80s ISO
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;

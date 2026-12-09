@@ -7,6 +7,7 @@
 // 世界観: 資材置き場の誘導員が、通路をふさぐ台車の列を渡された順番どおりに押し出し、搬出経路を確保する
 // 残るもの: 正誤(CLEAR/GAME OVER) + 押し出した台数
 // スタイル: 8bit HANDHELD
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;

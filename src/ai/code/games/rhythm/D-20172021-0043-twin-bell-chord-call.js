@@ -7,6 +7,7 @@
 // 世界観: 鐘楼を任された見習いの鐘突き師が、両手の綱を同時に引いて対の大鐘を打ち鳴らし、降ってくる二重の音符に息を合わせて楽曲を完成させる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 合わせた和音数
 // スタイル: SKEUOMORPH
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

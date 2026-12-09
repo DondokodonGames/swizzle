@@ -7,6 +7,7 @@
 // 世界観: 夜の水上ショーに初出演するカワウソの踊り子が、照明係の気まぐれに走り回るスポットライトをひとかきずつ追いかけ、最後まで光の中で泳ぎ続ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 光の中にいた割合・拾った真珠数
 // スタイル: HD POST 3D
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

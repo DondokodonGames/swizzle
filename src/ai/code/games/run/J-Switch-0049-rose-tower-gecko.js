@@ -7,6 +7,7 @@
 // 世界観: 百年前に打ち捨てられた古城の見張り塔を野バラのつるがすっかり覆い、庭師に弟子入りした見習いのヤモリが、師匠の薬に使う頂上の一輪を摘むため、伸び縮みするとげのつるの隙を縫って石積みをよじ登る
 // 残るもの: 正誤(CLEAR/GAME OVER) + 登った段数・刺さった数・到着秒
 // スタイル: 90s BIG SPRITE
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

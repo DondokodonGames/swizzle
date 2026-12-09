@@ -7,6 +7,7 @@
 // 世界観: 闘技場の新人ファイターが、行く手を阻む仮面の番人へ左右交互の拳を叩き込み、鐘が鳴る前にHPを削り切る
 // 残るもの: 正誤(CLEAR/GAME OVER) + 削ったヒット数
 // スタイル: VOXEL BLOCK
+// @art-direction: fabric
 
 (function(game) {
   var W = game.canvas.width;

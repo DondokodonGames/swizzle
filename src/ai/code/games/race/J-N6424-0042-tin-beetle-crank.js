@@ -7,6 +7,7 @@
 // 世界観: 閉店後のおもちゃ修理工房で、職人見習いが直したブリキの甲虫の走りを検品する。巻きすぎれば作業台の端から粉袋へ落ち、足りなければ旗に届かない
 // 残るもの: 正誤(CLEAR/GAME OVER) + 旗に止めた本数とPERFECT数
 // スタイル: SKEUOMORPH
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;

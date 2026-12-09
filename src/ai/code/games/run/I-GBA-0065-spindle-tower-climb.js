@@ -7,6 +7,7 @@
 // 世界観: 灯台の内部シャフト。灯守りが手動の巻き上げクランクを回し、日没までに灯室まで籠を昇らせる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 到達した高さ%
 // スタイル: 8bit HOME
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

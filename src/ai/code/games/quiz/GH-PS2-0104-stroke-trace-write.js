@@ -7,6 +7,7 @@
 // 世界観: 薄暗い道場の奥、見習い術者が机に置かれた呪符を仕上げる。手本の光る線をなぞるほど呪符の紋様が完成に近づくが、線を外れると墨が滲んで最初からになる
 // 残るもの: 正誤(CLEAR/GAME OVER) + なぞり終えた画数
 // スタイル: 8bit HANDHELD
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;   // 1080

@@ -7,6 +7,7 @@
 // 世界観: 路地裏の喧嘩。相手は殴る直前に肩がどちらかに傾く。傾いた側と逆をタップすればかわしてカウンターできる
 // 残るもの: 勝敗(CLEAR/GAME OVER) + スコア(勝った本数)
 // スタイル: TOON SHADE
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;   // 1080

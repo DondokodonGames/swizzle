@@ -7,6 +7,7 @@
 // 世界観: 宝石研磨師の工房で、職人が手首だけの小さな往復で原石をこすり、割らずに磨き上げて輝かせる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 磨き上げ度%
 // スタイル: PIXEL HD
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;

@@ -7,6 +7,7 @@
 // 世界観: 夜のRCコース。普段は指の方向どおりに動くが、視点が反転する区間だけ逆に動く。気づかず突っ込むと外に落ちる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 進んだ距離(m)
 // スタイル: 80s NEON
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;   // 1080

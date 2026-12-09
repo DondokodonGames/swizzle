@@ -7,6 +7,7 @@
 // 世界観: 窯元の修復工房。職人が割れた器の陶片を指でつまみ、継ぎ目の形にぴったり合わせて次々と接ぎ直す
 // 残るもの: 正誤(CLEAR/GAME OVER) + 継ぎ合わせた組数
 // スタイル: TOON SHADE
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;

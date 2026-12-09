@@ -7,6 +7,7 @@
 // 世界観: 洞窟探検家が、埃で詰まった通気口の前で大きなふいごを踏み込み、風を溜めて一気に解放する
 // 残るもの: 正誤(CLEAR/GAME OVER) + 溜まった風圧%
 // スタイル: VOXEL BLOCK
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

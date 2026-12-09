@@ -7,6 +7,7 @@
 // 世界観: 遺跡の試練を受ける見習い冒険者が、次々沈んでいく床タイルの中から安全な一枚を瞬時に見極めて飛び移り続ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 渡り切ったタイル数
 // スタイル: MODE7 PSEUDO
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

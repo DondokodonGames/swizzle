@@ -7,6 +7,7 @@
 // 世界観: 果樹園の収穫祭で、脚立の下に立つ手伝いの子が、揺すられた枝から弾け飛ぶ林檎の落ちる先を弧の出だしで読み、かごを構えて先回りする
 // 残るもの: 正誤(CLEAR/GAME OVER) + 受け止めた数と中心キャッチ数
 // スタイル: 90s HANDHELD COLOR
+// @art-direction: foliage
 
 (function (game) {
   var W = game.canvas.width, H = game.canvas.height;

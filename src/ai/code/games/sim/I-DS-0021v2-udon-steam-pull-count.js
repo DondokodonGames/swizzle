@@ -7,6 +7,7 @@
 // 世界観: 手打ちうどん屋の厨房で、うどん職人が釜の湯気の立ちこめる中、吊るした生地を一引きずつ伸ばして柱に掛かった客の札の長さぴったりで止める
 // 残るもの: 正誤(CLEAR/GAME OVER) + ぴったりで仕上げた玉の数・引いた回数
 // スタイル: 90s BIG SPRITE
+// @art-direction: wood
 var STYLE = { bg: ['#e8d8b8', '#c8a878'], main: ['#2c3a6a', '#f4ecd8', '#a8382c'], accent: ['#f0c040', '#d84a3a'] };
 
 (function (game) {

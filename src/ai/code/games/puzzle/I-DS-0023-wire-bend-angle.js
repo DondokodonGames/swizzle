@@ -7,6 +7,7 @@
 // 世界観: 街角の金属加工台。見習い職人が師匠の指す角度に合わせて、一本の針金を根元から曲げて仕上げていく
 // 残るもの: 正誤(CLEAR/GAME OVER) + 規定角度に合わせた本数
 // スタイル: SKEUOMORPH
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;

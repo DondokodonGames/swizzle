@@ -7,6 +7,7 @@
 // 世界観: 夜祭りの櫓の上。囃子方の見習いが大太鼓の前に立ち、笛と鉦の拍に合わせて撥を打ち下ろす。ズレれば観客がどよめく
 // 残るもの: 正誤(大当たり/不揃い)+ 打てた拍数と最大連続数
 // スタイル: MODERN AD-GAME
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

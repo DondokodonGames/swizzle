@@ -7,6 +7,7 @@
 // 世界観: 稼働中の工場ベルトコンベア。左右2本のロボアームが1つの発光部品を挟んで運搬する。左のアームがレーンを選び、右のアームが落とし穴を飛び越えさせる。息を合わせないと部品を落とす
 // 残るもの: 正誤(CLEAR/GAME OVER) + 運搬距離のスコア
 // スタイル: PIXEL HD
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;   // 1080

@@ -7,6 +7,7 @@
 // 世界観: 古い金庫室に埋め込まれた多重ダイヤル錠。光る刻印の位置に針を合わせて回し続け、封印を一つずつ解いていく
 // 残るもの: 正誤(CLEAR/GAME OVER) + 合わせた刻印数
 // スタイル: SKEUOMORPH
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;

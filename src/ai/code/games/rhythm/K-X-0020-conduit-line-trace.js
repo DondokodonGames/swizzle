@@ -7,6 +7,7 @@
 // 世界観: 制御パネルの保守技師。浮かび上がった一本の導線を指でなぞり、火花を終点まで導いて回路を復旧させる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 到達した進行度%
 // スタイル: 2010s FLAT MOBILE
+// @art-direction: foliage
 
 (function(game) {
   var W = game.canvas.width;

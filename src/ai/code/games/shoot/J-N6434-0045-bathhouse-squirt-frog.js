@@ -7,6 +7,7 @@
 // 世界観: 閉店後の銭湯で番台の孫娘が、ゴムのかえる水てっぽうで湯船を流れる浮き舟の風車帆を撃って回し、明日の子ども湯の目玉となる的当ての腕を試す
 // 残るもの: 正誤(CLEAR/GAME OVER) + 回した帆の数と命中率のスコア
 // スタイル: HYPERCASUAL 3D
+// @art-direction: water
 var STYLE = { bg: ['#f4f8fb', '#cfeaf5'], main: ['#3cb7e0', '#ffffff', '#e8eef2'], accent: ['#4bd36a', '#ff8a3d'] };
 
 (function(game) {

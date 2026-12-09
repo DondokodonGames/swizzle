@@ -7,6 +7,7 @@
 // 世界観: 渓谷を貫く一本橋のレール。自動で転がるゴムまりが、拍に合わせて崩れる足場を指示方向へスワイプしてよけ続ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + よけた拍数
 // スタイル: NEO-RETRO
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;

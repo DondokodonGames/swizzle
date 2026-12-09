@@ -7,6 +7,7 @@
 // 世界観: 高い塀に囲まれた夜の収容区画。監視塔から振れるサーチライトの隙を読み、光の外だけで進んで塀の外へ抜ける脱出者
 // 残るもの: 正誤(CLEAR/GAME OVER) + 到達した進行度%
 // スタイル: 80s NEON
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

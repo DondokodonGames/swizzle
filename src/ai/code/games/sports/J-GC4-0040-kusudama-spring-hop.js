@@ -7,6 +7,7 @@
 // 世界観: 夏祭りの芝広場、頭上のくす玉が次々と割れて紙吹雪を降らせる。ばね靴の子狐は、地面に光る予告の輪を読み、靴を引き絞って輪の外へ跳び、晴れ着を紙吹雪まみれにせず踊りの舞台まで逃げ切る
 // 残るもの: 正誤(CLEAR/GAME OVER) + やり過ごした回数・きわどく避けた回数
 // スタイル: 2000s ARCADE POP
+// @art-direction: fabric
 
 (function(game) {
   var W = game.canvas.width;

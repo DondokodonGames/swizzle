@@ -7,6 +7,7 @@
 // 世界観: 霧の谷に浮かぶ石造りの回廊。転がる玉を指で支えながら、細く曲がる道を外れずに奥の受け皿まで送り届ける運搬係
 // 残るもの: 正誤(CLEAR/GAME OVER) + 到達した進行度%
 // スタイル: MODE7 PSEUDO
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

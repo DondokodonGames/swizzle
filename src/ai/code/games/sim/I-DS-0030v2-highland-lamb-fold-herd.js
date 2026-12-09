@@ -7,6 +7,7 @@
 // 世界観: 霧の降りる前の高原の放牧地で、若い牧羊犬が散らばった子羊の背後へ回り込み、逃げる向きを読んで石積みの囲いの入口へ一頭ずつ押し込んでいく
 // 残るもの: 正誤(CLEAR/GAME OVER) + 囲いに入れた頭数・逃がした頭数・スコア
 // スタイル: 80s ISO
+// @art-direction: foliage
 
 (function(game) {
   var W = game.canvas.width;

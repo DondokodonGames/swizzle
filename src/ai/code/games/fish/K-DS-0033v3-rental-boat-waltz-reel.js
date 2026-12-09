@@ -7,6 +7,7 @@
 // 世界観: 晴れた湖に浮かぶ貸しボートの上で、釣り好きの少年が岸から流れるワルツの三拍子に合わせ、食いついた一拍目から竿を立て続けて決められた拍数ぴったりで魚を引き上げる
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・釣った数・PERFECT/GOOD/MISS数
 // スタイル: 2000s ARCADE POP
+// @art-direction: water
 var STYLE = { bg: ['#fff6fb', '#bfe8ff'], main: ['#ff4fa3', '#2fa8ff', '#ffd400'], accent: ['#ffffff', '#4bd66b'] };
 
 (function(game) {

@@ -7,6 +7,7 @@
 // 世界観: 時計工房の作業台。時計職人が調律のため、一定のリズムで振れる大振り子を狙った拍で止め続ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 止められた回数
 // スタイル: HYPERCASUAL 3D
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;

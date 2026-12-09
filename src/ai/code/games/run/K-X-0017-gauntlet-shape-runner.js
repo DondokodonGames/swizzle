@@ -7,6 +7,7 @@
 // 世界観: 工房地下に組まれた一本道の試練回廊。あらかじめ決められた9つの障害物の並びを、駆け抜ける配達係が形どおりの動きでこなしていく
 // 残るもの: 正誤(CLEAR/GAME OVER) + こなせた個数
 // スタイル: 90s 16bit
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;

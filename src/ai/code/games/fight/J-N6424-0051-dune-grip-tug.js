@@ -7,6 +7,7 @@
 // 世界観: 砂漠の夜営地でキャラバンの見張り番が、砂丘の向こうの影の一団と一本綱を引き合い、相手が息をついて握り直す瞬間だけを狙って旗を自分の杭へたぐる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 成功した引きの回数とPERFECT数
 // スタイル: 70s MONO
+// @art-direction: stone
 
 (function (game) {
   var W = game.canvas.width;

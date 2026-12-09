@@ -7,6 +7,7 @@
 // 世界観: 雪解けの沢で、竹網を持った川漁師の見習いが、瀬を列になって上ってくる銀色の小魚の群れを網のひと振りでまとめてすくい、流れてくる小枝で網を破らないよう腰の魚籠を満たす
 // 残るもの: 正誤(CLEAR/GAME OVER) + すくった数・ひと振りの最多すくい数・破れた回数
 // スタイル: TOON SHADE
+// @art-direction: water
 
 (function (game) {
   var W = game.canvas.width;

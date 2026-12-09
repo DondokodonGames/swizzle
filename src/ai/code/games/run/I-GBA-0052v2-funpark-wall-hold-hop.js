@@ -7,6 +7,7 @@
 // 世界観: 夏の遊園地のクライミング壁で、腕自慢の少女が色とりどりの出っ張りを蹴って跳び移り、てっぺんの鐘を鳴らして景品の旗をもらう
 // 残るもの: 正誤(CLEAR/GAME OVER) + 登った高さm・跳び移り回数・星の数・スコア
 // スタイル: PIXEL HD
+// @art-direction: light
 
 (function (game) {
   var W = game.canvas.width, H = game.canvas.height;

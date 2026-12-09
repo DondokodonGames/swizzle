@@ -7,6 +7,7 @@
 // 世界観: 垂直な崖。3つの足場が現れるたび、1つだけかすかに崩れかけている(揺れが大きく、音がこもる)。見極めて登る
 // 残るもの: 正誤(CLEAR/GAME OVER) + 登った段数
 // スタイル: HYPERCASUAL 3D
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;   // 1080

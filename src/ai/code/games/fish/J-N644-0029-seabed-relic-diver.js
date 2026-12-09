@@ -7,6 +7,7 @@
 // 世界観: 素潜り漁師の見習いが息の続く間に海底のがれきの山から本物の遺物だけを探し当て、まがい物の破片に惑わされず引き上げる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 回収した遺物数
 // スタイル: 90s PRE-RENDER
+// @art-direction: water
 
 (function(game) {
   var W = game.canvas.width;

@@ -7,6 +7,7 @@
 // 世界観: 南の環礁の潮祭りの夜、灯籠運びの少年が、うねりに合わせて浮き沈みする大海亀の甲羅を拍どおりに跳び渡り、沖の小島の祭壇へ灯を届ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 跳んだ回数とPERFECTの数のスコア
 // スタイル: 90s LOW POLY
+// @art-direction: light
 var STYLE = { bg: ['#1a2a4a', '#3f6f8f'], main: ['#2f8f9f', '#1f5f7a', '#7fc8c0'], accent: ['#ffcf5a', '#ff6a4a'] };
 
 (function(game) {

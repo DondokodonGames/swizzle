@@ -7,6 +7,7 @@
 // 世界観: 渓流の川下りレースで、漕ぎ手が制限時間内にできるだけ多く櫂を漕ぎ、ライバル舟より先にゴールへ滑り込む
 // 残るもの: 正誤(CLEAR/GAME OVER) + 漕いだ回数
 // スタイル: 8bit HANDHELD
+// @art-direction: water
 
 (function(game) {
   var W = game.canvas.width;

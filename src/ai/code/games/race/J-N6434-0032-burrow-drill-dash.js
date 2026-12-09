@@ -7,6 +7,7 @@
 // 世界観: 地底温泉組合の見習い運転士が、手回しドリルの掘削車で硬い岩盤の割れ目を縫い、制限時間内に源泉の湯脈まで一番乗りで掘り抜く
 // 残るもの: 正誤(CLEAR/GAME OVER) + 掘った深さ・拾った鉱石数
 // スタイル: 70s MONO
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

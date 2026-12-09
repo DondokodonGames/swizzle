@@ -7,6 +7,7 @@
 // 世界観: 夜の岬に立つ見習い信号手。対岸の相方と交わす合図灯が瞬いた瞬間だけ手元の灯りを押し返す速さ勝負
 // 残るもの: 正誤(CLEAR/GAME OVER) + 成功した合図の回数
 // スタイル: NEO-RETRO
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

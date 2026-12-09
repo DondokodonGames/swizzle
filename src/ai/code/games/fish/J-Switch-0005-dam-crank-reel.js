@@ -7,6 +7,7 @@
 // 世界観: 霧の立ちこめる古いダムの放水口、水門番の老人が欄干に据えた真鍮の手回しリールで、濁った淵に潜む引きの強い大ナマズと根比べをし、今夜の3匹を釣り上げる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 釣った数・逃がした数・帯の中にいた割合
 // スタイル: 90s PRE-RENDER
+// @art-direction: water
 
 (function(game) {
   var W = game.canvas.width;

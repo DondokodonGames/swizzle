@@ -7,6 +7,7 @@
 // 世界観: からくり時計塔の番をするリスの見習いが、正時に金の鳥が飛び出す小扉を見失わないよう、機械仕掛けで入れ替わる三つの扉に指を添えて追い続ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 追い切った入れ替え回数・指の密着率
 // スタイル: TOON SHADE
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;

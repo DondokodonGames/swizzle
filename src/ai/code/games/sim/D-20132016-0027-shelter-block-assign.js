@@ -7,6 +7,7 @@
 // 世界観: 地下シェルターの管理ブロック。空いた部屋ブロックが役割を示し、待機列の住人から合う一人だけを選んで割り当てる管理官
 // 残るもの: 正誤(CLEAR/GAME OVER) + 割り当てた人数
 // スタイル: VOXEL BLOCK
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;

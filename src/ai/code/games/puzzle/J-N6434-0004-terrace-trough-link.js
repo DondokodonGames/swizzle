@@ -7,6 +7,7 @@
 // 世界観: 山あいの棚田の水番が、崩れて向きのばらばらになった板樋を1枚ずつ回し直し、日が傾く前に湧き水を下の田んぼ2枚へ引き入れる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 水を通した田の数と回した回数
 // スタイル: 8bit HANDHELD
+// @art-direction: wood
 
 (function (game) {
   var W = game.canvas.width;

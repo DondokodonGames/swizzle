@@ -7,6 +7,7 @@
 // 世界観: 森の大木の根元にある木の実の貯蔵庫で、リスの番人が枝の上から拍ごとに投げ下ろす三種の木の実を、根元の三つの穴へ種類ごとにしまい分けていく
 // 残るもの: 正誤(CLEAR/GAME OVER) + 判定スコア(PERFECT/GOOD/MISS数・納めた札の数・最大コンボ)
 // スタイル: 2000s HANDHELD PASTEL
+// @art-direction: foliage
 
 (function(game) {
   var STYLE = { bg: ['#fde6ef', '#e2f1ff', '#f4efd6'], main: ['#ffb6a0', '#a6e6c6', '#c6b6f0'], accent: ['#ffffff', '#ff7896'] };

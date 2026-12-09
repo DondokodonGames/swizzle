@@ -7,6 +7,7 @@
 // 世界観: 灯りを落とした夜の体育館で、居残り練習の打者が天井から吊った投球機の球を、溜めたバットで拍の頭に迎え打つ
 // 残るもの: 正誤(CLEAR/GAME OVER) + 打った数・暗闇で打った数・PERFECT数・スコア
 // スタイル: HD POST 3D
+// @art-direction: light
 (function (game) {
   var W = game.canvas.width;
   var H = game.canvas.height;

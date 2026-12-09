@@ -7,6 +7,7 @@
 // 世界観: 童話のような豆の木で、農家の少年がひと晩で伸びたつるの葉を左右に蹴り分け、下から枯れ上がってくるつるに追いつかれる前に雲の上まで登る
 // 残るもの: 正誤(CLEAR/GAME OVER) + 登った葉の数・PERFECT数・スコア
 // スタイル: 2000s ARCADE POP
+// @art-direction: stone
 
 (function (game) {
   var W = game.canvas.width;

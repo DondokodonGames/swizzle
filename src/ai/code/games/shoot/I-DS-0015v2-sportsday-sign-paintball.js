@@ -7,6 +7,7 @@
 // 世界観: 運動会前日の校庭で、看板係の少年が大看板の塗り残しの白い部分を見つけては玩具の発射器で絵の具玉を当てて塗りつぶす
 // 残るもの: 正誤(CLEAR/GAME OVER) + 塗った割合・無駄玉の数・最大連続命中
 // スタイル: MODERN AD-GAME
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;

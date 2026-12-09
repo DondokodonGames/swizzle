@@ -7,6 +7,7 @@
 // 世界観: 夏祭りの櫓の上、双子の打ち手が一つの大太鼓を挟んで向かい合い、同じ拍で桴を打ち下ろす奉納演奏
 // 残るもの: 正誤(CLEAR/GAME OVER) + 合わせられた拍数
 // スタイル: TOON SHADE
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

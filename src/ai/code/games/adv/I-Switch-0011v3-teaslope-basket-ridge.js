@@ -7,6 +7,7 @@
 // 世界観: 茶畑の急斜面で、茶摘み娘が新芽を摘んで重くなっていく背負いかごの傾きを手で戻しながら、谷側が入れ替わる細い畦を茶小屋まで渡る
 // 残るもの: 正誤(CLEAR/GAME OVER) + 摘んだ新芽の数・水平を保った秒数・こぼした回数
 // スタイル: 2000s BILLBOARD 3D
+// @art-direction: foliage
 
 (function(game) {
   var W = game.canvas.width;

@@ -7,6 +7,7 @@
 // 世界観: 廃屋敷の修復士が、床に散らばった資材タイルを一目で見比べ、同じ柄のペアだけをつないで破損箇所を直し、日没までに規定数を仕上げる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 揃えたペア数
 // スタイル: 90s PRE-RENDER
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

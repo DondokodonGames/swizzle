@@ -7,6 +7,7 @@
 // 世界観: 保育園の積み木の時間に、年長の子が先生の唱えた順の色の積み木を拍に合わせて一つずつ積み、オルガンが止んで部屋が静かになっても拍を数えて背比べの印の高さまで塔を積み上げる
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・積めた積み木の数・PERFECT/GOOD/MISS数・オルガンが止んだ間に積めた数・最大連続
 // スタイル: 90s HANDHELD COLOR
+// @art-direction: stone
 var STYLE = { bg: ['#d2cea6', '#a6a888'], main: ['#b65a4c', '#5672a0', '#c4a23e'], accent: ['#5e8c54', '#2e3429'] };
 
 (function (game) {

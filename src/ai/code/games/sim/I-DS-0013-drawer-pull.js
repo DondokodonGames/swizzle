@@ -7,6 +7,7 @@
 // 世界観: 地下書庫のモグラ司書が、光る記憶結晶が入った巨大な引き出しをレールに沿って引き抜く
 // 残るもの: 正誤(CLEAR/GAME OVER) + 引き抜けた進行度%
 // スタイル: 8bit HOME
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;

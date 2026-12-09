@@ -7,6 +7,7 @@
 // 世界観: 玩具工場の組み立てライン。天井のシュートから部品が落ち、下を流れる箱にタイミングよく収める作業員ロボットの視点
 // 残るもの: 正誤(CLEAR/GAME OVER) + 収めた個数
 // スタイル: 8bit HOME
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;

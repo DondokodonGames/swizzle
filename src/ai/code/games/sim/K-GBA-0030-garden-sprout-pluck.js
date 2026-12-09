@@ -7,6 +7,7 @@
 // 世界観: 小さな畑を手入れする庭師見習い。次々顔を出す余分な双葉を、テンポが速まる中で2本指のピンセット代わりに摘み続ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 抜き取った本数
 // スタイル: 2000s HANDHELD PASTEL
+// @art-direction: foliage
 
 (function(game) {
   var W = game.canvas.width;

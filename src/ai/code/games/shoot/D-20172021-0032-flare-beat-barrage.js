@@ -7,6 +7,7 @@
 // 世界観: 夜霧の埠頭に立つ信号手が、拍に合わせて接近する影の飛行体を信号銃で狙い、一定数を撃退するまで持ち場を守る
 // 残るもの: 正誤(CLEAR/GAME OVER) + 撃退できた拍数
 // スタイル: 2000s ARCADE POP
+// @art-direction: water
 
 (function(game) {
   var W = game.canvas.width;

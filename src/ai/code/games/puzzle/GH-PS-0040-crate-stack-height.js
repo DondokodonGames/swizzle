@@ -7,6 +7,7 @@
 // 世界観: 埠頭のクレーンで、目のついた木箱を船倉に積み上げる。積むほど山は細く許容範囲が狭まり、時おり突風で箱が大きく振れる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 積み上げた段数
 // スタイル: NEO-RETRO
+// @art-direction: water
 
 (function(game) {
   var W = game.canvas.width;   // 1080

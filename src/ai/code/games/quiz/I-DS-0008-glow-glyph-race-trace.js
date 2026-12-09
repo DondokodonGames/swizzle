@@ -7,6 +7,7 @@
 // 世界観: 試験場の書写台。受験者が光る手本の文字をなぞって覚え書きを仕上げるが、墨は乾くのが早く、なぞる線は先に行くほど細く難しくなる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 到達した進行度%
 // スタイル: 2000s HANDHELD PASTEL
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

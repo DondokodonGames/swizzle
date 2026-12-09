@@ -7,6 +7,7 @@
 // 世界観: 廃品置き場の電磁石オペレーターが、流れてくる部品の中から光る本物の金属だけを瞬時に見極めて磁力で吸い上げる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 回収した金属数
 // スタイル: SKEUOMORPH
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;

@@ -7,6 +7,7 @@
 // 世界観: 高原の民宿の台所で、宿の娘が、2拍ごとに粉の台へ跳び乗ってくる夕飯の天ぷら用の野菜に拍の頭で指を置き、こすって粉をまとわせては隣のかごへ送り出す
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・粉をまとわせた数・PERFECT/GOOD/MISS数
 // スタイル: HYPERCASUAL 3D
+// @art-direction: wood
 
 (function(game) {
   var STYLE = { bg: ['#fdf8f0', '#f1e4d2'], main: ['#ff9a3c', '#9a64d8', '#6cc060'], accent: ['#e8483c', '#ffffff'] };

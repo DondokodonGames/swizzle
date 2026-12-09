@@ -7,6 +7,7 @@
 // 世界観: 大学の屋上の実験場で、気象部の学生が部長の旗の合図に合わせて、ばね仕掛けの打ち上げ台から光玉を吊った観測用の小さな気球を狙いの高さへ打ち上げる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 上げた気球の数・PERFECT数・最大連続・スコア
 // スタイル: 70s MONO
+// @art-direction: light
 (function (game) {
   var W = game.canvas.width;
   var H = game.canvas.height;

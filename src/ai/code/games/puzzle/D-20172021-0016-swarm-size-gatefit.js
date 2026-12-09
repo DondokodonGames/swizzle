@@ -7,6 +7,7 @@
 // 世界観: 増殖しながら進む群体の先導者が、通過するたびに広さの違うゲートの穴を見極め、今の大きさに合う穴だけを選んで敵の数を上回るまでくぐり抜ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 最終的な群れの数
 // スタイル: 2010s FLAT MOBILE
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

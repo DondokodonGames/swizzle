@@ -7,6 +7,7 @@
 // 世界観: 夏のキャンプ場の夜、キャンプファイヤーの輪で、参加の子どもがレンジャー帽のリーダーとたいまつを受け渡しながら交互に振り付けを見せ合い、リーダーの振りを同じ振りで返していく
 // 残るもの: 正誤(CLEAR/GAME OVER) + 返した掛け合いの数・PERFECT数・スコア
 // スタイル: TOON SHADE
+// @art-direction: light
 
 (function(game) {
   var STYLE = { bg: ['#0b1430', '#15284a', '#1e3a2c'], main: ['#ff8a2a', '#ffd84a', '#3aa868'], accent: ['#ffffff', '#e8405a'] };

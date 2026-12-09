@@ -7,6 +7,7 @@
 // 世界観: 砂漠のオアシスを結ぶ狼煙台で、ターバンの番人が遠くの台に上がった煙の順とリズムを読み取り、同じ拍で台から台へ火の線を結んで次のオアシスへ合図を送り継ぐ
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・PERFECT/GOOD/MISS数・結んだ火の線の本数・最大連続
 // スタイル: 2000s BILLBOARD 3D
+// @art-direction: wood
 var STYLE = { bg: ['#4f8fd0', '#ffe2b0'], main: ['#e8b56e', '#9c7a58', '#3a2418'], accent: ['#ff6a2a', '#2fb5a8'] };
 
 (function(game) {

@@ -7,6 +7,7 @@
 // 世界観: 祭り囃子の楽屋裏。太鼓打ちの弟子が師匠の合図の輪に合わせ、ゴングを的確な瞬間に打ち鳴らす稽古をする
 // 残るもの: 正誤(CLEAR/GAME OVER) + 命中させた回数
 // スタイル: 90s 16bit
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

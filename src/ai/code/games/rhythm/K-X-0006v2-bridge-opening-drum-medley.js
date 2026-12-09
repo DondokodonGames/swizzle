@@ -7,6 +7,7 @@
 // 世界観: 川に架かった新しい石橋の渡り初め式で、楽団の小太鼓打ちが、渡り初めを待つ三世代の家族の前で見せ場の小節ごとに変わる拍型を連打し、門のくす玉を膨らませて式を盛り上げる
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・割ったくす玉の数・PERFECT/GOOD/MISS数・最大倍率
 // スタイル: 90s BIG SPRITE
+// @art-direction: water
 var STYLE = { bg: ['#6fb6f2', '#e4f3ff'], main: ['#c8323c', '#f4f0e6', '#a89a86'], accent: ['#ffcc33', '#2a3c8c'] };
 
 (function (game) {

@@ -7,6 +7,7 @@
 // 世界観: 放送塔の管制室。技師が、次々明滅する信号灯の中から曲の切れ目を示す本物の合図灯だけを見つけ出し、鐘を鳴らして放送を切り替える
 // 残るもの: 正誤(放送成功/誤切替)+ 見つけられた回数
 // スタイル: 8bit PC MONITOR
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

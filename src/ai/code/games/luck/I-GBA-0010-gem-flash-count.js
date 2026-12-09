@@ -7,6 +7,7 @@
 // 世界観: 縁日の見世物小屋。壺番が一瞬だけ壺を開けて見せる宝石の数を、客が言い当てる当て物芸
 // 残るもの: 正誤(CLEAR/GAME OVER) + 正解した回数
 // スタイル: SKEUOMORPH
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

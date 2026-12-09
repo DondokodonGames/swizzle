@@ -7,6 +7,7 @@
 // 世界観: 風の強い丘の麦畑で、種蒔き係が前を行く牛の引く鋤のあとを歩き、牛の首の鈴が鳴る一拍目ごとに鋤の起こした土へ種を一粒ずつ落として、三本の畝を往復しながら蒔いていく
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・蒔いた粒数・PERFECT/GOOD/MISS数・最大コンボ
 // スタイル: 90s HANDHELD COLOR
+// @art-direction: stone
 
 (function(game) {
   var STYLE = { bg: ['#b8c4a8', '#7a8a68'], main: ['#8a6a48', '#d8c890', '#4a5a3a'], accent: ['#c85a3a', '#f0e8c8'] };

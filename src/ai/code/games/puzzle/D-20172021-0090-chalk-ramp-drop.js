@@ -7,6 +7,7 @@
 // 世界観: 玩具工房の見習い職人が、落ち続けるガラス玉の行く手に即興でチョークの坂を描き足し、作業台のゴール穴まで転がして届ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + ゴールまでの到達度
 // スタイル: PIXEL HD
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;

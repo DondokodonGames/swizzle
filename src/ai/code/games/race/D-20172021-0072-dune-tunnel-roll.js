@@ -7,6 +7,7 @@
 // 世界観: 砂漠の遺構探検隊の相棒球体ロボットが、指の高さにぴったり付いてきながら埋設された岩壁の隙間をくぐり抜け、出口の光まで転がり抜ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + くぐり抜けた岩壁数
 // スタイル: 80s ISO
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

@@ -7,6 +7,7 @@
 // 世界観: 城壁都市を囲む攻城戦。投石機の巻き上げレバーを長押しで溜め、狙い目のタイミングで離して城門の塔を撃ち崩す攻城兵
 // 残るもの: 正誤(CLEAR/GAME OVER) + 命中させた一撃数
 // スタイル: 90s BIG SPRITE
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

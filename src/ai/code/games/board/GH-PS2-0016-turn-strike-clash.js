@@ -7,6 +7,7 @@
 // 世界観: 回転する闘技場の床を挟んで向き合う二枚の防壁。一手ごとに崩し合い、最後まで立つ側を決める
 // 残るもの: 勝敗(CLEAR/GAME OVER) + 残りHP差
 // スタイル: MODE7 PSEUDO
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;   // 1080

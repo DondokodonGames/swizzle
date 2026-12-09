@@ -7,6 +7,7 @@
 // 世界観: 鐘を鋳る鋳物工場の鋳込み場で、職人が丸い鋳型の蓋の周りを一周ずつ歩きながら、拍の頭ごとに槌を連打して外の輪から中心へ砂を打ち固め、親方の吹く炉の笛に合わせて手を速めていく
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・締めた輪の数・PERFECT/GOOD/MISS数・最大連続
 // スタイル: HYPERCASUAL 3D
+// @art-direction: metal
 var STYLE = { bg: ['#fff7ec', '#ffe2c6'], main: ['#ff7a3d', '#3d5afe', '#2b2b3a'], accent: ['#21c87a', '#ff4f6d'] };
 
 (function(game) {

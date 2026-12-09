@@ -7,6 +7,7 @@
 // 世界観: 観測気球の係留員。突風のたびに伸びるロープの目印にちょうど合わせて指を離し、気球を安全な高さに留める
 // 残るもの: 正誤(CLEAR/GAME OVER) + 合わせられた回数
 // スタイル: 80s NEON
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

@@ -7,6 +7,7 @@
 // 世界観: 岩場の潮だまりで糸を垂らす釣り人。魚が餌をつつくフェイントの後、本当に食いつく一瞬だけ浮きが沈む。その刹那を見切って竿を上げる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 反応タイム(ms)
 // スタイル: 2000s HANDHELD PASTEL
+// @art-direction: water
 
 (function(game) {
   var W = game.canvas.width;

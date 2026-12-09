@@ -7,6 +7,7 @@
 // 世界観: 夜のドラッグ発進ライン。ランプが順に灯り、消えた瞬間が合図。早く押せばフライング、遅ければ相手に出し抜かれる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 反応時間(ms、ラベル)
 // スタイル: NEO-RETRO
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;   // 1080

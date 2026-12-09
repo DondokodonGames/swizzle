@@ -7,6 +7,7 @@
 // 世界観: 工場の検品ラインに立つ検査官。圧力計の針が最良点に来た瞬間だけボタンを押し、部品に合格スタンプを打つ
 // 残るもの: 正誤(CLEAR/GAME OVER) + 合格スタンプ数
 // スタイル: SKEUOMORPH
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;

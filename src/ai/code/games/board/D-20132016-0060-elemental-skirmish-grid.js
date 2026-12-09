@@ -7,6 +7,7 @@
 // 世界観: 小さな陣地の盤上で、炎の紋章を宿す守り手が周囲マスに湧く敵の色を見極め、有利な相性の敵だけを一撃で討つ
 // 残るもの: 正誤(CLEAR/GAME OVER) + 撃破数
 // スタイル: PIXEL HD
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

@@ -7,6 +7,7 @@
 // 世界観: 断崖の灯台守。沖から届く連絡船の灯りの高さを読み、自分のランタンを同じ高さに掲げて応答信号を送る
 // 残るもの: 正誤(CLEAR/GAME OVER) + 合わせられた灯りの数
 // スタイル: 90s BIG SPRITE
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

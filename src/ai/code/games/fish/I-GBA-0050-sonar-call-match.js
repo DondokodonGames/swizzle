@@ -7,6 +7,7 @@
 // 世界観: 深海調査船のソナー室。見た目が同じ魚群の中で、基準の鳴き声とぴったり同じ音高の一匹だけを操作員が耳で探し当てる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 聞き分けられた匹数
 // スタイル: 90s PRE-RENDER
+// @art-direction: water
 
 (function(game) {
   var W = game.canvas.width;

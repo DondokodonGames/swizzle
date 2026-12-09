@@ -7,6 +7,7 @@
 // 世界観: 崩れた高架橋を自動で走り続ける配達ランナーの少し先に、指で板を描いて即席の橋を繋ぎ、対岸まで導く
 // 残るもの: 正誤(CLEAR/GAME OVER) + 到達した距離%
 // スタイル: 90s LOW POLY
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;

@@ -7,6 +7,7 @@
 // 世界観: 弓の稽古場。高まっていく音色に合わせて弓を引き絞り、音がちょうど満ちた一瞬で矢を放つ射手
 // 残るもの: 正誤(CLEAR/GAME OVER) + 的に当てた回数
 // スタイル: TOON SHADE
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

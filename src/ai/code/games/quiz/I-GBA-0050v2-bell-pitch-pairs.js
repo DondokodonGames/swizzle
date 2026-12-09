@@ -7,6 +7,7 @@
 // 世界観: 楽器工房の調律室で、鈴職人がフェルトの作業台に伏せた鈴を一つずつ鳴らし、同じ音の2つを赤紐で組にして出荷する
 // 残るもの: 正誤(CLEAR/GAME OVER) + 組にした数・最大連続一致・スコア
 // スタイル: HD POST 3D
+// @art-direction: metal
 
 (function (game) {
   var W = game.canvas.width, H = game.canvas.height;

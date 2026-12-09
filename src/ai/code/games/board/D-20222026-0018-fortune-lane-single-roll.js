@@ -7,6 +7,7 @@
 // 世界観: すごろく盤の旅人コマが、回る矢羽根を狙い止めして出た数だけ進み、止まったマスの出来事を一つだけ解決する
 // 残るもの: 正誤(CLEAR/GAME OVER) + 止めた位置の精度
 // スタイル: TOON SHADE
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;

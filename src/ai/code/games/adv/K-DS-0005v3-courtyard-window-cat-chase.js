@@ -7,6 +7,7 @@
 // 世界観: 古いアパートの中庭で、猫探しを頼まれた少年が、窓から窓へ渡っていく猫を懐中電灯で照らし続けて見失わないように追いかける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 照らせた回数・食いの跳びを照らした数・PERFECT数・最大コンボ・スコア
 // スタイル: 2010s FLAT MOBILE
+// @art-direction: stone
 (function (game) {
   var STYLE = { bg: ['#ffd9a8', '#ffb889'], main: ['#e8705a', '#2e3a5c', '#5aa880'], accent: ['#ffe066', '#ffffff'] };
   var W = game.canvas.width;

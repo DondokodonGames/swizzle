@@ -7,6 +7,7 @@
 // 世界観: 起伏する緑の丘。丸い苔玉を一気にはじき飛ばし、斜面のこぶで弾みをつけながら遠くの旗まで転がす一投勝負
 // 残るもの: 正誤(CLEAR/GAME OVER) + 到達距離%
 // スタイル: HYPERCASUAL 3D
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;

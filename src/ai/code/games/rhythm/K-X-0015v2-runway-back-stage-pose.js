@@ -7,6 +7,7 @@
 // 世界観: ファッションショーの舞台の奥で、ランウェイを歩く仲間たちを背にしたモデルが、曲の拍が流れる間はあえて動かず、曲が途切れた無音の瞬間だけ写真家たちの方へ決めポーズを変え、曲が戻る拍でほどく
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・両方決めたポーズの数・PERFECT/GOOD/MISS数・身じろぎの回数・最大連続
 // スタイル: 2000s BILLBOARD 3D
+// @art-direction: fabric
 var STYLE = { bg: ['#1c1634', '#4a2c5c'], main: ['#d8d2e4', '#e2487c', '#46bede'], accent: ['#ffd65a', '#ffffff'] };
 
 (function (game) {

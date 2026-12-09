@@ -7,6 +7,7 @@
 // 世界観: 月夜の瓜畑、見張り番の少年が葉うちわを構え、畝の穴から次々と顔を出す瓜泥棒のアライグマだけを追い払い、一緒に畑を守るハリネズミは叩かずに、収穫前夜の瓜を守り抜く
 // 残るもの: 正誤(CLEAR/GAME OVER) + 追い払った数・誤りの数・最大コンボ
 // スタイル: 90s 16bit
+// @art-direction: foliage
 
 (function(game) {
   var W = game.canvas.width;

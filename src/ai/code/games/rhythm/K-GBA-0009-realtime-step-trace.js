@@ -7,6 +7,7 @@
 // 世界観: 縁日の輪踊り。音頭のリズムで巡る足型の光点を、今まさにその瞬間になぞって輪から遅れずついていく
 // 残るもの: 正誤(CLEAR/GAME OVER) + なぞりきった進行度%
 // スタイル: HYPERCASUAL 3D
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

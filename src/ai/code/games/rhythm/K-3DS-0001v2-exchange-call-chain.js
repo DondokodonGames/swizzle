@@ -7,6 +7,7 @@
 // 世界観: 古い電話交換局の夜勤で、交換手見習いが主任の灯す呼び出しランプの並びを覚え、前の並びに一つずつ足されていく呼び出しを同じ拍のまま差し口へ繋ぎ返していく
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・繋いだ数・PERFECT/GOOD/MISS数・最大コンボ・きれいに返したラウンド数
 // スタイル: TOON SHADE
+// @art-direction: light
 
 (function (game) {
   var STYLE = { bg: ['#22325a', '#10182e'], main: ['#c47a3a', '#efe0bc', '#2f6a5e'], accent: ['#ffd23a', '#ff6a4a'] };

@@ -7,6 +7,7 @@
 // 世界観: 夏祭りの度胸試しに挑む踊り子が、じわじわ下がってくる横木にかがんでくぐり抜け、耐え抜いた時間を競う
 // 残るもの: 正誤(CLEAR/GAME OVER) + 耐えた秒数
 // スタイル: 2000s ARCADE POP
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

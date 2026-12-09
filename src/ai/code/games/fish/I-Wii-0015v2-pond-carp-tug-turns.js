@@ -7,6 +7,7 @@
 // 世界観: 山あいの釣り堀で、釣り好きの老人が掛けた大鯉と、鯉が引けば耐え、鯉が疲れれば巻き返す交互の引き合いを続けて網まで寄せる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 寄せた距離・巻き返した回数・ぎりぎりで離せた回数(PERFECT)・スコア
 // スタイル: 90s BIG SPRITE
+// @art-direction: water
 
 (function(game) {
   var W = game.canvas.width;

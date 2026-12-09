@@ -7,6 +7,7 @@
 // 世界観: 荒野の遺跡を巡る二人組の探索者が、前衛と後衛を切り替えながら敵の攻撃を見切ってかわし進む
 // 残るもの: 正誤(CLEAR/GAME OVER) + かわした攻撃数
 // スタイル: 90s 16bit
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

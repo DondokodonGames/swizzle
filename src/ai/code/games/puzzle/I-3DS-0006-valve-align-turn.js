@@ -7,6 +7,7 @@
 // 世界観: 地下水路の配管室。示された矢印の向きに合わせてバルブを回し切る整備士。合わせ損なえば水が噴き出す
 // 残るもの: 正誤(CLEAR/GAME OVER) + 合わせ切った本数
 // スタイル: 8bit PC MONITOR
+// @art-direction: water
 
 (function(game) {
   var W = game.canvas.width;

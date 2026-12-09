@@ -7,6 +7,7 @@
 // 世界観: 雪原を滑るロケットそり乗りのペンギン。谷を挟んだ対岸の着地台めがけ、溜めた勢いで一気に飛び出す
 // 残るもの: 正誤(CLEAR/GAME OVER) + 着地精度%
 // スタイル: 80s ISO
+// @art-direction: ice
 (function(game) {
   var W = game.canvas.width;
   var H = game.canvas.height;

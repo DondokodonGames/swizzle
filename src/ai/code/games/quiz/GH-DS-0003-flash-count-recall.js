@@ -7,6 +7,7 @@
 // 世界観: 巨大な司会者が仕切るクイズ番組。一瞬のフラッシュで散らばる金の星だけを数え、銀の星には惑わされない
 // 残るもの: 正誤(CLEAR/GAME OVER) + 正解数
 // スタイル: 90s BIG SPRITE
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;   // 1080

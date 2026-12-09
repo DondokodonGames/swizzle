@@ -7,6 +7,7 @@
 // 世界観: 田んぼ水路の見張り番を目指す見習いガエルが、流れる浮き葉に立てた藁の丸的をどろ玉で先回りして倒し、夕暮れの修行試験を突破する
 // 残るもの: 正誤(CLEAR/GAME OVER) + 倒した的の数と命中率
 // スタイル: 90s HANDHELD COLOR
+// @art-direction: water
 
 (function(game) {
   var W = game.canvas.width;

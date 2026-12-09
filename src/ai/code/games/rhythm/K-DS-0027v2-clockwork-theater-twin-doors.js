@@ -7,6 +7,7 @@
 // 世界観: 夜の広場に立つ仕掛け時計の人形劇場で、二体の人形を操る係が、跳ねる拍で進む二本の針が二つの扉の印に重なった瞬間だけ両手で同時に扉を開けて人形を踊り出させる
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・PERFECT/GOOD/MISS数・最大コンボ・開けた扉の組数
 // スタイル: 80s NEON
+// @art-direction: light
 
 (function(game) {
   var STYLE = { bg: ['#03031a', '#0c0a36', '#1a0b3a'], main: ['#00f0ff', '#ff3cc8', '#ffe23c'], accent: ['#ff8a1e', '#ffffff'] };

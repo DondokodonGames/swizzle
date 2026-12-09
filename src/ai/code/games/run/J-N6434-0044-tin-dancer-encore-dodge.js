@@ -7,6 +7,7 @@
 // 世界観: 港町の芝居小屋で大トリを務めるぜんまい仕掛けのブリキの踊り子が、熱狂した桟敷席から雨のように降る贈り物をすり抜けて、壊れずに幕が下りるまで踊り切る
 // 残るもの: 正誤(CLEAR/GAME OVER) + 踊り切った秒数とかすめた回数のスコア
 // スタイル: 2000s ARCADE POP
+// @art-direction: metal
 var STYLE = { bg: ['#ffe45c', '#ff7eb6'], main: ['#e8203a', '#2a7fff', '#ffffff'], accent: ['#18d67c', '#ffb000'] };
 
 (function(game) {

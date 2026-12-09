@@ -7,6 +7,7 @@
 // 世界観: 駅前の路上で、靴磨き職人が客の革靴に布を当て、駅の雑踏に負けない拍で布を小刻みに往復させて、鏡のような艶を出していく
 // 残るもの: 正誤(CLEAR/GAME OVER) + 艶%・PERFECT数・最大コンボ・スコア
 // スタイル: SKEUOMORPH
+// @art-direction: metal
 
 (function (game) {
   var W = game.canvas.width;

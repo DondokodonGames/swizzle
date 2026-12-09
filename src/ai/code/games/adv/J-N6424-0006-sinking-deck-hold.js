@@ -7,6 +7,7 @@
 // 世界観: 難破しかけた帆船の甲板員見習いが、渦巻く海を照らすサーチライトが灯る間だけ静止し、消えた隙に安全な足場へ移り最後まで踏みとどまる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 耐えた秒数
 // スタイル: TOON SHADE
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;

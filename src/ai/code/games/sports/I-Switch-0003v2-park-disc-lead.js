@@ -7,6 +7,7 @@
 // 世界観: 公園の芝生広場で、ドッグトレーナーが左右から駆け抜ける愛犬の行く先を足あとで読み、円盤の落ちる地点へ犬がちょうど来るように投げて口で受け止めさせる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 受け止め数・PERFECT数・受け止めの近さのスコア
 // スタイル: 2010s FLAT MOBILE
+// @art-direction: foliage
 
 (function (game) {
   var W = game.canvas.width, H = game.canvas.height;

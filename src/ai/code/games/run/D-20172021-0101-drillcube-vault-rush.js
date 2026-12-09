@@ -7,6 +7,7 @@
 // 世界観: 採掘用の立方体ドリルマシンが、次々現れる岩壁の2つの破砕口を瞬時に見比べ、自分より大きい方だけを選んで突き破りながら坑道の出口を目指す
 // 残るもの: 正誤(CLEAR/GAME OVER) + 保ったキューブの大きさ
 // スタイル: VOXEL BLOCK
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;

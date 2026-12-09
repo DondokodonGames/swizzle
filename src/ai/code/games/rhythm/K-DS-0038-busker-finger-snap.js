@@ -7,6 +7,7 @@
 // 世界観: 街角のジャズバスカーが、バンドの一定ビートを指を鳴らしてキープし続ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + キープできた拍数と外した回数
 // スタイル: 70s VECTOR
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

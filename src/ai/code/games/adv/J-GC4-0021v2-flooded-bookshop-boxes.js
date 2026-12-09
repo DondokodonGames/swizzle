@@ -7,6 +7,7 @@
 // 世界観: 梅雨の大雨で床上まで水が上がってきた古本屋で、店主が水に浮いて流れてくる本の詰まった箱を崩さず積み上げ、その上に立って頭上の大事な一冊を濡らさず守り抜く
 // 残るもの: 正誤(CLEAR/GAME OVER) + 積んだ箱数・PERFECT数・水面との余裕のスコア
 // スタイル: HYPERCASUAL 3D
+// @art-direction: wood
 var STYLE = { bg: ['#fbf7f0', '#efe6d8', '#e2d3bd'], main: ['#4fb0ff', '#e8904a', '#ffffff'], accent: ['#ff5a5f', '#ffc83d'] };
 
 (function(game) {

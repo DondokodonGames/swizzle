@@ -7,6 +7,7 @@
 // 世界観: 路地裏に流れ着いた旅の奏者が、手回しオルガンの円盤を相棒に、ネオンの灯る夜道でビートの合図が来るたび円盤を回し切って一曲を紡ぐ
 // 残るもの: 正誤(CLEAR/GAME OVER) + 回し切った回数
 // スタイル: 80s NEON
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

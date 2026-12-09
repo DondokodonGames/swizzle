@@ -7,6 +7,7 @@
 // 世界観: 小さな庭で丸まって暮らす毛玉たちの世話係が、指で毛玉をなでて同色の仲間へ寄せ集め、3匹揃えて空へ見送る
 // 残るもの: 正誤(CLEAR/GAME OVER) + そろえた回数
 // スタイル: 2000s HANDHELD PASTEL
+// @art-direction: foliage
 
 (function(game) {
   var W = game.canvas.width;

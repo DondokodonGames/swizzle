@@ -7,6 +7,7 @@
 // 世界観: 山道を走る路線バスの一番後ろの席で、少年が膝に載せた手作りの木の迷路板を、カーブのたびに傾くのを左右の手で戻しながら、細い道を転がる球を奥の受け皿まで運ぶ
 // 残るもの: 正誤(CLEAR/GAME OVER) + 通した枚数・残った球・得点
 // スタイル: VOXEL BLOCK
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;

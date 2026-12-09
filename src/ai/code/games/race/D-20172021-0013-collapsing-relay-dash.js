@@ -7,6 +7,7 @@
 // 世界観: 廃線トンネルを舞台にしたリレー走者が、崩落する関門の隙間を縫い、吊り下げられた巨大な振り子をかわしながら独走でゴールを目指す
 // 残るもの: 正誤(CLEAR/GAME OVER) + 抜けた関門数
 // スタイル: MODE7 PSEUDO
+// @art-direction: fabric
 
 (function(game) {
   var W = game.canvas.width;

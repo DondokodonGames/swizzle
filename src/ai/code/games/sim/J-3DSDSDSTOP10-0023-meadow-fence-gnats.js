@@ -7,6 +7,7 @@
 // 世界観: 夏の牧場で柵塗りを任された見習い職人が、川べりから湧くブヨの群れが通り過ぎる間だけ刷毛を止め、刺されずに夕方までに柵を塗り上げる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 塗った柵の枚数と群れをやり過ごした回数
 // スタイル: 90s HANDHELD COLOR
+// @art-direction: foliage
 
 (function (game) {
   var W = game.canvas.width;

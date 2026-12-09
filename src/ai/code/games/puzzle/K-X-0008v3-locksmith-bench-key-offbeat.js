@@ -7,6 +7,7 @@
 // 世界観: 町の小さな鍵屋の作業台で、鍵職人が万力に届く合鍵の刻みを見て、錠前盤に並んだ7つの錠前のうち同じ刻みの鍵穴へ裏拍ごとに差し込み、錠を鳴らして開けていく
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・差し込めた鍵の数・PERFECT/GOOD/MISS数・最大コンボ
 // スタイル: 8bit PC MONITOR
+// @art-direction: wood
 var STYLE = { bg: ['#000000', '#0000aa'], main: ['#00aaaa', '#ffffff', '#ffff55'], accent: ['#ff5555', '#ff55ff'] };
 
 (function (game) {

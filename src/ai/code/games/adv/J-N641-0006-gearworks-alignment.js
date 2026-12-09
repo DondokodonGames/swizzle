@@ -7,6 +7,7 @@
 // 世界観: 古い機関工房の見習い整備士が、3連の歯車レバーを引いて回し、狙った刻印図形を中央の窓にきっちりそろえて機関を目覚めさせる
 // 残るもの: 正誤(CLEAR/GAME OVER) + そろった歯車の数
 // スタイル: TOON SHADE
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;

@@ -7,6 +7,7 @@
 // 世界観: 独自デザインの応援団員がスタンドで跳ねながら手拍子を打つ。掛け声の山に合わせて両手を同時に打ち鳴らす一体感の芸
 // 残るもの: 正誤(CLEAR/GAME OVER) + 揃えられた回数
 // スタイル: HYPERCASUAL 3D
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

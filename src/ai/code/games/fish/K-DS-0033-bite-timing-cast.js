@@ -7,6 +7,7 @@
 // 世界観: 独自デザインの釣り人が静かな池に糸を垂らす。浮きが沈む一瞬の合図だけを頼りに竿を上げる真剣勝負
 // 残るもの: 正誤(CLEAR/GAME OVER) + 釣り上げた尾数
 // スタイル: 90s PRE-RENDER
+// @art-direction: water
 
 (function(game) {
   var W = game.canvas.width;

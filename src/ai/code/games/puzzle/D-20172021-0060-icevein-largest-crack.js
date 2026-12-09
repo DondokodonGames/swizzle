@@ -7,6 +7,7 @@
 // 世界観: 氷穴を切り拓く採掘職人見習いが、色ごとに凍りついた氷塊の群れを見渡し、隣接してつながった数が最も多い塊を瞬時に見極めて一撃で割り崩し、氷穴の奥へと進む
 // 残るもの: 正誤(CLEAR/GAME OVER) + 割り崩せた回数
 // スタイル: VOXEL BLOCK
+// @art-direction: ice
 
 (function(game) {
   var W = game.canvas.width;

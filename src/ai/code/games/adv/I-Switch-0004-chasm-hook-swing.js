@@ -7,6 +7,7 @@
 // 世界観: 切り立った峡谷を渡る旅人。腕を伸ばして遠い足場にフックを引っ掛け、体を引き寄せながら渡っていく
 // 残るもの: 正誤(CLEAR/GAME OVER) + 渡り切った足場数
 // スタイル: TOON SHADE
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

@@ -7,6 +7,7 @@
 // 世界観: 古い駅舎の改札前で、駅員がレールの上を行き来する掲示枠に合わせて時刻表の札を落とし、発車前の掲示をぴったり貼り揃える
 // 残るもの: 正誤(CLEAR/GAME OVER) + 貼れた札の数・PERFECT数・最小ずれpxのスコア
 // スタイル: MODE7 PSEUDO
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;

@@ -7,6 +7,7 @@
 // 世界観: 霧の立つ熱帯の森で、テナガザルの子が揺れるつるを離れる寸前ぎりぎりでつかみ移り、樹冠の向こうの実のなる木を目指す
 // 残るもの: 正誤(CLEAR/GAME OVER) + 渡った本数・PERFECT数・最大連続・滑った回数・ぎりぎり得点のスコア
 // スタイル: 90s LOW POLY
+// @art-direction: foliage
 
 (function(game) {
   var W = game.canvas.width;

@@ -7,6 +7,7 @@
 // 世界観: 屋根伝いに部品を届ける修理ロボット。自動で前へ走りながら、突き出た配管や看板をタップのジャンプで飛び越え続ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 飛び越えた個数
 // スタイル: TOON SHADE
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;

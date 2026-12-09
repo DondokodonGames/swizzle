@@ -7,6 +7,7 @@
 // 世界観: 円形のコンパス床を持つダンスアリーナの選抜審査。中心から8方向へ放たれる合図の本物だけを見切り、正しいパネルを踏む
 // 残るもの: 正誤(CLEAR/GAME OVER) + 見切れた回数
 // スタイル: 90s BIG SPRITE
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

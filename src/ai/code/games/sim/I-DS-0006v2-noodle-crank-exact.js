@@ -7,6 +7,7 @@
 // 世界観: 老舗の製麺所で、ねじり鉢巻の麺職人が手回しの製麺機を注文の束数ぶんだけ回し、はずみ車の惰性を読んで切りすぎずに麺を切り出す
 // 残るもの: 正誤(CLEAR/GAME OVER) + ちょうどで仕上げた注文の数・切った束数・スコア
 // スタイル: 90s BIG SPRITE
+// @art-direction: metal
 
 (function (game) {
   var W = game.canvas.width;

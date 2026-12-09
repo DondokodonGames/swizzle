@@ -7,6 +7,7 @@
 // 世界観: 深夜の作曲小屋にこもる見習い奏者が、あらかじめ決まった一曲分の音マスの点灯順を記憶し、そのまま指でなぞって再現する
 // 残るもの: 正誤(CLEAR/GAME OVER) + 正しく鳴らせたマス数
 // スタイル: 90s HANDHELD COLOR
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

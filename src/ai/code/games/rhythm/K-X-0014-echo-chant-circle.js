@@ -7,6 +7,7 @@
 // 世界観: 夜の広場に集う太鼓の輪。中心の音頭取りが打つ掛け声の順番を耳だけで覚え、鳴り終わった直後に同じ順で打ち返す新入りの試練
 // 残るもの: 正誤(CLEAR/GAME OVER) + 通過できたラウンド数
 // スタイル: TOON SHADE
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

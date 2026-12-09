@@ -7,6 +7,7 @@
 // 世界観: 坑道の採掘工見習いが、交代の笛が鳴るまでに目の前の露出鉱脈をピッケルで連打して砕き、規定量の鉱石を運び出す
 // 残るもの: 正誤(CLEAR/GAME OVER) + 掘り出した量
 // スタイル: 8bit HOME
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

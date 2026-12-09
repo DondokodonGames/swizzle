@@ -7,6 +7,7 @@
 // 世界観: 深海探査艇の機関室。整備士が浸水前に各系統の圧力弁を目標の開度までハンドルを回して調整する
 // 残るもの: 正誤(CLEAR/GAME OVER) + 調整できた系統数
 // スタイル: 80s ISO
+// @art-direction: water
 
 (function(game) {
   var W = game.canvas.width;

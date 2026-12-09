@@ -7,6 +7,7 @@
 // 世界観: 夜行バスの車掌が、運賃箱から小銭袋を奪って逃げた泥棒を連続タップで追い詰め、通路の障害物が実体化する瞬間だけ足を止めて詰め寄る
 // 残るもの: 正誤(CLEAR/GAME OVER) + 詰めた距離
 // スタイル: 8bit HANDHELD
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

@@ -7,6 +7,7 @@
 // 世界観: 満員のスタジアム、応援団長が声援ゲージを連打で押し上げ観客席全体を沸かせようとする
 // 残るもの: 正誤(CLEAR/TIME UP) + 到達したゲージ%
 // スタイル: 2010s FLAT MOBILE
+// @art-direction: wood
 (function(game) {
   var W = game.canvas.width;
   var H = game.canvas.height;

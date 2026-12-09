@@ -7,6 +7,7 @@
 // 世界観: 夜の遊園地の観覧車で、ゴンドラごとに乗り込んだ楽団が、中心の灯の歌った節を頂上に来た順に一音ずつ受け継いで返し、星のゴンドラの奏者は自分のゴンドラが頂上に来た番の音だけを入れる
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・入れられた自分の音の数・PERFECT/GOOD/MISS数・最大の重なり
 // スタイル: 70s VECTOR
+// @art-direction: light
 var STYLE = { bg: ['#000004', '#030318'], main: ['#6ef7ff', '#ffd25a', '#ff6ad5'], accent: ['#ffffff', '#ff4a4a'] };
 
 (function (game) {

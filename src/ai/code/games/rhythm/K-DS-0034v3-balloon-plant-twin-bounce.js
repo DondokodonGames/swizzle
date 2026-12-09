@@ -7,6 +7,7 @@
 // 世界観: 風船工場の検査場で、検査員が天井から伸びる左右の管から落ちてくる膨らみたての風船を、両手で跳ね台を叩いて天井の検査済みの網へ打ち上げていく
 // 残るもの: 正誤(CLEAR/GAME OVER) + 判定スコア(PERFECT/GOOD/MISS数・左右それぞれの打ち上げ数・最大コンボ)
 // スタイル: 90s LOW POLY
+// @art-direction: foliage
 
 (function(game) {
   var STYLE = { bg: ['#1a2640', '#46628a', '#b4c2d2'], main: ['#e2485c', '#f4cc4e', '#4aa8dc'], accent: ['#f6f4ee', '#78dc80'] };

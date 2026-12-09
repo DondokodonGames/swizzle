@@ -7,6 +7,7 @@
 // 世界観: 休みなく走る積み込みラインの現場長。荷台が滑るたび、真上のシュートから一撃で積む
 // 残るもの: 正誤(CLEAR/GAME OVER) + 8個合計の積載スコア
 // スタイル: MODERN AD-GAME
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;   // 1080

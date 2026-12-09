@@ -7,6 +7,7 @@
 // 世界観: 水族館の大水槽の前で、新人の飼育員が、渦を巻いて回遊しては散り散りになり、また集まる小魚の群れに混じった色ちがいの魚の数を数え、記録板の目盛りに書き留めて先輩に見せる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 続けて当てた群れの数・記録の速さのスコア
 // スタイル: 70s VECTOR
+// @art-direction: water
 
 (function(game) {
   var W = game.canvas.width;

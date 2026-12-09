@@ -7,6 +7,7 @@
 // 世界観: 夏の河原の石積み遊びで、兄弟が左右に分かれて裏拍ごとに交互に平たい石を積み、兄(自分)は弟の番を邪魔せず自分の石塔を旗の高さまで崩さず積み上げる
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・塔の段数・PERFECT/GOOD/MISS数・崩した回数・最大コンボ
 // スタイル: 70s MONO
+// @art-direction: stone
 
 (function(game) {
   var STYLE = { bg: ['#000000', '#07080a'], main: ['#ffffff', '#ffb24a', '#5cf0a8'], accent: ['#ffffff', '#ff5a3a'] };

@@ -7,6 +7,7 @@
 // 世界観: 古い無線局の送信室で、ヘッドホンの通信士が周波数のつまみを三拍子の速さで左右の止めのあいだに振り、観測窓の道筋どおりに拍ごとの目盛りへ合わせて夜の放送の波を整える
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・PERFECT/GOOD/MISS数・最大連続・PERFECT率
 // スタイル: 2000s HANDHELD PASTEL
+// @art-direction: water
 var STYLE = { bg: ['#fdf0f4', '#e6f0fb'], main: ['#a8d8c8', '#f7b9c4', '#b9c8f0'], accent: ['#7a6a8a', '#ffffff'] };
 
 (function(game) {

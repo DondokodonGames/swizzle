@@ -7,6 +7,7 @@
 // 世界観: 郊外の家庭菜園。3本の畝を虫が上から小屋に向かって這い進む。畝を見極めて守り草を差し、小屋を守る番人の話
 // 残るもの: 正誤(CLEAR/GAME OVER) + 撃退した虫の数
 // スタイル: 2010s FLAT MOBILE
+// @art-direction: foliage
 
 (function(game) {
   var W = game.canvas.width;

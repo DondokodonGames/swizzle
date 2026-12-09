@@ -7,6 +7,7 @@
 // 世界観: 下町の飴屋の奥で、弟子入りしたての見習いが親方の出す試し皿に挑む。包み紙を指の熱で透かし、苦草入りや唐辛子入りに紛れた蜂蜜飴だけを見抜いて口に運ぶ
 // 残るもの: 正誤(CLEAR/GAME OVER) + 選んだ蜂蜜飴の数・こすった回数
 // スタイル: 90s BIG SPRITE
+// @art-direction: foliage
 
 (function(game) {
   var W = game.canvas.width;

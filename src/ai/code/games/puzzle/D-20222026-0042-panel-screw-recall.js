@@ -7,6 +7,7 @@
 // 世界観: 分解整備を任された整備士が、光って見せる順番を焼き付け、色分けされたねじを同じ順に引き抜いて板を外す
 // 残るもの: 正誤(CLEAR/GAME OVER) + 引き抜いた数
 // スタイル: 2000s ARCADE POP
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

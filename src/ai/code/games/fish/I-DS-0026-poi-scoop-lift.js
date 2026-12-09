@@ -7,6 +7,7 @@
 // 世界観: 夜店の縁日の水盆。すくいの紙を持った子どもが、泳ぐ生き物を破らないよう静かにかごへ運ぶ
 // 残るもの: 正誤(CLEAR/GAME OVER) + すくえた数
 // スタイル: 2000s HANDHELD PASTEL
+// @art-direction: water
 
 (function(game) {
   var W = game.canvas.width;

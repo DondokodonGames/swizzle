@@ -7,6 +7,7 @@
 // 世界観: 夜間の飛行場の誘導路で、誘導員が両手の誘導灯を太鼓の拍ごとに払い、連なって進む機体の列に曲がる向きを伝えて滑走路端まで導く
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・PERFECT/GOOD/MISS数・最大コンボ・導いたマス数
 // スタイル: 70s VECTOR
+// @art-direction: light
 
 (function(game) {
   var STYLE = { bg: ['#000000', '#020c18'], main: ['#3cf0ff', '#ffb02e', '#7fa8b8'], accent: ['#ff4060', '#ffffff'] };

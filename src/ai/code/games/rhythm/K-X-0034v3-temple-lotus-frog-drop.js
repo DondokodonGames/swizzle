@@ -7,6 +7,7 @@
 // 世界観: 夜明けの寺の蓮池で、柳の枝先にしがみついて池の上を揺られるアマガエルが、光る蓮の葉の真上に来た拍の頭で跳び降りて葉を押さえ、明け六つの鐘に合わせて蓮の花を一輪ずつ開かせていく
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・開かせた花の数・PERFECT/GOOD/MISS数・最大コンボ・霧の中で開いた数
 // スタイル: NEO-RETRO
+// @art-direction: foliage
 var STYLE = { bg: ['#1c1a33', '#4b3f72'], main: ['#2c6e6a', '#86c06c', '#efe2c8'], accent: ['#ff4f6e', '#f6c28b'] };
 
 (function(game) {

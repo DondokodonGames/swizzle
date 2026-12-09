@@ -7,6 +7,7 @@
 // 世界観: 満潮の岩だまりに浮かぶ小さな微生物が、漂う粒を飲み込みながら少しずつ大きく育っていく短い成長劇
 // 残るもの: 正誤(CLEAR/GAME OVER) + 吸収した粒の数
 // スタイル: TOON SHADE
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

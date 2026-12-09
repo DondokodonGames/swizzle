@@ -7,6 +7,7 @@
 // 世界観: 小さな診療室。手当ての名手が、次々運ばれてくる指に刺さったとげを一本ずつ丁寧に抜き取る
 // 残るもの: 正誤(CLEAR/GAME OVER) + 抜き取れた本数
 // スタイル: SKEUOMORPH
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;

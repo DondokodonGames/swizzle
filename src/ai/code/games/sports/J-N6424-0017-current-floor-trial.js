@@ -7,6 +7,7 @@
 // 世界観: 試験場の被験体となった曲芸師が、床を這う低電流と頭上を薙ぐ高アーク電流を見極め、上下のスワイプだけで規定回数かわし切る度胸試しに挑む
 // 残るもの: 正誤(CLEAR/GAME OVER) + かわした回数
 // スタイル: 8bit HANDHELD
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;

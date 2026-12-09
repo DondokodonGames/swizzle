@@ -7,6 +7,7 @@
 // 世界観: 斜め見下ろしの道路。相手のバイクが横に並ぶ一瞬だけ飛び移れる。ずれれば道に落ちる
 // 残るもの: 正誤(CLEAR/GAME OVER) + ずれの大きさ
 // スタイル: 80s ISO
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;   // 1080

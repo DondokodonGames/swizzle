@@ -7,6 +7,7 @@
 // 世界観: 蔦に覆われた遺跡を進む探検見習いが、跳ね回る小さな生き物を連続タップで追い詰め、最後に手を伸ばして捕らえる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 命中回数
 // スタイル: 90s PRE-RENDER
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

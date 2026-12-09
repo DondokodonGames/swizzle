@@ -7,6 +7,7 @@
 // 世界観: 歯車仕掛けの細い通路を跳ね回るぜんまい仕掛けの相棒。左右の壁からせり出す針を見切り、タップで跳ねる向きを反転してかわす
 // 残るもの: 正誤(CLEAR/GAME OVER) + 反転に成功した回数
 // スタイル: TOON SHADE
+// @art-direction: metal
 (function(game) {
   var W = game.canvas.width;
   var H = game.canvas.height;

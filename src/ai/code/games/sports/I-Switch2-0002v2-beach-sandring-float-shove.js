@@ -7,6 +7,7 @@
 // 世界観: 夏の海の家の砂浜で、少年が棒で描いた砂の輪の中に置いた大きな浮き輪人形と向かい合い、人形がこちらへ倒れてきた瞬間だけ両手で連打して押し込み、輪の外まで押し出す力くらべ
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・押し出した数・PERFECT数・押し返された回数
 // スタイル: VOXEL BLOCK
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;
@@ -205,19 +206,21 @@
     }
   }
 
+  var BEACH_PLAYER = [
+    '..KKKKK....', '.KHHHHHK...', 'KKHHHHHHK..', '...SSSSK...',
+    '...SSPSK...', '..KKSSSK...', '.KTTTTTSK..', '.KTTTTTSSK.',
+    '.KTTTTT.SSK', '.KTTTTTK...', '..KSSSK....', '..KSSSK....',
+    '.KKK.KKK...'
+  ];
+
   function drawBoy() {
     var t = game.time.elapsed;
     var push = pressT > 0 ? 14 : 0;
     var stagger = staggerT > 0 ? -Math.sin(staggerT * 20) * 10 - 20 : 0;
     var x = BOY_X + push + stagger, base = GROUND + 6, s = 20;
-    // 脚・胴・頭・腕(ブロック)
-    cube(x - 22, base, s, C.ink); cube(x + 2, base, s, C.ink);
-    cube(x - 20, base - s, s, C.teal); cube(x, base - s, s, C.teal);
-    cube(x - 20, base - s * 2, s, C.teal); cube(x, base - s * 2, s, C.teal);
-    cube(x - 10, base - s * 3, s, '#f6c9a0');
-    cube(x - 14, base - s * 4, 28, C.yellow);
-    var armY = base - s * 2 - (pressT > 0 ? 6 : 0);
-    cube(x + 20 + push, armY, 18, '#f6c9a0'); cube(x + 38 + push, armY, 18, '#f6c9a0');
+    game.draw.sprite(BEACH_PLAYER, { K: C.ink, H: C.yellow, T: C.teal, S: '#f6c9a0', P: '#492836' },
+      x - 32, base - 104 - (pressT > 0 ? 5 : 0), 8, {});
+    if (pressT > 0) game.draw.line(x + 33, base - 52, x + 66, base - 57, '#f6c9a0', 10);
     if (staggerT > 0 && Math.floor(t * 20) % 2 === 0) { game.draw.circle(x - 10, base - s * 5 - 20, 8, C.bad); game.draw.circle(x + 14, base - s * 5 - 30, 6, C.bad); }
   }
 

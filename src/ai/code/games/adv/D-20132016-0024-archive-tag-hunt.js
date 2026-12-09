@@ -7,6 +7,7 @@
 // 世界観: 閉館後の資料保管庫。棚から出された古いファイルが机に散らばる。灰色タグの中に紛れた赤タグの1冊だけを探し出す夜勤の点検役
 // 残るもの: 正誤(CLEAR/GAME OVER) + 見つけた冊数
 // スタイル: 1BIT INK
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;   // 1080

@@ -7,6 +7,7 @@
 // 世界観: 積み木で組まれた立方体の地下遺跡。小さな探検者が、追ってくる巨大な影から分かれ道を選びながら出口まで走り抜ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 抜けた分岐数
 // スタイル: VOXEL BLOCK
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

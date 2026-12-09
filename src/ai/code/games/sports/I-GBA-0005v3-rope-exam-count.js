@@ -7,6 +7,7 @@
 // 世界観: 体育館の昇級試験で、縄跳び教室の生徒が審判の示す回数ぴったりで跳び終えて縄を止め、礼をして次の級へ進む
 // 残るもの: 正誤(CLEAR/GAME OVER) + 通過したセット数と跳んだ総回数
 // スタイル: HYPERCASUAL 3D
+// @art-direction: fabric
 
 (function (game) {
   var W = game.canvas.width, H = game.canvas.height;

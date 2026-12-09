@@ -7,6 +7,7 @@
 // 世界観: 誕生日会の居間で、とんがり帽子の主役の子が、もらった大小の重ね箱を風船で吊って大きい順に下から積み、倒れない1本の塔にしていく
 // 残るもの: 正誤(CLEAR/GAME OVER) + 積んだ箱の数・PERFECT数・スコア
 // スタイル: MODERN AD-GAME
+// @art-direction: water
 
 (function (game) {
   var STYLE = { bg: ['#ffe0ec', '#ffc7d9', '#b8e4ff'], main: ['#ff3b5c', '#2f80ff', '#ffcc00'], accent: ['#18c96a', '#9b4dff'] };

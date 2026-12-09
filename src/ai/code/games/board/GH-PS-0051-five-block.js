@@ -7,6 +7,7 @@
 // 世界観: 五目並べの一局面。自分の石を1つ置くだけ。相手の3並びを止めるか、自分の4並びを作れる急所は1つしかない
 // 残るもの: 正誤(CLEAR/GAME OVER)
 // スタイル: 8bit HOME
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;   // 1080

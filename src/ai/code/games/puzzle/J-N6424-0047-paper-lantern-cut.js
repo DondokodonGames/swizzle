@@ -7,6 +7,7 @@
 // 世界観: 影絵灯籠の工房で、見習いの紙切り職人が祭りの夜までに灯籠の窓紙を型どおり切り抜く。刃は一息で引かないと和紙が破れる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 切り抜いた枚数と切った辺の数・破り回数
 // スタイル: 1BIT INK
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

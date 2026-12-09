@@ -7,6 +7,7 @@
 // 世界観: 収穫期の果樹園倉庫で、仕分け係が5本の木箱シュートへ次々届く果物を落とし、同じ大きさ同士を重ねて合体させながら溢れさせずに育てる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 到達した最高段位
 // スタイル: 90s PRE-RENDER
+// @art-direction: foliage
 
 (function(game) {
   var W = game.canvas.width;

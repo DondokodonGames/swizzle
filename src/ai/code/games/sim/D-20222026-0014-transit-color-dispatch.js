@@ -7,6 +7,7 @@
 // 世界観: 停留所の誘導係が、列に並ぶ乗客一人ひとりを指で線を引いて同色の乗合車へ案内し、渋滞を解消する
 // 残るもの: 正誤(CLEAR/GAME OVER) + 乗せた人数
 // スタイル: MODERN AD-GAME
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

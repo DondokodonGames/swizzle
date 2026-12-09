@@ -7,6 +7,7 @@
 // 世界観: 古い金庫の錠前師が、4×4の数字盤に空いた一マスを縦横の並びから推理し、正しい数字を選んで解錠していく
 // 残るもの: 正誤(CLEAR/GAME OVER) + 正解した問題数
 // スタイル: 1BIT INK
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;

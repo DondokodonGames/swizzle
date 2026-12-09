@@ -7,6 +7,7 @@
 // 世界観: 儀式の太鼓に封じられた割符の石。浮かび上がる印を、限られた刻限のうちに連打で叩き割り封を解く
 // 残るもの: 正誤(CLEAR/GAME OVER) + 叩き割った枚数
 // スタイル: TOON SHADE
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

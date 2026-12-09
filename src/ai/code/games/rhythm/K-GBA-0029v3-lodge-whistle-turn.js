@@ -7,6 +7,7 @@
 // 世界観: 林間学校の雨の日、山の家の板張りホールで輪になって裏拍の足踏みをする子どもたちの中、係の子が先生の笛に輪の誰より早くその向きへ向き直る
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・一番に向けた回数・最速の反応秒・足踏みのPERFECT/GOOD/MISS数
 // スタイル: HYPERCASUAL 3D
+// @art-direction: water
 
 (function(game) {
   var STYLE = { bg: ['#fbf8f2', '#efe6d6'], main: ['#ff8a3d', '#8fb8de', '#d8c6a8'], accent: ['#ff4d6d', '#4a4440'] };

@@ -7,6 +7,7 @@
 // 世界観: 小川を挟んだ木の下の遊び場。どんぐりを輪ゴムのパチンコで弾き飛ばし、浮かぶ松ぼっくりの棘を避けながら対岸の的の葉まで届かせる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 飛んだ距離
 // スタイル: MODE7 PSEUDO
+// @art-direction: water
 
 (function(game) {
   var W = game.canvas.width;

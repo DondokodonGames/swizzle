@@ -6,6 +6,7 @@
 // @theme: bombbay_scanner
 // 世界観: 無人の貨物ベイに残された地雷原を、処理班員が数字ヒントだけを頼りに1マスずつ確信を持って開き、安全な区画を片付ける
 // スタイル: 8bit PC MONITOR
+// @art-direction: stone
 // 残るもの: 正誤(CLEAR/GAME OVER) + 開けた安全マス数
 
 (function(game) {

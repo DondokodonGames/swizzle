@@ -7,6 +7,7 @@
 // 世界観: 港の造船所の船台で、船大工の見習いが親方と交互に大槌を振り、親方が見せた振り上げと同じだけ溜めて、同じ拍で振り下ろして船底の板に木釘を打ち込む
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・打ち込んだ木釘の数・PERFECT/GOOD/MISS数
 // スタイル: 8bit PC MONITOR
+// @art-direction: water
 
 (function(game) {
   var STYLE = { bg: ['#000000', '#0000aa'], main: ['#55ffff', '#ffffff', '#aa5500'], accent: ['#ffff55', '#ff5555'] };

@@ -7,6 +7,7 @@
 // 世界観: 秋の川にかかる観察橋で、自然観察員が左右の岸を行き来する目で遡上する鮭の跳ねた数を数え、両岸の合計を観察記録に書き込む
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・正解数・最大同時跳ね・答えた秒数
 // スタイル: 90s LOW POLY
+// @art-direction: water
 
 (function(game) {
   var W = game.canvas.width;

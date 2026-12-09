@@ -7,6 +7,7 @@
 // 世界観: 小さな出荷小屋のベルトライン。赤い実・緑葉・黄穂の3種が次々流れてくる。持ち場の作業員は色を見極め、対応するレーンまで運んで出荷する
 // 残るもの: 正誤(CLEAR/GAME OVER) + 出荷できた個数
 // スタイル: 2000s HANDHELD PASTEL
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

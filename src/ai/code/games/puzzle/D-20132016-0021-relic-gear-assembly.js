@@ -7,6 +7,7 @@
 // 世界観: 沈没船から引き上げられた機巧箱。バラバラになった歯車を大きさ順に受け座へ並べ直し、封じられた仕掛けを組み上げる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 並べ終えた歯車数
 // スタイル: 90s PRE-RENDER
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;

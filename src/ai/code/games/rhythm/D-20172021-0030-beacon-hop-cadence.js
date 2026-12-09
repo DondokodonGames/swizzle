@@ -7,6 +7,7 @@
 // 世界観: 夜間配送ドローンが、屋上に並ぶ4つのビーコンの中から拍ごとに光る1つだけを見極め、消える前にタップして飛び移りながら荷物を届け先まで運ぶ
 // 残るもの: 正誤(CLEAR/GAME OVER) + 飛び移った拍数
 // スタイル: 80s NEON
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

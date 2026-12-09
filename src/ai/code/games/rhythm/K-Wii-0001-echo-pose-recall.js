@@ -7,6 +7,7 @@
 // 世界観: 鏡張りの練習舞台。お手本のシルエットが見せた一連の身振りを、見習いが同じ向きへ体を振って再現する
 // 残るもの: 正誤(CLEAR/GAME OVER) + 何手まで再現できたか(通算)
 // スタイル: 2010s FLAT MOBILE
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

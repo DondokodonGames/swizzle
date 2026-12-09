@@ -7,6 +7,7 @@
 // 世界観: 下町の製麺所の作業台で、ねじり鉢巻きの麺打ち職人が宙に放り上げた生地の帯を、拍に合わせた一筆の切り線で順に麺へ切り分けていく
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・切った麺の本数・PERFECT/GOOD/MISS数・最大連続
 // スタイル: MODERN AD-GAME
+// @art-direction: fabric
 var STYLE = { bg: ['#ffe9b8', '#ff9f5a'], main: ['#fff6e0', '#f2c46d', '#2b1a12'], accent: ['#ff3d6e', '#1fd1c1'] };
 
 (function(game) {

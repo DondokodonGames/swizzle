@@ -7,6 +7,7 @@
 // 世界観: 無重力の宙域に浮かぶガス惑星。小さな探査ドローンを放ち、惑星の重力に軌道を巻き付けながら、影に隠れた標的ビーコンを撃ち抜く
 // 残るもの: 正誤(CLEAR/GAME OVER) + 撃破したビーコン数
 // スタイル: MODE7 PSEUDO
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

@@ -7,6 +7,7 @@
 // 世界観: 祭り前夜、太鼓の稽古場と障子一枚で隣り合う茶屋で、見習いの茶運びが、壁越しに響く太鼓の揺れや笛・鈴の鳴り物に惑わされず、湯呑みを盆の上に一つずつ正確に積んで座敷への注文の数をそろえる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 積んだ数・ぴったり数・落とした数
 // スタイル: 2000s BILLBOARD 3D
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;

@@ -7,6 +7,7 @@
 // 世界観: 夜祭りの裏手で、豆だぬきの軽業師見習いが跳ね板の沈み具合だけで跳ぶ高さを合わせ、高さの違う提灯へ灯し棒を届けて参道を明るくする
 // 残るもの: 正誤(CLEAR/GAME OVER) + 灯した提灯の数と金提灯の数
 // スタイル: 2000s HANDHELD PASTEL
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

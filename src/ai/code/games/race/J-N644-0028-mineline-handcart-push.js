@@ -7,6 +7,7 @@
 // 世界観: 鉱山鉄道の保線係見習いが、手押しのトロッコを左右のハンドルを交互に押し込んで加速させ、線路に積もった木箱を弾き飛ばしながら終点の詰所まで走り抜ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 走破距離
 // スタイル: VOXEL BLOCK
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;

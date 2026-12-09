@@ -7,6 +7,7 @@
 // 世界観: 硬貨検品ロボットが、山の見た目の高さに惑わされず、実際の枚数が一番多い山を毎回見極めてタップする
 // 残るもの: 正誤(CLEAR/GAME OVER) + 見極めた回数
 // スタイル: 2000s ARCADE POP
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;

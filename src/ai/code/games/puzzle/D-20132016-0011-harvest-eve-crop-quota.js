@@ -7,6 +7,7 @@
 // 世界観: 収穫祭前夜の畑。隣り合う作物を選んで入れ替え、同じ作物を3つ揃えて収穫する見習い農夫。注文書に書かれた黄金カボチャをちょうどの数だけ集めれば出荷完了
 // 残るもの: 正誤(CLEAR/GAME OVER) + 集めた黄金カボチャの数
 // スタイル: 2000s HANDHELD PASTEL
+// @art-direction: foliage
 
 (function(game) {
   var W = game.canvas.width;

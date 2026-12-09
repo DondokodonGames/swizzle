@@ -7,6 +7,7 @@
 // 世界観: 深夜の金庫室ビル。固定巡回ルートで動く警備員の動きを先に見切り、鉢合わせない経路を選んで忍び込む怪盗
 // 残るもの: 正誤(CLEAR/GAME OVER) + 踏破したノード数
 // スタイル: 1BIT INK
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;

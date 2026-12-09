@@ -7,6 +7,7 @@
 // 世界観: 磯のカニの釣り人。竿を構えて潮だまりに潜む光る貝を待ち、水しぶきが弾けた瞬間だけ竿を跳ね上げて掛ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 掛けた匹数
 // スタイル: 90s 16bit
+// @art-direction: water
 
 (function(game) {
   var W = game.canvas.width;

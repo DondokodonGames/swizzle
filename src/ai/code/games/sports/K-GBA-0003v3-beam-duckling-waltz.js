@@ -7,6 +7,7 @@
 // 世界観: 体操教室の平均台の上で、行進の稽古をするアヒルの子が3拍子の足踏みで重心を真ん中に保ち、落ちずに端で待つ先生のもとまで渡り切る
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・PERFECT/GOOD/MISS数・渡れた小節数
 // スタイル: HYPERCASUAL 3D
+// @art-direction: wood
 
 (function (game) {
   var W = game.canvas.width;

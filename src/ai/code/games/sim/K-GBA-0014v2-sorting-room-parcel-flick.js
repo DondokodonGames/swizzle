@@ -7,6 +7,7 @@
 // 世界観: 郵便局の仕分け室で、局員がシュートから落ちてくる小包を拍に乗せて左右の棚口へ弾き、隣の局員の手へ送り継ぐ
 // 残るもの: 正誤(CLEAR/GAME OVER) + 届けた個数・PERFECT数・最大コンボ・スコア
 // スタイル: MODERN AD-GAME
+// @art-direction: wood
 (function (game) {
   var STYLE = { bg: ['#ffe7b8', '#ffc978'], main: ['#ff4b3e', '#2f7bff', '#ffd21f'], accent: ['#1b1b2f', '#ffffff'] };
   var W = game.canvas.width;

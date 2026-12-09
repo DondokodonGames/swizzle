@@ -7,6 +7,7 @@
 // 世界観: ラジオ局の収録ブースで、新人アシスタントがガラス越しの話し手の語りに挟まる相槌の合図を数え、話し終わった直後の拍から同じ数だけカウンターを押して間の数を記録する
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・PERFECT/GOOD/MISS数・正しく数えた回数
 // スタイル: 2010s FLAT MOBILE
+// @art-direction: fabric
 var STYLE = { bg: ['#f4efe6', '#2b3a55'], main: ['#ff8a4c', '#06d6a0', '#3d5a80'], accent: ['#ffd166', '#ef476f'] };
 
 (function(game) {

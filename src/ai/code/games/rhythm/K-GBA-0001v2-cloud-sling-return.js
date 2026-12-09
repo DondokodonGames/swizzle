@@ -7,6 +7,7 @@
 // 世界観: 雲海の上の気象観測所。ゴム仕掛けの腕を持つ整備ロボットが、拍に乗って漂い寄る綿雲の塊を空へ押し返す
 // 残るもの: 正誤(CLEAR/GAME OVER) + 判定スコア(PERFECT/GOOD/MISS数・最大コンボ)
 // スタイル: 90s LOW POLY
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;

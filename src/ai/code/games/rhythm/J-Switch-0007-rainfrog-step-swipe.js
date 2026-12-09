@@ -7,6 +7,7 @@
 // 世界観: 日照り続きの田んぼのあぜ道、蓮の葉の舞台に立ったアマガエルが、太鼓の拍に合わせて右へ左へ跳ね踊り、決めた振りの数だけ空に雨雲を呼び寄せて夕立を降らせる
 // 残るもの: 正誤(CLEAR/GAME OVER) + そろえた振りの数・PERFECT数・最大コンボ
 // スタイル: 2010s FLAT MOBILE
+// @art-direction: water
 
 (function(game) {
   var W = game.canvas.width;

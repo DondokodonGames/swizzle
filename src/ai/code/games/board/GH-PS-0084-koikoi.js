@@ -7,6 +7,7 @@
 // 世界観: 白黒の畳の上。めくるたびに点は増え、相手の手も進む。相手が先に揃えたら、その回の点は全部消える
 // 残るもの: 取った点(SCORE)。引き際の正誤 = 止めて取れた回数 / 続けて失った回数
 // スタイル: 70s MONO
+// @art-direction: fabric
 
 (function(game) {
   var W = game.canvas.width;   // 1080

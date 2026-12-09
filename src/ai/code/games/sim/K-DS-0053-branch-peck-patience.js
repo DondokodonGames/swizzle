@@ -7,6 +7,7 @@
 // 世界観: 朝の雑木林。一本の枯れ木に留まり、振りかぶりが満ちた一瞬だけくちばしを打ち込む小鳥
 // 残るもの: 正誤(CLEAR/GAME OVER) + タイミングよくつつけた回数
 // スタイル: TOON SHADE
+// @art-direction: foliage
 
 (function(game) {
   var W = game.canvas.width;

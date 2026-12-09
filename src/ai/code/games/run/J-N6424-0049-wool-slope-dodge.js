@@ -7,6 +7,7 @@
 // 世界観: 丘の上の紡ぎ小屋で糸車が暴れ出し、次々と転がり落ちてくる毛糸の大玉を、ふもとの牧草地で番をする子羊が左右に駆けてかわし続け、夕方の鐘まで無傷で耐え抜く
 // 残るもの: 正誤(CLEAR/GAME OVER) + かすめてかわした回数と耐えた秒数
 // スタイル: 90s LOW POLY
+// @art-direction: fabric
 
 (function(game) {
   var W = game.canvas.width;

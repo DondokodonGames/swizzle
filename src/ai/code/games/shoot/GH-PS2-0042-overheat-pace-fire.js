@@ -7,6 +7,7 @@
 // 世界観: 荒野の防衛柵。旧式タレットは銃身が熱くなるとロックする。迫る機体を、連打せず間を置いて狙い撃つしかない
 // 残るもの: 正誤(CLEAR/GAME OVER) + 撃墜数のスコア
 // スタイル: 70s VECTOR
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;   // 1080

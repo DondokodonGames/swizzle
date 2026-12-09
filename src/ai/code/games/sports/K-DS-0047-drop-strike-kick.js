@@ -7,6 +7,7 @@
 // 世界観: 練習用の中庭。的当て器が落とす球を、着地の瞬間に見切って蹴り返す反復練習
 // 残るもの: 正誤(CLEAR/GAME OVER) + PERFECTで蹴り返せた球数
 // スタイル: HYPERCASUAL 3D
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

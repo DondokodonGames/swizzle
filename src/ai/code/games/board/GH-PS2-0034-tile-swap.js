@@ -7,6 +7,7 @@
 // 世界観: 夜の卓、対面の相手の目だけが光る。長く見て、短く逸らす。逸らす直前にわずかに覗くフェイントもある
 // 残るもの: 成功/失敗 + すり替えた回数
 // スタイル: 70s VECTOR
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;   // 1080

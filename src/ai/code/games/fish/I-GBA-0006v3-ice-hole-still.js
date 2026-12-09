@@ -7,6 +7,7 @@
 // 世界観: 冬の湖の氷上釣り小屋で、釣り人が浮きの小さな揺れには手を出さず、魚が餌を呑んで浮きが沈み切った瞬間だけ糸を上げて4匹を狙う
 // 残るもの: 正誤(CLEAR/GAME OVER) + 釣った匹数・残り餌・スコア
 // スタイル: 70s MONO
+// @art-direction: water
 
 (function (game) {
   var W = game.canvas.width;

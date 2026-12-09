@@ -7,6 +7,7 @@
 // 世界観: 夏の夜の植物園の夜間観察会で、虫かごを提げた少年が水辺の小径に立ち、草むらのどこかで光った瞬間の蛍に虫取り網をかぶせて10匹集める(観察のあと放す)
 // 残るもの: 正誤(CLEAR/GAME OVER) + とった蛍の数・最大同時どり・スコア
 // スタイル: NEO-RETRO
+// @art-direction: foliage
 
 (function (game) {
   var W = game.canvas.width;

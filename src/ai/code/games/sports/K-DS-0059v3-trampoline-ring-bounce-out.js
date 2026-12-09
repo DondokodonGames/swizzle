@@ -7,6 +7,7 @@
 // 世界観: 体操クラブの大きなトランポリンの上で、子どもが向かいの子と並んで弾み、拍ごとの踏み込みで起こした波で相手を床に描かれた円の外へ弾き出し、厚いマットへ転がす遊び
 // 残るもの: 正誤(CLEAR/GAME OVER/TIME UP) + スコア・押し出した歩数・PERFECT/GOOD/MISS数・大踏み込み返し数・最大連続
 // スタイル: 90s HANDHELD COLOR
+// @art-direction: water
 var STYLE = { bg: ['#c9c2a0', '#a9b39a'], main: ['#3c4a5a', '#6f9a8d', '#e7dcb8'], accent: ['#c8735a', '#d6b04c'] };
 
 (function(game) {

@@ -7,6 +7,7 @@
 // 世界観: 雷雲の立ちこめる高空で、手紙を運ぶ伝書鳩の先導役が、羽ばたきの拍ごとに雲の隙間の細い通り道を一区画ずつ縫って群れを導き、山の上の鳩舎まで手紙を届ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・PERFECT/GOOD/MISS数・届けた手紙の数・最大コンボ
 // スタイル: 8bit PC MONITOR
+// @art-direction: fabric
 var STYLE = { bg: ['#000008', '#000044'], main: ['#ffffff', '#00ffff', '#2040ff'], accent: ['#ffff00', '#ff00ff'] };
 
 (function (game) {

@@ -7,6 +7,7 @@
 // 世界観: 毛糸屋の倉庫で、店員が両端に受け皿のついた天秤棒を構え、棚の猫が押し出して裏拍ごとに落ちてくる毛糸玉を左右の皿で受け、釣り合いを保ちながら二本の山に積み上げていく
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・積んだ玉の数・PERFECT/GOOD/MISS数・最大コンボ・最後の左右の差
 // スタイル: 8bit HANDHELD
+// @art-direction: fabric
 var STYLE = { bg: ['#9bbc0f', '#8bac0f'], main: ['#0f380f', '#306230', '#8bac0f'], accent: ['#306230', '#0f380f'] };
 
 (function(game) {

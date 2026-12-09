@@ -7,6 +7,7 @@
 // 世界観: からくり屋敷の試練の間で、扇を手にした挑戦者が、仕掛け人形の繰り出す団扇の腕・床を払う大扇・ばね仕掛けの押し板を、拍に合わせて扇で受け流していく
 // 残るもの: 正誤(CLEAR/GAME OVER) + 判定スコア(PERFECT/GOOD/MISS数・拍型ごとの受け数・最大コンボ)
 // スタイル: 90s BIG SPRITE
+// @art-direction: wood
 
 (function(game) {
   var STYLE = { bg: ['#4a2c1a', '#1c0f08'], main: ['#c8783a', '#f2e0b8', '#2c5aa8'], accent: ['#ffd040', '#e83828'] };

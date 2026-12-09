@@ -7,6 +7,7 @@
 // 世界観: 白い塩原の塩運び人が、交易所の締めの鐘までに鉄の重り付きの橇を地平線の旗まで引き切り、隣の組より先に荷を納める
 // 残るもの: 正誤(CLEAR/GAME OVER) + 到達距離・引いた回数・FEVER回数
 // スタイル: MODE7 PSEUDO
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;

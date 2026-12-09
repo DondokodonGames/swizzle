@@ -7,6 +7,7 @@
 // 世界観: 夕暮れの雪原で、雪穴に潜んだ白ウサギが見回りの足音の拍を数え、足音が途切れた無音の一拍だけ跳び出して雪穴から雪穴へ巣穴まで渡っていく
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・PERFECT/GOOD/MISS数・渡れた雪穴の数
 // スタイル: 90s 16bit
+// @art-direction: ice
 var STYLE = { bg: ['#16214f', '#4d3f86', '#d98aa6'], main: ['#f4f8ff', '#9fc4e8', '#3d5a8a'], accent: ['#ffcf4a', '#ff6a5a'] };
 
 (function(game) {

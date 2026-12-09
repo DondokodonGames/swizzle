@@ -7,6 +7,7 @@
 // 世界観: 嵐の野営地。テント番のアライグマが、風で裂けた入口の合わせ目をジッパーづたいに閉じきる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 閉じきれた進行度%
 // スタイル: 90s 16bit
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

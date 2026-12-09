@@ -7,6 +7,7 @@
 // 世界観: 早押しブースの対決台。ランプが灯った刹那だけライバルより早くボタンを叩く挑戦者。回を追うごとにライバルの反応も速くなる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 勝ち抜いた回数
 // スタイル: MODERN AD-GAME
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

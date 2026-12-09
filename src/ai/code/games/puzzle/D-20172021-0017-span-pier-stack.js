@@ -7,6 +7,7 @@
 // 世界観: 渓谷にかかる橋の建設班が、演出付きのライバル班と並行しながら左右に揺れる橋桁を絶妙な位置で積み重ね、崩さずに対岸まで橋を架ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 積み上げた段数
 // スタイル: HD POST 3D
+// @art-direction: water
 
 (function(game) {
   var W = game.canvas.width;

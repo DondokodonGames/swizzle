@@ -7,6 +7,7 @@
 // 世界観: 山の茶の里で船頭をする柴犬が、新茶の樽を積んだ竹の筏で急流を下り、速い流れの筋を指でたどりながら岩をかわして、朝市が開く前に麓の船着き場へ届ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 到着タイム・流れの筋に乗っていた割合
 // スタイル: MODERN AD-GAME
+// @art-direction: water
 
 (function(game) {
   var W = game.canvas.width;

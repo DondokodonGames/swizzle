@@ -7,6 +7,7 @@
 // 世界観: 嵐が去った朝の河口の船揚げ場で、ゴム長の港湾作業員が、坂の下まで転がり落ちた紅白の浮標を押し転がして坂の上の台座へ戻し、1本ずつ立て直していく
 // 残るもの: 正誤(CLEAR/GAME OVER・TIME UP) + 立てた浮標の数・押した回数・一押しで決めた数・川に落とした数・スコア
 // スタイル: 90s BIG SPRITE
+// @art-direction: water
 
 (function (game) {
   var STYLE = { bg: ['#8ec8e8', '#cfe8f0', '#4a7a9a'], main: ['#e8402a', '#f4f0e8', '#3a3a48'], accent: ['#ffcc22', '#2a8a4a'] };

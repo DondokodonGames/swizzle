@@ -7,6 +7,7 @@
 // 世界観: 宇宙ステーションの整備ベイ。次々降りてくるブーツを、形の合うドッキングソケットに収めて出撃準備を整える整備ロボットの話
 // 残るもの: 正誤(CLEAR/GAME OVER) + 収めた数/ミス数
 // スタイル: 80s NEON
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;

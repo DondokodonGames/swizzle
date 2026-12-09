@@ -7,6 +7,7 @@
 // 世界観: 夏休みの祖父の家の庭池で、麦わら帽子の少年が台所から持ち出した茶碗を水に沈めて漕ぎ寄せ、波を立てずにメダカの真下へ回り込んで一匹ずつすくい、ガラス瓶へ移していく
 // 残るもの: 正誤(CLEAR/GAME OVER) + すくった数・逃がした数・スコア
 // スタイル: 8bit HANDHELD
+// @art-direction: water
 
 (function(game) {
   var W = game.canvas.width;

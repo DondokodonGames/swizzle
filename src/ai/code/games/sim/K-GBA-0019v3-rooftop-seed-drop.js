@@ -7,6 +7,7 @@
 // 世界観: 高層ビルの屋上庭園。梁にまたがる園芸係が、レールを跳ねるように往復する植木鉢の真上から種玉を落として植えていく
 // 残るもの: 正誤(CLEAR/GAME OVER) + 判定スコア(PERFECT/GOOD/MISS数・最大コンボ)と下の花壇に並んだ芽
 // スタイル: HYPERCASUAL 3D
+// @art-direction: foliage
 
 (function(game) {
   var STYLE = { bg: ['#f7f9fc', '#e2edf4', '#cfe0d8'], main: ['#ff8a5c', '#4fc49a', '#ffcf5a'], accent: ['#3a7bff', '#ff4a6a'] };

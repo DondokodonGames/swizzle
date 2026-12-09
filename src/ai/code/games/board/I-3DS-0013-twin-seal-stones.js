@@ -7,6 +7,7 @@
 // 世界観: 山中の古い社、巫女が左右一対の封印石を両手で同時に押さえ続け、中央で広がる禍のひびを鎮める
 // 残るもの: 正誤(CLEAR/TIME UP) + 鎮めた割合%
 // スタイル: SKEUOMORPH
+// @art-direction: stone
 (function(game) {
   var W = game.canvas.width;
   var H = game.canvas.height;

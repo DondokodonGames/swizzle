@@ -7,6 +7,7 @@
 // 世界観: 夜の広場に置かれた光る円盤の演台。合図灯が灯るたび、演者が円盤をこすって共鳴音を響かせ観衆を沸かせる
 // 残るもの: 正誤(CLEAR/GAME OVER) + こすり切った回数
 // スタイル: 80s NEON
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

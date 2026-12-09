@@ -7,6 +7,7 @@
 // 世界観: 砂漠の発掘現場。若い発掘隊員が、砂に埋もれた古い遺物を刷毛代わりの指でこすり出し記録する
 // 残るもの: 正誤(CLEAR/GAME OVER) + 露出度%
 // スタイル: 8bit HANDHELD
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

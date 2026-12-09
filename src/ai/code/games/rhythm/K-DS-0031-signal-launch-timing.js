@@ -7,6 +7,7 @@
 // 世界観: 夜の川辺の合図係。灯籠を手元で押さえてチャージし、対岸の合図灯が光った瞬間だけ離して打ち上げる役目
 // 残るもの: 正誤(CLEAR/GAME OVER) + 正しく打ち上げた回数
 // スタイル: 80s ISO
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

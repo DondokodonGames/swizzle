@@ -7,6 +7,7 @@
 // 世界観: プラネタリウムの操作室で、解説員が投影機に一瞬ずつ点灯した星の順番を覚え、上映に間に合うよう同じ順で星座線を結んでいく
 // 残るもの: 正誤(CLEAR/GAME OVER) + 結んだ星座の数・結んだ星の数
 // スタイル: NEO-RETRO
+// @art-direction: light
 var STYLE = { bg: ['#140c2a', '#2a1c52', '#3d2a6e'], main: ['#e8e0ff', '#5ce1c6'], accent: ['#ff6b35', '#8a7ac8'] };
 
 (function (game) {

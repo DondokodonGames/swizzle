@@ -7,6 +7,7 @@
 // 世界観: 雪祭りの前の朝、像づくりの見習いが斜面で雪玉をこすり転がし、日なたで土の出た筋を左右によけながら、台座にのる大きさまで育てきる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 最大の大きさ(%)と転がした距離
 // スタイル: HYPERCASUAL 3D
+// @art-direction: ice
 
 (function (game) {
   var W = game.canvas.width;

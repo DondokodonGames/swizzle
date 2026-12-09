@@ -7,6 +7,7 @@
 // 世界観: 夜の練兵場に整列する隊列。太鼓のテンポで左右交互に足踏みを続け、合図が出た瞬間だけ隊列ごと向きを変える
 // 残るもの: 正誤(CLEAR/GAME OVER) + 踏み切れた歩数
 // スタイル: 90s LOW POLY
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

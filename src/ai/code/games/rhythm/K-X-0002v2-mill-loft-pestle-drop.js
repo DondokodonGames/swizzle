@@ -7,6 +7,7 @@
 // 世界観: 水車小屋の屋根裏で、粉屋が床の落とし口の下を三拍子で往復する臼を見下ろし、真上に来る拍に合わせて中央用か縁用かの杵を落として麦を搗き分ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・搗けた臼の数・PERFECT/GOOD/MISS数・見送れた粉袋の数・最大連続
 // スタイル: 8bit HOME
+// @art-direction: water
 var STYLE = { bg: ['#000000', '#2c1404'], main: ['#a0501c', '#f0b860', '#fcfcfc'], accent: ['#d82800', '#3cbcfc'] };
 
 (function (game) {

@@ -7,6 +7,7 @@
 // 世界観: 傭兵の一党を率いる隊長が、前衛に構えた仲間越しに敵の纏う気配を見極め、相性の勝る技をただ一度だけ叫ぶ
 // 残るもの: 正誤(CLEAR/GAME OVER) + 選んだ技
 // スタイル: 90s 16bit
+// @art-direction: fabric
 
 (function(game) {
   var W = game.canvas.width;

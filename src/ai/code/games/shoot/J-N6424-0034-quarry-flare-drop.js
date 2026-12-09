@@ -7,6 +7,7 @@
 // 世界観: 岩山を行き来する採掘ゴンドラの発破員が、地上を通過する発破目印を照準で狙い、信号弾を撃ち落として命中数を稼ぐ
 // 残るもの: 正誤(CLEAR/GAME OVER) + 命中数
 // スタイル: HD POST 3D
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

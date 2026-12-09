@@ -7,6 +7,7 @@
 // 世界観: 凍った湖の真ん中、氷に開けた小さな穴で、毛糸帽の子どもが祖父の古いリールで引きの強い冬の魚と力比べ。糸の張りを指先の押し加減だけで保って3匹を釣り上げる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 釣った数・帯の中にいた割合
 // スタイル: 90s HANDHELD COLOR
+// @art-direction: water
 
 (function (game) {
   var W = game.canvas.width;

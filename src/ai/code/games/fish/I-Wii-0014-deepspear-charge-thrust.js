@@ -7,6 +7,7 @@
 // 世界観: 深海の銛突き潜水士。光る深度ゲージの帯に合わせて銛を溜めて突き、闇に潜むちょうちんアンコウを仕留める
 // 残るもの: 正誤(CLEAR/GAME OVER) + 突けた回数
 // スタイル: 1BIT INK
+// @art-direction: water
 
 (function(game) {
   var W = game.canvas.width;

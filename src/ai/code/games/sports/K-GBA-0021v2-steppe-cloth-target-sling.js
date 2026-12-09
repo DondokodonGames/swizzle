@@ -7,6 +7,7 @@
 // 世界観: 草原の遊牧民の天幕の前で、少年が木の二股のゴム投げ具を三拍子の手拍子に乗って引き絞り、柔らかいフェルトの玉矢を棒に吊った布の的へ届ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・PERFECT/GOOD/MISS数・布の真ん中に当てた数・最大コンボ
 // スタイル: NEO-RETRO
+// @art-direction: fabric
 
 (function(game) {
   var W = game.canvas.width;

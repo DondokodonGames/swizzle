@@ -7,6 +7,7 @@
 // 世界観: 霧の立ちこめる峠のつづら折りで、木炭バスの見習い運転手が、大きなハンドルを指でぐるりと回して谷側の路肩へはみ出さないよう曲がり続け、山頂の宿場まで乗客を送り届ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 走った距離%・ミス数・残り時間
 // スタイル: 8bit HANDHELD
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

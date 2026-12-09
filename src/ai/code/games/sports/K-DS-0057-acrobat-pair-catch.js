@@ -7,6 +7,7 @@
 // 世界観: 旅回りの曲芸団。宙返りする相方が飛び上がった瞬間から着地までの回転時間ぴったりに腕を構え続け、落下の瞬間に受け止める花形の二人技
 // 残るもの: 正誤(拍手喝采/落下)+ 受け止めた回数
 // スタイル: 90s PRE-RENDER
+// @art-direction: foliage
 
 (function(game) {
   var W = game.canvas.width;

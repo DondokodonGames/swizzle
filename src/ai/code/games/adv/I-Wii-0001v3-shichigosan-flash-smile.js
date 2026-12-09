@@ -7,6 +7,7 @@
 // 世界観: 秋の神社の境内で、七五三の晴れ着の子どもが出張写真屋の暗箱カメラの前でじっと構え、ゴム球の閃光の合図に合わせてにっこり笑い、千歳飴を手に記念写真を残していく
 // 残るもの: 正誤(CLEAR/GAME OVER) + きれいに写った枚数・最速の笑顔の反応・スコア
 // スタイル: SKEUOMORPH
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

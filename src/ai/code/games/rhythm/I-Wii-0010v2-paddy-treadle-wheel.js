@@ -7,6 +7,7 @@
 // 世界観: 初夏の田んぼのほとりで、農夫が足踏み水車の踏み板に乗り、村の囃子の拍に合わせて踏み板を踏み続けて、用水から田へ水をくみ上げる
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア(くみ上げた水の量・PERFECT数・最長連続)
 // スタイル: 2000s BILLBOARD 3D
+// @art-direction: water
 
 (function(game) {
   var W = game.canvas.width;

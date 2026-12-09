@@ -7,6 +7,7 @@
 // 世界観: 夜の川辺で蛍使いが提灯を一定のリズムで揺らし続け、拍に合わせて蛍の群れを呼び寄せる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 拍に乗れた回数
 // スタイル: 80s NEON
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

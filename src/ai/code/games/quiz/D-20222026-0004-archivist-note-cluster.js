@@ -7,6 +7,7 @@
 // 世界観: 資料室の整理係が散らばった単語カードの中から共通点を見抜き、同じ属性の4枚を線でつないで束にまとめていく
 // 残るもの: 正誤(CLEAR/GAME OVER) + まとめられた束の数
 // スタイル: 8bit PC MONITOR
+// @art-direction: fabric
 
 (function(game) {
   var W = game.canvas.width;

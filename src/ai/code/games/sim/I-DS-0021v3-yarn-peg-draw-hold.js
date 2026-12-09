@@ -7,6 +7,7 @@
 // 世界観: 町の手芸教室で、編み物講師が毛糸玉から糸を引き出し、作業板のピンを回して見本と同じ長さのところでぴたりと止め、生徒の分を一本ずつ切り分ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 留めた本数・先端のズレ(px)
 // スタイル: 8bit HANDHELD
+// @art-direction: fabric
 var STYLE = { bg: ['#9bbc0f', '#8bac0f'], main: ['#306230', '#0f380f', '#8bac0f'], accent: ['#0f380f', '#9bbc0f'] };
 
 (function (game) {

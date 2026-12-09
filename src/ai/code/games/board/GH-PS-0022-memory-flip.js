@@ -7,6 +7,7 @@
 // 世界観: 薄暗い一室、卓に伏せられた札。めくるたびに蝋燭の時間が短くなる。急ぎすぎても揃わない
 // 残るもの: 正誤(CLEAR/GAME OVER) + めくった回数
 // スタイル: HD POST 3D
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;   // 1080

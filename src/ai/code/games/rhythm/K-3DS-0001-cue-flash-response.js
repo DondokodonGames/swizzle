@@ -7,6 +7,7 @@
 // 世界観: 小型の反射訓練ブース。次々光る合図の形を覚えたそばから、同じ合図が新顔と混ざって現れ、都度正しい方向へ即座に反応する
 // 残るもの: 正誤(CLEAR/GAME OVER) + 即応できた回数
 // スタイル: 90s HANDHELD COLOR
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

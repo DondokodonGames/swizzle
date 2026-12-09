@@ -7,6 +7,7 @@
 // 世界観: 朝霧の河川敷で、新聞配達の少年が朝刊の束を抱えたまま水たまりや石段を跳び越え、始発前に配達所まで駆け抜ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 走った距離と拾った朝刊数
 // スタイル: MODERN AD-GAME
+// @art-direction: water
 
 (function (game) {
   var W = game.canvas.width, H = game.canvas.height;

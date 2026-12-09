@@ -7,6 +7,7 @@
 // 世界観: 量り売りの乾物屋の帳場で、前掛けの見習いが、店主が食い込む拍で左右のばね秤に掛ける二つの量り袋を見比べ、重い方を次の拍で指して店主に答える
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・正解数・PERFECT/GOOD/MISS数・最大連続
 // スタイル: HD POST 3D
+// @art-direction: wood
 var STYLE = { bg: ['#2a2018', '#5a4632'], main: ['#b89a74', '#8c6e4e', '#d8c4a0'], accent: ['#f0c070', '#1a140e'] };
 
 (function (game) {

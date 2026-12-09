@@ -7,6 +7,7 @@
 // 世界観: ボクセルブロックで組まれたミニリンクス。3打でカップに近づけるほど高得点。溜めすぎると逆にオーバーチャージで失速する
 // 残るもの: 正誤(CLEAR/GAME OVER) + 合計スコア
 // スタイル: VOXEL BLOCK
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;   // 1080

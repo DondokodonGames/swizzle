@@ -7,6 +7,7 @@
 // 世界観: 深海探査艇の操縦席で、探査員が左右に往復する読み取り枠に、のぞき窓の外で待つ深海魚の標識を拍の頭で捉えて記録していく
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・読み取った標識の数・PERFECT/GOOD/MISS数・最大コンボ
 // スタイル: NEO-RETRO
+// @art-direction: water
 
 (function(game) {
   var STYLE = { bg: ['#0a1030', '#16406a'], main: ['#2f8f8a', '#bfeedd', '#1b2348'], accent: ['#ff6a1a', '#fff4e0'] };

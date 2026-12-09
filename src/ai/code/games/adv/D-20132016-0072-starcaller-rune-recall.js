@@ -7,6 +7,7 @@
 // 世界観: 星読みの塔に上がった見習いが、師から授かった一度きりの儀式で、勝利をもたらす呪文の詠唱順を記憶し唱えて敵を退ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 正しく唱えたルーン数
 // スタイル: PIXEL HD
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

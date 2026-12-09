@@ -7,6 +7,7 @@
 // 世界観: 大道芸の辻。頭上に傘を掲げた曲芸師が、落ちてくる玉を我慢強く待ち、合図の瞬間だけ弾き返し続ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 弾き返せた回数
 // スタイル: HYPERCASUAL 3D
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

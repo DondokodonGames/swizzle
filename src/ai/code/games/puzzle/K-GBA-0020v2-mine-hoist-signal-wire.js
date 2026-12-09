@@ -7,6 +7,7 @@
 // 世界観: 鉱山の昇降機の操作室。巻き上げ番が坑道から届く汽笛・鐘・灯りの合図を聞き取り、対応する巻き上げ機へ拍の順に配線を結んで籠を動かす
 // 残るもの: 正誤(CLEAR/GAME OVER) + 判定スコア(PERFECT/GOOD/MISS数・最大コンボ・ノーミスで返せた回数)
 // スタイル: 90s PRE-RENDER
+// @art-direction: stone
 
 (function(game) {
   var STYLE = { bg: ['#14171c', '#2a3038', '#3c434c'], main: ['#8c96a2', '#c8a060', '#5a6470'], accent: ['#ff7a3c', '#3cc8ff'] };

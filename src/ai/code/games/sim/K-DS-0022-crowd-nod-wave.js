@@ -7,6 +7,7 @@
 // 世界観: 独自デザインの聴衆が並ぶ講堂。頷きの波が横一列を順に伝っていき、自分の番に開く窓のタイミングで頷き続ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 波に乗れた回数
 // スタイル: TOON SHADE
+// @art-direction: water
 
 (function(game) {
   var W = game.canvas.width;

@@ -7,6 +7,7 @@
 // 世界観: 深海の発光生物が、体を伸ばしながら潮に流されて漂う岩塊をかわし続け、規定時間このまま群れの底で生き延びる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 生存タイム
 // スタイル: MODE7 PSEUDO
+// @art-direction: water
 
 (function(game) {
   var W = game.canvas.width;

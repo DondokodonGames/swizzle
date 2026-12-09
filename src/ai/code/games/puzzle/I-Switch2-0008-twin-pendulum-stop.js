@@ -7,6 +7,7 @@
 // 世界観: 古い時計塔の工房。師匠に代わり左右の大時計を任された見習いが、振り子を狙った瞬間にぴたり止める試験
 // 残るもの: 正誤(CLEAR/GAME OVER) + 止められた振り子の数
 // スタイル: 90s PRE-RENDER
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;

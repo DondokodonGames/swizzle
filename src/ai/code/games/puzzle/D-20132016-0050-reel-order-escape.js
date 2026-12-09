@@ -7,6 +7,7 @@
 // 世界観: 古びた無声映画のフィルム。捕らわれた主人公が脱出するまでの4コマがバラけてしまい、編集技師が正しい順に並べ直す
 // 残るもの: 正誤(CLEAR/GAME OVER) + 揃った正解数
 // スタイル: TOON SHADE
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

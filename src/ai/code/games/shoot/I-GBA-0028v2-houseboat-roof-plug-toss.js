@@ -7,6 +7,7 @@
 // 世界観: 大雨で増水した川に浮かぶ屋形船の中で、船頭が揺れる屋根裏にぽつぽつ開く雨漏り穴へ木栓を投げ当て、座敷が水浸しになる前に塞いでまわる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 塞いだ穴の数と命中率
 // スタイル: NEO-RETRO
+// @art-direction: water
 
 (function(game) {
   var W = game.canvas.width;

@@ -7,6 +7,7 @@
 // 世界観: 公園のトランポリン広場。小さな助走跳躍のあとに来る一番高い跳躍、その一瞬の頂点を狙う写真係の視点
 // 残るもの: 正誤(CLEAR/GAME OVER) + 判定(PERFECT/GOOD/MISS)
 // スタイル: MODERN AD-GAME
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;

@@ -7,6 +7,7 @@
 // 世界観: 夕暮れの森で、巣立ちしたばかりのムササビの子が、裏拍ごとに迫る枝と枝の隙間に体を丸めてすり抜けながら、木から木へ滑空して母のいる巣の木へ帰る
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・抜けた壁の数・PERFECT/GOOD数・ぶつかった回数・最大コンボ
 // スタイル: 90s HANDHELD COLOR
+// @art-direction: foliage
 
 (function (game) {
   var STYLE = { bg: ['#e9b98f', '#6f6a85'], main: ['#b8946a', '#7f9a62', '#6b5240'], accent: ['#e8a040', '#c0584a'] };

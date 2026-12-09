@@ -7,6 +7,7 @@
 // 世界観: 崩落中の坑道を自動前進する採掘カートの操縦士が、自動砲台に守られながら車線を素早く切り替え、迫り来る岩塊と発光する坑内虫の群れをかわして出口まで走り抜ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 走り抜けた秒数
 // スタイル: MODE7 PSEUDO
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

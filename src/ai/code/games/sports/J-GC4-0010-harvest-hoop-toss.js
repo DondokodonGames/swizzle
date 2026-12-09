@@ -7,6 +7,7 @@
 // 世界観: 夕暮れの収穫祭で、農家の子が刈り入れを終えた畑の真ん中から藁玉を弾き投げ、納屋の梁から揺れる吊り輪に次々と通して祭りの的当てに挑む
 // 残るもの: 正誤(CLEAR/GAME OVER) + 通した本数・金の輪・命中精度のスコア
 // スタイル: HD POST 3D
+// @art-direction: foliage
 
 (function (game) {
   var W = game.canvas.width;

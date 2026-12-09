@@ -7,6 +7,7 @@
 // 世界観: 町の薬局の調剤室で、白衣の薬剤師見習いが調合を終えて戻ってきた薬瓶を、番号順に並んだ棚の空き枠へ一本ずつ運び、閉店前に棚を元どおりに並べ直す
 // 残るもの: 正誤(CLEAR/GAME OVER) + 戻した本数・置き間違い数・スコア
 // スタイル: 8bit PC MONITOR
+// @art-direction: wood
 
 (function (game) {
   var W = game.canvas.width;

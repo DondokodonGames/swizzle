@@ -7,6 +7,7 @@
 // 世界観: 夜の屋上で睨み合う二人の影が、通りの街灯が緑に灯った刹那だけ先にボタンを叩いて決着をつける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 反応した速さ(ms)
 // スタイル: 70s VECTOR
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

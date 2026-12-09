@@ -7,6 +7,7 @@
 // 世界観: 山あいの夜間通信基地。固定された信号灯のうち黒だけが順に光る暗号を、寸分違わず打ち返す通信士
 // 残るもの: 正誤(CLEAR/GAME OVER) + 正しく打ち返せた灯数
 // スタイル: 90s 16bit
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

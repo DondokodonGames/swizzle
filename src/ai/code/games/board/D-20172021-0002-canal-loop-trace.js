@@ -7,6 +7,7 @@
 // 世界観: 静かな砂庭の母屋に暮らす庭師。細い水路の溝を丁寧になぞり、一筆書きで一周させて庭全体に水を巡らせる
 // 残るもの: 正誤(CLEAR/GAME OVER) + なぞり終えた進行度%
 // スタイル: 1BIT INK
+// @art-direction: water
 
 (function(game) {
   var W = game.canvas.width;

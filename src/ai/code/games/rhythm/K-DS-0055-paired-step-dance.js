@@ -7,6 +7,7 @@
 // 世界観: 祭りの奉納舞。二人一組の舞い手が、太鼓の合図に合わせて相方と同じ側の足をぴったり同時に踏み出す
 // 残るもの: 正誤(息合い成功/息切れ)+ 揃った回数と最大連続数
 // スタイル: 2000s HANDHELD PASTEL
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

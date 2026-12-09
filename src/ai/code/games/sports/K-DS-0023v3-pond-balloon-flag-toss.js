@@ -7,6 +7,7 @@
 // 世界観: 水辺の公園の水風船当て大会で、参加者がおもちゃの投てき器を引き絞り、池の上の綱を跳ねて渡る旗が輪を通る瞬間に水風船を当てる
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・当てた旗の数・PERFECT/GOOD/MISS数・最大コンボ
 // スタイル: MODERN AD-GAME
+// @art-direction: water
 
 (function(game) {
   var STYLE = { bg: ['#38c8ff', '#b8f0ff'], main: ['#1ec86a', '#00a8e8', '#ff3a6a'], accent: ['#ffd800', '#1a1030'] };

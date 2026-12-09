@@ -7,6 +7,7 @@
 // 世界観: 路地裏の壁当てコート。壁の発射口から次々に飛んでくる球を、選手が届いた瞬間だけ強く蹴り返す個人練習
 // 残るもの: 正誤(CLEAR/GAME OVER) + 蹴り返した本数
 // スタイル: 90s 16bit
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

@@ -7,6 +7,7 @@
 // 世界観: 冬の山小屋の長い板張り廊下で、宿番が客の寝静まった後に木の球を弾き、敷物やワックスの床を読みながら奥の受け穴に一つずつ止めていく
 // 残るもの: 正誤(CLEAR/GAME OVER) + 入れた穴の数・PERFECT数・外した回数・スコア
 // スタイル: MODE7 PSEUDO
+// @art-direction: wood
 
 (function (game) {
   var W = game.canvas.width, H = game.canvas.height;

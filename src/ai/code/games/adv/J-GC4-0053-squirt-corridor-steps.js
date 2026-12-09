@@ -7,6 +7,7 @@
 // 世界観: からくり師の屋敷の試しの廊下。見習いが、踏むと作動する水鉄砲床をばねの戻りを見極めて一歩ずつ渡り、濡れずに奥の工房の扉へたどり着く
 // 残るもの: 正誤(CLEAR/GAME OVER) + 進んだ歩数・PERFECT数
 // スタイル: 70s MONO
+// @art-direction: water
 
 (function (game) {
   var W = game.canvas.width;

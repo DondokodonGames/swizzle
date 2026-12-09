@@ -7,6 +7,7 @@
 // 世界観: ネオンが唸る夜のペグ場。玉の精が釘の群れを抜けて、中央の金の穴を目指す
 // 残るもの: 正誤(CLEAR/GAME OVER) + 3球合計スコア
 // スタイル: 80s NEON
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;   // 1080

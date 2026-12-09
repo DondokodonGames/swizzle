@@ -7,6 +7,7 @@
 // 世界観: 霧の立ちこめる峡谷を行き来する郵便ホバー艇の乗り手が、浮力ひとつで岩柱の隙間をくぐり抜け、風に流された郵便筒を回収して回る
 // 残るもの: 正誤(CLEAR/GAME OVER) + 拾った郵便筒の数と飛行距離
 // スタイル: 70s VECTOR
+// @art-direction: stone
 
 (function (game) {
   var W = game.canvas.width;

@@ -7,6 +7,7 @@
 // 世界観: 山間の集落へ荷物を届ける自転車配達人。石だらけの急な下り坂を、体重移動だけで転ばずに駆け抜ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 到達した坂の距離%
 // スタイル: MODE7 PSEUDO
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

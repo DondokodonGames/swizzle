@@ -7,6 +7,7 @@
 // 世界観: 早朝の蕎麦打ち場で、見習いの弟子が麺棒でのすたびに休ませる生地を見守り、打ち粉が降りて生地が落ち着いた合図の瞬間だけ次のひと押しを入れて、師匠が起きる前に一枚を板いっぱいにのし広げる
 // 残るもの: 正誤(CLEAR/GAME OVER) + のした回数・破れ数・PERFECT数・スコア
 // スタイル: HD POST 3D
+// @art-direction: metal
 
 (function (game) {
   var W = game.canvas.width;

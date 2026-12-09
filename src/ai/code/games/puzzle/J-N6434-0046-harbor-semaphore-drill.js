@@ -7,6 +7,7 @@
 // 世界観: 霧の夜の港で信号所の見習い手旗番が、沖の灯台が送る腕木信号の手順を一手も違えずに返し続け、入港待ちの貨物船を桟橋まで誘導しきる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 正しく返した手数
 // スタイル: 70s VECTOR
+// @art-direction: water
 var STYLE = { bg: ['#02060f', '#08142a'], main: ['#6ff7ff', '#ffffff', '#1a3a55'], accent: ['#ffe066', '#ff4f6d'] };
 
 (function(game) {

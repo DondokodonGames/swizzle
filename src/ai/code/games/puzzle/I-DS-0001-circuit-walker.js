@@ -7,6 +7,7 @@
 // 世界観: 巨大な基板の上をひとりで歩くゼンマイ仕掛けの豆ロボ。足元の銅線の帯だけが歩ける道で、外れれば基板の海に落ちる。電力が切れる前に電源端子へ辿り着きたい
 // 残るもの: 正誤(CLEAR/GAME OVER・TIME UP) + 到達した進行度%
 // スタイル: 8bit PC MONITOR
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;

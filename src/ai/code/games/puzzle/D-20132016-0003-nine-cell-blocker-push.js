@@ -7,6 +7,7 @@
 // 世界観: 同じ研究ラボの別区画。盤面中央に居座る頑丈な岩ブロックを、育てた結晶の衝突だけで少しずつ弾き出す
 // 残るもの: 正誤(CLEAR/GAME OVER) + 岩に与えた衝突数
 // スタイル: PIXEL HD
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

@@ -7,6 +7,7 @@
 // 世界観: 山あいの鍛冶場、見習い職人が炉から出した刃が白熱し火花が散った一瞬だけを狙い金づちを打ち込む
 // 残るもの: 正誤(CLEAR/GAME OVER) + 打ち込めた回数
 // スタイル: 2000s ARCADE POP
+// @art-direction: foliage
 (function(game) {
   var W = game.canvas.width;
   var H = game.canvas.height;

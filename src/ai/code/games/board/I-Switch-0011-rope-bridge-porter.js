@@ -7,6 +7,7 @@
 // 世界観: 渓谷にかかる古い吊り橋。荷物を担いだ運び屋が、突風で揺れる板の上を踏み外さずに対岸の集落まで荷物を届ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 到達した進行度%
 // スタイル: PIXEL HD
+// @art-direction: stone
 (function(game) {
   var W = game.canvas.width;
   var H = game.canvas.height;

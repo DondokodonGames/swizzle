@@ -7,6 +7,7 @@
 // 世界観: 山寺の鐘つき番が、揺れ続ける大鐘の先端が光る窓に入った刹那だけ撞木を当てて清らかな音を響かせる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 澄んだ音を鳴らせた回数
 // スタイル: 1BIT INK
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

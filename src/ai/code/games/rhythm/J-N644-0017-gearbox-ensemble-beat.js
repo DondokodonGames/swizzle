@@ -7,6 +7,7 @@
 // 世界観: 歯車仕掛けの自動演奏楽団、見習い奏者が担当する一つの歯車太鼓を、回転速度の変わる歯車の切り欠きが指揮マーカーに重なる瞬間に合わせて叩き続ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 合わせられた拍数
 // スタイル: NEO-RETRO
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;

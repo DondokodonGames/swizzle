@@ -7,6 +7,7 @@
 // 世界観: 城壁の狭間に横一列で構える守備隊が、次々現れる侵入標的を狙い撃ち、頑丈な影には連続の一撃を放って退ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 撃破数
 // スタイル: 80s NEON
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;

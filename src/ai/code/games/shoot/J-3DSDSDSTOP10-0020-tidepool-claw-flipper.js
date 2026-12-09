@@ -7,6 +7,7 @@
 // 世界観: 引き潮の岩場の潮だまりで、大きなカニが左右のハサミで迷い込んだ真珠を弾き返し、順番に光るイソギンチャクに当てて潮が満ちる前に目を覚まさせていく
 // 残るもの: 正誤(CLEAR/GAME OVER) + 得点・光る的に当てた数・落とした真珠数
 // スタイル: 80s ISO
+// @art-direction: stone
 
 (function (game) {
   var W = game.canvas.width;

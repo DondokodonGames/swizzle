@@ -7,6 +7,7 @@
 // 世界観: 影絵芝居の幕の裏。師匠が裏拍ごとに光点を動かし、人形遣いの弟子は一拍遅れでその跡へ自分の人形を運んで影を映し、師匠の影の後を追う
 // 残るもの: 正誤(CLEAR/GAME OVER) + SCORE(PERFECT/GOOD/MISS数・最大コンボ)
 // スタイル: 70s VECTOR
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

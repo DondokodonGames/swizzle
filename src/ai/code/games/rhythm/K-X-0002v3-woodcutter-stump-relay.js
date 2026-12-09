@@ -7,6 +7,7 @@
 // 世界観: 森の奥の木こり小屋の前で、木こりが森の仲間から飛んでくる小鳥と葉の輪を見分け、裏拍ごとに切り株の中央か縁を木槌で叩き分けて合図を返す
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・返せた合図の数(中央/縁)・PERFECT/GOOD/MISS数・最大連続
 // スタイル: 2000s HANDHELD PASTEL
+// @art-direction: foliage
 var STYLE = { bg: ['#fdf3e7', '#e3f1ec'], main: ['#9cd5b4', '#f7c3a1', '#c8b5e6'], accent: ['#8a6450', '#ffffff'] };
 
 (function (game) {

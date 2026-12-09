@@ -7,6 +7,7 @@
 // 世界観: 回る円盤の上。円盤の傾き(スポークの回転)が周期的に変わり、傾いた側へ重心が流される。指を離すと支えられない
 // 残るもの: もった秒数(SCORE) + BEST
 // スタイル: MODE7 PSEUDO
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;   // 1080

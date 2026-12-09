@@ -7,6 +7,7 @@
 // 世界観: 港の灯台に納めるランプのほやを吹く吹きガラス工房で、親方が窯の前の回し台で弟子たちが裏拍ごとにふくらませる二つの玉を見比べ、拍の頭で大きくふくらんだ方だけをはさみで切り取って冷まし窯へ送る
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・選べた玉の数・PERFECT/GOOD/MISS数・最大連続
 // スタイル: 80s ISO
+// @art-direction: water
 var STYLE = { bg: ['#1a1020', '#3a2030'], main: ['#ff9a3c', '#6a4a3a', '#9ab0c0'], accent: ['#ffe07a', '#ff4a3a'] };
 
 (function(game) {

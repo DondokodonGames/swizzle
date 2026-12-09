@@ -7,6 +7,7 @@
 // 世界観: 砂漠の古い墓所の通路で、ヘッドランプと赤いバンダナの考古学者が拍ごとに一歩ずつ奥の玄室へ進み、仕掛けの砂袋は跳んで、転がり飛んでくる壺は伏せてかわす
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・進んだ歩数・PERFECT/GOOD/MISS数・最大連続・到達BPM
 // スタイル: 90s PRE-RENDER
+// @art-direction: stone
 var STYLE = { bg: ['#120d0a', '#3a2a1c'], main: ['#8a7356', '#c8a46a', '#4a3a2a'], accent: ['#e8c070', '#d04a30'] };
 
 (function(game) {

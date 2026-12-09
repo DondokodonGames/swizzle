@@ -7,6 +7,7 @@
 // 世界観: 崩れかけの荷物倉庫で働く配達人が、山から滑り落ちてくる木箱の下に指のとおりに滑り込み、当たり箱の中身だけを拾い集める
 // 残るもの: 正誤(CLEAR/GAME OVER) + 集めた合計点
 // スタイル: VOXEL BLOCK
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;

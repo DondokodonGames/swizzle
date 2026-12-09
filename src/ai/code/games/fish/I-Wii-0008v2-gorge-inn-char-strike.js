@@ -7,6 +7,7 @@
 // 世界観: 山奥の渓流沿いの釣り宿で、宿の主人が夕餉の岩魚を釣るため3つの淵に竿を並べ、小さなあたりには焦らず深く引き込んだ1本にだけ合わせては、また構え直して次を待つ
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア(釣った数・合わせの早さ・逃がした数)
 // スタイル: PIXEL HD
+// @art-direction: water
 
 (function(game) {
   var W = game.canvas.width;

@@ -7,6 +7,7 @@
 // 世界観: 木工見習いが積み木の塔から下段の木片を一本ずつ、示された細道どおりに引き抜き、上を崩さず何本抜けたかを競う
 // 残るもの: 正誤(CLEAR/GAME OVER) + 抜いた本数
 // スタイル: 8bit HOME
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

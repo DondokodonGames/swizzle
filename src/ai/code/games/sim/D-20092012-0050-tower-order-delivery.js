@@ -7,6 +7,7 @@
 // 世界観: 階を建て増したばかりの集合タワー。各階の住人は決まった形の荷物しか受け取らない。配送係が正しい窓へ荷物を通す
 // 残るもの: 正誤(CLEAR/GAME OVER) + 正しく届けられた個数
 // スタイル: SKEUOMORPH
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;

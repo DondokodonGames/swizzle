@@ -7,6 +7,7 @@
 // 世界観: 真冬の山小屋の暖炉の前で、登山者たちが輪になって温かいマグを1拍ずつ順に回し、吹雪が窓を叩いて伴奏も灯も消えた間も拍を数えて自分の番だけ受け取る
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・PERFECT/GOOD/MISS数・受け取ったマグの数
 // スタイル: 90s LOW POLY
+// @art-direction: ice
 var STYLE = { bg: ['#1d1820', '#3a2a24', '#5a4232'], main: ['#b8743a', '#e7d3b0', '#4f7396'], accent: ['#ff8a2a', '#ffe08a'] };
 
 (function (game) {

@@ -7,6 +7,7 @@
 // 世界観: 浜の凧揚げ祭りの直前、突風で切れ端に散った太陽凧と魚凧の絵を、凧職人の弟子が揚げ合図の法螺が鳴る前に枠へ並べ戻す
 // 残るもの: 正誤(CLEAR/GAME OVER) + 並べた片数・誤配置数・残り時間スコア
 // スタイル: 2000s HANDHELD PASTEL
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

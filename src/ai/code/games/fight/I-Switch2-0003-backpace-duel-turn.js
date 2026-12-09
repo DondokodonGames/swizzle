@@ -7,6 +7,7 @@
 // 世界観: 荒野の決闘場。背中合わせに立つ二人の決闘者(自分とAIの相手)が、決められた歩数だけ歩みを保ち、合図で振り向いてエネルギー弾を放つ
 // 残るもの: 正誤(CLEAR/GAME OVER) + 決着させた回数
 // スタイル: 80s NEON
+// @art-direction: fabric
 
 (function(game) {
   var W = game.canvas.width;

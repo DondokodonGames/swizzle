@@ -7,6 +7,7 @@
 // 世界観: 秋の栗林で、柄付きの籠を持った子どもが食い込む拍で同時に落ちてくる二つの栗を見比べ、大きな栗だけを着地の瞬間に籠を滑らせて受け取っていく
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・受けた大粒の数・PERFECT/GOOD/MISS数・最大コンボ
 // スタイル: 8bit PC MONITOR
+// @art-direction: foliage
 var STYLE = { bg: ['#000000', '#2038d8'], main: ['#d82828', '#28c828', '#f0f0f0'], accent: ['#e8e828', '#28d8d8'] };
 
 (function(game) {

@@ -7,6 +7,7 @@
 // 世界観: 円形の回り舞台。奏者たちが順番に一節ずつ音を重ねていく合奏で、自分の出番は一巡につき一瞬だけ。我慢して待ち、その一瞬だけ音を重ねる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 合わせられた出番数
 // スタイル: MODE7 PSEUDO
+// @art-direction: fabric
 
 (function(game) {
   var W = game.canvas.width;

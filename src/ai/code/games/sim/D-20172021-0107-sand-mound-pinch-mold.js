@@ -7,6 +7,7 @@
 // 世界観: 砂浜の造形師が盛った砂山の左右を両手の指で同時に挟み込み、崩さず少しずつ締めて綺麗な山型に仕上げる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 挟み込めた回数
 // スタイル: 2000s HANDHELD PASTEL
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

@@ -7,6 +7,7 @@
 // 世界観: 焼き物の里の火祭りで、トカゲの走者が窯から窯へ火種を運ぶリレーの一区間を受け持ち、乾かし中の壺をよけて次の走者が待つ受け渡し帯まで火を絶やさず届ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 区間タイム・越えた壺の数・受け渡しの精度
 // スタイル: NEO-RETRO
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

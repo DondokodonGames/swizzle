@@ -7,6 +7,7 @@
 // 世界観: 倉庫の棚。同じ荷札の箱を、通路を2回までしか曲がれない配送ルートで繋いで運び出す
 // 残るもの: 消した枚数(SCORE)。残り枚数・繋いだ経路の数。手詰まりで終わると理由が分かる
 // スタイル: 8bit PC MONITOR
+// @art-direction: ice
 
 (function(game) {
   var W = game.canvas.width;   // 1080
@@ -159,15 +160,21 @@
     }
   }
 
+  var CARGO_BOX = [
+    '.HHHHHHHHH.', 'HHMMTTMMMHS', 'HMMDTTMDMHS', 'HMMMTTMMMHS',
+    'HMMMMMMMMHS', 'HMMDMMMDMHS', 'HMMMMLLLMHS', 'HMMMMLQLMHS',
+    'HMMMMLLLMHS', 'SSSSSSSSSSS', '.SSSSSSSSS.'
+  ];
+
   function drawBox(r, c) {
     if (grid[r][c] === null) return;
     var x = cellX(c), y = cellY(r);
     var col = COLORS[grid[r][c]];
     var isSel = sel && sel.r === r && sel.c === c;
     var half = 54;
-    game.draw.rect(x - half, y - half, half * 2, half * 2, col);
-    game.draw.rect(x - half, y - half, half * 2, 16, '#ffffff', 0.25);
-    game.draw.rect(x - half, y + half - 16, half * 2, 16, '#000000', 0.25);
+    game.draw.sprite(CARGO_BOX, {
+      M: col, H: '#d8c49d', S: '#604935', T: '#8b6c47', D: '#896648', L: '#efe6d6', Q: col
+    }, x, y, half * 2 / 11, { anchor: 'center' });
     if (isSel) { game.draw.rect(x - half - 6, y - half - 6, half * 2 + 12, 6, C.white); game.draw.rect(x - half - 6, y + half, half * 2 + 12, 6, C.white); game.draw.rect(x - half - 6, y - half - 6, 6, half * 2 + 12, C.white); game.draw.rect(x + half, y - half - 6, 6, half * 2 + 12, C.white); }
   }
 

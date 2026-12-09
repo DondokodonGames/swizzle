@@ -7,6 +7,7 @@
 // 世界観: 満月の夜の森のにらめっこ祭りで、見張り番見習いの子ミミズクが、切り株の向こうの老ヒキガエルと睨み合い、目の前を舞う蛍の誘惑にも瞬きせずに見つめ勝つ
 // 残るもの: 正誤(CLEAR/GAME OVER) + 耐えた誘惑の数と見つめた秒数
 // スタイル: NEO-RETRO
+// @art-direction: foliage
 var STYLE = { bg: ['#1c1233', '#3b2a5e'], main: ['#f2e9d8', '#8a5a3c', '#2a1d45'], accent: ['#ff8a1f', '#7ef0a0'] };
 
 (function(game) {

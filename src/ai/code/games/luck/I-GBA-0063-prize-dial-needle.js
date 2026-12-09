@@ -7,6 +7,7 @@
 // 世界観: 縁日の景品ダイヤル抽選機。ぐるぐる回る針を、光る当たり数字の真上でタップして止め景品を当てる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 止めた瞬間の針とのズレ角
 // スタイル: 80s NEON
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

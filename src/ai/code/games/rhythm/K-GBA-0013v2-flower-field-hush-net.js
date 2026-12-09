@@ -7,6 +7,7 @@
 // 世界観: 真昼の菜の花畑で、昆虫学者の見習いが羽ばたきの止んだ無音の一拍だけ網を振り、花に羽を休めたチョウを収めていく
 // 残るもの: 正誤(CLEAR/GAME OVER) + 収めた匹数・PERFECT数・最大コンボ・スコア
 // スタイル: 70s MONO
+// @art-direction: foliage
 (function (game) {
   var STYLE = { bg: ['#000000', '#0c0c0c'], main: ['#ffffff', '#ffd200', '#3ee07a'], accent: ['#ff5a2a', '#8a8a8a'] };
   var W = game.canvas.width;

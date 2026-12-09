@@ -7,6 +7,7 @@
 // 世界観: 粉雪の舞う城下の路地。天秤棒に豆腐桶を担いだ豆腐売りが足音の拍ごとに一歩ずつ売り歩き、坂の上の酒蔵から転がってくる空き樽を両足で跳び越えて路地を抜ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・PERFECT/GOOD/MISS数・跳び越えた樽の数・最大コンボ
 // スタイル: 2000s BILLBOARD 3D
+// @art-direction: ice
 
 (function(game) {
   var STYLE = { bg: ['#1e2a44', '#8592b0'], main: ['#2c4a8a', '#a8743f', '#f2efe6'], accent: ['#ffc65a', '#d8402e'] };

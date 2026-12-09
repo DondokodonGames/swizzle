@@ -7,6 +7,7 @@
 // 世界観: 崩れかけた古い城壁を修復するちいさな石工ロボットが、落ちてくる石ブロックを回して欠けた隙間にぴったり合わせ、横一列を埋めていく
 // 残るもの: 正誤(CLEAR/GAME OVER) + 埋めた列数
 // スタイル: 90s 16bit
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

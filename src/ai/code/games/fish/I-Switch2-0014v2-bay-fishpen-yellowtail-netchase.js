@@ -7,6 +7,7 @@
 // 世界観: 朝の湾内に浮かぶ養殖いけすで、出荷用のブリを頼まれた養殖場の若手が、網を手に歩み板を走り回り、跳ね回って逃げるブリに追いついた瞬間にすくい上げる
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・すくった数・空振り数・かかった秒数
 // スタイル: 80s ISO
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;

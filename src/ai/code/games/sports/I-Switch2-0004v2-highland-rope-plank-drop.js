@@ -7,6 +7,7 @@
 // 世界観: 高原の林間アスレチックで、少女が木の枝から下がるロープを伝い降り、手を離して、二本の綱で吊られて揺れる板橋の上へ飛び降りていく
 // 残るもの: 正誤(CLEAR/GAME OVER) + 降り立った回数・ど真ん中PERFECT数・離した高さの得点・スコア
 // スタイル: HYPERCASUAL 3D
+// @art-direction: foliage
 
 (function(game) {
   var W = game.canvas.width;

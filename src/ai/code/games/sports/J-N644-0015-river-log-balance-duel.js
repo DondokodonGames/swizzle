@@ -7,6 +7,7 @@
 // 世界観: 川に浮かぶ一本の丸太。対岸の木こりが仕掛ける大きな揺さぶりの予告を見極め、傾いた側を踏ん張り続けて丸太の上に立ち続ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 耐えた秒数
 // スタイル: 70s VECTOR
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;

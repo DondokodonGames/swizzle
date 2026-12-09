@@ -7,6 +7,7 @@
 // 世界観: 荒野の遺跡に踏み込んだ二人組の探索隊が、広間に次々現れる守護獣の弱点属性を見極め、前衛と後衛を瞬時に入れ替えて迎え撃つ
 // 残るもの: 正誤(CLEAR/GAME OVER) + 撃退数
 // スタイル: 90s 16bit
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

@@ -7,6 +7,7 @@
 // 世界観: 夕方の駅のホーム。案内板の秒針が発車を刻む。左右の足を交互に踏み出して走者が電車まで駆け抜ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 到達した進行度%とコンボ最大値
 // スタイル: 80s ISO
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;   // 1080

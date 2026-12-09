@@ -7,6 +7,7 @@
 // 世界観: 屋外の射的場。左右に揺れ動く的を見切り、狙いを合わせて矢を放つ射手
 // 残るもの: 正誤(CLEAR/GAME OVER) + 命中数
 // スタイル: 80s ISO
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;

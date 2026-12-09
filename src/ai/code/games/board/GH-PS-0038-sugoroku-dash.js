@@ -7,6 +7,7 @@
 // 世界観: 10マスの道。回る数字を止めて進む。矢印マスに止まると前後にずれる。5手番でゴールを目指す
 // 残るもの: 正誤(CLEAR/GAME OVER) + 使った手番数
 // スタイル: 2000s ARCADE POP
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;   // 1080

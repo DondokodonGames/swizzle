@@ -7,6 +7,7 @@
 // 世界観: 下町の焼き菓子職人見習いが、計量台のベルをちょうど規定回数だけ鳴らして生地を過不足なく仕込み、窯入れ前に封を閉じる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 仕込んだ個数
 // スタイル: 2000s HANDHELD PASTEL
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;

@@ -7,6 +7,7 @@
 // 世界観: 地底湖の洞窟を昇るホタル。仲間を待つ地上の巣まで、垂れ下がる鍾乳石の群れをかわしながら上昇する
 // 残るもの: 正誤(CLEAR/GAME OVER) + 到達した高度%
 // スタイル: 8bit HANDHELD
+// @art-direction: stone
 (function(game) {
   var W = game.canvas.width;
   var H = game.canvas.height;

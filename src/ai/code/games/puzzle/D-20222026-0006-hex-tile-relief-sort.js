@@ -7,6 +7,7 @@
 // 世界観: 六角形コンテナ倉庫の搬入係が、届いたばかりのカーゴブロックを色別の搬出口へ手早く運び分ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 仕分け済み数
 // スタイル: 2000s ARCADE POP
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;
@@ -40,11 +41,21 @@
     game.draw.text(str, x, y, { size: sz, color: color, bold: true, align: align || 'center' });
   }
 
-  var HEX_FRAME = ['..##..', '.####.', '######', '######', '.####.', '..##..'];
+  var HEX_FRAME = ['...HHH...', '..HMMMH..', '.HMIIIMH.', 'HMIPPPIMH',
+    'HMIQLQIMS', '.SMIIIMS.', '..SMMMS..', '...SSS...'];
   var WORKER_FRAMES = [
-    ['.##.', '####', '.##.', '#.#.'],
-    ['.##.', '####', '.##.', '.#.#'],
+    ['...KKKK..','..KHHHHK.','.KHHHHHHK','..KKSSSK.','...SSPSK.',
+     '..KTTTK..','.KKTTTK..','KKTTTTTK.','..KTBK...','..KBBK...',
+     '..KB.KB..','.KKK.KKK.'],
+    ['...KKKK..','..KHHHHK.','.KHHHHHHK','..KKSSSK.','...SSPSK.',
+     '..KTTTK..','.KKTTTK..','KKTTTTTK.','..KTBK...','..KBBK...',
+     '...KBBK..','...KKKK..'],
   ];
+  var WORKER_PAL = { K: '#182039', H: '#ffd45f', S: '#edb997',
+    P: '#553c56', T: '#59b7cd', B: '#696782' };
+  function cargoPalette(color) {
+    return { H: '#f9fbf1', M: color, I: color, P: '#e5ede5', Q: '#8993a4', L: color, S: '#25354b' };
+  }
 
   var PEN = { x: W * 0.5, y: H * 0.42, w: W * 0.78, h: H * 0.32 };
   var BIN_Y = H * 0.76;
@@ -83,18 +94,32 @@
 
   function bg() {
     game.draw.gradient(0, H, [[0, C.bg1], [1, C.bg2]]);
-    var pulse = 0.04 + 0.04 * Math.sin(game.time.elapsed * 1.4);
-    game.draw.rect(0, 0, W, H, C.white, pulse * 0.4);
+    game.draw.rect(0, H * 0.22, W, H * 0.61, '#222c44', 0.36);
+    for (var i = 0; i < 11; i++) {
+      var y = H * 0.23 + i * 94;
+      game.draw.line(42, y, W - 42, y, '#fff0b1', 2);
+      game.draw.rect(27, y, 15, 59, C.ink, 0.8);
+      game.draw.rect(W - 42, y, 15, 59, C.ink, 0.8);
+    }
+    game.draw.rect(0, H * 0.85, W, H * 0.15, '#26354a', 0.64);
+    for (var stripe = 0; stripe < 25; stripe++) {
+      var x = stripe * 45;
+      game.draw.line(x, H * 0.85, x - 22, H * 0.864, '#ffe39b', 10);
+    }
     var bob = Math.sin(game.time.elapsed * 2.2) * 6;
-    game.draw.sprite(WORKER_FRAMES[Math.floor(game.time.elapsed * 3) % 2], { '#': C.ink }, W * 0.86, H * 0.9 + bob, 12, { anchor: 'center' });
+    game.draw.sprite(WORKER_FRAMES[Math.floor(game.time.elapsed * 3) % 2], WORKER_PAL, W * 0.86, H * 0.9 + bob, 10, { anchor: 'center' });
   }
 
   function drawBins() {
     for (var i = 0; i < BIN_X.length; i++) {
       var b = binAt(i);
-      game.draw.rect(b.x - BIN_W / 2, b.y - BIN_H / 2, BIN_W, BIN_H, C.white, 0.9);
-      game.draw.rect(b.x - BIN_W / 2, b.y - BIN_H / 2, BIN_W, 14, COLORS[i], 1);
-      game.draw.sprite(HEX_FRAME, { '#': COLORS[i] }, b.x, b.y + 20, 12, { anchor: 'center' });
+      var x = b.x - BIN_W / 2, y = b.y - BIN_H / 2;
+      game.draw.rect(x + 9, y + 12, BIN_W, BIN_H, '#11172c', 0.38);
+      game.draw.rect(x, y, BIN_W, BIN_H, '#394661');
+      game.draw.rect(x + 12, y + 20, BIN_W - 24, BIN_H - 37, '#17233a');
+      game.draw.rect(x, y, BIN_W, 14, COLORS[i], 1);
+      game.draw.rect(x + 14, y + BIN_H - 18, BIN_W - 28, 7, COLORS[i], 0.83);
+      game.draw.sprite(HEX_FRAME, cargoPalette(COLORS[i]), b.x, b.y + 8, 12, { anchor: 'center' });
     }
   }
 
@@ -103,9 +128,9 @@
       var bl = blocks[i];
       if (bl.sorted && bl.anim <= 0) continue;
       var alpha = bl.sorted ? Math.max(0, bl.anim) : 1;
-      var scale = i === dragIdx ? 15 : 13;
-      game.draw.sprite(HEX_FRAME, { '#': COLORS[bl.color] }, bl.x, bl.y, scale, { anchor: 'center', alpha: alpha });
-      game.draw.sprite(HEX_FRAME, { '#': C.white }, bl.x, bl.y, scale, { anchor: 'center', alpha: alpha * 0.0 });
+      var scale = i === dragIdx ? 10 : 8.7;
+      game.draw.circle(bl.x + 3, bl.y + 20, 36, '#1c2538', alpha * 0.32);
+      game.draw.sprite(HEX_FRAME, cargoPalette(COLORS[bl.color]), bl.x, bl.y, scale, { anchor: 'center', alpha: alpha });
     }
   }
 

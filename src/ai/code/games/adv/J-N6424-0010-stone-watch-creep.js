@@ -7,6 +7,7 @@
 // 世界観: 遺跡地下に居座る巨石番人の閉じた目玉レンズの隙をついて、夜間の探索者が終点の祭壇まで気配を殺して忍び寄る
 // 残るもの: 正誤(CLEAR/GAME OVER) + 到達距離
 // スタイル: PIXEL HD
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

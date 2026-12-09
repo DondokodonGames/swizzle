@@ -7,6 +7,7 @@
 // 世界観: 雨の日のバス停の屋根の下で、バスを待つ少年が屋根のふちを跳ねる雨粒を拍ごとに9本の雨樋へ落として鳴らし、だんだん速まる雨音の中でバスが来るまで曲を奏でる
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・鳴らせた音符の数・PERFECT/GOOD/MISS数・最大コンボ
 // スタイル: 80s NEON
+// @art-direction: water
 var STYLE = { bg: ['#05021a', '#160a3c'], main: ['#00f0ff', '#ff2bd6', '#ffe14a'], accent: ['#ffffff', '#ff7a1a'] };
 
 (function (game) {

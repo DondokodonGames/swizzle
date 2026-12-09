@@ -7,6 +7,7 @@
 // 世界観: 灯りを落とした道場の対峙。縦の構えを取った門下生が、師範の閃光の合図だけを頼りに先手を取る
 // 残るもの: 正誤(CLEAR/GAME OVER) + 成功回数
 // スタイル: 90s BIG SPRITE
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

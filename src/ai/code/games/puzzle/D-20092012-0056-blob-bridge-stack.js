@@ -7,6 +7,7 @@
 // 世界観: くっつく玉を扱う小さな工房。玉を積み上げて旗の高さまで届く塔を一発で築く職人の腕試し
 // 残るもの: 正誤(CLEAR/GAME OVER) + 崩れずに積めた個数
 // スタイル: TOON SHADE
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;

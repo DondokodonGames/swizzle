@@ -7,6 +7,7 @@
 // 世界観: 夜祭りの提灯守りが、灯芯の願い札に息を吹きかけて空へ舞い上げる。溜めすぎれば札が燃え尽きる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 成功させた回数
 // スタイル: 2000s HANDHELD PASTEL
+// @art-direction: light
 (function(game) {
   var W = game.canvas.width;
   var H = game.canvas.height;

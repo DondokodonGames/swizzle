@@ -7,6 +7,7 @@
 // 世界観: 雪山の滑走者が、一本道の斜面を滑り降りながら次々と迫る岩を左右へ体をずらしてかわし続ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 滑り切った時間
 // スタイル: MODE7 PSEUDO
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

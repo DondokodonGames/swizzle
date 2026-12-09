@@ -7,6 +7,7 @@
 // 世界観: プールサイドに並んで立つ飛び込みペア。息を溜めながら構え、相方の合図とぴったり重なる瞬間に手を離して同時に飛び込む
 // 残るもの: 正誤(CLEAR/GAME OVER) + 判定(PERFECT/GOOD/MISS)
 // スタイル: SKEUOMORPH
+// @art-direction: water
 
 (function(game) {
   var W = game.canvas.width;

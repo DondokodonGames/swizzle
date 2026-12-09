@@ -7,6 +7,7 @@
 // 世界観: 夜のリングで向かい合う二体の光る石像戦士。互いにコマをぶつけ合い、リングの外まで相手を弾き出した方が勝つ一騎打ち
 // 残るもの: 正誤(CLEAR/GAME OVER) + 命中回数
 // スタイル: 80s NEON
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

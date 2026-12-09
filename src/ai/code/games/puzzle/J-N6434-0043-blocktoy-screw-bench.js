@@ -7,6 +7,7 @@
 // 世界観: 積み木細工の工房で組立係のブロック職人が、土台・胴・頭の3段を下から順にねじ留めし、出荷ベルが鳴る前に歩くブロック人形を1体組み上げる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 締めたねじの本数と残り時間のスコア
 // スタイル: VOXEL BLOCK
+// @art-direction: stone
 var STYLE = { bg: ['#2d3b55', '#4f6d8f'], main: ['#e8b04a', '#c3813a', '#8a5426'], accent: ['#4fd18b', '#ff5a4f'] };
 
 (function(game) {

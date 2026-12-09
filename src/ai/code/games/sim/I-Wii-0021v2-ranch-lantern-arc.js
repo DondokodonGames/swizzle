@@ -7,6 +7,7 @@
 // 世界観: 夜の牧場で、羊飼いが丘の上に散った羊の群れに向けてランタンで一定の弧を描き続け、揃った振りの灯りを目印に羊を一頭ずつ囲いへ呼び寄せる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 呼び寄せた羊の数・PERFECT数・最大連続
 // スタイル: 90s 16bit
+// @art-direction: light
 
 (function (game) {
   var W = game.canvas.width;

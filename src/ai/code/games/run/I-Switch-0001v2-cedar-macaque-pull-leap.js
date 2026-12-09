@@ -7,6 +7,7 @@
 // 世界観: 梅雨の山あいの神社で、木登り名人の子猿が雨に濡れた御神木の大杉を、滑る濡れ枝を避けたり素早く蹴ったりしながら枝から枝へ跳び移り、梢で雨宿りする母猿のもとまで登る
 // 残るもの: 正誤(CLEAR/GAME OVER) + 到達した枝の段数・かかった秒数・得点
 // スタイル: 8bit HANDHELD
+// @art-direction: water
 
 (function(game) {
   var W = game.canvas.width;

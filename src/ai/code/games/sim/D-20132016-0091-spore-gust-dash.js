@@ -7,6 +7,7 @@
 // 世界観: 風に漂う小さな胞子の精。牧草地を漂いながら、時おり舞い降りる大きな鳥影に呑まれぬよう風を溜めて逃げ切る
 // 残るもの: 正誤(CLEAR/GAME OVER) + 回避できた回数
 // スタイル: TOON SHADE
+// @art-direction: foliage
 
 (function(game) {
   var W = game.canvas.width;

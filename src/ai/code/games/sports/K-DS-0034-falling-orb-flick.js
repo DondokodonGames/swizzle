@@ -7,6 +7,7 @@
 // 世界観: 独自デザインのブロック造形の番人が守る三本の落下口。落ちてくる玉が受け台に触れる寸前で弾き返し続ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 弾き返せた個数
 // スタイル: VOXEL BLOCK
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;

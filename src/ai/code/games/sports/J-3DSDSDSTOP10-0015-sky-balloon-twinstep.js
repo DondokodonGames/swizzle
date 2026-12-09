@@ -7,6 +7,7 @@
 // 世界観: 港の祭りの広場に置かれた巨大な空気風船の上で、見習い軽業師のサルが両足をぴたりとそろえて踏み込み、跳ねるたびに高く上がって櫓の上の鐘を鳴らしに行く
 // 残るもの: 正誤(CLEAR/GAME OVER) + 最高到達点(m)・両足ぴったり(PERFECT)数
 // スタイル: 2010s FLAT MOBILE
+// @art-direction: light
 
 (function (game) {
   var W = game.canvas.width;

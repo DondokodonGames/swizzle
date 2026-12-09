@@ -7,6 +7,7 @@
 // 世界観: 古びた道場の朝稽古。師範格の相手と向き合い、構えが崩れる一瞬の隙だけを狙って拳を放つ修行
 // 残るもの: 正誤(CLEAR/GAME OVER) + 決めた隙の数
 // スタイル: 8bit HANDHELD
+// @art-direction: fabric
 
 (function(game) {
   var W = game.canvas.width;

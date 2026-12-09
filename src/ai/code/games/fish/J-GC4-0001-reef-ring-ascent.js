@@ -7,6 +7,7 @@
 // 世界観: 珊瑚礁の村の素潜り見習いが、海底の祠から水面の舟まで一息で浮上する成人の試し。漁師たちが沈めた目印の輪を下からくぐり、漂うクラゲを避けて息が続くうちに舟へ上がる
 // 残るもの: 正誤(CLEAR/GAME OVER) + くぐった輪の数・浮上タイム
 // スタイル: 8bit HOME
+// @art-direction: water
 
 (function(game) {
   var W = game.canvas.width;

@@ -7,6 +7,7 @@
 // 世界観: 白いドットだけの盤面。行と列の数字だけを頼りに、正しいマスを塗って絵を浮かび上がらせる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 間違えた回数
 // スタイル: 70s VECTOR
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;   // 1080

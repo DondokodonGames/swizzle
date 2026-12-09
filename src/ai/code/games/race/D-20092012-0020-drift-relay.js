@@ -7,6 +7,7 @@
 // 世界観: 夜の高架配送路。荷物ドローン便のパイロットが、連続するカーブで機体の傾きを保ちながら終点まで走り抜ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 抜けたカーブ数
 // スタイル: MODE7 PSEUDO
+// @art-direction: light
 (function(game) {
   var W = game.canvas.width;
   var H = game.canvas.height;

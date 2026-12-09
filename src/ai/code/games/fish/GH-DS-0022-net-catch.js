@@ -7,6 +7,7 @@
 // 世界観: 裏庭の木が3本並ぶ。揺らすと虫が落ちてくる。着地して一瞬止まった隙だけ網で捕まえられる。逃すと飛んでいく
 // 残るもの: 捕まえた数(SCORE) + 木の本数
 // スタイル: 8bit HOME
+// @art-direction: foliage
 
 (function(game) {
   var W = game.canvas.width;   // 1080

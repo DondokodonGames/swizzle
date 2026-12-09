@@ -7,6 +7,7 @@
 // 世界観: 自動巡航するレースカーの操縦士が、迫るカーブでハンドルを正しい方向へ払い続け、道中のブーストを拾いながら対抗車との順位を競う
 // 残るもの: 正誤(CLEAR/GAME OVER) + 曲がり切った数
 // スタイル: HYPERCASUAL 3D
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;

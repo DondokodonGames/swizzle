@@ -7,6 +7,7 @@
 // 世界観: 地下の乗換通路。閉まりかけの自動ゲートへ、駆け込み客の分身キャラを指で誘導して滑り込ませ続ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 通り抜けた回数
 // スタイル: 2010s FLAT MOBILE
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

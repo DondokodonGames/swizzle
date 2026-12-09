@@ -7,6 +7,7 @@
 // 世界観: 白い部屋に並ぶ塊。ほとんどは完全に静止しているが、1つだけかすかに息づいている。3回外すと部屋に閉じ込められる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 外した回数 + 見つけた秒数
 // スタイル: HYPERCASUAL 3D
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;   // 1080

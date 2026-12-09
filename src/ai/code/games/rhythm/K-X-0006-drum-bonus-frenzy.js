@@ -7,6 +7,7 @@
 // 世界観: 提灯が連なる祭りの太鼓台。時おり提灯列が輝くボーナス区間に入り、音符が密になる中を打ち抜くほど倍率が伸びていく
 // 残るもの: スコア(SCORE)。最高連続的中数と的中数
 // スタイル: MODERN AD-GAME
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

@@ -7,6 +7,7 @@
 // 世界観: 提灯明かりの見世物小屋。壁に映る相方の影絵が体の部位を順に光らせて踊り、それを見た者が同じ順で自分の影を真似る芸
 // 残るもの: 正誤(CLEAR/GAME OVER) + クリアしたラウンド数
 // スタイル: 1BIT INK
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

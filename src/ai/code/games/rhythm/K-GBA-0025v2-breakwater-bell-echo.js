@@ -7,6 +7,7 @@
 // 世界観: 夜明け前の漁村の防波堤で、若い漁師が沖の船の打つ鐘の並びを覚え、浜の鐘で同じ並びを打ち返して帰り船に港の口を知らせる
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・PERFECT/GOOD/MISS数・きれいに返せたラウンド数・最大連続
 // スタイル: 70s MONO
+// @art-direction: water
 
 (function(game) {
   var STYLE = { bg: ['#000000', '#0c0c0c'], main: ['#ffffff', '#b4b4b4', '#5c5c5c'], accent: ['#3cd2ff', '#ffaa2a'] };

@@ -7,6 +7,7 @@
 // 世界観: 雲の上に浮かぶ果樹園島どうしを結ぶ古いレールを、収穫番の見習いがトロッコで駆け抜け、枝の上と下に実った果実を両手で摘み分けて日暮れまでに籠を満たす
 // 残るもの: 正誤(CLEAR/GAME OVER) + 摘んだ実の数(上/下)・越えた切れ目数
 // スタイル: HD POST 3D
+// @art-direction: foliage
 
 (function(game) {
   var W = game.canvas.width;

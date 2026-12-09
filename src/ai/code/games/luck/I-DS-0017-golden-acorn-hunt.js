@@ -7,6 +7,7 @@
 // 世界観: 縁日のモグラ叩き屋台。店番のタヌキが見守る中、客は金の帽子のモグラだけを見抜いて当てる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 当てられた回数
 // スタイル: 2000s HANDHELD PASTEL
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;

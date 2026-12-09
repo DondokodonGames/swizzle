@@ -7,6 +7,7 @@
 // 世界観: 商店街の坂道を自転車で駆け下りる配達員が、飛び出す障害物の指示矢印どおりに素早く払ってかわし続け、坂の下まで駆け抜ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + かわした数
 // スタイル: NEO-RETRO
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;

@@ -7,6 +7,7 @@
 // 世界観: 深海を進む小さな潜水艇。丸窓びっしりに藻が付いて外が見えない。乗員がガラスをこすって、窓の奥で光る深海魚を見つけようとする
 // 残るもの: 正誤(CLEAR/GAME OVER・TIME UP) + 窓の清掃到達度%
 // スタイル: TOON SHADE
+// @art-direction: water
 
 (function(game) {
   var W = game.canvas.width;

@@ -7,6 +7,7 @@
 // 世界観: 夜空の関所を守る門番ロボットが、迫りくる彗星の隊列に同色の光弾を撃ち込み、3つ揃えて消し去る
 // 残るもの: 正誤(CLEAR/GAME OVER) + 撃破数と最大コンボ
 // スタイル: 80s NEON
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

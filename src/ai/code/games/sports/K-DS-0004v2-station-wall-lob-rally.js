@@ -7,6 +7,7 @@
 // 世界観: 使われなくなった駅舎の外壁で、夕方の少年が軟らかい球を壁に当て、拍に乗って戻ってくる弧を読みながらホームの床で一人打ち返し続ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 打ち返した数・PERFECT数・最大コンボ・スコア
 // スタイル: HD POST 3D
+// @art-direction: metal
 (function (game) {
   var STYLE = { bg: ['#2e2a28', '#6a5a4c', '#b49a7a'], main: ['#8a7a68', '#c4b296', '#4e443c'], accent: ['#ecc88e', '#c85a40'] };
   var W = game.canvas.width;

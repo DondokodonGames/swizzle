@@ -7,6 +7,7 @@
 // 世界観: 夏の湖畔の葦笛工房で、見習いの笛職人が、師匠が梁に吊るしたお手本笛の段と同じ長さに、刈りたての葦の管を砥石でこすって削りそろえ、音階のそろった一本の葦笛に仕上げる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 仕上げた管の数・PERFECT数・精度%のスコア
 // スタイル: SKEUOMORPH
+// @art-direction: water
 
 (function(game) {
   var W = game.canvas.width;

@@ -7,6 +7,7 @@
 // 世界観: 雲の上に浮かぶ石工の作業場。風で揺れるブロックを狙い澄まして落とし、天まで届く塔を積む職人
 // 残るもの: 正誤(CLEAR/GAME OVER) + 積んだ段数
 // スタイル: 90s BIG SPRITE
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

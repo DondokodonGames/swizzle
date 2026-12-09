@@ -7,6 +7,7 @@
 // 世界観: 封鎖された整備回廊を単身で突き進む工作員が、群がる警備ドローンを連打で押し返し出口まで突破する
 // 残るもの: 正誤(CLEAR/GAME OVER) + 叩いた回数
 // スタイル: VOXEL BLOCK
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

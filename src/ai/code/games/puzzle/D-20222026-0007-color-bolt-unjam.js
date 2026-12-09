@@ -7,6 +7,7 @@
 // 世界観: 配管整備士が、詰まった配管のボルト列を渡された順番どおりに回して緩め、圧力が限界を超える前に引き抜く
 // 残るもの: 正誤(CLEAR/GAME OVER) + 抜いたボルト数
 // スタイル: SKEUOMORPH
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

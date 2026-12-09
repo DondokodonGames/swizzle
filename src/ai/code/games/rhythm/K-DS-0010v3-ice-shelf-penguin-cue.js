@@ -7,6 +7,7 @@
 // 世界観: 南極の氷棚の縁に並ぶペンギンの群れ。仲間が拍を刻むように鳴き交わす中、見張り役の食い込む合図の声だけを聞き分けて、群れの一羽が真っ先に海へ飛び込む
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・一番乗りの回数・最速の反応秒・PERFECT/GOOD/MISS数
 // スタイル: NEO-RETRO
+// @art-direction: ice
 
 (function(game) {
   var STYLE = { bg: ['#10142c', '#1e2c5c'], main: ['#a9d8ea', '#eef6ff', '#5a74a8'], accent: ['#ff7b2e', '#264a8c'] };

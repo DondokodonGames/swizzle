@@ -7,6 +7,7 @@
 // 世界観: 雲霧林の郵便配達を務める見習いテナガザルが、谷底が霧に沈んだ渓谷の蔓を飛び移り、対岸の樹上村へ朝の手紙を届ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 渡った蔓の数とPERFECT数
 // スタイル: 90s 16bit
+// @art-direction: foliage
 
 (function(game) {
   var W = game.canvas.width;

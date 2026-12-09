@@ -7,6 +7,7 @@
 // 世界観: 縁側でじゃれ合う子ギツネ。フェイントを混ぜながら伸ばしてくる前脚に、こちらも本気の瞬間だけ手を合わせる遊び
 // 残るもの: 正誤(CLEAR/GAME OVER) + 合わせられた回数
 // スタイル: 2000s HANDHELD PASTEL
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;

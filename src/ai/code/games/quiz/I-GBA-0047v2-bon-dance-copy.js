@@ -7,6 +7,7 @@
 // 世界観: 盆踊りの櫓の下で、踊りを習う子どもが櫓の上の先生の手振りの順番を覚え、足もとの踊りの輪に吊られた提灯を同じ順にたたいて振りを真似していく
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア(真似できた手数と到達した回)
 // スタイル: MODERN AD-GAME
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;

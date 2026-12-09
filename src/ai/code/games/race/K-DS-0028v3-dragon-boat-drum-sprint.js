@@ -7,6 +7,7 @@
 // 世界観: 初夏の川の競漕大会で、竜頭の舟の漕ぎ手が舳先の太鼓打ちの号令に合わせて櫂を連打で入れ、隣の組の竜舟と並んでゴールを競う
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・PERFECT/GOOD/MISS数・決まったひとかきの数・最大コンボ・ゴール時の差
 // スタイル: 90s BIG SPRITE
+// @art-direction: water
 var STYLE = { bg: ['#5ab0ee', '#e6f6ff'], main: ['#2a6fd0', '#f0c020', '#d83838'], accent: ['#30b060', '#ffffff'] };
 
 (function(game) {

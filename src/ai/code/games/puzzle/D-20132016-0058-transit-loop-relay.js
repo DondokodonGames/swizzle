@@ -7,6 +7,7 @@
 // 世界観: 地下鉄運行管制の見習いが、増設されたばかりの新駅群を制限時間内に一本の路線図として結び、混雑が限界を超える前にさばく
 // 残るもの: 正誤(CLEAR/GAME OVER) + つないだ駅数
 // スタイル: 2010s FLAT MOBILE
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;

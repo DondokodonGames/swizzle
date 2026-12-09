@@ -7,6 +7,7 @@
 // 世界観: 明かり一つを頼りに坑道を進む地底探査士が、崩落までの猶予時間内に分岐だらけの坑道を一本のロープで結び、出口の光を目指す
 // 残るもの: 正誤(CLEAR/GAME OVER) + たどり着いた坑道の進捗
 // スタイル: 1BIT INK
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

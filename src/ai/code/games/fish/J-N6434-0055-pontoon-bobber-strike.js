@@ -7,6 +7,7 @@
 // 世界観: 夕暮れの浮き桟橋で、渡し舟の番をする少年が晩のおかずを釣る。魚影の寄り方と浮きの沈み方を読み、つつきに惑わされず本当の食いつきだけに合わせる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 釣った数・PERFECT数
 // スタイル: MODERN AD-GAME
+// @art-direction: water
 
 (function(game) {
   var W = game.canvas.width;

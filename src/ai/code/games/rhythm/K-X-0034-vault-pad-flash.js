@@ -7,6 +7,7 @@
 // 世界観: 遺跡最奥の扉番。床に並ぶ圧力パッドが一枚ずつ明滅する謎の錠。光った瞬間だけを狙って踏み抜き、封を解く
 // 残るもの: 正誤(CLEAR/GAME OVER) + 解錠できたパッド数
 // スタイル: 8bit PC MONITOR
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;

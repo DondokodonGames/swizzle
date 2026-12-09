@@ -7,6 +7,7 @@
 // 世界観: 深夜の渓谷、送電線点検ドローンがたわむ高圧線を伝って対岸の鉄塔まで進む。線を外れれば感電し墜落する
 // 残るもの: 正誤(CLEAR/GAME OVER) + 到達した進行度%
 // スタイル: 1BIT INK
+// @art-direction: metal
 (function(game) {
   var W = game.canvas.width;
   var H = game.canvas.height;

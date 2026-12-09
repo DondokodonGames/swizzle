@@ -7,6 +7,7 @@
 // 世界観: 波止場の荷捌き場。荷役係が次々落ちてくる木箱を指先で誘導し、崩さずに高い塔へ積み上げていく
 // 残るもの: 正誤(CLEAR/GAME OVER) + 積み上げた個数
 // スタイル: 90s 16bit
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;

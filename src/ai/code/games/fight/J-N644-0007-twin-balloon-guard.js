@@ -7,6 +7,7 @@
 // 世界観: 見世物小屋の射的名人が、片目で的の風船を狙い撃ちしながら、もう片方の注意で自分の風船へ迫る針を叩き落とし続ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 割った的の数
 // スタイル: NEO-RETRO
+// @art-direction: water
 
 (function(game) {
   var W = game.canvas.width;

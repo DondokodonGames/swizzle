@@ -7,6 +7,7 @@
 // 世界観: 岩場の潮だまりに座る見習い釣り人が、波間を漂いながら流れていく光る貝殻を、引いて放つ釣り針だけで狙い澄まして釣り上げる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 釣り上げた個数
 // スタイル: 90s HANDHELD COLOR
+// @art-direction: water
 
 (function(game) {
   var W = game.canvas.width;

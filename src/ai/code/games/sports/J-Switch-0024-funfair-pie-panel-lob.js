@@ -7,6 +7,7 @@
 // 世界観: 夏の夜に巡回してくる移動遊園地の的当て小屋で、パイ焼き屋台の見習いが焼き損じのクリームパイを使い、レールを滑る笑い顔の木の的板へ山なりに投げ当てて、景品の大きな焼き型を狙う
 // 残るもの: 正誤(CLEAR/GAME OVER) + 命中数・使ったパイ数・遠い的への命中数
 // スタイル: MODERN AD-GAME
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;

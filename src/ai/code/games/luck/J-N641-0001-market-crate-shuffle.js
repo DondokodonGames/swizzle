@@ -7,6 +7,7 @@
 // 世界観: 旅の露店商が並べた4つの木箱の1つに宝石を見せてから素早く入れ替え、客が最後にどの箱に入っているかを見抜けるか試す
 // 残るもの: 正誤(CLEAR/GAME OVER) + 正解までの入れ替え回数
 // スタイル: SKEUOMORPH
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;

@@ -7,6 +7,7 @@
 // 世界観: 縁日の屋台に立つ参加者が、降ってくる縁起物のコインだけを熊手でかき集め、混じる石ころを避ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + かき集めたコイン数
 // スタイル: NEO-RETRO
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

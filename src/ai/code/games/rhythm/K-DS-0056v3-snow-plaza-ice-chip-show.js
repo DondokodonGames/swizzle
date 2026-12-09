@@ -7,6 +7,7 @@
 // 世界観: 雪まつりの夜の雪像広場の特設舞台で、氷彫刻家が助手の放り上げる氷片を拍ごとにのみで削って星や雪の結晶に変えて見せ、拍に乗るほど客席の歓声と手が高く上がっていく
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア(倍率込み)・最大倍率・PERFECT/GOOD/MISS数・仕上げた氷細工の数・引き継ぎBONUS数
 // スタイル: 70s VECTOR
+// @art-direction: ice
 var STYLE = { bg: ['#000208', '#061026'], main: ['#7ff6ff', '#ffffff', '#b7a6ff'], accent: ['#ff5ab4', '#ffe066'] };
 
 (function(game) {

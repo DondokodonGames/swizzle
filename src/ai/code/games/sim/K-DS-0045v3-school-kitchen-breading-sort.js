@@ -7,6 +7,7 @@
 // 世界観: 学校の調理実習室で、エプロン姿の班長が、拍ごとに台へ届く具材を粉・卵・パン粉の鉢へ衣の順に振り分け、班のみんなの揚げ物の下ごしらえを拍に乗って回していく
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・振り分けた数・PERFECT/GOOD/MISS数・最大連続
 // スタイル: 1BIT INK
+// @art-direction: wood
 
 (function(game) {
   var STYLE = { bg: ['#f4f1ea', '#e9e5dc'], main: ['#141414', '#f4f1ea', '#6a6a6a'], accent: ['#000000', '#ffffff'] };

@@ -7,6 +7,7 @@
 // 世界観: 雪の降る夜の街はずれの交差点で、蛍光の上着を着た交通整理の係員が、雪道の奥から次々に近づく車の合図を読み取り、拍に乗って手を払って曲がる・進む・徐行の向きを示して車を通していく
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・通した台数・PERFECT/GOOD/MISS数・最大コンボ
 // スタイル: MODE7 PSEUDO
+// @art-direction: ice
 var STYLE = { bg: ['#1a2440', '#3a4a70'], main: ['#c8d4e8', '#3a3f50', '#e8a030'], accent: ['#ff6a5a', '#f0f0f0'] };
 
 (function(game) {

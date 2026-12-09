@@ -7,6 +7,7 @@
 // 世界観: 夕暮れの干潟で、網元の孫娘が嵐で埋もれた硝子の浮き玉を探す。自分が一掘りすると潮が一列攻めてくる交互の勝負で、穴に出る歩数だけを頼りに沈む前に掘り当てる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 掘り当てた浮き玉の数と掘った回数
 // スタイル: HD POST 3D
+// @art-direction: light
 
 (function (game) {
   var W = game.canvas.width;

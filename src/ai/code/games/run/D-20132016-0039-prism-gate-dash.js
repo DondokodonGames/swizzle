@@ -7,6 +7,7 @@
 // 世界観: 地底のプリズム坑道。色が移ろう光球を操り、同じ色の輪だけが開く関門を抜けて奥の間を目指す潜行者
 // 残るもの: 正誤(CLEAR/GAME OVER) + 通過したゲート数
 // スタイル: PIXEL HD
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

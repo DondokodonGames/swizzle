@@ -7,6 +7,7 @@
 // 世界観: 入り江の浜に建つ網小屋の屋根の上で、漁師の娘が沖の船団が一瞬だけ灯した漁火の順を覚え、拍に乗って同じ順に光の糸で結び、魚群の形を浜の衆へ描いて知らせる
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・結んだ糸の本数・PERFECT/GOOD/MISS数・最大連続
 // スタイル: PIXEL HD
+// @art-direction: water
 var STYLE = { bg: ['#070a22', '#1c2456', '#3a4a8a'], main: ['#ffd27a', '#7fb8ff', '#f4f0d8'], accent: ['#ff5a6e', '#7dffb2'] };
 
 (function (game) {

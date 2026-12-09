@@ -7,6 +7,7 @@
 // 世界観: 3つの窓が縦に回り続ける。狙う絵は上に常に示される。順番に、絵が来た瞬間だけ止められる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 当たった数
 // スタイル: TOON SHADE
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;   // 1080

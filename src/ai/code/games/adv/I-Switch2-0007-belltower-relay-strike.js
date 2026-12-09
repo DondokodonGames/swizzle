@@ -7,6 +7,7 @@
 // 世界観: 山寺の古い鐘楼。左右に構える二人の鐘突き番が、綱を交互に引いて大鐘を絶やさず鳴らし続ける奉納行
 // 残るもの: 正誤(CLEAR/GAME OVER) + 鳴らせた打数
 // スタイル: SKEUOMORPH
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

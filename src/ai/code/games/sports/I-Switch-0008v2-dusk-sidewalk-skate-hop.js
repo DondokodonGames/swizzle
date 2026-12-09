@@ -7,6 +7,7 @@
 // 世界観: ネオンの灯り始めた夕暮れの都会の歩道で、スケートボードの少年が縁石の段差と植え込みを跳び越え、手すりを滑りながら、閉店前のスケートショップまで一気に滑り抜ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・PERFECT跳び数・グラインド数・転んだ回数
 // スタイル: 80s NEON
+// @art-direction: ice
 
 (function(game) {
   var W = game.canvas.width;

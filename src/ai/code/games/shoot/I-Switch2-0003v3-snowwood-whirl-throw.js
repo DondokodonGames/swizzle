@@ -7,6 +7,7 @@
 // 世界観: 冬の雑木林で、雪合戦の少年が雪壁の陰で雪玉を丸め、仲間の笛で振り向きざまに、木陰からそりで押し出される雪だるまの的へ雪玉を当てていく
 // 残るもの: 正誤(CLEAR/GAME OVER) + 当てた数・頭に当てたPERFECT数・雪うさぎ・外した数・スコア
 // スタイル: 2000s BILLBOARD 3D
+// @art-direction: ice
 
 (function(game) {
   var W = game.canvas.width;

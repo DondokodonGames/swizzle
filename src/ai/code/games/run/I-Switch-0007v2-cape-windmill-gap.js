@@ -7,6 +7,7 @@
 // 世界観: 白い風車の並ぶ岬の上を初めて渡る若い渡り鳥が、ゆっくり回る羽根と速く回る羽根の隙間の高さを見極めてくぐり抜け、群れの待つ沖の空へ向かう
 // 残るもの: 正誤(CLEAR/GAME OVER) + くぐった基数・真ん中を抜けた数(PERFECT)・当たった数のスコア
 // スタイル: HYPERCASUAL 3D
+// @art-direction: metal
 
 (function (game) {
   var W = game.canvas.width, H = game.canvas.height;

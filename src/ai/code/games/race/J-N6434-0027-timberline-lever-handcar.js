@@ -7,6 +7,7 @@
 // 世界観: 製材所の森林鉄道で働くビーバーの見習いが、材木市の開く鐘までに、レバー式トロッコを丘越しに漕いで麓の駅へ材木を届ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 到着タイム・きれいに押せた回数・空回り回数
 // スタイル: SKEUOMORPH
+// @art-direction: water
 
 (function(game) {
   var W = game.canvas.width;

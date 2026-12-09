@@ -7,6 +7,7 @@
 // 世界観: 正月の河川敷で、鉢巻きの凧揚げ名人が、風に流されて伸びきった長い凧糸を糸巻きの連打で巻き取り、3枚の凧を順に手元へ引き寄せる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 巻き取った糸の長さ・連打数・FEVER中の打数・スコア
 // スタイル: 2000s BILLBOARD 3D
+// @art-direction: water
 
 (function (game) {
   var STYLE = { bg: ['#6ab4f0', '#a8d8f8', '#e8f4fc'], main: ['#e83a3a', '#2a4a9a', '#f8f0e0'], accent: ['#ffd23a', '#5aa84a'] };

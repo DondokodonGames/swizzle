@@ -7,6 +7,7 @@
 // 世界観: 冬の山あいの炭焼き小屋の前、窯の火が赤く透ける雪の庭で、綿入れ半纏の炭焼き職人が跳ね板で放り上げた薪を、薪割り槌で宙のてっぺんを狙って割り、窯にくべる薪束を作る(道具仕事のみ)
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・割った本数・PERFECT/GOOD/MISS数・最大連続
 // スタイル: HD POST 3D
+// @art-direction: wood
 var STYLE = { bg: ['#2e2b29', '#5e5248'], main: ['#8a7a68', '#b0a594', '#4a3e34'], accent: ['#e0955a', '#d9d2c4'] };
 
 (function(game) {

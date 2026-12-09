@@ -7,6 +7,7 @@
 // 世界観: 部品検品ラインの整備ロボットが、流れてくる素材を規定の断裁マークで一つずつ正確に断つ
 // 残るもの: 正誤(CLEAR/GAME OVER) + 断裁できた個数
 // スタイル: SKEUOMORPH
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;

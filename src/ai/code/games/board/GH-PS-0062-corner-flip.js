@@ -7,6 +7,7 @@
 // 世界観: オセロの一局面。角を取れる手は1つだけ。見つけて置く
 // 残るもの: 正誤(CLEAR/GAME OVER)
 // スタイル: 2000s HANDHELD PASTEL
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;   // 1080

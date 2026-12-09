@@ -7,6 +7,7 @@
 // 世界観: 夜のネオンコート。1人の打者が壁打ちの光球を延々と打ち返し続けるラリーの記録に挑む
 // 残るもの: 正誤(CLEAR/GAME OVER) + 連続で打ち返せた回数
 // スタイル: 2000s ARCADE POP
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

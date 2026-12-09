@@ -7,6 +7,7 @@
 // 世界観: 墓所に挑む聖印の剣士が、一度きりの決着で番人の残り体力にぴったり届く回数だけ剣を振るい、過たず封印を刻む
 // 残るもの: 正誤(CLEAR/GAME OVER) + 刻んだ回数 / 目標回数
 // スタイル: 1BIT INK
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;

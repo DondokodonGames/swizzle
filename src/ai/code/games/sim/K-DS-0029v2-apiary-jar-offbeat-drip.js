@@ -7,6 +7,7 @@
 // 世界観: 養蜂場の蜜詰め小屋で、養蜂家が回転台に乗って流れてくる瓶へ、ノズルの真下を通る裏拍ごとに蜜をひと垂らしずつ落として詰めていく
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・詰めた瓶の数・PERFECT/GOOD/MISS数・最大コンボ
 // スタイル: 2010s FLAT MOBILE
+// @art-direction: water
 var STYLE = { bg: ['#fff4dc', '#ffeccb'], main: ['#ffb400', '#3b4a6b', '#ffffff'], accent: ['#ff5a5f', '#2ec4b6'] };
 
 (function(game) {

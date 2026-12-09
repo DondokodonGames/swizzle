@@ -7,6 +7,7 @@
 // 世界観: 冬の凍った川で、赤い頭巾の少女が背負った薪を対岸の小屋へ届けるため、浮き沈みする氷板が浮き戻る拍の一点を狙って一枚ずつ踏み渡る
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・渡った板の数・吹雪の中で踏めた数・PERFECT/GOOD/MISS数・最大連続
 // スタイル: 8bit HOME
+// @art-direction: ice
 var STYLE = { bg: ['#0c1a4a', '#1a3a8a'], main: ['#e8f0ff', '#7ab8ff', '#000000'], accent: ['#d83030', '#f8b800'] };
 
 (function(game) {

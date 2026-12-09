@@ -7,6 +7,7 @@
 // 世界観: 下町の飴細工工房。修行中の職人が、師匠の示す長さの札どおりに飴生地を両手で伸ばして仕上げる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 成功させた本数
 // スタイル: 2000s HANDHELD PASTEL
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;

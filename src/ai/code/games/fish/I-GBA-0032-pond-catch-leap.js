@@ -7,6 +7,7 @@
 // 世界観: 森の奥の池。丸々とした魚が、水面に降り注ぐ木の実を着水前に次々と飲み込んで腹を満たす
 // 残るもの: 正誤(CLEAR/GAME OVER) + 飲み込めた個数
 // スタイル: TOON SHADE
+// @art-direction: water
 
 (function(game) {
   var W = game.canvas.width;

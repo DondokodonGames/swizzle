@@ -7,6 +7,7 @@
 // 世界観: 関所跡の資料館の収蔵室で、学芸員見習いが掛け台に伏せて吊るされた通行木札を1枚ずつひねって返し、同じ焼印の札を対にして展示ケースへ納めていく
 // 残るもの: 正誤(CLEAR/GAME OVER) + 揃えた対の数・空振り(不一致)回数・スコア
 // スタイル: SKEUOMORPH
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;

@@ -7,6 +7,7 @@
 // 世界観: 雪山の斜面を一気に滑り降りる木製ソリ乗り。正面から迫る雪玉状の岩塊を、ハンドルを切ってかわす
 // 残るもの: 正誤(CLEAR/GAME OVER) + かわした個数
 // スタイル: VOXEL BLOCK
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

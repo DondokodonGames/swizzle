@@ -7,6 +7,7 @@
 // 世界観: 屋上の即席コートで、独りきりのフリースタイル挑戦者がボールを指で弾いてリングへ沈め続ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 沈めた本数
 // スタイル: HYPERCASUAL 3D
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

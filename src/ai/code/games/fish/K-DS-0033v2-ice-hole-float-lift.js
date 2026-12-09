@@ -7,6 +7,7 @@
 // 世界観: 凍った湖の穴釣りで、防寒着の釣り人が氷の穴に浮かぶ浮きを見つめ、跳ねる拍で揺れる浮きが当たりの線を越える一瞬にぎりぎりまで引きつけて竿を上げる
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・釣った尾数・PERFECT/GOOD/MISS数・いちばん惜しかった差(cm)
 // スタイル: 8bit PC MONITOR
+// @art-direction: ice
 var STYLE = { bg: ['#000000', '#2040c0'], main: ['#40d0e0', '#f0f0f0', '#30c050'], accent: ['#f0e040', '#d03030'] };
 
 (function(game) {

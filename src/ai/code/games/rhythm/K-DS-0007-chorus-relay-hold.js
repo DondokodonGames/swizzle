@@ -7,6 +7,7 @@
 // 世界観: 輪になって一節ずつ歌をつなぐ合唱の輪。自分の番が来たら、示された長さぴったりに声を伸ばして次へつなぐ
 // 残るもの: 正誤(CLEAR/GAME OVER) + 長さを合わせられた回数
 // スタイル: 2000s HANDHELD PASTEL
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

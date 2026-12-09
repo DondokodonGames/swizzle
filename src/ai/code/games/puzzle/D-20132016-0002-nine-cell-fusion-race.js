@@ -7,6 +7,7 @@
 // 世界観: 小さな研究ラボの結晶合成実験。限られた操作回数の中で同じ数の結晶をぶつけ合わせ、目標の数まで一気に育てる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 到達した最大数
 // スタイル: 2010s FLAT MOBILE
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

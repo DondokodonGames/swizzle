@@ -7,6 +7,7 @@
 // 世界観: 深夜の郵便区分局。ベルトに乗った荷物のランプが行き先の色を示す。上下左右4つのゲートへ、色を見誤らず払い続ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 仕分けた件数
 // スタイル: 2000s HANDHELD PASTEL
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;   // 1080

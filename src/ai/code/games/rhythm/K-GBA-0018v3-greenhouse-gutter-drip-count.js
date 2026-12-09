@@ -7,6 +7,7 @@
 // 世界観: 雨の降る植物園の温室。植物学者が三本の雨樋から重なって落ちるしずくのうち、札を下げた一本の雨樋のしずくだけを数え、拍に合わせて観察手帳に数を記す
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・数え当てた回数・PERFECT/GOOD/MISS数
 // スタイル: 8bit PC MONITOR
+// @art-direction: water
 
 (function(game) {
   var STYLE = { bg: ['#000000', '#0000aa'], main: ['#00aaaa', '#55ff55', '#ffffff'], accent: ['#ffff55', '#ff5555'] };

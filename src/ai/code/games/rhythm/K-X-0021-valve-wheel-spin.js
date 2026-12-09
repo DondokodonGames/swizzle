@@ -7,6 +7,7 @@
 // 世界観: 水路の奥にある巨大な手動水門。仕組み師が弁の縁を指でなぞって回し続け、時間内に水路を開ききる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 回した周回数とSCORE
 // スタイル: 90s 16bit
+// @art-direction: water
 
 (function(game) {
   var W = game.canvas.width;

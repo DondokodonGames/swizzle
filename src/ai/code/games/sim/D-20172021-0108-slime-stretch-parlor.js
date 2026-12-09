@@ -7,6 +7,7 @@
 // 世界観: 感触遊びの屋台に置かれたぷにぷにスライムを、目標の伸び具合になる瞬間を狙ってぴったり離す遊戯
 // 残るもの: 正誤(CLEAR/GAME OVER) + ぴったり離せた回数
 // スタイル: NEO-RETRO
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;

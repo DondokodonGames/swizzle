@@ -7,6 +7,7 @@
 // 世界観: 水晶坑で蛍石を運ぶモグラの鉱夫が、揺れる吊りレールの傾きに合わせて体を振り、閉坑の合図より先にトロッコを出口門まで走らせる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 到達距離・決めた体重移動の数・残り秒
 // スタイル: 80s NEON
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

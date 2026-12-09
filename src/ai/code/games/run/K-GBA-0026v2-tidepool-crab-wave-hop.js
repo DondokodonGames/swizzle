@@ -7,6 +7,7 @@
 // 世界観: 潮の満ちてくる磯の岩場で、小さなカニが沖からの高波と浜からの引き波を跳んだり伏せたりしてかわしながら、岩陰の巣穴まで横歩きで帰る
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・PERFECT/GOOD数・かぶった回数・最大連続・無傷で抜けた区間数
 // スタイル: 2010s FLAT MOBILE
+// @art-direction: water
 
 (function(game) {
   var STYLE = { bg: ['#bfe6f2', '#2fa3b8'], main: ['#5b5f73', '#f2603c', '#ffffff'], accent: ['#ffc531', '#8c6cf2'] };

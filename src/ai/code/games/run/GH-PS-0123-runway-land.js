@@ -7,6 +7,7 @@
 // 世界観: 夕暮れの滑走路。高度計と速度計、2本のゲージが揺れる。両方が帯の中に収まった時だけ着陸できる
 // 残るもの: 正誤(CLEAR/GAME OVER) + どれだけずれたか
 // スタイル: HD POST 3D
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;   // 1080

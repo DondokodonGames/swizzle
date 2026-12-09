@@ -7,6 +7,7 @@
 // 世界観: 二つの陣が旗印を交互に掲げて合戦する野で、足軽組頭が自陣の旗が立つ刹那だけを狙って太刀を振るう
 // 残るもの: 正誤(CLEAR/GAME OVER) + 崩した数
 // スタイル: 1BIT INK
+// @art-direction: fabric
 
 (function(game) {
   var W = game.canvas.width;

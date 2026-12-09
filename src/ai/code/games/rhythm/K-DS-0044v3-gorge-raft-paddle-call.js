@@ -7,6 +7,7 @@
 // 世界観: 切り立った渓谷を下るゴムボートの上で、後ろの舵取りが打ってみせた食い込む漕ぎの掛け声を、舳先の漕ぎ手が自分の番の小節で同じ型に打ち返し、交互の掛け合いで急流を下っていく
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・きれいに返した往復の数・PERFECT/GOOD/MISS数
 // スタイル: 70s MONO
+// @art-direction: water
 
 (function(game) {
   var STYLE = { bg: ['#000000', '#0e0e0e'], main: ['#ffffff', '#ffb43c', '#46e6ff'], accent: ['#6cff7a', '#ff4a3c'] };

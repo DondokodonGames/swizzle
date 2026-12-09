@@ -7,6 +7,7 @@
 // 世界観: 石造りの祠に並ぶ4つの燭台。灯る順が波ごとに長くなっていく。灯った順そのままになぞり返す
 // 残るもの: 正誤(CLEAR/GAME OVER) + 何個目まで再現できたか(通算)
 // スタイル: 2000s ARCADE POP
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;   // 1080

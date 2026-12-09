@@ -7,6 +7,7 @@
 // 世界観: 丘の砲兵陣地。高さと距離、二つの揺れを同時に読み切って、丘向こうの的へ一発を落とす
 // 残るもの: 正誤(CLEAR/GAME OVER) + 3発合計スコア
 // スタイル: 70s MONO
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;   // 1080

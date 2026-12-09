@@ -7,6 +7,7 @@
 // 世界観: 石版に刻まれた光る紋様をなぞり消す儀式見習いが、次々短くなる詠唱の間合いの中で紋様を最後までつなぎ切る
 // 残るもの: 正誤(CLEAR/GAME OVER) + つなぎ切った組数
 // スタイル: 1BIT INK
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

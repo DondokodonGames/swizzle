@@ -7,6 +7,7 @@
 // 世界観: 砂丘を横断する速達バギー便。刻一刻とうねる一本道からはみ出さぬよう、荷を抱えた配達人が駆け抜ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 走破した距離%
 // スタイル: HYPERCASUAL 3D
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

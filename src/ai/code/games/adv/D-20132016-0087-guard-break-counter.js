@@ -7,6 +7,7 @@
 // 世界観: 荒野を旅する用心棒が、隊列を組んだ僚友と共に一瞬だけ隙を見せる敵将の渾身の一撃を、渾身のタイミングで迎え討つ
 // 残るもの: 正誤(CLEAR/GAME OVER) + 反応にかかった時間(ms)
 // スタイル: PIXEL HD
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

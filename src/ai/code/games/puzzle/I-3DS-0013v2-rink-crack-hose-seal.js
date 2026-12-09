@@ -7,6 +7,7 @@
 // 世界観: 冬の屋外スケート場で、整氷係が営業中のリンクに次々走るひびを見つけては、伸びた両端をホースでなぞり結んで水を流し込み、フェンスまで割れが届く前に凍らせて塞いでいく
 // 残るもの: 正誤(CLEAR/GAME OVER) + 塞いだ本数・割れ抜けた本数・得点
 // スタイル: HYPERCASUAL 3D
+// @art-direction: ice
 
 (function(game) {
   var W = game.canvas.width;

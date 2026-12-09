@@ -7,6 +7,7 @@
 // 世界観: 夜の川の渡し場で、渡し守が対岸に揺れる狐火や水面のきらめきには応じず、舟を待つ客が振る本物の提灯の合図にだけ一度ランタンを振り返して迎えに出る
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア(迎えた客の数と返しの早さ)
 // スタイル: HD POST 3D
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;

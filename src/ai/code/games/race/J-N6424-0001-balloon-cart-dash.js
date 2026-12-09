@@ -7,6 +7,7 @@
 // 世界観: 風船をいくつも結んだ手作りカートを走らせる少年が、飛来する棘の枝や石を避け続け風船を守り抜きゴールを目指す
 // 残るもの: 正誤(CLEAR/GAME OVER) + 守り切った風船数
 // スタイル: 80s ISO
+// @art-direction: water
 
 (function(game) {
   var W = game.canvas.width;

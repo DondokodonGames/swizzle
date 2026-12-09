@@ -7,6 +7,7 @@
 // 世界観: 指圧院の施術シーン。患者の背中に浮かぶ光点を、長すぎず短すぎない“ちょうど”の時間だけ押さえて効かせる
 // 残るもの: 正誤(CLEAR/GAME OVER) + PERFECT数
 // スタイル: 2000s ARCADE POP
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;   // 1080

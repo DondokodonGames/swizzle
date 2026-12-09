@@ -7,6 +7,7 @@
 // 世界観: 診療チェアの上で開いた口。虫歯だけが黒ずんで見える。患者は健康な歯に触れられるたび跳び上がる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 削り切った本数
 // スタイル: 1BIT INK
+// @art-direction: foliage
 
 (function(game) {
   var W = game.canvas.width;   // 1080

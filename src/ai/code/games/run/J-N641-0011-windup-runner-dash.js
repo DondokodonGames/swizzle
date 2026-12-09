@@ -7,6 +7,7 @@
 // 世界観: 機械仕掛け工房の見習い職人が、ぜんまい仕掛けの走者を絶妙な力加減で巻き上げて放ち、規定距離を走らせてタイムを競う
 // 残るもの: 正誤(CLEAR/GAME OVER) + 到達距離とタイム
 // スタイル: SKEUOMORPH
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;

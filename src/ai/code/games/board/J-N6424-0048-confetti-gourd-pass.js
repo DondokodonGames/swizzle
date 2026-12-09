@@ -7,6 +7,7 @@
 // 世界観: 収穫祭の夜の円卓で、ぜんまいが切れると紙吹雪を噴き出すひょうたん玩具を回す遊び。アナグマの子は、向かいの誰かが手を開いた瞬間に素早く手渡し、紙吹雪まみれを避ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 渡した回数と平均反応時間(ms)
 // スタイル: NEO-RETRO
+// @art-direction: ice
 
 (function(game) {
   var W = game.canvas.width;

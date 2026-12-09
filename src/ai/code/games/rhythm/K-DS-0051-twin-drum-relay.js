@@ -7,6 +7,7 @@
 // 世界観: 祭りの櫓に据えられた対の太鼓。左右交互に灯る合図の光に合わせて、太鼓打ちが交互打ちで囃子を刻む
 // 残るもの: 正誤(CLEAR/GAME OVER) + 打てた回数
 // スタイル: 8bit HOME
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

@@ -7,6 +7,7 @@
 // 世界観: 1台の筐体を上下から挟んで向き合う早押しホール。合図が光る間隔は毎回変わり、お手つきは相手に1本を献上する
 // 残るもの: 勝敗(CLEAR/GAME OVER) + 本数
 // スタイル: 8bit HOME
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;   // 1080

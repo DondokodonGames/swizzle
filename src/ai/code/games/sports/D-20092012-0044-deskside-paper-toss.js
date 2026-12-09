@@ -7,6 +7,7 @@
 // 世界観: 残業中のオフィスでうちわ代わりの扇風機が首を振る中、机の主が丸めた紙くずを指ではじき、風向きを読んでゴミ箱へ沈める
 // 残るもの: 正誤(CLEAR/GAME OVER) + 成功した投数
 // スタイル: 2010s FLAT MOBILE
+// @art-direction: fabric
 
 (function(game) {
   var W = game.canvas.width;

@@ -7,6 +7,7 @@
 // 世界観: 小さな盤の中、3つの的が高さ違いで並ぶ。ためた分だけ玉が高く飛ぶ。的の高さぴったりで離せば倒せる
 // 残るもの: 倒した数(SCORE) + 挑戦した的の数
 // スタイル: 2010s FLAT MOBILE
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;   // 1080

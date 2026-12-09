@@ -7,6 +7,7 @@
 // 世界観: 冬の屋外リンクのカーリング教室で、生徒が黄色い石を滑らせてハウスに陣取る赤い邪魔石をはじき出し、自分の石だけを輪の中に残していく
 // 残るもの: 正誤(CLEAR/GAME OVER) + 勝った回数・はじき出した赤い石の数・余らせた持ち石
 // スタイル: 90s HANDHELD COLOR
+// @art-direction: ice
 var STYLE = { bg: ['#d8e4e6', '#b4c6cc'], main: ['#6f8fa8', '#b46a60', '#2e3a44'], accent: ['#e0b850', '#f4f0e0'] };
 
 (function (game) {

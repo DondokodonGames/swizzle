@@ -7,6 +7,7 @@
 // 世界観: 90年代ハンドヘルド風の運動会種目。回る縄が足元を通る瞬間だけジャンプが効く、我慢比べの縄跳び
 // 残るもの: 正誤(CLEAR/GAME OVER) + 跳べた回数
 // スタイル: 90s HANDHELD COLOR
+// @art-direction: fabric
 
 (function(game) {
   var W = game.canvas.width;

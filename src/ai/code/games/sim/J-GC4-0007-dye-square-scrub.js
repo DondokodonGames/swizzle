@@ -7,6 +7,7 @@
 // 世界観: 染め物市の朝、見習い染め師が乾く前の布パネルを刷毛でこすって自分の藍に染め上げ、向かいの工房から飛んでくる橙の染料に塗り返される前に広場の大半を藍にする
 // 残るもの: 正誤(CLEAR/GAME OVER) + 藍に染めた枚数・防いだ染料数のスコア
 // スタイル: MODERN AD-GAME
+// @art-direction: fabric
 
 (function (game) {
   var W = game.canvas.width;

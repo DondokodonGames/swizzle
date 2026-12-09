@@ -7,6 +7,7 @@
 // 世界観: 川の貯木場で働く見習いのカワウソ筏師が、流れに合わせて回転を変える丸太の上で足を踏み替え、横波に崩されずに終業の鐘まで立ち続ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 立っていた秒数と立て直し回数
 // スタイル: 90s 16bit
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;

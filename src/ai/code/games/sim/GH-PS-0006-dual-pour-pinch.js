@@ -7,6 +7,7 @@
 // 世界観: 昔ながらのソーダ売り場。左右のレバーを両手で同時に押さないと片方だけ噴き出して溢れる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 揃えて注げた回数
 // スタイル: SKEUOMORPH
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;   // 1080

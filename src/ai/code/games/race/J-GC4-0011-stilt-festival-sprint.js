@@ -7,6 +7,7 @@
 // 世界観: 山村の竹馬祭りの最終直線、見習いの竹馬乗りが左右の竹馬を交互に踏み込んで加速し、同着寸前の写真判定で並走の影に鼻先ひとつ勝つ
 // 残るもの: 正誤(CLEAR/GAME OVER) + 写真判定の差(秒)・最高速・よろけ回数のスコア
 // スタイル: 90s BIG SPRITE
+// @art-direction: foliage
 
 (function (game) {
   var W = game.canvas.width;

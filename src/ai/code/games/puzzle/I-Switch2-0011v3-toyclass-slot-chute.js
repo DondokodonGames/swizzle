@@ -7,6 +7,7 @@
 // 世界観: 公民館の手作りおもちゃ教室で、講師が子どもたちに見本を見せながら、穴だらけの木の盤に並ぶ仕切り板のすき間へ樋の向きを合わせて玉を一段ずつ通し、奥のハムスターの巣穴まで届ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 通したすき間の数・PERFECT数・スコア
 // スタイル: VOXEL BLOCK
+// @art-direction: wood
 
 (function(game) {
   var STYLE = { bg: ['#f2e6d0', '#d8c0a0', '#a88058'], main: ['#e8b878', '#c48a4a', '#8a5a2a'], accent: ['#5ab8e8', '#e85a4a'] };

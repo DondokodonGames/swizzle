@@ -7,6 +7,7 @@
 // 世界観: 夜店の紙舟すくい屋台で、店主が紙舟に団扇の風を大きく送り、池に浮かぶ的の輪へ滑らせ届ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 的の輪までの到達度%
 // スタイル: 2000s ARCADE POP
+// @art-direction: water
 
 (function(game) {
   var W = game.canvas.width;

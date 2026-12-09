@@ -7,6 +7,7 @@
 // 世界観: 奥へ続く通路。サーチライトが周期的に通路を掃く。光が外れた一瞬だけ、次の遮蔽物まで走れる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 進んだ遮蔽物の数
 // スタイル: MODE7 PSEUDO
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;   // 1080

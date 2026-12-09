@@ -7,6 +7,7 @@
 // 世界観: 夜の枝に隠れた光る小虫。近くで誘うように光る偽の光に釣られて動くと、上空の捕食者の目に見つかる。触れず待つのが正解
 // 残るもの: 正誤(CLEAR/GAME OVER) + 何秒じっとしていられたか
 // スタイル: 90s LOW POLY
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

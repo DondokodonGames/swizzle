@@ -7,6 +7,7 @@
 // 世界観: 鍾乳洞の奥で、ヘルメットに灯りをつけた探検隊の少女が、洞の精霊が滴で鳴らした拍と同じ響きを持つ石を二つ探し出し、次の小節で打ち合わせて鳴らし返す
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・PERFECT/GOOD/MISS数・そろえた対の数
 // スタイル: 8bit HOME
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

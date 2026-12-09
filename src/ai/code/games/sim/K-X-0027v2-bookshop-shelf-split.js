@@ -7,6 +7,7 @@
 // 世界観: 町の古本屋の帳場で、店主が天井の投げ込み口から届く古本を、ランプが灯った側の本棚へ拍に乗って滑らせて振り分け、左右の棚を埋めていく
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・収めた冊数・PERFECT/GOOD/MISS数・最大コンボ・到達テンポ
 // スタイル: 2000s ARCADE POP
+// @art-direction: wood
 
 (function(game) {
   var STYLE = { bg: ['#fffaf0', '#ffd6ec', '#fff3a8'], main: ['#ff3d7f', '#2f8cff', '#ffcf1f'], accent: ['#ffffff', '#20c06a'] };

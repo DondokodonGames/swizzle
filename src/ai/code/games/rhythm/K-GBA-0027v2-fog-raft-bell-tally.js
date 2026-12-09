@@ -7,6 +7,7 @@
 // 世界観: 霧の立ちこめる入り江の牡蠣筏で、養殖漁師の娘が小舟から、自分の筏に吊った印の鐘が波で鳴った数だけを数え、小節の終わりの裏拍で潮見板の目盛りを合わせて岸の親方に知らせる
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・数え当てた回数・PERFECT/GOOD/MISS数
 // スタイル: 90s PRE-RENDER
+// @art-direction: water
 
 (function(game) {
   var STYLE = { bg: ['#0c1216', '#22303a', '#56666a'], main: ['#b08a4a', '#7c8e92', '#d6cfbb'], accent: ['#e2503a', '#f2d68a'] };

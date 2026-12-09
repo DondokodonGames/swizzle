@@ -7,6 +7,7 @@
 // 世界観: 岩山に積まれた木箱の砦。てっぺんに居座る見張りたちを、放り投げた岩弾で箱ごと崩して追い払う
 // 残るもの: 正誤(CLEAR/GAME OVER) + 倒した見張り数
 // スタイル: 8bit HANDHELD
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

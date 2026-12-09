@@ -7,6 +7,7 @@
 // 世界観: 夜間の港湾倉庫で天井クレーンの係が、下から迫り上がってくる欠けだらけの棚に吊り荷の木箱を狙って落とし、段がそろった順に出荷して天井まであふれるのを食い止める
 // 残るもの: 正誤(CLEAR/GAME OVER) + 出荷した段数と連続出荷
 // スタイル: 90s PRE-RENDER
+// @art-direction: wood
 
 (function (game) {
   var W = game.canvas.width;

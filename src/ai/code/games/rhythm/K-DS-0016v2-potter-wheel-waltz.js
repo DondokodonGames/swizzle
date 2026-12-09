@@ -7,6 +7,7 @@
 // 世界観: 陶芸教室のろくろの前で、見習いの陶芸家が先生の打つ三拍子の拍木に合わせてろくろを一小節に一周ずつ回し、拍がそろうたびに器を一段ずつ挽き上げる
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・PERFECT/GOOD/MISS数・挽き上げた器の段数・最大コンボ
 // スタイル: PIXEL HD
+// @art-direction: light
 var STYLE = { bg: ['#22160f', '#3e2a1f', '#5c4030'], main: ['#c9825a', '#e8c49a', '#6f849c'], accent: ['#ffd36b', '#5fd1c8'] };
 
 (function(game) {

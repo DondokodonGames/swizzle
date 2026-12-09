@@ -7,6 +7,7 @@
 // 世界観: 山の渓流に組んだ竹の簗場で、鮎漁師が流れから弧を描いて跳ね上がる鮎の落ちる先を読み、長柄の受けざるを先に差し出して受け止める
 // 残るもの: 正誤(CLEAR/GAME OVER) + 受けた匹数・PERFECT数(ざるの真ん中)・早読みボーナス・スコア
 // スタイル: 8bit HOME
+// @art-direction: foliage
 
 (function(game) {
   var W = game.canvas.width;

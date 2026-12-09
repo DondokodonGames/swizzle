@@ -7,6 +7,7 @@
 // 世界観: 円形闘技場の中央に立つ守り手。相手の繰り出す型が増えるたび、下段の払いはしゃがみ、上段の払いは跳躍で見切り抜く
 // 残るもの: 正誤(CLEAR/GAME OVER) + 見切れた回数
 // スタイル: MODE7 PSEUDO
+// @art-direction: fabric
 
 (function(game) {
   var W = game.canvas.width;

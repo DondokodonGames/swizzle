@@ -7,6 +7,7 @@
 // 世界観: 空港の手荷物カウンターで、係員が2つずつ届くスーツケースを見比べ、ベルトが詰まらないよう大きい方から先に送り出していく
 // 残るもの: 正誤(CLEAR/GAME OVER) + 正しく送った組数・最速判断・残り秒のスコア
 // スタイル: PIXEL HD
+// @art-direction: fabric
 
 (function(game) {
   var W = game.canvas.width;

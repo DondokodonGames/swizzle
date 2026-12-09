@@ -7,6 +7,7 @@
 // 世界観: 雨の夜の港町を走る路面電車の運転士が、拍ごとに一つずつ灯っていく軌道の灯を追いかけ、だんだん速まる拍の中で停留所ごとに傘の客を乗せながら終点まで走り抜ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・灯を追えた数・PERFECT/GOOD/MISS数・乗せた客の数・最大コンボ
 // スタイル: MODERN AD-GAME
+// @art-direction: metal
 var STYLE = { bg: ['#0c0a2c', '#2a1460', '#4a1a6a'], main: ['#ffd23f', '#22e3ff', '#ff3fa4'], accent: ['#ffffff', '#3dff7a'] };
 
 (function (game) {

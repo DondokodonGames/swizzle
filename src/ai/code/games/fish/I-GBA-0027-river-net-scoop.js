@@ -7,6 +7,7 @@
 // 世界観: 浅瀬に立つ川漁師が、指に付いてくる手網を流れに差し入れ、次々流れてくる魚を一匹もこぼさずすくい続ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + すくえた匹数
 // スタイル: 2000s HANDHELD PASTEL
+// @art-direction: water
 
 (function(game) {
   var W = game.canvas.width;

@@ -7,6 +7,7 @@
 // 世界観: 4レーンの走路。出走前に見えるオーラの強さだけが手がかり。選んだ後は声援を送るだけで、結果は僅差になる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 着差(秒)
 // スタイル: 90s LOW POLY
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;   // 1080

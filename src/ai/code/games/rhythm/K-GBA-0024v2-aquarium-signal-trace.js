@@ -7,6 +7,7 @@
 // 世界観: 夜の水族館の大水槽の前で、新人飼育員が先輩の合図の手振りの軌跡をなぞって覚える
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・PERFECT/GOOD/MISS数・なぞり終えた型の数
 // スタイル: 8bit HOME
+// @art-direction: water
 
 (function(game) {
   var W = game.canvas.width;

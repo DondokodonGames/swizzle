@@ -7,6 +7,7 @@
 // 世界観: 港町の花火大会の夜、祭りの楽隊でいちばん小さなホルン吹きが、曲の拍ごとに夜空で開く花火の傘を足場に跳び移り、拍型の変わるメドレーに乗って港の空を月まで登っていく
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・登った段数・PERFECT/GOOD/MISS数・最大連続
 // スタイル: 90s PRE-RENDER
+// @art-direction: light
 var STYLE = { bg: ['#060a1c', '#1a1430'], main: ['#c8a050', '#8aa0b8', '#ff7aa8'], accent: ['#6ae0ff', '#fff4d0'] };
 
 (function(game) {

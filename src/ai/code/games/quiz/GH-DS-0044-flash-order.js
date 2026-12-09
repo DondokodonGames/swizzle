@@ -7,6 +7,7 @@
 // 世界観: 木目のパネルに4つの光沢ボタン。光った順を覚えて、同じ順に押し返す
 // 残るもの: 正誤(CLEAR/GAME OVER) + 何個目で外したか
 // スタイル: SKEUOMORPH
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;   // 1080

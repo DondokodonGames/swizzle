@@ -7,6 +7,7 @@
 // 世界観: 隣の畑と競う小さな菜園の主。畝に並ぶ作物は一瞬だけ熟れて輝く。その刹那を見つけて摘まないと、隣人にひょいと持っていかれる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 収穫数
 // スタイル: 90s HANDHELD COLOR
+// @art-direction: foliage
 
 (function(game) {
   var W = game.canvas.width;

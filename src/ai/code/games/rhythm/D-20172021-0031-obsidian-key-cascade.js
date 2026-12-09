@@ -7,6 +7,7 @@
 // 世界観: 無人の夜舞台にひとり残った鍵盤奏者が、宙から降り続ける黒鍵を判定ラインで正確に捉え、一曲を弾ききる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 連続で捉えた鍵の数
 // スタイル: SKEUOMORPH
+// @art-direction: fabric
 
 (function(game) {
   var W = game.canvas.width;

@@ -7,6 +7,7 @@
 // 世界観: 放課後の小学校の図書室で、腕章をつけた図書委員が返却カウンターに戻ってきた辞書・絵本・文庫を一冊ずつつまみ上げ、書架へ運ぶ台車の上に崩さず積み上げていく
 // 残るもの: 正誤(CLEAR/GAME OVER) + 積んだ冊数・PERFECT数・スコア
 // スタイル: VOXEL BLOCK
+// @art-direction: wood
 
 (function (game) {
   var W = game.canvas.width;

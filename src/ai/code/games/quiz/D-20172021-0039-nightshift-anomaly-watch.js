@@ -7,6 +7,7 @@
 // 世界観: 深夜稼働の工場フロアを巡回する保安検査官が、整然と作業をこなす技師たちの中に紛れた一人だけ挙動のおかしい人影を制限時間内に見抜く
 // 残るもの: 正誤(CLEAR/GAME OVER) + 見抜くまでの残り時間
 // スタイル: 1BIT INK
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;

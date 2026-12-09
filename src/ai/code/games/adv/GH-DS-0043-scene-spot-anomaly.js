@@ -7,6 +7,7 @@
 // 世界観: 暗室のライトボックスに現場写真が次々と浮かぶ。持ち物4点のうち1点だけ矛盾がある。フラッシュが焚かれるたびに写真は変わる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 見抜いた枚数
 // スタイル: NEO-RETRO
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;   // 1080

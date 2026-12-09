@@ -7,6 +7,7 @@
 // 世界観: 古いオルゴール工房の作業台で、職人がスウィングの拍の速さでクランクを回し続け、ピンの並んだ真鍮の円筒に櫛歯を弾かせて跳ねる曲を一曲つないで鳴らし切る
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・鳴らせたピン数・PERFECT/GOOD/MISS数・最大コンボ
 // スタイル: NEO-RETRO
+// @art-direction: metal
 var STYLE = { bg: ['#24142c', '#4a2a3e'], main: ['#8c5532', '#f3e2c0', '#d9a640'], accent: ['#ff4f7b', '#58d6c0'] };
 
 (function (game) {

@@ -7,6 +7,7 @@
 // 世界観: 早押しクイズの舞台。出題ランプが光った合図だけを頼りに、誰よりも早く手を挙げる解答者
 // 残るもの: 正誤(CLEAR/GAME OVER) + 正しく挙げた回数
 // スタイル: 2000s ARCADE POP
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

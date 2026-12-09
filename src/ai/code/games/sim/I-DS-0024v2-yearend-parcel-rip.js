@@ -7,6 +7,7 @@
 // 世界観: 年末の商店街の乾物屋の荷ほどき場で、店員が問屋から次々すべり込んでくる茶色い包み紙の荷を一振りで裂いて中身を取り出し、台からあふれる前に正月の品出しを済ませる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 開けた個数・最大まとめ切り数・スコア
 // スタイル: NEO-RETRO
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;

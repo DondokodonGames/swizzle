@@ -7,6 +7,7 @@
 // 世界観: 夜祭りの灯籠職人が、宙に浮かぶ4つの文字灯籠が単語の順に光るのを見届け、消えた後に同じ順でタップして単語の灯りを呼び戻す
 // 残るもの: 正誤(CLEAR/GAME OVER) + 正しく再現した灯籠数
 // スタイル: PIXEL HD
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

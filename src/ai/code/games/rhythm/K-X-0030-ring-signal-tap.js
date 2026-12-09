@@ -7,6 +7,7 @@
 // 世界観: 高台の信号塔に一人立つ通信士。八方から届く光の粒信号を、中央の受信リングに重なる瞬間だけ弾いて送り返す
 // 残るもの: 正誤(CLEAR/GAME OVER) + 弾けた個数とコンボ倍率
 // スタイル: 80s NEON
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;

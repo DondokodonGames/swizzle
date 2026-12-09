@@ -7,6 +7,7 @@
 // 世界観: 硝子細工職人が、色玉の詰まった管どうしを指でつなぎ、上澄みの玉だけを移し替えて同じ色だけの管に仕上げる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 揃えたセット数
 // スタイル: VOXEL BLOCK
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

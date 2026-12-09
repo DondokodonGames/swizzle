@@ -7,6 +7,7 @@
 // 世界観: 夜祭りの提灯係。次々と光る提灯を正しい側へ素早く送り込み、連続成功でコンボを伸ばして祭りを盛り上げる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 最終スコア(コンボ加点込み)
 // スタイル: 2000s ARCADE POP
+// @art-direction: light
 (function(game) {
   var W = game.canvas.width;
   var H = game.canvas.height;

@@ -7,6 +7,7 @@
 // 世界観: 吹雪の前に最後の郵便を届けるため、雪ウサギの配達係が白樺の皮のそりで氷河の斜面を下る。つるつるの氷でそりは勝手に傾き、畝に乗るたびに揺さぶられる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 到着タイムと越えた畝の数・安定度%
 // スタイル: MODE7 PSEUDO
+// @art-direction: ice
 
 (function(game) {
   var W = game.canvas.width;

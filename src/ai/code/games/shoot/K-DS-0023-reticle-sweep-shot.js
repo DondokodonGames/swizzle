@@ -7,6 +7,7 @@
 // 世界観: 独自デザインの砲台オペレーターが守る前哨基地。左右に往復する照準に、通過する標的を重ねて迎撃する
 // 残るもの: 正誤(CLEAR/GAME OVER) + 撃破数
 // スタイル: 8bit HANDHELD
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;

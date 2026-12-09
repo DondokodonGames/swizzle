@@ -7,6 +7,7 @@
 // 世界観: 過熱する機関室の太鼓コア。中央と縁を高速で指定する音符が途切れず流れ込み、叩き手はリズムを絶やさず打ち抜き続ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 途切れず打ち抜いた回数
 // スタイル: NEO-RETRO
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

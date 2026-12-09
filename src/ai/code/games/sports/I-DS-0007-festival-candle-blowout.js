@@ -7,6 +7,7 @@
 // 世界観: 縁日の出店。挑戦者が息を溜めて一気に吹き放ち、遠くの灯りほど強い一息でまとめて消す腕試し
 // 残るもの: 正誤(CLEAR/GAME OVER) + 消せた灯りの数
 // スタイル: 90s 16bit
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

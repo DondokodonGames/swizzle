@@ -7,6 +7,7 @@
 // 世界観: 屋上ステージに立つ、独自デザインのポップダンサー。流れる曲のビートに合わせ拳を突き上げ続ける一発芸
 // 残るもの: 正誤(CLEAR/GAME OVER) + 決めたビート数
 // スタイル: 2000s ARCADE POP
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

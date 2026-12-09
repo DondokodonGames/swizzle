@@ -7,6 +7,7 @@
 // 世界観: 早朝の魚市場の桟橋。威勢のいい魚屋が、船から放り投げられる魚を受け皿で連続キャッチする実演
 // 残るもの: 正誤(CLEAR/GAME OVER) + キャッチした尾数
 // スタイル: 8bit HANDHELD
+// @art-direction: water
 
 (function(game) {
   var W = game.canvas.width;

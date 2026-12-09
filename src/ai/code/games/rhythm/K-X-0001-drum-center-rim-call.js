@@ -7,6 +7,7 @@
 // 世界観: 祭り囃子の太鼓台。流れてくる音符が中央打ちか縁打ちかを見分け、太鼓の正しい面を叩いて囃子を続ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 正しく叩けた回数
 // スタイル: 8bit HOME
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

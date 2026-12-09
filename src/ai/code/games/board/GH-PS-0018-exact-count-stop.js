@@ -7,6 +7,7 @@
 // 世界観: 薄暗い両替窓口、旧式のコイン計数機。数字は0から9を行ったり来たりし続け、指定された数でちょうど止めないと硬貨がこぼれる。まれに数字の向きが急に反転する
 // 残るもの: 正誤(CLEAR/GAME OVER) + ちょうど止めた回数
 // スタイル: HD POST 3D
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;   // 1080

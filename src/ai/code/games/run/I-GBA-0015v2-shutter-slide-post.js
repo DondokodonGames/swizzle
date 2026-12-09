@@ -7,6 +7,7 @@
 // 世界観: 閉店時刻の下町商店街で、忘れ物の小包を届ける郵便配達人が、区画ごとに下りていくアーケードのシャッターを滑り込みでくぐり抜けて通りの奥の家を目指す
 // 残るもの: 正誤(CLEAR/GAME OVER) + くぐった枚数とギリギリ通過のコンボ
 // スタイル: 90s HANDHELD COLOR
+// @art-direction: wood
 
 (function(game) {
   var STYLE = { bg: ['#d8c8a0', '#b8a47c', '#6f6452'], main: ['#3e5a6e', '#f0e6c8'], accent: ['#e0663a', '#e8c040'] };

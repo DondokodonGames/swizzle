@@ -7,6 +7,7 @@
 // 世界観: 中央の壁を挟んだ2人。導火線付きの爆弾を投げ合う。自分側で消えたら負け。ラリーごとに導火線は短くなる
 // 残るもの: P1/P2 どちらが勝ったか(ラベル) + 続いたラリー数(SCORE)
 // スタイル: 90s HANDHELD COLOR
+// @art-direction: fabric
 
 (function(game) {
   var W = game.canvas.width;   // 1080

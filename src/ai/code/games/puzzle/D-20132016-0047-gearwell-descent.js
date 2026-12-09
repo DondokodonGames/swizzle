@@ -7,6 +7,7 @@
 // 世界観: 止まった時計塔の内部。歯車リングが並ぶ縦穴に落ちたマーブルを、リングを回して底の動力部まで導く
 // 残るもの: 正誤(CLEAR/GAME OVER) + 通過したリング数
 // スタイル: VOXEL BLOCK
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;

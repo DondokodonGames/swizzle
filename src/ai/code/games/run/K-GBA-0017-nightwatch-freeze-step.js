@@ -7,6 +7,7 @@
 // 世界観: 明けの見回りをする夜警。等間隔の足音の中、物音の合図が鳴った直後だけ足を止めてやり過ごす巡回
 // 残るもの: 正誤(CLEAR/GAME OVER) + 止められた回数
 // スタイル: 1BIT INK
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

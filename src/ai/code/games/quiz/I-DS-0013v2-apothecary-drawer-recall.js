@@ -7,6 +7,7 @@
 // 世界観: 生薬問屋の古い蔵の百味箪笥の前で、丁稚が番頭の提灯に照らされた引き出しの順を覚え、注文書どおりの順に開けていく
 // 残るもの: 正誤(CLEAR/GAME OVER) + 開けた引き出しの数・開け違い数
 // スタイル: NEO-RETRO
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;

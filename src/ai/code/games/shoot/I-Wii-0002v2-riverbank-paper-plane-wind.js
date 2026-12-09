@@ -7,6 +7,7 @@
 // 世界観: 秋の河原の紙飛行機大会で、少年が土手から川風を読み、竹竿に吊られて揺れる輪の的へ自作の紙飛行機を次々とくぐらせていく
 // 残るもの: 正誤(CLEAR/GAME OVER) + 輪に通した数・ど真ん中の数・スコア
 // スタイル: MODE7 PSEUDO
+// @art-direction: fabric
 
 (function(game) {
   var W = game.canvas.width;

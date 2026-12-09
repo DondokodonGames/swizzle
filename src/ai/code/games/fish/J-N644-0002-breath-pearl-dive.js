@@ -7,6 +7,7 @@
 // 世界観: 素潜り漁師が、限られた酸素だけを頼りに海底の真珠を集められるだけ集め、限界の直前で自ら判断して浮上する
 // 残るもの: 正誤(CLEAR/GAME OVER) + 集めた真珠数
 // スタイル: 90s HANDHELD COLOR
+// @art-direction: water
 
 (function(game) {
   var W = game.canvas.width;

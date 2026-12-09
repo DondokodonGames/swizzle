@@ -7,6 +7,7 @@
 // 世界観: 廃工場の解体作業員が、色分けされたボルトの脇に灯る矢印の指示どおりに払って引き抜き、留め板を外していく
 // 残るもの: 正誤(CLEAR/GAME OVER) + 抜いたボルト数
 // スタイル: 1BIT INK
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

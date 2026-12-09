@@ -7,6 +7,7 @@
 // 世界観: 深海探査員が、暗い海溝で散らばり逃げる発光生物の群れを制限時間内に連続タップで追い詰め、全て採集ネットに収める
 // 残るもの: 正誤(CLEAR/GAME OVER) + 捕獲した発光生物の数
 // スタイル: PIXEL HD
+// @art-direction: water
 
 (function(game) {
   var W = game.canvas.width;

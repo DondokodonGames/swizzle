@@ -7,6 +7,7 @@
 // 世界観: 引き潮の岩場で漁師の子が手網ひとつで潮だまりの小魚を追い、散っては戻る群れの動きを読んで、潮が満ちる前にバケツを満たす
 // 残るもの: 正誤(CLEAR/GAME OVER) + すくった数と連続すくい
 // スタイル: TOON SHADE
+// @art-direction: water
 
 (function (game) {
   var W = game.canvas.width;

@@ -7,6 +7,7 @@
 // 世界観: 8bitハンドヘルドの隊列訓練。左右交互の足跡を太鼓のリズムぴったりに踏み続け、隊列から遅れない
 // 残るもの: 正誤(CLEAR/GAME OVER) + 揃った歩数
 // スタイル: 8bit HANDHELD
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

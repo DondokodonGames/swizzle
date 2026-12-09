@@ -7,6 +7,7 @@
 // 世界観: 気ままな野伏せりの占い師が、からくり仕掛けの紋章レバーを狙いすまして止め、そろった紋章の力を借りて演出上のAI拠点へ一度きりの急襲を仕掛ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + そろった紋章数
 // スタイル: 2000s ARCADE POP
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

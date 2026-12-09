@@ -7,6 +7,7 @@
 // 世界観: 茶室へ続く朝霧の露地で、茶会の案内役が亭主の掲げる札の数だけ飛び石を左右の足で踏み、客を迎える石でぴたりと止まって一礼する
 // 残るもの: 正誤(CLEAR/GAME OVER) + ちょうど止まれた札の数・よろけた回数・PERFECT数・スコア
 // スタイル: 80s ISO
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

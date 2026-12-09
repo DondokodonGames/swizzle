@@ -7,6 +7,7 @@
 // 世界観: 縁日の射的ならぬ投げ入れ屋台。転がる的樽の中にビーンバッグを投げ込む一発勝負の屋台芸
 // 残るもの: 正誤(CLEAR/GAME OVER) + 命中精度%
 // スタイル: 2000s ARCADE POP
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;

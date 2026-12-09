@@ -7,6 +7,7 @@
 // 世界観: 蒸気仕掛けの鋳造戦線。技師である主役は自陣の機甲兵団に号令をかけ、限界まで力を溜めてから一気に敵の炉門へ突進させる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 解放した推進力(%)
 // スタイル: 90s BIG SPRITE
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;

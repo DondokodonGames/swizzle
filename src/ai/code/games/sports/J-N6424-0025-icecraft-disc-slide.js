@@ -7,6 +7,7 @@
 // 世界観: 氷上工房の職人が丸い駒を滑走路へ滑らせ、動く的枠へ狙いを定めて打ち込む
 // 残るもの: 正誤(CLEAR/GAME OVER) + 命中させた回数
 // スタイル: 80s ISO
+// @art-direction: ice
 
 (function(game) {
   var W = game.canvas.width;

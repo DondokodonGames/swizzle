@@ -7,6 +7,7 @@
 // 世界観: 町のドラム教室で、ドラム講師が指揮ごっこをする二人の生徒の左右別々の振り下ろしに合わせ、左手で小太鼓・右手でシンバルを叩き分けて3つの課題フレーズを通す
 // 残るもの: 正誤(CLEAR/GAME OVER) + 得点(PERFECT/GOOD数・最大コンボ)
 // スタイル: 80s ISO
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

@@ -7,6 +7,7 @@
 // 世界観: 桟橋の一本釣り。大物がかかった竿のリールを、糸が切れないよう指示された回数だけぴったり巻き上げる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 巻いた回数
 // スタイル: 90s BIG SPRITE
+// @art-direction: water
 
 (function(game) {
   var W = game.canvas.width;

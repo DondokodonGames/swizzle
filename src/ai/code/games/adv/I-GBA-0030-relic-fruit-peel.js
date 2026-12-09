@@ -7,6 +7,7 @@
 // 世界観: 密林の遺跡で見つかった発光する渦巻き果実。探検家が皮の筋を指でなぞってむき、中の光る核を取り出す
 // 残るもの: 正誤(CLEAR/GAME OVER) + むき終えた進行度%
 // スタイル: PIXEL HD
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

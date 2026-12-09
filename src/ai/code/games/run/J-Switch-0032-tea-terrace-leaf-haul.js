@@ -7,6 +7,7 @@
 // 世界観: 初夏の段々の茶畑で、摘み子見習いの少女が、摘みたての新芽を載せた竹の小ぞりを縄で引き、茶の木の畝のあいだの細道から外さずに、丘の上の製茶小屋まで運び上げる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 運んだ距離%・残り時間・ミス数
 // スタイル: 2000s BILLBOARD 3D
+// @art-direction: foliage
 
 (function(game) {
   var W = game.canvas.width;

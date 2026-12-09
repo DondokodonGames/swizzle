@@ -7,6 +7,7 @@
 // 世界観: 氷河の谷に架かる凍った吊り橋を、薬箱を背負った山小屋の配達人が、予告される横風と氷の張った板に耐えて向こう岸の診療所まで渡り切る
 // 残るもの: 正誤(CLEAR/GAME OVER) + 渡った距離(m)と横風を完璧にいなした回数
 // スタイル: 2000s BILLBOARD 3D
+// @art-direction: ice
 
 (function(game) {
   var W = game.canvas.width;

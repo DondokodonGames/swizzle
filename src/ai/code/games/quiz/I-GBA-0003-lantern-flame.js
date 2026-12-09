@@ -7,6 +7,7 @@
 // 世界観: 夜の縁日の屋台。3つ並んだ提灯のうち2つは偽の明かり、1つだけ本物の炎が揺れている。鑑定人がそれを見抜き続ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 連続で見抜いた数
 // スタイル: 2000s HANDHELD PASTEL
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

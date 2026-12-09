@@ -7,6 +7,7 @@
 // 世界観: 一枚絵の見張り塔。塔の上で巨大な目が開閉を繰り返す中、閉じた隙だけ足音を殺して奥へ進む忍び手
 // 残るもの: 正誤(CLEAR/GAME OVER) + 進んだ歩数
 // スタイル: 1BIT INK
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

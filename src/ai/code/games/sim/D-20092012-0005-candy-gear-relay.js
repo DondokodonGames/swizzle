@@ -7,6 +7,7 @@
 // 世界観: 甘味工房の奥に住む生き物。天井の飴を送る歯車仕掛けを、係の手が順番に回して口元の樋まで運ぶ
 // 残るもの: 正誤(CLEAR/GAME OVER) + 通せた歯車の数
 // スタイル: SKEUOMORPH
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;

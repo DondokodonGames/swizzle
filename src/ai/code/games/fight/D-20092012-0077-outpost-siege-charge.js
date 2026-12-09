@@ -7,6 +7,7 @@
 // 世界観: 国境の小さな砦を守る投石機部隊。限られた矢弾で敵砦の門を打ち破りつつ、溜めすぎた暴発から自陣を守る
 // 残るもの: 正誤(CLEAR/GAME OVER) + 門に与えた損傷%
 // スタイル: 90s 16bit
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

@@ -7,6 +7,7 @@
 // 世界観: 跳躍競技のゲート前に立つ選手。旗手が繰り出すフェイントの構えを見切り、本物の発光合図が灯った瞬間だけ助走から一気に突進する
 // 残るもの: 正誤(公認記録/フライング失格)+ 正しく飛び出せた回数
 // スタイル: VOXEL BLOCK
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

@@ -7,6 +7,7 @@
 // 世界観: 秋の運動公園で、模型好きの子どもがゴムで飛ばす手作りのグライダーを、吹き流しの風を読みながら小川の向こうの芝生に置いた輪の中へ着地させていく
 // 残るもの: 正誤(CLEAR/GAME OVER) + 輪に入った数・輪の中心への近さ(PERFECT数)のスコア
 // スタイル: 90s LOW POLY
+// @art-direction: water
 
 (function (game) {
   var W = game.canvas.width, H = game.canvas.height;

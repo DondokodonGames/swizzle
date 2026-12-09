@@ -7,6 +7,7 @@
 // 世界観: 岸壁の防衛砲塔。沖を横切る標的艇を狙う。砲弾は着弾まで間があるので、今の位置ではなく先の位置に構える
 // 残るもの: 正誤(CLEAR/GAME OVER) + 命中数/発射数
 // スタイル: 90s PRE-RENDER
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;   // 1080

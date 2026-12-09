@@ -7,6 +7,7 @@
 // 世界観: 小さな祠に伝わる属性札の使い手。対面する敵は毎回違う元素を掲げてくる。それに打ち勝つ属性を一瞬で選び、札を叩きつける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 連続正答数
 // スタイル: PIXEL HD
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;

@@ -7,6 +7,7 @@
 // 世界観: 紙吹雪の舞う劇場の奈落で、裏方が上の吊り元から食い気味の拍で落ちてくる書き割りの板を、小道具箱の寸前まで引きつけて長い払い棒で払いのける
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・PERFECT/GOOD/MISS数・一番ぎりぎりで払えた差(秒)・最大コンボ
 // スタイル: 70s MONO
+// @art-direction: ice
 
 (function(game) {
   var W = game.canvas.width;

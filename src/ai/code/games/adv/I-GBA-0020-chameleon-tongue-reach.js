@@ -7,6 +7,7 @@
 // 世界観: 夜の枝先にとまったカメレオンが、舌を伸ばし続けて遠くの蛍を捕まえようとする一瞬の狩り
 // 残るもの: 正誤(CLEAR/GAME OVER) + 伸ばした距離%
 // スタイル: TOON SHADE
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

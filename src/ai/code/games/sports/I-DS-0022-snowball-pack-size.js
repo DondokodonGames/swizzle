@@ -7,6 +7,7 @@
 // 世界観: 雪祭りの玉投げ大会前の準備場。選手が審査員の示す規格の輪に合わせて雪玉を握り固め、投擲用に仕上げる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 規格通りに仕上げた球数
 // スタイル: 90s BIG SPRITE
+// @art-direction: ice
 
 (function(game) {
   var W = game.canvas.width;

@@ -7,6 +7,7 @@
 // 世界観: 夜市の灯籠職人が、吊るされた提灯タイルの裏を次々にめくり、同じ紋様の対を探し当てて灯す
 // 残るもの: 正誤(CLEAR/GAME OVER) + 揃えたペア数
 // スタイル: 90s HANDHELD COLOR
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

@@ -7,6 +7,7 @@
 // 世界観: 古時計店の工房で、バラバラな向きに外れた歯車を指で回してお手本の刻印と同じ向きに揃え直す時計職人
 // 残るもの: 正誤(CLEAR/GAME OVER) + 揃えた歯車の数
 // スタイル: VOXEL BLOCK
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;

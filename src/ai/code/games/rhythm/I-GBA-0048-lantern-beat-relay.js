@@ -7,6 +7,7 @@
 // 世界観: 夜霧の吊り橋。橋番の蛙が太鼓の拍に合わせ、渡ってくる蛍の灯りを輪の中で受け取って橋を照らす
 // 残るもの: 正誤(CLEAR/GAME OVER) + 叩けた拍数
 // スタイル: 2000s ARCADE POP
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

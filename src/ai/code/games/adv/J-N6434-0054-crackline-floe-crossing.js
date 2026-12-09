@@ -7,6 +7,7 @@
 // 世界観: 春先の凍った堀を、氷切り職人の見習いが夜明け前に渡る。ひびの長さではなく伸びていくかどうかを読み、割れない氷板だけを選んで対岸の小屋へ帰る
 // 残るもの: 正誤(CLEAR/GAME OVER) + 渡った枚数・PERFECT数
 // スタイル: 70s MONO
+// @art-direction: ice
 
 (function(game) {
   var W = game.canvas.width;

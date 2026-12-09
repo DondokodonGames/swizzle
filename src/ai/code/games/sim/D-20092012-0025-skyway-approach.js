@@ -7,6 +7,7 @@
 // 世界観: 夜間の小さな空港。着陸誘導員が一機の便を光の誘導路に沿わせ、横切る他機を避けながら滑走路まで導く
 // 残るもの: 正誤(CLEAR/GAME OVER) + 到達した進行度%
 // スタイル: MODE7 PSEUDO
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

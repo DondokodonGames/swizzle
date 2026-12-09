@@ -7,6 +7,7 @@
 // 世界観: 田植え前の水田で、生き物観察の子どもが小さな網を次々打ち込み、すばしこいオタマジャクシを畦の角へ追い込んで一匹ずつすくう
 // 残るもの: 正誤(CLEAR/GAME OVER) + すくった匹数と打った網の数
 // スタイル: 90s 16bit
+// @art-direction: water
 
 (function(game) {
   var W = game.canvas.width;

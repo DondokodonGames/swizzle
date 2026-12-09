@@ -7,6 +7,7 @@
 // 世界観: 裏庭の壁打ちコート。壁に当たって跳ね返ってくる球を、戻ってきた瞬間にラケットで打ち返し続ける練習
 // 残るもの: 正誤(CLEAR/GAME OVER) + 連続で打ち返した回数
 // スタイル: TOON SHADE
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;

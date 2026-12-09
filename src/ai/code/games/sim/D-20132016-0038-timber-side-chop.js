@@ -7,6 +7,7 @@
 // 世界観: 山奥の伐採小屋。木こりが一本の丸太を根元から交互に斧で刻み、枝に当てずに切り倒す競技
 // 残るもの: 正誤(CLEAR/GAME OVER) + 切った段数
 // スタイル: 8bit HOME
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;

@@ -7,6 +7,7 @@
 // 世界観: 見世物小屋の返し突きブース。宙を漂い迫る的球を、届く間合いで拳を突き出して打ち返す腕比べ
 // 残るもの: 正誤(CLEAR/GAME OVER) + 打ち返した球数
 // スタイル: 90s BIG SPRITE
+// @art-direction: fabric
 
 (function(game) {
   var W = game.canvas.width;

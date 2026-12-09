@@ -7,6 +7,7 @@
 // 世界観: 夏休みの町内三輪車レース、麦わら帽子の子が商店街の拡声器から流れる行進曲に合わせてペダルを踏み、拍に乗るほど三輪車がぐんぐん伸びて坂の上のゴールテープを目指す
 // 残るもの: 正誤(CLEAR/GAME OVER) + 走った距離・PERFECT数・最大コンボ
 // スタイル: 70s MONO
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;

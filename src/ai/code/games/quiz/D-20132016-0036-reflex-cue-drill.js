@@ -7,6 +7,7 @@
 // 世界観: 山寺の道場。師範が次々に出す型の合図(タップ/ホールド/スワイプ)へ即座に応じ、免許皆伝を目指す修行僧
 // 残るもの: 正誤(CLEAR/GAME OVER) + 連続成功数
 // スタイル: 2010s FLAT MOBILE
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

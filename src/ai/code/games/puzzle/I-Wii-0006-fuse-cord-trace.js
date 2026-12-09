@@ -7,6 +7,7 @@
 // 世界観: 解体待ちの旧型制御盤。整備士が焼けかけた導線をたどり、切れる前に終端の端子まで指でつないで安全を確かめる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 到達した進行度%
 // スタイル: 8bit PC MONITOR
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;

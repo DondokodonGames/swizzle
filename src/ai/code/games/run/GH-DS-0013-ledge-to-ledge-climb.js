@@ -7,6 +7,7 @@
 // 世界観: 崩れかけの見張り塔。石工の見習いが、崩落する足場を読みながら頂上の鐘を目指して登る
 // 残るもの: 正誤(CLEAR/GAME OVER) + 登った段数(高度m)
 // スタイル: 90s 16bit
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;   // 1080

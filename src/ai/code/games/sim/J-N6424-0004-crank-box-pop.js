@@ -7,6 +7,7 @@
 // 世界観: 玩具工房の見習い職人が、木箱のハンドルを回し続け、中のからくり人形が飛び出す絶妙なタイミングを狙って弾き出す
 // 残るもの: 正誤(CLEAR/GAME OVER) + 弾き出せた回数
 // スタイル: PIXEL HD
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;

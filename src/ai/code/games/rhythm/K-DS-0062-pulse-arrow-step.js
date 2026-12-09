@@ -7,6 +7,7 @@
 // 世界観: 発光パネルのダンスステージ。中央レーンに矢印の光が降りてきて、踊り手はその向きへ体を弾ませ踏み込む
 // 残るもの: 正誤(CLEAR/GAME OVER) + 踏み切った歩数
 // スタイル: 80s NEON
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;   // 1080
