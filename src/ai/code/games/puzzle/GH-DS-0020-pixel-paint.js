@@ -1,7 +1,7 @@
 // GH-DS-0020-pixel-paint.js
 // ピクセルペイント — 数字のヒントどおりにマスを塗って絵を出す。塗り間違いは3回まで
 // 操作: マスをタップして塗る。行と列の数字はそのマスに塗るべき数
-// 終わり: 絵を完成させれば成功。3回間違えれば失敗
+// 終わり: 絵を完成させれば成功。3回間違えれば失敗。開始から26秒で時間切れ
 // @mechanic: count_exact
 // @theme: mono_grid
 // 世界観: 白いドットだけの盤面。行と列の数字だけを頼りに、正しいマスを塗って絵を浮かび上がらせる
@@ -68,7 +68,11 @@
     game.draw.sprite(CAM_SPRITE, { '#': C.line }, W * 0.90, H * 0.10, 10, { anchor: 'center' });
   }
 
+  var ROUND_DEADLINE = 26;
+  var roundTimeLeft;
+
   function initGame() {
+    roundTimeLeft = ROUND_DEADLINE;
     var pat = PATTERNS[Math.floor(Math.random() * PATTERNS.length)];
     grid = []; rowHint = []; colHint = [];
     var colCount = [0, 0, 0, 0, 0];
@@ -201,6 +205,10 @@
     }
 
     // ── PLAYING ──
+    if (!done) {
+      roundTimeLeft = Math.max(0, roundTimeLeft - dt);
+      if (roundTimeLeft === 0) { ok = false; finish(); }
+    }
     if (done) {
       endWait -= dt;
       if (endWait <= 0) {
@@ -221,6 +229,8 @@
 
     txt('MISS ' + misses + ' / ' + MISS_LIMIT, W / 2, H * 0.06, 34, misses > 0 ? C.bad : C.white);
 
+    game.draw.rect(52, 16, W - 104, 9, '#182032', 0.6);
+    game.draw.rect(52, 16, (W - 104) * roundTimeLeft / ROUND_DEADLINE, 9, roundTimeLeft <= 5 ? '#f57377' : '#cde9e8');
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.90, 60, C.gold);
   });
 

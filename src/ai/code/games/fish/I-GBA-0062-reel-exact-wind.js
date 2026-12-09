@@ -1,7 +1,7 @@
 // I-GBA-0062-reel-exact-wind.js
 // ぴったりリール巻き — 針にかかった大物を、規定回数ぴったりクランクを回して引き寄せる
 // 操作: リールのハンドルをタップして巻く。指定回数ちょうどで止める(多すぎても少なすぎても糸が切れる)
-// 終わり: ちょうどの回数で止められれば成功。回数を外せば失敗
+// 終わり: ちょうどの回数で止められれば成功。回数を外せば失敗。開始から26秒で時間切れ
 // @mechanic: count_exact
 // @theme: reel_exact_wind
 // 世界観: 桟橋の一本釣り。大物がかかった竿のリールを、糸が切れないよう指示された回数だけぴったり巻き上げる
@@ -63,7 +63,11 @@
     game.draw.line(CX, ROD_Y + 60, CX, y - 10, C.ink, 3);
   }
 
+  var ROUND_DEADLINE = 26;
+  var roundTimeLeft;
+
   function initGame() {
+    roundTimeLeft = ROUND_DEADLINE;
     winds = 0; reelAngle = 0; fishY = 0; cooldown = 0; settleT = 0;
     done = false; endWait = 0; finished = false;
     ready = 0.8; hitStop = 0; shake = 0;
@@ -165,6 +169,10 @@
       return;
     }
 
+    if (!done) {
+      roundTimeLeft = Math.max(0, roundTimeLeft - dt);
+      if (roundTimeLeft === 0) { ok = false; finish(); }
+    }
     if (done) {
       endWait -= dt;
       if (endWait <= 0) {
@@ -197,6 +205,8 @@
     txt(winds + ' / ' + TARGET, W / 2, H * 0.06, 32, C.white);
     game.draw.rect(60, 150, W - 120, 16, C.ink, 0.5);
     game.draw.rect(60, 150, (W - 120) * Math.min(1, winds / TARGET), 16, settleT > 0 ? C.bad : C.gold);
+    game.draw.rect(52, 16, W - 104, 9, '#182032', 0.6);
+    game.draw.rect(52, 16, (W - 104) * roundTimeLeft / ROUND_DEADLINE, 9, roundTimeLeft <= 5 ? '#f57377' : '#cde9e8');
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.36, 56, C.gold);
   });
 

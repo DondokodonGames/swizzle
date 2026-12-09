@@ -1,7 +1,7 @@
 // D-20132016-0002-nine-cell-fusion-race.js
 // ナインセル・フュージョンレース — 3x3のセルをスワイプで滑らせ、同じ数の結晶をぶつけて目標数まで合体させる
 // 操作: 盤面を上下左右にスワイプすると全セルの結晶が一斉に滑り、同じ数同士が重なると合体して倍になる
-// 終わり: 規定回数以内に目標の数の結晶を作れば成功。回数切れ/身動きが取れなくなれば失敗
+// 終わり: 規定回数以内に目標の数の結晶を作れば成功。回数切れ/身動きが取れなくなれば失敗。開始から26秒で時間切れ
 // @mechanic: swipe_direction
 // @theme: crystal_fusion_lab_race
 // 世界観: 小さな研究ラボの結晶合成実験。限られた操作回数の中で同じ数の結晶をぶつけ合わせ、目標の数まで一気に育てる
@@ -63,7 +63,11 @@
     grid[pos[0]][pos[1]] = Math.random() < 0.85 ? 2 : 4;
   }
 
+  var ROUND_DEADLINE = 26;
+  var roundTimeLeft;
+
   function initGame() {
+    roundTimeLeft = ROUND_DEADLINE;
     grid = [[0, 0, 0], [0, 0, 0], [0, 0, 0]];
     moves = 0; best = 2; done = false; endWait = 0; finished = false; pulse = 0;
     ready = 0.8; hitStop = 0; shake = 0; milestoneShown = false;
@@ -223,6 +227,10 @@
       return;
     }
 
+    if (!done) {
+      roundTimeLeft = Math.max(0, roundTimeLeft - dt);
+      if (roundTimeLeft === 0) { ok = false; finish(); }
+    }
     if (done) {
       endWait -= dt;
       if (endWait <= 0) {
@@ -244,6 +252,8 @@
     txt(moves + ' / ' + MOVE_LIMIT, W / 2, H * 0.90, 26, C.ink);
     game.draw.rect(60, 150, W - 120, 16, C.ink, 0.15);
     game.draw.rect(60, 150, (W - 120) * (1 - moves / MOVE_LIMIT), 16, C.gold);
+    game.draw.rect(52, 16, W - 104, 9, '#182032', 0.6);
+    game.draw.rect(52, 16, (W - 104) * roundTimeLeft / ROUND_DEADLINE, 9, roundTimeLeft <= 5 ? '#f57377' : '#cde9e8');
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.5, 58, C.gold);
   });
 

@@ -1,7 +1,7 @@
 // D-20092012-0005-candy-gear-relay.js
 // キャンディギアリレー — 3つの歯車バルブを指で回して目標帯に合わせ、飴を仕掛けの樋づたいに口元まで送る
 // 操作: 中央の歯車の縁を押さえたまま円を描くように回す。ゲージが目標帯に入ったら指を離して止める
-// 終わり: 3つの歯車を順に目標帯で止められれば飴が口へ届き成功。ズレて止めると飴が詰まり失敗
+// 終わり: 3つの歯車を順に目標帯で止められれば飴が口へ届き成功。ズレて止めると飴が詰まり失敗。開始から26秒で時間切れ
 // @mechanic: rotate_gesture
 // @theme: candy_gear_relay
 // 世界観: 甘味工房の奥に住む生き物。天井の飴を送る歯車仕掛けを、係の手が順番に回して口元の樋まで運ぶ
@@ -60,7 +60,11 @@
     return opts[r % opts.length];
   }
 
+  var ROUND_DEADLINE = 26;
+  var roundTimeLeft;
+
   function initGame() {
+    roundTimeLeft = ROUND_DEADLINE;
     round = 0; cleared = 0; done = false; endWait = 0; finished = false; holding = false;
     ready = 0.8; hitStop = 0; shake = 0; milestoneShown = false;
     targetAng = newTarget(0); curAng = 0; lastPointerAng = 0;
@@ -209,6 +213,10 @@
       return;
     }
 
+    if (!done) {
+      roundTimeLeft = Math.max(0, roundTimeLeft - dt);
+      if (roundTimeLeft === 0) { ok = false; finish(); }
+    }
     if (done) {
       endWait -= dt;
       if (endWait <= 0) {
@@ -234,6 +242,8 @@
     txt(cleared + ' / ' + ROUNDS, W / 2, H * 0.06, 30, C.white);
     game.draw.rect(60, 150, W - 120, 16, '#00000040', 1);
     game.draw.rect(60, 150, (W - 120) * (cleared / ROUNDS), 16, C.gold);
+    game.draw.rect(52, 16, W - 104, 9, '#182032', 0.6);
+    game.draw.rect(52, 16, (W - 104) * roundTimeLeft / ROUND_DEADLINE, 9, roundTimeLeft <= 5 ? '#f57377' : '#cde9e8');
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.28, 56, C.gold);
   });
 

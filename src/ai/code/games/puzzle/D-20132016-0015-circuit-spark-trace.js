@@ -1,7 +1,7 @@
 // D-20132016-0015-circuit-spark-trace.js
 // サーキットスパーク — 光る回路の一本道を指でなぞって起動する。途中で走る警告火花に触れたら失敗
 // 操作: 起点から終点まで、回路の線から指を外さずになぞる。火花が来たら一瞬止まって避ける
-// 終わり: 終点まで到達すれば成功。線を外れる/火花に触れれば失敗
+// 終わり: 終点まで到達すれば成功。線を外れる/火花に触れれば失敗。開始から26秒で時間切れ
 // @mechanic: trace
 // @theme: overload_circuit_board
 // 世界観: 過負荷寸前の巨大回路基盤。技師が一本道の回路を指でなぞって電流を通すが、逆走する警告火花に触れると回路が焼き切れる
@@ -112,7 +112,11 @@
     return { dist: best, len: bestLen };
   }
 
+  var ROUND_DEADLINE = 26;
+  var roundTimeLeft;
+
   function initGame() {
+    roundTimeLeft = ROUND_DEADLINE;
     progress = 0; cursorX = PTS[0].x; cursorY = PTS[0].y;
     done = false; endWait = 0; finished = false;
     ready = 0.8; hitStop = 0; shake = 0;
@@ -234,6 +238,10 @@
       return;
     }
 
+    if (!done) {
+      roundTimeLeft = Math.max(0, roundTimeLeft - dt);
+      if (roundTimeLeft === 0) { ok = false; finish(); }
+    }
     if (done) {
       endWait -= dt;
       if (endWait <= 0) {
@@ -257,6 +265,8 @@
     if (!finished) game.draw.circle(cursorX, cursorY, 12, C.glow);
 
     txt(Math.round((progress / TOTAL_LEN) * 100) + ' / 100', W / 2, H * 0.06, 32, C.white);
+    game.draw.rect(52, 16, W - 104, 9, '#182032', 0.6);
+    game.draw.rect(52, 16, (W - 104) * roundTimeLeft / ROUND_DEADLINE, 9, roundTimeLeft <= 5 ? '#f57377' : '#cde9e8');
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.50, 58, C.gold);
   });
 

@@ -1,7 +1,7 @@
 // D-20092012-0073-acorn-sling-glide.js
 // エイコーン・スリング・グライド — 輪ゴムでどんぐりを弾き飛ばし、松ぼっくりの棘を避けて対岸の的に着地させる
 // 操作: どんぐりを指で引いて離す(スリングショット)。引いた向きと強さで弧を描いて飛ぶ
-// 終わり: 棘を避けて対岸の的に着地できれば成功。棘に当たる/的を外す/届かず落ちれば失敗
+// 終わり: 棘を避けて対岸の的に着地できれば成功。棘に当たる/的を外す/届かず落ちれば失敗。開始から26秒で時間切れ
 // @mechanic: slingshot
 // @theme: acorn_pond_glide
 // 世界観: 小川を挟んだ木の下の遊び場。どんぐりを輪ゴムのパチンコで弾き飛ばし、浮かぶ松ぼっくりの棘を避けながら対岸の的の葉まで届かせる
@@ -53,7 +53,11 @@
   var ball, pulling, pullX, pullY, launched, distance, bestDist, passedHazard;
   var done, endWait, finished, ready, hitStop, shake;
 
+  var ROUND_DEADLINE = 26;
+  var roundTimeLeft;
+
   function initGame() {
+    roundTimeLeft = ROUND_DEADLINE;
     ball = null; pulling = false; pullX = LAUNCH.x; pullY = LAUNCH.y; launched = false; distance = 0; passedHazard = false;
     done = false; endWait = 0; finished = false;
     ready = 0.8; hitStop = 0; shake = 0;
@@ -215,6 +219,10 @@
       return;
     }
 
+    if (!done) {
+      roundTimeLeft = Math.max(0, roundTimeLeft - dt);
+      if (roundTimeLeft === 0) { ok = false; finish(); }
+    }
     if (done) {
       endWait -= dt;
       if (endWait <= 0) {
@@ -238,6 +246,8 @@
     drawSling();
 
     txt(Math.round(distance) + ' / ' + Math.round((LAUNCH.y - PAD.y) / 4) + 'm', W / 2, 100, 30, C.white);
+    game.draw.rect(52, 16, W - 104, 9, '#182032', 0.6);
+    game.draw.rect(52, 16, (W - 104) * roundTimeLeft / ROUND_DEADLINE, 9, roundTimeLeft <= 5 ? '#f57377' : '#cde9e8');
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.62, 58, C.gold);
   });
 

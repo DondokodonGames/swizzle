@@ -1,7 +1,7 @@
 // K-X-0013-tether-gust-hold.js
 // 係留ロープ番 — 伸びる目印にロープを合わせ、指定の長さだけ押さえ続けて手を離す
 // 操作: ロープが伸び始めたら押さえ続け、示された長さの目印にちょうど届いたら指を離す。突風で目印が急に伸びることもある
-// 終わり: 5回のうち3回以上、長さを合わせて離せれば成功。3回外せば失敗
+// 終わり: 5回のうち3回以上、長さを合わせて離せれば成功。3回外せば失敗。開始から26秒で時間切れ
 // @mechanic: hold_duration
 // @theme: observation_balloon_mooring
 // 世界観: 観測気球の係留員。突風のたびに伸びるロープの目印にちょうど合わせて指を離し、気球を安全な高さに留める
@@ -52,7 +52,11 @@
 
   function newTarget(r) { return 0.55 + Math.random() * 0.55; }
 
+  var ROUND_DEADLINE = 26;
+  var roundTimeLeft;
+
   function initGame() {
+    roundTimeLeft = ROUND_DEADLINE;
     round = 0; misses = 0; holding = false; holdStart = 0; holdDur = 0;
     targetDur = newTarget(0); resolved = false;
     gustArmed = false; gustFired = false; gustAt = 0;
@@ -195,6 +199,10 @@
       return;
     }
 
+    if (!done) {
+      roundTimeLeft = Math.max(0, roundTimeLeft - dt);
+      if (roundTimeLeft === 0) { ok = false; finish(); }
+    }
     if (done) {
       endWait -= dt;
       if (endWait <= 0) {
@@ -219,6 +227,8 @@
 
     txt(round + ' / ' + TOTAL, W / 2, H * 0.06, 30, C.white);
     for (var m = 0; m < MISS_LIMIT; m++) game.draw.circle(W - 50 - m * 32, 190, 9, m < misses ? C.bad : '#ffffff30');
+    game.draw.rect(52, 16, W - 104, 9, '#182032', 0.6);
+    game.draw.rect(52, 16, (W - 104) * roundTimeLeft / ROUND_DEADLINE, 9, roundTimeLeft <= 5 ? '#f57377' : '#cde9e8');
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.5, 56, C.gold);
   });
 

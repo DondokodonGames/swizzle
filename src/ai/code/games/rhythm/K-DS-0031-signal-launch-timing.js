@@ -1,7 +1,7 @@
 // K-DS-0031-signal-launch-timing.js
 // シグナル打ち上げ — 指で押さえて灯籠をチャージし、合図灯が光った瞬間に離して打ち上げる
 // 操作: 画面を押し続けてチャージ。合図灯(上の丸)が光ったら指を離して打ち上げる
-// 終わり: 規定回数(5回)を正しいタイミングで打ち上げれば成功。1回でも早すぎ/遅すぎれば失敗
+// 終わり: 規定回数(5回)を正しいタイミングで打ち上げれば成功。1回でも早すぎ/遅すぎれば失敗。開始から26秒で時間切れ
 // @mechanic: hold_charge
 // @theme: night_signal_launch
 // 世界観: 夜の川辺の合図係。灯籠を手元で押さえてチャージし、対岸の合図灯が光った瞬間だけ離して打ち上げる役目
@@ -49,7 +49,11 @@
     holding = false; chargeT = 0; cueAt = 0.6 + game.random(0, 0.7) * delayMul; cueLit = false; roundResolved = false;
   }
 
+  var ROUND_DEADLINE = 26;
+  var roundTimeLeft;
+
   function initGame() {
+    roundTimeLeft = ROUND_DEADLINE;
     done = false; endWait = 0; finished = false;
     ready = 0.8; hitStop = 0; shake = 0;
     hits = 0; round = 0; burstT = 0;
@@ -176,6 +180,10 @@
       return;
     }
 
+    if (!done) {
+      roundTimeLeft = Math.max(0, roundTimeLeft - dt);
+      if (roundTimeLeft === 0) { ok = false; finish(); }
+    }
     if (done) {
       endWait -= dt;
       if (endWait <= 0) {
@@ -199,6 +207,8 @@
     txt(hits + ' / ' + TOTAL, W / 2, H * 0.06, 32, C.white);
     game.draw.rect(60, 150, W - 120, 16, C.ink, 0.5);
     game.draw.rect(60, 150, (W - 120) * (hits / TOTAL), 16, C.gold);
+    game.draw.rect(52, 16, W - 104, 9, '#182032', 0.6);
+    game.draw.rect(52, 16, (W - 104) * roundTimeLeft / ROUND_DEADLINE, 9, roundTimeLeft <= 5 ? '#f57377' : '#cde9e8');
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.82, 58, C.gold);
   });
 

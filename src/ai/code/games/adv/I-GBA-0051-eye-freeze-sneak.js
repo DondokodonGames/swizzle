@@ -1,7 +1,7 @@
 // I-GBA-0051-eye-freeze-sneak.js
 // アイフリーズスニーク — 見張りの目が閉じている間だけタップして進み、開いている間は指一本触れず耐える
 // 操作: 目が閉じている合図の時だけタップして一歩進む。目が開いたら何もタップしない
-// 終わり: 規定歩数(6歩)進みきれば成功。目が開いている間にタップしたら即失敗
+// 終わり: 規定歩数(6歩)進みきれば成功。目が開いている間にタップしたら即失敗。開始から26秒で時間切れ
 // @mechanic: freeze
 // @theme: watchtower_eye_sneak
 // 世界観: 一枚絵の見張り塔。塔の上で巨大な目が開閉を繰り返す中、閉じた隙だけ足音を殺して奥へ進む忍び手
@@ -142,8 +142,12 @@
     if (steps >= TOTAL) { steps = 0; }
   }
 
+  var ROUND_DEADLINE = 26;
+  var roundTimeLeft = ROUND_DEADLINE;
+
   game.onUpdate(function(dt) {
     if (state === S.ATTRACT) {
+      roundTimeLeft = ROUND_DEADLINE;
       if (steps === undefined) initGame();
       bg();
       stepDemo(dt);
@@ -171,6 +175,10 @@
       return;
     }
 
+    if (state === S.PLAYING && !done) {
+      roundTimeLeft = Math.max(0, roundTimeLeft - dt);
+      if (roundTimeLeft === 0) { ok = false; finished = true; finish(); }
+    }
     if (done) {
       endWait -= dt;
       if (endWait <= 0) {
@@ -194,6 +202,10 @@
 
     txt(steps + ' / ' + TOTAL, W / 2, H * 0.06, 30, C.ink);
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.78, 54, C.gold);
+    if (state === S.PLAYING) {
+      game.draw.rect(52, 16, W - 104, 9, '#182032', 0.6);
+      game.draw.rect(52, 16, (W - 104) * roundTimeLeft / ROUND_DEADLINE, 9, roundTimeLeft <= 5 ? '#f57377' : '#cde9e8');
+    }
   });
 
   game.onStart(function() {

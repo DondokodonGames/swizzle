@@ -1,7 +1,7 @@
 // I-DS-0028-cloth-tear-line.js
 // 反物まっすぐ裂き — 両手の指で布の両端をつまみ、織り目の線に沿ってまっすぐ引き裂く
 // 操作: 左手側と右手側、それぞれの指で同時に外側へドラッグして布を左右に引き裂く
-// 終わり: 規定枚数(3枚)を織り目からはみ出さず裂ければ成功。斜めに裂けたら失敗
+// 終わり: 規定枚数(3枚)を織り目からはみ出さず裂ければ成功。斜めに裂けたら失敗。開始から26秒で時間切れ
 // @mechanic: coop_2zone
 // @theme: weaving_workshop
 // 世界観: 反物を扱う織物工房。職人見習いが、織り目の線通りに布を両手で正確に引き裂いて仕分ける
@@ -59,7 +59,11 @@
     }
   }
 
+  var ROUND_DEADLINE = 26;
+  var roundTimeLeft;
+
   function initGame() {
+    roundTimeLeft = ROUND_DEADLINE;
     torn = 0; done = false; endWait = 0; finished = false;
     ready = 0.8; hitStop = 0; shake = 0;
     milestoneShown = false;
@@ -176,6 +180,10 @@
       return;
     }
 
+    if (!done) {
+      roundTimeLeft = Math.max(0, roundTimeLeft - dt);
+      if (roundTimeLeft === 0) { ok = false; finish(); }
+    }
     if (done) {
       endWait -= dt;
       if (endWait <= 0) {
@@ -201,6 +209,8 @@
     txt(torn + ' / ' + TOTAL, W / 2, H * 0.06, 30, C.ink);
     game.draw.rect(60, 150, W - 120, 16, C.clothLine, 0.6);
     game.draw.rect(60, 150, (W - 120) * (torn / TOTAL), 16, C.ink);
+    game.draw.rect(52, 16, W - 104, 9, '#182032', 0.6);
+    game.draw.rect(52, 16, (W - 104) * roundTimeLeft / ROUND_DEADLINE, 9, roundTimeLeft <= 5 ? '#f57377' : '#cde9e8');
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.7, 56, C.ink);
   });
 

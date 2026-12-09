@@ -1,7 +1,7 @@
 // I-DS-0020-shaft-lantern-lower.js
 // シャフトランタン降下 — 縦坑に吊るしたランタンを、指でつまんでガイド沿いに降ろす
 // 操作: ランタンを指で押さえたままレール沿いに下へドラッグ。途中3つの関門を壁に触れず通過し、最下段の停止マークで止める
-// 終わり: 3関門を無事通過し最下段マークで止まれば成功。壁に触れる/マークを外して落とせば失敗
+// 終わり: 3関門を無事通過し最下段マークで止まれば成功。壁に触れる/マークを外して落とせば失敗。開始から26秒で時間切れ
 // @mechanic: guide_path
 // @theme: mine_shaft_lantern
 // 世界観: 落盤で塞がれた縦坑の救助隊。ロープに吊るしたランタンを慎重に下ろし、閉じた関門をくぐらせて最下段の足場に届ける
@@ -192,8 +192,12 @@
     cursorX = p.x; cursorY = p.y;
   }
 
+  var ROUND_DEADLINE = 26;
+  var roundTimeLeft = ROUND_DEADLINE;
+
   game.onUpdate(function(dt) {
     if (state === S.ATTRACT) {
+      roundTimeLeft = ROUND_DEADLINE;
       if (progress === undefined) initGame();
       bg();
       stepDemo(dt);
@@ -221,6 +225,10 @@
       return;
     }
 
+    if (state === S.PLAYING && !done) {
+      roundTimeLeft = Math.max(0, roundTimeLeft - dt);
+      if (roundTimeLeft === 0) { ok = false; finished = true; finish(); }
+    }
     if (done) {
       endWait -= dt;
       if (endWait <= 0) {
@@ -242,6 +250,10 @@
 
     txt(gatesPassed + ' / 3', W / 2, H * 0.05, 32, C.white);
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.50, 58, C.gold);
+    if (state === S.PLAYING) {
+      game.draw.rect(52, 16, W - 104, 9, '#182032', 0.6);
+      game.draw.rect(52, 16, (W - 104) * roundTimeLeft / ROUND_DEADLINE, 9, roundTimeLeft <= 5 ? '#f57377' : '#cde9e8');
+    }
   });
 
   game.onStart(function() {

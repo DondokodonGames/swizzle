@@ -1,7 +1,7 @@
 // D-20092012-0037-comet-gate-breaker.js
 // コメットゲート破し — 夜空の関所に迫る彗星の列へ、色を選んで光弾を撃ち込み3つ揃えて消す
 // 操作: 下部の3色ボタンをタップして同色の光弾を発射し、列の先頭に合わせて3つ揃えると消える
-// 終わり: 列を全て消せば成功。列が門(危険ライン)に届けば失敗
+// 終わり: 列を全て消せば成功。列が門(危険ライン)に届けば失敗。開始から26秒で時間切れ
 // @mechanic: aim_shoot
 // @theme: comet_gate_guardian
 // 世界観: 夜空の関所を守る門番ロボットが、迫りくる彗星の隊列に同色の光弾を撃ち込み、3つ揃えて消し去る
@@ -174,8 +174,12 @@
     }
   }
 
+  var ROUND_DEADLINE = 26;
+  var roundTimeLeft = ROUND_DEADLINE;
+
   game.onUpdate(function(dt) {
     if (state === S.ATTRACT) {
+      roundTimeLeft = ROUND_DEADLINE;
       bg();
       stepDemo(dt);
       drawChain();
@@ -204,6 +208,10 @@
       return;
     }
 
+    if (state === S.PLAYING && !done) {
+      roundTimeLeft = Math.max(0, roundTimeLeft - dt);
+      if (roundTimeLeft === 0) { ok = false; finished = true; finish(); }
+    }
     if (done) {
       endWait -= dt;
       if (endWait <= 0) {
@@ -246,6 +254,10 @@
     game.draw.rect(60, 150, (W - 120) * Math.min(1, advance), 16, C.bad);
     if (combo >= 2) txt('COMBO x' + combo, W / 2, H * 0.24, 26, C.gold);
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.46, 58, C.gold);
+    if (state === S.PLAYING) {
+      game.draw.rect(52, 16, W - 104, 9, '#182032', 0.6);
+      game.draw.rect(52, 16, (W - 104) * roundTimeLeft / ROUND_DEADLINE, 9, roundTimeLeft <= 5 ? '#f57377' : '#cde9e8');
+    }
   });
 
   game.onStart(function() {

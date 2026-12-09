@@ -1,7 +1,7 @@
 // I-DS-0021-taffy-pull-stretch.js
 // タフィープル — 両手でつまんだ飴生地を、示された長さまで一気に引き伸ばす
 // 操作: 画面上の飴の両端をそれぞれ指でつまみ、2本指を左右に引き離して目標の長さまで伸ばす
-// 終わり: 4回連続で目標の許容範囲内まで伸ばせば成功。範囲を外れて伸ばしすぎる/離しすぎると失敗
+// 終わり: 4回連続で目標の許容範囲内まで伸ばせば成功。範囲を外れて伸ばしすぎる/離しすぎると失敗。開始から26秒で時間切れ
 // @mechanic: pinch_zone
 // @theme: taffy_pull_workshop
 // 世界観: 下町の飴細工工房。修行中の職人が、師匠の示す長さの札どおりに飴生地を両手で伸ばして仕上げる
@@ -134,8 +134,12 @@
     demo.gx = CX - curLen / 2; demo.gy = CY; demo.gx2 = CX + curLen / 2;
   }
 
+  var ROUND_DEADLINE = 26;
+  var roundTimeLeft = ROUND_DEADLINE;
+
   game.onUpdate(function(dt) {
     if (state === S.ATTRACT) {
+      roundTimeLeft = ROUND_DEADLINE;
       if (round === undefined) initGame();
       bg();
       stepDemo(dt);
@@ -164,6 +168,10 @@
       return;
     }
 
+    if (state === S.PLAYING && !done) {
+      roundTimeLeft = Math.max(0, roundTimeLeft - dt);
+      if (roundTimeLeft === 0) { ok = false; finished = true; finish(); }
+    }
     if (done) {
       endWait -= dt;
       if (endWait <= 0) {
@@ -188,6 +196,10 @@
     game.draw.rect(60, 150, W - 120, 16, '#00000018', 1);
     game.draw.rect(60, 150, (W - 120) * (cleared / ROUNDS), 16, C.gold);
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.5, 56, C.gold);
+    if (state === S.PLAYING) {
+      game.draw.rect(52, 16, W - 104, 9, '#182032', 0.6);
+      game.draw.rect(52, 16, (W - 104) * roundTimeLeft / ROUND_DEADLINE, 9, roundTimeLeft <= 5 ? '#f57377' : '#cde9e8');
+    }
   });
 
   game.onStart(function() {

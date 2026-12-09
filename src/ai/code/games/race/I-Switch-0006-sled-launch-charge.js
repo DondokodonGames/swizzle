@@ -1,7 +1,7 @@
 // I-Switch-0006-sled-launch-charge.js
 // スレッジ・ランチ・チャージ — 雪山のロケットそりを押し続けて力を溜め、着地台の枠内で離して発射する
 // 操作: 画面を押し続けるとパワーゲージが溜まる。狙いの枠内で指を離して発射する
-// 終わり: 対岸の着地台の枠内に着地すれば成功。手前/奥に外せば失敗
+// 終わり: 対岸の着地台の枠内に着地すれば成功。手前/奥に外せば失敗。開始から26秒で時間切れ
 // @mechanic: hold_charge
 // @theme: snow_rocket_sled
 // 世界観: 雪原を滑るロケットそり乗りのペンギン。谷を挟んだ対岸の着地台めがけ、溜めた勢いで一気に飛び出す
@@ -44,7 +44,11 @@
   var power, charging, launched, sledX, sledY, landedT, accuracy;
   var done, endWait, finished, hitStop, shake, ready;
 
+  var ROUND_DEADLINE = 26;
+  var roundTimeLeft;
+
   function initGame() {
+    roundTimeLeft = ROUND_DEADLINE;
     power = 0; charging = false; launched = false;
     sledX = W * 0.14; sledY = LAUNCH_Y; landedT = 0; accuracy = 0;
     done = false; endWait = 0; finished = false;
@@ -169,6 +173,10 @@
       return;
     }
 
+    if (!done) {
+      roundTimeLeft = Math.max(0, roundTimeLeft - dt);
+      if (roundTimeLeft === 0) { ok = false; finish(); }
+    }
     if (done) {
       endWait -= dt;
       if (endWait <= 0) {
@@ -196,6 +204,8 @@
     txt(Math.round(power * 100) + '%', W / 2, H * 0.06, 32, C.white);
     game.draw.rect(60, 150, W - 120, 16, C.ink, 0.5);
     game.draw.rect(60, 150, (W - 120) * Math.min(1, sledX / (W * 0.86)), 16, C.gold);
+    game.draw.rect(52, 16, W - 104, 9, '#182032', 0.6);
+    game.draw.rect(52, 16, (W - 104) * roundTimeLeft / ROUND_DEADLINE, 9, roundTimeLeft <= 5 ? '#f57377' : '#cde9e8');
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.5, 58, C.gold);
   });
 

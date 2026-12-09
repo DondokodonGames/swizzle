@@ -1,7 +1,7 @@
 // D-20172021-0062-emblem-lever-raid-call.js
 // エンブレム・レバーレイドコール — からくりレバーで3つの紋章を止め、そろった数だけ演出上の拠点へ一度きりの急襲をかける
 // 操作: 回転する紋章の列を、狙った紋章が中央の枠に来た瞬間にタップして止める。3列とも順番に止める
-// 終わり: そろった紋章が2つ以上あれば急襲成功。3つとも別々なら失敗
+// 終わり: そろった紋章が2つ以上あれば急襲成功。3つとも別々なら失敗。開始から26秒で時間切れ
 // @mechanic: timing_one_shot
 // @theme: emblem_lever_raid_call
 // 世界観: 気ままな野伏せりの占い師が、からくり仕掛けの紋章レバーを狙いすまして止め、そろった紋章の力を借りて演出上のAI拠点へ一度きりの急襲を仕掛ける
@@ -172,8 +172,12 @@
     stepAttack(dt);
   }
 
+  var ROUND_DEADLINE = 26;
+  var roundTimeLeft = ROUND_DEADLINE;
+
   game.onUpdate(function(dt) {
     if (state === S.ATTRACT) {
+      roundTimeLeft = ROUND_DEADLINE;
       if (reels === undefined) initGame();
       bg();
       stepDemo(dt);
@@ -197,6 +201,10 @@
       return;
     }
 
+    if (state === S.PLAYING && !done) {
+      roundTimeLeft = Math.max(0, roundTimeLeft - dt);
+      if (roundTimeLeft === 0) { ok = false; finished = true; finish(); }
+    }
     if (done) {
       endWait -= dt;
       if (endWait <= 0) {
@@ -226,6 +234,10 @@
     game.draw.rect(60, 150, barW, 16, C.ink, 0.5);
     game.draw.rect(60, 150, barW * (stoppedN / 3), 16, C.gold);
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.62, 56, C.gold);
+    if (state === S.PLAYING) {
+      game.draw.rect(52, 16, W - 104, 9, '#182032', 0.6);
+      game.draw.rect(52, 16, (W - 104) * roundTimeLeft / ROUND_DEADLINE, 9, roundTimeLeft <= 5 ? '#f57377' : '#cde9e8');
+    }
   });
 
   game.onStart(function() {

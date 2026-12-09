@@ -1,7 +1,7 @@
 // GH-PS-0038-sugoroku-dash.js
 // スゴロクダッシュ — サイコロを振って進む。止まったマスの指示で戻る・休む・進む
 // 操作: 回る数字が欲しい目に来た瞬間にタップして止める
-// 終わり: 5回の手番以内にゴールすれば成功。届かなければ失敗
+// 終わり: 5回の手番以内にゴールすれば成功。届かなければ失敗。開始から26秒で時間切れ
 // @mechanic: counting
 // @theme: board_race
 // 世界観: 10マスの道。回る数字を止めて進む。矢印マスに止まると前後にずれる。5手番でゴールを目指す
@@ -69,7 +69,11 @@
     game.draw.circle(p.x, p.y - 70, 30, C.ink, 0.0);
   }
 
+  var ROUND_DEADLINE = 26;
+  var roundTimeLeft;
+
   function initGame() {
+    roundTimeLeft = ROUND_DEADLINE;
     pos = 0; rolls = 0; done = false; endWait = 0; finished = false; spinning = true; dieVal = 1;
     SPECIAL = {};
     var idxs = [2, 4, 6, 7];
@@ -155,6 +159,10 @@
     }
 
     // ── PLAYING ──
+    if (!done) {
+      roundTimeLeft = Math.max(0, roundTimeLeft - dt);
+      if (roundTimeLeft === 0) { ok = false; finish(); }
+    }
     if (done) {
       endWait -= dt;
       if (endWait <= 0) {
@@ -177,6 +185,8 @@
     drawDie();
 
     txt(rolls + ' / ' + MAX_ROLLS, W / 2, H * 0.10, 36, C.ink);
+    game.draw.rect(52, 16, W - 104, 9, '#182032', 0.6);
+    game.draw.rect(52, 16, (W - 104) * roundTimeLeft / ROUND_DEADLINE, 9, roundTimeLeft <= 5 ? '#f57377' : '#cde9e8');
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.72, 62, C.gold);
   });
 

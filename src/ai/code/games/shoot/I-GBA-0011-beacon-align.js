@@ -1,7 +1,7 @@
 // I-GBA-0011-beacon-align.js
 // ビーコンアライン — 灯台の主レンズと副レンズ、別々に回る2条の光が重なった瞬間にタップして点火する
 // 操作: 主レンズの光と、逆回転する副レンズの光が完全に重なった瞬間にタップする
-// 終わり: 規定回数(3回)続けて正しく重ねられれば成功。ずれたタイミングで押せば失敗
+// 終わり: 規定回数(3回)続けて正しく重ねられれば成功。ずれたタイミングで押せば失敗。開始から26秒で時間切れ
 // @mechanic: trajectory
 // @theme: lighthouse_twin_beam
 // 世界観: 岬の灯台。主レンズと副レンズが別々の速さで回り続ける中、番人が2条の光が重なる刹那を狙って点火する
@@ -77,7 +77,11 @@
     spdA = 1.3 + round * 0.15; spdB = -1.9 - round * 0.15;
   }
 
+  var ROUND_DEADLINE = 26;
+  var roundTimeLeft;
+
   function initGame() {
+    roundTimeLeft = ROUND_DEADLINE;
     lit = 0; done = false; endWait = 0; finished = false; ready = 0.8; hitStop = 0; shake = 0;
     round = 0; angA = 0; angB = Math.PI * 0.6;
     newRound();
@@ -163,6 +167,10 @@
       return;
     }
 
+    if (!done) {
+      roundTimeLeft = Math.max(0, roundTimeLeft - dt);
+      if (roundTimeLeft === 0) { ok = false; finish(); }
+    }
     if (done) {
       endWait -= dt;
       if (endWait <= 0) {
@@ -187,6 +195,8 @@
     txt(lit + ' / ' + TOTAL, W / 2, H * 0.06, 30, C.white);
     game.draw.rect(60, 150, W - 120, 16, C.ink, 0.3);
     game.draw.rect(60, 150, (W - 120) * (lit / TOTAL), 16, C.gold);
+    game.draw.rect(52, 16, W - 104, 9, '#182032', 0.6);
+    game.draw.rect(52, 16, (W - 104) * roundTimeLeft / ROUND_DEADLINE, 9, roundTimeLeft <= 5 ? '#f57377' : '#cde9e8');
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.68, 54, C.gold);
   });
 

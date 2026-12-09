@@ -51,7 +51,11 @@
   function scanlines() { for (var sy = 0; sy < H; sy += 8) game.draw.rect(0, sy, W, 2, '#000000', 0.12); }
 
   function ringBg() {
-    game.draw.gradient(0, H, [[0, C.bg1], [0.5, C.bg2], [0.8, C.bg3], [1, C.bg1]]);
+    if (game.draw.hasImage && game.draw.hasImage('scene')) {
+      game.draw.image('scene', 0, 0, W, H);
+    } else {
+      game.draw.gradient(0, H, [[0, C.bg1], [0.5, C.bg2], [0.8, C.bg3], [1, C.bg1]]);
+    }
     // ロープ(3段の発光線)
     for (var i = 0; i < 3; i++) neonLine(0, H * 0.66 + i * 70, W, H * 0.66 + i * 70, i === 1 ? C.pink : C.cyan, 6);
     // 床のグリッド(奥に収束)

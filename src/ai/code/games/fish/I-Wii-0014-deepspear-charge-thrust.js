@@ -1,7 +1,7 @@
 // I-Wii-0014-deepspear-charge-thrust.js
 // ディープスピア・チャージスラスト — 銛を押し続けて溜め、深度の的に合わせて前へ突き出す
 // 操作: 押し続けると銛のバネが溜まる(溜めすぎると失速)。深度ゲージの光る帯に合わせて指を離して突く
-// 終わり: 3投中、深度の帯に合わせられた回数が全3回なら成功。1回でも外せば失敗
+// 終わり: 3投中、深度の帯に合わせられた回数が全3回なら成功。1回でも外せば失敗。開始から26秒で時間切れ
 // @mechanic: hold_charge
 // @theme: deep_sea_spear_diver
 // 世界観: 深海の銛突き潜水士。光る深度ゲージの帯に合わせて銛を溜めて突き、闇に潜むちょうちんアンコウを仕留める
@@ -50,7 +50,11 @@
     tol = Math.max(0.09, 0.16 - shotIdx * 0.02);
   }
 
+  var ROUND_DEADLINE = 26;
+  var roundTimeLeft;
+
   function initGame() {
+    roundTimeLeft = ROUND_DEADLINE;
     shotIdx = 0; hits = 0; finished = false; done = false; endWait = 0;
     ready = 0.8; hitStop = 0; shake = 0;
     newShot();
@@ -182,6 +186,10 @@
       return;
     }
 
+    if (!done) {
+      roundTimeLeft = Math.max(0, roundTimeLeft - dt);
+      if (roundTimeLeft === 0) { ok = false; finish(); }
+    }
     if (done) {
       endWait -= dt;
       if (endWait <= 0) {
@@ -206,6 +214,8 @@
     txt(hits + ' / ' + SHOTS, W / 2, H * 0.06, 32, C.ink0);
     game.draw.rect(60, 150, W - 120, 16, C.ink2, 0.6);
     game.draw.rect(60, 150, (W - 120) * (shotIdx / SHOTS), 16, C.ink0);
+    game.draw.rect(52, 16, W - 104, 9, '#182032', 0.6);
+    game.draw.rect(52, 16, (W - 104) * roundTimeLeft / ROUND_DEADLINE, 9, roundTimeLeft <= 5 ? '#f57377' : '#cde9e8');
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.45, 56, C.ink0);
   });
 

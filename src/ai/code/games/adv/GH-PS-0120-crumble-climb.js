@@ -1,7 +1,7 @@
 // GH-PS-0120-crumble-climb.js
 // クランブルクライム — 足場を選んで登る。崩れる足場は音と揺れで分かる
 // 操作: 3つの足場のうち、しっかりしている(揺れが小さい・音が澄んでいる)ものをタップ
-// 終わり: 5段登れば成功。崩れる足場を踏めば落下して失敗
+// 終わり: 5段登れば成功。崩れる足場を踏めば落下して失敗。開始から25秒で時間切れ
 // @mechanic: spot
 // @theme: cliff_face
 // 世界観: 垂直な崖。3つの足場が現れるたび、1つだけかすかに崩れかけている(揺れが大きく、音がこもる)。見極めて登る
@@ -52,7 +52,11 @@
     resolved = false;
   }
 
+  var TIME_LIMIT = 25;
+  var timeLeft;
+
   function initGame() {
+    timeLeft = TIME_LIMIT;
     level = 0; done = false; endWait = 0; finished = false;
     ready = 0.8; hitStop = 0; shake = 0;
     newLevel();
@@ -147,11 +151,15 @@
     }
 
     // ── PLAYING ──
+    if (!done) {
+      timeLeft = Math.max(0, timeLeft - dt);
+      if (timeLeft === 0) { ok = false; finished = true; finish(); }
+    }
     if (done) {
       endWait -= dt;
       if (endWait <= 0) {
         state = S.RESULT;
-        if (ok) game.end.success({ level: level });
+        if (ok) game.end.success(level, { level: level });
         else game.end.failure({ level: level });
       }
     } else if (hitStop > 0) {
@@ -169,6 +177,8 @@
     game.draw.rect(60, 40, (W - 120) * (level / LEVELS), 20, C.gold);
     txt(level + ' / ' + LEVELS, W / 2, 104, 36, C.ink);
 
+    game.draw.rect(60, 24, W - 120, 10, '#203044', 0.5);
+    game.draw.rect(60, 24, (W - 120) * timeLeft / TIME_LIMIT, 10, timeLeft <= 5 ? '#ff7575' : '#dbdf9f');
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.86, 60, C.gold);
   });
 

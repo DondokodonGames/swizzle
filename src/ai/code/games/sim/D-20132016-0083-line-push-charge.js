@@ -1,7 +1,7 @@
 // D-20132016-0083-line-push-charge.js
 // ライン・プッシュ・チャージ — 膠着した前線を、一度きりの全軍突撃で押し切る
 // 操作: 画面を長押しして突撃力を溜め、適正圏内で指を離して突撃を放つ
-// 終わり: 適正圏内で離せば戦線突破で成功。圏外での解放/溜めすぎは失敗
+// 終わり: 適正圏内で離せば戦線突破で成功。圏外での解放/溜めすぎは失敗。開始から26秒で時間切れ
 // @mechanic: hold_charge
 // @theme: frontline_wave_charge
 // 世界観: 荒れた国境の最前線、寄せ集めの義勇兵部隊を率いる指揮官が、たった一度の全軍突撃で膠着したラインを押し切る
@@ -50,7 +50,11 @@
   var pushLine, done, endWait, finished;
   var ready, hitStop, shake, milestoneShown;
 
+  var ROUND_DEADLINE = 26;
+  var roundTimeLeft;
+
   function initGame() {
+    roundTimeLeft = ROUND_DEADLINE;
     chargeVal = 0; holdActive = false; released = false; warnedOverload = false;
     pushLine = 0.5; done = false; endWait = 0; finished = false;
     ready = 0.8; hitStop = 0; shake = 0; milestoneShown = false;
@@ -180,6 +184,10 @@
       return;
     }
 
+    if (!done) {
+      roundTimeLeft = Math.max(0, roundTimeLeft - dt);
+      if (roundTimeLeft === 0) { ok = false; finish(); }
+    }
     if (done) {
       endWait -= dt;
       if (endWait <= 0) {
@@ -217,6 +225,8 @@
     game.draw.rect(60, H * 0.06, (W - 120) * pushLine, 14, C.zone);
     txt(Math.round(pushLine * 100) + ' / ' + 100, W / 2, H * 0.045, 26, C.white);
 
+    game.draw.rect(52, 16, W - 104, 9, '#182032', 0.6);
+    game.draw.rect(52, 16, (W - 104) * roundTimeLeft / ROUND_DEADLINE, 9, roundTimeLeft <= 5 ? '#f57377' : '#cde9e8');
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.5, 58, C.gold);
   });
 

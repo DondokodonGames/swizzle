@@ -1,7 +1,7 @@
 // D-20172021-0108-slime-stretch-parlor.js
 // スライム・ストレッチパーラー — ぷにぷにのスライムを指定の時間ぴったり伸ばし続けて離す感触遊び
 // 操作: スライムを指で押さえて伸ばし、表示される目標の長さになるタイミングでぴったり指を離す
-// 終わり: 3回中2回以上ぴったり離せれば成功。届かなければ失敗
+// 終わり: 3回中2回以上ぴったり離せれば成功。届かなければ失敗。開始から26秒で時間切れ
 // @mechanic: hold_duration
 // @theme: slime_stretch_parlor
 // 世界観: 感触遊びの屋台に置かれたぷにぷにスライムを、目標の伸び具合になる瞬間を狙ってぴったり離す遊戯
@@ -153,9 +153,13 @@
     }
   }
 
+  var ROUND_DEADLINE = 26;
+  var roundTimeLeft = ROUND_DEADLINE;
+
   game.onUpdate(function(dt) {
     if (state === S.PLAYING && holding && !finished && ready <= 0) holdT += dt;
     if (state === S.ATTRACT) {
+      roundTimeLeft = ROUND_DEADLINE;
       if (roundIdx === undefined) initGame();
       stepDemo(dt);
       bg();
@@ -182,6 +186,10 @@
       return;
     }
 
+    if (state === S.PLAYING && !done) {
+      roundTimeLeft = Math.max(0, roundTimeLeft - dt);
+      if (roundTimeLeft === 0) { ok = false; finished = true; finish(); }
+    }
     if (done) {
       endWait -= dt;
       if (endWait <= 0) {
@@ -205,6 +213,10 @@
     txt(roundIdx + ' / ' + ROUNDS, W / 2, H * 0.08, 28, C.white);
     if (judgeT > 0) txt(judgeText, W / 2, H * 0.28, 40, C.gold);
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.4, 56, C.gold);
+    if (state === S.PLAYING) {
+      game.draw.rect(52, 16, W - 104, 9, '#182032', 0.6);
+      game.draw.rect(52, 16, (W - 104) * roundTimeLeft / ROUND_DEADLINE, 9, roundTimeLeft <= 5 ? '#f57377' : '#cde9e8');
+    }
   });
 
   game.onStart(function() {

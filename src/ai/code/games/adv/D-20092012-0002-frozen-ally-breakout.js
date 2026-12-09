@@ -1,7 +1,7 @@
 // D-20092012-0002-frozen-ally-breakout.js
 // フローズンレスキュー — 放り投げた温石を弧を描いて飛ばし、氷塊の奥の仲間を割って助け出す
 // 操作: 石を下に引いて放物線の角度と強さを決め、離して発射。石は氷塊に当たって割る
-// 終わり: 3投以内に仲間を覆う氷塊をすべて割れば成功。3投使い切って割れなければ失敗
+// 終わり: 3投以内に仲間を覆う氷塊をすべて割れば成功。3投使い切るか26秒以内に割れなければ失敗
 // @mechanic: trajectory
 // @theme: frozen_ally_rescue
 // 世界観: 吹雪の岩棚に閉じ込められた仲間。投げた温石の弧を読みながら、氷塊を順に割って助け出す
@@ -28,6 +28,7 @@
 
   var GAME_TITLE = 'FROZEN RESCUE';
   var THROWS_TOTAL = 3;
+  var TIME_LIMIT = 26;
   var GROUND_Y = H * 0.82;
   var ANCHOR = { x: W * 0.24, y: H * 0.70 };
   var GRAVITY = 1650;
@@ -67,11 +68,11 @@
   }
 
   var throwIdx, blocks, broken, stone, pull, phase, settleT;
-  var done, endWait, finished, ready, hitStop, shake, milestoneShown;
+  var done, endWait, finished, ready, hitStop, shake, milestoneShown, timeLeft;
 
   function initGame() {
     throwIdx = 0; broken = 0; done = false; endWait = 0; finished = false;
-    ready = 0.8; hitStop = 0; shake = 0; milestoneShown = false;
+    ready = 0.8; hitStop = 0; shake = 0; milestoneShown = false; timeLeft = TIME_LIMIT;
     blocks = buildBlocks(); stone = null; pull = null; phase = 'aim'; settleT = 0;
   }
 
@@ -150,7 +151,7 @@
     movePull(x, y);
   });
   game.onRelease(function(x, y) {
-    if (state !== S.PLAYING || phase !== 'aim' || !pull) return;
+    if (state !== S.PLAYING || done || phase !== 'aim' || !pull) return;
     game.feedback.good(ANCHOR.x, ANCHOR.y, { text: '', sound: 'se_jump', count: 6, color: C.stone });
     releasePull();
   });
@@ -188,19 +189,24 @@
   }
 
   function bg() {
-    game.draw.gradient(0, H, [[0, C.skyTop], [1, C.skyBot]]);
-    // Irregular ridgelines stay behind the arc and the rescue target.
-    for (var layer = 0; layer < 2; layer++) {
-      for (var x = 0; x < W; x += 8) {
-        var height = 96 + Math.abs(Math.sin(x * 0.0038 + layer * 1.6)) * 299
-          + Math.abs(Math.sin(x * 0.009 + layer)) * 84;
-        var top = GROUND_Y - height - (layer ? 0 : 283);
-        game.draw.rect(x, top, 8, GROUND_Y - top, layer ? '#29445d' : '#233954');
-        game.draw.rect(x, top, 8, layer ? 8 : 15, layer ? '#6390a5' : '#385775');
+    if (game.draw.hasImage && game.draw.hasImage('scene')) {
+      game.draw.image('scene', 0, 0, W, H);
+    } else {
+      game.draw.gradient(0, H, [[0, C.skyTop], [1, C.skyBot]]);
+      // Irregular ridgelines stay behind the arc and the rescue target.
+      for (var layer = 0; layer < 2; layer++) {
+        for (var x = 0; x < W; x += 8) {
+          var height = 96 + Math.abs(Math.sin(x * 0.0038 + layer * 1.6)) * 299
+            + Math.abs(Math.sin(x * 0.009 + layer)) * 84;
+          var top = GROUND_Y - height - (layer ? 0 : 283);
+          game.draw.rect(x, top, 8, GROUND_Y - top, layer ? '#29445d' : '#233954');
+          game.draw.rect(x, top, 8, layer ? 8 : 15, layer ? '#6390a5' : '#385775');
+        }
       }
+      game.draw.rect(0, GROUND_Y, W, H - GROUND_Y, '#b7ccd2');
+      game.draw.rect(0, GROUND_Y - 10, W, 20, '#ebf2e9');
     }
-    game.draw.rect(0, GROUND_Y, W, H - GROUND_Y, '#b7ccd2');
-    game.draw.rect(0, GROUND_Y - 10, W, 20, '#ebf2e9');
+    game.draw.line(0, GROUND_Y, W, GROUND_Y, '#cce6f0', 5);
     for (var i = 0; i < 36; i++) {
       var speed = 36 + i % 5 * 19;
       var drift = (i * 197 + game.time.elapsed * speed) % (W + 80) - 40;
@@ -266,6 +272,10 @@
       return;
     }
 
+    if (!done) {
+      timeLeft = Math.max(0, timeLeft - dt);
+      if (timeLeft === 0) { pull = null; ok = false; finished = true; finish(); }
+    }
     if (done) {
       endWait -= dt;
       if (endWait <= 0) {
@@ -288,6 +298,8 @@
     drawScene();
     if (!finished || phase !== 'settle') drawStoneAndAim();
 
+    game.draw.rect(60, H * 0.135, W - 120, 14, C.ink, 0.86);
+    game.draw.rect(60, H * 0.135, (W - 120) * timeLeft / TIME_LIMIT, 14, timeLeft <= 5 ? C.bad : C.ice);
     txt('THROW ' + Math.min(throwIdx + 1, THROWS_TOTAL) + ' / ' + THROWS_TOTAL, W / 2, H * 0.06, 28, C.white);
     txt(broken + ' / ' + blocks.length, W / 2, H * 0.10, 26, C.gold);
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.42, 58, C.gold);

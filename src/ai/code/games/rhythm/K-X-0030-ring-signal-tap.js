@@ -1,7 +1,7 @@
 // K-X-0030-ring-signal-tap.js
 // リングシグナルタップ — 八方から迫る光の粒を、中央リングに触れる瞬間だけ弾く
 // 操作: 中央のリングに光の粒が重なった一瞬(判定窓)でどこでもよいのでタップする
-// 終わり: 規定8個を全て弾ければ成功。判定窓を外せば(早押し/見送り)失敗
+// 終わり: 規定8個を全て弾ければ成功。判定窓を外せば(早押し/見送り)失敗。開始から26秒で時間切れ
 // @mechanic: timing_window
 // @theme: signal_ring_operator
 // 世界観: 高台の信号塔に一人立つ通信士。八方から届く光の粒信号を、中央の受信リングに重なる瞬間だけ弾いて送り返す
@@ -72,7 +72,11 @@
     return Math.abs(noteR(n) - R_TARGET) <= WINDOW_PX;
   }
 
+  var ROUND_DEADLINE = 26;
+  var roundTimeLeft;
+
   function initGame() {
+    roundTimeLeft = ROUND_DEADLINE;
     caught = 0; combo = 0; bestCombo = 0; done = false; endWait = 0; finished = false;
     ready = 0.8; hitStop = 0; shake = 0; round = 0; noteDur = 1.3; flashRing = 0;
     note = newNote(noteDur);
@@ -187,6 +191,10 @@
       return;
     }
 
+    if (!done) {
+      roundTimeLeft = Math.max(0, roundTimeLeft - dt);
+      if (roundTimeLeft === 0) { ok = false; finish(); }
+    }
     if (done) {
       endWait -= dt;
       if (endWait <= 0) {
@@ -221,6 +229,8 @@
     if (combo >= 2) txt('COMBO ' + combo, W / 2, H * 0.90, 26, C.gold);
     game.draw.rect(60, 150, W - 120, 16, C.ink, 0.5);
     game.draw.rect(60, 150, (W - 120) * (caught / TOTAL), 16, C.gold);
+    game.draw.rect(52, 16, W - 104, 9, '#182032', 0.6);
+    game.draw.rect(52, 16, (W - 104) * roundTimeLeft / ROUND_DEADLINE, 9, roundTimeLeft <= 5 ? '#f57377' : '#cde9e8');
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.5, 58, C.gold);
   });
 

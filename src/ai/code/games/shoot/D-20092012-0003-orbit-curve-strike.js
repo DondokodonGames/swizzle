@@ -1,7 +1,7 @@
 // D-20092012-0003-orbit-curve-strike.js
 // オービットカーブストライク — 無重力の宙域で探査ドローンを放ち、惑星の重力で軌道を曲げて隠れた標的を撃つ
 // 操作: 狙いたい方向の画面をタップ。ドローンはその方向へ飛び出し、惑星の重力に引かれて軌道が曲がる
-// 終わり: 3発以内に3つの標的ビーコンを全て撃てば成功。3発使い切って残れば失敗
+// 終わり: 3発以内に3つの標的ビーコンを全て撃てば成功。3発使い切って残れば失敗。開始から26秒で時間切れ
 // @mechanic: aim_shoot
 // @theme: gravity_well_probe
 // 世界観: 無重力の宙域に浮かぶガス惑星。小さな探査ドローンを放ち、惑星の重力に軌道を巻き付けながら、影に隠れた標的ビーコンを撃ち抜く
@@ -62,7 +62,11 @@
     return { x: base.x + Math.sin(wobbleT * 1.6) * 15, y: base.y + Math.cos(wobbleT * 1.3) * 12, r: base.r };
   }
 
+  var ROUND_DEADLINE = 26;
+  var roundTimeLeft;
+
   function initGame() {
+    roundTimeLeft = ROUND_DEADLINE;
     shotIdx = 0; hits = 0; done = false; endWait = 0; finished = false;
     ready = 0.8; hitStop = 0; shake = 0; milestoneShown = false;
     drone = null; phase = 'aim'; wobbleT = 0; settleT = 0;
@@ -248,6 +252,10 @@
       return;
     }
 
+    if (!done) {
+      roundTimeLeft = Math.max(0, roundTimeLeft - dt);
+      if (roundTimeLeft === 0) { ok = false; finish(); }
+    }
     if (done) {
       endWait -= dt;
       if (endWait <= 0) {
@@ -274,6 +282,8 @@
 
     txt('SHOT ' + Math.min(shotIdx + 1, SHOTS_TOTAL) + ' / ' + SHOTS_TOTAL, W / 2, H * 0.06, 28, C.white);
     txt(hits + ' / ' + TARGETS.length, W / 2, H * 0.10, 26, C.gold);
+    game.draw.rect(52, 16, W - 104, 9, '#182032', 0.6);
+    game.draw.rect(52, 16, (W - 104) * roundTimeLeft / ROUND_DEADLINE, 9, roundTimeLeft <= 5 ? '#f57377' : '#cde9e8');
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.42, 58, C.gold);
   });
 

@@ -1,7 +1,7 @@
 // GH-PS2-0156-echo-sequence-recall.js
 // エコーシーケンス — 祠の4つの燭台が光った順を覚え、同じ順になぞって再現する。波を追うごとに列が伸びる
 // 操作: 光った順番を覚えて、同じ順に燭台をタップする。1ヶ所でも順を外すと終わり
-// 終わり: 3波(3個→4個→5個)すべて正しく再現できれば成功。どこかで外せば失敗
+// 終わり: 3波(3個→4個→5個)すべて正しく再現できれば成功。どこかで外せば失敗。開始から26秒で時間切れ
 // @mechanic: memory_sequence
 // @theme: shrine_candle_echo
 // 世界観: 石造りの祠に並ぶ4つの燭台。灯る順が波ごとに長くなっていく。灯った順そのままになぞり返す
@@ -64,7 +64,11 @@
     }
   }
 
+  var ROUND_DEADLINE = 26;
+  var roundTimeLeft;
+
   function initGame() {
+    roundTimeLeft = ROUND_DEADLINE;
     waveIdx = 0; totalCorrect = 0; fever = 0;
     startWave();
     done = false; endWait = 0; finished = false;
@@ -182,6 +186,10 @@
     }
 
     // ── PLAYING ──
+    if (!done) {
+      roundTimeLeft = Math.max(0, roundTimeLeft - dt);
+      if (roundTimeLeft === 0) { ok = false; finish(); }
+    }
     if (done) {
       endWait -= dt;
       if (endWait <= 0) {
@@ -211,6 +219,8 @@
     txt(totalCorrect + ' / ' + waveTotal, W / 2, H * 0.10, 32, C.white);
     game.draw.rect(70, 120, W - 140, 16, C.shrine);
     game.draw.rect(70, 120, (W - 140) * (totalCorrect / waveTotal), 16, C.gold);
+    game.draw.rect(52, 16, W - 104, 9, '#182032', 0.6);
+    game.draw.rect(52, 16, (W - 104) * roundTimeLeft / ROUND_DEADLINE, 9, roundTimeLeft <= 5 ? '#f57377' : '#cde9e8');
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.24, 54, C.gold);
   });
 

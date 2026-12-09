@@ -1,7 +1,7 @@
 // GH-PS-0051-five-block.js
 // ファイブブロック — 相手の3を止めるか、自分の4を作るかを1手で決める
 // 操作: 盤面を見て、次の1手を置くマスをタップ
-// 終わり: 正しい急所に置ければ成功。それ以外は失敗
+// 終わり: 正しい急所に置ければ成功。それ以外は失敗。開始から25秒で時間切れ
 // @mechanic: judge
 // @theme: tactic_board
 // 世界観: 五目並べの一局面。自分の石を1つ置くだけ。相手の3並びを止めるか、自分の4並びを作れる急所は1つしかない
@@ -78,7 +78,11 @@
     return { grid: g, kr: kr, kc: kc };
   }
 
+  var TIME_LIMIT = 25;
+  var timeLeft;
+
   function initGame() {
+    timeLeft = TIME_LIMIT;
     var p = makePuzzle();
     grid = p.grid; keyR = p.kr; keyC = p.kc;
     done = false; endWait = 0; finished = false;
@@ -158,11 +162,15 @@
     }
 
     // ── PLAYING ──
+    if (!done) {
+      timeLeft = Math.max(0, timeLeft - dt);
+      if (timeLeft === 0) { ok = false; finished = true; finish(); }
+    }
     if (done) {
       endWait -= dt;
       if (endWait <= 0) {
         state = S.RESULT;
-        if (ok) game.end.success({}); else game.end.failure({});
+        if (ok) game.end.success(1); else game.end.failure({});
       }
     } else if (hitStop > 0) {
       hitStop -= dt;
@@ -176,6 +184,8 @@
     drawStones();
 
     txt(1 + ' / ' + 1, W / 2, H * 0.14, 34, C.white);
+    game.draw.rect(60, 24, W - 120, 10, '#203044', 0.5);
+    game.draw.rect(60, 24, (W - 120) * timeLeft / TIME_LIMIT, 10, timeLeft <= 5 ? '#ff7575' : '#dbdf9f');
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.20, 60, C.gold);
   });
 

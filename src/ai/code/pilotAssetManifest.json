@@ -248,5 +248,105 @@
       ],
       "timbre": "glass"
     }
+  },
+  {
+    "game": "D-20092012-0002-frozen-ally-breakout.js",
+    "image": {
+      "id": "scene",
+      "file": "aurora-rescue/scene.webp",
+      "usage": "プレイ画面の背景",
+      "promptRef": "premium-stage-atlas",
+      "panel": [
+        1,
+        1
+      ]
+    },
+    "audio": {
+      "id": "se_coin",
+      "file": "aurora-rescue/start.ogg",
+      "usage": "開始ジングル",
+      "promptRef": "material-attack",
+      "midi": [
+        74,
+        77,
+        83
+      ],
+      "timbre": "aurora-rescue"
+    }
+  },
+  {
+    "game": "D-20222026-0006-hex-tile-relief-sort.js",
+    "image": {
+      "id": "scene",
+      "file": "hex-warehouse/scene.webp",
+      "usage": "プレイ画面の背景",
+      "promptRef": "premium-stage-atlas",
+      "panel": [
+        1,
+        2
+      ]
+    },
+    "audio": {
+      "id": "se_coin",
+      "file": "hex-warehouse/start.ogg",
+      "usage": "開始ジングル",
+      "promptRef": "material-attack",
+      "midi": [
+        55,
+        67,
+        72
+      ],
+      "timbre": "hex-warehouse"
+    }
+  },
+  {
+    "game": "GH-PS2-0130-guard-down.js",
+    "image": {
+      "id": "scene",
+      "file": "neon-sparring-ring/scene.webp",
+      "usage": "プレイ画面の背景",
+      "promptRef": "premium-stage-atlas",
+      "panel": [
+        2,
+        1
+      ]
+    },
+    "audio": {
+      "id": "se_coin",
+      "file": "neon-sparring-ring/start.ogg",
+      "usage": "開始ジングル",
+      "promptRef": "material-attack",
+      "midi": [
+        54,
+        57,
+        66
+      ],
+      "timbre": "neon-sparring-ring"
+    }
+  },
+  {
+    "game": "I-Switch2-0002v2-beach-sandring-float-shove.js",
+    "image": {
+      "id": "scene",
+      "file": "sandring-beach/scene.webp",
+      "usage": "プレイ画面の背景",
+      "promptRef": "premium-stage-atlas",
+      "panel": [
+        2,
+        2
+      ]
+    },
+    "audio": {
+      "id": "se_coin",
+      "file": "sandring-beach/start.ogg",
+      "usage": "開始ジングル",
+      "promptRef": "material-attack",
+      "midi": [
+        67,
+        74,
+        76
+      ],
+      "timbre": "sandring-beach"
+    }
   }
 ]

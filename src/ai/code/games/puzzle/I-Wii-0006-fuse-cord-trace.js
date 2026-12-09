@@ -1,7 +1,7 @@
 // I-Wii-0006-fuse-cord-trace.js
 // ヒューズコードトレース — 基板に這う導線を先端から終端まで、外れないよう指でなぞる
 // 操作: 導線の始点から、そのまま指で導線の上をなぞって終点まで届かせる。線から外れたら失敗
-// 終わり: 終端の端子に届けば成功。線の外へ指が外れれば失敗
+// 終わり: 終端の端子に届けば成功。線の外へ指が外れれば失敗。開始から26秒で時間切れ
 // @mechanic: trace
 // @theme: circuit_fuse_bench
 // 世界観: 解体待ちの旧型制御盤。整備士が焼けかけた導線をたどり、切れる前に終端の端子まで指でつないで安全を確かめる
@@ -89,7 +89,11 @@
     return { dist: best, len: bestLen };
   }
 
+  var ROUND_DEADLINE = 26;
+  var roundTimeLeft;
+
   function initGame() {
+    roundTimeLeft = ROUND_DEADLINE;
     progress = 0; cursorX = PTS[0].x; cursorY = PTS[0].y;
     done = false; endWait = 0; finished = false;
     ready = 0.8; hitStop = 0; shake = 0;
@@ -189,6 +193,10 @@
       return;
     }
 
+    if (!done) {
+      roundTimeLeft = Math.max(0, roundTimeLeft - dt);
+      if (roundTimeLeft === 0) { ok = false; finish(); }
+    }
     if (done) {
       endWait -= dt;
       if (endWait <= 0) {
@@ -209,6 +217,8 @@
     if (!finished) game.draw.circle(cursorX, cursorY, 12, C.accent);
 
     txt(Math.round((progress / TOTAL_LEN) * 100) + ' / 100', W / 2, H * 0.06, 30, C.white);
+    game.draw.rect(52, 16, W - 104, 9, '#182032', 0.6);
+    game.draw.rect(52, 16, (W - 104) * roundTimeLeft / ROUND_DEADLINE, 9, roundTimeLeft <= 5 ? '#f57377' : '#cde9e8');
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.50, 56, C.gold);
   });
 

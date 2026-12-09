@@ -1,7 +1,7 @@
 // J-N644-0002-breath-pearl-dive.js
 // ブレスパールダイブ — 息が続く限り潜って真珠を集め、限界が来る前に自分の意思で浮上する
 // 操作: 押し続けると潜って真珠を集める(酸素が減っていく)。規定数を集めたら指を離して浮上する
-// 終わり: 離した時点で規定数以上の真珠を集めていれば成功。酸素切れまで潜り続けると失敗
+// 終わり: 離した時点で規定数以上の真珠を集めていれば成功。酸素切れまで潜り続けると失敗。開始から26秒で時間切れ
 // @mechanic: hold_charge
 // @theme: freedive_pearl_breath
 // 世界観: 素潜り漁師が、限られた酸素だけを頼りに海底の真珠を集められるだけ集め、限界の直前で自ら判断して浮上する
@@ -163,10 +163,14 @@
     demo.gx = CX; demo.gy = diverY();
   }
 
+  var ROUND_DEADLINE = 26;
+  var roundTimeLeft = ROUND_DEADLINE;
+
   game.onUpdate(function(dt) {
     if (popT > 0) popT -= dt;
 
     if (state === S.ATTRACT) {
+      roundTimeLeft = ROUND_DEADLINE;
       if (pearls === undefined) initGame();
       bg();
       stepDemo(dt);
@@ -192,6 +196,10 @@
       return;
     }
 
+    if (state === S.PLAYING && !done) {
+      roundTimeLeft = Math.max(0, roundTimeLeft - dt);
+      if (roundTimeLeft === 0) { ok = false; finished = true; finish(); }
+    }
     if (done) {
       endWait -= dt;
       if (endWait <= 0) {
@@ -218,6 +226,10 @@
     game.draw.rect(60, 150, bw, 16, C.ink, 0.35);
     game.draw.rect(60, 150, bw * (1 - pct), 16, danger ? C.bad : C.surface);
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.5, 54, C.gold);
+    if (state === S.PLAYING) {
+      game.draw.rect(52, 16, W - 104, 9, '#182032', 0.6);
+      game.draw.rect(52, 16, (W - 104) * roundTimeLeft / ROUND_DEADLINE, 9, roundTimeLeft <= 5 ? '#f57377' : '#cde9e8');
+    }
   });
 
   game.onStart(function() {

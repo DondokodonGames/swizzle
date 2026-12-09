@@ -1,7 +1,7 @@
 // GH-3DS-0002-odd-blob.js
 // オッドブロブ — 並んだ塊の中で、わずかに息づく1つだけを探して触る。3回外すと閉じ込められたまま終わり
 // 操作: 静かに脈打っている1つを探してタップ
-// 終わり: 見つけたか(正誤) + 何回外したか + 何秒かかったか
+// 終わり: 見つけたか(正誤) + 何回外したか + 何秒かかったか。開始から26秒で時間切れ
 // @mechanic: spot
 // @theme: quiet_room
 // 世界観: 白い部屋に並ぶ塊。ほとんどは完全に静止しているが、1つだけかすかに息づいている。3回外すと部屋に閉じ込められる
@@ -68,7 +68,11 @@
     game.draw.circle(b.x - rr * 0.28, b.y - rr * 0.32, rr * 0.32, '#ffffff', 0.5);
   }
 
+  var ROUND_DEADLINE = 26;
+  var roundTimeLeft;
+
   function initGame() {
+    roundTimeLeft = ROUND_DEADLINE;
     blobs = [];
     for (var r = 0; r < ROWS; r++) {
       for (var c = 0; c < COLS; c++) blobs.push({ x: GX0 + c * GSPACE, y: GY0 + r * GSPACE });
@@ -164,6 +168,10 @@
     }
 
     // ── PLAYING ──
+    if (!done) {
+      roundTimeLeft = Math.max(0, roundTimeLeft - dt);
+      if (roundTimeLeft === 0) { ok = false; finish(); }
+    }
     if (done) {
       endWait -= dt;
       if (endWait <= 0) {
@@ -186,6 +194,8 @@
 
     txt('MISS ' + misses + ' / ' + MISS_LIMIT, W / 2, H * 0.09, 38, misses > 0 ? C.bad : C.ink);
 
+    game.draw.rect(52, 16, W - 104, 9, '#182032', 0.6);
+    game.draw.rect(52, 16, (W - 104) * roundTimeLeft / ROUND_DEADLINE, 9, roundTimeLeft <= 5 ? '#f57377' : '#cde9e8');
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.86, 70, C.gold);
   });
 

@@ -146,23 +146,27 @@
 
   function drawBeach() {
     var t = game.time.elapsed;
-    game.draw.gradient(0, GROUND - 240, [[0, C.sky], [1, '#dff4ff']]);
-    // 海(ブロックの波)
-    for (var row = 0; row < 4; row++) {
-      var y = GROUND - 240 + row * 40;
-      for (var x = -40; x < W + 40; x += 40) {
-        var ph = Math.sin(t * 2 + x * 0.02 + row) > 0.6 ? C.white : (row % 2 ? C.sea : shade(C.sea, 1.1));
-        game.draw.rect(x + (row % 2) * 20 + Math.sin(t + row) * 6, y, 40, 40, ph);
+    if (game.draw.hasImage && game.draw.hasImage('scene')) {
+      game.draw.image('scene', 0, 0, W, H);
+    } else {
+      game.draw.gradient(0, GROUND - 240, [[0, C.sky], [1, '#dff4ff']]);
+      // 海(ブロックの波)
+      for (var row = 0; row < 4; row++) {
+        var y = GROUND - 240 + row * 40;
+        for (var x = -40; x < W + 40; x += 40) {
+          var ph = Math.sin(t * 2 + x * 0.02 + row) > 0.6 ? C.white : (row % 2 ? C.sea : shade(C.sea, 1.1));
+          game.draw.rect(x + (row % 2) * 20 + Math.sin(t + row) * 6, y, 40, 40, ph);
+        }
       }
+      // 砂浜(3段の帯)
+      game.draw.rect(0, GROUND - 80, W, H - GROUND + 80, C.sand);
+      for (var c = 0; c < 26; c++) game.draw.rect((c * 97) % W, GROUND + 60 + (c * 53) % 500, 12, 12, C.sand2);
+      // パラソルと海の家(ブロック積み)
+      for (var k = 0; k < 6; k++) cube(60 + k * 48, GROUND - 120, 44, k % 2 ? C.red : C.white);
+      for (var k2 = 0; k2 < 4; k2++) cube(108 + k2 * 48, GROUND - 164, 44, k2 % 2 ? C.white : C.red);
+      cube(170, GROUND - 90, 24, C.sand3); cube(170, GROUND - 66, 24, C.sand3);
+      for (var hx = 0; hx < 5; hx++) for (var hy = 0; hy < 3; hy++) cube(760 + hx * 56, GROUND - 160 - hy * 56, 54, hy === 2 ? C.teal : '#f0e8d8');
     }
-    // 砂浜(3段の帯)
-    game.draw.rect(0, GROUND - 80, W, H - GROUND + 80, C.sand);
-    for (var c = 0; c < 26; c++) game.draw.rect((c * 97) % W, GROUND + 60 + (c * 53) % 500, 12, 12, C.sand2);
-    // パラソルと海の家(ブロック積み)
-    for (var k = 0; k < 6; k++) cube(60 + k * 48, GROUND - 120, 44, k % 2 ? C.red : C.white);
-    for (var k2 = 0; k2 < 4; k2++) cube(108 + k2 * 48, GROUND - 164, 44, k2 % 2 ? C.white : C.red);
-    cube(170, GROUND - 90, 24, C.sand3); cube(170, GROUND - 66, 24, C.sand3);
-    for (var hx = 0; hx < 5; hx++) for (var hy = 0; hy < 3; hy++) cube(760 + hx * 56, GROUND - 160 - hy * 56, 54, hy === 2 ? C.teal : '#f0e8d8');
     // 砂の輪(ブロックで描いた線)
     for (var rx = RING_L; rx <= RING_R; rx += 36) {
       game.draw.rect(rx, GROUND + 22, 26, 10, C.sand3);

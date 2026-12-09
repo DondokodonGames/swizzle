@@ -1,7 +1,7 @@
 // J-N641-0001-market-crate-shuffle.js
 // 露店の木箱シャッフル探し — 宝石が入った木箱を見せてから入れ替え、止まった後にどれか見抜く
 // 操作: 木箱が入れ替わる様子をよく見て覚え、止まったら宝石が入っていると思う木箱を1つタップする
-// 終わり: 正しい木箱を当てれば成功。外れれば失敗
+// 終わり: 正しい木箱を当てれば成功。外れれば失敗。開始から26秒で時間切れ
 // @mechanic: spot
 // @theme: market_stall_crate_find
 // 世界観: 旅の露店商が並べた4つの木箱の1つに宝石を見せてから素早く入れ替え、客が最後にどの箱に入っているかを見抜けるか試す
@@ -160,8 +160,12 @@
     }
   }
 
+  var ROUND_DEADLINE = 26;
+  var roundTimeLeft = ROUND_DEADLINE;
+
   game.onUpdate(function(dt) {
     if (state === S.ATTRACT) {
+      roundTimeLeft = ROUND_DEADLINE;
       if (slotOrder === undefined) initGame();
       stepDemo(dt);
       bg(game.time.elapsed);
@@ -183,6 +187,10 @@
       return;
     }
 
+    if (state === S.PLAYING && !done) {
+      roundTimeLeft = Math.max(0, roundTimeLeft - dt);
+      if (roundTimeLeft === 0) { ok = false; finished = true; finish(); }
+    }
     if (done) {
       endWait -= dt;
       if (endWait <= 0) {
@@ -215,6 +223,10 @@
 
     txt(phase === 'guess' ? 'GO!' : (swapsDone + ' / ' + SWAPS), W / 2, H * 0.08, 28, C.ink);
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.5, 56, C.gold);
+    if (state === S.PLAYING) {
+      game.draw.rect(52, 16, W - 104, 9, '#182032', 0.6);
+      game.draw.rect(52, 16, (W - 104) * roundTimeLeft / ROUND_DEADLINE, 9, roundTimeLeft <= 5 ? '#f57377' : '#cde9e8');
+    }
   });
 
   game.onStart(function() {

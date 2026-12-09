@@ -93,7 +93,11 @@
   }
 
   function bg() {
-    game.draw.gradient(0, H, [[0, C.bg1], [1, C.bg2]]);
+    if (game.draw.hasImage && game.draw.hasImage('scene')) {
+      game.draw.image('scene', 0, 0, W, H);
+    } else {
+      game.draw.gradient(0, H, [[0, C.bg1], [1, C.bg2]]);
+    }
     game.draw.rect(0, H * 0.22, W, H * 0.61, '#222c44', 0.36);
     for (var i = 0; i < 11; i++) {
       var y = H * 0.23 + i * 94;

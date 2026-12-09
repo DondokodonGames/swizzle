@@ -1,7 +1,7 @@
 // I-DS-0023-wire-bend-angle.js
 // ワイヤーベンド — 台に固定された針金の先端を指でつまんで倒し、示された角度に曲げて合わせる
 // 操作: 針金の先端(丸い持ち手)を指で押さえたままドラッグすると根元を軸に倒れる。3本連続で角度マークに合わせて指を離す
-// 終わり: 3本とも許容角度内で離せば成功。角度がずれたまま離す/範囲を大きく超えると失敗
+// 終わり: 3本とも許容角度内で離せば成功。角度がずれたまま離す/範囲を大きく超えると失敗。開始から26秒で時間切れ
 // @mechanic: drag_follow
 // @theme: wire_bending_bench
 // 世界観: 街角の金属加工台。見習い職人が師匠の指す角度に合わせて、一本の針金を根元から曲げて仕上げていく
@@ -155,8 +155,12 @@
     demo.gx = tip.x; demo.gy = tip.y;
   }
 
+  var ROUND_DEADLINE = 26;
+  var roundTimeLeft = ROUND_DEADLINE;
+
   game.onUpdate(function(dt) {
     if (state === S.ATTRACT) {
+      roundTimeLeft = ROUND_DEADLINE;
       if (round === undefined) initGame();
       bg();
       stepDemo(dt);
@@ -183,6 +187,10 @@
       return;
     }
 
+    if (state === S.PLAYING && !done) {
+      roundTimeLeft = Math.max(0, roundTimeLeft - dt);
+      if (roundTimeLeft === 0) { ok = false; finished = true; finish(); }
+    }
     if (done) {
       endWait -= dt;
       if (endWait <= 0) {
@@ -206,6 +214,10 @@
     game.draw.rect(60, 150, W - 120, 16, '#00000030', 1);
     game.draw.rect(60, 150, (W - 120) * (cleared / ROUNDS), 16, C.gold);
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.32, 56, C.gold);
+    if (state === S.PLAYING) {
+      game.draw.rect(52, 16, W - 104, 9, '#182032', 0.6);
+      game.draw.rect(52, 16, (W - 104) * roundTimeLeft / ROUND_DEADLINE, 9, roundTimeLeft <= 5 ? '#f57377' : '#cde9e8');
+    }
   });
 
   game.onStart(function() {

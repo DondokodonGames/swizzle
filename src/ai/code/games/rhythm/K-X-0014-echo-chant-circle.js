@@ -1,7 +1,7 @@
 // K-X-0014-echo-chant-circle.js
 // こだま太鼓の輪 — 輪の中心が打った掛け声の順番を聞き終えた直後、同じ順に太鼓を打ち返す
 // 操作: 4つの太鼓が光って鳴る順番を最後まで聞き、鳴り終わったら同じ順にタップして打ち返す
-// 終わり: 3ラウンド(2→3→4打)すべて正しい順で打ち返せれば成功。1回でも順を外す/早打ちすれば失敗
+// 終わり: 3ラウンド(2→3→4打)すべて正しい順で打ち返せれば成功。1回でも順を外す/早打ちすれば失敗。開始から26秒で時間切れ
 // @mechanic: memory_sequence
 // @theme: drum_circle_call_response
 // 世界観: 夜の広場に集う太鼓の輪。中心の音頭取りが打つ掛け声の順番を耳だけで覚え、鳴り終わった直後に同じ順で打ち返す新入りの試練
@@ -64,7 +64,11 @@
     return s;
   }
 
+  var ROUND_DEADLINE = 26;
+  var roundTimeLeft;
+
   function initGame() {
+    roundTimeLeft = ROUND_DEADLINE;
     roundIdx = 0; seq = newSeq(ROUND_LEN[0]); showIdx = -1; showT = 0; gapT = 0.5; inputIdx = 0; phase = 'show';
     done = false; endWait = 0; finished = false;
     ready = 0.8; hitStop = 0; shake = 0;
@@ -185,6 +189,10 @@
       return;
     }
 
+    if (!done) {
+      roundTimeLeft = Math.max(0, roundTimeLeft - dt);
+      if (roundTimeLeft === 0) { ok = false; finish(); }
+    }
     if (done) {
       endWait -= dt;
       if (endWait <= 0) {
@@ -206,6 +214,8 @@
     drawDrums(phase === 'show' && showIdx >= 0 && showIdx < seq.length ? seq[showIdx] : -1);
 
     txt('R' + (roundIdx + 1) + '  ' + (phase === 'show' ? '聴く' : (inputIdx + '/' + seq.length)), W / 2, H * 0.10, 32, C.white);
+    game.draw.rect(52, 16, W - 104, 9, '#182032', 0.6);
+    game.draw.rect(52, 16, (W - 104) * roundTimeLeft / ROUND_DEADLINE, 9, roundTimeLeft <= 5 ? '#f57377' : '#cde9e8');
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.24, 58, C.gold);
   });
 

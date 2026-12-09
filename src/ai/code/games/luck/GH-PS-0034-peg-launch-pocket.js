@@ -1,7 +1,7 @@
 // GH-PS-0034-peg-launch-pocket.js
 // ペグランチポケット — 引いて放った玉が釘の海を跳ねて落ちる。中央の穴を狙う
 // 操作: 玉を下に引いて狙いと強さを決め、離して発射。落下中は釘に当たって不規則に跳ねる
-// 終わり: 3球の合計得点が目標以上ならクリア。届かなければゲームオーバー
+// 終わり: 3球の合計得点が目標以上ならクリア。届かなければゲームオーバー。開始から26秒で時間切れ
 // @mechanic: slingshot
 // @theme: neon_peg_parlor
 // 世界観: ネオンが唸る夜のペグ場。玉の精が釘の群れを抜けて、中央の金の穴を目指す
@@ -83,7 +83,11 @@
     fever = shotIdx === SHOTS_TOTAL - 1 || game.random(0, 1) < 0.3;
   }
 
+  var ROUND_DEADLINE = 26;
+  var roundTimeLeft;
+
   function initGame() {
+    roundTimeLeft = ROUND_DEADLINE;
     shotIdx = 0; totalScore = 0; done = false; endWait = 0; finished = false;
     ready = 0.8; hitStop = 0; shake = 0; milestoneShown = false;
     startShot();
@@ -330,6 +334,10 @@
     }
 
     // ── PLAYING ──
+    if (!done) {
+      roundTimeLeft = Math.max(0, roundTimeLeft - dt);
+      if (roundTimeLeft === 0) { ok = false; finish(); }
+    }
     if (done) {
       endWait -= dt;
       if (endWait <= 0) {
@@ -360,6 +368,8 @@
 
     txt('SHOT ' + (shotIdx + 1) + ' / ' + SHOTS_TOTAL, W / 2, H * 0.06, 30, C.white);
     txt(totalScore + ' / ' + SCORE_TARGET, W / 2, H * 0.10, 26, C.gold);
+    game.draw.rect(52, 16, W - 104, 9, '#182032', 0.6);
+    game.draw.rect(52, 16, (W - 104) * roundTimeLeft / ROUND_DEADLINE, 9, roundTimeLeft <= 5 ? '#f57377' : '#cde9e8');
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.42, 58, C.gold);
   });
 

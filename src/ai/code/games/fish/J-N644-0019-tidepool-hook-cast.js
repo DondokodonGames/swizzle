@@ -1,7 +1,7 @@
 // J-N644-0019-tidepool-hook-cast.js
 // タイドプールフックキャスト — 引いて放った釣り針で、波間を漂う光る貝殻だけを釣り上げる
 // 操作: 手前の浮きを指で引いて離す(スリングショット)。狙いと強さは引いた分だけ。貝殻は左右に漂う
-// 終わり: 持ち球(5投)以内に光る貝殻を全て釣り上げれば成功。投げ尽くせば失敗
+// 終わり: 持ち球(5投)以内に光る貝殻を全て釣り上げれば成功。投げ尽くせば失敗。開始から26秒で時間切れ
 // @mechanic: slingshot
 // @theme: tidepool_hook_cast
 // 世界観: 岩場の潮だまりに座る見習い釣り人が、波間を漂いながら流れていく光る貝殻を、引いて放つ釣り針だけで狙い澄まして釣り上げる
@@ -59,7 +59,11 @@
 
   var shells, shots, caught, hook, pulling, pullX, pullY, done, endWait, finished, ready, hitStop, shake, halfShown;
 
+  var ROUND_DEADLINE = 26;
+  var roundTimeLeft;
+
   function initGame() {
+    roundTimeLeft = ROUND_DEADLINE;
     shells = makeShells();
     shots = SHOTS_TOTAL; caught = 0;
     hook = null; pulling = false; pullX = LAUNCH.x; pullY = LAUNCH.y;
@@ -239,6 +243,10 @@
       return;
     }
 
+    if (!done) {
+      roundTimeLeft = Math.max(0, roundTimeLeft - dt);
+      if (roundTimeLeft === 0) { ok = false; finish(); }
+    }
     if (done) {
       endWait -= dt;
       if (endWait <= 0) {
@@ -265,6 +273,8 @@
       var sx = W * 0.5 - (SHOTS_TOTAL - 1) * 22 + i * 44;
       game.draw.circle(sx, H * 0.145, 10, i < shots ? C.gold : C.water);
     }
+    game.draw.rect(52, 16, W - 104, 9, '#182032', 0.6);
+    game.draw.rect(52, 16, (W - 104) * roundTimeLeft / ROUND_DEADLINE, 9, roundTimeLeft <= 5 ? '#f57377' : '#cde9e8');
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.42, 54, C.gold);
   });
 

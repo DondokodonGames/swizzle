@@ -1,7 +1,7 @@
 // I-Switch2-0009-shadow-mimic-dance.js
 // シャドウミミック — 灯りの下で踊る相方の影を見て、同じ順に体の位置(頭・両手・足)をタップして真似る
 // 操作: 相方が光った部位の順番を覚え、消灯後に同じ順で自分の影の対応する部位をタップする
-// 終わり: 全ラウンド(3ラウンド、最長4手)を正しく真似られれば成功。順番を間違えれば失敗
+// 終わり: 全ラウンド(3ラウンド、最長4手)を正しく真似られれば成功。順番を間違えれば失敗。開始から26秒で時間切れ
 // @mechanic: memory_sequence
 // @theme: shadow_puppet_mirror_dance
 // 世界観: 提灯明かりの見世物小屋。壁に映る相方の影絵が体の部位を順に光らせて踊り、それを見た者が同じ順で自分の影を真似る芸
@@ -57,7 +57,11 @@
     return s;
   }
 
+  var ROUND_DEADLINE = 26;
+  var roundTimeLeft;
+
   function initGame() {
+    roundTimeLeft = ROUND_DEADLINE;
     round = 0; done = false; endWait = 0; finished = false;
     ready = 0.8; hitStop = 0; shake = 0;
     litPart = -1; playerHit = -1;
@@ -176,6 +180,10 @@
       return;
     }
 
+    if (!done) {
+      roundTimeLeft = Math.max(0, roundTimeLeft - dt);
+      if (roundTimeLeft === 0) { ok = false; finish(); }
+    }
     if (done) {
       endWait -= dt;
       if (endWait <= 0) {
@@ -204,6 +212,8 @@
     txt(round + ' / ' + ROUNDS, W / 2, H * 0.06, 30, C.ink);
     game.draw.rect(60, 150, W - 120, 16, '#00000020', 0.5);
     game.draw.rect(60, 150, (W - 120) * (round / ROUNDS), 16, C.gold);
+    game.draw.rect(52, 16, W - 104, 9, '#182032', 0.6);
+    game.draw.rect(52, 16, (W - 104) * roundTimeLeft / ROUND_DEADLINE, 9, roundTimeLeft <= 5 ? '#f57377' : '#cde9e8');
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.75, 54, C.gold);
   });
 

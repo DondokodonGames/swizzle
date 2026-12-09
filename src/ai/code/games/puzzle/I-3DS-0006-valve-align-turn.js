@@ -1,7 +1,7 @@
 // I-3DS-0006-valve-align-turn.js
 // バルブアライン — 円を描いて指でバルブを回し、示された矢印の向きにぴったり合わせる
 // 操作: バルブの上で指を円を描くように動かして回転させ、示された矢印の角度に合わせて指を離す
-// 終わり: 規定回数(3回)すべて許容角度内で止めれば成功。1回でも外せば失敗
+// 終わり: 規定回数(3回)すべて許容角度内で止めれば成功。1回でも外せば失敗。開始から26秒で時間切れ
 // @mechanic: rotate_gesture
 // @theme: pipe_valve_alignment
 // 世界観: 地下水路の配管室。示された矢印の向きに合わせてバルブを回し切る整備士。合わせ損なえば水が噴き出す
@@ -184,8 +184,12 @@
     demo.gy = CY + Math.sin(demo.ang - Math.PI / 2) * handR;
   }
 
+  var ROUND_DEADLINE = 26;
+  var roundTimeLeft = ROUND_DEADLINE;
+
   game.onUpdate(function(dt) {
     if (state === S.ATTRACT) {
+      roundTimeLeft = ROUND_DEADLINE;
       if (round === undefined) initGame();
       bg();
       stepDemo(dt);
@@ -211,6 +215,10 @@
       return;
     }
 
+    if (state === S.PLAYING && !done) {
+      roundTimeLeft = Math.max(0, roundTimeLeft - dt);
+      if (roundTimeLeft === 0) { ok = false; finished = true; finish(); }
+    }
     if (done) {
       endWait -= dt;
       if (endWait <= 0) {
@@ -233,6 +241,10 @@
     game.draw.rect(60, 150, W - 120, 16, C.ink, 0.5);
     game.draw.rect(60, 150, (W - 120) * (aligned / TOTAL), 16, C.gold);
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.80, 56, C.gold);
+    if (state === S.PLAYING) {
+      game.draw.rect(52, 16, W - 104, 9, '#182032', 0.6);
+      game.draw.rect(52, 16, (W - 104) * roundTimeLeft / ROUND_DEADLINE, 9, roundTimeLeft <= 5 ? '#f57377' : '#cde9e8');
+    }
   });
 
   game.onStart(function() {

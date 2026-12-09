@@ -263,7 +263,7 @@
       state = S.PLAYING; initGame(); demo.t = 0;
       return;
     }
-    if (state === S.RESULT) { state = S.ATTRACT; initGame(); demo.t = 0; return; }
+    if (state === S.RESULT) return;
   });
   game.onPress(function(x, y) {
     if (state !== S.PLAYING) return;
@@ -300,7 +300,6 @@
       if (ok && score > (game.best || 0)) txt('NEW RECORD', W / 2, H * 0.54, 50, C.mint);
       else if (!ok) txt('あと' + (NEEDED - lit) + '個!', W / 2, H * 0.54, 50, C.gold);
       else txt('BEST ' + (game.best || 0), W / 2, H * 0.54, 40, C.white);
-      if (Math.floor(game.time.elapsed * 2) % 2 === 0) txt('TAP TO CONTINUE', W / 2, H * 0.93, 42, C.white);
       if (!ended && resultT > 1.3) {
         ended = true;
         if (ok) game.end.success(score, { lanterns: lit, gold: golds, misses: misses });

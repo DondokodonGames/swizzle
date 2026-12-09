@@ -1,7 +1,7 @@
 // GH-PS-0081-maze-trace.js
 // メイズトレース — 見下ろしの迷路を指でなぞって出口へ。壁に触れたら終わり
 // 操作: 入口から出口まで、通路からはみ出さないよう指でなぞる
-// 終わり: 出口に着けば成功。壁に触れれば失敗
+// 終わり: 出口に着けば成功。壁に触れれば失敗。開始から26秒で時間切れ
 // @mechanic: trace
 // @theme: overhead_maze
 // 世界観: 見下ろしの石造りの迷路。入口から出口まで一本の通路が曲がりくねる。通路の外は壁で、触れれば失格
@@ -89,7 +89,11 @@
     return { dist: best, len: bestLen };
   }
 
+  var ROUND_DEADLINE = 26;
+  var roundTimeLeft;
+
   function initGame() {
+    roundTimeLeft = ROUND_DEADLINE;
     progress = 0; cursorX = PTS[0].x; cursorY = PTS[0].y;
     done = false; endWait = 0; finished = false;
     ready = 0.8; hitStop = 0; shake = 0;
@@ -190,6 +194,10 @@
       return;
     }
 
+    if (!done) {
+      roundTimeLeft = Math.max(0, roundTimeLeft - dt);
+      if (roundTimeLeft === 0) { ok = false; finish(); }
+    }
     if (done) {
       endWait -= dt;
       if (endWait <= 0) {
@@ -210,6 +218,8 @@
     if (!finished) game.draw.circle(cursorX, cursorY, 14, C.accent);
 
     txt(Math.round((progress / TOTAL_LEN) * 100) + ' / ' + 100, W / 2, H * 0.06, 32, C.white);
+    game.draw.rect(52, 16, W - 104, 9, '#182032', 0.6);
+    game.draw.rect(52, 16, (W - 104) * roundTimeLeft / ROUND_DEADLINE, 9, roundTimeLeft <= 5 ? '#f57377' : '#cde9e8');
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.50, 58, C.gold);
   });
 

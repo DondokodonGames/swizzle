@@ -1,7 +1,7 @@
 // I-DS-0014-tent-seam-zip.js
 // テントシーラー — 嵐の夜、裂けたテントの合わせ目を指でジッパーをなぞり上げて閉じる
 // 操作: つまみを合わせ目の線に沿って下から上へなぞり動かす。突風の間は線が細くなるので慎重に
-// 終わり: 頂上まで閉じきれば成功。線からはみ出せば裂け目が広がり失敗
+// 終わり: 頂上まで閉じきれば成功。線からはみ出せば裂け目が広がり失敗。開始から26秒で時間切れ
 // @mechanic: trace
 // @theme: storm_tent_seam
 // 世界観: 嵐の野営地。テント番のアライグマが、風で裂けた入口の合わせ目をジッパーづたいに閉じきる
@@ -99,7 +99,11 @@
     return { dist: best, len: bestLen };
   }
 
+  var ROUND_DEADLINE = 26;
+  var roundTimeLeft;
+
   function initGame() {
+    roundTimeLeft = ROUND_DEADLINE;
     progress = 0; cursorX = PTS[0].x; cursorY = PTS[0].y;
     done = false; endWait = 0; finished = false; milestoneShown = false;
     ready = 0.8; hitStop = 0; shake = 0;
@@ -214,6 +218,10 @@
       return;
     }
 
+    if (!done) {
+      roundTimeLeft = Math.max(0, roundTimeLeft - dt);
+      if (roundTimeLeft === 0) { ok = false; finish(); }
+    }
     if (done) {
       endWait -= dt;
       if (endWait <= 0) {
@@ -239,6 +247,8 @@
     }
 
     txt(Math.round((progress / TOTAL_LEN) * 100) + ' / 100', W / 2, H * 0.06, 32, C.white);
+    game.draw.rect(52, 16, W - 104, 9, '#182032', 0.6);
+    game.draw.rect(52, 16, (W - 104) * roundTimeLeft / ROUND_DEADLINE, 9, roundTimeLeft <= 5 ? '#f57377' : '#cde9e8');
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.5, 58, C.gold);
   });
 

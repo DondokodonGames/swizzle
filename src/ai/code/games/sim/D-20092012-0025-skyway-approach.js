@@ -1,7 +1,7 @@
 // D-20092012-0025-skyway-approach.js
 // スカイウェイ・アプローチ — 指で描く進入路に小さな飛行機を沿わせ、横切る便を避けて滑走路へ導く
 // 操作: 飛行機の近くを指で押さえて進入路の内側をなぞるようにドラッグし続ける。路の外に出ると失敗
-// 終わり: 滑走路まで導けば成功。路からはみ出すか横切る便に触れれば失敗
+// 終わり: 滑走路まで導けば成功。路からはみ出すか横切る便に触れれば失敗。開始から26秒で時間切れ
 // @mechanic: guide_path
 // @theme: night_sky_approach
 // 世界観: 夜間の小さな空港。着陸誘導員が一機の便を光の誘導路に沿わせ、横切る他機を避けながら滑走路まで導く
@@ -97,7 +97,11 @@
     ];
   }
 
+  var ROUND_DEADLINE = 26;
+  var roundTimeLeft;
+
   function initGame() {
+    roundTimeLeft = ROUND_DEADLINE;
     progress = 0; planeX = PTS[0].x; planeY = PTS[0].y;
     done = false; endWait = 0; finished = false;
     ready = 0.8; hitStop = 0; shake = 0;
@@ -235,6 +239,10 @@
       return;
     }
 
+    if (!done) {
+      roundTimeLeft = Math.max(0, roundTimeLeft - dt);
+      if (roundTimeLeft === 0) { ok = false; finish(); }
+    }
     if (done) {
       endWait -= dt;
       if (endWait <= 0) {
@@ -256,6 +264,8 @@
     if (!finished) game.draw.sprite(PLANE_SPRITE, { '#': C.plane }, planeX, planeY, 10, { anchor: 'center' });
 
     txt(Math.round((progress / TOTAL_LEN) * 100) + ' / 100', W / 2, H * 0.06, 30, C.white);
+    game.draw.rect(52, 16, W - 104, 9, '#182032', 0.6);
+    game.draw.rect(52, 16, (W - 104) * roundTimeLeft / ROUND_DEADLINE, 9, roundTimeLeft <= 5 ? '#f57377' : '#cde9e8');
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.50, 56, C.gold);
   });
 

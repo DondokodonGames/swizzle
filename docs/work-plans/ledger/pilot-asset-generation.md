@@ -13,3 +13,11 @@ Create a production game-art atlas, landscape 3:2, EXACTLY FIVE equal-width colu
 ## original-jingle
 
 Codexが各ゲームの舞台に合わせて3音の音列と音色を作曲。Python標準ライブラリで加算合成し、FFmpegで48/100秒のモノラルVorbisに変換。プロンプトは「各ゲームの舞台を連想させるオリジナルの3音による短い開始ジングル。既存の曲や効果音を使わない。拍判定やプレイ中の伴奏に重ねない」。
+
+## premium-stage-atlas
+
+2026-12-09（JST）。ImageGenで制作した4分割のオリジナル背景。制作時の指示は「左上にオーロラの氷山救助、右上に黄と紺の六角カーゴ倉庫、左下に青いネオンの夜間リング、右下に立体的な色ブロックの砂浜。キャラクター、文字、ロゴ、UIを入れず、中央の操作対象が読めるようにする」。4枚を切り出し、9:16のWebPに変換した。
+
+## material-attack
+
+2026-12-09（JST）。上記4ゲームに、作品ごとの異なる3音と倍音を組み合わせた開始ジングルを制作した。Pythonで加算合成し、FFmpegでモノラルVorbisに変換。音域は対応表の `midi` に記録している。RMS −18 dBFSを目標とし、ピーク上限は −8 dBFS。

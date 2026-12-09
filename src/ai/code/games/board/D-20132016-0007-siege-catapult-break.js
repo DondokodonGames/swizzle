@@ -1,7 +1,7 @@
 // D-20132016-0007-siege-catapult-break.js
 // 攻城カタパルト・ブレイク — 巻き上げレバーを長押しで力を溜め、離して城門の塔を撃ち崩す
 // 操作: 画面を長押しして力ゲージを溜め、狙い目の範囲内で指を離して発射する
-// 終わり: 塔に3回良い一撃を当てれば成功。溜めすぎて暴発するか規定時間切れなら失敗
+// 終わり: 塔に3回良い一撃を当てれば成功。溜めすぎて暴発するか規定時間切れなら失敗。開始から26秒で時間切れ
 // @mechanic: hold_charge
 // @theme: siege_catapult_break
 // 世界観: 城壁都市を囲む攻城戦。投石機の巻き上げレバーを長押しで溜め、狙い目のタイミングで離して城門の塔を撃ち崩す攻城兵
@@ -157,8 +157,12 @@
     if (demoFlash > 0) demoFlash -= dt;
   }
 
+  var ROUND_DEADLINE = 26;
+  var roundTimeLeft = ROUND_DEADLINE;
+
   game.onUpdate(function(dt) {
     if (state === S.ATTRACT) {
+      roundTimeLeft = ROUND_DEADLINE;
       bg();
       stepDemo(dt);
       drawScene(demoHp, demoCharge, game.time.elapsed, demoFlash, true);
@@ -183,6 +187,10 @@
       return;
     }
 
+    if (state === S.PLAYING && !done) {
+      roundTimeLeft = Math.max(0, roundTimeLeft - dt);
+      if (roundTimeLeft === 0) { ok = false; finished = true; finish(); }
+    }
     if (done) {
       endWait -= dt;
       if (endWait <= 0) {
@@ -222,6 +230,10 @@
     game.draw.rect(60, 150, W - 120, 16, C.ink, 0.5);
     game.draw.rect(60, 150, (W - 120) * (hits / WIN_SCORE), 16, C.gold);
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.5, 58, C.gold);
+    if (state === S.PLAYING) {
+      game.draw.rect(52, 16, W - 104, 9, '#182032', 0.6);
+      game.draw.rect(52, 16, (W - 104) * roundTimeLeft / ROUND_DEADLINE, 9, roundTimeLeft <= 5 ? '#f57377' : '#cde9e8');
+    }
   });
 
   game.onStart(function() {

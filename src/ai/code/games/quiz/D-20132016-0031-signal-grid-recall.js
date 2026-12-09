@@ -1,7 +1,7 @@
 // D-20132016-0031-signal-grid-recall.js
 // シグナルグリッド・リコール — 光った黒信号灯の順番を覚え、同じ順にタップして打ち返す
 // 操作: 並んだ信号灯のうち黒だけが順に光る。覚えて、光った順どおりにタップして打ち返す
-// 終わり: 4灯すべて正しい順で打ち返せば成功。白信号に触れる/順番を外す/反応が遅れると失敗
+// 終わり: 4灯すべて正しい順で打ち返せば成功。白信号に触れる/順番を外す/反応が遅れると失敗。開始から26秒で時間切れ
 // @mechanic: memory_sequence
 // @theme: night_signal_grid_recall
 // 世界観: 山あいの夜間通信基地。固定された信号灯のうち黒だけが順に光る暗号を、寸分違わず打ち返す通信士
@@ -62,7 +62,11 @@
     return blackIdx.slice(0, SEQ_LEN);
   }
 
+  var ROUND_DEADLINE = 26;
+  var roundTimeLeft;
+
   function initGame() {
+    roundTimeLeft = ROUND_DEADLINE;
     buildGrid(); seq = buildSeq();
     phase = 'show'; showIdx = -1; phaseT = 0.5; inputIdx = 0; correct = 0; litCell = -1;
     finished = false; done = false; endWait = 0;
@@ -146,7 +150,7 @@
     demo.t += dt;
     var cyc = demo.t % 6.2;
     if (cyc < dt || demo.t <= dt) { initGame(); demo.step = 0; }
-    stepPlay(dt);
+    if (!finished) stepPlay(dt);
     if (phase === 'input' && !finished) {
       var wantWrong = Math.floor(demo.t / 6.2) % 3 === 2 && demo.step === inputIdx;
       var targetIdx = wantWrong ? (seq[inputIdx] + 1) % CELLS.length : seq[inputIdx];
@@ -158,6 +162,7 @@
         litCell = targetIdx;
         if (targetIdx === seq[inputIdx] && CELLS[targetIdx].color === 'B') {
           correct++; inputIdx++; phaseT = INPUT_TIMEOUT;
+          if (inputIdx === seq.length) finished = true;
           game.feedback.good(c.x, c.y, { text: 'GOOD', color: C.good });
           game.fx.burst(c.x, c.y, { color: C.gold, count: 10, speed: 300 });
         } else {
@@ -206,6 +211,10 @@
       return;
     }
 
+    if (!done) {
+      roundTimeLeft = Math.max(0, roundTimeLeft - dt);
+      if (roundTimeLeft === 0) { ok = false; finish(); }
+    }
     if (done) {
       endWait -= dt;
       if (endWait <= 0) {
@@ -232,6 +241,8 @@
     } else if (phase === 'input' && !finished) {
       txt('GO!', W / 2, H * 0.72, 36, C.gold);
     }
+    game.draw.rect(52, 16, W - 104, 9, '#182032', 0.6);
+    game.draw.rect(52, 16, (W - 104) * roundTimeLeft / ROUND_DEADLINE, 9, roundTimeLeft <= 5 ? '#f57377' : '#cde9e8');
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.28, 48, C.gold);
   });
 

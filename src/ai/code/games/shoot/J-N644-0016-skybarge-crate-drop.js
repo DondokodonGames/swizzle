@@ -1,7 +1,7 @@
 // J-N644-0016-skybarge-crate-drop.js
 // スカイバージクレートドロップ — 左右に揺れる飛行船から、地上の目印にちょうど重なった瞬間だけ荷箱を落とす
 // 操作: 飛行船が地上の目印の真上に来た瞬間にタップして荷箱を投下する
-// 終わり: 規定数(5個)全て的に命中させれば成功。1個でも外せば失敗
+// 終わり: 規定数(5個)全て的に命中させれば成功。1個でも外せば失敗。開始から26秒で時間切れ
 // @mechanic: drop_timing
 // @theme: skybarge_relief_crate_drop
 // 世界観: 左右に揺れながら進む救援飛行船の投下員が、地上に置かれた受け取り目印の真上を通過する一瞬だけを狙って荷箱を落とし続ける
@@ -56,7 +56,11 @@
     crate = null;
   }
 
+  var ROUND_DEADLINE = 26;
+  var roundTimeLeft;
+
   function initGame() {
+    roundTimeLeft = ROUND_DEADLINE;
     round = 0; hits = 0; bargePhase = -Math.PI / 2; bargeSpeed = 1.15; halfShown = false;
     done = false; endWait = 0; finished = false; ready = 0.8; hitStop = 0; shake = 0;
     newRound();
@@ -182,6 +186,10 @@
       return;
     }
 
+    if (!done) {
+      roundTimeLeft = Math.max(0, roundTimeLeft - dt);
+      if (roundTimeLeft === 0) { ok = false; finish(); }
+    }
     if (done) {
       endWait -= dt;
       if (endWait <= 0) {
@@ -208,6 +216,8 @@
     txt(hits + ' / ' + TOTAL, W / 2, H * 0.06, 30, C.white);
     game.draw.rect(60, 150, W - 120, 16, C.ink, 0.3);
     game.draw.rect(60, 150, (W - 120) * (hits / TOTAL), 16, C.gold);
+    game.draw.rect(52, 16, W - 104, 9, '#182032', 0.6);
+    game.draw.rect(52, 16, (W - 104) * roundTimeLeft / ROUND_DEADLINE, 9, roundTimeLeft <= 5 ? '#f57377' : '#cde9e8');
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.5, 56, C.gold);
   });
 

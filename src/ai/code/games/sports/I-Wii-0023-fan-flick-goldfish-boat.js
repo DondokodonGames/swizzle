@@ -1,7 +1,7 @@
 // I-Wii-0023-fan-flick-goldfish-boat.js
 // ファン・フリック・ボート — 夜店の紙舟に扇であおぎ、狙った輪の中まで滑らせて止める
 // 操作: 紙舟を指で引き寄せてから、狙う方向へ大きく振って弾き飛ばす(引いて放すフリック)
-// 終わり: 舟が的の輪の中で止まれば成功。輪を外れる・岸を越えれば失敗(一発勝負)
+// 終わり: 舟が的の輪の中で止まれば成功。輪を外れる・岸を越えれば失敗(一発勝負)。開始から26秒で時間切れ
 // @mechanic: flick_launch
 // @theme: festival_pond_paper_boat
 // 世界観: 夜店の紙舟すくい屋台で、店主が紙舟に団扇の風を大きく送り、池に浮かぶ的の輪へ滑らせ届ける
@@ -48,7 +48,11 @@
     ringY = POND_TOP + (POND_BOTTOM - POND_TOP) * (0.15 + game.random(0, 0.35));
   }
 
+  var ROUND_DEADLINE = 26;
+  var roundTimeLeft;
+
   function initGame() {
+    roundTimeLeft = ROUND_DEADLINE;
     boatX = STALL.x; boatY = STALL.y - 40; vx = 0; vy = 0;
     dragging = false; pullX = boatX; pullY = boatY;
     launched = false; resolved = false; done = false; endWait = 0; finished = false;
@@ -175,6 +179,10 @@
       return;
     }
 
+    if (!done) {
+      roundTimeLeft = Math.max(0, roundTimeLeft - dt);
+      if (roundTimeLeft === 0) { ok = false; finish(); }
+    }
     if (done) {
       endWait -= dt;
       if (endWait <= 0) {
@@ -226,6 +234,8 @@
     txt(pct2 + ' / ' + 100, W / 2, H * 0.06, 32, C.white);
     game.draw.rect(60, 150, W - 120, 16, C.ink, 0.5);
     game.draw.rect(60, 150, (W - 120) * (pct2 / 100), 16, C.gold);
+    game.draw.rect(52, 16, W - 104, 9, '#182032', 0.6);
+    game.draw.rect(52, 16, (W - 104) * roundTimeLeft / ROUND_DEADLINE, 9, roundTimeLeft <= 5 ? '#f57377' : '#cde9e8');
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.5, 58, C.gold);
   });
 

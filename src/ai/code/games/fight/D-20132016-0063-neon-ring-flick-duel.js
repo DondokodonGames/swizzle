@@ -1,7 +1,7 @@
 // D-20132016-0063-neon-ring-flick-duel.js
 // ネオンリングフリックデュエル — 光る円形リングの上で、自分のコマを指で引いて弾き、相手のコマをリング外へ押し出す
 // 操作: 自分のコマを指で引いて狙いと強さを決め、離して弾く。当てるたびに相手が外側へ押される
-// 終わり: 相手を規定回数(3回)押し出せば成功。自分のコマがリング外へ出るか、規定打数を使い切れば失敗
+// 終わり: 相手を規定回数(3回)押し出せば成功。自分のコマがリング外へ出るか、規定打数を使い切れば失敗。開始から26秒で時間切れ
 // @mechanic: flick_launch
 // @theme: neon_arena_knockback_duel
 // 世界観: 夜のリングで向かい合う二体の光る石像戦士。互いにコマをぶつけ合い、リングの外まで相手を弾き出した方が勝つ一騎打ち
@@ -62,7 +62,11 @@
 
   function enemyPos() { return { x: CX, y: CY - enemyDist }; }
 
+  var ROUND_DEADLINE = 26;
+  var roundTimeLeft;
+
   function initGame() {
+    roundTimeLeft = ROUND_DEADLINE;
     hits = 0; attemptsUsed = 0; enemyDist = RING_R * 0.32;
     px = START_X; py = START_Y; pvx = 0; pvy = 0; flying = false;
     aiming = false; aimStart = null; aimNow = null;
@@ -227,6 +231,10 @@
       return;
     }
 
+    if (!done) {
+      roundTimeLeft = Math.max(0, roundTimeLeft - dt);
+      if (roundTimeLeft === 0) { ok = false; finish(); }
+    }
     if (done) {
       endWait -= dt;
       if (endWait <= 0) {
@@ -260,6 +268,8 @@
       var used = i < attemptsUsed;
       game.draw.circle(W * 0.5 - (ATTEMPTS_MAX - 1) * 24 + i * 48, H * 0.86, 14, used ? C.ink : C.gold, used ? 0.5 : 1);
     }
+    game.draw.rect(52, 16, W - 104, 9, '#182032', 0.6);
+    game.draw.rect(52, 16, (W - 104) * roundTimeLeft / ROUND_DEADLINE, 9, roundTimeLeft <= 5 ? '#f57377' : '#cde9e8');
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.5, 58, C.gold);
   });
 

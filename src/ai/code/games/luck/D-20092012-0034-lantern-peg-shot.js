@@ -1,7 +1,7 @@
 // D-20092012-0034-lantern-peg-shot.js
 // ランタンペグショット — 玉を引いて放ち、光る色の提灯釘だけを撃ち落とす
 // 操作: 手前の玉入れ袋を指で引いて離す(スリングショット)。狙いと強さは引いた分だけ
-// 終わり: 持ち球(4発)以内に光る提灯釘を全て消せば成功。撃ち尽くせば失敗
+// 終わり: 持ち球(4発)以内に光る提灯釘を全て消せば成功。撃ち尽くせば失敗。開始から26秒で時間切れ
 // @mechanic: slingshot
 // @theme: lantern_peg_festival
 // 世界観: 夜店の玉打ち台。台の提灯提灯マスコットが見守る中、盤面に並ぶ提灯釘のうち光る色だけを玉で撃ち落とす一発勝負の的当て
@@ -66,7 +66,11 @@
   var pegs, shots, cleared, targetTotal, ball, pulling, pullX, pullY, done, endWait, finished;
   var ready, hitStop, shake, milestoneShown;
 
+  var ROUND_DEADLINE = 26;
+  var roundTimeLeft;
+
   function initGame() {
+    roundTimeLeft = ROUND_DEADLINE;
     pegs = makePegs();
     targetTotal = 0;
     for (var i = 0; i < pegs.length; i++) if (pegs[i].target) targetTotal++;
@@ -250,6 +254,10 @@
       return;
     }
 
+    if (!done) {
+      roundTimeLeft = Math.max(0, roundTimeLeft - dt);
+      if (roundTimeLeft === 0) { ok = false; finish(); }
+    }
     if (done) {
       endWait -= dt;
       if (endWait <= 0) {
@@ -276,6 +284,8 @@
       var sx = W * 0.5 - (SHOTS_TOTAL - 1) * 22 + i * 44;
       game.draw.circle(sx, H * 0.145, 10, i < shots ? C.c4 : C.c1);
     }
+    game.draw.rect(52, 16, W - 104, 9, '#182032', 0.6);
+    game.draw.rect(52, 16, (W - 104) * roundTimeLeft / ROUND_DEADLINE, 9, roundTimeLeft <= 5 ? '#f57377' : '#cde9e8');
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.42, 54, C.c4);
   });
 

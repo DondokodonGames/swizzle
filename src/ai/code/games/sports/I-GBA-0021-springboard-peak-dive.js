@@ -1,7 +1,7 @@
 // I-GBA-0021-springboard-peak-dive.js
 // スプリングボードピークダイブ — 弾む板の反発が最大になる瞬間を見計らってボタンを押し、跳躍を決める
 // 操作: 板の反発ゲージが上下するのを見て、頂点に来た瞬間にタップする
-// 終わり: 頂点付近でタップできれば成功。ズレて押せば失敗
+// 終わり: 頂点付近でタップできれば成功。ズレて押せば失敗。開始から26秒で時間切れ
 // @mechanic: timing_one_shot
 // @theme: springboard_peak_launch
 // 世界観: 屋外プールの飛び込み板。上下に弾む板の反発力が最大になる一瞬を狙い澄まして跳ね上がるダイバー
@@ -49,7 +49,11 @@
     return p;
   }
 
+  var ROUND_DEADLINE = 26;
+  var roundTimeLeft;
+
   function initGame() {
+    roundTimeLeft = ROUND_DEADLINE;
     gaugeT = 0; speed = 2.6; accuracy = 0; done = false; endWait = 0; finished = false;
     ready = 0.8; hitStop = 0; shake = 0; milestoneFired = false;
   }
@@ -151,6 +155,10 @@
       return;
     }
 
+    if (!done) {
+      roundTimeLeft = Math.max(0, roundTimeLeft - dt);
+      if (roundTimeLeft === 0) { ok = false; finish(); }
+    }
     if (done) {
       endWait -= dt;
       if (endWait <= 0) {
@@ -179,6 +187,8 @@
     drawDiver(v2);
 
     txt(accuracy > 0 ? accuracy + '%' : '--', W / 2, H * 0.06, 32, C.ink);
+    game.draw.rect(52, 16, W - 104, 9, '#182032', 0.6);
+    game.draw.rect(52, 16, (W - 104) * roundTimeLeft / ROUND_DEADLINE, 9, roundTimeLeft <= 5 ? '#f57377' : '#cde9e8');
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.5, 58, C.gold);
   });
 

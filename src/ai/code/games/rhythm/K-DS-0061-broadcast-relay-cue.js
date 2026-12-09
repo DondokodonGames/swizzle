@@ -1,7 +1,7 @@
 // K-DS-0061-broadcast-relay-cue.js
 // 放送切替合図 — 明滅する複数の信号灯から曲の切れ目を示す本物の合図を見つけ、鐘を鳴らして切り替える
 // 操作: 並んだ信号灯がそれぞれ違う周期で明滅する中、一番外側まで満ちた「本物」の灯にタップして鳴らす
-// 終わり: 規定回数(6回)を正しく見つければ成功。3回誤った灯を鳴らせば失敗
+// 終わり: 規定回数(6回)を正しく見つければ成功。3回誤った灯を鳴らせば失敗。開始から26秒で時間切れ
 // @mechanic: spot
 // @theme: broadcast_relay_cue
 // 世界観: 放送塔の管制室。技師が、次々明滅する信号灯の中から曲の切れ目を示す本物の合図灯だけを見つけ出し、鐘を鳴らして放送を切り替える
@@ -63,7 +63,11 @@
     return arr;
   }
 
+  var ROUND_DEADLINE = 26;
+  var roundTimeLeft;
+
   function initGame() {
+    roundTimeLeft = ROUND_DEADLINE;
     found = 0; miss = 0; done = false; endWait = 0; finished = false;
     ready = 0.8; hitStop = 0; shake = 0;
     round = 0; lamps = newLamps(Math.floor(Math.random() * N_LAMPS));
@@ -183,6 +187,10 @@
       return;
     }
 
+    if (!done) {
+      roundTimeLeft = Math.max(0, roundTimeLeft - dt);
+      if (roundTimeLeft === 0) { ok = false; finish(); }
+    }
     if (done) {
       endWait -= dt;
       if (endWait <= 0) {
@@ -210,6 +218,8 @@
     for (var mi = 0; mi < MAX_MISS; mi++) {
       game.draw.circle(W - 70 - mi * 44, 150, 14, mi < miss ? C.bad : '#ffffff33');
     }
+    game.draw.rect(52, 16, W - 104, 9, '#182032', 0.6);
+    game.draw.rect(52, 16, (W - 104) * roundTimeLeft / ROUND_DEADLINE, 9, roundTimeLeft <= 5 ? '#f57377' : '#cde9e8');
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.6, 58, C.gold);
   });
 

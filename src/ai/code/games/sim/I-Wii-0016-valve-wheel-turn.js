@@ -1,7 +1,7 @@
 // I-Wii-0016-valve-wheel-turn.js
 // バルブホイールターン — 潜水艇の圧力弁ハンドルを、指で円を描くように回して規定量まで開く
 // 操作: ハンドルの縁を指で押さえたまま円を描くように動かすとホイールが回る。ゲージが目標帯に入ったら止める
-// 終わり: 3系統のバルブを順に目標帯で止められれば成功。回しすぎ/止め忘れで振り切ると失敗
+// 終わり: 3系統のバルブを順に目標帯で止められれば成功。回しすぎ/止め忘れで振り切ると失敗。開始から26秒で時間切れ
 // @mechanic: rotate_gesture
 // @theme: submarine_valve_room
 // 世界観: 深海探査艇の機関室。整備士が浸水前に各系統の圧力弁を目標の開度までハンドルを回して調整する
@@ -53,7 +53,11 @@
     return opts[r % opts.length];
   }
 
+  var ROUND_DEADLINE = 26;
+  var roundTimeLeft;
+
   function initGame() {
+    roundTimeLeft = ROUND_DEADLINE;
     round = 0; cleared = 0; done = false; endWait = 0; finished = false; holding = false;
     ready = 0.8; hitStop = 0; shake = 0;
     targetAng = newTarget(0); curAng = 0; lastPointerAng = 0;
@@ -192,6 +196,10 @@
       return;
     }
 
+    if (!done) {
+      roundTimeLeft = Math.max(0, roundTimeLeft - dt);
+      if (roundTimeLeft === 0) { ok = false; finish(); }
+    }
     if (done) {
       endWait -= dt;
       if (endWait <= 0) {
@@ -214,6 +222,8 @@
     txt(cleared + ' / ' + ROUNDS, W / 2, H * 0.06, 32, C.white);
     game.draw.rect(60, 150, W - 120, 16, '#00000030', 1);
     game.draw.rect(60, 150, (W - 120) * (cleared / ROUNDS), 16, C.gold);
+    game.draw.rect(52, 16, W - 104, 9, '#182032', 0.6);
+    game.draw.rect(52, 16, (W - 104) * roundTimeLeft / ROUND_DEADLINE, 9, roundTimeLeft <= 5 ? '#f57377' : '#cde9e8');
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.30, 56, C.gold);
   });
 

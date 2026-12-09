@@ -1,7 +1,7 @@
 // GH-DS-0014-tree-launch.js
 // ツリーランチ — スタートの合図でクラッチを繋ぐ。早いとフライング、遅いと負け
 // 操作: ランプが全部消えて緑になった瞬間にタップ
-// 終わり: フライング=失敗、遅すぎ=失敗、ちょうど良ければ反応時間(ms)が残る
+// 終わり: フライング=失敗、遅すぎ=失敗、ちょうど良ければ反応時間(ms)が残る。開始から26秒で時間切れ
 // @mechanic: timing_one_shot
 // @theme: night_strip
 // 世界観: 夜のドラッグ発進ライン。ランプが順に灯り、消えた瞬間が合図。早く押せばフライング、遅ければ相手に出し抜かれる
@@ -50,7 +50,11 @@
     if (on) game.draw.circle(CX, LAMP_Y[i], 90, color, 0.18);
   }
 
+  var ROUND_DEADLINE = 26;
+  var roundTimeLeft;
+
   function initGame() {
+    roundTimeLeft = ROUND_DEADLINE;
     lampsOn = 0; phase = 'wait'; phaseT = 0.6 + Math.random() * 0.5; goAt = 0; done = false; endWait = 0; finished = false;
     ready = 0.8; hitStop = 0; shake = 0;
   }
@@ -154,6 +158,10 @@
     }
 
     // ── PLAYING ──
+    if (!done) {
+      roundTimeLeft = Math.max(0, roundTimeLeft - dt);
+      if (roundTimeLeft === 0) { ok = false; finish(); }
+    }
     if (done) {
       endWait -= dt;
       if (endWait <= 0) {
@@ -180,6 +188,8 @@
     drawTree(lampsOn, phase === 'go');
 
     txt(Math.min(3, lampsOn) + ' / ' + 3, W / 2, H * 0.09, 36, C.amber);
+    game.draw.rect(52, 16, W - 104, 9, '#182032', 0.6);
+    game.draw.rect(52, 16, (W - 104) * roundTimeLeft / ROUND_DEADLINE, 9, roundTimeLeft <= 5 ? '#f57377' : '#cde9e8');
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.70, 70, C.amber);
     txt('じっと 待つ', W / 2, H * 0.86, 30, C.off);
   });

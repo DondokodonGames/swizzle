@@ -1,7 +1,7 @@
 // GH-PS-0090-golf-charge-power.js
 // ゴルフチャージ・パワー — パワーゲージを溜めて離し、距離と精度でカップを狙う
 // 操作: 押し続けるとパワーゲージが伸びる(伸びすぎるとオーバーチャージで失速)。狙った強さで指を離して打つ
-// 終わり: 3打の合計スコアが目標以上ならCLEAR。届かなければGAME OVER。3打目は追い風の黄金ショット
+// 終わり: 3打の合計スコアが目標以上ならCLEAR。届かなければGAME OVER。3打目は追い風の黄金ショット。開始から26秒で時間切れ
 // @mechanic: hold_charge
 // @theme: voxel_links_course
 // 世界観: ボクセルブロックで組まれたミニリンクス。3打でカップに近づけるほど高得点。溜めすぎると逆にオーバーチャージで失速する
@@ -166,8 +166,12 @@
     if (cyc >= 3.44 && cyc < 3.46) { game.feedback.bad(CX + 120, TEE_Y - 20, { text: 'OVER CHARGE' }); }
   }
 
+  var ROUND_DEADLINE = 26;
+  var roundTimeLeft = ROUND_DEADLINE;
+
   game.onUpdate(function(dt) {
     if (state === S.ATTRACT) {
+      roundTimeLeft = ROUND_DEADLINE;
       if (totalScore === undefined) initGame();
       courseBg();
       stepDemo(dt);
@@ -198,6 +202,10 @@
     }
 
     // ── PLAYING ──
+    if (state === S.PLAYING && !done) {
+      roundTimeLeft = Math.max(0, roundTimeLeft - dt);
+      if (roundTimeLeft === 0) { ok = false; finished = true; finish(); }
+    }
     if (done) {
       endWait -= dt;
       if (endWait <= 0) {
@@ -229,6 +237,10 @@
     txt(shotIdx + ' / ' + SHOTS, CX, H * 0.06, 32, C.ink);
     txt(totalScore + ' PT', CX, H * 0.10, 26, C.gold);
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', CX, H * 0.48, 52, C.gold);
+    if (state === S.PLAYING) {
+      game.draw.rect(52, 16, W - 104, 9, '#182032', 0.6);
+      game.draw.rect(52, 16, (W - 104) * roundTimeLeft / ROUND_DEADLINE, 9, roundTimeLeft <= 5 ? '#f57377' : '#cde9e8');
+    }
   });
 
   game.onStart(function() {

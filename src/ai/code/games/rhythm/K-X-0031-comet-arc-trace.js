@@ -1,7 +1,7 @@
 // K-X-0031-comet-arc-trace.js
 // コメットアークトレース — 円周に沿って伸びる彗星の光の尾を、指でなぞって追う
 // 操作: 円周上を伸びていく光の帯からはみ出さないよう、指でなぞり続ける
-// 終わり: 光の帯が一周し終われば成功。帯の外に指がはみ出せば失敗
+// 終わり: 光の帯が一周し終われば成功。帯の外に指がはみ出せば失敗。開始から26秒で時間切れ
 // @mechanic: trace
 // @theme: comet_arc_tracer
 // 世界観: 丸いドームの天井を見上げる観測者。彗星が弧を描いて空を横切り、その光跡を指でなぞって記録する
@@ -79,7 +79,11 @@
 
   function ptAt(angle) { return { x: CX + Math.cos(angle) * RADIUS, y: CY + Math.sin(angle) * RADIUS }; }
 
+  var ROUND_DEADLINE = 26;
+  var roundTimeLeft;
+
   function initGame() {
+    roundTimeLeft = ROUND_DEADLINE;
     progress = 0; cursorAngle = START_ANGLE; done = false; endWait = 0; finished = false;
     ready = 0.8; hitStop = 0; shake = 0; segMarks = 0;
   }
@@ -199,6 +203,10 @@
       return;
     }
 
+    if (!done) {
+      roundTimeLeft = Math.max(0, roundTimeLeft - dt);
+      if (roundTimeLeft === 0) { ok = false; finish(); }
+    }
     if (done) {
       endWait -= dt;
       if (endWait <= 0) {
@@ -222,6 +230,8 @@
     }
 
     txt(Math.round(progress * 100) + ' / 100', W / 2, H * 0.06, 32, C.white);
+    game.draw.rect(52, 16, W - 104, 9, '#182032', 0.6);
+    game.draw.rect(52, 16, (W - 104) * roundTimeLeft / ROUND_DEADLINE, 9, roundTimeLeft <= 5 ? '#f57377' : '#cde9e8');
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.85, 58, C.gold);
   });
 

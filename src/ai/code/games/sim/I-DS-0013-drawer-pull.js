@@ -1,7 +1,7 @@
 // I-DS-0013-drawer-pull.js
 // アーカイブドロワー — 地下書庫の引き出しを指でなぞって最後まで引き抜く
 // 操作: レール(引き出しのスライド軌道)から外れないよう指でなぞって奥から手前へ引く
-// 終わり: レールの端(全開)まで引ければ成功。レールから指がはみ出せば引っかかって失敗
+// 終わり: レールの端(全開)まで引ければ成功。レールから指がはみ出せば引っかかって失敗。開始から26秒で時間切れ
 // @mechanic: guide_path
 // @theme: archive_drawer_pull
 // 世界観: 地下書庫のモグラ司書が、光る記憶結晶が入った巨大な引き出しをレールに沿って引き抜く
@@ -178,8 +178,12 @@
     cursorX = px; cursorY = py;
   }
 
+  var ROUND_DEADLINE = 26;
+  var roundTimeLeft = ROUND_DEADLINE;
+
   game.onUpdate(function(dt) {
     if (state === S.ATTRACT) {
+      roundTimeLeft = ROUND_DEADLINE;
       if (progress === undefined) initGame();
       bg();
       stepDemo(dt);
@@ -209,6 +213,10 @@
       return;
     }
 
+    if (state === S.PLAYING && !done) {
+      roundTimeLeft = Math.max(0, roundTimeLeft - dt);
+      if (roundTimeLeft === 0) { ok = false; finished = true; finish(); }
+    }
     if (done) {
       endWait -= dt;
       if (endWait <= 0) {
@@ -233,6 +241,10 @@
 
     txt(Math.round((progress / TOTAL_LEN) * 100) + ' / 100', W / 2, H * 0.06, 32, C.white);
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.5, 58, C.gold);
+    if (state === S.PLAYING) {
+      game.draw.rect(52, 16, W - 104, 9, '#182032', 0.6);
+      game.draw.rect(52, 16, (W - 104) * roundTimeLeft / ROUND_DEADLINE, 9, roundTimeLeft <= 5 ? '#f57377' : '#cde9e8');
+    }
   });
 
   game.onStart(function() {

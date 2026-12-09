@@ -1,7 +1,7 @@
 // GH-DS-0003-flash-count-recall.js
 // フラッシュ・カウント・リコール — 一瞬散らばる金の星だけを数えて、数字ボタンで答える
 // 操作: 金と銀の星が一瞬散らばる。金の星の数だけを数え、消えたあとに並ぶ数字ボタンをタップして答える
-// 終わり: 3問正解でCLEAR。2問間違えるとGAME OVER
+// 終わり: 3問正解でCLEAR。2問間違えるとGAME OVER。開始から26秒で時間切れ
 // @mechanic: counting
 // @theme: giant_quizmaster_flash
 // 世界観: 巨大な司会者が仕切るクイズ番組。一瞬のフラッシュで散らばる金の星だけを数え、銀の星には惑わされない
@@ -72,7 +72,11 @@
     phase = 'flash'; phaseT = 0.9; chosen = -1;
   }
 
+  var ROUND_DEADLINE = 26;
+  var roundTimeLeft;
+
   function initGame() {
+    roundTimeLeft = ROUND_DEADLINE;
     correct = 0; wrong = 0; finished = false; done = false; endWait = 0;
     ready = 0.8; hitStop = 0; shake = 0;
     newRound();
@@ -217,6 +221,10 @@
     }
 
     // ── PLAYING ──
+    if (!done) {
+      roundTimeLeft = Math.max(0, roundTimeLeft - dt);
+      if (roundTimeLeft === 0) { ok = false; finish(); }
+    }
     if (done) {
       endWait -= dt;
       if (endWait <= 0) {
@@ -239,6 +247,8 @@
     if (phase === 'answer' && currentChoices) drawButtons(currentChoices, true);
 
     txt(correct + ' / ' + NEEDED, CX, H * 0.06, 32, C.white);
+    game.draw.rect(52, 16, W - 104, 9, '#182032', 0.6);
+    game.draw.rect(52, 16, (W - 104) * roundTimeLeft / ROUND_DEADLINE, 9, roundTimeLeft <= 5 ? '#f57377' : '#cde9e8');
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', CX, H * 0.40, 52, C.gold);
   });
 

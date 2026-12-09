@@ -70,10 +70,11 @@
   }
 
   function drawGrid() {
+    var blank = curBlank();
     for (var r = 0; r < 4; r++) {
       for (var c = 0; c < 4; c++) {
         var x = GRID_X0 + c * CELL, y = GRID_Y0 + r * CELL;
-        var isBlank = (r === curBlank().r && c === curBlank().c) && !resolvedAnim;
+        var isBlank = blank && r === blank.r && c === blank.c && !resolvedAnim;
         game.draw.rect(x + 3, y + 3, CELL - 6, CELL - 6, C.paper);
         game.draw.rect(x + 3, y + 3, CELL - 6, 3, C.ink, 0.7);
         game.draw.rect(x + 3, y + CELL - 9, CELL - 6, 3, C.ink, 0.7);

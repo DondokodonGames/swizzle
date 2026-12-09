@@ -1,7 +1,7 @@
 // D-20092012-0039-brick-wall-mender.js
 // ブロック壁のつくろい — 落ちてくるブロックを回して欠けた壁の隙間に合わせ、横一列を埋めて消す
 // 操作: タップでブロックを90度回転、スワイプ下で即落下。隙間の形に合わせて落とす
-// 終わり: 横一列を規定回数埋めれば成功。積み上がって天井に届けば失敗
+// 終わり: 横一列を規定回数埋めれば成功。積み上がって天井に届けば失敗。開始から26秒で時間切れ
 // @mechanic: gap_fit
 // @theme: brick_wall_mender
 // 世界観: 崩れかけた古い城壁を修復するちいさな石工ロボットが、落ちてくる石ブロックを回して欠けた隙間にぴったり合わせ、横一列を埋めていく
@@ -219,8 +219,12 @@
     } else if (cyc < 0.5) { demo.press = false; }
   }
 
+  var ROUND_DEADLINE = 26;
+  var roundTimeLeft = ROUND_DEADLINE;
+
   game.onUpdate(function(dt) {
     if (state === S.ATTRACT) {
+      roundTimeLeft = ROUND_DEADLINE;
       bg();
       stepDemo(dt);
       drawWall();
@@ -246,6 +250,10 @@
       return;
     }
 
+    if (state === S.PLAYING && !done) {
+      roundTimeLeft = Math.max(0, roundTimeLeft - dt);
+      if (roundTimeLeft === 0) { ok = false; finished = true; finish(); }
+    }
     if (done) {
       endWait -= dt;
       if (endWait <= 0) {
@@ -283,6 +291,10 @@
 
     txt(linesFilled + ' / ' + TARGET_LINES, W / 2, H * 0.06, 30, C.white);
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.5, 58, C.gold);
+    if (state === S.PLAYING) {
+      game.draw.rect(52, 16, W - 104, 9, '#182032', 0.6);
+      game.draw.rect(52, 16, (W - 104) * roundTimeLeft / ROUND_DEADLINE, 9, roundTimeLeft <= 5 ? '#f57377' : '#cde9e8');
+    }
   });
 
   game.onStart(function() {

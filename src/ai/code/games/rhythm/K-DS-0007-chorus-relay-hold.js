@@ -1,7 +1,7 @@
 // K-DS-0007-chorus-relay-hold.js
 // コーラスリレー — 前の歌い終わりに続けて、自分の番の歌声をちょうどの長さだけ伸ばして届ける
 // 操作: 前の人の歌い終わりに続けて指を押さえ続け、示された長さぴったりで指を離す
-// 終わり: 規定回数(6回)長さを合わせて歌えば成功。2回外せば失敗
+// 終わり: 規定回数(6回)長さを合わせて歌えば成功。2回外せば失敗。開始から26秒で時間切れ
 // @mechanic: hold_duration
 // @theme: chorus_circle_relay
 // 世界観: 輪になって一節ずつ歌をつなぐ合唱の輪。自分の番が来たら、示された長さぴったりに声を伸ばして次へつなぐ
@@ -148,8 +148,12 @@
     game.draw.line(hiX, BAR_Y - 10, hiX, BAR_Y + BAR_H + 10, C.bracket, 5);
   }
 
+  var ROUND_DEADLINE = 26;
+  var roundTimeLeft = ROUND_DEADLINE;
+
   game.onUpdate(function(dt) {
     if (state === S.ATTRACT) {
+      roundTimeLeft = ROUND_DEADLINE;
       bg();
       stepDemo(dt);
       drawBar();
@@ -174,6 +178,10 @@
       return;
     }
 
+    if (state === S.PLAYING && !done) {
+      roundTimeLeft = Math.max(0, roundTimeLeft - dt);
+      if (roundTimeLeft === 0) { ok = false; finished = true; finish(); }
+    }
     if (done) {
       endWait -= dt;
       if (endWait <= 0) {
@@ -201,6 +209,10 @@
       game.draw.circle(W - 60 - m * 34, 190, 10, m < misses ? C.bad : '#00000020');
     }
     if (readyIn > 0) txt(readyIn > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.55, 56, C.gold);
+    if (state === S.PLAYING) {
+      game.draw.rect(52, 16, W - 104, 9, '#182032', 0.6);
+      game.draw.rect(52, 16, (W - 104) * roundTimeLeft / ROUND_DEADLINE, 9, roundTimeLeft <= 5 ? '#f57377' : '#cde9e8');
+    }
   });
 
   game.onStart(function() {

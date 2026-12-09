@@ -1,7 +1,7 @@
 // GH-DS-0022-net-catch.js
 // ネットキャッチ — 木を揺らして落ちてきた虫を、飛び去る前に網で捕まえる
 // 操作: まず木をタップして揺らす。虫が落ちて止まった瞬間、もう一度タップして網で捕まえる
-// 終わり: 3本の木。捕まえた数が残る
+// 終わり: 3本の木。捕まえた数が残る。開始から26秒で時間切れ
 // @mechanic: timing_one_shot
 // @theme: backyard_trees
 // 世界観: 裏庭の木が3本並ぶ。揺らすと虫が落ちてくる。着地して一瞬止まった隙だけ網で捕まえられる。逃すと飛んでいく
@@ -126,8 +126,12 @@
     shake = 0;
   }
 
+  var ROUND_DEADLINE = 26;
+  var roundTimeLeft = ROUND_DEADLINE;
+
   game.onUpdate(function(dt) {
     if (state === S.ATTRACT) {
+      roundTimeLeft = ROUND_DEADLINE;
       if (treeIdx === undefined) initGame();
       yardBg();
       stepDemo(dt);
@@ -159,6 +163,10 @@
     }
 
     // ── PLAYING ──
+    if (state === S.PLAYING && !done) {
+      roundTimeLeft = Math.max(0, roundTimeLeft - dt);
+      if (roundTimeLeft === 0) { finish(); }
+    }
     if (done) {
       endWait -= dt;
       if (endWait <= 0) { state = S.RESULT; game.end.record(finalScore, { label: caught + '/' + TREES }); }
@@ -190,6 +198,10 @@
     txt(treeIdx + ' / ' + TREES, W / 2, 106, 44, C.white);
 
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.30, 72, C.gold);
+    if (state === S.PLAYING) {
+      game.draw.rect(52, 16, W - 104, 9, '#182032', 0.6);
+      game.draw.rect(52, 16, (W - 104) * roundTimeLeft / ROUND_DEADLINE, 9, roundTimeLeft <= 5 ? '#f57377' : '#cde9e8');
+    }
   });
 
   game.onStart(function() {

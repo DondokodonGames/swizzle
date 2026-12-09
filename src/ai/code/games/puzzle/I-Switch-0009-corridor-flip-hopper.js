@@ -1,7 +1,7 @@
 // I-Switch-0009-corridor-flip-hopper.js
 // コリドー・フリップ・ホッパー — 左右の壁からせり出す針を見て、閉まる直前の窓の間にタップして跳ね返る方向を反転する
 // 操作: 画面をタップするたびに、跳ねている機械仕掛けの相棒が反転して逆向きに跳ねる。針が出る壁に向かう前にタップする
-// 終わり: 規定回数(5回)針を避ければ成功。針が出た壁に当たれば失敗
+// 終わり: 規定回数(5回)針を避ければ成功。針が出た壁に当たれば失敗。開始から26秒で時間切れ
 // @mechanic: timing_window
 // @theme: mechanical_corridor_hopper
 // 世界観: 歯車仕掛けの細い通路を跳ね回るぜんまい仕掛けの相棒。左右の壁からせり出す針を見切り、タップで跳ねる向きを反転してかわす
@@ -153,8 +153,12 @@
     demo.gx = hopX; demo.gy = hopY + 160;
   }
 
+  var ROUND_DEADLINE = 26;
+  var roundTimeLeft = ROUND_DEADLINE;
+
   game.onUpdate(function(dt) {
     if (state === S.ATTRACT) {
+      roundTimeLeft = ROUND_DEADLINE;
       if (round === undefined) initGame();
       bg();
       stepDemo(dt);
@@ -179,6 +183,10 @@
       return;
     }
 
+    if (state === S.PLAYING && !done) {
+      roundTimeLeft = Math.max(0, roundTimeLeft - dt);
+      if (roundTimeLeft === 0) { ok = false; finished = true; finish(); }
+    }
     if (done) {
       endWait -= dt;
       if (endWait <= 0) {
@@ -218,6 +226,10 @@
     game.draw.rect(60, 150, W - 120, 16, C.ink, 0.5);
     game.draw.rect(60, 150, (W - 120) * (saved / TOTAL), 16, C.gold);
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.5, 58, C.gold);
+    if (state === S.PLAYING) {
+      game.draw.rect(52, 16, W - 104, 9, '#182032', 0.6);
+      game.draw.rect(52, 16, (W - 104) * roundTimeLeft / ROUND_DEADLINE, 9, roundTimeLeft <= 5 ? '#f57377' : '#cde9e8');
+    }
   });
 
   game.onStart(function() {

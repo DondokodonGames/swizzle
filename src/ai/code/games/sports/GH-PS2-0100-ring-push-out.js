@@ -1,7 +1,7 @@
 // GH-PS2-0100-ring-push-out.js
 // ドヒョウプッシュ — 土俵の上で連打して力士を押し出す。相手のタメには連打で対抗
 // 操作: 画面下の手形を連打して押す。相手が光って身構えたら、光っている間だけ連打を強めて耐える
-// 終わり: 相手を土俵の外まで押し出せば勝ち。押し出されれば負け
+// 終わり: 相手を土俵の外まで押し出せば勝ち。押し出されれば負け。開始から26秒で時間切れ
 // @mechanic: push_out
 // @theme: dohyo_sumo
 // 世界観: 丸い土俵の上、大きな力士どうしが組み合う。連打した分だけ押せるが、相手はときどき光って渾身の突っ張りを溜め、そこで押し負けると大きく押し戻される
@@ -178,8 +178,12 @@
     if (finished || pos <= -1 || pos >= 1) { var t = demo.t; initGame(); demo.t = t; }
   }
 
+  var ROUND_DEADLINE = 26;
+  var roundTimeLeft = ROUND_DEADLINE;
+
   game.onUpdate(function(dt) {
     if (state === S.ATTRACT) {
+      roundTimeLeft = ROUND_DEADLINE;
       ringBg();
       stepDemo(dt);
       drawArena();
@@ -206,6 +210,10 @@
     }
 
     // ── PLAYING ──
+    if (state === S.PLAYING && !done) {
+      roundTimeLeft = Math.max(0, roundTimeLeft - dt);
+      if (roundTimeLeft === 0) { ok = false; finished = true; finish(); }
+    }
     if (done) {
       endWait -= dt;
       if (endWait <= 0) {
@@ -233,6 +241,10 @@
     game.draw.rect(60, 40, (W - 120) * progress, 22, oppChargeState === 'strike' ? C.bad : C.gold);
     txt('POWER ' + mashN, W / 2, 108, 30, C.white);
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.30, 70, C.gold);
+    if (state === S.PLAYING) {
+      game.draw.rect(52, 16, W - 104, 9, '#182032', 0.6);
+      game.draw.rect(52, 16, (W - 104) * roundTimeLeft / ROUND_DEADLINE, 9, roundTimeLeft <= 5 ? '#f57377' : '#cde9e8');
+    }
   });
 
   game.onStart(function() {

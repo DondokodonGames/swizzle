@@ -1,7 +1,7 @@
 // I-Switch2-0007-belltower-relay-strike.js
 // ベルタワーリレー — 塔の左右に立つ鐘突き番が交互に撞木を引いて大鐘を鳴らし続ける
 // 操作: 光る側(左/右)の撞木エリアを交互にタップして鐘を打ち続ける
-// 終わり: ゲージを満タン(10打)にすれば成功。同じ側を連続で押す・光っていない側を押すと失敗
+// 終わり: ゲージを満タン(10打)にすれば成功。同じ側を連続で押す・光っていない側を押すと失敗。開始から26秒で時間切れ
 // @mechanic: alternate_tap
 // @theme: tower_bell_relay
 // 世界観: 山寺の古い鐘楼。左右に構える二人の鐘突き番が、綱を交互に引いて大鐘を絶やさず鳴らし続ける奉納行
@@ -71,7 +71,11 @@
     game.draw.sprite(RINGER_R, { '#': C.white }, RZONE.x, RZONE.y, 20, { anchor: 'center', flipX: true });
   }
 
+  var ROUND_DEADLINE = 26;
+  var roundTimeLeft;
+
   function initGame() {
+    roundTimeLeft = ROUND_DEADLINE;
     hits = 0; done = false; endWait = 0; finished = false;
     ready = 0.8; hitStop = 0; shake = 0;
     nextSide = 'L'; swingAng = 0;
@@ -162,6 +166,10 @@
       return;
     }
 
+    if (!done) {
+      roundTimeLeft = Math.max(0, roundTimeLeft - dt);
+      if (roundTimeLeft === 0) { ok = false; finish(); }
+    }
     if (done) {
       endWait -= dt;
       if (endWait <= 0) {
@@ -184,6 +192,8 @@
     txt(hits + ' / ' + NEEDED, W / 2, H * 0.06, 32, C.white);
     game.draw.rect(60, 150, W - 120, 16, C.ink, 0.5);
     game.draw.rect(60, 150, (W - 120) * (hits / NEEDED), 16, C.gold);
+    game.draw.rect(52, 16, W - 104, 9, '#182032', 0.6);
+    game.draw.rect(52, 16, (W - 104) * roundTimeLeft / ROUND_DEADLINE, 9, roundTimeLeft <= 5 ? '#f57377' : '#cde9e8');
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.52, 58, C.gold);
   });
 

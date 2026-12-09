@@ -204,7 +204,7 @@
       return;
     }
     stepPlay(dt, false);
-    if (!hop && rows && rows[1]) {
+    if (!finished && !hop && rows && rows[1]?.length) {
       var wantBad = demo.picks >= 3;
       var target = 0;
       for (var i = 0; i < rows[1].length; i++) if (rows[1][i].doomed === wantBad) target = i;

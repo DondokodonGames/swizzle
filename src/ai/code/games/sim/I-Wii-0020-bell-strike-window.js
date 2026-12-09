@@ -1,7 +1,7 @@
 // I-Wii-0020-bell-strike-window.js
 // ベルストライク・ウィンドウ — 揺れ続ける大鐘を、光る窓が開いた瞬間だけ打って清らかな音を響かせる
 // 操作: 大鐘が揺れる先端が光る窓の中に入った瞬間にタップして打つ
-// 終わり: 3回澄んだ音を鳴らせれば成功。外して2回失敗すると終わり
+// 終わり: 3回澄んだ音を鳴らせれば成功。外して2回失敗すると終わり。開始から26秒で時間切れ
 // @mechanic: timing_window
 // @theme: temple_bell_ringer
 // 世界観: 山寺の鐘つき番が、揺れ続ける大鐘の先端が光る窓に入った刹那だけ撞木を当てて清らかな音を響かせる
@@ -50,7 +50,11 @@
     winActive = false; telegraphed = false;
   }
 
+  var ROUND_DEADLINE = 26;
+  var roundTimeLeft;
+
   function initGame() {
+    roundTimeLeft = ROUND_DEADLINE;
     hits = 0; misses = 0; done = false; endWait = 0; finished = false;
     ready = 0.8; hitStop = 0; shake = 0;
     newCycle();
@@ -165,6 +169,10 @@
       return;
     }
 
+    if (!done) {
+      roundTimeLeft = Math.max(0, roundTimeLeft - dt);
+      if (roundTimeLeft === 0) { ok = false; finish(); }
+    }
     if (done) {
       endWait -= dt;
       if (endWait <= 0) {
@@ -188,6 +196,8 @@
     txt(hits + ' / ' + NEED, W / 2, H * 0.06, 32, C.ink);
     game.draw.rect(60, 150, W - 120, 16, C.paper);
     game.draw.rect(60, 150, (W - 120) * (hits / NEED), 16, C.win);
+    game.draw.rect(52, 16, W - 104, 9, '#182032', 0.6);
+    game.draw.rect(52, 16, (W - 104) * roundTimeLeft / ROUND_DEADLINE, 9, roundTimeLeft <= 5 ? '#f57377' : '#cde9e8');
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.5, 58, C.win);
   });
 

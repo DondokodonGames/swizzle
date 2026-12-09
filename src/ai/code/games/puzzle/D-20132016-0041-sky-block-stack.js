@@ -1,7 +1,7 @@
 // D-20132016-0041-sky-block-stack.js
 // スカイブロックスタック — 左右に揺れるブロックをタップで落として高く積み上げる
 // 操作: 画面をタップして、頭上を左右に動くブロックを真下に落とす
-// 終わり: 規定段数(8段)積めば成功。全くずれて落下すれば失敗
+// 終わり: 規定段数(8段)積めば成功。全くずれて落下すれば失敗。開始から26秒で時間切れ
 // @mechanic: stack
 // @theme: floating_tower_builder
 // 世界観: 雲の上に浮かぶ石工の作業場。風で揺れるブロックを狙い澄まして落とし、天まで届く塔を積む職人
@@ -55,7 +55,11 @@
     return { x: W * 0.5 - w / 2, w: w, dir: level % 2 === 0 ? 1 : -1, speed: speed };
   }
 
+  var ROUND_DEADLINE = 26;
+  var roundTimeLeft;
+
   function initGame() {
+    roundTimeLeft = ROUND_DEADLINE;
     height = 0; done = false; endWait = 0; finished = false;
     ready = 0.8; hitStop = 0; shake = 0;
     camOff = 0;
@@ -185,6 +189,10 @@
       return;
     }
 
+    if (!done) {
+      roundTimeLeft = Math.max(0, roundTimeLeft - dt);
+      if (roundTimeLeft === 0) { ok = false; finish(); }
+    }
     if (done) {
       endWait -= dt;
       if (endWait <= 0) {
@@ -213,6 +221,8 @@
     txt(height + ' / ' + TOTAL, W / 2, H * 0.06, 32, C.ink);
     game.draw.rect(60, 150, W - 120, 16, C.ink, 0.3);
     game.draw.rect(60, 150, (W - 120) * (height / TOTAL), 16, C.gold);
+    game.draw.rect(52, 16, W - 104, 9, '#182032', 0.6);
+    game.draw.rect(52, 16, (W - 104) * roundTimeLeft / ROUND_DEADLINE, 9, roundTimeLeft <= 5 ? '#f57377' : '#cde9e8');
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.5, 58, C.gold);
   });
 

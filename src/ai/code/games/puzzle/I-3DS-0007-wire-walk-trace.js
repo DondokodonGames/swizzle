@@ -1,7 +1,7 @@
 // I-3DS-0007-wire-walk-trace.js
 // ワイヤーウォーク — 送電線点検ドローンが高圧線をなぞって対岸の鉄塔まで進む
 // 操作: 起点から終点まで、線からはみ出さないよう指でなぞる。進むほど許容幅が狭くなる
-// 終わり: 鉄塔に着けば成功。線を外れれば感電して失敗
+// 終わり: 鉄塔に着けば成功。線を外れれば感電して失敗。開始から26秒で時間切れ
 // @mechanic: trace
 // @theme: hot_wire_drone
 // 世界観: 深夜の渓谷、送電線点検ドローンがたわむ高圧線を伝って対岸の鉄塔まで進む。線を外れれば感電し墜落する
@@ -170,8 +170,12 @@
     cursorX = px; cursorY = py;
   }
 
+  var ROUND_DEADLINE = 26;
+  var roundTimeLeft = ROUND_DEADLINE;
+
   game.onUpdate(function(dt) {
     if (state === S.ATTRACT) {
+      roundTimeLeft = ROUND_DEADLINE;
       if (progress === undefined) initGame();
       bg();
       stepDemo(dt);
@@ -200,6 +204,10 @@
       return;
     }
 
+    if (state === S.PLAYING && !done) {
+      roundTimeLeft = Math.max(0, roundTimeLeft - dt);
+      if (roundTimeLeft === 0) { ok = false; finished = true; finish(); }
+    }
     if (done) {
       endWait -= dt;
       if (endWait <= 0) {
@@ -221,6 +229,10 @@
 
     txt(Math.round((progress / TOTAL_LEN) * 100) + ' / 100', W / 2, H * 0.06, 32, C.white);
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.50, 58, C.accent);
+    if (state === S.PLAYING) {
+      game.draw.rect(52, 16, W - 104, 9, '#182032', 0.6);
+      game.draw.rect(52, 16, (W - 104) * roundTimeLeft / ROUND_DEADLINE, 9, roundTimeLeft <= 5 ? '#f57377' : '#cde9e8');
+    }
   });
 
   game.onStart(function() {

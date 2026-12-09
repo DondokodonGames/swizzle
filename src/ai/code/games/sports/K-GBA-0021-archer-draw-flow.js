@@ -1,7 +1,7 @@
 // K-GBA-0021-archer-draw-flow.js
 // 流鏑の弓引き — 音の高まりに合わせて弓を押し続けて溜め、緑の間合いで指を離して射る
 // 操作: 弓を長押しして溜め、メーターが緑の間合いに入ったところで指を離す(早すぎ/溜めすぎは失敗)
-// 終わり: 規定回数(4回)全て緑の間合いで離せれば成功。早離し/溜めすぎ(弦切れ)で失敗
+// 終わり: 規定回数(4回)全て緑の間合いで離せれば成功。早離し/溜めすぎ(弦切れ)で失敗。開始から26秒で時間切れ
 // @mechanic: hold_charge
 // @theme: archery_range_flow
 // 世界観: 弓の稽古場。高まっていく音色に合わせて弓を引き絞り、音がちょうど満ちた一瞬で矢を放つ射手
@@ -52,7 +52,11 @@
 
   function newRound() { meter = 0; holding = false; tonePhase = -1; released = false; resolveKind = ''; }
 
+  var ROUND_DEADLINE = 26;
+  var roundTimeLeft;
+
   function initGame() {
+    roundTimeLeft = ROUND_DEADLINE;
     passed = 0; round = 0;
     done = false; endWait = 0; finished = false;
     ready = 0.8; hitStop = 0; shake = 0; flashState = 0;
@@ -188,6 +192,10 @@
       return;
     }
 
+    if (!done) {
+      roundTimeLeft = Math.max(0, roundTimeLeft - dt);
+      if (roundTimeLeft === 0) { ok = false; finish(); }
+    }
     if (done) {
       endWait -= dt;
       if (endWait <= 0) {
@@ -212,6 +220,8 @@
     txt(passed + ' / ' + TOTAL, W / 2, H * 0.06, 32, C.outline);
     game.draw.rect(60, 150, W - 120, 14, C.ink, 0.4);
     game.draw.rect(60, 150, (W - 120) * (passed / TOTAL), 14, C.gold);
+    game.draw.rect(52, 16, W - 104, 9, '#182032', 0.6);
+    game.draw.rect(52, 16, (W - 104) * roundTimeLeft / ROUND_DEADLINE, 9, roundTimeLeft <= 5 ? '#f57377' : '#cde9e8');
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.32, 58, C.outline);
   });
 

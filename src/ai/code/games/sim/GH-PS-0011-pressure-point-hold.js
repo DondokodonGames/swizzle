@@ -1,7 +1,7 @@
 // GH-PS-0011-pressure-point-hold.js
 // プレッシャーポイント・ホールド — 光る指圧点を、ちょうどの時間だけ押し続けて離す
 // 操作: 指圧点を押し始めるとゲージが伸びる。緑帯に入ったところで指を離す。早すぎ/遅すぎは失敗
-// 終わり: 3点とも当てればCLEAR。2回ミスでGAME OVER。3点目は黄金ポイントでPERFECTがボーナス
+// 終わり: 3点とも当てればCLEAR。2回ミスでGAME OVER。3点目は黄金ポイントでPERFECTがボーナス。開始から26秒で時間切れ
 // @mechanic: hold_duration
 // @theme: acupressure_parlor
 // 世界観: 指圧院の施術シーン。患者の背中に浮かぶ光点を、長すぎず短すぎない“ちょうど”の時間だけ押さえて効かせる
@@ -66,7 +66,11 @@
     pressing = false; pressT = 0;
   }
 
+  var ROUND_DEADLINE = 26;
+  var roundTimeLeft;
+
   function initGame() {
+    roundTimeLeft = ROUND_DEADLINE;
     hits = 0; misses = 0; perfects = 0; finished = false; done = false; endWait = 0;
     ready = 0.8; hitStop = 0; shake = 0;
     newRound();
@@ -183,6 +187,10 @@
     }
 
     // ── PLAYING ──
+    if (!done) {
+      roundTimeLeft = Math.max(0, roundTimeLeft - dt);
+      if (roundTimeLeft === 0) { ok = false; finish(); }
+    }
     if (done) {
       endWait -= dt;
       if (endWait <= 0) {
@@ -209,6 +217,8 @@
     game.draw.circle(pointX, pointY, pressing ? 40 : 32, isGolden ? C.pointGold : C.point);
 
     txt(hits + ' / ' + NEEDED, CX, H * 0.06, 34, C.ink);
+    game.draw.rect(52, 16, W - 104, 9, '#182032', 0.6);
+    game.draw.rect(52, 16, (W - 104) * roundTimeLeft / ROUND_DEADLINE, 9, roundTimeLeft <= 5 ? '#f57377' : '#cde9e8');
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', CX, H * 0.78, 52, C.point);
   });
 

@@ -1,7 +1,7 @@
 // I-DS-0022-snowball-pack-size.js
 // スノーボールパック — 両手で挟んだ雪玉を押し固め、示された大きさまでちょうど縮める
 // 操作: 雪玉の両端を指でつまんで押さえ続けると縮んでいく。示された目標サイズの輪に収まった瞬間に指を離す
-// 終わり: 3球連続で目標の輪の中で離せば成功。小さすぎ/大きすぎで離す、または輪を通り過ぎると失敗
+// 終わり: 3球連続で目標の輪の中で離せば成功。小さすぎ/大きすぎで離す、または輪を通り過ぎると失敗。開始から26秒で時間切れ
 // @mechanic: hold_charge
 // @theme: snow_pack_contest
 // 世界観: 雪祭りの玉投げ大会前の準備場。選手が審査員の示す規格の輪に合わせて雪玉を握り固め、投擲用に仕上げる
@@ -47,7 +47,11 @@
     return Math.max(70, START_R - r * 55);
   }
 
+  var ROUND_DEADLINE = 26;
+  var roundTimeLeft;
+
   function initGame() {
+    roundTimeLeft = ROUND_DEADLINE;
     round = 0; cleared = 0; done = false; endWait = 0; finished = false; holding = false;
     ready = 0.8; hitStop = 0; shake = 0;
     targetR = newTarget(0); tol = 22; curR = START_R;
@@ -151,6 +155,10 @@
       return;
     }
 
+    if (!done) {
+      roundTimeLeft = Math.max(0, roundTimeLeft - dt);
+      if (roundTimeLeft === 0) { ok = false; finish(); }
+    }
     if (done) {
       endWait -= dt;
       if (endWait <= 0) {
@@ -181,6 +189,8 @@
     txt(cleared + ' / ' + ROUNDS, W / 2, H * 0.06, 32, C.ink);
     game.draw.rect(60, 150, W - 120, 16, '#00000018', 1);
     game.draw.rect(60, 150, (W - 120) * (cleared / ROUNDS), 16, C.gold);
+    game.draw.rect(52, 16, W - 104, 9, '#182032', 0.6);
+    game.draw.rect(52, 16, (W - 104) * roundTimeLeft / ROUND_DEADLINE, 9, roundTimeLeft <= 5 ? '#f57377' : '#cde9e8');
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.5, 56, C.gold);
   });
 

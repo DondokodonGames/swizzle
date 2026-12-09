@@ -1,7 +1,7 @@
 // GH-PS-0006-dual-pour-pinch.js
 // デュアルポア — 両手の親指で2つの注ぎ口を同時に押さえて、2つのグラスを揃って満たす
 // 操作: 合図の光で両方のレバーを同時に押す(2本指)。片方だけ押すと液面がずれて溢れる
-// 終わり: 5回の合図を全部そろえて注げれば成功。液面差が閾値を超えて溢れれば失敗
+// 終わり: 5回の合図を全部そろえて注げれば成功。液面差が閾値を超えて溢れれば失敗。開始から26秒で時間切れ
 // @mechanic: pinch_zone
 // @theme: twin_tap_soda_counter
 // 世界観: 昔ながらのソーダ売り場。左右のレバーを両手で同時に押さないと片方だけ噴き出して溢れる
@@ -55,7 +55,11 @@
     game.draw.sprite(CUP_SPRITE, { '#': C.glassEdge }, x + 60, GLASS_Y0 - 30, 14, { anchor: 'center' });
   }
 
+  var ROUND_DEADLINE = 26;
+  var roundTimeLeft;
+
   function initGame() {
+    roundTimeLeft = ROUND_DEADLINE;
     levelL = 20; levelR = 20; roundsN = 0; elapsedRound = 0;
     pulseOn = false; pulseT = 1.0; pulseWindow = 0.85;
     pressL = false; pressR = false; pressLId = null; pressRId = null;
@@ -178,6 +182,10 @@
     }
 
     // ── PLAYING ──
+    if (!done) {
+      roundTimeLeft = Math.max(0, roundTimeLeft - dt);
+      if (roundTimeLeft === 0) { ok = false; finish(); }
+    }
     if (done) {
       endWait -= dt;
       if (endWait <= 0) {
@@ -212,6 +220,8 @@
     game.draw.rect(RX + 20, LEVER_Y, 80, 10, '#ffffff', 0.3);
 
     txt(roundsN + ' / ' + NEEDED, W / 2, H * 0.15, 34, C.white);
+    game.draw.rect(52, 16, W - 104, 9, '#182032', 0.6);
+    game.draw.rect(52, 16, (W - 104) * roundTimeLeft / ROUND_DEADLINE, 9, roundTimeLeft <= 5 ? '#f57377' : '#cde9e8');
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.42, 54, C.gold);
   });
 
