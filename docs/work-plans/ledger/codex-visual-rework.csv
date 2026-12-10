@@ -2,3 +2,6 @@ file,visual_status,changes,attract_review,play_review,sale_status
 fish/D-20092012-0061-tidepool-bite-reflex.js,needs_review,夕景の潮だまりと岸から釣る人を同じ描画の密度で構成・浮きの縁と実演を強調,Chromiumで浮きと釣り上げを確認,30Hzブラウザ入力で33msの成功と放置失敗を確認,unverified
 fish/D-20172021-0071-tide-tendril-dodge.js,needs_review,深海の地形と光・1秒以内に回避を始める実演,Chromiumで岩を避ける実演を確認,30Hzブラウザ入力で18秒生存と衝突失敗を確認,unverified
 fish/GH-DS-0022-net-catch.js,needs_review,裏庭と木のドット絵・虫と網の捕獲表示・網が開く音と押下判定,Chromiumで落下から網の実演を確認,30Hzブラウザ入力で3匹捕獲と0匹での終了を確認,unverified
+fish/D-20222026-0055-ruin-critter-catch.js,needs_review,遺跡と発光する小動物を描き直し・押下判定・連続命中の音程,Chromiumで追いかける実演と命中反応を確認,30Hzブラウザで6回命中してクリア・放置で失敗,unverified
+fish/GH-PS2-0150-alley-pursuit-catch.js,needs_review,夜の路地と怪盗ネズミを描き直し・捕獲可能時だけ光と残り時間を表示,Chromiumで待機から捕獲までの実演を確認,30Hzブラウザで3回捕獲してクリア・放置で失敗,unverified
+fish/I-GBA-0032-pond-catch-leap.js,needs_review,水辺と魚と木の実を描き直し・落下地点を予告・単一指を追跡,Chromiumでドラッグによる捕獲の実演を確認,30Hzブラウザで8個捕獲してクリア・放置で失敗,unverified

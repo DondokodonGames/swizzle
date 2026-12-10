@@ -46,16 +46,49 @@
     game.draw.rect(x + 6, y + 6, w - 12, 6, '#ffffff', 0.18);
   }
 
-  var THIEF_RUN = ['.##.', '####', '.##.', '#..#'];
-  var THIEF_STOP = ['.##.', '####', '####', '#..#'];
+  var THIEF = [
+    '..ee...ee....', '.epps.sppse..', '.essssssse...', '..ssdsdss....',
+    '..sdbbbds..g.', '...sbbbs..gag', '..ccccccggaag', '.ccdccdccaagg',
+    '.s.ccccc.ggg.', '..s.s.s......', '...s...s.....'
+  ];
+  var thiefPalette = { e: '#24263b', p: '#ea9b9d', s: '#828aad', d: '#333652',
+    b: '#e3c7b4', c: '#467a86', g: '#a97446', a: '#edc172' };
 
   function alleyBg() {
-    game.draw.gradient(0, H, [[0, C.bg], [1, '#20222e']]);
-    game.draw.rect(0, H * 0.20, W, H * 0.62, C.ground);
-    for (var i = 0; i < 5; i++) chip(W * (0.08 + i * 0.21), H * 0.24, 120, H * 0.5, C.wall);
-    // 街灯(親しみのモチーフ、上部ゾーン)
-    game.draw.circle(W * 0.5, H * 0.10, 30, C.win, 0.9);
-    game.draw.rect(W * 0.5 - 6, H * 0.10, 12, 60, C.wall);
+    game.draw.gradient(0, H, [[0, '#10142d'], [0.43, '#253653'], [1, '#181b35']]);
+    for (var side = -1; side <= 1; side += 2) {
+      var edge = side < 0 ? 0 : W;
+      for (var story = 0; story < 7; story++) {
+        var y = story * 250 + 167;
+        var depth = 146 + story * 7;
+        var left = side < 0 ? edge : edge - depth;
+        game.draw.rect(left, y, depth, 234, story % 2 ? '#343952' : '#2c304a');
+        game.draw.line(left, y + 12, left + depth, y + 12, '#454865', 8);
+        game.draw.rect(left + 40, y + 50, 46, 74, story % 3 === 1 ? '#997456' : '#1a253e');
+      }
+    }
+    for (var j = 0; j < 7; j++) {
+      var stoneY = H * 0.27 + j * 167;
+      game.draw.line(190, stoneY, W - 190, stoneY + 24, '#313b58', 4);
+    }
+  }
+
+  function drawThief() {
+    var active = phase === 'cornered';
+    if (phase === 'telegraph') {
+      game.draw.circle(thiefX, thiefY, 105, C.win, 0.15 + 0.13 * Math.sin(game.time.elapsed * 18));
+    }
+    var p = targetPos();
+    game.draw.circle(p.x, p.y, 135, C.wall, 0.34);
+    game.draw.circle(thiefX, thiefY, active ? 120 : 83, active ? C.win : '#141b2d', active ? 0.64 : 0.68);
+    if (active) {
+      var margin = winMargin[Math.min(cpIdx, winMargin.length - 1)];
+      var width = 170 * Math.max(0, windowT / margin);
+      game.draw.rect(thiefX - 85, thiefY - 126, 170, 10, '#33273d');
+      game.draw.rect(thiefX - 85, thiefY - 126, width, '#fff2b0');
+    }
+    var gait = phase === 'flee' ? Math.sin(game.time.elapsed * 32) * 7 : 0;
+    game.draw.sprite(THIEF, thiefPalette, thiefX, thiefY + gait, 12, { anchor: 'center' });
   }
 
   function initGame() {
@@ -77,7 +110,7 @@
       var perfect = windowT > winMargin[Math.min(cpIdx, winMargin.length - 1)] * 0.6;
       game.feedback.good(thiefX, thiefY, { text: perfect ? 'PERFECT' : 'GOOD', color: perfect ? C.gold : C.good });
       game.fx.burst(thiefX, thiefY, { color: C.gold, count: 16, speed: 340 });
-      game.audio.play('se_success', 0.4);
+      game.audio.tone(450 + caughtN * 85, 0.14, { wave: 'triangle', slide: 180, volume: 0.26 });
       if (comboN >= 2) game.fx.popup('COMBO x' + comboN, thiefX, thiefY - 100, { color: C.gold, size: 36 });
       cpIdx++;
       if (caughtN >= NEEDED) { ok = true; finished = true; finish(); return; }
@@ -101,11 +134,13 @@
     endWait = 1.3;
   }
 
-  game.onTap(function(x, y) {
+  game.onPress(function(x, y) {
+    if (state === S.PLAYING) attemptGrab(x, y);
+  });
+
+  game.onTap(function() {
     if (state === S.ATTRACT) { game.audio.play('se_coin'); state = S.PLAYING; initGame(); return; }
-    if (state === S.RESULT) { state = S.ATTRACT; initGame(); demo.t = 0; demo.press = false; return; }
-    game.audio.play('se_tap', 0.08);
-    attemptGrab(x, y);
+    if (state === S.RESULT) { state = S.ATTRACT; initGame(); demo.hold = 0; demo.press = false; return; }
   });
 
   function stepChase(dt) {
@@ -116,11 +151,15 @@
       thiefY += (p.y - thiefY) * Math.min(1, dt * 3.2);
       phaseT -= dt;
       if (phaseT <= 0 || (Math.abs(thiefX - p.x) < 8 && Math.abs(thiefY - p.y) < 8)) {
-        phase = 'telegraph'; phaseT = 0.6; game.audio.play('se_tap', 0.05);
+        phase = 'telegraph'; phaseT = 0.6;
+        if (state === S.PLAYING) game.audio.play('se_tap', 0.1);
       }
     } else if (phase === 'telegraph') {
       phaseT -= dt;
-      if (phaseT <= 0) { phase = 'cornered'; windowT = margin; game.audio.play('se_milestone', 0.3); }
+      if (phaseT <= 0) {
+        phase = 'cornered'; windowT = margin;
+        if (state === S.PLAYING) game.audio.tone(760, 0.12, { wave: 'sine', slide: -180, volume: 0.24 });
+      }
     } else if (phase === 'cornered') {
       windowT -= dt;
       if (windowT <= 0) {
@@ -130,21 +169,23 @@
     }
   }
 
-  var demo = { t: 0, gx: W * 0.5, gy: H * 0.75, press: false };
+  var demo = { gx: W * 0.5, gy: H * 0.75, press: false, hold: 0 };
   function stepDemo(dt) {
-    demo.t += dt;
-    stepChase(dt);
-    var cornered = phase === 'cornered';
-    demo.gx += (thiefX - demo.gx) * Math.min(1, dt * 4);
-    demo.gy += (thiefY - demo.gy) * Math.min(1, dt * 4);
-    demo.press = cornered && windowT < 0.35;
-    if (demo.press && windowT > 0.30 && windowT < 0.35) {
-      game.feedback.good(thiefX, thiefY, { text: 'GOOD', color: C.good });
-      game.fx.burst(thiefX, thiefY, { color: C.gold, count: 10, speed: 280 });
-      cpIdx++; caughtN++;
-      if (caughtN >= NEEDED) { caughtN = 0; cpIdx = 0; }
+    if (demo.hold > 0) {
+      demo.hold -= dt;
+      if (demo.hold > 0) return;
+      cpIdx = (cpIdx + 1) % NEEDED;
       phase = 'flee'; phaseT = 0.6;
       thiefX = W * 0.5; thiefY = H * 0.75;
+      demo.press = false;
+    }
+    stepChase(dt);
+    demo.gx = thiefX + (phase === 'cornered' ? 0 : 36);
+    demo.gy = thiefY + (phase === 'cornered' ? 0 : 44);
+    if (phase === 'cornered' && windowT < winMargin[cpIdx] - 0.15) {
+      demo.press = true;
+      demo.hold = 0.52;
+      game.fx.burst(thiefX, thiefY, { color: C.gold, count: 10, speed: 280 });
     }
   }
 
@@ -153,23 +194,17 @@
       if (phase === undefined) initGame();
       alleyBg();
       stepDemo(dt);
-      game.draw.circle(targetPos().x, targetPos().y, 130, phase === 'cornered' ? C.win : C.wall, phase === 'telegraph' ? (Math.floor(demo.t * 6) % 2 === 0 ? 0.5 : 0.15) : 0.25);
-      game.draw.sprite(phase === 'flee' ? THIEF_RUN : THIEF_STOP, { '#': C.thief }, thiefX, thiefY, 16, { anchor: 'center' });
-      game.draw.circle(thiefX + 30, thiefY + 10, 14, C.thiefBag);
-      game.draw.hand(demo.gx + Math.cos(game.time.elapsed * 2.5) * 34, demo.gy + Math.sin(game.time.elapsed * 2.5) * 34, { press: demo.press, scale: 15 });
+      drawThief();
+      game.draw.hand(demo.gx, demo.gy, { press: demo.press, scale: 15 });
       txt(GAME_TITLE, W / 2, H * 0.08, 48, C.white);
       txt('BEST ' + (game.best > 0 ? game.best + ' / ' + NEEDED : '-'), W / 2, H * 0.12, 24, C.gold);
-      if (Math.floor(game.time.elapsed * 1.8) % 2 === 0) {
-        txt('► 100円 投入 ◄', W / 2, H * 0.94, 40, C.gold);
-      } else {
-        txt('INSERT COIN', W / 2, H * 0.94, 28, C.white);
-      }
+      txt('TAP TO START', W / 2, H * 0.92, 36, C.white);
       return;
     }
 
     if (state === S.RESULT) {
       alleyBg();
-      game.draw.sprite(THIEF_STOP, { '#': C.thief }, thiefX, thiefY, 16, { anchor: 'center' });
+      drawThief();
       txt(ok ? 'CLEAR' : 'GAME OVER', W / 2, H * 0.08, 50, ok ? C.good : C.bad);
       txt(caughtN + ' / ' + NEEDED, W / 2, H * 0.13, 34, C.gold);
       if (!ok && caughtN === NEEDED - 1) txt('あと1匹!', W / 2, H * 0.18, 30, C.bad);
@@ -201,18 +236,7 @@
     if (shake > 0) shake -= dt;
 
     alleyBg();
-    var p = targetPos();
-    var margin = winMargin[Math.min(cpIdx, winMargin.length - 1)];
-    var telegraphOn = phase === 'telegraph' && Math.floor(game.time.elapsed * 7) % 2 === 0;
-    game.draw.circle(p.x, p.y, 130, phase === 'cornered' ? C.win : C.wall, telegraphOn ? 0.55 : (phase === 'cornered' ? 0.35 : 0.2));
-    if (!finished) {
-      game.draw.sprite(phase === 'flee' ? THIEF_RUN : THIEF_STOP, { '#': C.thief }, thiefX, thiefY, 16, { anchor: 'center' });
-      game.draw.circle(thiefX + 30, thiefY + 10, 14, C.thiefBag);
-      if (phase === 'cornered') {
-        var frac = Math.max(0, windowT / margin);
-        game.draw.rect(thiefX - 60, thiefY - 90, 120 * frac, 10, C.gold);
-      }
-    }
+    drawThief();
 
     chip(60, 40, W - 120, 54, C.wall);
     txt(caughtN + ' / ' + NEEDED, W / 2, 78, 34, C.white);

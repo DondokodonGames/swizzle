@@ -32,7 +32,7 @@
   var state = S.ATTRACT;
   var ok = false;
 
-  var fishX, caught, missed, timeLeft, spawnTimer, items;
+  var fishX, dragId, caught, missed, timeLeft, spawnTimer, items;
   var done, endWait, finished;
   var ready, hitStop, shake;
 
@@ -41,23 +41,47 @@
     game.draw.text(str, x, y, { size: sz, color: color, bold: true, align: align || 'center' });
   }
 
-  var FISH_A = ['.####.', '######', '######', '.####.'];
-  var FISH_B = ['.####.', '######', '#O##O#', '.####.'];
+  var FISH_A = [
+    '.....ssssss.....', '...ssfhhhhhss...', '..sfhhhhhfffs...', '.sfheffffehffs..',
+    '.sfhffffffffffs.', '..sfhffffdddss..', '...ssddddsss....', '.....sssss......'
+  ];
+  var FISH_B = [
+    '.....ssssss.....', '...ssfhhhhhss...', '..sfhhhhhfffs...', '.sfheffffehffs..',
+    '.sfhffssssffffs.', '..sfhsbbbbddss..', '...ssddddsss....', '.....sssss......'
+  ];
+  var fishPalette = { s: '#263852', f: '#e78b42', h: '#ffc66e', e: '#2e3c52',
+    d: '#b75b43', b: '#743852' };
+  var nutSprite = [
+    '..ll..', '.lggl.', 'lggggl', '.boob.', '.boob.', '..bb..'
+  ];
+  var nutPalette = { l: '#67513d', g: '#bc9260', b: '#7f4a38', o: '#e0a75c' };
 
   function bg() {
-    game.draw.gradient(0, WATER_Y, [[0, C.sky], [1, C.sky2]]);
-    game.draw.rect(0, WATER_Y, W, H - WATER_Y, C.waterDeep);
-    for (var i = 0; i < 6; i++) {
-      game.draw.line(0, WATER_Y + 26 + i * 30, W, WATER_Y + 26 + i * 30, C.water, 6);
+    game.draw.gradient(0, H, [[0, '#214a69'], [0.52, '#6ea8a0'], [0.58, '#347d85'], [1, '#193952']]);
+    for (var bank = 0; bank < 2; bank++) {
+      var edge = bank ? W : 0;
+      var side = bank ? -1 : 1;
+      for (var i = 0; i < 6; i++) {
+        var x = edge + side * (18 + i * 18);
+        var y = WATER_Y + 18 - i * 12;
+        game.draw.line(x, y, x + side * 37, y - 108 - i * 9, '#235761', 9);
+        game.draw.circle(x, y + 28, 32 + 6 * (i % 3), '#2b6670');
+      }
+    }
+    game.draw.line(92, WATER_Y, W - 92, WATER_Y, '#9cd4c4', 5);
+    for (var j = 0; j < 10; j++) {
+      var stripeX = (j * 181 + 25 + game.time.elapsed * 22) % W;
+      var stripeY = WATER_Y + 53 + (j * 69) % (H - WATER_Y - 121);
+      game.draw.line(stripeX, stripeY, stripeX + 46 + j * 8, stripeY, '#498c93', 4);
     }
   }
 
   function newItem(speedMul) {
-    return { x: game.random(W * 0.18, W * 0.82), y: -40, vy: game.random(360, 460) * speedMul, telegraphed: false, resolved: false };
+    return { x: game.random(W * 0.18, W * 0.82), y: -40, vy: game.random(360, 460) * speedMul, resolved: false };
   }
 
   function initGame() {
-    fishX = W * 0.5; caught = 0; missed = 0; timeLeft = TIME_LIMIT; spawnTimer = 0.6; items = [];
+    fishX = W * 0.5; dragId = null; caught = 0; missed = 0; timeLeft = TIME_LIMIT; spawnTimer = 0.6; items = [];
     done = false; endWait = 0; finished = false;
     ready = 0.8; hitStop = 0; shake = 0;
   }
@@ -79,34 +103,35 @@
     if (state === S.ATTRACT) { game.audio.play('se_coin'); state = S.PLAYING; initGame(); return; }
     if (state === S.RESULT) { state = S.ATTRACT; initGame(); demo.t = 0; return; }
   });
-  game.onPress(function(x, y) {
-    if (state === S.PLAYING) game.audio.play('se_tap', 0.05);
+  game.onPress(function(x, y, id) {
+    if (state !== S.PLAYING || dragId !== null || finished) return;
+    dragId = id;
+    game.audio.tone(290, 0.08, { wave: 'sine', slide: 130, volume: 0.12 });
     onDragTo(x);
   });
-  game.onMove(function(x, y) {
-    if (state === S.PLAYING && Math.random() < 0.08) game.audio.play('se_tap', 0.02);
-    onDragTo(x);
+  game.onMove(function(x, y, id) {
+    if (id === dragId) onDragTo(x);
+  });
+  game.onRelease(function(x, y, id) {
+    if (id === dragId) dragId = null;
   });
 
   function drawFish(x, mouthOpen, hurt) {
     var frame = mouthOpen ? FISH_B : FISH_A;
-    game.draw.circle(x, WATER_Y, 70, C.fishOutline, 0.5);
-    game.draw.sprite(frame, { '#': hurt ? C.bad : C.fishBody, 'O': C.fishOutline }, x, WATER_Y, 18, { anchor: 'center' });
+    game.draw.circle(x, WATER_Y, CATCH_R, hurt ? C.bad : '#285365', 0.6);
+    game.draw.sprite(frame, fishPalette, x, WATER_Y + 9, 10, { anchor: 'center' });
   }
 
   function drawItems() {
     for (var i = 0; i < items.length; i++) {
       var it = items[i];
       if (it.resolved) continue;
-      if (it.y > WATER_Y - 220 && !it.telegraphed) {
-        it.telegraphed = true;
+      var arrival = (WATER_Y - 10 - it.y) / it.vy;
+      if (arrival < 0.80 && arrival > 0) {
+        game.draw.line(it.x, it.y + 22, it.x, WATER_Y, 'rgba(255,224,128,0.38)', 4);
+        game.draw.line(it.x - 28, WATER_Y, it.x + 28, WATER_Y, C.gold, 7);
       }
-      if (it.telegraphed) {
-        var blink = Math.floor(game.time.elapsed * 9) % 2 === 0;
-        if (blink) game.draw.circle(it.x, WATER_Y + 6, 40, C.gold, 0.35);
-      }
-      game.draw.circle(it.x, it.y, 26, C.nutShade);
-      game.draw.circle(it.x, it.y, 20, C.nut);
+      game.draw.sprite(nutSprite, nutPalette, it.x, it.y, 9, { anchor: 'center' });
     }
   }
 
@@ -120,7 +145,7 @@
           it.resolved = true; caught++;
           game.feedback.good(it.x, WATER_Y, { text: 'GOOD', color: C.good });
           game.fx.burst(it.x, WATER_Y, { color: C.gold, count: 12, speed: 260 });
-          game.audio.play('se_coin', 0.4);
+          game.audio.tone(360 + caught * 37, 0.13, { wave: 'triangle', slide: 190, volume: 0.22 });
           if (caught === Math.ceil(GOAL / 2)) {
             game.fx.popup('HALFWAY!', W / 2, H * 0.32, { color: C.gold, size: 38 });
             game.audio.play('se_milestone', 0.5);
@@ -143,13 +168,12 @@
     demo.t += dt;
     var cyc = demo.t % 3.4;
     if (cyc < dt || demo.t <= dt) { caught = 0; missed = 0; demo.it = null; }
-    if (!demo.it) demo.it = { x: cyc < 1.7 ? W * 0.32 : W * 0.68, y: -30, vy: 360 };
+    if (!demo.it) demo.it = { x: Math.floor(demo.t / 3.4) % 2 ? W * 0.68 : W * 0.32, y: WATER_Y - 460, vy: 360 };
     demo.it.y += dt * demo.it.vy;
-    demo.gx = demo.it.x; demo.gy = H * 0.94; demo.press = demo.it.y > WATER_Y - 260;
+    demo.gx = fishX; demo.gy = WATER_Y + 72; demo.press = demo.it.y > WATER_Y - 300;
     if (demo.press) fishX += (demo.it.x - fishX) * Math.min(1, dt * 8);
     if (demo.it.y >= WATER_Y - 10) {
-      game.feedback.good(demo.it.x, WATER_Y, { text: 'GOOD', color: C.good });
-      game.audio.play('se_coin', 0.25);
+      game.fx.burst(demo.it.x, WATER_Y, { color: C.gold, count: 12, speed: 230 });
       demo.it = null;
     }
     items = demo.it ? [demo.it] : [];
