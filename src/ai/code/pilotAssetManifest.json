@@ -351,16 +351,6 @@
   },
   {
     "game": "D-20092012-0061-tidepool-bite-reflex.js",
-    "image": {
-      "id": "bg_tidepool",
-      "file": "golden-tidepool/scene.webp",
-      "usage": "プレイ画面の背景",
-      "promptRef": "aquatic-stage-atlas",
-      "panel": [
-        1,
-        1
-      ]
-    },
     "audio": {
       "id": "se_coin",
       "file": "golden-tidepool/start.ogg",
@@ -376,16 +366,6 @@
   },
   {
     "game": "D-20172021-0071-tide-tendril-dodge.js",
-    "image": {
-      "id": "bg_trench",
-      "file": "cyan-trench/scene.webp",
-      "usage": "プレイ画面の背景",
-      "promptRef": "aquatic-stage-atlas",
-      "panel": [
-        1,
-        2
-      ]
-    },
     "audio": {
       "id": "se_coin",
       "file": "cyan-trench/start.ogg",

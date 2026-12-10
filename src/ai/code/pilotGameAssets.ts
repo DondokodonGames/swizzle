@@ -8,11 +8,11 @@ export function buildPilotGameAssets(filename: string, publicAssetsRoot: URL): C
   if (!entry) return { background: null, objects: [], audio: { bgm: null, se: [] } };
 
   return {
-    background: {
+    background: entry.image ? {
       id: entry.image.id,
       name: entry.image.usage,
       storageUrl: new URL(entry.image.file, publicAssetsRoot).href,
-    },
+    } : null,
     objects: [],
     audio: {
       bgm: null,

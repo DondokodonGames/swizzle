@@ -50,13 +50,9 @@
   var stoneColors = { s: '#201829', h: '#deac9a', m: '#88596c', d: '#503e57' };
 
   function bg() {
-    if (game.draw.hasImage('bg_trench')) {
-      game.draw.image('bg_trench', 0, 0, W, H);
-    } else {
-      game.draw.gradient(0, H, [[0, '#194969'], [0.48, C.bg], [1, C.bg2]]);
-      game.draw.circle(22, H * 0.77, 151, '#092947');
-      game.draw.circle(W - 10, H * 0.87, 235, '#092947');
-    }
+    game.draw.gradient(0, H, [[0, '#194969'], [0.48, C.bg], [1, C.bg2]]);
+    game.draw.circle(22, H * 0.77, 151, '#092947');
+    game.draw.circle(W - 10, H * 0.87, 235, '#092947');
     for (var i = 0; i < 20; i++) {
       var x = (i * 233 + Math.sin(game.time.elapsed + i) * 26 + W) % W;
       var y = (i * 141 - game.time.elapsed * (12 + i % 5) + H * 100) % H;

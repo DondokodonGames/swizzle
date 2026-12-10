@@ -264,10 +264,10 @@ async function smokeOne(
     if (!entry) throw new Error('パイロット素材がありません: ' + file);
     const dataUrl = (asset: string, mime: string) =>
       'data:' + mime + ';base64,' + fs.readFileSync(path.resolve(__dirname, '../public/game-assets', asset)).toString('base64');
-    assets.push(
-      { id: entry.image.id, type: 'image', dataUrl: dataUrl(entry.image.file, 'image/webp') },
-      { id: entry.audio.id, type: 'audio', dataUrl: dataUrl(entry.audio.file, 'audio/ogg') },
-    );
+    if (entry.image) {
+      assets.push({ id: entry.image.id, type: 'image', dataUrl: dataUrl(entry.image.file, 'image/webp') });
+    }
+    assets.push({ id: entry.audio.id, type: 'audio', dataUrl: dataUrl(entry.audio.file, 'audio/ogg') });
   }
   await page.evaluate((assets) => {
     window.postMessage({ type: 'INIT', assets, context: { gameId: 'smoke', bestScore: 1234 } }, '*');
