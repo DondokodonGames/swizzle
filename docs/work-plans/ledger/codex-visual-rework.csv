@@ -10,3 +10,5 @@ fish/I-Wii-0008-tidepool-hook-reflex.js,needs_review,紫の磯とカニの釣り
 fish/K-DS-0033-bite-timing-cast.js,needs_review,朝の池と釣り人・浮きの沈みと水しぶき・押下判定,Chromiumで浮きが沈んで竿が上がる実演を確認,30Hzブラウザで5尾成功と放置失敗を確認,unverified
 fish/I-DS-0026-poi-scoop-lift.js,needs_review,夜店の水盆と魚と紙のすくいを描き直し・かごの点灯・拾う音と運ぶ指の追跡,Chromiumで魚を持ち上げてかごへ運ぶ実演を確認,30Hzブラウザで3匹搬送してクリア・放置で時間切れ,unverified
 fish/I-3DS-0008-tank-glass-scrub.js,needs_review,魚が泳ぐ水槽と曇りを描き直し・磨く対象の枠と進捗・動きに合わせた擦り音,Chromiumで枠内をこすると曇りが消える実演を確認,30Hzブラウザで4箇所を磨いてクリア・放置で時間切れ,unverified
+fish/I-Wii-0008v3-pond-crayfish-flip.js,needs_review,池の岸を描き直し・放す合図と予測軌道とバケツを連動・押した指を追跡,Chromiumで溜めと着地の実演を確認,30Hzブラウザで4匹捕獲・うち3匹PERFECT・放置で失敗,unverified
+fish/I-Wii-0014-deepspear-charge-thrust.js,needs_review,深海の地形と潜水士と魚を描き直し・対象の実際の深さとゲージを一致・適正帯の到達音,Chromiumで深度ゲージに合わせる実演を確認,30Hzブラウザで3投成功・放置で失敗,unverified

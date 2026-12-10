@@ -34,7 +34,7 @@
   var S = { ATTRACT: 0, PLAYING: 1, RESULT: 2 };
   var state = S.ATTRACT;
 
-  var crab, bucketX, roundN, pressing, charge, maxBeep, kidPose, kidPoseT, caughtN, accurate, missed, gapT;
+  var finger, crab, bucketX, roundN, pressing, charge, maxBeep, kidPose, kidPoseT, caughtN, accurate, missed, gapT;
   var score, countIn, over, won, endT, prevBest, playT, stopT;
 
   function label(str, x, y, sz, color) {
@@ -75,6 +75,7 @@
   }
 
   function resetRun() {
+    finger = null;
     roundN = 0; pressing = false; charge = 0; maxBeep = false; kidPose = 0; kidPoseT = 0; caughtN = 0; accurate = 0; missed = 0; gapT = 0;
     newCrab();
   }
@@ -92,6 +93,7 @@
     pressing = false;
     var c = charge;
     charge = 0;
+    if (!crab) return 'idle';
     if (crab.st === 'grab') {
       crab.st = 'fly'; crab.t = 0; crab.land = landX(Math.max(0.02, c)); crab.fx = BAIT_X; crab.fy = BAIT_Y;
       kidPose = 2; kidPoseT = 0.5;
@@ -194,11 +196,13 @@
     }
     // 遠くの木の帯
     for (var tr = 0; tr < 14; tr++) game.draw.rect(tr * 80, BANK_Y - 340 + (tr % 2) * 16, 64, 48, '#1a7a28');
-    // 岸の草タイル(市松)
-    for (var y = BANK_Y - 300; y < BANK_Y + 20; y += 48) {
-      for (var x = 0; x < W; x += 48) {
-        game.draw.rect(x, y, 48, 48, ((x + y) / 48) % 2 === 0 ? C.grass : C.grassHi);
-      }
+    // 岸の草は影と水面の縁を分け、バケツの着地位置を読みやすくする。
+    game.draw.gradient(BANK_Y - 299, BANK_Y + 24, [[0, '#4b964d'], [0.5, '#7aaf55'], [1, '#407344']]);
+    for (var tu = 0; tu < 14; tu++) {
+      var x = (tu * 89 + 27) % W;
+      var y = BANK_Y - 258 + (tu * 53) % 188;
+      game.draw.line(x - 12, y - 13, x, y + 3, '#407344', 6);
+      game.draw.line(x, y + 3, x + 14, y - 18, '#679645', 6);
     }
     // 水(横に流れる波タイル)
     game.draw.rect(0, WATER_Y - 30, W, BOTTOM_Y - WATER_Y + 30, C.water);
@@ -223,7 +227,8 @@
   function drawBucket() {
     var x = bucketX, y = BANK_Y;
     game.draw.rect(x - BUCKET_R, y - 110, BUCKET_R * 2, 110, C.tin);
-    game.draw.rect(x - BUCKET_R, y - 110, BUCKET_R * 2, 16, C.white);
+    var willLand = pressing && Math.abs(landX(charge) - x) <= BUCKET_R;
+    game.draw.rect(x - BUCKET_R, y - 110, BUCKET_R * 2, 16, willLand ? C.yellow : C.white);
     game.draw.rect(x - BUCKET_R + 16, y - 80, 16, 64, '#d0e0f0');
     // 入れた数ぶんのザリガニの頭
     for (var i = 0; i < Math.min(4, caughtN); i++) game.draw.sprite(CRAB[4], CRAB_PAL, x - 40 + i * 26, y - 118, 4, { anchor: 'center' });
@@ -248,7 +253,7 @@
       for (var k = 1; k <= 14; k++) {
         var u = k / 14;
         var px = BAIT_X + (L - BAIT_X) * u, py = BAIT_Y + (BANK_Y - 20 - BAIT_Y) * u - Math.sin(u * Math.PI) * 520;
-        game.draw.rect(px - 6, py - 6, 12, 12, C.yellow);
+        game.draw.rect(px - 6, py - 6, 12, 12, Math.abs(L - bucketX) <= BUCKET_R ? C.yellow : C.tin);
       }
       var inB = Math.abs(L - bucketX) <= BUCKET_R;
       game.draw.rect(L - 24, BANK_Y - 26, 48, 12, inB ? C.yellow : C.red);
@@ -269,7 +274,11 @@
     else if (crab.st === 'pause') fr = CRAB[0];
     // ザリガニは頭(ハサミ)を進む向きへ
     game.draw.sprite(fr, CRAB_PAL, crab.x, BAIT_Y + 10, 10, { anchor: 'center', flipX: crab.dir > 0 });
-    if (crab.st === 'grab') game.draw.circle(BAIT_X, BAIT_Y, 70 + Math.sin(t * 30) * 8, C.white, 0.35);
+    if (crab.st === 'grab') {
+      game.draw.circle(BAIT_X, BAIT_Y, 72, C.white, 0.35);
+      game.draw.line(BAIT_X - 38, BAIT_Y - 56, BAIT_X, BAIT_Y - 91, C.white, 8);
+      game.draw.line(BAIT_X, BAIT_Y - 91, BAIT_X + 38, BAIT_Y - 56, C.white, 8);
+    }
     if (crab.st === 'open') game.draw.circle(BAIT_X, BAIT_Y, 60, C.yellow, 0.25);
   }
 
@@ -300,12 +309,15 @@
     if (state === S.ATTRACT) { game.audio.play('se_coin'); state = S.PLAYING; initGame(); return; }
     if (state === S.RESULT) { state = S.ATTRACT; initGame(); demo.t = 0; return; }
   });
-  game.onPress(function(x, y) {
-    if (state !== S.PLAYING || over || countIn > 0 || stopT > 0) return;
+  game.onPress(function(x, y, id) {
+    if (state !== S.PLAYING || over || countIn > 0 || stopT > 0 || finger !== null) return;
+    finger = id;
     pressStart();
     game.audio.tone(330, 0.05, { wave: 'square', volume: 0.06 });
   });
-  game.onRelease(function(x, y) {
+  game.onRelease(function(x, y, id) {
+    if (id !== finger) return;
+    finger = null;
     if (state !== S.PLAYING || over || stopT > 0) { pressing = false; return; }
     var r = pressEnd();
     if (r === 'idle') { game.audio.play('se_tap', 0.08); game.fx.burst(BAIT_X, WATER_Y, { color: C.white, count: 4, speed: 120 }); }
@@ -325,6 +337,7 @@
       if (arrive <= need) pressStart();
     }
     if (crab && crab.st === 'grab' && pressing && crab.t >= 0.08) { pressEnd(); demo.n++; }
+    demo.gx = KID_X + 70; demo.gy = BANK_Y - 140;
     stepWorld(dt);
     if (!crab && demo.n >= 2 && gapT < 0.05) { demo.t = 0; }
     if (crab && demo.n === 1 && crab.st === 'walk' && crab.t <= dt) { crab.v = 260; crab.pauseAt = -1; bucketX = 300; }
@@ -338,8 +351,7 @@
       game.draw.hand(demo.gx, demo.gy, { press: pressing, scale: 14 });
       label(GAME_TITLE, W / 2, 110, 92, C.yellow);
       label('HI-SCORE ' + game.best, W / 2, 180, 38, C.white);
-      if (Math.floor(game.time.elapsed * 2) % 2 === 0) label('► 100円 投入 ◄', W / 2, 1880, 44, C.yellow);
-      else label('TAP TO START', W / 2, 1880, 42, C.white);
+      label('TAP TO START', W / 2, 1840, 42, C.white);
       return;
     }
 
