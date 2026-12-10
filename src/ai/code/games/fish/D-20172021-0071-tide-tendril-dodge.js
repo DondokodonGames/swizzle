@@ -36,26 +36,39 @@
     game.draw.text(str, x, y, { size: sz, color: color, bold: true, align: align || 'center' });
   }
 
-  var HEAD = ['.##.', '####', '.##.'];
+  var HEAD = [
+    '.....sssss.....', '...sshhhhsss...', '..shhffffhdds..', '.shffeffefhdds.',
+    '.shffeffeffdds.', '.shffffffffdds.', '..sddffhfddds..', '...sddddddds...',
+    '....sd.d.ds....', '....s..d..s....'
+  ];
+  var STONE = [
+    '......sss......', '...ssshhsss....', '..smmhhhmmms...', '.shmmmdmmmms...',
+    '.smmdddmmmmds..', 'smmmddmmmmddds.', 'smmmddddmdddds.', '.sdddddddddds..',
+    '..ssddddddss...', '....ssssss.....'
+  ];
+  var headColors = { s: '#0e5361', h: '#ddfff1', f: '#56e9c4', e: '#143957', d: '#249eae' };
+  var stoneColors = { s: '#201829', h: '#deac9a', m: '#88596c', d: '#503e57' };
 
   function bg() {
-    game.draw.gradient(0, H, [[0, C.bg], [1, C.bg2]]);
-    var scroll = game.time.elapsed * 60;
-    var strips = 24;
-    for (var i = 0; i < strips; i++) {
-      var y = H * 0.3 + i * ((H - H * 0.3) / strips);
-      var comp = 1 - i / strips;
-      var off = (scroll * comp) % 80;
-      for (var x = -off; x < W; x += 80) {
-        game.draw.rect(x, y, 40 * comp + 4, 2, '#0a3a5a', 0.3);
-      }
+    if (game.draw.hasImage('bg_trench')) {
+      game.draw.image('bg_trench', 0, 0, W, H);
+    } else {
+      game.draw.gradient(0, H, [[0, '#194969'], [0.48, C.bg], [1, C.bg2]]);
+      game.draw.circle(22, H * 0.77, 151, '#092947');
+      game.draw.circle(W - 10, H * 0.87, 235, '#092947');
     }
+    for (var i = 0; i < 20; i++) {
+      var x = (i * 233 + Math.sin(game.time.elapsed + i) * 26 + W) % W;
+      var y = (i * 141 - game.time.elapsed * (12 + i % 5) + H * 100) % H;
+      game.draw.circle(x, y, 2 + i % 4, '#8de8ed', 0.17);
+    }
+    game.draw.line(80, LANE_Y, W - 80, LANE_Y, 'rgba(146,240,235,0.2)', 3);
   }
 
-  var bodyX, targetX, vx, segs, rocks, spawnT, timeSurv, done, endWait, finished, ready, hitStop, shake, milestone50;
+  var bodyX, targetX, dragId, segs, rocks, spawnT, timeSurv, done, endWait, finished, ready, hitStop, shake, milestone50;
 
   function initGame() {
-    bodyX = W * 0.5; targetX = W * 0.5; vx = 0;
+    bodyX = W * 0.5; targetX = bodyX; dragId = null;
     segs = [];
     for (var i = 0; i < 10; i++) segs.push({ x: W * 0.5, y: LANE_Y });
     rocks = [];
@@ -73,20 +86,19 @@
 
   function spawnRock() {
     var x = game.random(120, W - 120);
-    rocks.push({ x: x, y: -60, vy: game.random(420, 560), telegraphed: false });
+    if (state === S.ATTRACT) x = W * 0.25;
+    rocks.push({ x: x, y: -60, vy: game.random(420, 560) });
   }
 
   function updatePlay(dt) {
     timeSurv += dt;
-    // retain係数ベースの滑らかな追従(過度な減衰は禁止)
-    var dx = targetX - bodyX;
-    vx += dx * 6 * dt;
-    vx *= Math.pow(0.5, dt);
-    bodyX += vx * dt;
-    bodyX = Math.max(80, Math.min(W - 80, bodyX));
+    bodyX += (targetX - bodyX) * (1 - Math.exp(-11 * dt));
 
-    segs.unshift({ x: bodyX, y: LANE_Y });
-    if (segs.length > 10 + Math.floor(timeSurv)) segs.pop();
+    for (var j = segs.length - 1; j > 0; j--) {
+      var follow = segs[j - 1].x;
+      segs[j].x += (follow - segs[j].x) * (1 - Math.exp(-17 * dt));
+    }
+    segs[0].x = bodyX;
 
     spawnT -= dt;
     if (spawnT <= 0) { spawnRock(); spawnT = Math.max(0.55, 0.95 - timeSurv * 0.02); }
@@ -94,12 +106,11 @@
     for (var i = rocks.length - 1; i >= 0; i--) {
       var r = rocks[i];
       r.y += r.vy * dt;
-      if (!r.telegraphed && r.y > LANE_Y - 260) { r.telegraphed = true; }
       if (game.hit.circle(bodyX, LANE_Y, BODY_R, r.x, r.y, ROCK_R * 0.7)) {
         ok = false; finished = true;
         hitStop = 0.4; shake = 0.3;
         game.feedback.bad(bodyX, LANE_Y, { text: 'MISS' });
-        game.audio.play('se_bad', 0.45);
+        if (state === S.PLAYING) game.audio.tone(150, 0.22, { wave: 'triangle', slide: -70, volume: 0.23 });
         finish();
         return;
       }
@@ -123,35 +134,51 @@
   function drawScene() {
     for (var i = 0; i < rocks.length; i++) {
       var r = rocks[i];
-      var warn = r.telegraphed && r.y < LANE_Y;
-      game.draw.circle(r.x, r.y, ROCK_R, warn ? C.rockWarn : C.rock);
-      if (warn) game.draw.circle(r.x, r.y, ROCK_R + 10, C.rockWarn, 0.2 + 0.15 * Math.sin(game.time.elapsed * 12));
+      var arrival = (LANE_Y - r.y) / r.vy;
+      if (arrival >= 0 && arrival < 0.75) {
+        game.draw.line(r.x, r.y + 50, r.x, LANE_Y, 'rgba(249,124,137,0.4)', 3);
+        game.draw.circle(r.x, LANE_Y, ROCK_R, C.rockWarn, 0.13 + 0.17 * (1 - arrival / 0.75));
+        game.draw.line(r.x - 22, LANE_Y - 15, r.x, LANE_Y + 8, C.rockWarn, 6);
+        game.draw.line(r.x, LANE_Y + 8, r.x + 22, LANE_Y - 15, C.rockWarn, 6);
+      }
+      game.draw.sprite(STONE, stoneColors, r.x, r.y, 7, { anchor: 'center' });
     }
     for (var s = segs.length - 1; s >= 1; s--) {
-      var a = segs[s], sz = BODY_R * (0.35 + 0.5 * (s / segs.length));
-      game.draw.circle(a.x, a.y, sz, C.bodyDark, 0.85);
+      var a = segs[s];
+      var y = LANE_Y + s * 14;
+      var x = a.x + Math.sin(game.time.elapsed * 4 - s * 0.58) * s * 2;
+      game.draw.circle(x, y, BODY_R * (1 - s / 12), C.bodyDark, 0.64);
+      game.draw.circle(x, y, 6, C.body, 0.67);
     }
-    var jx = hitStop > 0 ? game.random(-6, 6) : 0;
-    game.draw.circle(bodyX + jx, LANE_Y, BODY_R, hitStop > 0 && finished && !ok ? '#ffffff' : C.body);
-    game.draw.sprite(HEAD, { '#': '#04202a' }, bodyX + jx, LANE_Y, 12, { anchor: 'center' });
+    game.draw.circle(bodyX, LANE_Y, 65, C.body, 0.17);
+    game.draw.sprite(HEAD, headColors, bodyX, LANE_Y, 6, { anchor: 'center' });
   }
 
   game.onTap(function(x, y) {
-    if (state === S.ATTRACT) { game.audio.play('se_coin'); state = S.PLAYING; initGame(); return; }
+    if (state === S.ATTRACT) {
+      game.audio.play('se_coin');
+      game.audio.melody([['A2', 1.5], ['E3', 1], ['B3', 0.75], ['G3', 1.5]],
+        { tempo: 68, wave: 'sine', volume: 0.047, loop: true });
+      state = S.PLAYING;
+      initGame();
+      return;
+    }
     if (state === S.RESULT) { state = S.ATTRACT; initGame(); demo.t = 0; return; }
   });
-  game.onPress(function(x, y) {
-    if (state === S.PLAYING && ready <= 0 && !finished) {
-      targetX = x;
-      game.audio.play('se_tap', 0.08);
-      game.fx.burst(x, y, { color: C.body, count: 6, speed: 160 });
+  game.onPress(function(x, y, id) {
+    if (state !== S.PLAYING || finished || dragId !== null) return;
+    dragId = id;
+    targetX = Math.max(80, Math.min(W - 80, x));
+    if (ready <= 0) {
+      game.audio.tone(320, 0.16, { wave: 'sine', slide: 220, volume: 0.16 });
+      game.fx.burst(bodyX, LANE_Y, { color: C.body, count: 6, speed: 120 });
     }
   });
-  game.onMove(function(x, y) {
-    if (state === S.PLAYING && ready <= 0 && !finished) {
-      targetX = x;
-      if (Math.random() < 0.04) game.audio.play('se_tap', 0.02);
-    }
+  game.onMove(function(x, y, id) {
+    if (state === S.PLAYING && !finished && id === dragId) targetX = Math.max(80, Math.min(W - 80, x));
+  });
+  game.onRelease(function(x, y, id) {
+    if (id === dragId) dragId = null;
   });
 
   var demo = { t: 0, gx: W * 0.5, gy: LANE_Y, press: true };
@@ -159,7 +186,7 @@
     demo.t += dt;
     var cyc = demo.t % 4.2;
     if (cyc < dt || demo.t <= dt) initGame();
-    targetX = W * 0.5 + Math.sin(demo.t * 1.7) * (W * 0.28);
+    targetX = W * (cyc < 1.35 ? 0.25 : 0.25 + 0.49 * Math.min(1, (cyc - 1.35) / 0.45));
     demo.gx = targetX; demo.gy = LANE_Y; demo.press = true;
     if (!finished) updatePlay(dt);
   }
@@ -170,7 +197,7 @@
       bg();
       stepDemo(dt);
       drawScene();
-      game.draw.hand(demo.gx, demo.gy - 120, { press: demo.press, scale: 15 });
+      game.draw.hand(demo.gx, demo.gy + 52, { press: demo.press, scale: 15 });
       txt(GAME_TITLE, W / 2, H * 0.08, 40, C.ink);
       txt('BEST ' + (game.best > 0 ? game.best : '-'), W / 2, H * 0.12, 24, C.gold);
       if (Math.floor(game.time.elapsed * 1.8) % 2 === 0) {
@@ -187,7 +214,7 @@
       var scoreT = Math.floor(timeSurv * 10);
       txt(ok ? 'CLEAR' : 'GAME OVER', W / 2, H * 0.09, 46, ok ? C.good : C.bad);
       txt(scoreT, W / 2, H * 0.14, 30, C.gold);
-      if (!ok) txt('あと少し!', W / 2, H * 0.18, 24, C.ink);
+      txt('BEST ' + Math.max(game.best || 0, ok ? scoreT : 0), W / 2, H * 0.18, 24, C.ink);
       if (Math.floor(game.time.elapsed * 2) % 2 === 0) txt('TAP TO CONTINUE', W / 2, H * 0.95, 26, C.ink);
       return;
     }
@@ -227,7 +254,6 @@
   });
 
   game.onStart(function() {
-    game.audio.melody([['C3', 0.4], ['G3', 0.4], ['C4', 0.4], ['G3', 0.4]], { tempo: 100, wave: 'sine', volume: 0.05, loop: true });
     state = S.ATTRACT;
     initGame();
   });

@@ -21,3 +21,8 @@ Codexが各ゲームの舞台に合わせて3音の音列と音色を作曲。Py
 ## material-attack
 
 2026-12-09（JST）。上記4ゲームに、作品ごとの異なる3音と倍音を組み合わせた開始ジングルを制作した。Pythonで加算合成し、FFmpegでモノラルVorbisに変換。音域は対応表の `midi` に記録している。RMS −18 dBFSを目標とし、ピーク上限は −8 dBFS。
+
+## 潮だまりと深海（2026-12-10 UTC）
+
+- `golden-tidepool/scene.webp` と `cyan-trench/scene.webp` は OpenAI ImageGen で生成した横並び2枚の画像から切り出し、405×720のWebPに書き出した。依頼した内容は、左に暖色の朝日を浴びた岩場の潮だまり、右に青緑の光が上から差す深海。どちらも画面中央にプレイ対象を置ける構図で、人物・魚・操作対象・文字・UIを入れていない。
+- `golden-tidepool/start.ogg` は MIDI 69/76/78、倍音比 1/2.5/4.75。`cyan-trench/start.ogg` は MIDI 48/60/67、倍音比 1/2.1/3.5。Pythonで減衰する正弦波を重ね、FFmpegでOgg Vorbisに変換した。

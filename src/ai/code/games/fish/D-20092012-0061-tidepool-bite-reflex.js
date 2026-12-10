@@ -36,32 +36,74 @@
     game.draw.text(str, x, y, { size: sz, color: color, bold: true, align: align || 'center' });
   }
 
-  var ANGLER = ['.##.', '####', '.##.', '.##.'];
-  var FISH = ['.####.', '########', '.######.'];
+  var ANGLER = [
+    '......hhh......', '.....hhhhhh....', '...hhhhhhhhhh..', '......fdf......',
+    '......fff......', '.....cccc......', '....cccddcf....', '....cccccc.ff..',
+    '....cccbbc.....', '.....bbbbbb....', '.....bb...bb...', '....ddd...ddd..'
+  ];
+  var FISH = [
+    '..........oo....', '...g....oggoo...', '..ogggooggwggo..', '.oooooggggggggoo',
+    '..oggggggggooo..', '...g..ooooo.....', '........oo......'
+  ];
+  var anglerPalette = { h: '#e7bb7d', f: '#ffce9c', d: '#433947', c: '#ca6451', b: '#285465' };
+  var fishPalette = { o: '#c46935', g: '#fbc866', w: '#fff4ce' };
 
   function bg() {
-    game.draw.gradient(0, WATER_Y, [[0, C.bg2], [1, C.bg]]);
-    game.draw.gradient(WATER_Y, POOL_BOT - WATER_Y, [[0, C.water], [1, C.waterDeep]]);
-    var pulse = 0.03 + 0.03 * Math.sin(game.time.elapsed * 1.3);
-    game.draw.rect(0, 0, W, H, '#ffffff', pulse);
-    for (var i = 0; i < 6; i++) {
-      var ry = WATER_Y + 18 + (i * 12 + game.time.elapsed * 40) % (POOL_BOT - WATER_Y - 20);
-      game.draw.line(CX - 300 + i * 30, ry, CX - 260 + i * 30, ry, C.waterDeep, 3);
+    if (game.draw.hasImage('bg_tidepool')) {
+      game.draw.image('bg_tidepool', 0, 0, W, H);
+    } else {
+      game.draw.gradient(0, WATER_Y, [[0, C.bg2], [1, C.bg]]);
+      game.draw.gradient(WATER_Y, POOL_BOT, [[0, C.water], [1, C.waterDeep]]);
+      game.draw.rect(0, POOL_BOT, W, H - POOL_BOT, '#d9c9a8');
+      game.draw.circle(W * 0.14, POOL_BOT - 80, 125, '#536765');
     }
-    game.draw.rect(0, POOL_BOT, W, H - POOL_BOT, '#d9c9a8');
+    for (var i = 0; i < 9; i++) {
+      var ry = WATER_Y + 40 + (i * 73) % (POOL_BOT - WATER_Y - 40);
+      var rx = W * 0.28 + (i * 97 + game.time.elapsed * 22) % (W * 0.52);
+      game.draw.line(rx, ry, rx + 38 + i * 4, ry, 'rgba(222,249,238,0.3)', 3);
+    }
   }
 
   function drawAngler() {
-    var bob = Math.sin(game.time.elapsed * 1.6) * 5;
-    game.draw.sprite(ANGLER, { '#': C.rod }, W * 0.2, H * 0.62 + bob, 22, { anchor: 'center' });
+    var bob = Math.sin(game.time.elapsed * 1.6) * 4;
+    game.draw.sprite(ANGLER, anglerPalette, W * 0.21, H * 0.50 + bob, 16, { anchor: 'center' });
   }
 
-  function drawBobber(y, dipping) {
-    var by = y + Math.sin(game.time.elapsed * 3) * (dipping ? 0 : 4);
-    game.draw.line(W * 0.22, H * 0.56, CX, WATER_Y - 20, C.line, 3);
-    game.draw.circle(CX, WATER_Y - 20, 30, C.white, 0.5);
-    game.draw.circle(CX, by, 22, dipping ? C.bobberDip : C.bobber);
-    game.draw.circle(CX, by - 8, 8, C.white, 0.7);
+  function drawRipple(radius, color, width) {
+    for (var i = 0; i < 16; i++) {
+      var a = i * Math.PI / 8;
+      var b = (i + 1) * Math.PI / 8;
+      game.draw.line(CX + Math.cos(a) * radius, WATER_Y + Math.sin(a) * radius * 0.28,
+        CX + Math.cos(b) * radius, WATER_Y + Math.sin(b) * radius * 0.28, color, width);
+    }
+  }
+
+  function drawBobber(mode) {
+    var t = game.time.elapsed;
+    var y = WATER_Y + (mode === 'bite' ? 38 : mode === 'feint' ? 8 : 0);
+    var by = y + Math.sin(t * 5) * (mode === 'feint' ? 9 : 3);
+    var tipX = CX - 68, tipY = WATER_Y - 116;
+    game.draw.line(W * 0.29, H * 0.51, tipX, tipY, '#563c36', 8);
+    game.draw.line(tipX, tipY, CX, by, C.line, 3);
+    if (mode === 'bite') {
+      var radius = 38 + (t * 145) % 70;
+      drawRipple(radius, '#e3fff6', 5);
+    } else {
+      drawRipple(39 + Math.sin(t * 4) * 6, 'rgba(227,255,246,0.55)', 3);
+    }
+    game.draw.circle(CX, by, 22, mode === 'bite' ? C.bobberDip : C.bobber);
+    game.draw.circle(CX - 5, by - 8, 9, C.white, 0.9);
+  }
+
+  function drawCatch() {
+    game.draw.sprite(FISH, fishPalette, CX, WATER_Y - 60, 13, { anchor: 'center' });
+  }
+
+  function drawLineTension() {
+    var width = W - 160;
+    var tension = phase === 'bite' ? 1 : phase === 'feint' ? 0.32 : 0.12;
+    game.draw.rect(80, H * 0.85, width, 10, '#203637', 0.75);
+    game.draw.rect(80, H * 0.85, width * tension, 10, phase === 'bite' ? '#fdf8cc' : '#80cbce');
   }
 
   function initGame() {
@@ -86,17 +128,28 @@
       reactMs = Math.round(dipT * 1000);
       game.feedback.good(CX, WATER_Y - 20, { text: 'PERFECT', color: C.good });
       game.fx.burst(CX, WATER_Y - 20, { color: C.gold, count: 16, speed: 340 });
-      game.audio.play('se_success', 0.5);
+      game.audio.tone(440, 0.20, { wave: 'triangle', slide: 440, volume: 0.25 });
+      game.audio.play('se_success', 0.4);
       finish();
     } else {
       game.audio.play('se_tap', 0.08);
     }
   }
 
-  game.onTap(function(x, y) {
-    if (state === S.ATTRACT) { game.audio.play('se_coin'); state = S.PLAYING; initGame(); return; }
-    if (state === S.RESULT) { state = S.ATTRACT; initGame(); demo.t = 0; return; }
+  game.onPress(function() {
     if (state === S.PLAYING) onRod();
+  });
+
+  game.onTap(function() {
+    if (state === S.ATTRACT) {
+      game.audio.play('se_coin');
+      game.audio.melody([['D4', 1.1], ['A4', 0.7], ['F4', 1.4], ['E4', 0.7]],
+        { tempo: 76, wave: 'sine', volume: 0.035, loop: true });
+      state = S.PLAYING;
+      initGame();
+      return;
+    }
+    if (state === S.RESULT) { state = S.ATTRACT; initGame(); demo.t = 0; return; }
   });
 
   function finish() {
@@ -115,7 +168,7 @@
     if (phaseT <= 0) {
       if (phase === 'wait') {
         if (feintCount < feints) { phase = 'feint'; phaseT = 0.35; feintCount++; game.audio.play('se_tap', 0.1); }
-        else { phase = 'bite'; phaseT = 0.55; dipT = 0; game.audio.play('se_milestone', 0.3); }
+        else { phase = 'bite'; phaseT = 0.55; dipT = 0; game.audio.tone(580, 0.12, { wave: 'sine', slide: -340, volume: 0.28 }); }
       } else if (phase === 'feint') {
         phase = 'wait'; phaseT = 0.7 + game.random(0, 0.5);
       } else if (phase === 'bite') {
@@ -134,16 +187,17 @@
   function stepDemo(dt) {
     demo.t += dt;
     var cyc = demo.t % 2.6;
-    if (cyc < dt || demo.t <= dt) { demo.ph = 'wait'; demo.phT = 0.9; phase = 'wait'; }
+    if (cyc < dt || demo.t <= dt) { demo.press = false; demo.ph = 'wait'; demo.phT = 0.65; phase = 'wait'; }
     demo.phT -= dt;
     if (demo.phT <= 0) {
-      if (demo.ph === 'wait') { demo.ph = 'bite'; demo.phT = 0.5; phase = 'bite'; }
-      else if (demo.ph === 'bite') {
-        demo.press = true; demo.gx = CX; demo.gy = WATER_Y - 20;
-        game.feedback.good(CX, WATER_Y - 20, { text: 'PERFECT', color: C.good });
-        game.audio.play('se_good', 0.2);
-        demo.ph = 'done'; demo.phT = 1.0;
-      } else { demo.press = false; demo.ph = 'wait'; demo.phT = 0.9; phase = 'wait'; }
+      if (demo.ph === 'wait') {
+        demo.ph = 'feint'; demo.phT = 0.4; phase = 'feint';
+      } else if (demo.ph === 'feint') {
+        demo.ph = 'bite'; demo.phT = 0.22; phase = 'bite';
+      } else if (demo.ph === 'bite') {
+        demo.press = true;
+        demo.ph = 'done'; demo.phT = 1.1;
+      } else { demo.press = false; }
     }
   }
 
@@ -153,7 +207,9 @@
       bg();
       stepDemo(dt);
       drawAngler();
-      drawBobber(WATER_Y, phase === 'bite');
+      if (demo.ph === 'done') drawCatch();
+      else drawBobber(phase);
+      drawLineTension();
       game.draw.hand(demo.gx, demo.gy, { press: demo.press, scale: 15 });
       txt(GAME_TITLE, W / 2, H * 0.08, 42, C.ink);
       txt('BEST ' + (game.best > 0 ? game.best + 'ms' : '-'), W / 2, H * 0.13, 22, C.gold);
@@ -168,10 +224,11 @@
     if (state === S.RESULT) {
       bg();
       drawAngler();
-      drawBobber(WATER_Y, false);
+      if (ok) drawCatch();
+      else drawBobber('wait');
       txt(ok ? 'CLEAR' : 'GAME OVER', W / 2, H * 0.08, 50, ok ? C.good : C.bad);
       txt(ok ? reactMs + ' ms' : 'MISS', W / 2, H * 0.135, 30, C.gold);
-      if (!ok) txt('あと0.1秒!', W / 2, H * 0.18, 26, C.ink);
+      txt('BEST ' + (game.best > 0 ? game.best + ' ms' : '-'), W / 2, H * 0.18, 26, C.ink);
       if (Math.floor(game.time.elapsed * 2) % 2 === 0) txt('TAP TO CONTINUE', W / 2, H * 0.92, 26, C.ink);
       return;
     }
@@ -195,16 +252,14 @@
 
     bg();
     drawAngler();
-    if (!finished || !caught) drawBobber(WATER_Y, phase === 'bite');
-    else game.draw.sprite(FISH, { '#': C.fishDark }, CX, WATER_Y - 60, 14, { anchor: 'center' });
+    if (caught) drawCatch();
+    else drawBobber(phase);
+    drawLineTension();
 
-    txt((feintCount) + ' / ' + (feints + 1), W / 2, H * 0.06, 26, C.ink);
-    txt(phase === 'feint' ? 'まだ!' : '', W / 2, H * 0.10, 26, C.bad);
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.28, 54, C.gold);
   });
 
   game.onStart(function() {
-    game.audio.melody([['E4', 0.4], ['G4', 0.4], ['B4', 0.4], ['E5', 0.8]], { tempo: 110, wave: 'sine', volume: 0.06, loop: true });
     state = S.ATTRACT;
     initGame();
   });
