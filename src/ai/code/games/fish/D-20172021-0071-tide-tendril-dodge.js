@@ -51,8 +51,19 @@
 
   function bg() {
     game.draw.gradient(0, H, [[0, '#194969'], [0.48, C.bg], [1, C.bg2]]);
-    game.draw.circle(22, H * 0.77, 151, '#092947');
-    game.draw.circle(W - 10, H * 0.87, 235, '#092947');
+    for (var shelf = 0; shelf < 8; shelf++) {
+      var yShelf = H * 0.70 + shelf * 102;
+      var spread = 45 + shelf % 4 * 20;
+      game.draw.circle(spread - 85, yShelf, 100 + shelf % 3 * 24, '#10293e');
+      game.draw.circle(W + 75 - spread, yShelf + 64, 106 + shelf % 4 * 19, '#10293e');
+    }
+    for (var beam = 0; beam < 4; beam++) {
+      var origin = 120 + beam * 200;
+      for (var layer = 0; layer < 4; layer++) {
+        game.draw.line(origin, 0, origin + 138, H * (0.27 + layer * 0.06),
+          'rgba(114,226,218,0.014)', 26 + layer * 28);
+      }
+    }
     for (var i = 0; i < 20; i++) {
       var x = (i * 233 + Math.sin(game.time.elapsed + i) * 26 + W) % W;
       var y = (i * 141 - game.time.elapsed * (12 + i % 5) + H * 100) % H;
@@ -82,7 +93,10 @@
 
   function spawnRock() {
     var x = game.random(120, W - 120);
-    if (state === S.ATTRACT) x = W * 0.25;
+    if (state === S.ATTRACT) {
+      if (!rocks.length) rocks.push({ x: W * 0.25, y: 430, vy: 490 });
+      return;
+    }
     rocks.push({ x: x, y: -60, vy: game.random(420, 560) });
   }
 
@@ -181,8 +195,8 @@
   function stepDemo(dt) {
     demo.t += dt;
     var cyc = demo.t % 4.2;
-    if (cyc < dt || demo.t <= dt) initGame();
-    targetX = W * (cyc < 1.35 ? 0.25 : 0.25 + 0.49 * Math.min(1, (cyc - 1.35) / 0.45));
+    if (cyc < dt || demo.t <= dt) { initGame(); spawnT = 0; }
+    targetX = W * (cyc < 0.92 ? 0.25 : 0.25 + 0.49 * Math.min(1, (cyc - 0.92) / 0.38));
     demo.gx = targetX; demo.gy = LANE_Y; demo.press = true;
     if (!finished) updatePlay(dt);
   }
@@ -196,11 +210,7 @@
       game.draw.hand(demo.gx, demo.gy + 52, { press: demo.press, scale: 15 });
       txt(GAME_TITLE, W / 2, H * 0.08, 40, C.ink);
       txt('BEST ' + (game.best > 0 ? game.best : '-'), W / 2, H * 0.12, 24, C.gold);
-      if (Math.floor(game.time.elapsed * 1.8) % 2 === 0) {
-        txt('► 100円 投入 ◄', W / 2, H * 0.95, 40, C.gold);
-      } else {
-        txt('INSERT COIN', W / 2, H * 0.95, 28, C.ink);
-      }
+      txt('TAP TO START', W / 2, H * 0.92, 36, C.ink);
       return;
     }
 

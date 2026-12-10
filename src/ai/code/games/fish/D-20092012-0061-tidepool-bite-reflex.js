@@ -32,7 +32,7 @@
   var ready, hitStop, shake;
 
   function txt(str, x, y, sz, color, align) {
-    game.draw.text(str, x + 2, y + 3, { size: sz, color: C.ink, bold: true, align: align || 'center' });
+    game.draw.text(str, x + 2, y + 3, { size: sz, color: '#132c32', bold: true, align: align || 'center' });
     game.draw.text(str, x, y, { size: sz, color: color, bold: true, align: align || 'center' });
   }
 
@@ -49,10 +49,18 @@
   var fishPalette = { o: '#c46935', g: '#fbc866', w: '#fff4ce' };
 
   function bg() {
-    game.draw.gradient(0, WATER_Y, [[0, C.bg2], [1, C.bg]]);
-    game.draw.gradient(WATER_Y, POOL_BOT, [[0, C.water], [1, C.waterDeep]]);
-    game.draw.rect(0, POOL_BOT, W, H - POOL_BOT, '#d9c9a8');
-    game.draw.circle(W * 0.14, POOL_BOT - 80, 125, '#536765');
+    game.draw.gradient(0, H, [[0, '#253f71'], [0.25, '#db9291'], [0.39, '#f5cd8f'],
+      [0.42, '#347578'], [0.76, '#153d59'], [1, '#172737']]);
+    game.draw.circle(W * 0.77, H * 0.30, 75, '#ffdda1');
+    for (var j = 0; j < 9; j++) {
+      var x = j * W / 8;
+      var bankY = POOL_BOT + Math.cos(j * 1.65) * 56;
+      game.draw.circle(x, bankY + 105, 108 + j % 3 * 14, '#293c50');
+      game.draw.line(x - 70, bankY + 56, x + 32, bankY + 11, '#526078', 13);
+      game.draw.line(x - 33, bankY + 91, x + 70, bankY + 65, '#374861', 10);
+    }
+    game.draw.circle(W * 0.19, H * 0.573, 125, '#304459');
+    game.draw.line(W * 0.055, H * 0.555, W * 0.265, H * 0.555, '#687183', 14);
     for (var i = 0; i < 9; i++) {
       var ry = WATER_Y + 40 + (i * 73) % (POOL_BOT - WATER_Y - 40);
       var rx = W * 0.28 + (i * 97 + game.time.elapsed * 22) % (W * 0.52);
@@ -62,7 +70,7 @@
 
   function drawAngler() {
     var bob = Math.sin(game.time.elapsed * 1.6) * 4;
-    game.draw.sprite(ANGLER, anglerPalette, W * 0.21, H * 0.50 + bob, 16, { anchor: 'center' });
+    game.draw.sprite(ANGLER, anglerPalette, W * 0.21, H * 0.478 + bob, 22, { anchor: 'center' });
   }
 
   function drawRipple(radius, color, width) {
@@ -79,7 +87,7 @@
     var y = WATER_Y + (mode === 'bite' ? 38 : mode === 'feint' ? 8 : 0);
     var by = y + Math.sin(t * 5) * (mode === 'feint' ? 9 : 3);
     var tipX = CX - 68, tipY = WATER_Y - 116;
-    game.draw.line(W * 0.29, H * 0.51, tipX, tipY, '#563c36', 8);
+    game.draw.line(W * 0.29, H * 0.502, tipX, tipY, '#563c36', 8);
     game.draw.line(tipX, tipY, CX, by, C.line, 3);
     if (mode === 'bite') {
       var radius = 38 + (t * 145) % 70;
@@ -87,8 +95,9 @@
     } else {
       drawRipple(39 + Math.sin(t * 4) * 6, 'rgba(227,255,246,0.55)', 3);
     }
-    game.draw.circle(CX, by, 22, mode === 'bite' ? C.bobberDip : C.bobber);
-    game.draw.circle(CX - 5, by - 8, 9, C.white, 0.9);
+    game.draw.circle(CX, by, 33, '#183440');
+    game.draw.circle(CX, by, 27, mode === 'bite' ? C.bobberDip : C.bobber);
+    game.draw.circle(CX - 8, by - 10, 11, C.white, 0.9);
   }
 
   function drawCatch() {
@@ -207,13 +216,9 @@
       else drawBobber(phase);
       drawLineTension();
       game.draw.hand(demo.gx, demo.gy, { press: demo.press, scale: 15 });
-      txt(GAME_TITLE, W / 2, H * 0.08, 42, C.ink);
+      txt(GAME_TITLE, W / 2, H * 0.08, 60, '#fff4d2');
       txt('BEST ' + (game.best > 0 ? game.best + 'ms' : '-'), W / 2, H * 0.13, 22, C.gold);
-      if (Math.floor(game.time.elapsed * 1.8) % 2 === 0) {
-        txt('► 100円 投入 ◄', W / 2, H * 0.92, 40, C.gold);
-      } else {
-        txt('TAP TO START', W / 2, H * 0.92, 28, C.ink);
-      }
+      txt('TAP TO START', W / 2, H * 0.92, 36, '#fff4d2');
       return;
     }
 
@@ -224,8 +229,8 @@
       else drawBobber('wait');
       txt(ok ? 'CLEAR' : 'GAME OVER', W / 2, H * 0.08, 50, ok ? C.good : C.bad);
       txt(ok ? reactMs + ' ms' : 'MISS', W / 2, H * 0.135, 30, C.gold);
-      txt('BEST ' + (game.best > 0 ? game.best + ' ms' : '-'), W / 2, H * 0.18, 26, C.ink);
-      if (Math.floor(game.time.elapsed * 2) % 2 === 0) txt('TAP TO CONTINUE', W / 2, H * 0.92, 26, C.ink);
+      txt('BEST ' + (game.best > 0 ? game.best + ' ms' : '-'), W / 2, H * 0.18, 30, '#fff4d2');
+      if (Math.floor(game.time.elapsed * 2) % 2 === 0) txt('TAP TO CONTINUE', W / 2, H * 0.92, 30, '#fff4d2');
       return;
     }
 
