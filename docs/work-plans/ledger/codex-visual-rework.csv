@@ -5,3 +5,6 @@ fish/GH-DS-0022-net-catch.js,needs_review,裏庭と木のドット絵・虫と�
 fish/D-20222026-0055-ruin-critter-catch.js,needs_review,遺跡と発光する小動物を描き直し・押下判定・連続命中の音程,Chromiumで追いかける実演と命中反応を確認,30Hzブラウザで6回命中してクリア・放置で失敗,unverified
 fish/GH-PS2-0150-alley-pursuit-catch.js,needs_review,夜の路地と怪盗ネズミを描き直し・捕獲可能時だけ光と残り時間を表示,Chromiumで待機から捕獲までの実演を確認,30Hzブラウザで3回捕獲してクリア・放置で失敗,unverified
 fish/I-GBA-0032-pond-catch-leap.js,needs_review,水辺と魚と木の実を描き直し・落下地点を予告・単一指を追跡,Chromiumでドラッグによる捕獲の実演を確認,30Hzブラウザで8個捕獲してクリア・放置で失敗,unverified
+fish/GH-PS-0050-strike-moment.js,needs_review,月夜の桟橋と魚の絵・泡と浮きの沈み・押下の瞬間で早さを採点,Chromiumで揺れを見送って魚を釣る実演を確認,30Hzブラウザで3投とも釣り合計104cm・放置と早押しで異なる失敗結果,unverified
+fish/I-Wii-0008-tidepool-hook-reflex.js,needs_review,紫の磯とカニの釣り人・影と貝の飛び出し・竿を跳ね上げる実演,Chromiumで影から飛び出す動きと上スワイプを確認,30Hzブラウザで上スワイプによる3回成功と放置失敗を確認,unverified
+fish/K-DS-0033-bite-timing-cast.js,needs_review,朝の池と釣り人・浮きの沈みと水しぶき・押下判定,Chromiumで浮きが沈んで竿が上がる実演を確認,30Hzブラウザで5尾成功と放置失敗を確認,unverified

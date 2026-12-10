@@ -38,25 +38,43 @@
   }
 
   var CRAB_SPRITE = [
-    '.#....#.',
-    '##.##.##',
-    '.######.',
-    '..####..',
+    '.rr.......rr.', 'rhhr.....rhhrr', '.rro.....orr..', '...r.w.w.r....',
+    '...rrdrdrr....', '..rooooooor...', '.rohhhhhhoor..', '..rrhohorrr...',
+    '.r..rrrrr..r..', 'r.rr.....rr.r.'
   ];
+  var crabPalette = { r: '#803b55', h: '#ffc493', o: '#ed8466', w: '#ffeace', d: '#402d53' };
+  var SHELL = [
+    '.....ww.....', '...wlglw....', '..wglglgw...', '.wglglglgw..',
+    'wglglglglgw.', 'wwwwwwwwwwww', '..gggggggg..', '....gggg....'
+  ];
+  var shellPalette = { w: '#fff7c8', l: '#ffcd84', g: '#ca7f55' };
 
   function bg() {
-    game.draw.gradient(0, WATER_Y, [[0, C.skyTop], [1, C.skyBot]]);
-    game.draw.gradient(WATER_Y, H - WATER_Y, [[0, C.seaNear], [1, C.seaFar]]);
-    game.draw.rect(0, WATER_Y - 6, W, 10, C.splash, 0.15);
-    game.draw.circle(W * 0.15, H * 0.9, 130, C.rockDark, 0.9);
-    game.draw.circle(W * 0.85, H * 0.88, 160, C.rockDark, 0.9);
-    game.draw.circle(W * 0.15, H * 0.86, 110, C.rock, 0.8);
-    game.draw.circle(W * 0.85, H * 0.84, 140, C.rock, 0.8);
+    game.draw.gradient(0, H, [[0, '#243157'], [0.37, '#8374a6'], [0.46, '#4a7596'],
+      [0.48, '#407591'], [0.72, '#2b506d'], [1, '#222d50']]);
+    for (var i = 0; i < 9; i++) {
+      var x = (i * 183 + 71 + game.time.elapsed * 14) % W;
+      var y = WATER_Y + 64 + i * 52;
+      game.draw.line(x, y, x + 62 + i * 9, y, '#6685a5', 5);
+    }
+    for (var j = 0; j < 7; j++) {
+      var rockX = j * W / 6;
+      var rockY = H * 0.88 + Math.sin(j * 1.3) * 38;
+      game.draw.circle(rockX, rockY, 94 + j % 3 * 23, '#3b3c62');
+      game.draw.line(rockX - 42, rockY - 58, rockX + 31, rockY - 70, '#666184', 12);
+    }
   }
 
   function drawCrab(tilt) {
-    game.draw.sprite(CRAB_SPRITE, { '#': C.crab }, CX + tilt * 0.2, H * 0.84, 20, { anchor: 'center' });
-    game.draw.line(CX + tilt * 0.2, H * 0.8, CX + tilt, H * 0.55, C.rockDark, 5);
+    var rodX = CX - 57 + tilt;
+    var rodY = WATER_Y + 173 + tilt * 2;
+    game.draw.sprite(CRAB_SPRITE, crabPalette, CX, H * 0.80, 19, { anchor: 'center' });
+    game.draw.line(CX - 41, H * 0.77, rodX, rodY, '#dfb48b', 6);
+    game.draw.line(rodX, rodY, CX, WATER_Y + Math.min(0, tilt * 2), '#c9c6d6', 3);
+    if (tilt >= -8) game.draw.circle(CX, WATER_Y, 9, '#e4e7df', 0.84);
+    if (tilt < -8) {
+      game.draw.sprite(SHELL, shellPalette, CX, WATER_Y + tilt * 2, 10, { anchor: 'center' });
+    }
   }
 
   // フェーズ: wait(待機)→telegraph(前兆0.5〜0.8秒)→window(反応窓)→resolved
@@ -84,7 +102,7 @@
     if (bite.phase === 'wait' && bite.t >= bite.waitDur) { bite.phase = 'telegraph'; bite.t2 = 0; }
     else if (bite.phase === 'telegraph') {
       bite.t2 = (bite.t2 || 0) + dt;
-      if (bite.t2 >= bite.telegraphDur) { bite.phase = 'window'; bite.t3 = 0; game.audio.play('se_tap', 0.15); }
+      if (bite.t2 >= bite.telegraphDur) { bite.phase = 'window'; bite.t3 = 0; game.audio.tone(680, 0.12, { wave: 'sine', slide: 230, volume: 0.23 }); }
     } else if (bite.phase === 'window') {
       bite.t3 = (bite.t3 || 0) + dt;
       if (bite.t3 >= bite.windowDur && !bite.resolved) {
@@ -111,11 +129,11 @@
     if (bite.phase === 'window') {
       bite.resolved = true;
       hooked++;
-      rodTilt = -30;
+      rodTilt = -47;
       hitStop = 0.12;
       game.feedback.good(CX, WATER_Y, { text: 'GOOD', color: C.good });
       game.fx.burst(CX, WATER_Y, { color: C.gold, count: 16, speed: 320 });
-      game.audio.play('se_good', 0.4);
+      game.audio.tone(475 + hooked * 110, 0.18, { wave: 'triangle', slide: 230, volume: 0.25 });
       if (hooked === Math.ceil(TOTAL / 2)) {
         game.fx.popup('NICE!', CX, H * 0.28, { color: C.gold, size: 40 });
         game.audio.play('se_milestone', 0.5);
@@ -132,7 +150,13 @@
   });
 
   game.onTap(function(x, y) {
-    if (state === S.ATTRACT) { game.audio.play('se_coin'); state = S.PLAYING; initGame(); return; }
+    if (state === S.ATTRACT) {
+      game.audio.play('se_coin');
+      game.audio.melody([['E4', 0.3], ['G4', 0.3], ['B4', 0.3], ['E5', 0.6]], { tempo: 120, wave: 'triangle', volume: 0.06, loop: true });
+      state = S.PLAYING;
+      initGame();
+      return;
+    }
     if (state === S.RESULT) { state = S.ATTRACT; initGame(); demo.t = 0; return; }
   });
 
@@ -147,12 +171,13 @@
   function drawBite(b) {
     if (!b) return;
     if (b.phase === 'telegraph') {
-      var blink = Math.floor(game.time.elapsed * 10) % 2 === 0;
-      var r = 20 + (b.t2 || 0) * 60;
-      if (blink) game.draw.circle(CX, WATER_Y, r, C.shell, 0.35);
+      var r = 21 + (b.t2 || 0) * 74;
+      game.draw.circle(CX, WATER_Y + 18, r, '#22294b', 0.72);
     } else if (b.phase === 'window') {
-      game.draw.circle(CX, WATER_Y - 10, 34, C.splash, 0.8);
-      game.draw.circle(CX, WATER_Y, 20, C.shell);
+      game.draw.circle(CX, WATER_Y, 70, '#b1e7ea', 0.43);
+      game.draw.sprite(SHELL, shellPalette, CX, WATER_Y - 5, 11, { anchor: 'center' });
+      game.draw.line(CX - 70, WATER_Y - 12, CX - 102, WATER_Y - 43, '#e4fbef', 7);
+      game.draw.line(CX + 70, WATER_Y - 12, CX + 102, WATER_Y - 43, '#e4fbef', 7);
     }
   }
 
@@ -160,7 +185,7 @@
   function stepDemo(dt) {
     demo.t += dt;
     if (round === undefined || round === null) initGame();
-    if (!demo.b) { demo.b = newBite(); demo.b.waitDur = 1.0; demo.b.windowDur = 0.5; round = 0; }
+    if (!demo.b) { demo.b = newBite(); demo.b.waitDur = 0.55; demo.b.windowDur = 0.5; round = 0; }
     var b = demo.b;
     b.t += dt;
     if (b.phase === 'wait' && b.t >= b.waitDur) { b.phase = 'telegraph'; b.t2 = 0; }
@@ -171,10 +196,10 @@
       b.t3 = (b.t3 || 0) + dt;
       if (!b.acted && b.t3 > 0.12) {
         b.acted = true;
-        demo.press = true; demo.gy = H * 0.38;
-        game.feedback.good(CX, WATER_Y, { text: 'GOOD', color: C.good });
-        game.audio.play('se_good', 0.25);
+        demo.press = true;
+        game.fx.burst(CX, WATER_Y, { color: C.gold, count: 12, speed: 250 });
       }
+      if (b.acted) demo.gy = H * (0.60 - 0.22 * Math.min(1, (b.t3 - 0.12) / 0.23));
       if (b.t3 >= b.windowDur) { demo.b = null; demo.press = false; demo.gy = H * 0.6; }
     }
     bite = b;
@@ -185,15 +210,11 @@
       bg();
       stepDemo(dt);
       drawBite(bite);
-      drawCrab(0);
+      drawCrab(demo.press ? -44 : 0);
       game.draw.hand(demo.gx, demo.gy, { press: demo.press, scale: 15 });
       txt(GAME_TITLE, W / 2, H * 0.08, 44, C.white);
       txt('BEST ' + (game.best > 0 ? game.best : '-'), W / 2, H * 0.12, 24, C.gold);
-      if (Math.floor(game.time.elapsed * 1.8) % 2 === 0) {
-        txt('► 100円 投入 ◄', W / 2, H * 0.92, 38, C.gold);
-      } else {
-        txt('INSERT COIN', W / 2, H * 0.92, 26, C.white);
-      }
+      txt('TAP TO START', W / 2, H * 0.92, 36, C.white);
       return;
     }
 
@@ -236,7 +257,6 @@
   });
 
   game.onStart(function() {
-    game.audio.melody([['E4', 0.3], ['G4', 0.3], ['B4', 0.3], ['E5', 0.6]], { tempo: 120, wave: 'triangle', volume: 0.06, loop: true });
     state = S.ATTRACT;
     initGame();
   });
