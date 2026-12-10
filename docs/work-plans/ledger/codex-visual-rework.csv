@@ -8,3 +8,5 @@ fish/I-GBA-0032-pond-catch-leap.js,needs_review,水辺と魚と木の実を描�
 fish/GH-PS-0050-strike-moment.js,needs_review,月夜の桟橋と魚の絵・泡と浮きの沈み・押下の瞬間で早さを採点,Chromiumで揺れを見送って魚を釣る実演を確認,30Hzブラウザで3投とも釣り合計104cm・放置と早押しで異なる失敗結果,unverified
 fish/I-Wii-0008-tidepool-hook-reflex.js,needs_review,紫の磯とカニの釣り人・影と貝の飛び出し・竿を跳ね上げる実演,Chromiumで影から飛び出す動きと上スワイプを確認,30Hzブラウザで上スワイプによる3回成功と放置失敗を確認,unverified
 fish/K-DS-0033-bite-timing-cast.js,needs_review,朝の池と釣り人・浮きの沈みと水しぶき・押下判定,Chromiumで浮きが沈んで竿が上がる実演を確認,30Hzブラウザで5尾成功と放置失敗を確認,unverified
+fish/I-DS-0026-poi-scoop-lift.js,needs_review,夜店の水盆と魚と紙のすくいを描き直し・かごの点灯・拾う音と運ぶ指の追跡,Chromiumで魚を持ち上げてかごへ運ぶ実演を確認,30Hzブラウザで3匹搬送してクリア・放置で時間切れ,unverified
+fish/I-3DS-0008-tank-glass-scrub.js,needs_review,魚が泳ぐ水槽と曇りを描き直し・磨く対象の枠と進捗・動きに合わせた擦り音,Chromiumで枠内をこすると曇りが消える実演を確認,30Hzブラウザで4箇所を磨いてクリア・放置で時間切れ,unverified
