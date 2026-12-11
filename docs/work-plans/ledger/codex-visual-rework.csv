@@ -22,3 +22,5 @@ fish/I-GBA-0027v3-hatchery-fry-sort.js,needs_review,養魚場と稚魚と桶を�
 fish/I-Switch2-0014v2-bay-fishpen-yellowtail-netchase.js,needs_review,沖の岸と魚と影を描き直し・歩み板に網の届く角度を表示・すくえる瞬間を線と光で区別,Chromiumで歩み板と跳ねた魚の実演を確認,30Hzブラウザで3匹すくってクリア・放置で失敗,unverified
 fish/I-GBA-0006v3-ice-hole-still.js,needs_review,氷小屋と魚を描き直し・糸が張ったときだけリールを点灯・巻き上げの音を追加,Chromiumで揺れを見送って引き上げる実演を確認,30Hzブラウザで餌3つを残して4匹捕獲・放置と早押しで失敗,unverified
 fish/J-N644-0002-breath-pearl-dive.js,needs_review,潜水士と海底と貝を描き直し・真珠6個の表示・離して浮上する実演と息切れ警告音,Chromiumで6個を集めてから浮上する実演を確認,30Hzブラウザで6個回収後の離しでクリア・放置と早離しで失敗,unverified
+fish/J-GC4-0056-icehole-tension-reel.js,needs_review,針葉樹と氷穴と魚を描き直し・暴れる前からリールに指を離す合図・予告音と捕獲音を区別,Chromiumでゲージを帯に保ちながら巻く実演を確認,30Hzブラウザで魚3匹を巻き上げてクリア・放置で失敗,unverified
+fish/K-DS-0033v3-rental-boat-waltz-reel.js,needs_review,湖岸を描き直し・押す拍と離す拍に別の向きの矢印・後半は音と拍を頼る難度を保持,Chromiumでボタンと拍の実演を確認,30Hzブラウザで5匹捕獲してミス0・放置で失敗,unverified
