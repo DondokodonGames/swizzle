@@ -23,7 +23,7 @@
   var GAME_TITLE = 'GORGE STRIKE';
   var TIME_LIMIT = 15;
   var NEEDED = 6;
-  var COOLDOWN = 1.0;
+  var COOLDOWN = 1.0, MAX_COOLDOWN = 1.5;
   var MAN_X = 540, MAN_Y = Math.round(H * 0.84);
   var POOLS = [{ x: 220, y: Math.round(H * 0.5) }, { x: 540, y: Math.round(H * 0.58) }, { x: 860, y: Math.round(H * 0.48) }];
   var HIT_R = 190;
@@ -93,7 +93,7 @@
       if (f.t >= f.dur) { setSt(f, 'tele', 0.5); game.audio.tone(196, 0.12, { wave: 'triangle', volume: 0.07 }); }
     } else if (f.st === 'tele' && f.t >= f.dur) {
       setSt(f, 'pull', (f.big ? 0.75 : 0.62) - 0.14 * k);
-      game.audio.tone(330, 0.08, { wave: 'square', volume: 0.08, slide: -120 });
+      if (state === S.PLAYING) game.audio.tone(430 + f.i * 125, 0.14, { wave: 'sine', volume: 0.22, slide: -180 });
       game.fx.burst(f.x, f.y, { color: C.white, count: 8, speed: 200 });
     } else if (f.st === 'pull' && f.t >= f.dur) {
       setSt(f, 'stolen', 0.9); f.pop = 0.3; stolen++;
@@ -106,7 +106,7 @@
   function strike(f) {
     if (cool > 0) {
       // 構え直し中: 糸が絡んで構え直しが延びる
-      cool = Math.min(coolMax + 0.5, cool + 0.4); coolMax = Math.max(coolMax, cool);
+      cool = Math.min(MAX_COOLDOWN, cool + 0.4); coolMax = Math.max(coolMax, cool);
       game.feedback.bad(MAN_X, MAN_Y - 200, { text: 'MISS', shake: 0.05 });
       return 'fumble';
     }
@@ -120,7 +120,7 @@
       flying.push({ x: f.x, y: f.y, t: 0, big: f.big });
       setSt(f, 'quiet', game.random(0.5, 1.2));
       if (state === S.PLAYING && catches === NEEDED - 2) { game.audio.play('se_milestone', 0.45); game.fx.popup(catches + '/' + NEEDED, W / 2, Math.round(H * 0.3), { color: C.gold, size: 84 }); }
-      if (f.big) game.audio.play('se_powerup', 0.4);
+      if (state === S.PLAYING) game.audio.tone(f.big ? 900 : 680, 0.16, { wave: 'triangle', volume: 0.22, slide: 180 });
       return 'catch';
     }
     if (f.st === 'circle' || f.st === 'tele') {
@@ -185,7 +185,8 @@
       game.draw.circle(rocks[k][0] - rocks[k][2] * 0.3, rocks[k][1] - rocks[k][2] * 0.3, rocks[k][2] * 0.5, C.rockHi);
     }
     // 宿の縁台(手前)
-    game.draw.rect(0, Math.round(H * 0.76), W, H, C.wood);
+    game.draw.rect(0, Math.round(H * 0.76), W, H * 0.24, C.wood);
+    game.draw.line(0, H * 0.76, W, H * 0.76, '#a07351', 14);
     for (var b = 0; b < 8; b++) game.draw.rect(0, Math.round(H * 0.76) + b * 60, W, 4, '#5a3a22');
   }
 
@@ -202,8 +203,8 @@
       if (f.flee > 0) { sx = bx + (0.6 - f.flee) * 600; sy = by + 40; }
       var sz = f.big ? 1.6 : 1;
       var dark = f.st === 'tele' || f.st === 'pull' ? 0.55 : 0.32;
-      game.draw.circle(sx, sy, 34 * sz, C.ink, dark);
-      game.draw.circle(sx + 34 * sz, sy, 20 * sz, C.ink, dark);
+      game.draw.sprite(CHAR_FISH[0], { o: C.ink, w: C.ink, e: C.ink, y: C.ink, t: C.ink, l: C.ink },
+        sx, sy, 8 * sz, { anchor: 'center', alpha: dark });
     }
     // 浮きの沈み
     var off = Math.sin(t * 3 + f.i) * 4;
@@ -216,8 +217,12 @@
     var ring = f.st === 'pull' ? 1 : (f.dip > 0 ? 0.5 : 0.15);
     game.draw.circle(bx, by + 6, 40 + ring * 30 + Math.sin(t * 6) * 4, C.light, 0.18 * ring + 0.05);
     if (f.st === 'pull') {
-      var bl = Math.floor(t * 10) % 2 === 0;
-      game.draw.circle(bx, by + 6, 96, C.white, bl ? 0.5 : 0.25);
+      var canStrike = cool <= 0;
+      game.draw.circle(bx, by + 6, 96, C.white, canStrike ? 0.53 : 0.16);
+      if (canStrike) {
+        game.draw.line(bx - 43, by - 110, bx, by - 67, C.gold, 9);
+        game.draw.line(bx, by - 67, bx + 43, by - 110, C.gold, 9);
+      }
       game.draw.circle(bx, by + 6, 84, C.deep, 0.6);
       game.draw.circle(bx - 30, by - 20 - Math.abs(Math.sin(t * 14)) * 30, 10, C.white);
       game.draw.circle(bx + 26, by - 14 - Math.abs(Math.cos(t * 12)) * 26, 8, C.white);
@@ -259,7 +264,11 @@
   function drawCreel() {
     var cx = 180, cy = Math.round(H * 0.9);
     game.draw.circle(cx, cy, 80, '#a07a40');
-    game.draw.rect(cx - 80, cy - 30, 160, 40, '#c09a58');
+    game.draw.circle(cx, cy - 14, 70, '#755539');
+    for (var row = -2; row <= 2; row++) {
+      var span = 70 - Math.abs(row) * 11;
+      game.draw.line(cx - span, cy + row * 19, cx + span, cy + row * 19, '#c09a58', 8);
+    }
     for (var i = 0; i < NEEDED; i++) {
       var fx = W - 400 + (i % 3) * 120, fy = Math.round(H * 0.88) + Math.floor(i / 3) * 70;
       game.draw.sprite(CHAR_FISH[0], FISH_PAL, fx, fy, 7, { anchor: 'center', alpha: i < catches ? 1 : 0.25 });
@@ -283,13 +292,17 @@
   }
 
   // ── 入力 ──
-  game.onTap(function(x, y) {
-    if (state === S.ATTRACT) { game.audio.play('se_coin'); state = S.PLAYING; initGame(); return; }
-    if (state === S.RESULT) { state = S.ATTRACT; initGame(); demo.t = 0; return; }
+  game.onPress(function(x, y) {
+    if (state !== S.PLAYING) return;
     if (over || countIn > 0 || stopT > 0) { game.audio.play('se_tap', 0.05); return; }
     var f = nearestFloat(x, y);
     if (f) strike(f);
     else { game.audio.play('se_tap', 0.06); game.fx.burst(x, y, { color: C.light, count: 4, speed: 100 }); }
+  });
+
+  game.onTap(function() {
+    if (state === S.ATTRACT) { game.audio.play('se_coin'); state = S.PLAYING; initGame(); return; }
+    if (state === S.RESULT) { state = S.ATTRACT; initGame(); demo.t = 0; }
   });
 
   // ── ATTRACT: 実ロジックで、突つきの間は待って深い沈みで合わせる → 構え直し中に別の淵が沈んでも押さない → 突つきで焦って押し魚が逃げる ──
@@ -308,7 +321,10 @@
     demo.press = demo.hold > 0;
     var tgt = demo.phase === 0 ? floats[0] : floats[2];
     demo.gx += (tgt.x + 30 - demo.gx) * Math.min(1, dt * 5); demo.gy += (tgt.y + 90 - demo.gy) * Math.min(1, dt * 5);
-    if (demo.phase === 0 && floats[0].st === 'pull' && floats[0].t > 0.12) { strike(floats[0]); demo.hold = 0.2; demo.phase = 1; }
+    if (demo.phase === 0 && floats[0].st === 'pull' && floats[0].t > 0.12) {
+      demo.gx = floats[0].x; demo.gy = floats[0].y; demo.press = true;
+      strike(floats[0]); demo.hold = 0.2; demo.phase = 1;
+    }
     else if (demo.phase === 1 && floats[2].st === 'circle' && floats[2].dip > 0.1 && cool <= 0) { strike(floats[2]); demo.hold = 0.2; demo.phase = 2; }
     else if (demo.phase === 2 && floats[2].st === 'quiet' && demo.hold <= 0) { demo.t = 0; }
   }
@@ -321,8 +337,7 @@
       game.draw.hand(demo.gx, demo.gy, { press: demo.press, scale: 14 });
       label(GAME_TITLE, W / 2, 110, 88, C.gold);
       label('HI-SCORE ' + game.best, W / 2, 180, 38, C.white);
-      if (Math.floor(game.time.elapsed * 2) % 2 === 0) label('► 100円 投入 ◄', W / 2, 1880, 44, C.gold);
-      else label('TAP TO START', W / 2, 1880, 42, C.white);
+      label('TAP TO START', W / 2, 1840, 42, C.white);
       return;
     }
 
