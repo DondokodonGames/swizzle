@@ -16,3 +16,5 @@ fish/J-GC4-0020-moonpond-leap-catch.js,needs_review,月夜の池の葦とサギ�
 fish/J-N6434-0055-pontoon-bobber-strike.js,needs_review,夕暮れの遠岸と魚を描き直し・沈んだ浮きのしぶきと到達音・押下判定,Chromiumで浮きの沈みと魚を引き上げる実演を確認,30Hzブラウザで4匹捕獲してクリア・放置で失敗,unverified
 fish/I-DS-0026v2-pond-medaka-bowl-chase.js,needs_review,庭の生け垣と飛び石とメダカを描き直し・茶碗の縁で持ち上げの進捗・漕ぐ強さを音で区別,Chromiumで茶碗と魚の位置および捕獲から瓶への反映を確認,30Hzブラウザで4匹捕獲してクリア・放置で失敗,unverified
 fish/I-GBA-0027v2-paddy-tadpole-chase.js,needs_review,水田の稲と主役のオタマジャクシを描き直し・網の着水位置と実際の捕獲半径を表示・投網と捕獲音を区別,Chromiumで水田と投網を実演で確認,30Hzブラウザで5投5匹でクリア・放置で失敗,unverified
+fish/I-GBA-0027-river-net-scoop.js,needs_review,川岸と魚と網を描き直し・網の輪と判定を一致・魚が画面内へ泳ぐよう修正,Chromiumで指が網を動かして魚を捕る実演を確認,30Hzブラウザで7匹捕獲してクリア・放置で失敗,unverified
+fish/J-N644-0019-tidepool-hook-cast.js,needs_review,磯と貝殻と釣り人を描き直し・放す前に進行方向を表示・横向きの投げが終了するよう修正,Chromiumで浮きの引きと発射を確認,30Hzブラウザで4投4個の成功・放置で時間切れ,unverified
