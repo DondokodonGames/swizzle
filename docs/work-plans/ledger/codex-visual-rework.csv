@@ -26,3 +26,5 @@ fish/J-GC4-0056-icehole-tension-reel.js,needs_review,針葉樹と氷穴と魚を
 fish/K-DS-0033v3-rental-boat-waltz-reel.js,needs_review,湖岸を描き直し・押す拍と離す拍に別の向きの矢印・後半は音と拍を頼る難度を保持,Chromiumでボタンと拍の実演を確認,30Hzブラウザで5匹捕獲してミス0・放置で失敗,unverified
 fish/I-Wii-0008v2-gorge-inn-char-strike.js,needs_review,渓流の魚影と魚籠を描き直し・構え直し完了時だけ浮きに矢印・押した瞬間に判定,Chromiumで深い沈みと魚籠へ飛ぶ魚の実演を確認,30Hzブラウザで6匹捕獲してクリア・放置で失敗,unverified
 fish/K-DS-0033v2-ice-hole-float-lift.js,needs_review,釣り小屋を描き直し・予告と受付中で竿グリップと当たり線の色を区別・操作した指を追跡,Chromiumで浮きと上フリックの実演を確認,30Hzブラウザで8匹捕獲しミス0・放置で失敗,unverified
+fish/I-DS-0002-porthole-wipe.js,needs_review,船の丸窓と魚と汚れを描き直し・ドラッグの経路にそって汚れが落ちる・進み具合で擦り音を変化,Chromiumで拭いた所から魚が見える実演を確認,30Hzブラウザで擦って97%のクリア基準に到達・放置で0%,unverified
+fish/J-Switch-0005-dam-crank-reel.js,needs_review,ダムの水門と落水・リールに時計回りの目印と待つ合図・別の指による角度の上書きを防止,Chromiumで回す動きと張りを見て止める実演を確認,30Hzブラウザで魚3匹を逃さず巻き上げてクリア・放置で失敗,unverified

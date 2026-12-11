@@ -30,7 +30,7 @@
 
   var S = { ATTRACT: 0, PLAYING: 1, RESULT: 2 };
   var state = S.ATTRACT;
-  var phase, ready, timeLeft, landed, lost, fish, tension, omega, accum, lastAng, crank, slackT, surgeT, surge, surgeWarn, hitStop, outro, ok, halfShown, bandTime, playTime, nextT, clickT, focusBad;
+  var phase, ready, timeLeft, landed, lost, fish, tension, omega, accum, lastAng, finger, crank, slackT, surgeT, surge, surgeWarn, hitStop, outro, ok, halfShown, bandTime, playTime, nextT, clickT, focusBad;
 
   // ── sprites ───────────────────────────────────────────────────────
   var CATFISH = [
@@ -55,7 +55,7 @@
   }
 
   function initGame() {
-    phase = 'ready'; ready = 0.8; timeLeft = TIME_LIMIT; landed = 0; lost = 0; omega = 0; accum = 0; lastAng = null; crank = 0;
+    phase = 'ready'; ready = 0.8; timeLeft = TIME_LIMIT; landed = 0; lost = 0; omega = 0; accum = 0; lastAng = null; finger = null; crank = 0;
     hitStop = 0; outro = 0; ok = false; halfShown = false; bandTime = 0; playTime = 0; clickT = 0; focusBad = false;
     newFish();
   }
@@ -134,14 +134,16 @@
     if (state === S.RESULT) { state = S.ATTRACT; initGame(); demo.t = 0; return; }
     if (phase === 'play') game.audio.tone('A3', 0.03, { wave: 'triangle', volume: 0.03 });
   });
-  game.onPress(function(x, y) {
-    if (state !== S.PLAYING || phase !== 'play') return;
+  game.onPress(function(x, y, id) {
+    if (state !== S.PLAYING || phase !== 'play' || finger !== null) return;
     var d = Math.hypot(x - HX, y - HY);
+    if (d > 460) return;
+    finger = id;
     lastAng = d > 50 ? Math.atan2(y - HY, x - HX) : null;
     if (d < 460) game.audio.play('se_tap', 0.15);
   });
-  game.onMove(function(x, y) {
-    if (state !== S.PLAYING || phase !== 'play') return;
+  game.onMove(function(x, y, id) {
+    if (state !== S.PLAYING || phase !== 'play' || id !== finger) return;
     var d = Math.hypot(x - HX, y - HY);
     if (d < 50 || d > 520) { lastAng = null; return; }
     var a = Math.atan2(y - HY, x - HX);
@@ -155,8 +157,9 @@
     }
     lastAng = a;
   });
-  game.onRelease(function(x, y) {
-    if (state !== S.PLAYING) return;
+  game.onRelease(function(x, y, id) {
+    if (state !== S.PLAYING || id !== finger) return;
+    finger = null;
     lastAng = null;
     if (phase === 'play' && tension > BAND_HI) game.fx.burst(HX, HY, { color: C.bad, count: 3, speed: 90 });
   });
@@ -187,6 +190,12 @@
     for (var g = 0; g < 5; g++) {
       game.draw.rect(90 + g * 200, H * 0.08, 90, 220, C.concreteD);
       game.draw.rect(100 + g * 200, H * 0.08 + 180, 70, 40, C.fog, 0.25 + 0.1 * Math.sin(t * 2 + g));
+      var gate = 103 + g * 200;
+      for (var fall = 0; fall < 4; fall++) {
+        var offset = (t * 52 + fall * 23) % 93;
+        game.draw.line(gate + fall * 16, H * 0.08 + 221 + offset,
+          gate + fall * 16 - 7, H * 0.08 + 245 + offset, '#627e76', 4);
+      }
     }
     // 淵の水面(霧のかかった縞)
     for (var r = 0; r < 14; r++) {
@@ -195,7 +204,7 @@
     }
     game.draw.rect(0, H * 0.34, W, 90, C.fog, 0.12 + 0.05 * Math.sin(t * 0.8));
     // 粒状ノイズ
-    for (var n = 0; n < 40; n++) game.draw.rect(game.random(0, W), game.random(0, H), 4, 4, C.white, 0.05);
+    for (var n = 0; n < 40; n++) game.draw.rect((n * 163 + t * 6) % W, (n * 279) % H, 4, 4, C.white, 0.05);
     game.draw.rect(0, 0, W, H, C.band, 0.015 + 0.015 * Math.sin(t * 1.3));
   }
 
@@ -244,9 +253,19 @@
     game.draw.line(HX, HY, kx, ky, C.steel, 16);
     game.draw.sprite(KNOB, { b: C.brassD, B: C.brassL }, kx, ky, 16, { anchor: 'center' });
     // 回す向きの目盛り(時計回りに流れる点)
-    for (var d = 0; d < 12; d++) {
-      var da = t * 2 + d * Math.PI / 6;
-      game.draw.circle(HX + Math.cos(da) * (HR + 90), HY + Math.sin(da) * (HR + 90), 6, C.brassL, 0.25);
+    var risk = surgeWarn > 0 || surge > 0 || tension > BAND_HI;
+    if (risk) {
+      game.draw.line(HX - 36, HY - HR - 45, HX - 9, HY - HR - 45, C.bad, 13);
+      game.draw.line(HX + 9, HY - HR - 45, HX + 36, HY - HR - 45, C.bad, 13);
+    } else {
+      for (var d = 0; d < 12; d++) {
+        var da = t * 2 + d * Math.PI / 6;
+        var x = HX + Math.cos(da) * (HR + 72), y = HY + Math.sin(da) * (HR + 72);
+        game.draw.circle(x, y, d % 3 === 0 ? 8 : 4, C.brassL, 0.46);
+        if (d % 3 === 0) {
+          game.draw.line(x, y, x - Math.sin(da) * 18, y + Math.cos(da) * 18, C.brassL, 5);
+        }
+      }
     }
   }
 
