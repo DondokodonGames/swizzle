@@ -41,9 +41,12 @@
   var BOY_A = ['..yyyyy..', '.yyyyyyy.', '...sss...', '...sKs...', '..rrrrr..', '.rrrrrrr.', '..rrrrr..', '..bb.bb..', '..bb.bb..'];
   var BOY_B = ['..yyyyy..', '.yyyyyyy.', '...sss...', '...sKs...', '..rrrrr..', 'rrrrrrr..', '..rrrrr..', '..bb.bb..', '..bb.bb..'];
   var BOY_PAL = { y: '#ffe81a', s: '#ffc9a0', K: '#1b1030', r: '#ff2e63', b: '#0a4f9e' };
-  var FISH = ['..ooo..o', '.ooooooo', 'oKoooooo', '.ooooooo', '..ooo..o'];
-  var FISH_PAL = { o: '#29e07a', K: '#1b1030' };
-  var GOLD_PAL = { o: '#ffe81a', K: '#1b1030' };
+  var FISH = [
+    '.....ooo........', '...oohoooo......', '..oohooohooo..o.',
+    '.oKoooooooooooho', 'oohooooooooohhho', '.oooosssssoooho.', '..ossoooo....o..'
+  ];
+  var FISH_PAL = { o: '#43cab5', K: '#29375d', h: '#b9ebac', s: '#268888' };
+  var GOLD_PAL = { o: '#f9ac50', K: '#57395a', h: '#fff0a0', s: '#d47c47' };
   var GULL_A = ['w...w', '.w.w.', '..w..'];
   var GULL_B = ['.....', 'ww.ww', '..w..'];
 
@@ -81,6 +84,7 @@
       flyFish = { t: 0, gold: bob.gold };
       bob.phase = 'reel'; bob.t = 0; bob.dur = 0.5;
       if (live) {
+        game.audio.tone(perfect ? 710 : 480, 0.16, { wave: 'triangle', slide: 230, volume: 0.20 });
         game.feedback.good(BOB_X, WATER_Y - 60, { text: perfect ? 'PERFECT' : 'GOOD', color: perfect ? C.yellow : C.good, size: 64 });
         game.fx.popup('+' + pts, BOB_X + 140, WATER_Y - 160, { color: C.white, size: 52 });
         if (caught === 2) { game.audio.play('se_milestone', 0.5); game.fx.popup(caught + ' / ' + NEEDED, W / 2, H * 0.36, { color: C.yellow, size: 72 }); }
@@ -101,7 +105,7 @@
       bob.phase = 'idle'; bob.t = 0; bob.dur = game.random(0.3, 0.6);
     } else if (bob.phase === 'approach' && bob.t > bob.dur) {
       bob.phase = 'bite'; bob.t = 0; bob.dur = windowFor(caught) * (bob.gold ? 0.85 : 1);
-      if (live) game.audio.tone('G2', 0.12, { wave: 'sine', volume: 0.12 });
+      if (live) game.audio.tone(630, 0.12, { wave: 'sine', slide: -390, volume: 0.25 });
     } else if (bob.phase === 'bite' && bob.t > bob.dur) {
       addMiss(live, 'MISS');
     } else if ((bob.phase === 'escape' || bob.phase === 'reel') && bob.t > bob.dur) {
@@ -114,16 +118,18 @@
     bob.fx += (target - bob.fx) * Math.min(1, dt * (bob.phase === 'approach' ? 5 : 2));
   }
 
-  game.onTap(function(x, y) {
-    if (state === S.ATTRACT) { game.audio.play('se_coin', 0.5); state = S.PLAYING; initGame(); return; }
-    if (state === S.RESULT) { state = S.ATTRACT; initGame(); demo.t = 0; music(); return; }
-    if (finished || ready > 0) { game.audio.play('se_tap', 0.1); return; }
-    game.audio.play('se_tap', 0.3);
+  game.onPress(function() {
+    if (state !== S.PLAYING || finished || ready > 0) return;
     strike(true);
   });
 
+  game.onTap(function() {
+    if (state === S.ATTRACT) { game.audio.play('se_coin', 0.5); music(); state = S.PLAYING; initGame(); return; }
+    if (state === S.RESULT) { state = S.ATTRACT; initGame(); demo.t = 0; }
+  });
+
   // ── ATTRACT: AI が本物の stepBob/strike で2匹釣る → つつきに早合わせして失敗例 ──
-  var demo = { t: 0, gx: W * 0.62, gy: H * 0.78, press: false, n: 0, cool: 0 };
+  var demo = { t: 0, gx: BOB_X, gy: WATER_Y + 75, press: false, n: 0, cool: 0 };
   function stepDemo(dt) {
     demo.t += dt;
     var cyc = demo.t % 6.5;
@@ -131,6 +137,8 @@
     stepBob(dt, false);
     demo.cool -= dt;
     demo.press = demo.cool > 0.1;
+    var targetY = demo.press || bob.phase === 'bite' ? WATER_Y + 61 : WATER_Y + 171;
+    demo.gy += (targetY - demo.gy) * Math.min(1, dt * 14);
     if (demo.cool > 0) return;
     if (caught < 2 && bob.phase === 'bite' && bob.t > bob.dur * 0.45) { strike(false); demo.cool = 0.3; }
     else if (caught >= 2 && bob.phase === 'nibble' && bob.t > 0.1) { strike(false); demo.cool = 0.3; }
@@ -140,7 +148,12 @@
     var pulse = 0.05 + 0.05 * Math.sin(t * 1.5);
     game.draw.gradient(0, WATER_Y, [[0, C.sky1], [1, C.sky2]]);
     game.draw.circle(W * 0.78, H * 0.2, 110, '#fff3b0', 0.8 + pulse);
-    for (var hI = 0; hI < 5; hI++) game.draw.circle(hI * 260 + 60, WATER_Y + 40, 160, '#e2663a', 0.6);
+    for (var hI = 0; hI < 10; hI++) {
+      var shoreX = hI * 123 - 42;
+      var shoreY = WATER_Y - 12 - hI * 27 % 92;
+      game.draw.line(shoreX - 54, WATER_Y - 2, shoreX + 25, shoreY, '#df895b', 32);
+      game.draw.line(shoreX + 25, shoreY, shoreX + 123, WATER_Y - 2, '#ca785c', 28);
+    }
     // カモメ(見物)
     for (var g = 0; g < 2; g++) {
       var gx = (t * 60 + g * 520) % (W + 200) - 100;
@@ -179,8 +192,9 @@
     var fx = bob.fx;
     var shadowA = bob.phase === 'approach' || bob.phase === 'bite' ? 0.75 : 0.35;
     var sz = bob.gold ? 1.4 : 1;
-    game.draw.circle(fx, WATER_Y + 150 + Math.sin(t * 2) * 10, 44 * sz, bob.gold ? '#8a7300' : C.shadow, shadowA);
-    game.draw.circle(fx - 48 * sz, WATER_Y + 150 + Math.sin(t * 2) * 10, 22 * sz, bob.gold ? '#8a7300' : C.shadow, shadowA);
+    var shade = bob.gold ? '#806d55' : '#16618c';
+    game.draw.sprite(FISH, { o: shade, K: shade, h: shade, s: shade },
+      fx, WATER_Y + 150 + Math.sin(t * 2) * 10, 9 * sz, { anchor: 'center', flipX: true, alpha: shadowA });
     if (bob.phase === 'nibble' || bob.phase === 'idle') game.draw.circle(BOB_X + 60, WATER_Y + 110 + Math.sin(t * 5) * 8, 16, C.shadow, 0.4);
     // 浮き
     if (bob.phase === 'bite') {
@@ -188,6 +202,8 @@
       game.draw.circle(BOB_X, WATER_Y, rr + 6, C.ink, 0.5);
       game.draw.circle(BOB_X, WATER_Y, rr, C.white, 0.55);
       game.draw.circle(BOB_X, WATER_Y + 40, 20, C.red, 0.5);
+      game.draw.line(BOB_X - 79, WATER_Y + 8, BOB_X - 43, WATER_Y - 30, '#e4fbf1', 8);
+      game.draw.line(BOB_X + 43, WATER_Y - 30, BOB_X + 79, WATER_Y + 8, '#e4fbf1', 8);
     } else if (bob.phase !== 'reel') {
       game.draw.circle(BOB_X, by, 28, C.ink);
       game.draw.circle(BOB_X, by - 6, 22, C.red);
@@ -234,8 +250,7 @@
       game.draw.hand(demo.gx, demo.gy, { press: demo.press, scale: 14 });
       txt(GAME_TITLE, W / 2, H * 0.06, 74, C.yellow);
       txt('HI-SCORE ' + (game.best || 0), W / 2, H * 0.11, 36, C.white);
-      if (Math.floor(t * 1.8) % 2 === 0) txt('► 100円 投入 ◄', W / 2, H * 0.94, 48, C.yellow);
-      else txt('INSERT COIN', W / 2, H * 0.94, 42, C.white);
+      txt('TAP TO START', W / 2, H * 0.94, 42, C.white);
       return;
     }
 
@@ -292,7 +307,6 @@
     game.audio.melody([['G4', 0.5], ['B4', 0.5], ['D5', 0.5], ['B4', 0.5], ['C5', 0.5], ['A4', 0.5], ['G4', 1]], { tempo: 118, wave: 'square', volume: 0.04, loop: true, bass: true });
   }
   game.onStart(function() {
-    music();
     state = S.ATTRACT;
     initGame();
   });
