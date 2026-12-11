@@ -14,3 +14,5 @@ fish/I-Wii-0008v3-pond-crayfish-flip.js,needs_review,池の岸を描き直し・
 fish/I-Wii-0014-deepspear-charge-thrust.js,needs_review,深海の地形と潜水士と魚を描き直し・対象の実際の深さとゲージを一致・適正帯の到達音,Chromiumで深度ゲージに合わせる実演を確認,30Hzブラウザで3投成功・放置で失敗,unverified
 fish/J-GC4-0020-moonpond-leap-catch.js,needs_review,月夜の池の葦とサギと魚を描き直し・魚が跳ねると線と音で通知・押下判定,Chromiumで魚の跳ね上がりと手の実演を確認,30Hzブラウザで6匹捕獲してクリア・放置で失敗,unverified
 fish/J-N6434-0055-pontoon-bobber-strike.js,needs_review,夕暮れの遠岸と魚を描き直し・沈んだ浮きのしぶきと到達音・押下判定,Chromiumで浮きの沈みと魚を引き上げる実演を確認,30Hzブラウザで4匹捕獲してクリア・放置で失敗,unverified
+fish/I-DS-0026v2-pond-medaka-bowl-chase.js,needs_review,庭の生け垣と飛び石とメダカを描き直し・茶碗の縁で持ち上げの進捗・漕ぐ強さを音で区別,Chromiumで茶碗と魚の位置および捕獲から瓶への反映を確認,30Hzブラウザで4匹捕獲してクリア・放置で失敗,unverified
+fish/I-GBA-0027v2-paddy-tadpole-chase.js,needs_review,水田の稲と主役のオタマジャクシを描き直し・網の着水位置と実際の捕獲半径を表示・投網と捕獲音を区別,Chromiumで水田と投網を実演で確認,30Hzブラウザで5投5匹でクリア・放置で失敗,unverified

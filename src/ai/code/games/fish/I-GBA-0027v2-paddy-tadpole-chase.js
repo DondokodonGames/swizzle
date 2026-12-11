@@ -40,9 +40,19 @@
     game.draw.text(str, x, y, { size: sz, color: color, bold: true, align: 'center' });
   }
 
-  var TAD_A = ['...kkk....', '..kkkkk...', 'kkkbbkkkk.', '..kkkkk.kk', '...kkk....'];
-  var TAD_B = ['...kkk....', '..kkkkk.kk', 'kkkbbkkkk.', '..kkkkk...', '...kkk....'];
-  var TAD_LEG = ['...kkk....', '..kkkkk.kk', 'kkkbbkkkk.', '..kkkkk...', '..k.k.....'];
+  var TAD_A = [
+    '....kkkkk........', '..kkhhhhkk.......', '.kkhhhbhhkkkk....',
+    'kkhhhehhhkbkkkkkk', '.kkbbbbkkk....kk.', '..kkkkkk.........'
+  ];
+  var TAD_B = [
+    '....kkkkk........', '..kkhhhhkk....kkk', '.kkhhhbhhkkkkkbk.',
+    'kkhhhehhhkbkkk...', '.kkbbbbkkk.......', '..kkkkkk.........'
+  ];
+  var TAD_LEG = [
+    '....kkkkk........', '..kkhhhhkk....kkk', '.kkhhhbhhkkkkkbk.',
+    'kkhhhehhhkbkkk...', '.kkbbbbkkk.......', '..kkkkkk.........',
+    '..k...k..........', '.kk...kk.........'
+  ];
   var KID_A = [
     '...yyyy...',
     '..yyyyyy..',
@@ -110,7 +120,7 @@
     x = Math.max(FIELD.x0, Math.min(FIELD.x1, x));
     y = Math.max(FIELD.y0, Math.min(FIELD.y1, y));
     nets.push({ x: x, y: y, t: NET_DROP });
-    game.audio.play('se_jump', 0.2);
+    if (mode === S.PLAYING) game.audio.tone(420, 0.09, { wave: 'triangle', slide: -150, volume: 0.18 });
   }
 
   // 網の着水判定。戻り値: 'catch' | 'scare' | 'far'
@@ -145,7 +155,7 @@
       caught++;
       var pts = tad.legged ? 'PERFECT' : 'GOOD';
       game.feedback.good(n.x, n.y, { text: pts, color: P.green });
-      game.audio.play('se_coin', 0.35);
+      game.audio.tone(520 + caught * 65, 0.14, { wave: 'sine', slide: 180, volume: 0.21 });
       if (caught === 3) {
         game.fx.popup('NICE', W / 2, H * 0.3, { color: P.gold, size: 64 });
         game.audio.play('se_milestone', 0.45);
@@ -191,7 +201,13 @@
       game.draw.rect(cx, FIELD.y0 + 120 + c * 190, 260, 22, P.waterHi, 0.35);
       game.draw.rect(cx + 40, FIELD.y0 + 142 + c * 190, 180, 12, P.waterHi, 0.25);
     }
-    for (var k = 0; k < 8; k++) game.draw.circle(130 + k * 120, FIELD.y1 - 40 - (k % 3) * 30, 18, '#6a4a2a', 0.5);
+    for (var k = 0; k < 12; k++) {
+      var x = 100 + k * 80;
+      var y = FIELD.y1 - 22 - k % 3 * 27;
+      for (var blade = -1; blade <= 1; blade++) {
+        game.draw.line(x, y, x + blade * 21, y - 54 - (k * 17) % 28, '#4a765f', 7);
+      }
+    }
     game.draw.rect(0, FIELD.y0, FIELD.x0, FIELD.y1 - FIELD.y0, P.ridge);
     game.draw.rect(FIELD.x1, FIELD.y0, W - FIELD.x1, FIELD.y1 - FIELD.y0, P.ridge);
     game.draw.rect(FIELD.x0 - 10, FIELD.y0, 10, FIELD.y1 - FIELD.y0, P.ridgeDark);
@@ -205,7 +221,7 @@
     var fr = tad.legged ? TAD_LEG : (Math.floor(t * (tad.dart > 0 ? 18 : 8)) % 2 === 0 ? TAD_A : TAD_B);
     var col = tad.flash > 0 ? P.white : P.tad;
     game.draw.circle(tad.x + 8, tad.y + 16, 34, '#1a3a4a', 0.3);
-    game.draw.sprite(fr, { k: col, b: P.tadBelly }, tad.x, tad.y, tad.legged ? 16 : 13, { anchor: 'center', flipX: tad.vx > 0 });
+    game.draw.sprite(fr, { k: col, b: P.tadBelly, h: '#a284a5', e: '#f2e6d5' }, tad.x, tad.y, tad.legged ? 12 : 10, { anchor: 'center', flipX: tad.vx > 0 });
     if (tad.dart > 0) game.draw.circle(tad.x - tad.vx * 0.05, tad.y - tad.vy * 0.05, 16, P.waterHi, 0.5);
     for (var s = 0; s < tad.stamina; s++) game.draw.circle(tad.x - 20 + s * 20, tad.y - 50, 6, P.gold, 0.8);
   }
@@ -213,9 +229,19 @@
   function drawNets() {
     for (var i = 0; i < nets.length; i++) {
       var n = nets[i], k = n.t / NET_DROP;
-      game.draw.circle(n.x, n.y, 70, '#0a2a3a', 0.25 * (1 - k));
-      game.draw.circle(n.x, n.y - k * 120, 70 + k * 30, P.white, 0.35);
-      game.draw.line(n.x, n.y - k * 120, n.x + 90, n.y - k * 120 + 200, '#c08a3a', 8);
+      game.draw.circle(n.x, n.y, CATCH_R, '#0a2a3a', 0.22);
+      for (var seg = 0; seg < 16; seg++) {
+        var a = seg * Math.PI / 8;
+        var b = a + Math.PI / 8;
+        game.draw.line(n.x + Math.cos(a) * CATCH_R, n.y + Math.sin(a) * CATCH_R,
+          n.x + Math.cos(b) * CATCH_R, n.y + Math.sin(b) * CATCH_R, '#d8eee2', 5);
+      }
+      var rimY = n.y - k * 120;
+      game.draw.circle(n.x, rimY, 66 + k * 18, P.white, 0.28);
+      for (var mesh = -2; mesh <= 2; mesh++) {
+        game.draw.line(n.x - 48, rimY + mesh * 17, n.x + 48, rimY + mesh * 17, 'rgba(233,251,220,0.7)', 4);
+      }
+      game.draw.line(n.x + 44, rimY + 32, n.x + 108, rimY + 139, '#c08a3a', 10);
     }
     for (var r = 0; r < rings.length; r++) {
       var g = rings[r];
@@ -269,10 +295,7 @@
     stepNets(dt, function(n, res) {
       if (res === 'catch') {
         game.fx.burst(n.x, n.y, { color: P.green, count: 14, speed: 300 });
-        game.audio.play('se_coin', 0.2);
         tad.x = W * 0.3; tad.y = H * 0.3; tad.stamina = 3; tad.vx = 0; tad.vy = 0;
-      } else {
-        game.audio.tone('E5', 0.06, { wave: 'square', volume: 0.04, slide: 300 });
       }
     });
   }

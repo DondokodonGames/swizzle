@@ -42,8 +42,8 @@
   var BOY_JOY = ['2.3333..2.', '.33333333.', '3333333333', '..2222....', '..2022....', '..2002....', '.111111...', '.111111...', '.111111...', '..1..1....', '..0..0....'];
   var BOY_SAD = ['..........', '..3333....', '.33333333.', '3333333333', '..2222....', '..2002....', '.111111...', '21111112..', '.111111...', '..1..1....', '..0..0....'];
   var BOY_PAL = { '0': C0, '1': C1, '2': C2, '3': C3 };
-  var MEDAKA_A = ['..1111..', '.111111.', '10111111', '.111111.', '..1111.1', '.......1'];
-  var MEDAKA_B = ['..1111..', '.111111.', '10111111', '.1111111', '..1111..', '........'];
+  var MEDAKA_A = ['....00000......', '..001111100..0.', '.0111101111001.', '011101111111110', '.0011111110010.', '...0000000.....'];
+  var MEDAKA_B = ['....00000......', '..001111100...0', '.0111101111001.', '011101111111110', '.0011111110010.', '...0000000.....'];
 
   function out(str, x, y, sz, color) {
     game.draw.text(str, x + 3, y + 4, { size: sz, color: C1, bold: true, align: 'center' });
@@ -90,7 +90,7 @@
     var sp = Math.min(V_MAX, d * K_PUSH);
     if (d > 1) { bowl.vx = dx / d * sp; bowl.vy = dy / d * sp; }
     ripples.push({ x: x, y: y, t: 0, big: false });
-    game.audio.tone(sp > CALM ? 'C4' : 'G5', 0.05, { wave: 'square', volume: 0.06 });
+    if (mode === S.PLAYING) game.audio.tone(sp > CALM ? 215 : 595, 0.11, { wave: 'triangle', slide: sp > CALM ? -105 : 75, volume: 0.14 });
   }
 
   function startDart() {
@@ -193,8 +193,17 @@
   function garden(t) {
     game.draw.gradient(0, H, [[0, C3], [0.5, C2], [1, C3]]);
     // 生け垣と飛び石
-    for (var h = 0; h < 9; h++) game.draw.circle(h * 130 + 30, H * 0.19, 80, C1);
-    for (var s = 0; s < 5; s++) game.draw.circle(160 + s * 190, H * 0.775 + (s % 2) * 20, 46, C1);
+    for (var h = 0; h < 9; h++) {
+      var x = h * 130 + 30, y = H * 0.19 - h % 3 * 17;
+      game.draw.circle(x, y, 81, C1);
+      game.draw.circle(x - 24, y - 22, 38, C2);
+      game.draw.line(x + 9, y + 8, x + 42, y - 31, C2, 8);
+    }
+    for (var s = 0; s < 5; s++) {
+      var stepX = 160 + s * 190, stepY = H * 0.775 + (s % 2) * 20;
+      game.draw.circle(stepX, stepY, 43, C1);
+      game.draw.line(stepX - 26, stepY - 9, stepX + 24, stepY - 17, C2, 9);
+    }
     // 池
     game.draw.rect(PX0 - 24, PY0 - 24, PX1 - PX0 + 48, PY1 - PY0 + 48, C0);
     game.draw.rect(PX0, PY0, PX1 - PX0, PY1 - PY0, C1);
@@ -226,18 +235,24 @@
     game.draw.circle(bowl.x, bowl.y, r, C3);
     game.draw.circle(bowl.x, bowl.y, r - 12, C2);
     game.draw.circle(bowl.x, bowl.y, r - 34, C3, 0.6);
-    for (var i = 0; i < 6; i++) { var a = i * 1.047 + t * 0.2; game.draw.circle(bowl.x + Math.cos(a) * (r - 6), bowl.y + Math.sin(a) * (r - 6), 5, C1); }
+    for (var i = 0; i < 12; i++) {
+      var a = i * Math.PI / 6;
+      var b = a + 0.31;
+      var loaded = lifting && i / 12 < lift;
+      game.draw.line(bowl.x + Math.cos(a) * r, bowl.y + Math.sin(a) * r,
+        bowl.x + Math.cos(b) * r, bowl.y + Math.sin(b) * r, loaded ? C0 : C2, loaded ? 9 : 4);
+    }
   }
 
   function drawFish(t) {
     if (!fish || fish.st === 'caught') return;
     var f = fish;
     var big = stopT > 0 && stopObj && stopObj.kind !== 'win';
-    for (var i = 0; i < f.trail.length; i++) game.draw.sprite(MEDAKA_A, { '0': C0, '1': C3 }, f.trail[i].x, f.trail[i].y, 13, { anchor: 'center', alpha: 0.08 + i * 0.04, flipX: f.vx > 0 });
+    for (var i = 0; i < f.trail.length; i++) game.draw.sprite(MEDAKA_A, { '0': C0, '1': C3 }, f.trail[i].x, f.trail[i].y, 8, { anchor: 'center', alpha: 0.08 + i * 0.04, flipX: f.vx > 0 });
     var fr = Math.floor(t * (f.st === 'dart' ? 20 : 6)) % 2 ? MEDAKA_A : MEDAKA_B;
     var col = (f.flash > 0 && Math.floor(f.flash * 30) % 2 === 0) || (big && Math.floor(t * 16) % 2 === 0) ? C2 : C3;
     var lift = f.st === 'lift' ? f.t / LIFT_T * 14 : 0;
-    game.draw.sprite(fr, { '0': C0, '1': col }, f.x, f.y - lift, big ? 19 : 14 + lift * 0.2, { anchor: 'center', flipX: f.vx > 0 });
+    game.draw.sprite(fr, { '0': C0, '1': col }, f.x, f.y - lift, big ? 13 : 10 + lift * 0.2, { anchor: 'center', flipX: f.vx > 0 });
     if (f.st === 'swim' && !fin) game.draw.circle(f.x, f.y, 52 + Math.sin(t * 6) * 5, C3, 0.18);
   }
 
@@ -330,8 +345,7 @@
       game.draw.hand(demo.x, demo.y, { press: demo.press, scale: 14 });
       out(GAME_TITLE, W / 2, H * 0.07 + Math.sin(t * 2) * 5, 92, C0);
       out('BEST ' + (game.best > 0 ? game.best : '-'), W / 2, H * 0.11, 38, C1);
-      if (Math.floor(t * 1.8) % 2 === 0) out('► 100円 投入 ◄', W / 2, H * 0.97, 46, C0);
-      else out('TAP TO START', W / 2, H * 0.97, 40, C1);
+      out('TAP TO START', W / 2, H * 0.95, 40, C0);
       return;
     }
 
