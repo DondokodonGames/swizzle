@@ -31,25 +31,32 @@
     { x: W * 0.5, y: H * 0.8, size: 1, col: '#ffd166' },
     { x: W * 0.82, y: H * 0.8, size: 2, col: '#ff8a5c' },
   ];
-  var SCALE = [7, 11, 15];
+  var SCALE = [5, 8, 11];
 
   var S = { ATTRACT: 0, PLAYING: 1, RESULT: 2 };
   var st = S.ATTRACT;
   var victory = false;
 
-  var fish, held, sorted, misses, combo, bestCombo, left, cue, spawnIn, stall, closing, closeT, spot, halfDone, elapsedRun;
+  var fish, held, finger, sorted, misses, combo, bestCombo, left, cue, spawnIn, stall, closing, closeT, spot, halfDone, elapsedRun;
 
   function write(str, x, y, sz, color) {
     game.draw.text(str, x, y, { size: sz, color: color, bold: true, align: 'center' });
   }
 
-  var FRY_A = ['..ooo...', '.oooooo.', 'oeooooo.', '.oooooo.', '..ooo...'];
-  var FRY_B = ['..ooo...', '.oooooo.', 'oeoooooo', '.oooooo.', '..ooo...'];
+  var FRY_A = [
+    '....kkkk......', '..kkhhhkk..k..', '.khheoooookhk.',
+    'khhooooooookhk', '.kooddddokk.k.', '..kkkkkkk.....'
+  ];
+  var FRY_B = [
+    '....kkkk......', '..kkhhhkk....k', '.khheoooookkk.',
+    'khhoooooookhk.', '.kooddddokk...', '..kkkkkkk.....'
+  ];
+  var FRY_MARK = ['#6eacbc', '#e5af57', '#df8a74'];
   var LEAF = ['...ll', '..lll', '.lll.', 'lll..', 'l....'];
   var WORKER = ['..hhhh..', '.hhhhhh.', '..ffff..', '..f..f..', '..ffff..', '.aaaaaa.', 'fa.aa.af', '..aaaa..', '..n..n..', '.nn..nn.'];
 
   function initGame() {
-    fish = []; held = null; sorted = 0; misses = 0; combo = 0; bestCombo = 0;
+    fish = []; held = null; finger = null; sorted = 0; misses = 0; combo = 0; bestCombo = 0;
     left = TIME_LIMIT; cue = 0.8; spawnIn = 0.2; stall = 0; closing = false; closeT = 0; spot = null;
     halfDone = false; elapsedRun = 0; victory = false;
   }
@@ -122,9 +129,10 @@
     }
   }
 
-  game.onPress(function(x, y) {
-    if (st !== S.PLAYING || closing || cue > 0) return;
+  game.onPress(function(x, y, id) {
+    if (st !== S.PLAYING || closing || cue > 0 || finger !== null) return;
     if (grab(x, y)) {
+      finger = id;
       game.audio.play('se_tap', 0.25);
       game.fx.burst(x, y, { color: F.water, count: 5, speed: 160 });
     } else {
@@ -134,8 +142,8 @@
   });
 
   var dripAt = 0;
-  game.onMove(function(x, y) {
-    if (!held) return;
+  game.onMove(function(x, y, id) {
+    if (!held || id !== finger) return;
     held.x = x; held.y = y;
     if (game.time.elapsed - dripAt > 0.14) {
       dripAt = game.time.elapsed;
@@ -144,12 +152,15 @@
     }
   });
 
-  game.onRelease(function(x, y) {
-    if (!held || st !== S.PLAYING) { held = null; return; }
+  game.onRelease(function(x, y, id) {
+    if (id !== finger) return;
+    finger = null;
+    if (!held || st !== S.PLAYING || closing) { held = null; return; }
     var res = letGo(x, y);
     if (res.r === 'back') { game.audio.play('se_jump', 0.15); return; }
     if (res.r === 'right') {
       sorted++; combo++; if (combo > bestCombo) bestCombo = combo;
+      game.audio.tone(485 + res.tub * 125, 0.15, { wave: 'sine', slide: 180, volume: 0.19 });
       game.feedback.good(res.f.x, res.f.y - 60, { text: combo >= 3 ? 'COMBO ' + combo : 'GOOD', color: F.ok, size: 44 });
       if (!halfDone && sorted === NEEDED / 2) {
         halfDone = true;
@@ -186,7 +197,10 @@
     game.draw.gradient(0, H, [[0, F.paper], [0.7, F.mint], [1, '#b9ddd4']]);
     for (var m = 0; m < 4; m++) {
       var mx = m * 300 + 60;
-      game.draw.circle(mx, 330, 190, '#d6ece6');
+      roundBox(mx - 88, 220, 176, 278, 22, '#c2dadb');
+      roundBox(mx - 72, 238, 144, 242, 14, '#e1ede6');
+      game.draw.line(mx, 240, mx, 464, '#c4dddd', 8);
+      game.draw.line(mx - 65, 350, mx + 65, 350, '#c4dddd', 8);
     }
     for (var s = 0; s < 6; s++) {
       var bx = (s * 190 + t * 20) % (W + 100) - 50;
@@ -211,10 +225,17 @@
     for (var i = 0; i < TUBS.length; i++) {
       var tb = TUBS[i];
       var lift = pulseIdx === i ? -10 : 0;
-      roundBox(tb.x - 140, tb.y - 110 + lift, 280, 220, 36, F.woodDark);
-      roundBox(tb.x - 124, tb.y - 96 + lift, 248, 150, 28, F.waterDeep);
-      game.draw.rect(tb.x - 140, tb.y + 60 + lift, 280, 26, tb.col);
-      game.draw.sprite(FRY_A, { o: F.white, e: F.navy }, tb.x, tb.y - 22 + lift, SCALE[tb.size], { anchor: 'center', alpha: 0.9 });
+      var active = held && held.kind !== 3 && tubAt(held.x, held.y) === i;
+      var rim = active ? (held.kind === tb.size ? '#b4e5be' : '#e89e9f') : tb.col;
+      roundBox(tb.x - 149, tb.y - 139 + lift, 298, 278, 34, '#516979');
+      roundBox(tb.x - 139, tb.y - 129 + lift, 278, 258, 30, rim);
+      roundBox(tb.x - 123, tb.y - 111 + lift, 246, 220, 24, '#82b3ba');
+      var example = { x: tb.x, y: tb.y - 15 + lift, kind: tb.size, ph: 0, warn: false };
+      drawFry(example, false);
+      for (var mark = 0; mark <= tb.size; mark++) {
+        var x = tb.x - tb.size * 16 + mark * 32;
+        game.draw.circle(x, tb.y + 76 + lift, 8, '#3d6572');
+      }
     }
   }
 
@@ -224,8 +245,8 @@
       game.draw.sprite(LEAF, { l: F.leaf }, f.x, f.y, 16, { anchor: 'center' });
       return;
     }
-    var col = f.warn && Math.floor(game.time.elapsed * 10) % 2 === 0 ? F.ng : F.fry;
-    game.draw.sprite(fr, { o: col, e: F.navy }, f.x, f.y, SCALE[f.kind] + (big ? 2 : 0), { anchor: 'center', flipY: false });
+    var col = f.warn && Math.floor(game.time.elapsed * 10) % 2 === 0 ? F.ng : FRY_MARK[f.kind];
+    game.draw.sprite(fr, { o: col, e: '#203849', k: '#476377', h: '#f2efdb', d: '#78969d' }, f.x, f.y, SCALE[f.kind] + (big ? 2 : 0), { anchor: 'center', flipY: false });
   }
 
   function drawAll(pulseIdx) {
@@ -271,7 +292,6 @@
         demo.gx += (target.x - demo.gx) * Math.min(1, dt * 12);
         demo.gy += (target.y - demo.gy) * Math.min(1, dt * 12);
         if (Math.hypot(demo.gx - target.x, demo.gy - target.y) < 20 && grab(target.x, target.y)) {
-          game.audio.play('se_tap', 0.15);
           var want = held.kind;
           if (demo.k === 2) want = (held.kind + 1) % 3;
           demo.to = TUBS[want];

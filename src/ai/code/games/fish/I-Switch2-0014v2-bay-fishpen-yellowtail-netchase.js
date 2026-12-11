@@ -78,8 +78,8 @@
       netT = 0.3;
       if (Math.abs(angDiff(fish.a, wa)) <= REACH) { scoop(demo); return; }
       whiffs++;
-      game.feedback.bad(fp.x, fp.y - 120, { text: 'MISS', shake: demo ? 3 : 6 });
-      game.audio.tone(200, 0.1, { wave: 'sawtooth', volume: 0.05, slide: -100 });
+      game.feedback.bad(fp.x, fp.y - 120, { text: 'MISS', shake: demo ? 3 : 6, volume: demo ? 0 : undefined });
+      if (!demo) game.audio.tone(200, 0.1, { wave: 'sawtooth', volume: 0.12, slide: -100 });
       return;
     }
     // 歩み板を一歩: タップした方向(中心からの角度)へ近い向きに
@@ -89,7 +89,7 @@
     runDir = d > 0 ? 1 : -1;
     wa += runDir * Math.min(STEP, Math.abs(d));
     runT = 0.22;
-    game.audio.play('se_tap', 0.18);
+    if (!demo) game.audio.tone(310, 0.075, { wave: 'triangle', slide: -66, volume: 0.12 });
     var wp = ringPos(wa);
     game.fx.burst(wp.x, wp.y + 40, { color: C.plank2, count: 3, speed: 90 });
   }
@@ -97,9 +97,12 @@
   function scoop(demo) {
     fish.st = 'caught'; fish.flash = 0.6; caught++; stopT = 0.6;
     var pts = 200 + Math.round(Math.max(0, TIME_LIMIT - playT) * 10);
-    if (!demo) score += pts;
+    if (!demo) {
+      score += pts;
+      game.audio.tone(550 + caught * 90, 0.20, { wave: 'triangle', slide: 220, volume: 0.22 });
+    }
     var fp = ringPos(fish.a, fish.k);
-    game.feedback.good(fp.x, fp.y - 160, { text: 'NICE', color: C.gold, size: 60, sound: 'se_coin', volume: 0.4, count: 20 });
+    game.feedback.good(fp.x, fp.y - 160, { text: 'NICE', color: C.gold, size: 60, sound: 'se_coin', volume: demo ? 0 : 0.4, count: 20 });
     game.fx.popup('+' + pts, W / 2, H * 0.34, { color: C.gold, size: 60 });
     if (!demo && !milestone && caught >= 2) { milestone = true; game.audio.play('se_milestone', 0.5); game.fx.popup(caught + ' / ' + GOAL, W / 2, H * 0.28, { color: C.white, size: 80 }); }
   }
@@ -139,8 +142,11 @@
     ['...hhh...', '..hffh...', '..hfeh...', '...ff....', '..sssss..', '.s.sss.s.', 's..sss..s', '...sss...', '...bbb...', '..bb.bb..', '.oo...oo.'],
   ];
   var WPAL = { h: '#f0b040', f: '#e8b890', e: '#2a1a10', s: '#e8e0c8', b: '#2a3a5a', o: '#1a1a1a' };
-  var YT = ['.....ff.....', '..fffffff.f.', 'wfffffffffff', 'wffffffffff.', '..fffffff.f.', '.....ff.....'];
-  var YTPAL = { f: '#6a8ab0', w: '#d8e8f0' };
+  var YT = [
+    '.....bbbb.......', '...bbsssfbb....y', '..bswefffssbb.yy',
+    '.bswwfffffssbyyy', 'bswwwwffffsbb.yy', '.bbbssssbbb....y', '....bbbb........'
+  ];
+  var YTPAL = { b: '#294c69', s: '#7aaab1', f: '#a4c9c8', w: '#e6eee0', e: '#223a5b', y: '#efd584' };
 
   function drawSea() {
     var t = game.time.elapsed;
@@ -159,7 +165,12 @@
     }
     game.draw.circle(CX, CY + 2, 10, C.deep);
     // 遠景: 浮き玉と山
-    for (var m = 0; m < 4; m++) game.draw.rect(60 + m * 280, 300 - m * 20, 200, 60, C.deep, 0.7);
+    for (var m = 0; m < 8; m++) {
+      var shoreX = m * W / 7;
+      var shoreY = 310 - (m * 37) % 82;
+      game.draw.line(shoreX - 100, 327, shoreX, shoreY, '#28496a', 24);
+      game.draw.line(shoreX, shoreY, shoreX + 111, 327, '#254460', 24);
+    }
     for (var b = 0; b < 6; b++) game.draw.circle(80 + b * 180, 330 + Math.sin(t * 2 + b) * 6, 14, C.red, 0.8);
   }
 
@@ -181,8 +192,9 @@
     var fp = ringPos(fish.a, fish.k);
     if (fish.st === 'caught') return;
     // 影は水面、体は跳ねた高さ
-    game.draw.circle(fp.x, fp.y, 56, C.ink, fish.st === 'leap' ? 0.55 : 0.5);
-    game.draw.circle(fp.x, fp.y, 36, C.ink, 0.5);
+    var shade = '#102c49';
+    game.draw.sprite(YT, { w: shade, s: shade, y: shade, b: shade, e: shade, f: shade },
+      fp.x, fp.y, 9, { anchor: 'center', flipX: Math.cos(fish.a) < 0, alpha: 0.42 });
     if (fish.st === 'swim' && fish.t < 0.35 && Math.floor(game.time.elapsed * 12) % 2 === 0) game.draw.circle(fp.x, fp.y, 70, C.white, 0.5);
     if (fish.st === 'leap') {
       var flip = Math.cos(fish.a) < 0;
@@ -200,12 +212,22 @@
     // 網(届く範囲を弧で示す)
     var fp = ringPos(fish.a, fish.k);
     var inReach = Math.abs(angDiff(fish.a, wa)) <= REACH;
+    for (var tick = 0; tick < 10; tick++) {
+      var a = wa - REACH + tick * REACH * 0.2;
+      var q = ringPos(a, 0.82);
+      var r = ringPos(a + REACH * 0.13, 0.82);
+      game.draw.line(q.x, q.y, r.x, r.y, inReach ? C.gold : '#add6db', inReach ? 8 : 5);
+    }
     var nx = netT > 0 ? fp.x : p.x + (Math.cos(wa) < 0 ? 60 : -60), ny = netT > 0 ? fp.y - 60 : p.y - 110;
     game.draw.line(p.x, p.y - 70, nx, ny, C.plank2, 8);
     game.draw.circle(nx, ny, 34, C.net, 0.4);
     game.draw.circle(nx, ny, 34, inReach ? C.white : C.net, 1);
     game.draw.circle(nx, ny, 26, C.sea, 0.6);
-    if (inReach && fish.st === 'leap') game.draw.circle(fp.x, fp.y, 90, C.gold, 0.35 + 0.2 * Math.sin(t * 20));
+    if (inReach && fish.st === 'leap') {
+      game.draw.circle(fp.x, fp.y, 90, C.gold, 0.28);
+      game.draw.line(fp.x - 75, fp.y - fish.h - 65, fp.x - 53, fp.y - fish.h - 91, C.white, 7);
+      game.draw.line(fp.x + 75, fp.y - fish.h - 65, fp.x + 53, fp.y - fish.h - 91, C.white, 7);
+    }
   }
 
   function drawHud() {
@@ -214,7 +236,7 @@
     label('MISS ' + whiffs, 270, 170, 36, C.red);
     for (var i = 0; i < GOAL; i++) {
       game.draw.circle(660 + i * 110, 90, 40, i < caught ? C.gold : '#333');
-      game.draw.sprite(YT, i < caught ? YTPAL : { f: '#555', w: '#777' }, 660 + i * 110, 90, 5, { anchor: 'center' });
+      game.draw.sprite(YT, i < caught ? YTPAL : { b: '#40556a', s: '#536778', f: '#536778', w: '#536778', e: '#315970', y: '#536778' }, 660 + i * 110, 90, 5, { anchor: 'center' });
     }
     var tl = Math.max(0, 1 - playT / TIME_LIMIT);
     game.draw.rect(560, 190, 460, 16, '#222');
@@ -257,8 +279,7 @@
       game.draw.rect(0, 0, W, 230, C.ink, 0.82);
       label(GAME_TITLE, W / 2, 105, 84 + Math.sin(t * 3) * 3, C.gold);
       label('HI-SCORE ' + (game.best > 0 ? game.best : 0), W / 2, 190, 36, C.white);
-      if (Math.floor(t * 2) % 2 === 0) label('► 100円 投入 ◄', W / 2, H * 0.84, 52, C.gold);
-      else label('TAP TO START', W / 2, H * 0.84, 46, C.white);
+      label('TAP TO START', W / 2, H * 0.84, 46, C.white);
       return;
     }
 
