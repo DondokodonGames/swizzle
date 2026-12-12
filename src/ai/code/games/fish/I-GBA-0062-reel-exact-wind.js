@@ -30,7 +30,7 @@
   var state = S.ATTRACT;
   var ok = false;
 
-  var winds, reelAngle, fishY, cooldown, settleT, done, endWait, finished;
+  var winds, reelAngle, fishY, cooldown, settleT, woundPastTarget, done, endWait, finished;
   var ready, hitStop, shake;
 
   function txt(str, x, y, sz, color, align) {
@@ -38,28 +38,52 @@
     game.draw.text(str, x, y, { size: sz, color: color, bold: true, align: align || 'center' });
   }
 
-  var FISH_SPRITE = ['..####', '.######', '########', '.######', '..####'];
+  var FISH_SPRITE = [
+    '......kkkkk........', '...kkkhhhhhkk...k..', '..khhhhhlhhhhkkkhk.',
+    '.khhlhlhhlhhhhhkhhk', 'khhehhhhhhhhhhhhkhk', '.khhhhhhhgghhhkkhk.',
+    '..kkhgggggkkk...k..', '....kkkkkk.........'
+  ];
+  var FISH_PAL = { k: '#594f69', h: '#e29771', e: '#463655', l: '#fbd5a9', g: '#ba6b69' };
 
   function bg() {
-    game.draw.gradient(0, H, [[0, C.bg2], [1, C.bg]]);
-    game.draw.rect(0, H * 0.7, W, H * 0.3, C.water, 0.5);
-    for (var i = 0; i < 6; i++) game.draw.line(0, H * (0.74 + i * 0.03), W, H * (0.74 + i * 0.03), '#ffffff10', 3);
-    game.draw.rect(0, H * 0.86, W, H * 0.14, C.dockDark);
-    game.draw.rect(0, H * 0.86, W, 10, C.dock);
+    game.draw.gradient(0, H, [[0, '#233751'], [0.35, '#587b85'], [0.44, '#315f78'], [1, '#1b3656']]);
+    game.draw.circle(W * 0.77, H * 0.28, 72, '#f3d8a5', 0.82);
+    for (var i = 0; i < 12; i++) {
+      var x = (i * 151 + game.time.elapsed * 19) % W;
+      var y = H * 0.41 + i * 78;
+      game.draw.line(x, y, x + 42 + i * 8, y, 'rgba(180,221,215,0.26)', 4);
+    }
+    var dockY = H * 0.9;
+    game.draw.rect(0, dockY, W, H - dockY, '#5c4953');
+    for (var j = 0; j < 4; j++) game.draw.line(0, dockY + j * 53, W, dockY + j * 53, '#9a7167', 6);
   }
 
   function drawReel(angle) {
-    game.draw.circle(CX, ROD_Y, 70, C.reelDark);
-    game.draw.circle(CX, ROD_Y, 54, C.reel);
+    var settle = winds >= TARGET && settleT > 0;
+    var ring = settle ? '#db8d8c' : cooldown > 0 ? '#66849a' : '#eace90';
+    game.draw.circle(CX, ROD_Y, 87, ring);
+    game.draw.circle(CX, ROD_Y, 70, '#2f4158');
+    game.draw.circle(CX, ROD_Y, 54, '#9bb7b5');
+    for (var tick = 0; tick < 12; tick++) {
+      var a = tick * Math.PI / 6;
+      var remaining = settle ? settleT / SETTLE_WAIT : Math.max(0, cooldown / COOLDOWN);
+      if (tick / 12 < remaining) {
+        game.draw.circle(CX + Math.cos(a) * 104, ROD_Y + Math.sin(a) * 104, 7, ring);
+      }
+    }
+    if (settle) {
+      game.draw.line(CX - 15, ROD_Y - 151, CX - 15, ROD_Y - 120, '#f3c3a5', 10);
+      game.draw.line(CX + 15, ROD_Y - 151, CX + 15, ROD_Y - 120, '#f3c3a5', 10);
+    }
     game.draw.line(CX, ROD_Y, CX + Math.cos(angle) * 60, ROD_Y + Math.sin(angle) * 60, C.reelDark, 10);
     game.draw.circle(CX + Math.cos(angle) * 60, ROD_Y + Math.sin(angle) * 60, 12, C.ink);
   }
 
   function drawFish(depthPct) {
-    var y = H * 0.86 - depthPct * H * 0.42;
-    var scale = 10 + depthPct * 10;
+    var y = H * 0.86 - depthPct * H * 0.28;
+    var scale = 9 + depthPct * 4;
     game.draw.circle(CX, y + 20, 40 + depthPct * 30, '#00000030');
-    game.draw.sprite(FISH_SPRITE, { '#': depthPct > 0.9 ? C.fish : C.fishDark }, CX, y, scale, { anchor: 'center' });
+    game.draw.sprite(FISH_SPRITE, FISH_PAL, CX, y, scale, { anchor: 'center' });
     game.draw.line(CX, ROD_Y + 60, CX, y - 10, C.ink, 3);
   }
 
@@ -68,6 +92,7 @@
 
   function initGame() {
     roundTimeLeft = ROUND_DEADLINE;
+    woundPastTarget = false;
     winds = 0; reelAngle = 0; fishY = 0; cooldown = 0; settleT = 0;
     done = false; endWait = 0; finished = false;
     ready = 0.8; hitStop = 0; shake = 0;
@@ -76,6 +101,7 @@
   function resolve(overshoot) {
     finished = true;
     if (overshoot) {
+      woundPastTarget = true;
       ok = false; hitStop = 0.35; shake = 0.3;
       game.feedback.bad(CX, ROD_Y, { text: 'MISS' });
       game.audio.play('se_failure', 0.4);
@@ -91,20 +117,16 @@
   // 規定回数ちょうどで「これ以上巻かない」ことも判定に含む: count_exact の核
   function crank() {
     if (finished || done || ready > 0) return;
+    if (winds >= TARGET) { resolve(true); return; }
     if (cooldown > 0) {
       // 早すぎる連打はすべって数えない(連打封じ)
       game.feedback.bad(CX, ROD_Y, { text: 'MISS', shake: 3 });
       return;
     }
-    if (winds >= TARGET) {
-      // 規定量に達したあとに巻けば糸が切れて失敗(telegraphは赤点滅ですでに予告済み)
-      resolve(true);
-      return;
-    }
     winds++;
     reelAngle += Math.PI / 3;
     cooldown = COOLDOWN;
-    game.audio.play('se_tap', 0.15);
+    game.audio.tone(340 + winds * 60, 0.14, { wave: 'triangle', slide: 115, volume: 0.20 });
     game.feedback.good(CX, ROD_Y, { color: C.gold, count: 6 });
     if (winds === Math.ceil(TARGET / 2)) {
       game.fx.popup('あと半分!', CX, ROD_Y - 160, { color: C.gold, size: 34 });
@@ -126,18 +148,16 @@
     endWait = 1.3;
   }
 
-  var demo = { t: 0, gx: CX, gy: H * 0.7, press: false };
-  var DEMO_CYCLE = TARGET * COOLDOWN + SETTLE_WAIT + 0.8;
+  var demo = { t: 0, gx: CX, gy: ROD_Y + 73, press: false };
   function stepDemo(dt) {
     demo.t += dt;
-    var cyc = demo.t % DEMO_CYCLE;
-    if (cyc < dt || demo.t <= dt) { winds = 0; reelAngle = 0; cooldown = 0; settleT = 0; }
-    if (cooldown > 0) cooldown -= dt;
-    if (settleT > 0) { settleT -= dt; if (settleT <= 0 && winds >= TARGET) { ok = true; } }
-    var idx = Math.floor(cyc / COOLDOWN);
-    var within = cyc - idx * COOLDOWN;
-    demo.press = within < 0.18;
-    if (within < dt && idx < TARGET && cooldown <= 0) crank();
+    var cycle = demo.t % 4.0;
+    var after = Math.max(0, cycle - 0.30);
+    winds = Math.min(TARGET, Math.floor(after / 0.29));
+    reelAngle = winds * Math.PI / 3;
+    demo.press = winds > 0 && after < (TARGET + 1) * 0.29 && after % 0.29 < 0.11;
+    cooldown = winds > 0 && winds < TARGET ? (1 - after % 0.29 / 0.29) * COOLDOWN : 0;
+    settleT = winds === TARGET ? Math.max(0, 1.3 - (after - TARGET * 0.29)) : 0;
   }
 
   game.onUpdate(function(dt) {
@@ -150,11 +170,8 @@
       game.draw.hand(demo.gx, demo.gy, { press: demo.press, scale: 15 });
       txt(GAME_TITLE, W / 2, H * 0.08, 44, C.white);
       txt('BEST ' + (game.best > 0 ? game.best : '-'), W / 2, H * 0.12, 22, C.gold);
-      if (Math.floor(game.time.elapsed * 1.8) % 2 === 0) {
-        txt('► 100円 投入 ◄', W / 2, H * 0.92, 38, C.gold);
-      } else {
-        txt('INSERT COIN', W / 2, H * 0.92, 26, C.white);
-      }
+      txt(winds + ' / ' + TARGET, CX, H * 0.21, 38, C.white);
+      txt('TAP TO START', W / 2, H * 0.93, 36, C.white);
       return;
     }
 
@@ -164,7 +181,7 @@
       drawReel(reelAngle);
       txt(ok ? 'CLEAR' : 'GAME OVER', W / 2, H * 0.08, 48, ok ? C.good : C.bad);
       txt(winds + ' / ' + TARGET, W / 2, H * 0.13, 30, C.gold);
-      if (!ok) txt(winds > TARGET ? '巻きすぎ!' : 'あと' + (TARGET - winds) + '回!', W / 2, H * 0.17, 24, C.white);
+      if (!ok) txt(woundPastTarget ? '巻きすぎ!' : 'あと' + (TARGET - winds) + '回!', W / 2, H * 0.17, 24, C.white);
       if (Math.floor(game.time.elapsed * 2) % 2 === 0) txt('TAP TO CONTINUE', W / 2, H * 0.92, 24, C.white);
       return;
     }
@@ -186,7 +203,10 @@
       ready -= dt;
       if (ready <= 0) game.audio.play('se_tap');
     } else if (!finished) {
-      if (cooldown > 0) cooldown -= dt;
+      if (cooldown > 0) {
+        cooldown -= dt;
+        if (cooldown <= 0 && winds < TARGET) game.audio.tone(715, 0.07, { wave: 'sine', volume: 0.18 });
+      }
       if (settleT > 0) {
         settleT -= dt;
         if (settleT <= 0 && winds >= TARGET) resolve(false);
@@ -197,11 +217,6 @@
     bg();
     drawFish(Math.min(1, winds / TARGET));
     drawReel(reelAngle);
-    // telegraph: 規定量に達したら「これ以上巻くと切れる」を赤点滅で予告
-    if (settleT > 0 && Math.floor(game.time.elapsed * 6) % 2 === 0) {
-      game.draw.circle(CX, ROD_Y, 84, C.bad, 0.25);
-    }
-
     txt(winds + ' / ' + TARGET, W / 2, H * 0.06, 32, C.white);
     game.draw.rect(60, 150, W - 120, 16, C.ink, 0.5);
     game.draw.rect(60, 150, (W - 120) * Math.min(1, winds / TARGET), 16, settleT > 0 ? C.bad : C.gold);

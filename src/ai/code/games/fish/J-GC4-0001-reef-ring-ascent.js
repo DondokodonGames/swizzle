@@ -38,9 +38,11 @@
     game.draw.text(s, x, y, { size: sz, color: col, bold: true, align: align || 'center', font: 'monospace' });
   }
 
-  var DIVER_A = ['..yy....', '.yyyy...', '.ysss...', '..ss....', '.wwww...', 'w.ww.w..', '..ww....', '.y..y...'];
-  var DIVER_B = ['..yy....', '.yyyy...', '.ysss...', '..ss....', 'wwwwww..', '..ww....', '.w..w...', 'y....y..'];
-  var DIVER_PAL = { y: '#ffcc33', s: '#ffd8b0', w: '#ff5a8a' };
+  var DIVER_A = ['....yyyy...', '..yyssssy..', '..yssgggy..', '..yssgggy..', '..yyyyyyy..',
+    '.wwpwwwpp..', 'w..wwwww.w.', '...ppppp...', '...w..w....', '..yy..yy...'];
+  var DIVER_B = ['....yyyy...', '..yyssssy..', '..yssgggy..', '..yssgggy..', '..yyyyyyy..',
+    '.wwpwwwpp..', 'w..wwwww.w.', '...ppppp...', '..w....w...', '.yy....yy..'];
+  var DIVER_PAL = { y: '#f0b660', s: '#f4d3ab', w: '#d8879e', g: '#49768f', p: '#8a5d86' };
   var JELLY_A = ['...pppp...', '.pppwpppp.', 'ppwwpppppp', 'pppppppppp', '.t..t..t..', '..t..t..t.', '.t..t..t..', '..t..t..t.', '...t..t...'];
   var JELLY_B = ['..........', '...pppp...', '.ppwwpppp.', 'pppppppppp', '.t..t..t..', '.t..t..t..', '..t..t..t.', '..t..t..t.', '.t..t..t..'];
   var RING_BACK = ['..gggggggggg..', 'gg..........gg'];
@@ -50,10 +52,12 @@
 
   function initGame() {
     dx = W / 2; dy = 0; vx = 0; vy = 0; camY = dy - FOCUS_Y;
-    rings = []; jellies = [];
+    rings = []; jellies = []; bubbles.length = 0;
     var n = Math.floor(SURF / RING_GAP) - 1;
+    var previousX = W / 2;
     for (var i = 1; i <= n; i++) {
-      var rx = game.random(230, 850);
+      var rx = game.random(Math.max(230, previousX - 205), Math.min(850, previousX + 205));
+      previousX = rx;
       rings.push({ x: rx, y: -i * RING_GAP, got: false, missed: false });
       if (i >= 2 && i % 2 === 0) {
         var jx = rx < W / 2 ? game.random(rx + 180, 960) : game.random(120, rx - 180);
@@ -68,7 +72,7 @@
   function kick(side, live) {
     vy = KICK_VY; vx = side * KICK_VX; kickAnim = 0.25; kicks++;
     bubbles.push({ x: dx - side * 20, y: dy + 30, t: 0 });
-    if (live) game.audio.play('se_jump', 0.25);
+    if (live) game.audio.tone(side < 0 ? 346 : 412, 0.10, { wave: 'triangle', slide: 105, volume: 0.17 });
   }
 
   function stepSwim(dt, live) {
@@ -92,6 +96,7 @@
           r.got = true; passed++; score += 100;
           if (live) {
             game.feedback.good(r.x, r.y - camY - 60, { text: 'GOOD', color: C.gold, count: 10 });
+            game.audio.tone(490 + passed * 44, 0.13, { wave: 'sine', slide: 164, volume: 0.20 });
             if (passed === 4) { game.audio.play('se_milestone', 0.5); game.fx.popup(passed + ' / ' + NEEDED, W / 2, H * 0.3, { color: C.gold, size: 64 }); }
           }
         } else {
@@ -159,14 +164,16 @@
     var depthK = Math.max(0, Math.min(1, -camY / SURF));
     game.draw.gradient(0, H, [[0, depthK > 0.8 ? C.light : C.mid], [1, C.deep]]);
     game.draw.rect(0, 0, W, H, C.light, pulse * (0.3 + depthK));
-    // タイル反復の岩壁(縦スクロール)
-    var tile = 64;
-    var off = ((-camY) % tile + tile) % tile;
+    var tile = 105;
+    var offset = ((-camY) % tile + tile) % tile;
     for (var y = -tile; y < H + tile; y += tile) {
-      var row = Math.floor((y - off + camY) / tile);
-      var wl = 40 + ((row * 37) % 3) * 16, wr = 40 + ((row * 53) % 3) * 16;
-      game.draw.rect(0, y + off, wl, tile - 8, C.rock);
-      game.draw.rect(W - wr, y + off, wr, tile - 8, C.rock);
+      var row = Math.floor((y - offset + camY) / tile);
+      var wl = 90 + Math.abs(row * 37 % 4) * 15;
+      var wr = 80 + Math.abs(row * 53 % 4) * 14;
+      game.draw.line(-45, y + offset, wl, y + offset + 68, '#294962', 36);
+      game.draw.line(W + 45, y + offset - 23, W - wr, y + offset + 63, '#294962', 39);
+      game.draw.line(0, y + offset + 11, wl * 0.66, y + offset + 39, '#426175', 7);
+      game.draw.line(W, y + offset + 14, W - wr * 0.66, y + offset + 40, '#426175', 7);
     }
     // 遠景の魚の群れ(演出)
     for (var f = 0; f < 5; f++) {
@@ -198,10 +205,15 @@
     }
   }
   function drawRingsFront(t) {
+    var next = rings.find(function(r) { return !r.got && !r.missed && r.y < dy; });
     for (var i = 0; i < rings.length; i++) {
       var r = rings[i], sy = r.y - camY;
       if (sy < -60 || sy > H + 60) continue;
-      if (!r.got && !r.missed) game.draw.circle(r.x, sy, RING_HW, C.gold, 0.08 + 0.05 * Math.sin(t * 5 + i));
+      if (r === next) {
+        var span = RING_HW - 16;
+        game.draw.line(r.x - span, sy - 26, r.x - span, sy + 29, '#e9eed4', 5);
+        game.draw.line(r.x + span, sy - 26, r.x + span, sy + 29, '#e9eed4', 5);
+      }
       game.draw.sprite(RING_FRONT, { g: r.got ? C.white : (r.missed ? C.rock : C.gold) }, r.x, sy + 18, 13, { anchor: 'center' });
     }
   }

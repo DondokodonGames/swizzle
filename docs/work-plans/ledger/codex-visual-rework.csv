@@ -32,3 +32,5 @@ fish/I-GBA-0050-sonar-call-match.js,needs_review,ソナー盤と魚を描き直�
 fish/J-GC4-0034-stream-net-sweep.js,needs_review,川岸と枝を描き直し・網の捕獲幅と枝の接触範囲を表示・すくった音を追加,Chromiumで群れを横切る網の実演を確認,30Hzブラウザで21匹捕獲し網の破れ0・放置で失敗,unverified
 fish/I-GBA-0002-dock-catch.js,needs_review,桟橋と釣り人と魚を描き直し・魚が入った瞬間だけ枠と音で合図・押下判定,Chromiumで待機から捕獲までの実演を確認,30Hzブラウザで4匹捕獲・放置と早押しで失敗,unverified
 fish/I-GBA-0002v2-orchard-arc-basket.js,needs_review,樹冠と人物とかごとリンゴを描き直し・実際の着地点を表示・中心で受けた音を区別,Chromiumで着地点からかごを動かす実演を確認,30Hzブラウザで10個すべてをかごの中央で受けてクリア・放置で失敗,unverified
+fish/I-GBA-0062-reel-exact-wind.js,needs_review,桟橋と魚とリールを描き直し・巻き直しと待機を別の表示に変更・8回目で失敗するよう判定順を修正,Chromiumで巻き取りと7回で手を止める実演を確認,30Hzブラウザで7回後に待ってクリア・直後の追加タップで失敗,unverified
+fish/J-GC4-0001-reef-ring-ascent.js,needs_review,海中の岩壁と潜水士を描き直し・輪の通過幅を表示・隣の輪への移動距離と通過音を調整,Chromiumで左右に蹴って輪へ向かう実演を確認,30Hzブラウザで輪8つを通って浮上しクリア・放置で失敗,unverified
