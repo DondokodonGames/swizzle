@@ -7,6 +7,7 @@
 // 世界観: 蔦に覆われた遺跡を進む探検見習いが、跳ね回る小さな生き物を連続タップで追い詰め、最後に手を伸ばして捕らえる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 命中回数
 // スタイル: 90s PRE-RENDER
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;
@@ -32,14 +33,33 @@
     game.draw.text(str, x, y, { size: sz, color: color, bold: true, align: align || 'center' });
   }
 
-  var CRITTER_SPRITE = ['#.#.#', '#####', '.###.'];
-  var SCOUT_SPRITE = ['.##.', '####', '.##.', '.#.#'];
+  var CRITTER_SPRITE = [
+    '..ss.....ss..', '.soos...soos.', '.sohos.sohos.', '..sosssssos..',
+    '..sooooooos..', '.shdhooldohs.', '.shwdooodwhs.', '.shooobooohs.',
+    '..sohwwwhos..', '.sosswwwssos.', '.ss..sss..ss.'
+  ];
+  var critterPalette = { s: '#332943', o: '#eea960', h: '#f8cf88', w: '#fff0b6',
+    d: '#543850', l: '#fce6a2', b: '#864d51' };
 
   function bg() {
-    var pulse = 0.03 + 0.03 * Math.sin(game.time.elapsed * 1.2);
-    game.draw.gradient(0, H, [[0, C.bg], [1, C.bg2]]);
-    game.draw.rect(0, 0, W, H, '#8fd66a', pulse * 0.12);
-    game.draw.sprite(SCOUT_SPRITE, { '#': C.gold }, W * 0.86, H * 0.86, 10, { anchor: 'center' });
+    game.draw.gradient(0, H, [[0, '#152d2a'], [0.47, '#2f4b3d'], [1, '#111e26']]);
+    for (var side = -1; side <= 1; side += 2) {
+      var wallX = side < 0 ? 0 : W - 121;
+      for (var row = 0; row < 12; row++) {
+        var y = row * 160 + (side < 0 ? 28 : 81);
+        var depth = 48 + row * 7;
+        game.draw.rect(wallX, y, 121, 143, row % 2 ? '#30443d' : '#3f5548');
+        game.draw.line(wallX, y + 8, wallX + 121, y + 8, '#597458', 7);
+        game.draw.line(wallX + depth, y, wallX + depth - side * 14, y + 77, '#222d30', 7);
+        game.draw.line(wallX + 35, y, wallX + 7, y + 160, '#678450', 5);
+        game.draw.circle(wallX + 22, y + 63, 13, '#647f4e');
+        game.draw.circle(wallX + 17, y + 103, 9, '#799458');
+      }
+    }
+    for (var j = 0; j < 7; j++) {
+      var floorY = H * 0.63 + j * 93;
+      game.draw.line(124, floorY, W - 124, floorY + 28, '#30443f', 6);
+    }
   }
 
   var cx, cy, vx, vy, hopT, hits, misses, timeLeft;
@@ -54,15 +74,21 @@
 
   function initGame() {
     cx = W * 0.5; cy = H * 0.42;
-    newHop();
     hits = 0; misses = 0; timeLeft = TIME_LIMIT;
+    newHop();
     done = false; endWait = 0; finished = false;
     ready = 0.8; hitStop = 0; shake = 0; halfCalled = false;
   }
 
   function drawScene(caught) {
     var bob = Math.sin(game.time.elapsed * 6) * 6;
-    game.draw.sprite(CRITTER_SPRITE, { '#': C.critter }, cx, cy + bob, caught ? 40 : 26, { anchor: 'center' });
+    game.draw.circle(cx, cy, 90, caught ? '#eac27d' : '#16312e', 0.63);
+    game.draw.sprite(CRITTER_SPRITE, critterPalette, cx, cy + bob, caught ? 16 : 12,
+      { anchor: 'center', flipX: vx < 0 });
+    if (caught) {
+      game.draw.line(cx - 75, cy - 78, cx - 40, cy - 103, C.gold, 5);
+      game.draw.line(cx + 75, cy - 78, cx + 40, cy - 103, C.gold, 5);
+    }
   }
 
   function onStrike(x, y) {
@@ -71,7 +97,7 @@
     if (d < 90) {
       hits++;
       game.feedback.good(cx, cy, { text: 'GOOD', color: C.good });
-      game.audio.play('se_good', 0.35);
+      game.audio.tone(365 + hits * 62, 0.11, { wave: 'triangle', slide: 95, volume: 0.22 });
       if (hits === Math.ceil(NEED / 2)) game.fx.popup('HALFWAY!', cx, cy - 90, { color: C.gold, size: 32 });
       if (hits >= NEED) {
         finished = true; ok = true; hitStop = 0.35;
@@ -94,10 +120,13 @@
     }
   }
 
-  game.onTap(function(x, y) {
+  game.onPress(function(x, y) {
+    if (state === S.PLAYING) onStrike(x, y);
+  });
+
+  game.onTap(function() {
     if (state === S.ATTRACT) { game.audio.play('se_coin'); state = S.PLAYING; initGame(); return; }
     if (state === S.RESULT) { state = S.ATTRACT; initGame(); demo.t = 0; return; }
-    if (state === S.PLAYING) onStrike(x, y);
   });
 
   function finish() {
@@ -108,39 +137,41 @@
   }
 
   var demo = { t: 0, gx: W * 0.5, gy: H * 0.42, press: false };
+  function stepTarget(dt) {
+    hopT -= dt;
+    if (hopT <= 0) newHop();
+    cx = Math.max(W * 0.15, Math.min(W * 0.85, cx + vx * dt));
+    cy = Math.max(H * 0.24, Math.min(H * 0.58, cy + vy * dt));
+    if (cx === W * 0.15 || cx === W * 0.85) vx *= -1;
+    if (cy === H * 0.24 || cy === H * 0.58) vy *= -1;
+  }
+
   function stepDemo(dt) {
+    var period = 0.46;
+    var before = Math.floor(demo.t / period);
     demo.t += dt;
-    var per = 1.5;
-    var cyc = demo.t % (per * NEED + 0.6);
-    if (cyc < dt || demo.t <= dt) initGame();
-    var local = cyc % per;
+    if (demo.t >= period * NEED + 0.9) { demo.t = 0; initGame(); return; }
+    if (hits < NEED) stepTarget(dt);
     demo.gx = cx; demo.gy = cy;
-    demo.press = local > per * 0.6 && local < per * 0.6 + dt * 2;
-    if (demo.press && hits < NEED) {
+    if (Math.floor(demo.t / period) > before && hits < NEED) {
       hits++;
-      game.feedback.good(cx, cy, { text: 'GOOD', color: C.good });
-      game.audio.play('se_good', 0.2);
+      game.fx.burst(cx, cy, { color: C.good, count: 7, speed: 220 });
       newHop();
     }
+    demo.press = demo.t >= period && demo.t % period < 0.16;
   }
 
   game.onUpdate(function(dt) {
     if (state === S.ATTRACT) {
       if (cx === undefined) initGame();
       stepDemo(dt);
-      cx += vx * dt; cy += vy * dt;
-      if (cx < W * 0.15 || cx > W * 0.85) vx *= -1;
-      if (cy < H * 0.24 || cy > H * 0.58) vy *= -1;
+
       bg();
-      drawScene(false);
+      drawScene(hits === NEED);
       game.draw.hand(demo.gx, demo.gy, { press: demo.press, scale: 15 });
       txt(GAME_TITLE, W / 2, H * 0.09, 40, C.ink);
       txt('BEST ' + (game.best > 0 ? game.best : '-'), W / 2, H * 0.13, 22, C.gold);
-      if (Math.floor(game.time.elapsed * 1.8) % 2 === 0) {
-        txt('► 100円 投入 ◄', W / 2, H * 0.94, 40, C.gold);
-      } else {
-        txt('INSERT COIN', W / 2, H * 0.94, 28, C.ink);
-      }
+      txt('TAP TO START', W / 2, H * 0.92, 36, C.ink);
       return;
     }
 
@@ -149,7 +180,7 @@
       drawScene(ok);
       txt(ok ? 'CLEAR' : 'GAME OVER', W / 2, H * 0.09, 46, ok ? C.good : C.bad);
       txt(hits + ' / ' + NEED, W / 2, H * 0.14, 30, C.gold);
-      if (!ok) txt('あと' + (NEED - hits) + '匹!', W / 2, H * 0.18, 24, C.ink);
+      if (!ok) txt('あと' + (NEED - hits) + ' HIT', W / 2, H * 0.18, 24, C.ink);
       if (Math.floor(game.time.elapsed * 2) % 2 === 0) txt('TAP TO CONTINUE', W / 2, H * 0.94, 26, C.ink);
       return;
     }
@@ -168,9 +199,7 @@
       if (ready <= 0) game.audio.play('se_tap');
     } else if (!finished) {
       timeLeft -= dt;
-      cx += vx * dt; cy += vy * dt;
-      if (cx < W * 0.15 || cx > W * 0.85) vx *= -1;
-      if (cy < H * 0.24 || cy > H * 0.58) vy *= -1;
+      stepTarget(dt);
       if (timeLeft <= 0) {
         timeLeft = 0; finished = true; ok = false; hitStop = 0.3; shake = 0.2;
         game.feedback.bad(cx, cy, { text: 'MISS' });
@@ -181,7 +210,7 @@
     if (shake > 0) shake -= dt;
 
     bg();
-    drawScene(false);
+    drawScene(finished && ok);
 
     txt(hits + ' / ' + NEED, W / 2, H * 0.06, 30, C.ink);
     var tbW = W - 120;

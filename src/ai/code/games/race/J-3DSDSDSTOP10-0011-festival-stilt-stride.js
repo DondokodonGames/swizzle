@@ -7,6 +7,7 @@
 // 世界観: 夏祭りの大通りで、竹馬に乗った見習い大道芸人が左右の足を交互に踏み出し、横風に揺れる提灯の下を抜けて通りの奥の鳥居型のゴール門まで歩き切る
 // 残るもの: 正誤(CLEAR/GAME OVER) + 歩いた距離・最大連続歩数・転倒数
 // スタイル: 8bit PC MONITOR
+// @art-direction: light
 
 (function (game) {
   var W = game.canvas.width;

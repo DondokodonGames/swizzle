@@ -7,6 +7,7 @@
 // 世界観: 射的場。3つの台のどれかに、巨大な的が一瞬だけせり上がる。出た瞬間だけ撃てる。すぐ引っ込む
 // 残るもの: 命中数(SCORE) + 試行回数
 // スタイル: 90s BIG SPRITE
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;   // 1080

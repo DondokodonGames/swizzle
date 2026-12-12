@@ -7,6 +7,7 @@
 // 世界観: 発光床のダンスステージ。左右のパネルが交互に光り、踏み手はビートに合わせて足を踏み鳴らしステップを刻む
 // 残るもの: 正誤(CLEAR/GAME OVER) + 踏み切った歩数
 // スタイル: NEO-RETRO
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

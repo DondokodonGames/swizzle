@@ -7,6 +7,7 @@
 // 世界観: 休み時間の校庭の長縄で、順番待ちの子が、回し手の掲げた札の回数だけ縄の拍に合わせて跳び、ぴったり次の拍で縄から抜けて列に戻る
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・ぴったり抜けた順番の数・PERFECT/GOOD/MISS数・最大コンボ
 // スタイル: 2010s FLAT MOBILE
+// @art-direction: fabric
 
 (function(game) {
   var STYLE = { bg: ['#dff3fb', '#d3eef8'], main: ['#ff7a59', '#2ec4b6', '#ffd166'], accent: ['#3d405b', '#ffffff'] };

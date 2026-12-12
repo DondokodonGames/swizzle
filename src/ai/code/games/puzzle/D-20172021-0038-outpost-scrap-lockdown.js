@@ -7,6 +7,7 @@
 // 世界観: ストーム接近前の最終拠点に残った回収班の一人が、壊れた防壁の穴の形に合う残骸パーツを選び抜き、制限時間内に塞ぎ切る
 // 残るもの: 正誤(CLEAR/GAME OVER) + 塞いだ穴の数
 // スタイル: VOXEL BLOCK
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

@@ -7,6 +7,7 @@
 // 世界観: 夜市の屋台芸。光る紙提灯ボールを相手台から打ち返され続け、届く瞬間だけパドルを振ってラリーを続ける露天芸人
 // 残るもの: 正誤(CLEAR/GAME OVER) + 連続リターン数
 // スタイル: 90s 16bit
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

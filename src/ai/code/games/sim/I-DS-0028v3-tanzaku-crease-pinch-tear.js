@@ -7,6 +7,7 @@
 // 世界観: 七夕前の公民館の子ども会で、手伝いの子が色紙の折り筋の両脇をつまんで引き分け、向かいで筆を構えて待つ年下の子へ短冊を次々と渡して笹に吊るしていく
 // 残るもの: 正誤(CLEAR/GAME OVER) + 裂けた色紙の枚数・まっすぐ裂けた数・スコア
 // スタイル: 2010s FLAT MOBILE
+// @art-direction: fabric
 
 (function(game) {
   var W = game.canvas.width;

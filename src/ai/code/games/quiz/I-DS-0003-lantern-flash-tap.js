@@ -7,6 +7,7 @@
 // 世界観: 夜店の片隅、覆面の店主が吊るす提灯の出店。提灯がパッと灯る一瞬だけが当たりで、客はその瞬間だけを狙って叩く
 // 残るもの: 正誤(CLEAR/GAME OVER) + 灯した回数
 // スタイル: 1BIT INK
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

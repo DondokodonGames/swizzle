@@ -7,6 +7,7 @@
 // 世界観: 祭りの前夜の砂糖菓子工房で、回る飾り台を囲む三人の菓子職人の一人が、ワルツに乗って自分の前に回ってきた皿へ一拍目ごとに角砂糖を落とし、皿ごとの角砂糖の塔を目印の高さまで積み上げる
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・積んだ角砂糖の数・完成した塔の数・PERFECT/GOOD/MISS数・見送れた花の皿の数・最大連続
 // スタイル: VOXEL BLOCK
+// @art-direction: stone
 var STYLE = { bg: ['#fde9d2', '#e9b98f'], main: ['#ff9fb8', '#9fe3c8', '#ffe28a'], accent: ['#ff5a5a', '#5a3a2a'] };
 
 (function (game) {

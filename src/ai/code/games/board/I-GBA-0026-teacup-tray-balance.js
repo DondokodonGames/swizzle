@@ -7,6 +7,7 @@
 // 世界観: 茶房の給仕見習いが、揺れる卓の上で今にも滑り落ちそうな茶器の盆を、傾いた側を支え続けて守り抜く
 // 残るもの: 正誤(CLEAR/GAME OVER) + 耐えた秒数
 // スタイル: 1BIT INK
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;

@@ -7,6 +7,7 @@
 // 世界観: 夜の配送センターの光る3車線コース。小さな配達ロボが休みなく前進し、迫るコンテナをレーン移動でかわしてゴールを目指す
 // 残るもの: 正誤(CLEAR/GAME OVER) + 避けた個数
 // スタイル: 2000s ARCADE POP
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

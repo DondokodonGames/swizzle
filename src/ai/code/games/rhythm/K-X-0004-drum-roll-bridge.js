@@ -7,6 +7,7 @@
 // 世界観: 谷にかかる吊り橋の太鼓仕掛け。連打が途切れると橋板が沈み、打ち手は連続する音符の間、絶え間なく太鼓を叩いて橋を張り渡す
 // 残るもの: 正誤(CLEAR/GAME OVER) + 渡り切った区間数
 // スタイル: 2000s ARCADE POP
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;

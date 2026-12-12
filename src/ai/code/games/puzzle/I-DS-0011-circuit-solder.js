@@ -7,6 +7,7 @@
 // 世界観: 深夜の基板修理工房。小さな修理ドローンが過熱寸前の基板の断線を直す。発端と受けを同色で繋ぐたび冷えていくが、繋ぎ違えると過熱する
 // 残るもの: 正誤(CLEAR/GAME OVER) + 繋いだ本数のスコア
 // スタイル: 8bit PC MONITOR
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;   // 1080

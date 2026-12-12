@@ -7,6 +7,7 @@
 // 世界観: 深夜のリング。相手は肩を落としてからガードを下げる。肩だけ落として下げない「見せ」もある
 // 残るもの: 勝敗(CLEAR / GAME OVER)+ 当てた回数・食らった回数・空振り。ガードが上がっている時に打つと弾かれて返しを食らう
 // スタイル: 80s NEON
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;   // 1080
@@ -50,7 +51,11 @@
   function scanlines() { for (var sy = 0; sy < H; sy += 8) game.draw.rect(0, sy, W, 2, '#000000', 0.12); }
 
   function ringBg() {
-    game.draw.gradient(0, H, [[0, C.bg1], [0.5, C.bg2], [0.8, C.bg3], [1, C.bg1]]);
+    if (game.draw.hasImage && game.draw.hasImage('scene')) {
+      game.draw.image('scene', 0, 0, W, H);
+    } else {
+      game.draw.gradient(0, H, [[0, C.bg1], [0.5, C.bg2], [0.8, C.bg3], [1, C.bg1]]);
+    }
     // ロープ(3段の発光線)
     for (var i = 0; i < 3; i++) neonLine(0, H * 0.66 + i * 70, W, H * 0.66 + i * 70, i === 1 ? C.pink : C.cyan, 6);
     // 床のグリッド(奥に収束)
@@ -126,6 +131,18 @@
     }
   }
 
+  var OPPONENT_MASK = [
+    '.....BBBBBB.....', '...BBBHHHHBBB...', '..BBHHHHHHHHBB..',
+    '.BBHHBBBBBBHHBB.', '.BHHBFFFFFFBHHB.', 'BBHBFFSFFSFFBHBB',
+    'BHHBFSFFFFSFBHHB', 'BHHBFFFFFFFFBHHB', 'BBHHBFFFFFFBHHBB',
+    '.BBHBBFFFFBBHBB.', '..BBBBMMMMBBBB..', '...BBMMMMMMBB...',
+    '....BBBBBBBB....'
+  ];
+  var OPPONENT_GLOVE = [
+    '..BBBBB..', '.BHHHHHB.', 'BHMMMMMMB', 'BHMMMMMMB', 'BMMMMMMMB',
+    '.BMMMMMB.', '..BBBBB..', '..BHHHB..', '..BBBBB..'
+  ];
+
   function drawOpponent() {
     var dipY = op.phase === 'dip' ? 40 : 0;
     var open = op.phase === 'open';
@@ -137,14 +154,20 @@
     neonLine(x - 170, y + 60, x + 170, y + 60, C.cyan, 8);   // 肩
     // 頭
     glow(x, y - 110, 110, open ? C.yellow : C.cyan);
-    game.draw.circle(x, y - 110, 92, C.bg1, 1);
-    game.draw.circle(x - 34, y - 130, 12, open ? C.yellow : C.cyan);
-    game.draw.circle(x + 34, y - 130, 12, open ? C.yellow : C.cyan);
+    var visor = open ? C.yellow : C.cyan;
+    game.draw.sprite(OPPONENT_MASK, { B: '#0c1025', H: '#3a4e78', F: '#15213e', S: visor, M: '#566c9c' },
+      x, y - 110, 12, { anchor: 'center' });
+    game.draw.line(x - 70, y + 83, x, y + 122, C.cyan, 5);
+    game.draw.line(x, y + 122, x + 70, y + 83, C.cyan, 5);
     // ガード(2本の拳)。open のときは下がって顔が空く
     var gy = open ? y + 110 : y - 120;
     var blink = Math.floor(game.time.elapsed * 10) % 2 === 0;
-    glow(x - 120, gy, 58, open ? C.pink : (op.phase === 'dip' && blink ? C.pink : C.cyan));
-    glow(x + 120, gy, 58, open ? C.pink : (op.phase === 'dip' && blink ? C.pink : C.cyan));
+    var gloveColor = open || (op.phase === 'dip' && blink) ? C.pink : C.cyan;
+    var glovePal = { B: '#11142d', H: '#b9e6ff', M: gloveColor };
+    glow(x - 120, gy, 52, gloveColor);
+    glow(x + 120, gy, 52, gloveColor);
+    game.draw.sprite(OPPONENT_GLOVE, glovePal, x - 120, gy, 12, { anchor: 'center' });
+    game.draw.sprite(OPPONENT_GLOVE, glovePal, x + 120, gy, 12, { anchor: 'center', flipX: true });
     // 返しの拳が飛んでくる
     if (op.punch > 0) glow(W / 2, H * 0.70 + (0.3 - op.punch) * 900, 90, C.bad);
     // 予兆: 肩が落ちている間、肩の線が点滅

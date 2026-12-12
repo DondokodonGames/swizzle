@@ -7,6 +7,7 @@
 // 世界観: 霞んだ夕方の空を飛ぶ曲技飛行チームで、隊列の端を受け持つ新人の操縦士が、隊長の号令の拍ごとに組み替わる隊形の持ち場へ遅れずに機体を寄せていく
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・PERFECT/GOOD/MISS数・最大連続・持ち場に入った最小の遅れ(秒)
 // スタイル: HD POST 3D
+// @art-direction: light
 var STYLE = { bg: ['#7a7060', '#3c362e'], main: ['#c8b89a', '#8a7a64', '#e6dcc6'], accent: ['#e09a48', '#b8503a'] };
 
 (function(game) {

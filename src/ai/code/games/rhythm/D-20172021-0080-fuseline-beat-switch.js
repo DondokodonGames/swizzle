@@ -7,6 +7,7 @@
 // 世界観: 配電盤点検ロボットが、拍に合わせてタップして電流ラインの通る軌道を上下に切り替え、迫る断線ヒューズを避けながら奥の端子まで送電する
 // 残るもの: 正誤(CLEAR/GAME OVER) + 避け切った拍数
 // スタイル: NEO-RETRO
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;

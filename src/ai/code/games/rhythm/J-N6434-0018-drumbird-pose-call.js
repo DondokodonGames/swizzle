@@ -7,6 +7,7 @@
 // 世界観: 砂漠の夜祭りで、サボテン踊りの見習いが太鼓鳥の掛け声の拍を聞き分け、決めの拍ぴったりに見得を切って一座の本舞台入りを勝ち取る
 // 残るもの: 正誤(CLEAR/GAME OVER) + 決めの成功数とPERFECT数・最大コンボ
 // スタイル: 2000s ARCADE POP
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

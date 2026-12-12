@@ -7,6 +7,7 @@
 // 世界観: 山あいの鍛冶場。師匠が鉄を熱し火花が散った刹那だけ弟子がハンマーを振り下ろす一発勝負の鍛錬
 // 残るもの: 正誤(CLEAR/GAME OVER) + 決めた回数
 // スタイル: 1BIT INK
+// @art-direction: foliage
 
 (function(game) {
   var W = game.canvas.width;

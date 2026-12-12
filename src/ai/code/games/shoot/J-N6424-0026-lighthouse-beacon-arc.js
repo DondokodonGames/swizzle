@@ -7,6 +7,7 @@
 // 世界観: 灯台守りの見習いが沖を漂う標識ブイへ向け、放物線を読んで光の信号弾を撃ち込み、位置を知らせる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 命中させた回数
 // スタイル: 70s VECTOR
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

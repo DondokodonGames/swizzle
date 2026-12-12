@@ -7,6 +7,7 @@
 // 世界観: 異形の獣を操る調教師が、獣の姿を戦闘フォーメーションの型にぴったり合わせて敵陣へ次々と叩き込む
 // 残るもの: 正誤(CLEAR/GAME OVER) + 命中した型合わせ数
 // スタイル: TOON SHADE
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

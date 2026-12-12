@@ -7,6 +7,7 @@
 // 世界観: 広場の即興掛け合い。呼びかけ役が節を投げ、返し役(プレイヤー)は同じ拍で節を打ち返し続ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + PERFECTで返した節の数
 // スタイル: 2000s ARCADE POP
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

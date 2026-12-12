@@ -7,6 +7,7 @@
 // 世界観: 紅葉の沢登りで、沢登りの達人が滝の脇の岩壁を登りながら、滝口から崩れ落ちてくる小石の真下をぎりぎりでかすめて滝の上を目指す
 // 残るもの: 正誤(CLEAR/GAME OVER) + かすめた回数・PERFECT数・スコア
 // スタイル: 2010s FLAT MOBILE
+// @art-direction: stone
 
 (function (game) {
   var W = game.canvas.width;

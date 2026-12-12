@@ -7,6 +7,7 @@
 // 世界観: 荒野の廃品置き場に据えられた一基の見張り砲台。夜な夜な迷い込むスクラップドローンを、命中前の一瞬を狙って撃破する
 // 残るもの: 正誤(CLEAR/GAME OVER) + 撃破数
 // スタイル: 90s 16bit
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

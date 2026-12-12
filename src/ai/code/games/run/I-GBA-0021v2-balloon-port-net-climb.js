@@ -7,6 +7,7 @@
 // 世界観: 雲の上の気球港で、見習い整備士が係留ネットの反動を読み、一番沈んだ瞬間に踏み切って最上段の気球のゴンドラまで跳ね登っていく
 // 残るもの: 正誤(CLEAR/GAME OVER) + 到達段数・PERFECT踏み切り数・残り時間
 // スタイル: 2000s BILLBOARD 3D
+// @art-direction: stone
 var STYLE = { bg: ['#6ea8ff', '#b9dcff', '#fff4e0'], main: ['#e2553e', '#3a4c8a'], accent: ['#ffd23c', '#ffffff'] };
 
 (function (game) {

@@ -7,6 +7,7 @@
 // 世界観: 夜勤の資材誘導員が、頭上を行き来するクレーンの吊り荷から落ちてくる木箱を台車で受け止め、火花を噴く廃棄樽は避けてノルマを達成する
 // 残るもの: 正誤(CLEAR/GAME OVER) + 受け止めた資材数
 // スタイル: 80s ISO
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;

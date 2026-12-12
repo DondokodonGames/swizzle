@@ -7,6 +7,7 @@
 // 世界観: 夜更けの軒先に灯る誘蛾灯へ次々と群がる虫を、番人が指先ひとつで捕まえては退治していく
 // 残るもの: 正誤(CLEAR/GAME OVER) + 退治した数
 // スタイル: MODERN AD-GAME
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

@@ -1,12 +1,13 @@
 // GH-PS-0035-reel-stop.js
 // リールストップ — 回る3つのリールを、狙った絵で順に止める
 // 操作: 左から順に、狙った絵が窓に来た瞬間にタップして止める
-// 終わり: 3つとも狙った絵で止まれば成功。1つでも外せば失敗。何個当たったかが残る
+// 終わり: 3つとも狙った絵で止まれば成功。1つでも外せば失敗。何個当たったかが残る。開始から26秒で時間切れ
 // @mechanic: timing_window
 // @theme: lucky_panel
 // 世界観: 3つの窓が縦に回り続ける。狙う絵は上に常に示される。順番に、絵が来た瞬間だけ止められる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 当たった数
 // スタイル: TOON SHADE
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;   // 1080
@@ -89,7 +90,11 @@
     if (stopped[i] !== null) game.draw.circle(x, REEL_Y, 76, stopped[i] === TARGET ? C.good : C.bad, 0.3);
   }
 
+  var ROUND_DEADLINE = 26;
+  var roundTimeLeft;
+
   function initGame() {
+    roundTimeLeft = ROUND_DEADLINE;
     reelPos = [0, 0, 0]; reelSpeed = [5.5, 6.2, 6.9];
     stopped = [null, null, null]; curReel = 0; correctN = 0;
     done = false; endWait = 0; finished = false;
@@ -179,6 +184,10 @@
     }
 
     // ── PLAYING ──
+    if (!done) {
+      roundTimeLeft = Math.max(0, roundTimeLeft - dt);
+      if (roundTimeLeft === 0) { ok = false; finish(); }
+    }
     if (done) {
       endWait -= dt;
       if (endWait <= 0) {
@@ -200,6 +209,8 @@
     for (var i3 = 0; i3 < REELS; i3++) drawReel(i3);
 
     txt(curReel + ' / ' + REELS, W / 2, H * 0.16, 36, C.white);
+    game.draw.rect(52, 16, W - 104, 9, '#182032', 0.6);
+    game.draw.rect(52, 16, (W - 104) * roundTimeLeft / ROUND_DEADLINE, 9, roundTimeLeft <= 5 ? '#f57377' : '#cde9e8');
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.86, 74, C.gold);
   });
 

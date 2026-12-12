@@ -7,6 +7,7 @@
 // 世界観: 浮遊遺跡の中央に安置された結晶核。左右一対の古代の盾を両手で同時に操り、降り注ぐ隕石を弾き続ける守護者
 // 残るもの: 正誤(CLEAR/GAME OVER) + 弾き返した隕石数
 // スタイル: 90s 16bit
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

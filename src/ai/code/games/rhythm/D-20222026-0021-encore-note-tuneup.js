@@ -7,6 +7,7 @@
 // 世界観: 舞台裏の新人パフォーマーが、一つの練習メニューを選んで本番に臨み、流れるノーツに合わせて演じきる
 // 残るもの: 正誤(CLEAR/GAME OVER) + ヒットしたノーツ数
 // スタイル: 2000s HANDHELD PASTEL
+// @art-direction: fabric
 
 (function(game) {
   var W = game.canvas.width;

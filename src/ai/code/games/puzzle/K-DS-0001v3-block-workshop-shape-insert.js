@@ -7,6 +7,7 @@
 // 世界観: 積み木工房の検品台で、職人が拍ごとに流れてくる型抜きの箱の穴に、合う形の木片を裏拍で差し込んでいく
 // 残るもの: 正誤(CLEAR/GAME OVER) + 判定スコア(PERFECT/GOOD/MISS数・差し込んだ数・最大コンボ)
 // スタイル: MODERN AD-GAME
+// @art-direction: metal
 
 (function(game) {
   var STYLE = { bg: ['#30c8ff', '#b8f0ff', '#ffe27a'], main: ['#ff3b5c', '#2f6bff', '#ffc400'], accent: ['#22c55e', '#1a1030'] };

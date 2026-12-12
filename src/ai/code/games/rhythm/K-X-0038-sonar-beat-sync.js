@@ -7,6 +7,7 @@
 // 世界観: 光の届かない深海を行く潜水士。ガイドが打つソナーの拍だけを頼りに、姿は見えぬまま歩調を合わせて進む
 // 残るもの: 正誤(CLEAR/GAME OVER) + ズレずに合わせられた拍数
 // スタイル: SKEUOMORPH
+// @art-direction: water
 
 (function(game) {
   var W = game.canvas.width;

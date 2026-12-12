@@ -7,6 +7,7 @@
 // 世界観: 嵐で柵が壊れた夕暮れの牧場。杭に鎖でつながれた老いた牧羊犬が、鎖の輪の内側へ迷い込んだ子ヤギを見計らって飛びかかり、日が落ちる前に囲いへ戻す
 // 残るもの: 正誤(CLEAR/GAME OVER) + 捕まえた頭数・空振り数
 // スタイル: 90s PRE-RENDER
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;

@@ -7,6 +7,7 @@
 // 世界観: 縁日の的当て屋台に並ぶ腕自慢が、積み重なった張り子人形を一段ずつ叩いて弾き出し、一番上の人形を落とさず保ち続ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 弾き出せた段数
 // スタイル: NEO-RETRO
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

@@ -7,6 +7,7 @@
 // 世界観: 忘れられた遺跡の通路。壁に貼りついた古い貼り紙を、端をつまんで大きく引いて一気に剥がしていく調査員
 // 残るもの: 正誤(CLEAR/GAME OVER) + 剥がせた枚数
 // スタイル: PIXEL HD
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

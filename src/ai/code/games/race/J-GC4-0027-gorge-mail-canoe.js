@@ -7,6 +7,7 @@
 // 世界観: 山あいの渓谷で郵便カヌーの漕ぎ手が、先回りの見張りが流した合図ブイの矢印を読み、左右のオールを漕ぎ分けて早瀬の岩と渦を抜け、河口の村へ手紙を届ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + くぐった関門数・PERFECT数・スコア
 // スタイル: 90s 16bit
+// @art-direction: water
 
 (function (game) {
   var W = game.canvas.width;

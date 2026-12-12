@@ -7,6 +7,7 @@
 // 世界観: 職人が彫った木製トレイ。彫られた一本溝の中を鉄球が転がり、入口の穴からゴールの穴まで導く
 // 残るもの: 正誤(CLEAR/GAME OVER) + 到達した進行度%
 // スタイル: SKEUOMORPH
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

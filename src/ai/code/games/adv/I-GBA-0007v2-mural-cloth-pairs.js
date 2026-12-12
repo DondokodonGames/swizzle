@@ -7,6 +7,7 @@
 // 世界観: 遺跡調査の資料室で、修復員が布をかけた壁画タイルを1枚ずつめくり、対になる絵柄を突き合わせて壁画の並びを復元していく
 // 残るもの: 正誤(CLEAR/GAME OVER) + 揃えた対の数・最大連続一致・スコア
 // スタイル: 90s PRE-RENDER
+// @art-direction: stone
 
 (function (game) {
   var W = game.canvas.width;

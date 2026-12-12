@@ -7,6 +7,7 @@
 // 世界観: 谷底に敷かれた折り紙細工のような帯状コース。転がる小球が角ごとにタップの合図で正しく折れ、奥の宮まで進む
 // 残るもの: 正誤(CLEAR/GAME OVER) + 曲がりきった角数
 // スタイル: MODE7 PSEUDO
+// @art-direction: fabric
 
 (function(game) {
   var W = game.canvas.width;

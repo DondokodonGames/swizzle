@@ -7,6 +7,7 @@
 // 世界観: 夜の岬に立つ灯台守見習いが、師匠の打つ点灯パターンを目で覚え、同じ拍で自分のビーコンを鳴らして返す指導会に挑む
 // 残るもの: 正誤(CLEAR/GAME OVER) + 到達した順列の長さ
 // スタイル: 2000s ARCADE POP
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

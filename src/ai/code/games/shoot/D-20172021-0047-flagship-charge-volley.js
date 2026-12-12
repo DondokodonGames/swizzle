@@ -7,6 +7,7 @@
 // 世界観: 自動で進撃する艦隊の旗艦に乗る砲撃管制官が、迫る敵艦の急所帯を見極めながら主砲のゲージを溜め、渾身の一撃を撃ち込む
 // 残るもの: 正誤(CLEAR/GAME OVER) + 命中数
 // スタイル: VOXEL BLOCK
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;

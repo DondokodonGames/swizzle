@@ -7,6 +7,7 @@
 // 世界観: パン工房の窯前で、見習いのパン職人が棚から転がり落ちてくる焼きたての丸パンを盆で受け、崩さないように一段ずつ積み上げて店先へ運ぶ準備をする
 // 残るもの: 正誤(CLEAR/GAME OVER) + 積んだ個数と芯に乗せた数
 // スタイル: 90s PRE-RENDER
+// @art-direction: wood
 
 (function (game) {
   var W = game.canvas.width, H = game.canvas.height;

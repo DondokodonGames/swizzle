@@ -7,6 +7,7 @@
 // 世界観: 山あいのダム工事現場で、クレーン操縦台に座った見習いが堤の上の教官の両腕の合図を拍ごとに見て、左右のレバーを同じ手で返し、バケットを運んで堤のブロックを積んでいく
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・PERFECT/GOOD/MISS数・返した合図の数・積んだブロック数・最大コンボ
 // スタイル: VOXEL BLOCK
+// @art-direction: metal
 var STYLE = { bg: ['#8cc8ff', '#e6f2ff'], main: ['#d8d8d0', '#ffd84a', '#ff9a3c'], accent: ['#5ce0ff', '#ff5050'] };
 
 (function(game) {

@@ -7,6 +7,7 @@
 // 世界観: 配送トンネルを走るカプセルが、迫り来る色壁の色に合わせてタップで自分の色を切り替え続け、奥の搬出口まで駆け抜ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 抜けた壁数
 // スタイル: MODERN AD-GAME
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

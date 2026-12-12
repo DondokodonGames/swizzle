@@ -7,6 +7,7 @@
 // 世界観: 開店前の小さな美容室の見習いスタイリストが、注文の髪型シルエットに合わせて4本の毛束を伸ばしたり切りそろえたりし、狙いの長さの帯にぴったり合わせ込む
 // 残るもの: 正誤(CLEAR/GAME OVER) + 合わせ終えた毛束数
 // スタイル: 2000s HANDHELD PASTEL
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;

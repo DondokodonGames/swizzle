@@ -7,6 +7,7 @@
 // 世界観: ブロック積みの地下遺跡。固く閉じた扉を、両手で左右の端をつかみ同時に引いてこじ開ける探検者
 // 残るもの: 正誤(CLEAR/GAME OVER) + 開いた扉の到達%
 // スタイル: VOXEL BLOCK
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;

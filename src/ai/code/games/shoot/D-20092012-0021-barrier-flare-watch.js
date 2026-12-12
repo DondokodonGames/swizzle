@@ -7,6 +7,7 @@
 // 世界観: 濃霧の外壁前哨。見張り番が迫り這う影の群れをフレア砲で狙撃し、壁の内側を守り抜く
 // 残るもの: 正誤(CLEAR/GAME OVER) + 撃破数
 // スタイル: 90s BIG SPRITE
+// @art-direction: metal
 (function(game) {
   var W = game.canvas.width;
   var H = game.canvas.height;

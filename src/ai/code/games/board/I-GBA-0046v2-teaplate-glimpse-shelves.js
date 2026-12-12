@@ -7,6 +7,7 @@
 // 世界観: 茶道具店の奥座敷で、見習い店員が灯りに一瞬照らされた上下二段の小皿の絵柄を覚え、伏せたまま上の段と下の段から同柄の2枚を選んで組にする
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア(揃えた組数・一発で当てた数・残り時間)
 // スタイル: 2010s FLAT MOBILE
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;

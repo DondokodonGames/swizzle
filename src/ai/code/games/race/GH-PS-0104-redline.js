@@ -7,6 +7,7 @@
 // 世界観: 深夜の直線。回転計の針だけを見る。緑帯を過ぎれば針が赤に張り付いて伸びない
 // 残るもの: タイム(秒)と5回の判定。SCORE は速いほど高い(15.00s からの差)
 // スタイル: 2000s BILLBOARD 3D
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;   // 1080

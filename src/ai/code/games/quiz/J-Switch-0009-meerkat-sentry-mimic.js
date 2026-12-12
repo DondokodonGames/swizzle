@@ -7,6 +7,7 @@
 // 世界観: 朝焼けのサバンナの見張り塚で、ミーアキャット見張り隊の見習いが、隊長の掛け声と一緒に掲げられる身振りの絵と同じ構えを即座に取る朝の訓練。まちがえた仲間から巣穴へ引っ込み、最後まで立っていれば一人前
 // 残るもの: 正誤(CLEAR/GAME OVER) + 正しく真似た回数・即答(PERFECT)数・最速の反応秒
 // スタイル: 90s BIG SPRITE
+// @art-direction: fabric
 
 (function(game) {
   var W = game.canvas.width;

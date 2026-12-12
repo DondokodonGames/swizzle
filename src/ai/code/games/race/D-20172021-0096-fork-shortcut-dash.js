@@ -7,6 +7,7 @@
 // 世界観: 路地裏配達レースの俊足配達員が、次々現れる分岐で通行止めの無い車線を見極め、ライバル配達員を追い抜いてゴールを目指す
 // 残るもの: 正誤(CLEAR/GAME OVER) + 正しく選べた分岐数
 // スタイル: 2000s ARCADE POP
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

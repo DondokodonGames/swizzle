@@ -7,6 +7,7 @@
 // 世界観: 温泉宿の遊戯室で、湯上がりの客が宿の番頭と手番を交代しながら1球ずつ卓球の球を打ち合い、だんだん速く鋭くなる番頭の返球を8本しのぐ
 // 残るもの: 正誤(CLEAR/GAME OVER) + 打ち返した本数と PERFECT 数
 // スタイル: 90s PRE-RENDER
+// @art-direction: wood
 
 (function(game) {
   var STYLE = { bg: ['#1a1412', '#2e2420', '#4a3a30'], main: ['#2e6a58', '#d8d0c0'], accent: ['#ffb040', '#e04838'] };

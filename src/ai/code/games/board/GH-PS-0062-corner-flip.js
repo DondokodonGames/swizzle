@@ -1,12 +1,13 @@
 // GH-PS-0062-corner-flip.js
 // コーナーフリップ — オセロ。挟んでひっくり返す。角を取れる手を探す
 // 操作: 盤面を見て、角を取れる1手をタップ
-// 終わり: 正しい急所に置ければ成功
+// 終わり: 正しい急所に置ければ成功。開始から25秒で時間切れ
 // @mechanic: judge
 // @theme: tactic_disc
 // 世界観: オセロの一局面。角を取れる手は1つだけ。見つけて置く
 // 残るもの: 正誤(CLEAR/GAME OVER)
 // スタイル: 2000s HANDHELD PASTEL
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;   // 1080
@@ -82,7 +83,11 @@
     return { grid: g, kr: corner[0], kc: corner[1] };
   }
 
+  var TIME_LIMIT = 25;
+  var timeLeft;
+
   function initGame() {
+    timeLeft = TIME_LIMIT;
     var p = makePuzzle();
     grid = p.grid; keyR = p.kr; keyC = p.kc;
     done = false; endWait = 0; finished = false;
@@ -158,11 +163,15 @@
       return;
     }
 
+    if (!done) {
+      timeLeft = Math.max(0, timeLeft - dt);
+      if (timeLeft === 0) { ok = false; finished = true; finish(); }
+    }
     if (done) {
       endWait -= dt;
       if (endWait <= 0) {
         state = S.RESULT;
-        if (ok) game.end.success({}); else game.end.failure({});
+        if (ok) game.end.success(1); else game.end.failure({});
       }
     } else if (hitStop > 0) {
       hitStop -= dt;
@@ -176,6 +185,8 @@
     drawStones();
 
     txt(1 + ' / ' + 1, W / 2, H * 0.14, 32, C.ink);
+    game.draw.rect(60, 24, W - 120, 10, '#203044', 0.5);
+    game.draw.rect(60, 24, (W - 120) * timeLeft / TIME_LIMIT, 10, timeLeft <= 5 ? '#ff7575' : '#dbdf9f');
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.20, 58, C.gold);
   });
 

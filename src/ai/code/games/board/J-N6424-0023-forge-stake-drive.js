@@ -7,6 +7,7 @@
 // 世界観: 祭りの鍛冶見習いが力自慢の一輪出店で、左右の柄を交互に振り下ろして杭を目標の深さまで打ち込む
 // 残るもの: 正誤(CLEAR/GAME OVER) + 打ち込んだ深さ
 // スタイル: 80s NEON
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;

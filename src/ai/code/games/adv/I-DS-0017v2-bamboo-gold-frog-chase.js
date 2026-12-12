@@ -7,6 +7,7 @@
 // 世界観: 雨上がりの竹林で、たけのこ掘りの少女が水たまりを跳ね回るすばしこい金色の蛙だけを追いかけ、イボ蛙をよけながら籠に入れていく
 // 残るもの: 正誤(CLEAR/GAME OVER) + 籠に入れた金蛙の数・おさえた回数・最大コンボ
 // スタイル: NEO-RETRO
+// @art-direction: foliage
 var STYLE = { bg: ['#0e2219', '#1c4430'], main: ['#3d7a4c', '#b6d79a', '#f3efd6'], accent: ['#ffc83a', '#e8503a'] };
 
 (function (game) {
@@ -433,21 +434,25 @@ var STYLE = { bg: ['#0e2219', '#1c4430'], main: ['#3d7a4c', '#b6d79a', '#f3efd6'
   // ── 描画 ─────────────────────────────────────────────────────
   function drawGrove() {
     var t = game.time.elapsed;
-    game.draw.gradient(0, H, [[0, C.dark], [0.22, C.mid], [0.75, '#16382a'], [1, C.dark]]);
-    for (var i = 0; i < 9; i++) {
-      var bx = 60 + i * 120 + Math.sin(t * 0.6 + i) * 3;
-      game.draw.rect(bx, 0, 24, H * 0.74, C.mid, 0.9);
-      for (var n = 1; n < 9; n++) game.draw.rect(bx - 2, n * 150 + (i % 3) * 30, 28, 8, C.leaf, 0.5);
+    if (game.draw.hasImage && game.draw.hasImage('scene')) {
+      game.draw.image('scene', 0, 0, W, H);
+    } else {
+      game.draw.gradient(0, H, [[0, C.dark], [0.22, C.mid], [0.75, '#16382a'], [1, C.dark]]);
+      for (var i = 0; i < 9; i++) {
+        var bx = 60 + i * 120 + Math.sin(t * 0.6 + i) * 3;
+        game.draw.rect(bx, 0, 24, H * 0.74, C.mid, 0.9);
+        for (var n = 1; n < 9; n++) game.draw.rect(bx - 2, n * 150 + (i % 3) * 30, 28, 8, C.leaf, 0.5);
+      }
+      var nearX = [20, 150, W - 190, W - 60];
+      for (var j = 0; j < nearX.length; j++) {
+        var nx = nearX[j] + Math.sin(t * 0.8 + j * 1.7) * 6;
+        game.draw.rect(nx, 0, 44, H * 0.8, C.leaf);
+        game.draw.rect(nx + 6, 0, 8, H * 0.8, C.pale, 0.35);
+        for (var m = 1; m < 8; m++) game.draw.rect(nx - 4, m * 190 + j * 40, 52, 12, C.pale, 0.7);
+        game.draw.sprite(LEAF, { l: C.leaf }, nx + 50, 260 + j * 90, 14, { anchor: 'center' });
+      }
+      game.draw.rect(0, H * 0.24, W, 4, C.leaf, 0.3);
     }
-    var nearX = [20, 150, W - 190, W - 60];
-    for (var j = 0; j < nearX.length; j++) {
-      var nx = nearX[j] + Math.sin(t * 0.8 + j * 1.7) * 6;
-      game.draw.rect(nx, 0, 44, H * 0.8, C.leaf);
-      game.draw.rect(nx + 6, 0, 8, H * 0.8, C.pale, 0.35);
-      for (var m = 1; m < 8; m++) game.draw.rect(nx - 4, m * 190 + j * 40, 52, 12, C.pale, 0.7);
-      game.draw.sprite(LEAF, { l: C.leaf }, nx + 50, 260 + j * 90, 14, { anchor: 'center' });
-    }
-    game.draw.rect(0, H * 0.24, W, 4, C.leaf, 0.3);
     for (var p = 0; p < PUDDLES.length; p++) {
       var pd = PUDDLES[p];
       ellipse(pd.x, pd.y + 36, pd.rx, pd.ry, C.pale, 0.16 + 0.04 * Math.sin(t * 2 + p));

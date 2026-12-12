@@ -7,6 +7,7 @@
 // 世界観: ぜんまい仕掛けの飛脚人形が太鼓の拍に合わせて跳ねながら距離標をゴールまで駆け抜ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 進んだ距離
 // スタイル: 2000s HANDHELD PASTEL
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

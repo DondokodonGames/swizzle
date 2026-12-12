@@ -7,6 +7,7 @@
 // 世界観: 地下プラントの昇降シャフトを落下する保守ロボットが、次々現れる回転式歯車ハッチの隙間にタイミングを合わせてタップで抜け、底の端末を目指す
 // 残るもの: 正誤(CLEAR/GAME OVER) + 抜けたハッチ数
 // スタイル: HD POST 3D
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;

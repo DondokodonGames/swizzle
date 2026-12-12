@@ -7,6 +7,7 @@
 // 世界観: 地底深くへ穿つ採掘オーガーの縦坑。回転する坑壁に埋まる岩塊を避け、鉱石球を導いて奥の鉱脈を目指す採掘手
 // 残るもの: 正誤(CLEAR/GAME OVER) + やり過ごしたパルス数
 // スタイル: TOON SHADE
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

@@ -7,6 +7,7 @@
 // 世界観: 発明家の工房の奥、歯車で四方に回転する試験用の小部屋。閉じ込められた小型ロボットを、部屋を回して開く通路づたいに出口の光まで導く
 // 残るもの: 正誤(CLEAR/GAME OVER) + 通過した分岐点数
 // スタイル: 1BIT INK
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;

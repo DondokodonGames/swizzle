@@ -7,6 +7,7 @@
 // 世界観: 真夏の河川敷の芝の土手で開かれた段ボールそり競走、麦わら帽の子が、横から体当たりしてくる相手そりの突進を見切って押し返し、コースに踏みとどまって土手の下のゴール旗まで滑り降りる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 押し返した数・平均反応時間・ミス数
 // スタイル: MODERN AD-GAME
+// @art-direction: water
 
 (function(game) {
   var W = game.canvas.width;

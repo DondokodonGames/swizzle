@@ -7,6 +7,7 @@
 // 世界観: 信号中継フィールドの制御室。散らばる中継ゲートへ、信号玉を正しい順番で送り込む
 // 残るもの: 正誤(CLEAR/GAME OVER) + 通過ゲート数
 // スタイル: 8bit PC MONITOR
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;   // 1080

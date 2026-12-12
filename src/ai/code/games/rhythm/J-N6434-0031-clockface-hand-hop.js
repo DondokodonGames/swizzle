@@ -7,6 +7,7 @@
 // 世界観: 時計塔の点検係のぜんまいネズミが、止まりかけた大時計の文字盤の上で、拍を刻んで寄ってくる針へ次々と跳び移り、落ちずに見回りをやり遂げる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 跳び移った回数・PERFECT数
 // スタイル: 2000s BILLBOARD 3D
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

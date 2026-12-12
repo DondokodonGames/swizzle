@@ -7,6 +7,7 @@
 // 世界観: 夜のバリケード。手持ちの弾は12発しかなく、群れは止まらない。胴に当てても倒れない
 // 残るもの: 撃墜数×100 + 残弾×50 = SCORE。外した弾は MISS として数える(何が不正解だったかが残る)
 // スタイル: 90s BIG SPRITE
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;   // 1080

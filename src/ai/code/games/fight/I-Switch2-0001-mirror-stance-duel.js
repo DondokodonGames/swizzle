@@ -7,6 +7,7 @@
 // 世界観: 鏡合わせの道場で向き合う二人の演武家。同じ構えを同時に取って静止し、光の合図と同時に技を繰り出す
 // 残るもの: 正誤(CLEAR/GAME OVER) + 反応成功回数
 // スタイル: PIXEL HD
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

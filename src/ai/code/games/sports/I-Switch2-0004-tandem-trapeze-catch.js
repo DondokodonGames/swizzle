@@ -7,6 +7,7 @@
 // 世界観: 旅回りの空中曲芸団。手を繋いだ二人組のフライヤーが、振り子のバーが最接近した瞬間に揃って両手で掴む花形演目
 // 残るもの: 正誤(CLEAR/GAME OVER) + 掴んだ回数
 // スタイル: 80s NEON
+// @art-direction: foliage
 
 (function(game) {
   var W = game.canvas.width;

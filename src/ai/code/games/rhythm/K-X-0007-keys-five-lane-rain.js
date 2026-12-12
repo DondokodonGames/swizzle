@@ -7,6 +7,7 @@
 // 世界観: 灯りの鍵盤楽器。5本のレーンを音符が絶え間なく降り注ぎ、奏者は鍵盤に重なる刹那を狙って押さえ続ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 押さえられた音符数
 // スタイル: PIXEL HD
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

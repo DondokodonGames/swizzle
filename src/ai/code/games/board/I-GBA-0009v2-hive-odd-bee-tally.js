@@ -7,6 +7,7 @@
 // 世界観: 春の養蜂場で、養蜂家が巣箱に出入りする蜂の群れに混じった色の違う蜂(よその巣から来た蜂)の数を数え、巣枠に記録していく
 // 残るもの: 正誤(CLEAR/GAME OVER) + 正解した群れの数・スコア
 // スタイル: 90s HANDHELD COLOR
+// @art-direction: light
 
 (function (game) {
   var W = game.canvas.width;

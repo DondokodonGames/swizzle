@@ -7,6 +7,7 @@
 // 世界観: 山小屋の郵便配達人が、そりに飛び乗って凍った山道を滑走し、迫る岩や氷柱を避けながら麓の集配所まで一気に駆け下りる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 滑走距離
 // スタイル: 90s 16bit
+// @art-direction: ice
 
 (function(game) {
   var W = game.canvas.width;

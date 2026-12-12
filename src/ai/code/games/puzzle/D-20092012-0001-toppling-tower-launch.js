@@ -1,12 +1,13 @@
 // D-20092012-0001-toppling-tower-launch.js
 // タワーノック — 引いて放った石弾を積み木の砦へ飛ばし、上に潜む敵ごと崩す
 // 操作: 弾を下に引いて狙いと強さを決め、離して発射。石弾は積み木に当たって砦を崩す
-// 終わり: 3発以内に砦の敵を全て崩せば成功。3発使い切って敵が残れば失敗
+// 終わり: 3発以内に砦の敵を全て崩せば成功。3発使い切って敵が残れば失敗。開始から26秒で時間切れ
 // @mechanic: slingshot
 // @theme: block_fortress_siege
 // 世界観: 岩山に積まれた木箱の砦。てっぺんに居座る見張りたちを、放り投げた岩弾で箱ごと崩して追い払う
 // 残るもの: 正誤(CLEAR/GAME OVER) + 倒した見張り数
 // スタイル: 8bit HANDHELD
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;
@@ -252,8 +253,12 @@
     game.draw.sprite(BALL_SPR, { '#': sf === 0 ? C.cream : C.woodLight }, bx, by, 9, { anchor: 'center' });
   }
 
+  var ROUND_DEADLINE = 26;
+  var roundTimeLeft = ROUND_DEADLINE;
+
   game.onUpdate(function(dt) {
     if (state === S.ATTRACT) {
+      roundTimeLeft = ROUND_DEADLINE;
       bg();
       stepDemo(dt);
       drawFort();
@@ -279,6 +284,10 @@
       return;
     }
 
+    if (state === S.PLAYING && !done) {
+      roundTimeLeft = Math.max(0, roundTimeLeft - dt);
+      if (roundTimeLeft === 0) { ok = false; finished = true; finish(); }
+    }
     if (done) {
       endWait -= dt;
       if (endWait <= 0) {
@@ -304,6 +313,10 @@
     txt('SHOT ' + Math.min(shotIdx + 1, SHOTS_TOTAL) + ' / ' + SHOTS_TOTAL, W / 2, H * 0.06, 28, C.white);
     txt(defeated + ' / ' + fort.foes.length, W / 2, H * 0.10, 26, C.gold);
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.42, 58, C.gold);
+    if (state === S.PLAYING) {
+      game.draw.rect(52, 16, W - 104, 9, '#182032', 0.6);
+      game.draw.rect(52, 16, (W - 104) * roundTimeLeft / ROUND_DEADLINE, 9, roundTimeLeft <= 5 ? '#f57377' : '#cde9e8');
+    }
   });
 
   game.onStart(function() {

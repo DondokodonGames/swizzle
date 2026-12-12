@@ -7,6 +7,7 @@
 // 世界観: 秋の牧場の馬場で、初めてコースを任された見習い騎手が栗毛の馬を走らせ、白い柵・幅広のオクサー・水濠を次々と跳び越えて、落ち葉の舞うゴール旗を目指す
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・越えた障害数・落とした横木数・残り秒数
 // スタイル: 2000s HANDHELD PASTEL
+// @art-direction: water
 
 (function(game) {
   var W = game.canvas.width;

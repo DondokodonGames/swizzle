@@ -7,6 +7,7 @@
 // 世界観: 川の貯木場で働く見習いのカワウソ筏師が、流れに合わせて回転を変える丸太の上で足を踏み替え、横波に崩されずに終業の鐘まで立ち続ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 立っていた秒数と立て直し回数
 // スタイル: 90s 16bit
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;
@@ -282,7 +283,7 @@
       state = S.PLAYING; initGame(); demo.t = 0;
       return;
     }
-    if (state === S.RESULT) { state = S.ATTRACT; initGame(); demo.t = 0; return; }
+    if (state === S.RESULT) return;
     if (state === S.PLAYING) {
       if (phase === 'play') stepTo(x < W / 2 ? -1 : 1, x, y, true);
       else game.audio.play('se_tap', 0.1);
@@ -313,7 +314,6 @@
       if (isNew) txt('NEW RECORD', W / 2, H * 0.5, 50, C.green);
       else if (!ok) txt('あと' + Math.max(0.1, TIME_LIMIT - survived).toFixed(1) + '秒!', W / 2, H * 0.5, 50, C.gold);
       else txt('BEST ' + (game.best || 0), W / 2, H * 0.5, 40, C.white);
-      if (Math.floor(game.time.elapsed * 2) % 2 === 0) txt('TAP TO CONTINUE', W / 2, H * 0.92, 42, C.white);
       if (!ended && resultT > 1.3) {
         ended = true;
         if (ok) game.end.success(fixes * 10 + 100, { seconds: +survived.toFixed(1), fixes: fixes });

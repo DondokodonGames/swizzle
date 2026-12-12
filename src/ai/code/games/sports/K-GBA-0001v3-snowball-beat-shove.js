@@ -7,6 +7,7 @@
 // 世界観: 雪原の雪合戦広場。厚手の手袋をはめた子どもが、転がってくる大雪玉を拍に乗った突きだけで陣地の外へ突き返す
 // 残るもの: 正誤(CLEAR/GAME OVER) + 判定スコア(PERFECT/GOOD/MISS数・最大コンボ・押し出した拍)
 // スタイル: 80s ISO
+// @art-direction: ice
 
 (function(game) {
   var W = game.canvas.width;

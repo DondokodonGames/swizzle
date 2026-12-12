@@ -7,6 +7,7 @@
 // 世界観: 塔の鐘つき見習いが、落ちてくる鐘のタイミングに合わせて綱を引き、正しい拍で鳴らし続ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 良判定で鳴らした鐘の数
 // スタイル: 90s 16bit
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

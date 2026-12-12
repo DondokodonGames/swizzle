@@ -7,6 +7,7 @@
 // 世界観: 深い谷を挟んだ二つの太鼓見張り台。対岸が打った長い合図の連打を聞き終えた直後、寸分違わぬ間隔で打ち返す使者の務め
 // 残るもの: 正誤(CLEAR/GAME OVER) + 打ち返せたフレーズ数
 // スタイル: 90s 16bit
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

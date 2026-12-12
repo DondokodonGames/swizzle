@@ -7,6 +7,7 @@
 // 世界観: 古びた時計工房の作業台。修理待ちの歯車が山積みで、台座の凹みに合う一枚だけを選び出して嵌め込む
 // 残るもの: 正誤(CLEAR/GAME OVER) + 嵌め込んだ個数
 // スタイル: SKEUOMORPH
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;

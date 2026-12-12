@@ -7,6 +7,7 @@
 // 世界観: 村の蹄鉄屋で、若い蹄鉄工が奥の金床で親方の打った数を聞き取り、同じ数だけ槌を振り下ろして蹄鉄を打ち、蹄を上げて待つ馬に合わせる
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・数ぴったりの蹄鉄の数・PERFECT/GOOD/MISS数・最大連続
 // スタイル: 80s NEON
+// @art-direction: metal
 var STYLE = { bg: ['#0b0a33', '#02000f'], main: ['#00f0ff', '#ff2bd6', '#ffe14d'], accent: ['#ffffff', '#ff4a3a'] };
 
 (function(game) {

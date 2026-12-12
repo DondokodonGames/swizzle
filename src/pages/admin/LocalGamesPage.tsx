@@ -9,6 +9,7 @@ import { useIsAdmin } from '../../hooks/useIsAdmin';
 import { CodeGamePlayer } from '../../components/code-game/CodeGamePlayer';
 import { CodeGameProject } from '../../types/code-game/SwizzleGameAPI';
 import { parseGameHeader, GameHeaderMeta } from '../../ai/code/parseGameHeader';
+import { buildPilotGameAssets, pilotGameAssets } from '../../ai/code/pilotGameAssets';
 
 // ビルド時にファイル内容を文字列として直接バンドルする(実行時fetch無し = Supabase非依存)。
 const RAW_MODULES = import.meta.glob('/src/ai/code/games/**/*.js', {
@@ -45,7 +46,7 @@ function buildGameList(): LocalGame[] {
   return games;
 }
 
-function buildProject(game: LocalGame): CodeGameProject {
+function buildProject(game: LocalGame, withPilotAssets: boolean): CodeGameProject {
   const now = new Date().toISOString();
   return {
     id: `local:${game.filename.replace(/\.js$/, '')}`,
@@ -57,12 +58,17 @@ function buildProject(game: LocalGame): CodeGameProject {
       difficulty: 'normal',
       publishing: { isPublished: false, visibility: 'private', allowComments: false, allowRemix: false },
     },
-    assets: { background: null, objects: [], audio: { bgm: null, se: [] } },
+    assets: withPilotAssets
+      ? buildPilotGameAssets(game.filename, new URL(import.meta.env.BASE_URL + 'game-assets/', window.location.origin))
+      : { background: null, objects: [], audio: { bgm: null, se: [] } },
     generatedBy: 'human',
     createdAt: now,
     lastModified: now,
   };
 }
+
+// ローカル審査の終了結果は外部へ送信しない。
+const onLocalGameEnd = () => {};
 
 const s = {
   page: {
@@ -127,6 +133,11 @@ export const LocalGamesPage: React.FC = () => {
   const [query, setQuery] = useState('');
   const [familyFilter, setFamilyFilter] = useState('');
   const [selected, setSelected] = useState<LocalGame | null>(null);
+  const [withPilotAssets, setWithPilotAssets] = useState(true);
+  const project = useMemo(
+    () => selected && buildProject(selected, withPilotAssets),
+    [selected, withPilotAssets],
+  );
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
   const families = useMemo(() => {
@@ -156,19 +167,26 @@ export const LocalGamesPage: React.FC = () => {
     );
   }
 
-  if (selected) {
-    const project = buildProject(selected);
+  if (selected && project) {
     return (
       <div style={s.gameWrap}>
         <button style={s.closeBtn} onClick={() => { setSelected(null); setErrorMsg(null); }}>
           ← 一覧へ戻る
         </button>
+        {pilotGameAssets.has(selected.filename) && (
+          <button
+            style={{ ...s.closeBtn, right: 'auto', left: 12 }}
+            onClick={() => { setWithPilotAssets(!withPilotAssets); setErrorMsg(null); }}
+          >
+            {withPilotAssets ? '元の表示で再起動' : '新しい素材で再起動'}
+          </button>
+        )}
         <div style={s.canvas}>
           <CodeGamePlayer
             project={project}
             gameId={project.id}
-            onEnd={() => { /* ローカル審査モードなので記録しない */ }}
-            onError={(msg) => setErrorMsg(msg)}
+            onEnd={onLocalGameEnd}
+            onError={setErrorMsg}
           />
         </div>
         {errorMsg && (
@@ -203,7 +221,7 @@ export const LocalGamesPage: React.FC = () => {
       </div>
       <div style={s.grid}>
         {filtered.map((g) => (
-          <button key={g.path} style={s.card} onClick={() => setSelected(g)}>
+          <button key={g.path} style={s.card} onClick={() => { setWithPilotAssets(true); setSelected(g); }}>
             <div style={s.cardTitle}>{g.meta.title}</div>
             <div style={s.cardMeta}>{FAMILY_LABEL[g.family] ?? g.family} / {g.meta.mechanic ?? '—'}</div>
             <div style={s.cardMeta}>{g.filename}</div>

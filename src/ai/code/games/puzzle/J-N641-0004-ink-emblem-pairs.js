@@ -7,6 +7,7 @@
 // 世界観: 記憶術見習いの墨絵師が、机に伏せられた紋章札をめくり、同じ紋章の対を少ない手数で見つけ出す
 // 残るもの: 正誤(CLEAR/GAME OVER) + 揃えた組数とめくった手数
 // スタイル: 1BIT INK
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;

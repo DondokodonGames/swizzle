@@ -7,6 +7,7 @@
 // 世界観: 閉店後の地下街の長い通路で、荷箱を背負った配達の青年が、床の案内灯が跳ねる拍で灯していく矢印の道を一列ずつ踏み外さずに辿り、通路の奥の届け先の店まで荷物を届ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・PERFECT/GOOD/MISS数・最大コンボ・残りの荷札
 // スタイル: MODE7 PSEUDO
+// @art-direction: light
 var STYLE = { bg: ['#060820', '#2b1658'], main: ['#141a3c', '#222c5a', '#3ee6ff'], accent: ['#ffbe3c', '#ff4a6a'] };
 
 (function (game) {

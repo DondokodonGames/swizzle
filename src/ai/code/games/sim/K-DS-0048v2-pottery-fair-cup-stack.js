@@ -7,6 +7,7 @@
 // 世界観: 瀬戸物市の荷車の横で、陶器屋の見習いが跳ねる囃子に合わせて棚から落ちてくる茶碗を頭上の籠で受け、崩さないよう籠の上に高く重ねていく
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・重ねた茶碗の数・PERFECT/GOOD/MISS数・最大コンボ
 // スタイル: 70s VECTOR
+// @art-direction: stone
 var STYLE = { bg: ['#000000', '#030a14'], main: ['#6cf2ff', '#fff2d2', '#8dff8a'], accent: ['#ff7a3d', '#ffd84a'] };
 
 (function(game) {

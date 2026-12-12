@@ -7,6 +7,7 @@
 // 世界観: 深海を進む小型潜水艇の探照灯係。海流に漂う通信ブイを狙い、点滅が最も強くなった瞬間だけ押し込んで信号を送る仕事
 // 残るもの: 正誤(CLEAR/GAME OVER) + 作動させたブイ数
 // スタイル: HD POST 3D
+// @art-direction: water
 
 (function(game) {
   var W = game.canvas.width;

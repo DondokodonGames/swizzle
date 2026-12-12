@@ -7,6 +7,7 @@
 // 世界観: 小さな群体を率いる先導者が、指の動きに群れを追従させながら加算ゲートをくぐり抜け、出口で待ち構える敵の数を数で上回って正面突破する
 // 残るもの: 正誤(CLEAR/GAME OVER) + 最終的な群れの数
 // スタイル: VOXEL BLOCK
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

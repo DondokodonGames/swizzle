@@ -7,6 +7,7 @@
 // 世界観: 市場の鍋修理の露店。職人が梁に吊るして揺らした鍋の響きを聞き比べ、軒の灯が刻む拍と同じ速さで鳴る一つを探し当てて槌で叩く。途中で市場の楽隊の拍子が行進からワルツへ変わる
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・見つけた鍋の数・PERFECT/GOOD/MISS数
 // スタイル: 90s HANDHELD COLOR
+// @art-direction: light
 
 (function(game) {
   var STYLE = { bg: ['#d6cfa8', '#b3ad88'], main: ['#4f5d57', '#a0654a', '#ece5c6'], accent: ['#d9a23f', '#b4473a'] };

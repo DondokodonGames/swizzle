@@ -7,6 +7,7 @@
 // 世界観: 点心店の昼どきの厨房で、点心職人が左右の天井口から次々落ちてくる蒸籠を両手の台で受け止め、二つの塔に崩さず積み上げて客席へ出す
 // 残るもの: 正誤(CLEAR/GAME OVER) + 積んだ段数・PERFECT数・最大連続
 // スタイル: TOON SHADE
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

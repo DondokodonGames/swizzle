@@ -7,6 +7,7 @@
 // 世界観: 冬の公民館のなわとび大会で、はちまきを締めた応援係の子が、大縄の拍に合わせて食い込むリズムで跳ねながら掛け声の山ごとに手拍子を打って跳び手を励ます
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・跳ねと手拍子それぞれの成功数・PERFECT/GOOD/MISS数・最大コンボ
 // スタイル: 8bit HANDHELD
+// @art-direction: ice
 var STYLE = { bg: ['#9bbc0f', '#8bac0f'], main: ['#306230', '#0f380f', '#8bac0f'], accent: ['#0f380f', '#9bbc0f'] };
 
 (function(game) {

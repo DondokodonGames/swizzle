@@ -7,6 +7,7 @@
 // 世界観: 郵便集配所の荷造り台。見習いが小包に紐を何重にも巻きつけ、規定の被覆率まで仕上げて送り出す
 // 残るもの: 正誤(CLEAR/GAME OVER) + 被覆率%
 // スタイル: SKEUOMORPH
+// @art-direction: wood
 (function(game) {
   var W = game.canvas.width;
   var H = game.canvas.height;

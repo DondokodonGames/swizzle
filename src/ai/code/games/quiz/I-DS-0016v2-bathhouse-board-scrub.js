@@ -7,6 +7,7 @@
 // 世界観: 月曜朝の銭湯で、番台の主人が番台脇の伝言黒板に週末書き込まれた落書きを、湯の案内の貼り紙だけ残してこすって消していく
 // 残るもの: 正誤(CLEAR/GAME OVER) + 消した割合%・汚した回数
 // スタイル: 8bit HANDHELD
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;

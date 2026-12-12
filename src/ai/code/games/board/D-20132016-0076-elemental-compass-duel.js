@@ -7,6 +7,7 @@
 // 世界観: 元素使いの決闘士が、手にした四方の属性札を振るい合う一度きりの決闘。方角そのものが札になる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 残った自分の体力
 // スタイル: 80s NEON
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;

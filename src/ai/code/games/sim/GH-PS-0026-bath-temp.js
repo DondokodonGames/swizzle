@@ -7,6 +7,7 @@
 // 世界観: 湯船の温度計。適温の帯からはみ出すと客が離れていく。長押しでお湯を足し、離すと冷めていく
 // 残るもの: 正誤(CLEAR/GAME OVER) + 適温を外れていた時間
 // スタイル: 8bit HANDHELD
+// @art-direction: water
 
 (function(game) {
   var W = game.canvas.width;   // 1080

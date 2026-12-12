@@ -7,6 +7,7 @@
 // 世界観: 夜空の観測基地の選別装置。降ってくる隕石のうち黒だけを弾き返し、白は素通りさせる選別士。回を追うごとに落下が加速する
 // 残るもの: 正誤(CLEAR/GAME OVER) + 正しく処理できた個数
 // スタイル: 8bit HANDHELD
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

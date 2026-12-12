@@ -7,6 +7,7 @@
 // 世界観: 廃品置き場の計量台。次々運ばれてくるスクラップ球を、載せるか見送るかを判断し100の上限内に詰め込む監督
 // 残るもの: 正誤(CLEAR/GAME OVER) + 積み上げた総重量
 // スタイル: SKEUOMORPH
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;

@@ -7,6 +7,7 @@
 // 世界観: 揺れる力のゲージ。帯の中で離せば中心に刺さる。ずれるほど点は落ちる
 // 残るもの: 3投の合計(SCORE) + BEST
 // スタイル: 2000s BILLBOARD 3D
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;   // 1080

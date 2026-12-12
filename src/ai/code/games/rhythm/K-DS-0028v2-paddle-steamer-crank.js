@@ -7,6 +7,7 @@
 // 世界観: 湖の遊覧用の外輪船の機関室で、機関士が伝声管から届く三拍子の掛け声に合わせてハンドルを回し、外輪で湖の水をかいて桟橋まで船を漕ぎ進める
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・PERFECT/GOOD/MISS数・3拍そろった小節数・桟橋までの残り距離
 // スタイル: 8bit PC MONITOR
+// @art-direction: water
 var STYLE = { bg: ['#000000', '#2038d8'], main: ['#28d8d8', '#f0f0f0', '#e8e828'], accent: ['#d82828', '#d838d8'] };
 
 (function(game) {

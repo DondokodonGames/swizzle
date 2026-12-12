@@ -7,6 +7,7 @@
 // 世界観: 山あいの段々果樹園で夕暮れの摘み手が、日が落ちきる前に、色づきかけの実に紛れた食べごろの実だけを一瞬で見抜いて籠に集める
 // 残るもの: 正誤(CLEAR/GAME OVER) + もいだ数と見分けの速さ
 // スタイル: HD POST 3D
+// @art-direction: foliage
 
 (function (game) {
   var W = game.canvas.width;

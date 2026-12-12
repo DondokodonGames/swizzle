@@ -7,6 +7,7 @@
 // 世界観: 夜の巨大な本棚の迷宮で、小人の図書係が鉤竿を上の段の真鍮の輪へ引っ掛けては体を引き寄せ、抜けかけの本を避けながら最上段のランプの灯る読書台まで登っていく
 // 残るもの: 正誤(CLEAR/GAME OVER) + 登った段数・PERFECT数・残り時間のスコア
 // スタイル: 90s PRE-RENDER
+// @art-direction: wood
 
 (function (game) {
   var W = game.canvas.width, H = game.canvas.height;

@@ -7,6 +7,7 @@
 // 世界観: 木製の配車盤に置かれたミニカー駒。赤い糸で結ばれた2台は同じ交差点を通るため続けて出せない。3台すべてを順番よく送り出す夜間配車係
 // 残るもの: 正誤(CLEAR/GAME OVER) + 発車順の妥当性
 // スタイル: SKEUOMORPH
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;

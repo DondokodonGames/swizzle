@@ -7,6 +7,7 @@
 // 世界観: 灯り職人見習いの旅人が、夜道に宙吊りになった5つの提灯が順番に灯っていく様子を目で覚え、消灯後に同じ順で灯芯を指し示す
 // 残るもの: 正誤(CLEAR/GAME OVER) + 正しく再現した提灯数
 // スタイル: MODE7 PSEUDO
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

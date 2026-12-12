@@ -7,6 +7,7 @@
 // 世界観: 夕方の鉄道の踏切番小屋で、番人が跳ねる拍で次々に通る貨車を見張り、ランタンを掲げた先頭車が来る拍の頭だけ鐘を打って、間を走る後続車には手を出さずに待つ
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・鐘を合わせた先頭車の数・PERFECT/GOOD/MISS数・見送れた後続車の数・ガチャついた回数・最大連続
 // スタイル: 2000s BILLBOARD 3D
+// @art-direction: metal
 var STYLE = { bg: ['#f4b26a', '#7a5a8c'], main: ['#5f8f4a', '#d97a2a', '#ffd84a'], accent: ['#3a3f4a', '#ffffff'] };
 
 (function (game) {
@@ -249,18 +250,22 @@ var STYLE = { bg: ['#f4b26a', '#7a5a8c'], main: ['#5f8f4a', '#d97a2a', '#ffd84a'
 
   function drawLand() {
     var t = game.time.elapsed;
-    game.draw.gradient(0, H, [[0, SKY2], [0.2, SKY1], [0.28, HAZE], [0.29, '#8fb070'], [0.75, FIELD], [1, '#3e5a30']]);
-    game.draw.circle(860, 400, 70, '#ffe9b0', 0.9);
-    // 遠景(板の丘と木。奥ほど小さく霞む)
-    for (var h = 0; h < 5; h++) {
-      var hx = 100 + h * 230 + Math.sin(t * 0.2 + h) * 4;
-      game.draw.sprite(HILL, { N: '#9c8fa0' }, hx, VPY - 20, 18, { anchor: 'center', alpha: 0.8 });
-    }
-    for (var r = 0; r < 8; r++) {
-      var d = (r % 4) / 4, f = 0.35 + d * 0.9, tx = r < 4 ? 120 + d * 40 - (1 - f) * 20 : 900 + d * 60, ty = VPY + 60 + f * 380;
-      var sw = Math.sin(t * 1.5 + r) * 3 * f;
-      game.draw.rect(tx - 46 * f, ty + 40 * f, 92 * f, 14 * f, INK, 0.25);
-      game.draw.sprite(TREE, { F: f < 0.6 ? '#7d9a6c' : '#4e7a3c', B: WOOD }, tx + sw, ty, 18 * f, { anchor: 'center' });
+    if (game.draw.hasImage && game.draw.hasImage('scene')) {
+      game.draw.image('scene', 0, 0, W, H);
+    } else {
+      game.draw.gradient(0, H, [[0, SKY2], [0.2, SKY1], [0.28, HAZE], [0.29, '#8fb070'], [0.75, FIELD], [1, '#3e5a30']]);
+      game.draw.circle(860, 400, 70, '#ffe9b0', 0.9);
+      // 遠景(板の丘と木。奥ほど小さく霞む)
+      for (var h = 0; h < 5; h++) {
+        var hx = 100 + h * 230 + Math.sin(t * 0.2 + h) * 4;
+        game.draw.sprite(HILL, { N: '#9c8fa0' }, hx, VPY - 20, 18, { anchor: 'center', alpha: 0.8 });
+      }
+      for (var r = 0; r < 8; r++) {
+        var d = (r % 4) / 4, f = 0.35 + d * 0.9, tx = r < 4 ? 120 + d * 40 - (1 - f) * 20 : 900 + d * 60, ty = VPY + 60 + f * 380;
+        var sw = Math.sin(t * 1.5 + r) * 3 * f;
+        game.draw.rect(tx - 46 * f, ty + 40 * f, 92 * f, 14 * f, INK, 0.25);
+        game.draw.sprite(TREE, { F: f < 0.6 ? '#7d9a6c' : '#4e7a3c', B: WOOD }, tx + sw, ty, 18 * f, { anchor: 'center' });
+      }
     }
     // 線路(消失点へ収束するレールと枕木)
     for (var s = 0; s < 14; s++) {

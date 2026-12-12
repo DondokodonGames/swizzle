@@ -7,6 +7,7 @@
 // 世界観: 深い谷に架かった一本板を、山の茶屋へ荷を運ぶ担ぎ手が、向こう岸で鳴る案内太鼓の拍に歩調を合わせて揺れを殺しながら渡り切る
 // 残るもの: 正誤(CLEAR/GAME OVER) + 踏めた拍数・PERFECT数・最大連続
 // スタイル: 90s HANDHELD COLOR
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;

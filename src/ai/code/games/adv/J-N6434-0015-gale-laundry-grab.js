@@ -7,6 +7,7 @@
 // 世界観: 丘の上の洗濯屋で働く見習いアライグマが、雷雨の突風で舞い上がった預かり物の洗濯物を、落雷の列を見切りながら一枚ずつ掴み戻す
 // 残るもの: 正誤(CLEAR/GAME OVER) + 掴んだ枚数と空振り数
 // スタイル: HD POST 3D
+// @art-direction: fabric
 
 (function(game) {
   var W = game.canvas.width;

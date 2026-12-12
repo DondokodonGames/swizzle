@@ -7,6 +7,7 @@
 // 世界観: 嵐の夜、増水した夜市の路地を配達員が渡っていく。区画ごとに濁流が周期的に押し寄せ、引いた瞬間だけ渡れる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 渡り切った区画数
 // スタイル: 90s 16bit
+// @art-direction: water
 
 (function(game) {
   var W = game.canvas.width;

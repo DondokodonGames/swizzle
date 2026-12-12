@@ -1,12 +1,13 @@
 // D-20172021-0017-span-pier-stack.js
 // スパン・ピア・スタック — 左右に揺れる橋桁を的確なタイミングで落とし、演出付きのライバルと並行して橋を積み上げる
 // 操作: 左右に揺れる橋桁が土台の真上に来た瞬間にタップして落とし、はみ出さないよう重ねていく
-// 終わり: 規定段数を崩さず積み上げれば橋が架かり成功。土台からはみ出して落下すると失敗
+// 終わり: 規定段数を崩さず積み上げれば橋が架かり成功。土台からはみ出して落下すると失敗。開始から26秒で時間切れ
 // @mechanic: stack
 // @theme: bridge_pier_stack
 // 世界観: 渓谷にかかる橋の建設班が、演出付きのライバル班と並行しながら左右に揺れる橋桁を絶妙な位置で積み重ね、崩さずに対岸まで橋を架ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 積み上げた段数
 // スタイル: HD POST 3D
+// @art-direction: water
 
 (function(game) {
   var W = game.canvas.width;
@@ -53,7 +54,11 @@
   var stack, movX, movDir, movSpeed, camOff, drops, halfCalled;
   var done, endWait, finished, ready, hitStop, shake;
 
+  var ROUND_DEADLINE = 26;
+  var roundTimeLeft;
+
   function initGame() {
+    roundTimeLeft = ROUND_DEADLINE;
     stack = [{ x: W * 0.5, w: BASE_W }];
     movX = W * 0.5; movDir = 1; movSpeed = 260; camOff = 0; drops = 0; halfCalled = false;
     done = false; endWait = 0; finished = false;
@@ -176,6 +181,10 @@
       return;
     }
 
+    if (!done) {
+      roundTimeLeft = Math.max(0, roundTimeLeft - dt);
+      if (roundTimeLeft === 0) { ok = false; finish(); }
+    }
     if (done) {
       endWait -= dt;
       if (endWait <= 0) {
@@ -203,6 +212,8 @@
     txt(drops + ' / ' + DROPS_NEEDED, W / 2, H * 0.06, 30, C.ink);
     game.draw.rect(60, 150, W - 120, 16, '#ffffff', 0.2);
     game.draw.rect(60, 150, (W - 120) * (drops / DROPS_NEEDED), 16, C.gold);
+    game.draw.rect(52, 16, W - 104, 9, '#182032', 0.6);
+    game.draw.rect(52, 16, (W - 104) * roundTimeLeft / ROUND_DEADLINE, 9, roundTimeLeft <= 5 ? '#f57377' : '#cde9e8');
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.46, 56, C.gold);
   });
 

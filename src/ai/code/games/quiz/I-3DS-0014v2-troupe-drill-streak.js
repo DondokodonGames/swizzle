@@ -7,6 +7,7 @@
 // 世界観: 雑技団の稽古場で、見習い団員が座長の次々出すお題を息つく間もなくこなし、続けて決めるほど周りの団員の手拍子が熱を帯びていく
 // 残るもの: 正誤(CLEAR/GAME OVER) + 得点・最大倍率・成功数
 // スタイル: 90s BIG SPRITE
+// @art-direction: fabric
 
 (function(game) {
   var W = game.canvas.width;

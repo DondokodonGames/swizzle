@@ -1,12 +1,13 @@
 // I-GBA-0063-prize-dial-needle.js
 // 賞品ダイヤル — ぐるぐる回る針を、光った当たり数字にぴったり重なった瞬間タップして止める
 // 操作: 針が当たりの数字の真上に来た瞬間にタップする
-// 終わり: ぴったり止められれば成功。数字を外せば失敗
+// 終わり: ぴったり止められれば成功。数字を外せば失敗。開始から26秒で時間切れ
 // @mechanic: timing_one_shot
 // @theme: prize_dial_needle
 // 世界観: 縁日の景品ダイヤル抽選機。ぐるぐる回る針を、光る当たり数字の真上でタップして止め景品を当てる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 止めた瞬間の針とのズレ角
 // スタイル: 80s NEON
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;
@@ -74,7 +75,11 @@
     game.draw.circle(CX, CY, 14, C.needle);
   }
 
+  var ROUND_DEADLINE = 26;
+  var roundTimeLeft;
+
   function initGame() {
+    roundTimeLeft = ROUND_DEADLINE;
     ang = Math.random() * Math.PI * 2; spun = 0; diffDeg = 0;
     done = false; endWait = 0; finished = false;
     ready = 0.8; hitStop = 0; shake = 0; milestoneShown = false;
@@ -156,6 +161,10 @@
       return;
     }
 
+    if (!done) {
+      roundTimeLeft = Math.max(0, roundTimeLeft - dt);
+      if (roundTimeLeft === 0) { ok = false; finish(); }
+    }
     if (done) {
       endWait -= dt;
       if (endWait <= 0) {
@@ -186,6 +195,8 @@
     txt(Math.abs(Math.round(angDiffDeg(ang, TARGET_ANG))) + '°' + ' / ' + WINDOW_DEG + '°', W / 2, H * 0.06, 30, inWin ? C.gold : C.white);
     game.draw.rect(60, 150, W - 120, 16, C.dialEdge, 0.5);
     game.draw.rect(60, 150, (W - 120) * Math.max(0, 1 - Math.abs(angDiffDeg(ang, TARGET_ANG)) / 180), 16, inWin ? C.gold : C.needle);
+    game.draw.rect(52, 16, W - 104, 9, '#182032', 0.6);
+    game.draw.rect(52, 16, (W - 104) * roundTimeLeft / ROUND_DEADLINE, 9, roundTimeLeft <= 5 ? '#f57377' : '#cde9e8');
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.9, 56, C.gold);
   });
 

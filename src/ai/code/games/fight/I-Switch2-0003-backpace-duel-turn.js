@@ -1,12 +1,13 @@
 // I-Switch2-0003-backpace-duel-turn.js
 // バックペースデュエル — 背中合わせに構え、指定された歩数ぶんだけ押し続けてから振り向いて放つ
 // 操作: ボタンを押し続けて歩数ゲージを溜め、指定の歩数ちょうどで離す(早すぎ・遅すぎは失敗)
-// 終わり: 規定回数(3回)すべて指定歩数ぴったりで離せれば成功。外せば失敗
+// 終わり: 規定回数(3回)すべて指定歩数ぴったりで離せれば成功。外せば失敗。開始から26秒で時間切れ
 // @mechanic: hold_duration
 // @theme: back_to_back_energy_duel
 // 世界観: 荒野の決闘場。背中合わせに立つ二人の決闘者(自分とAIの相手)が、決められた歩数だけ歩みを保ち、合図で振り向いてエネルギー弾を放つ
 // 残るもの: 正誤(CLEAR/GAME OVER) + 決着させた回数
 // スタイル: 80s NEON
+// @art-direction: fabric
 
 (function(game) {
   var W = game.canvas.width;
@@ -52,7 +53,11 @@
     pacing = false; paceT = 0; resolved = false; facing = false;
   }
 
+  var ROUND_DEADLINE = 26;
+  var roundTimeLeft;
+
   function initGame() {
+    roundTimeLeft = ROUND_DEADLINE;
     won = 0; done = false; endWait = 0; finished = false;
     ready = 0.8; hitStop = 0; shake = 0;
     round = 0;
@@ -171,6 +176,10 @@
       return;
     }
 
+    if (!done) {
+      roundTimeLeft = Math.max(0, roundTimeLeft - dt);
+      if (roundTimeLeft === 0) { ok = false; finish(); }
+    }
     if (done) {
       endWait -= dt;
       if (endWait <= 0) {
@@ -206,6 +215,8 @@
     txt(won + ' / ' + TOTAL, W / 2, H * 0.06, 30, C.white);
     game.draw.rect(60, 210, W - 120, 16, C.ink, 0.5);
     game.draw.rect(60, 210, (W - 120) * (won / TOTAL), 16, C.gold);
+    game.draw.rect(52, 16, W - 104, 9, '#182032', 0.6);
+    game.draw.rect(52, 16, (W - 104) * roundTimeLeft / ROUND_DEADLINE, 9, roundTimeLeft <= 5 ? '#f57377' : '#cde9e8');
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.30, 56, C.gold);
   });
 

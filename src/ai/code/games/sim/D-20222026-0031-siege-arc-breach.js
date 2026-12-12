@@ -7,6 +7,7 @@
 // 世界観: 遠い城砦を攻めあぐねる攻城方の砲手が、演出だけで描かれる敵砦の守りを見て、弧を描く投石の間合いを一投だけ見極める
 // 残るもの: 正誤(CLEAR/GAME OVER) + 命中数
 // スタイル: 80s ISO
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

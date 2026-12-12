@@ -7,6 +7,7 @@
 // 世界観: 色タグ付き配送ランナーが、次々に現れる三色ゲートの中から自分のタグ色と同じレーンだけを選んで駆け抜け、荷札の色を汚さず配送ラインを走り切る
 // 残るもの: 正誤(CLEAR/GAME OVER) + 通過したゲート数
 // スタイル: 2000s ARCADE POP
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

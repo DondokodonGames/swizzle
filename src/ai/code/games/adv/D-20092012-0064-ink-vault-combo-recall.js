@@ -1,12 +1,13 @@
 // D-20092012-0064-ink-vault-combo-recall.js
 // インクヴォルト・コンボリコール — 墨で描かれた地下納骨堂で、光った紋様札の順番を覚えて叩き返す
 // 操作: 4枚の紋様札が順に光るのを見て、同じ順でタップして再現する
-// 終わり: 提示された順番を最後まで正しく再現すれば成功。1回でも順番を間違えれば失敗
+// 終わり: 提示された順番を最後まで正しく再現すれば成功。1回でも順番を間違えれば失敗。開始から24秒で時間切れ
 // @mechanic: memory_sequence
 // @theme: ink_vault_delve
 // 世界観: 白黒の墨絵で描かれた地下納骨堂を進む探索者。奥の扉は紋様札が示す順番でしか開かない。光る順を覚え、同じ順に叩いて封を解く
 // 残るもの: 正誤(CLEAR/GAME OVER) + 再現できた手数
 // スタイル: 1BIT INK
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;
@@ -79,7 +80,11 @@
     return arr;
   }
 
+  var TIME_LIMIT = 24;
+  var timeLeft;
+
   function initGame() {
+    timeLeft = TIME_LIMIT;
     seq = newSeq(4); showIdx = 0; showT = 0.6; inputIdx = 0; phase = 'show'; litCard = -1;
     done = false; endWait = 0; finished = false;
     ready = 0.8; hitStop = 0; shake = 0; milestoneShown = false;
@@ -193,6 +198,10 @@
       return;
     }
 
+    if (!done) {
+      timeLeft = Math.max(0, timeLeft - dt);
+      if (timeLeft === 0) { ok = false; finished = true; finish(); }
+    }
     if (done) {
       endWait -= dt;
       if (endWait <= 0) {
@@ -214,6 +223,8 @@
     if (!finished) drawCards(litCard);
 
     txt(inputIdx + ' / ' + seq.length, W / 2, H * 0.06, 30, C.ink);
+    game.draw.rect(60, 24, W - 120, 10, '#203044', 0.5);
+    game.draw.rect(60, 24, (W - 120) * timeLeft / TIME_LIMIT, 10, timeLeft <= 5 ? '#ff7575' : '#dbdf9f');
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.30, 54, C.ink);
   });
 

@@ -7,6 +7,7 @@
 // 世界観: 年の瀬の版画工房で、版画職人が往復する刷り台に乗って流れてくる年賀はがきに、行きは朱の日の出の版、帰りは墨の松の版を落として見当どおりに刷り重ねていく
 // 残るもの: 正誤(CLEAR/GAME OVER) + 刷り上がった枚数・ずれの少なさ(PERFECT数)
 // スタイル: NEO-RETRO
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;

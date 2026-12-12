@@ -7,6 +7,7 @@
 // 世界観: 家具工房の組立台で、椅子職人の弟子が親方の締め音を数え、流れてくる椅子の脚の金具のネジを同じ回数だけドライバーで締めて4本脚の椅子を組み上げる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 組んだ脚の数・PERFECT/GOOD/MISS数・BONUS数・スコア
 // スタイル: 1BIT INK
+// @art-direction: metal
 (function (game) {
   var W = game.canvas.width;
   var H = game.canvas.height;

@@ -7,6 +7,7 @@
 // 世界観: 深夜の高架保線員が、点検区間を自動で駆け抜けながら対向する終電や落下する資材をレーン移動でかわし切る
 // 残るもの: 正誤(CLEAR/GAME OVER) + 生き延びた秒数
 // スタイル: 90s BIG SPRITE
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

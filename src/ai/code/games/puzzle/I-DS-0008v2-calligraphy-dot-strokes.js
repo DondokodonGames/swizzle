@@ -7,6 +7,7 @@
 // 世界観: 町の書道教室の長机で、習い始めの子どもが先生の打った朱の番号つきの点を書き順どおりに筆でつなぎ、手本の字を一画ずつ半紙に書き上げていく
 // 残るもの: 正誤(CLEAR/GAME OVER) + 書けた画数・にじみの数・スコア
 // スタイル: 90s PRE-RENDER
+// @art-direction: fabric
 
 (function (game) {
   var W = game.canvas.width;

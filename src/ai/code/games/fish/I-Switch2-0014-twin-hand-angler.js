@@ -7,6 +7,7 @@
 // 世界観: 朝の船着き場。二人分の仕事を任された見習い漁師が、左手で竿を巻き上げながら右手で跳ねる魚を網ですくう掛け持ち仕事
 // 残るもの: 正誤(CLEAR/GAME OVER) + 巻き上げ量%とすくった魚数
 // スタイル: 8bit HANDHELD
+// @art-direction: water
 
 (function(game) {
   var W = game.canvas.width;

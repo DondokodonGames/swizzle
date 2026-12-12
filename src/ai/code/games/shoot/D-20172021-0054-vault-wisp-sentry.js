@@ -7,6 +7,7 @@
 // 世界観: 遺跡の最深部を守るからくりの門番が、闇から滲み出す怨霊の光球を狙い、門に届く前に一体ずつ撃ち払って封印を保つ
 // 残るもの: 正誤(CLEAR/GAME OVER) + 撃破数
 // スタイル: 80s NEON
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;

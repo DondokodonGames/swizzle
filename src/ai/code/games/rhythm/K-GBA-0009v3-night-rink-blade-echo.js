@@ -7,6 +7,7 @@
 // 世界観: 冬の夜の屋外スケートリンクで、ペア演技の新人が、先輩が一小節で氷に刻んでみせた左右の刃あとの順を覚え、次の小節で同じ拍のまま滑り返して息を合わせる
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・PERFECT/GOOD/MISS数・きれいに返せたラウンド数・最大コンボ
 // スタイル: NEO-RETRO
+// @art-direction: ice
 
 (function(game) {
   var STYLE = { bg: ['#1d2140', '#2c3366'], main: ['#e4ecff', '#8f9fd6', '#5560a8'], accent: ['#ff4f7b', '#ffd1dc'] };

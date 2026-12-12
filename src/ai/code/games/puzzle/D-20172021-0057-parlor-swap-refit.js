@@ -7,6 +7,7 @@
 // 世界観: 古びた洋間を担当する内装職人が、山積みの調度品タイルを入れ替えては3つ並びを作り、集まった資材で一部屋分の改装を仕上げる
 // 残るもの: 正誤(CLEAR/GAME OVER) + そろえた回数
 // スタイル: 8bit HOME
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;

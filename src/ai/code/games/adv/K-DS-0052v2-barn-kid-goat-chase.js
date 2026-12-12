@@ -7,6 +7,7 @@
 // 世界観: 春の農場の納屋で、農家の子どもがわらの床を跳ね回る子ヤギを追いかけ、子ヤギが足を止めて頭を下げた一瞬に手のひらでおでこを受け止めて遊ぶ
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・受け止めた回数・PERFECT/GOOD/MISS数・最大連続
 // スタイル: 90s LOW POLY
+// @art-direction: wood
 var STYLE = { bg: ['#2b2135', '#7a5a44'], main: ['#c7843f', '#ead47c', '#86c060'], accent: ['#ff7a96', '#ffffff'] };
 
 (function(game) {

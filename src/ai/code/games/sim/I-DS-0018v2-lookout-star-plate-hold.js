@@ -7,6 +7,7 @@
 // 世界観: 離島の漁村の物見櫓で、星図づくりの少年が手作り望遠鏡のレリーズを押さえ続け、月が海から昇る前に星座を一枚ずつ写真乾板に焼き付ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 焼けた乾板の枚数・PERFECT数・離した瞬間のズレ(秒)
 // スタイル: 70s VECTOR
+// @art-direction: light
 var STYLE = { bg: ['#000000', '#020a18'], main: ['#7cf8ff', '#5cff9c', '#f0f8ff'], accent: ['#ffd84a', '#ff5a5a'] };
 
 (function (game) {

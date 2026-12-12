@@ -7,6 +7,7 @@
 // 世界観: 大道芸の一座。頭に立てた細いポールの先で皿を回し続ける芸人が、風で傾く皿を落とさぬよう耐える
 // 残るもの: 正誤(CLEAR/GAME OVER) + 保ち続けた時間
 // スタイル: 70s VECTOR
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;

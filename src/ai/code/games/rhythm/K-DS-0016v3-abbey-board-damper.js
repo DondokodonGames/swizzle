@@ -7,6 +7,7 @@
 // 世界観: 山の修道院の楽器庫で、見習い修道士が師の打ち鳴らす響き板の余韻を、拍を数えて決められた長さだけ押さえ板で抱え、ぴたりの拍で手を離して響きを断ち切る
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・PERFECT/GOOD/MISS数・止めた枚数・灯の消えた回で止めた数
 // スタイル: 8bit HANDHELD
+// @art-direction: wood
 var STYLE = { bg: ['#9bbc0f', '#8bac0f'], main: ['#306230', '#0f380f', '#8bac0f'], accent: ['#9bbc0f', '#0f380f'] };
 
 (function(game) {

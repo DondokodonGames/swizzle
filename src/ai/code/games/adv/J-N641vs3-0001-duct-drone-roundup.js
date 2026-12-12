@@ -7,6 +7,7 @@
 // 世界観: 保守用ダクト網に紛れ込んだ小型整備ロボットが、逃げ回る不審な点検ドローンたちを制限時間内に全機拿捕し、ダクト内を掃討する
 // 残るもの: 正誤(CLEAR/GAME OVER) + 拿捕数
 // スタイル: 8bit PC MONITOR
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;

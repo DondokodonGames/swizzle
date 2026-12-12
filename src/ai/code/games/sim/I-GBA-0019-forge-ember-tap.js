@@ -7,6 +7,7 @@
 // 世界観: 鍛冶場の見習いが、炉の通気口からランダムに弾け出す火の粉を、開いている一瞬だけ叩いて火事を防ぐ
 // 残るもの: 正誤(CLEAR/GAME OVER) + 消せた火の粉の数
 // スタイル: 8bit PC MONITOR
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;

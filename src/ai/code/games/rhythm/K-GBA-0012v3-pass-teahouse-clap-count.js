@@ -7,6 +7,7 @@
 // 世界観: 峠の茶屋の軒先で、看板娘が縁台に腰かけた旅人の打った手拍子を聞き取り、同じ数だけ手拍子を打ち返してもてなす。途中で旅人の拍子が4分から細かい8分へ変わる
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・PERFECT/GOOD/MISS数・数を合わせた回数
 // スタイル: 8bit PC MONITOR
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;

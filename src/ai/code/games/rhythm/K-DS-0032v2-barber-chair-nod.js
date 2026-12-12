@@ -7,6 +7,7 @@
 // 世界観: 町の床屋の椅子で、散髪中の客が店主の世間話と棚のラジオが拍を刻む間はじっと動かず、話もラジオも途切れた無音の拍にだけ小さく頷いて相槌を打つ
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・PERFECT/GOOD/MISS数・頷けた回数
 // スタイル: 80s ISO
+// @art-direction: wood
 var STYLE = { bg: ['#1d2233', '#3b6f86'], main: ['#e4473c', '#f2efe6', '#4f8fa8'], accent: ['#f6c445', '#2a2a3a'] };
 
 (function(game) {

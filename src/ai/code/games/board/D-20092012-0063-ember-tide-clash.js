@@ -1,12 +1,13 @@
 // D-20092012-0063-ember-tide-clash.js
 // エンバータイド・クラッシュ — 敵が見せる属性に対して、相性で勝てる札を瞬時に選んで一撃を返す
 // 操作: 敵の掲げる属性(炎/水/嵐)を見て、それに勝つ属性の札を3枚から選んでタップ
-// 終わり: 3ラウンド連続で正しい属性を選び切れば成功。1回でも間違えれば失敗
+// 終わり: 3ラウンド連続で正しい属性を選び切れば成功。1回でも間違えれば失敗。開始から26秒で時間切れ
 // @mechanic: judge
 // @theme: elemental_relay_duel
 // 世界観: 小さな祠に伝わる属性札の使い手。対面する敵は毎回違う元素を掲げてくる。それに打ち勝つ属性を一瞬で選び、札を叩きつける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 連続正答数
 // スタイル: PIXEL HD
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;
@@ -81,7 +82,11 @@
     cards = shuffled();
   }
 
+  var ROUND_DEADLINE = 26;
+  var roundTimeLeft;
+
   function initGame() {
+    roundTimeLeft = ROUND_DEADLINE;
     round = 0; streak = 0; newRound();
     done = false; endWait = 0; finished = false;
     ready = 0.8; hitStop = 0; shake = 0; milestoneShown = false;
@@ -177,6 +182,10 @@
       return;
     }
 
+    if (!done) {
+      roundTimeLeft = Math.max(0, roundTimeLeft - dt);
+      if (roundTimeLeft === 0) { ok = false; finish(); }
+    }
     if (done) {
       endWait -= dt;
       if (endWait <= 0) {
@@ -197,6 +206,8 @@
     if (!finished) drawCards(cards, false);
 
     txt(streak + ' / ' + TOTAL, W / 2, H * 0.06, 32, C.white);
+    game.draw.rect(52, 16, W - 104, 9, '#182032', 0.6);
+    game.draw.rect(52, 16, (W - 104) * roundTimeLeft / ROUND_DEADLINE, 9, roundTimeLeft <= 5 ? '#f57377' : '#cde9e8');
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.55, 58, C.gold);
   });
 

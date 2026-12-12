@@ -7,6 +7,7 @@
 // 世界観: 秋祭りの神社の境内で、若い打ち手が向かいの長老と交互に一打ずつ太鼓を返し合い、だんだん速まる掛け合いを途切れさせずにつないでいく(相手は演出付きの長老AI)
 // 残るもの: 正誤(CLEAR/GAME OVER) + 返した打数・PERFECT数・守れた休み・最大連続・スコア
 // スタイル: MODERN AD-GAME
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

@@ -7,6 +7,7 @@
 // 世界観: 空手道場の演武会で、少年部の門下生が先輩の掲げる板の木目の向きを一瞬で見て、筋に沿って手刀を払い次々と板を割っていく
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア(割った枚数・PERFECT数・失敗数)
 // スタイル: 2010s FLAT MOBILE
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;

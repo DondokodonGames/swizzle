@@ -7,6 +7,7 @@
 // 世界観: 地底湖のほとりで、旅の楽師が湖面に張った一本弦を跳ねる拍でこすり、拍に乗った音だけを洞窟の天井へこだまさせて水晶を灯していく
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・灯した水晶の数・PERFECT/GOOD/MISS数・最大コンボ
 // スタイル: 1BIT INK
+// @art-direction: water
 
 (function(game) {
   var STYLE = { bg: ['#f3efe4', '#e6e1d2'], main: ['#161513', '#f3efe4', '#000000'], accent: ['#ffffff', '#2b2925'] };

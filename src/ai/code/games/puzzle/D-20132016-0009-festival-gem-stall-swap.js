@@ -7,6 +7,7 @@
 // 世界観: 縁日の飾り棚の裏で働く宝石職人見習い。隣り合う宝石を丁寧に入れ替えて同じ色を3つ揃え、景品箱を満たしていく
 // 残るもの: 正誤(CLEAR/GAME OVER) + 揃えた回数
 // スタイル: 2010s FLAT MOBILE
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

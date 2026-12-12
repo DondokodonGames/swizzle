@@ -7,6 +7,7 @@
 // 世界観: 朝焼けの熱気球大会で、見習いの気球乗りがバーナーの火力を加減して高さごとに向きの違う風の層を乗り継ぎ、谷の大杉から張り出す枝の空いた側へ回り込みながら朝日の雲の上まで昇っていく
 // 残るもの: 正誤(CLEAR/GAME OVER) + 越えた枝の数・引っ掛からずに越えた数・残り時間のスコア
 // スタイル: PIXEL HD
+// @art-direction: stone
 
 (function (game) {
   var W = game.canvas.width, H = game.canvas.height;

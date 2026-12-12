@@ -7,6 +7,7 @@
 // 世界観: 渓谷の吊り橋を渡る給仕ロボット。強風にあおられるたびトレイの傾きを戻し、スープをこぼさず対岸まで運ぶ
 // 残るもの: 正誤(CLEAR/GAME OVER) + 保てた秒数
 // スタイル: 2000s ARCADE POP
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;

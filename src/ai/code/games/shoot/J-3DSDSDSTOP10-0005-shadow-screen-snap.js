@@ -7,6 +7,7 @@
 // 世界観: 夏祭りの影絵小屋で、裏方の人形遣いが障子窓に一瞬だけ出す影を客席の子どもが叩いて当てる「影当て」屋台に、名人の座をかけて挑む
 // 残るもの: 正誤(CLEAR/GAME OVER) + 当てた数・最速反応ms・お手つき数
 // スタイル: 1BIT INK
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;

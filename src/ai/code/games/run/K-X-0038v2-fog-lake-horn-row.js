@@ -7,6 +7,7 @@
 // 世界観: 霧の立ちこめた夜明け前の湖で、後ろ向きに座って漕ぐ手漕ぎボートの漕ぎ手が、見えない前方を両岸の霧笛の拍だけを頼りに読み、霧に隠れた岩を体重移動でかわして向こう岸の桟橋へ渡る
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・よけた岩の数・PERFECT/GOOD/NICE/MISS数・最大連続
 // スタイル: HD POST 3D
+// @art-direction: water
 var STYLE = { bg: ['#1c1d1f', '#4a4842'], main: ['#7a7468', '#5a5c5a', '#b8a888'], accent: ['#ffc070', '#c86a4a'] };
 
 (function (game) {

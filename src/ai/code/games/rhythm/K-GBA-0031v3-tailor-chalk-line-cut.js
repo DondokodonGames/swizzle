@@ -7,6 +7,7 @@
 // 世界観: 仕立て屋の裁断台で、裁ち職人が型紙のチョーク線の合図に合わせ、裁ち鋏で布を一息に裁っていく
 // 残るもの: 正誤(CLEAR/GAME OVER) + 判定スコア(PERFECT/GOOD/MISS数・食いの裁ち成功数・最大コンボ)
 // スタイル: 8bit HOME
+// @art-direction: fabric
 
 (function(game) {
   var STYLE = { bg: ['#00a844', '#005800'], main: ['#d82800', '#fcfcfc', '#00a844'], accent: ['#f8b800', '#000000'] };

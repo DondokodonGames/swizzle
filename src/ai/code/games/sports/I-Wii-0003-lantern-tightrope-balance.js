@@ -7,6 +7,7 @@
 // 世界観: 夜祭りの綱渡り芸。頭に灯篭を乗せた軽業師が、吹く風に逆らって左右に重心を戻しながら綱を渡り切る
 // 残るもの: 正誤(CLEAR/GAME OVER) + 渡り切った秒数
 // スタイル: TOON SHADE
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

@@ -7,6 +7,7 @@
 // 世界観: 個人経営の水族館バックヤードを任された見習い飼育員が、水槽内を泳ぐ魚の群れを見渡し、同じ種類が3匹並んだ瞬間を見極めて一息にスワイプで掬い取り、集めた資材で新しい水槽を飾る
 // 残るもの: 正誤(CLEAR/GAME OVER) + 掬えた回数
 // スタイル: PIXEL HD
+// @art-direction: water
 
 (function(game) {
   var W = game.canvas.width;

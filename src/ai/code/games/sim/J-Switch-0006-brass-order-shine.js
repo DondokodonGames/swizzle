@@ -7,6 +7,7 @@
 // 世界観: 港町の金物屋の店先、見習い職人が次々に差し出される注文札を見て、鈴・やかん・優勝杯・手提げ灯の中から頼まれた品だけを布でこすり上げ、待たせずに客へ手渡していく
 // 残るもの: 正誤(CLEAR/GAME OVER) + 仕上げた件数・最大コンボ・傷を付けた数
 // スタイル: MODERN AD-GAME
+// @art-direction: fabric
 
 (function(game) {
   var W = game.canvas.width;

@@ -7,6 +7,7 @@
 // 世界観: 職人が台の上の素材に浮かぶ切り筋を見せながら、刃をその線ぴったりになぞって一太刀で仕上げる工程を披露する
 // 残るもの: 正誤(CLEAR/GAME OVER) + 一致率
 // スタイル: MODERN AD-GAME
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;

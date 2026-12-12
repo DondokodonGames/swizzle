@@ -7,6 +7,7 @@
 // 世界観: 冬ごもり前の森の広場、リスの子が切り株を台にして、坂の樋から転がってくる硬さのちがう木の実を小槌で叩き割り、中身を潰さずに冬の蓄えのかごへ8個ためる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 集めた中身の数・金の実(PERFECT)数・潰した数
 // スタイル: 80s ISO
+// @art-direction: foliage
 
 (function(game) {
   var W = game.canvas.width;

@@ -7,6 +7,7 @@
 // 世界観: 月夜の沼地で、つば広の雨帽子に郵便かばんを掛けた夜便の配達人がランタンを提げ、浮き沈みする丸太を一歩ずつ渡って対岸の一軒家へ手紙を届ける(カエルの合唱が伴奏)
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・渡った丸太の数・PERFECT/GOOD/MISS数・最大連続
 // スタイル: 90s 16bit
+// @art-direction: light
 var STYLE = { bg: ['#14123a', '#3a2a6a'], main: ['#1e4a52', '#7a5030', '#5aa040'], accent: ['#ffb840', '#ff5a6a'] };
 
 (function(game) {

@@ -7,6 +7,7 @@
 // 世界観: 天井まで本棚が続く円い図書塔で、ばね靴をはいた司書見習いが返却本を頭に積んで弾み、拍の頂点ごとに上の棚へ跳び移って一冊ずつ本を返しながら天窓の閲覧台を目指す
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・登った段数・PERFECT/GOOD数・落ちた回数・最大コンボ
 // スタイル: 2000s HANDHELD PASTEL
+// @art-direction: wood
 
 (function (game) {
   var STYLE = { bg: ['#fff4fa', '#dcecff'], main: ['#ffb6d2', '#9fd4ff', '#ffe89a'], accent: ['#ffffff', '#7a5c9e'] };

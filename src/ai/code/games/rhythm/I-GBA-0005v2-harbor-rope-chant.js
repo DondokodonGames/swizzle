@@ -7,6 +7,7 @@
 // 世界観: 港町の路地裏で、縄跳び遊びの輪に入った漁師の娘が、回し手の子らが歌う舟歌の拍に合わせて跳び続け、歌が速くなっても最後まで輪から外れない
 // 残るもの: 正誤(CLEAR/GAME OVER) + PERFECT/GOOD数と最大コンボ
 // スタイル: 80s ISO
+// @art-direction: stone
 
 (function (game) {
   var W = game.canvas.width, H = game.canvas.height;

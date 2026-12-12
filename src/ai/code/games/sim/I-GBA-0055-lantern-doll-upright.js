@@ -7,6 +7,7 @@
 // 世界観: 夜店の景品棚。紙張りのランタン人形が横倒しになっている。閉店前に交互の揺すりだけで立て直す
 // 残るもの: 正誤(CLEAR/GAME OVER) + 立て直しにかかった揺すり回数
 // スタイル: 90s HANDHELD COLOR
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

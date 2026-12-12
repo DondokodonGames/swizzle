@@ -7,6 +7,7 @@
 // 世界観: ガラス玉工房の冷まし棚で、玉職人が段々の棚を拍ごとに転げ落ちてくるビー玉を、ゴム張りの受け台で打ち返して上の受け箱へ戻していく
 // 残るもの: 正誤(CLEAR/GAME OVER) + 判定スコア(PERFECT/GOOD/MISS数・最大コンボ・到達テンポ)
 // スタイル: 90s HANDHELD COLOR
+// @art-direction: stone
 
 (function(game) {
   var STYLE = { bg: ['#34423a', '#5d6b52', '#9c9a70'], main: ['#e2d6a8', '#86a596', '#c98a58'], accent: ['#dc6448', '#f0cf68'] };

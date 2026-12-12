@@ -7,6 +7,7 @@
 // 世界観: 合奏の輪の中、自分の持ち場に立つ演奏者。他の奏者は自動で音を刻み続け、自分は流れてくる自分のパートの音符だけを判定ラインで打つ
 // 残るもの: 正誤(CLEAR/GAME OVER) + 打てた音符数とPERFECT数
 // スタイル: 8bit HANDHELD
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

@@ -7,6 +7,7 @@
 // 世界観: 夜祭りの屋根裏を渡る集荷師が、打ち上がる火の粉の雨をかわしながら、風に流れる提灯果実だけを拾い集めて軒先の籠を満たす
 // 残るもの: 正誤(CLEAR/GAME OVER) + 集めた個数
 // スタイル: 2000s HANDHELD PASTEL
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

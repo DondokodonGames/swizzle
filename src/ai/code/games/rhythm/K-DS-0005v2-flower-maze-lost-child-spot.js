@@ -7,6 +7,7 @@
 // 世界観: 夜のライトアップをした花の迷路庭園で、案内係が拍ごとに生け垣の陰から顔を出す子どもたちの中から、迷子札に描かれた迷子の子を見つけ出す
 // 残るもの: 正誤(CLEAR/GAME OVER) + 見つけた回数・PERFECT数・最大コンボ・スコア
 // スタイル: 80s NEON
+// @art-direction: foliage
 (function (game) {
   var STYLE = { bg: ['#05041a', '#160a3a'], main: ['#00f0ff', '#ff2bd6', '#fff23a'], accent: ['#39ff6a', '#ffffff'] };
   var W = game.canvas.width;

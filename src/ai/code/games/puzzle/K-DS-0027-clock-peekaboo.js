@@ -7,6 +7,7 @@
 // 世界観: 独自デザインの時計塔にひそむ小さな生き物。文字盤を回る針が窓の印を指した瞬間だけ、顔を出して挨拶する
 // 残るもの: 正誤(CLEAR/GAME OVER) + 顔を出せた回数
 // スタイル: 2000s HANDHELD PASTEL
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

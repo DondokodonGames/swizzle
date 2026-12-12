@@ -7,6 +7,7 @@
 // 世界観: 夜明け前の峠の関所の門前で、二人の門番が相方の打ってみせた板木の節を一打ずつ交互に打ち分け、間を崩さずに開門の刻を告げて大門を開ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・きれいに返せた回の数・PERFECT/GOOD/MISS数・最大連続
 // スタイル: 8bit HOME
+// @art-direction: wood
 var STYLE = { bg: ['#000000', '#24188c'], main: ['#a85c18', '#fcfcfc', '#f8b800'], accent: ['#d82800', '#0078f8'] };
 
 (function(game) {

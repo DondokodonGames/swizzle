@@ -7,6 +7,7 @@
 // 世界観: 最後の1組まで絞られた撤収チームの一人が、残された最後の資材ケースを巡り、相手の守りが緩む一瞬を見極めて渾身の一撃を溜めて放つ
 // 残るもの: 正誤(CLEAR/GAME OVER) + 放った時の溜め量
 // スタイル: PIXEL HD
+// @art-direction: fabric
 
 (function(game) {
   var W = game.canvas.width;

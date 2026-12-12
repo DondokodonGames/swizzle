@@ -7,6 +7,7 @@
 // 世界観: 夜番の番小屋。腰に提灯を構えた見張り番が、見回りの目が光る間はぴくりとも動かず息を潜める
 // 残るもの: 正誤(CLEAR/GAME OVER) + やり過ごした回数
 // スタイル: 2010s FLAT MOBILE
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

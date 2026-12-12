@@ -7,6 +7,7 @@
 // 世界観: 光る森の小道を駆ける伝令の小さな生き物。根っこの前で開く光の門を見極め、正しい窓でジャンプして届け物を運びきる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 跳び越えた門数
 // スタイル: TOON SHADE
+// @art-direction: foliage
 
 (function(game) {
   var W = game.canvas.width;

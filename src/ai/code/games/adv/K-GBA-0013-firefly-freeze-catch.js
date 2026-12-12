@@ -7,6 +7,7 @@
 // 世界観: 夜の湿地の一本の枝。休むホタルを驚かせず、飛び立つ直前の翅の震えだけを狙って網を振る採集者
 // 残るもの: 正誤(CLEAR/GAME OVER) + 捕まえた匹数
 // スタイル: 90s 16bit
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

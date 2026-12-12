@@ -7,6 +7,7 @@
 // 世界観: 卓上模型レールの愛好家が、コントローラーを正確な長さで握り込んでミニカーの速度を作り、各コーナーを脱線せず駆け抜けさせる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 抜けたコーナー数
 // スタイル: SKEUOMORPH
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;

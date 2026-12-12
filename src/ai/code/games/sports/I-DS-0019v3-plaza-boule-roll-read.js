@@ -7,6 +7,7 @@
 // 世界観: 夏の夕方の石畳の広場で、麦わら帽子の老人が木の目標球めがけて鉄球を放り、石畳と砂地と坂の転がりを読んで目標球のそばにぴたりと止める
 // 残るもの: 正誤(CLEAR/GAME OVER) + 輪に止めた投数・目標球からの平均距離(m)
 // スタイル: 2000s BILLBOARD 3D
+// @art-direction: stone
 var STYLE = { bg: ['#4f6fb8', '#f4c27c'], main: ['#968e88', '#e0c68c', '#c8a070'], accent: ['#f2f2f6', '#d8463a'] };
 
 (function (game) {

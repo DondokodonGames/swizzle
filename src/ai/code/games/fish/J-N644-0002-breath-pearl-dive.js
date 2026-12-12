@@ -1,12 +1,13 @@
 // J-N644-0002-breath-pearl-dive.js
 // ブレスパールダイブ — 息が続く限り潜って真珠を集め、限界が来る前に自分の意思で浮上する
 // 操作: 押し続けると潜って真珠を集める(酸素が減っていく)。規定数を集めたら指を離して浮上する
-// 終わり: 離した時点で規定数以上の真珠を集めていれば成功。酸素切れまで潜り続けると失敗
+// 終わり: 離した時点で規定数以上の真珠を集めていれば成功。酸素切れまで潜り続けると失敗。開始から26秒で時間切れ
 // @mechanic: hold_charge
 // @theme: freedive_pearl_breath
 // 世界観: 素潜り漁師が、限られた酸素だけを頼りに海底の真珠を集められるだけ集め、限界の直前で自ら判断して浮上する
 // 残るもの: 正誤(CLEAR/GAME OVER) + 集めた真珠数
 // スタイル: 90s HANDHELD COLOR
+// @art-direction: water
 
 (function(game) {
   var W = game.canvas.width;
@@ -36,31 +37,51 @@
     game.draw.text(str, x, y, { size: sz, color: color, bold: true, align: align || 'center' });
   }
 
-  var DIVER_SPRITE = ['.##.', '####', '.##.', '##.#'];
-  var PEARL_SPRITE = ['.#.', '###', '.#.'];
+  var DIVER = [
+    '.....ssssss.....', '...ssmmmmmmss...', '..smmhhhhmmbbs..',
+    '..smhgggggmbbs..', '..smhgggggmmms..', '...ssmmmmmmsss..',
+    '....sccccccs....', '..ssccccccccss..', '.sccccccccccccs.',
+    '..sscccssccss...', '....scc..ccs....', '..ssscs..scss...'
+  ];
+  var diverPalette = { s: '#293250', m: '#bd8298', h: '#f2c7ad', b: '#eee1c4', g: '#507997', c: '#a37795' };
+  var SHELL = [
+    '..........rr..', '.......rrrrhr.', '....rrrhhhhhhr', '.rrrhhhhwhhhrr',
+    'rhhhhwwwhhhrr.', '.rrrhhhhrrr...', '...rrrrr......'
+  ];
+  var shellPalette = { r: '#694a75', h: '#b987a5', w: '#f4dbc4' };
 
   function bg() {
-    game.draw.gradient(0, H, [[0, C.surface], [0.18, C.bg], [1, C.bg2]]);
-    for (var i = 0; i < 4; i++) {
-      var by = (game.time.elapsed * 40 + i * 260) % (H + 200) - 100;
-      game.draw.circle(W * (0.2 + 0.2 * i), by, 10, C.surface, 0.3);
+    game.draw.gradient(0, H, [[0, '#42688a'], [0.28, '#669ca8'], [0.31, '#3b7a91'],
+      [0.62, '#315475'], [1, '#292c53']]);
+    game.draw.line(0, SURF_Y, W, SURF_Y, '#b8ded5', 7);
+    for (var i = 0; i < 11; i++) {
+      var bx = (i * 193 + 21) % W;
+      var by = SURF_Y + (H + i * 127 - (game.time.elapsed * (27 + i * 3)) % H) % (H - SURF_Y);
+      game.draw.circle(bx, by, 4 + i % 5 * 3, '#a5cfd4', 0.31);
+    }
+    for (var k = 0; k < 8; k++) {
+      var x = k * W / 7;
+      var y = H * 0.95 + Math.cos(k * 1.54) * 50;
+      game.draw.circle(x, y + 87, 112, '#3e3a63');
+      game.draw.line(x - 59, y + 30, x + 28, y - 8, '#655077', 12);
     }
   }
 
-  var pearls, charging, chargeT, danger, done, endWait, finished, ready, hitStop, shake, halfCalled, popT;
+  var pearls, charging, chargeT, danger, done, endWait, finished, ready, hitStop, shake, halfCalled, finger, rise;
 
   function initGame() {
     pearls = 0; charging = false; chargeT = 0; danger = false;
     done = false; endWait = 0; finished = false; halfCalled = false;
-    ready = 0.8; hitStop = 0; shake = 0; popT = 0;
+    ready = 0.8; hitStop = 0; shake = 0; finger = null; rise = 0;
   }
 
-  function diverY() { return SURF_Y + Math.min(1, chargeT / MAX_BREATH) * (DEEP_Y - SURF_Y); }
+  function diverY() { return SURF_Y + Math.min(1, chargeT / MAX_BREATH) * (DEEP_Y - SURF_Y) * (1 - rise); }
 
   function startDive() {
-    if (done || ready > 0 || hitStop > 0 || finished) return;
+    if (done || ready > 0 || hitStop > 0 || finished || charging) return false;
     charging = true;
-    game.audio.play('se_tap', 0.12);
+    game.audio.tone(340, 0.16, { wave: 'sine', slide: -165, volume: 0.19 });
+    return true;
   }
 
   function surfaceUp() {
@@ -84,11 +105,13 @@
     if (state === S.ATTRACT) { game.audio.play('se_coin'); state = S.PLAYING; initGame(); return; }
     if (state === S.RESULT) { state = S.ATTRACT; initGame(); demo.t = 0; return; }
   });
-  game.onPress(function(x, y) {
-    if (state === S.PLAYING) { game.audio.play('se_tap', 0.1); startDive(); }
+  game.onPress(function(x, y, id) {
+    if (state === S.PLAYING && startDive()) finger = id;
   });
-  game.onRelease(function(x, y) {
-    if (state === S.PLAYING) { game.audio.play('se_tap', 0.05); surfaceUp(); }
+  game.onRelease(function(x, y, id) {
+    if (state !== S.PLAYING || id !== finger) return;
+    finger = null;
+    surfaceUp();
   });
 
   function stepPlay(dt) {
@@ -98,18 +121,20 @@
     var after = Math.floor(chargeT / PEARL_INTERVAL);
     if (after > before) {
       pearls++;
-      popT = 0.2;
       var y = diverY();
       game.feedback.good(CX, y, { text: '+1', color: C.pearl });
       game.fx.burst(CX, y, { color: C.pearl, count: 10, speed: 260 });
-      game.audio.play('se_coin', 0.35);
+      game.audio.tone(470 + Math.min(pearls, NEEDED) * 55, 0.14, { wave: 'triangle', slide: 190, volume: 0.22 });
       if (pearls === Math.ceil(NEEDED / 2) && !halfCalled) {
         halfCalled = true;
         game.fx.popup('NICE', CX, y - 120, { color: C.gold, size: 32 });
         game.audio.play('se_milestone', 0.35);
       }
     }
-    danger = chargeT >= MAX_BREATH - DANGER_LEAD;
+    if (!danger && chargeT >= MAX_BREATH - DANGER_LEAD) {
+      danger = true;
+      game.audio.tone(240, 0.3, { wave: 'triangle', slide: -135, volume: 0.23 });
+    }
     if (chargeT >= MAX_BREATH) {
       charging = false; ok = false; finished = true; hitStop = 0.3; shake = 0.3;
       game.feedback.bad(CX, diverY(), { text: 'MISS' });
@@ -121,10 +146,21 @@
   function drawScene() {
     var y = diverY();
     var wobble = Math.sin(game.time.elapsed * 4) * 6;
-    game.draw.sprite(DIVER_SPRITE, { '#': danger ? C.bad : C.diver }, CX + wobble, y, 26, { anchor: 'center' });
-    if (charging || popT > 0) {
-      var s = 1 + (popT > 0 ? popT * 2 : 0);
-      game.draw.sprite(PEARL_SPRITE, { '#': C.pearlShade }, CX + 70, y - 20, 14 * (popT > 0 ? s : 1), { anchor: 'center' });
+    for (var i = 0; i < NEEDED; i++) {
+      var shellX = CX + (i % 2 ? 112 : -112);
+      var shellY = SURF_Y + (i + 1) * PEARL_INTERVAL / MAX_BREATH * (DEEP_Y - SURF_Y);
+      if (i >= pearls) {
+        game.draw.sprite(SHELL, shellPalette, shellX, shellY, 7, { anchor: 'center', flipX: i % 2 === 0 });
+      }
+      var markX = CX - (NEEDED - 1) * 27 + i * 54;
+      game.draw.circle(markX, H * 0.21, 17, i < pearls ? '#f9ebc9' : '#3d5272');
+      if (i < pearls) game.draw.circle(markX - 4, H * 0.21 - 4, 6, '#fff9e5');
+    }
+    game.draw.sprite(DIVER, diverPalette, CX + wobble, y, 14, { anchor: 'center' });
+    if (danger) game.draw.circle(CX, y, 108, C.bad, 0.23);
+    else if (charging && pearls >= NEEDED) {
+      game.draw.line(CX + 119, y + 15, CX + 147, y - 14, '#f9ebc9', 7);
+      game.draw.line(CX + 147, y - 14, CX + 175, y + 15, '#f9ebc9', 7);
     }
   }
 
@@ -135,49 +171,38 @@
     endWait = 1.3;
   }
 
-  var demo = { t: 0, gx: CX, gy: SURF_Y, press: false };
+  var demo = { t: 0, gx: CX + 142, gy: SURF_Y + 80, press: false };
   function stepDemo(dt) {
+    var before = demo.t % 3.65;
     demo.t += dt;
-    var cyc = demo.t % 3.6;
-    if (cyc < dt || demo.t <= dt) { pearls = 0; charging = false; chargeT = 0; danger = false; }
-    if (cyc < 0.3) { charging = false; demo.press = false; }
-    else if (cyc < 2.4) {
-      charging = true; demo.press = true;
-      var before = Math.floor(chargeT / PEARL_INTERVAL);
-      chargeT = cyc - 0.3;
-      var after = Math.floor(chargeT / PEARL_INTERVAL);
-      if (after > before && after <= NEEDED) {
-        pearls = after;
-        game.feedback.good(CX, diverY(), { text: '+1', color: C.pearl });
-        game.audio.play('se_good', 0.2);
-      }
-      danger = chargeT >= MAX_BREATH - DANGER_LEAD;
-    } else if (cyc < 2.6) {
-      charging = false; demo.press = false;
-      if (!done) {
-        game.feedback.good(CX, diverY(), { text: 'CLEAR', color: C.good });
-        game.audio.play('se_good', 0.25);
-      }
-    } else { charging = false; }
-    demo.gx = CX; demo.gy = diverY();
+    var cycle = demo.t % 3.65;
+    var diveTime = Math.max(0, Math.min(NEEDED * PEARL_INTERVAL, (cycle - 0.25) * 2.7));
+    var releaseAt = 0.25 + NEEDED * PEARL_INTERVAL / 2.7 + 0.22;
+    chargeT = diveTime;
+    pearls = Math.min(NEEDED, Math.floor((chargeT + 1e-8) / PEARL_INTERVAL));
+    charging = cycle >= 0.25 && cycle < releaseAt;
+    rise = Math.max(0, Math.min(1, (cycle - releaseAt) / 0.7));
+    demo.press = charging;
+    demo.gy = diverY() + 62;
+    if (before < releaseAt && cycle >= releaseAt) {
+      game.fx.burst(CX, diverY(), { color: C.pearl, count: 14, speed: 260 });
+    }
   }
 
-  game.onUpdate(function(dt) {
-    if (popT > 0) popT -= dt;
+  var ROUND_DEADLINE = 26;
+  var roundTimeLeft = ROUND_DEADLINE;
 
+  game.onUpdate(function(dt) {
     if (state === S.ATTRACT) {
+      roundTimeLeft = ROUND_DEADLINE;
       if (pearls === undefined) initGame();
       bg();
       stepDemo(dt);
       drawScene();
-      game.draw.hand(demo.gx + 90, demo.gy + 60, { press: demo.press, scale: 14 });
+      game.draw.hand(demo.gx, demo.gy, { press: demo.press, scale: 14 });
       txt(GAME_TITLE, W / 2, H * 0.09, 40, C.white);
       txt('BEST ' + (game.best > 0 ? game.best : '-'), W / 2, H * 0.13, 22, C.gold);
-      if (Math.floor(game.time.elapsed * 1.8) % 2 === 0) {
-        txt('► 100円 投入 ◄', W / 2, H * 0.94, 38, C.gold);
-      } else {
-        txt('INSERT COIN', W / 2, H * 0.94, 26, C.white);
-      }
+      txt('TAP TO START', W / 2, H * 0.94, 36, C.white);
       return;
     }
 
@@ -191,7 +216,12 @@
       return;
     }
 
+    if (state === S.PLAYING && !done) {
+      roundTimeLeft = Math.max(0, roundTimeLeft - dt);
+      if (roundTimeLeft === 0) { ok = false; finished = true; finish(); }
+    }
     if (done) {
+      if (ok) rise = Math.min(1, rise + dt / 0.7);
       endWait -= dt;
       if (endWait <= 0) {
         state = S.RESULT;
@@ -217,6 +247,10 @@
     game.draw.rect(60, 150, bw, 16, C.ink, 0.35);
     game.draw.rect(60, 150, bw * (1 - pct), 16, danger ? C.bad : C.surface);
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.5, 54, C.gold);
+    if (state === S.PLAYING) {
+      game.draw.rect(52, 16, W - 104, 9, '#182032', 0.6);
+      game.draw.rect(52, 16, (W - 104) * roundTimeLeft / ROUND_DEADLINE, 9, roundTimeLeft <= 5 ? '#f57377' : '#cde9e8');
+    }
   });
 
   game.onStart(function() {

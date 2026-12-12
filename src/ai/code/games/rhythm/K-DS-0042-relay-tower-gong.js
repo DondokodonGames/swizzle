@@ -7,6 +7,7 @@
 // 世界観: 山あいに並ぶ中継塔。鐘突き番が、遠くの塔から届く音の拍を聞き取り、自分の吊り鐘をバチで打って次の塔へ合図を送り継ぐ
 // 残るもの: 正誤(送信完了/中継途絶) + 打てた拍数と最大連続数
 // スタイル: 8bit HANDHELD
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

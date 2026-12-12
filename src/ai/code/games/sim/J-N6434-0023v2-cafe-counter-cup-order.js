@@ -7,6 +7,7 @@
 // 世界観: 朝の混み合う喫茶店のカウンターで、新人のバリスタが常連客たちが次々に指さした柄違いのカップの順番を覚え、伝票なしで同じ順に淹れてそれぞれの客の前へ出していく
 // 残るもの: 正誤(CLEAR/GAME OVER) + 出した杯数・すぐ出せたPERFECT数・残り秒スコア
 // スタイル: 90s HANDHELD COLOR
+// @art-direction: wood
 var STYLE = { bg: ['#d8c8a0', '#a89878'], main: ['#7a5a40', '#c87860', '#6a8a7a'], accent: ['#e8c060', '#b84a48'] };
 
 (function(game) {

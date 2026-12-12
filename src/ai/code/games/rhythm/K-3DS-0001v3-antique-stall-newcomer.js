@@ -7,6 +7,7 @@
 // 世界観: 晴れた日の骨董市の露店で、店番の子がござに並んだ古道具に風呂敷をかけ直すたびに新しく加わる一品を、楽隊の三拍子に乗って見つけ出し値札の鈴を鳴らす
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・見つけた数・PERFECT/GOOD/MISS数・最大コンボ
 // スタイル: 2000s ARCADE POP
+// @art-direction: wood
 
 (function (game) {
   var STYLE = { bg: ['#fff4fb', '#bfe6ff'], main: ['#ff3a5a', '#3a7aff', '#ffcc00'], accent: ['#ffffff', '#2ad06a'] };

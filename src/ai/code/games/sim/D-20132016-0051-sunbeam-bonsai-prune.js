@@ -7,6 +7,7 @@
 // 世界観: 屋上の小さな鉢植え。伸び放題の枝が陽だまりを遮っており、庭師が枝を刈って木を陽の当たる高さまで育てる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 刈り取った枝数
 // スタイル: 2000s HANDHELD PASTEL
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;

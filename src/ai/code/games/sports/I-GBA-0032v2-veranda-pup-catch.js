@@ -7,6 +7,7 @@
 // 世界観: 真夏の縁側で、腹ぺこの子犬が家の人に左右から放り上げられるおやつの落ちる先を弧の出だしで読み、板の目を跳ね渡って先回りして口で受け止める
 // 残るもの: 正誤(CLEAR/GAME OVER) + 食べた数・落とした数・先回りでのPERFECT数・スコア
 // スタイル: HYPERCASUAL 3D
+// @art-direction: wood
 
 (function (game) {
   var W = game.canvas.width;

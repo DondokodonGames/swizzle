@@ -7,6 +7,7 @@
 // 世界観: 川べりの大木に住むリスの配達係が、揺れる枝の上から放物線を読んでどんぐりを放り、行き来する冬支度いかだの籠へ届ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 籠に入れた数・ど真ん中(PERFECT)数
 // スタイル: MODERN AD-GAME
+// @art-direction: water
 
 (function(game) {
   var W = game.canvas.width;

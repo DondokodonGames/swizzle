@@ -7,6 +7,7 @@
 // 世界観: 河原の普請場。地面に半分刺さった杭を、大きな掛矢を担いだ作業員が拍に合わせて打ち込み、深く沈めていく
 // 残るもの: 正誤(CLEAR/GAME OVER) + 沈めた杭の深さ(打ち込み回数)
 // スタイル: 8bit HANDHELD
+// @art-direction: water
 
 (function(game) {
   var W = game.canvas.width;

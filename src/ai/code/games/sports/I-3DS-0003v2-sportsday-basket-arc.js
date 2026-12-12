@@ -7,6 +7,7 @@
 // 世界観: 秋の運動会の校庭で、玉入れ係の子が先生の立て替える高いかごを見上げ、腕の振りの高さで弧を読んで紅白玉を放り上げ、かごへ落とし込む
 // 残るもの: 正誤(CLEAR/GAME OVER) + 入った玉の数・ぴったり入った数
 // スタイル: 2000s HANDHELD PASTEL
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;

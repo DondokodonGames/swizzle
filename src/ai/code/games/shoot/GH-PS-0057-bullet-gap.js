@@ -7,6 +7,7 @@
 // 世界観: 見下ろしの戦場。上から弾幕の列が繰り返し迫る。列ごとに隙間の位置が変わる。自機の当たり判定は小さく、隙間の端でもすり抜けられる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 抜けた列数
 // スタイル: MODERN AD-GAME
+// @art-direction: fabric
 
 (function(game) {
   var W = game.canvas.width;   // 1080

@@ -1,12 +1,13 @@
 // K-X-0017-gauntlet-shape-runner.js
 // 決め振り回廊 — あらかじめ決まった振り付けの障害物回廊を、形に合わせて跳ぶ・くぐる・かわす
 // 操作: 迫る障害物の形を見て、低い塊は上へ、頭上の梁は下へ、左右の壁はその場から離れる方向へスワイプする
-// 終わり: 決められた9個の障害物すべてを正しい動作でこなせば成功。1回でも動作を外せば失敗
+// 終わり: 決められた9個の障害物すべてを正しい動作でこなせば成功。1回でも動作を外せば失敗。開始から26秒で時間切れ
 // @mechanic: camera_run
 // @theme: fixed_choreography_gauntlet
 // 世界観: 工房地下に組まれた一本道の試練回廊。あらかじめ決められた9つの障害物の並びを、駆け抜ける配達係が形どおりの動きでこなしていく
 // 残るもの: 正誤(CLEAR/GAME OVER) + こなせた個数
 // スタイル: 90s 16bit
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;
@@ -182,8 +183,12 @@
     demo.gx = DX; demo.gy = RY;
   }
 
+  var ROUND_DEADLINE = 26;
+  var roundTimeLeft = ROUND_DEADLINE;
+
   game.onUpdate(function(dt) {
     if (state === S.ATTRACT) {
+      roundTimeLeft = ROUND_DEADLINE;
       if (events === undefined) initGame();
       bg();
       stepDemo(dt);
@@ -207,6 +212,10 @@
       return;
     }
 
+    if (state === S.PLAYING && !done) {
+      roundTimeLeft = Math.max(0, roundTimeLeft - dt);
+      if (roundTimeLeft === 0) { ok = false; finished = true; finish(); }
+    }
     if (done) {
       endWait -= dt;
       if (endWait <= 0) {
@@ -233,6 +242,10 @@
     game.draw.rect(60, 150, barW, 14, C.ink, 0.5);
     game.draw.rect(60, 150, barW * (cleared / TOTAL), 14, C.gold);
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.5, 58, C.gold);
+    if (state === S.PLAYING) {
+      game.draw.rect(52, 16, W - 104, 9, '#182032', 0.6);
+      game.draw.rect(52, 16, (W - 104) * roundTimeLeft / ROUND_DEADLINE, 9, roundTimeLeft <= 5 ? '#f57377' : '#cde9e8');
+    }
   });
 
   game.onStart(function() {

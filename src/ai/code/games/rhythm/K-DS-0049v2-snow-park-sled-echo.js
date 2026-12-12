@@ -7,6 +7,7 @@
 // 世界観: 雪の公園の斜面で、そりに乗った子どもが、先に滑った父のそりの跡を同じ拍でなぞって滑り下り、曲がり方を覚えていく
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・PERFECT/GOOD/MISS数・通した旗の数・最大コンボ・跡の一致率
 // スタイル: 2000s ARCADE POP
+// @art-direction: ice
 var STYLE = { bg: ['#8fd8ff', '#fff0fa'], main: ['#ff3c8c', '#1e8cff', '#ffd200'], accent: ['#ffffff', '#3cdc5a'] };
 
 (function(game) {

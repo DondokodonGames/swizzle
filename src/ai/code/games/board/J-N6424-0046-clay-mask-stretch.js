@@ -7,6 +7,7 @@
 // 世界観: 窯の村の仮面祭りの朝、見習い陶工が焼く前のやわらかい粘土の顔を指でつまんで伸ばし、壁に並ぶお手本の仮面と同じ面相に整えていく
 // 残るもの: 正誤(CLEAR/GAME OVER) + 合わせた面の数とPERFECT数
 // スタイル: TOON SHADE
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

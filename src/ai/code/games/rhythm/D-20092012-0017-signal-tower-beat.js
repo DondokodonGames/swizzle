@@ -7,6 +7,7 @@
 // 世界観: 夜の岬に立つ信号塔。降り注ぐ光の粒を拍に合わせて叩き、塔いっぱいに音楽の灯をともす
 // 残るもの: 正誤(CLEAR/GAME OVER) + 叩けたノーツ数
 // スタイル: 80s NEON
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;

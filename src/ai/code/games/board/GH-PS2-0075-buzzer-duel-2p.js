@@ -1,12 +1,13 @@
 // GH-PS2-0075-buzzer-duel-2p.js
 // ブザーデュエル2P — 1台の画面を上下分割し、合図が光った瞬間だけ自分側をタップして早押し
 // 操作: 画面上半分がP2、下半分がP1。中央ランプが光った瞬間に自分側をタップ。光る前のタップはお手つき
-// 終わり: 3本先取で決着。5本目は得点2倍のゴールデンラウンド
+// 終わり: 3本先取で決着。5本目は得点2倍のゴールデンラウンド。開始から26秒で時間切れ
 // @mechanic: duel_2p
 // @theme: split_screen_buzzer_hall
 // 世界観: 1台の筐体を上下から挟んで向き合う早押しホール。合図が光る間隔は毎回変わり、お手つきは相手に1本を献上する
 // 残るもの: 勝敗(CLEAR/GAME OVER) + 本数
 // スタイル: 8bit HOME
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;   // 1080
@@ -151,8 +152,12 @@
     }
   }
 
+  var ROUND_DEADLINE = 26;
+  var roundTimeLeft = ROUND_DEADLINE;
+
   game.onUpdate(function(dt) {
     if (state === S.ATTRACT) {
+      roundTimeLeft = ROUND_DEADLINE;
       if (p1Score === undefined) initGame();
       tileBg();
       stepDemo(dt);
@@ -181,6 +186,10 @@
     }
 
     // ── PLAYING ──
+    if (state === S.PLAYING && !done) {
+      roundTimeLeft = Math.max(0, roundTimeLeft - dt);
+      if (roundTimeLeft === 0) { ok = false; finished = true; finish(); }
+    }
     if (done) {
       endWait -= dt;
       if (endWait <= 0) {
@@ -205,6 +214,10 @@
 
     txt(p1Score + ' / ' + WIN, CX, H * 0.98, 24, C.gold);
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', CX, CY - 90, 54, C.gold);
+    if (state === S.PLAYING) {
+      game.draw.rect(52, 16, W - 104, 9, '#182032', 0.6);
+      game.draw.rect(52, 16, (W - 104) * roundTimeLeft / ROUND_DEADLINE, 9, roundTimeLeft <= 5 ? '#f57377' : '#cde9e8');
+    }
   });
 
   game.onStart(function() {

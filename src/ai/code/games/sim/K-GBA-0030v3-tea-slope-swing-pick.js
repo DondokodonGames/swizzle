@@ -7,6 +7,7 @@
 // 世界観: 山の斜面に段々と続く茶畑で、茶摘みの娘が左右の畝のあいだを上りながら、跳ねる拍で交互に顔を出す新芽を左右の手で摘んで背中のかごへ入れる
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・摘んだ芽の数・PERFECT/GOOD/MISS数・最大コンボ
 // スタイル: NEO-RETRO
+// @art-direction: foliage
 
 (function(game) {
   var STYLE = { bg: ['#22303c', '#2f5a3a'], main: ['#5e9a4e', '#2f5a3a', '#f1e6c8'], accent: ['#d4ff3a', '#e8577a'] };

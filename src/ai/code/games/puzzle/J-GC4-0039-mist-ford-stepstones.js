@@ -7,6 +7,7 @@
 // 世界観: 霧の渓谷に渡し守がいなくなった朝、巻物を背負った飛脚が、崩れかけた古い飛び石の中から無傷の一つだけを見抜き、足元が崩れる前に向こう岸まで跳び渡る
 // 残るもの: 正誤(CLEAR/GAME OVER) + 渡った段数・残り時間
 // スタイル: 1BIT INK
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

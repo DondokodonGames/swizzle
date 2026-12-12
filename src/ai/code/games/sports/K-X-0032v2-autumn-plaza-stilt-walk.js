@@ -7,6 +7,7 @@
 // 世界観: 秋の祭りの広場で開かれる竹馬競争で、はちまきの少年が高い竹馬に乗り、旗飾りの綱が揺れる拍に合わせて傾いた側へ足を踏み出しながら体を真っ直ぐに戻し、決勝の線まで歩き切る
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・進んだ歩数・PERFECT/GOOD/MISS数・NICE数・最大連続
 // スタイル: 90s HANDHELD COLOR
+// @art-direction: foliage
 var STYLE = { bg: ['#3a4440', '#7a7458'], main: ['#d8b070', '#c86a3a', '#6a8a6a'], accent: ['#e05a40', '#f0e0b0'] };
 
 (function (game) {

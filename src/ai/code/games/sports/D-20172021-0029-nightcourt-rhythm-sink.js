@@ -7,6 +7,7 @@
 // 世界観: 深夜営業のストリートコートに居残った一人の挑戦者が、揺れる照準を見極めてボールを連続でリングに沈め続ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 連続で沈めた本数
 // スタイル: PIXEL HD
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

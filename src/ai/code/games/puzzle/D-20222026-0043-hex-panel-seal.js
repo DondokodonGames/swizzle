@@ -7,6 +7,7 @@
 // 世界観: 停電した地下管制室で、技師見習いが六角コネクタパネルを一枚ずつ正しい形のスロットへ嵌め、回路を隙間なく復旧させる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 埋めたスロット数
 // スタイル: NEO-RETRO
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

@@ -7,6 +7,7 @@
 // 世界観: 下町の駄菓子屋の奥の間で、店番の少女が大瓶から拍ごとにざるへ転がり出る色とりどりの飴玉の中から同じ色の二つを見つけ、拍に乗って二つずつ紙袋に詰めていく
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・詰めた組数・PERFECT/GOOD/MISS数・最大コンボ
 // スタイル: 90s HANDHELD COLOR
+// @art-direction: wood
 var STYLE = { bg: ['#e9dcb8', '#c9b48a'], main: ['#6b4a32', '#c8584f', '#5a86b8'], accent: ['#d8c860', '#3a2a20'] };
 
 (function(game) {

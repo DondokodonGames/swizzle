@@ -7,6 +7,7 @@
 // 世界観: 雲の上の峠に置かれた渡り鳥の関所で、見習いのフクロウの関所番が、群れで飛び過ぎていく鳥たちの首に下がった小さな旅券へ、止まってくれない相手の動きを読んで一羽ずつ判を押していく
 // 残るもの: 正誤(CLEAR/GAME OVER) + 判の点数・PERFECT数・空押し数
 // スタイル: 2000s HANDHELD PASTEL
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;

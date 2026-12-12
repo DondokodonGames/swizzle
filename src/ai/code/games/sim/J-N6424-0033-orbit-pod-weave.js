@@ -7,6 +7,7 @@
 // 世界観: 宇宙飛行候補生が球体の保護ポッドに乗り、無重力訓練場の四方から迫る訓練カプセルをホールド移動でかわし続け、規定時間浮遊し続ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + かわした数
 // スタイル: VOXEL BLOCK
+// @art-direction: fabric
 
 (function(game) {
   var W = game.canvas.width;

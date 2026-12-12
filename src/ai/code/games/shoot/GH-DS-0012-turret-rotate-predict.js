@@ -1,12 +1,13 @@
 // GH-DS-0012-turret-rotate-predict.js
 // ターレットリード — 砲塔を指で回し、動く標的の先を読んで3発当てる
 // 操作: 砲塔の支点を中心に指で円弧を描いて回転させ、狙いを定めてから指を離すと発射。着弾まで時間がかかるので先読みが要る
-// 終わり: 3発命中で成功。5発撃って3発に届かなければ失敗
+// 終わり: 3発命中で成功。5発撃って3発に届かなければ失敗。開始から26秒で時間切れ
 // @mechanic: rotate_gesture
 // @theme: coastal_battery_lead
 // 世界観: 岸壁の防衛砲塔。沖を横切る標的艇を狙う。砲弾は着弾まで間があるので、今の位置ではなく先の位置に構える
 // 残るもの: 正誤(CLEAR/GAME OVER) + 命中数/発射数
 // スタイル: 90s PRE-RENDER
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;   // 1080
@@ -59,7 +60,11 @@
 
   function clampAim(a) { return Math.max(-Math.PI * 0.95, Math.min(-Math.PI * 0.05, a)); }
 
+  var ROUND_DEADLINE = 26;
+  var roundTimeLeft;
+
   function initGame() {
+    roundTimeLeft = ROUND_DEADLINE;
     aimAngle = -Math.PI / 2; dragging = false; tickAngle = aimAngle;
     targetT = 0; targetSpeed = 0.55; targetBoostT = 0;
     shells = []; hits = 0; shots = 0;
@@ -188,6 +193,10 @@
     }
 
     // ── PLAYING ──
+    if (!done) {
+      roundTimeLeft = Math.max(0, roundTimeLeft - dt);
+      if (roundTimeLeft === 0) { ok = false; finish(); }
+    }
     if (done) {
       endWait -= dt;
       if (endWait <= 0) {
@@ -238,6 +247,8 @@
       var lit = ma <= aimAngle + 0.09;
       game.draw.circle(meterCx + Math.cos(ma) * meterR, meterCy + Math.sin(ma) * meterR, 6, lit ? C.gold : C.metal2, lit ? 1 : 0.5);
     }
+    game.draw.rect(52, 16, W - 104, 9, '#182032', 0.6);
+    game.draw.rect(52, 16, (W - 104) * roundTimeLeft / ROUND_DEADLINE, 9, roundTimeLeft <= 5 ? '#f57377' : '#cde9e8');
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.30, 56, C.gold);
   });
 

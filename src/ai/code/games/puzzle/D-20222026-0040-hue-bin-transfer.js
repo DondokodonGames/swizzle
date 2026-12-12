@@ -7,6 +7,7 @@
 // 世界観: 資材倉庫の仕分け係が、色の混ざった棚から棚へ資材を移し替え、同じ色だけの山へとまとめ上げる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 移し替えた数
 // スタイル: 2000s HANDHELD PASTEL
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;

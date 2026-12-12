@@ -7,6 +7,7 @@
 // 世界観: 木造校舎の長い廊下で、牛乳かごを抱えた給食当番の子が、左右の教室から開く扉と出てくる机や掃除当番を見て進む向きを払って切り替え、職員室まで駆け抜ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 抜けた扉の数・ぎりぎり回避数・残った牛乳
 // スタイル: 8bit HOME
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;

@@ -7,6 +7,7 @@
 // 世界観: 山あいの石橋の上、竹竿に輪網を吊った川番の子が、瀬を跳び越えていくヤマメの弧を目で追い、橋の真下を横切る一瞬に網を落として夕餉の6匹をそろえる
 // 残るもの: 正誤(CLEAR/GAME OVER) + すくった数・金ヤマメ数・空振り数
 // スタイル: 8bit HANDHELD
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

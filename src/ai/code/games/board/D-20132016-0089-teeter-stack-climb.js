@@ -1,12 +1,13 @@
 // D-20132016-0089-teeter-stack-climb.js
 // ティーター・スタック・クライム — 風に揺れる岩場で、一人で動物たちを崩さず積み上げる
 // 操作: 左右に揺れる動物を、真下の安全な帯の上でタップして積む
-// 終わり: 規定数を崩さず積めれば成功。安全な帯を外して積めば崩れて失敗
+// 終わり: 規定数を崩さず積めれば成功。安全な帯を外して積めば崩れて失敗。開始から26秒で時間切れ
 // @mechanic: stack
 // @theme: solo_animal_stack_tower
 // 世界観: 旅の芸人が、風に揺れる岩場の上でつぎつぎと運ばれてくる動物たちを一人で積み上げ、崩さず目標の高さを目指す
 // 残るもの: 正誤(CLEAR/GAME OVER) + 積み上げた段数
 // スタイル: VOXEL BLOCK
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;
@@ -55,7 +56,11 @@
 
   var BASE_Y = 0.8, STEP_Y = 0.075;
 
+  var ROUND_DEADLINE = 26;
+  var roundTimeLeft;
+
   function initGame() {
+    roundTimeLeft = ROUND_DEADLINE;
     stack = []; centerX = W * 0.5; swingX = W * 0.5; swingDir = 1; windSpeed = 0.9;
     animalIdx = Math.floor(game.random(0, 4)); topple = 0;
     done = false; endWait = 0; finished = false;
@@ -176,6 +181,10 @@
       return;
     }
 
+    if (!done) {
+      roundTimeLeft = Math.max(0, roundTimeLeft - dt);
+      if (roundTimeLeft === 0) { ok = false; finish(); }
+    }
     if (done) {
       endWait -= dt;
       if (endWait <= 0) {
@@ -200,6 +209,8 @@
     txt(stack.length + ' / ' + TARGET, W / 2, H * 0.06, 30, C.white);
     game.draw.rect(60, 150, W - 120, 16, C.ink, 0.5);
     game.draw.rect(60, 150, (W - 120) * (stack.length / TARGET), 16, C.gold);
+    game.draw.rect(52, 16, W - 104, 9, '#182032', 0.6);
+    game.draw.rect(52, 16, (W - 104) * roundTimeLeft / ROUND_DEADLINE, 9, roundTimeLeft <= 5 ? '#f57377' : '#cde9e8');
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.5, 56, C.gold);
   });
 

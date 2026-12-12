@@ -7,6 +7,7 @@
 // 世界観: 珊瑚の潟湖で、素潜り漁の見習いが一人前の証の息こらえに挑む。海底の噴き出し口から湧く甘い空気の泡に誘われても手を伸ばさず、浮き上がる体をひれで沈めて耐え抜く
 // 残るもの: 正誤(CLEAR/GAME OVER) + こらえた秒数と平均深度
 // スタイル: PIXEL HD
+// @art-direction: water
 
 (function (game) {
   var W = game.canvas.width;

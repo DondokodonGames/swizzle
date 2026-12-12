@@ -7,6 +7,7 @@
 // 世界観: 渓谷の斜面レースに挑む見習い冒険者が、硬い殻に乗って坂を滑り降り、迫る岩や倒木を避けながらゴールを目指す
 // 残るもの: 正誤(CLEAR/GAME OVER) + 滑り切った距離
 // スタイル: VOXEL BLOCK
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

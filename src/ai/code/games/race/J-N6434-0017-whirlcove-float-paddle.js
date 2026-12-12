@@ -7,6 +7,7 @@
 // 世界観: 入り江の薬草小屋で働く見習い薬師のハリネズミが、潮どきに渦がいくつも巻く水面を浮き輪で横切り、夕方までに対岸の桟橋へ薬草籠を届ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 進んだ距離の割合と同時こぎの回数
 // スタイル: 2000s HANDHELD PASTEL
+// @art-direction: foliage
 
 (function(game) {
   var W = game.canvas.width;

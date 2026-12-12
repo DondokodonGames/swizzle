@@ -7,6 +7,7 @@
 // 世界観: 氷の洞窟を掘り進む採掘ロボット。行く手を塞ぐ薄い氷ガラスの膜が次々と迫る中、主砲で撃ち抜きながら奥へ前進する
 // 残るもの: 正誤(CLEAR/GAME OVER) + 撃ち抜いた枚数
 // スタイル: 90s BIG SPRITE
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

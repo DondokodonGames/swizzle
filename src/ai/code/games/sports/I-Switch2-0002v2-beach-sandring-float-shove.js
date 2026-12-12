@@ -7,6 +7,7 @@
 // 世界観: 夏の海の家の砂浜で、少年が棒で描いた砂の輪の中に置いた大きな浮き輪人形と向かい合い、人形がこちらへ倒れてきた瞬間だけ両手で連打して押し込み、輪の外まで押し出す力くらべ
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・押し出した数・PERFECT数・押し返された回数
 // スタイル: VOXEL BLOCK
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;
@@ -145,23 +146,27 @@
 
   function drawBeach() {
     var t = game.time.elapsed;
-    game.draw.gradient(0, GROUND - 240, [[0, C.sky], [1, '#dff4ff']]);
-    // 海(ブロックの波)
-    for (var row = 0; row < 4; row++) {
-      var y = GROUND - 240 + row * 40;
-      for (var x = -40; x < W + 40; x += 40) {
-        var ph = Math.sin(t * 2 + x * 0.02 + row) > 0.6 ? C.white : (row % 2 ? C.sea : shade(C.sea, 1.1));
-        game.draw.rect(x + (row % 2) * 20 + Math.sin(t + row) * 6, y, 40, 40, ph);
+    if (game.draw.hasImage && game.draw.hasImage('scene')) {
+      game.draw.image('scene', 0, 0, W, H);
+    } else {
+      game.draw.gradient(0, GROUND - 240, [[0, C.sky], [1, '#dff4ff']]);
+      // 海(ブロックの波)
+      for (var row = 0; row < 4; row++) {
+        var y = GROUND - 240 + row * 40;
+        for (var x = -40; x < W + 40; x += 40) {
+          var ph = Math.sin(t * 2 + x * 0.02 + row) > 0.6 ? C.white : (row % 2 ? C.sea : shade(C.sea, 1.1));
+          game.draw.rect(x + (row % 2) * 20 + Math.sin(t + row) * 6, y, 40, 40, ph);
+        }
       }
+      // 砂浜(3段の帯)
+      game.draw.rect(0, GROUND - 80, W, H - GROUND + 80, C.sand);
+      for (var c = 0; c < 26; c++) game.draw.rect((c * 97) % W, GROUND + 60 + (c * 53) % 500, 12, 12, C.sand2);
+      // パラソルと海の家(ブロック積み)
+      for (var k = 0; k < 6; k++) cube(60 + k * 48, GROUND - 120, 44, k % 2 ? C.red : C.white);
+      for (var k2 = 0; k2 < 4; k2++) cube(108 + k2 * 48, GROUND - 164, 44, k2 % 2 ? C.white : C.red);
+      cube(170, GROUND - 90, 24, C.sand3); cube(170, GROUND - 66, 24, C.sand3);
+      for (var hx = 0; hx < 5; hx++) for (var hy = 0; hy < 3; hy++) cube(760 + hx * 56, GROUND - 160 - hy * 56, 54, hy === 2 ? C.teal : '#f0e8d8');
     }
-    // 砂浜(3段の帯)
-    game.draw.rect(0, GROUND - 80, W, H - GROUND + 80, C.sand);
-    for (var c = 0; c < 26; c++) game.draw.rect((c * 97) % W, GROUND + 60 + (c * 53) % 500, 12, 12, C.sand2);
-    // パラソルと海の家(ブロック積み)
-    for (var k = 0; k < 6; k++) cube(60 + k * 48, GROUND - 120, 44, k % 2 ? C.red : C.white);
-    for (var k2 = 0; k2 < 4; k2++) cube(108 + k2 * 48, GROUND - 164, 44, k2 % 2 ? C.white : C.red);
-    cube(170, GROUND - 90, 24, C.sand3); cube(170, GROUND - 66, 24, C.sand3);
-    for (var hx = 0; hx < 5; hx++) for (var hy = 0; hy < 3; hy++) cube(760 + hx * 56, GROUND - 160 - hy * 56, 54, hy === 2 ? C.teal : '#f0e8d8');
     // 砂の輪(ブロックで描いた線)
     for (var rx = RING_L; rx <= RING_R; rx += 36) {
       game.draw.rect(rx, GROUND + 22, 26, 10, C.sand3);
@@ -205,19 +210,21 @@
     }
   }
 
+  var BEACH_PLAYER = [
+    '..KKKKK....', '.KHHHHHK...', 'KKHHHHHHK..', '...SSSSK...',
+    '...SSPSK...', '..KKSSSK...', '.KTTTTTSK..', '.KTTTTTSSK.',
+    '.KTTTTT.SSK', '.KTTTTTK...', '..KSSSK....', '..KSSSK....',
+    '.KKK.KKK...'
+  ];
+
   function drawBoy() {
     var t = game.time.elapsed;
     var push = pressT > 0 ? 14 : 0;
     var stagger = staggerT > 0 ? -Math.sin(staggerT * 20) * 10 - 20 : 0;
     var x = BOY_X + push + stagger, base = GROUND + 6, s = 20;
-    // 脚・胴・頭・腕(ブロック)
-    cube(x - 22, base, s, C.ink); cube(x + 2, base, s, C.ink);
-    cube(x - 20, base - s, s, C.teal); cube(x, base - s, s, C.teal);
-    cube(x - 20, base - s * 2, s, C.teal); cube(x, base - s * 2, s, C.teal);
-    cube(x - 10, base - s * 3, s, '#f6c9a0');
-    cube(x - 14, base - s * 4, 28, C.yellow);
-    var armY = base - s * 2 - (pressT > 0 ? 6 : 0);
-    cube(x + 20 + push, armY, 18, '#f6c9a0'); cube(x + 38 + push, armY, 18, '#f6c9a0');
+    game.draw.sprite(BEACH_PLAYER, { K: C.ink, H: C.yellow, T: C.teal, S: '#f6c9a0', P: '#492836' },
+      x - 32, base - 104 - (pressT > 0 ? 5 : 0), 8, {});
+    if (pressT > 0) game.draw.line(x + 33, base - 52, x + 66, base - 57, '#f6c9a0', 10);
     if (staggerT > 0 && Math.floor(t * 20) % 2 === 0) { game.draw.circle(x - 10, base - s * 5 - 20, 8, C.bad); game.draw.circle(x + 14, base - s * 5 - 30, 6, C.bad); }
   }
 

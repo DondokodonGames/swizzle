@@ -7,6 +7,7 @@
 // 世界観: 火山島の夏祭り、溶岩の上に据えた焼け石の円盤で、若いイモリ力士が次々に上がってくる大トカゲたちと押し合う。熱い床で踏ん張りすぎず、溜めた力を一気に放って3人を円盤の外へ突き出す
 // 残るもの: 正誤(CLEAR/GAME OVER) + 突き出した人数・満タン突き(PERFECT)数・足焼け回数
 // スタイル: 90s LOW POLY
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

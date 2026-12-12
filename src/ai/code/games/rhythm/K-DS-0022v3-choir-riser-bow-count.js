@@ -7,6 +7,7 @@
 // 世界観: 合唱コンクールの雛壇の端に立つ団員が、隣から伝わってくる会釈の拍を数え、伝わってきた人数ぴったりだけ伴奏の拍に乗って客席へ頭を下げる
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・数ぴったりの回数・PERFECT/GOOD/MISS数
 // スタイル: 2000s ARCADE POP
+// @art-direction: light
 
 (function(game) {
   var STYLE = { bg: ['#fff4fb', '#ffd0ea', '#c8d8ff'], main: ['#ff3a8a', '#2ab8ff', '#ffd200'], accent: ['#ffffff', '#7a3aff'] };
@@ -485,9 +486,13 @@
   }
 
   // ── 入力 ───────────────────────────────────────────────
-  game.onTap(function(x, y) {
+  game.onTap(function() {
     if (state === S.ATTRACT) { game.audio.play('se_coin'); state = S.PLAYING; initGame(); return; }
     if (state === S.RESULT) { game.audio.play('se_tap', 0.3); state = S.ATTRACT; initGame(); demo.t = 0; demo.cyc = 0; return; }
+  });
+
+  game.onPress(function() {
+    if (state !== S.PLAYING) return;
     var res = bowMe();
     if (res === 'ok') {
       game.audio.tone(CHAIN_NOTES[Math.min(6, (windowRound() ? windowRound().count : 1) - 1)], 0.12, { wave: 'square', volume: 0.06 });

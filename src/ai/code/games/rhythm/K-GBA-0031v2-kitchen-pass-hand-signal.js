@@ -7,6 +7,7 @@
 // 世界観: 大きな厨房の配膳口で、給仕が給仕長の手の合図を見分け、汁物・主菜・甘味の三つの窓口へ拍に乗って皿を出していく
 // 残るもの: 正誤(CLEAR/GAME OVER) + 判定スコア(PERFECT/GOOD/MISS数・待てた交差合図の数・最大コンボ)
 // スタイル: 90s BIG SPRITE
+// @art-direction: metal
 
 (function(game) {
   var STYLE = { bg: ['#ffe2b0', '#f0a860', '#5a2e1c'], main: ['#26203a', '#fff6e6', '#e2402e'], accent: ['#ffd23f', '#2f9be0'] };

@@ -7,6 +7,7 @@
 // 世界観: 刃物鍛冶の裏庭。見習いが、師匠が次々放り投げる試し斬り材(和紙を巻いた検品用の帯材)を、火花散る炉の前で間合いに入った瞬間だけ斬り続ける修練
 // 残るもの: 正誤(CLEAR/GAME OVER) + 斬った本数と最大連続数
 // スタイル: 90s 16bit
+// @art-direction: foliage
 
 (function(game) {
   var W = game.canvas.width;

@@ -7,6 +7,7 @@
 // 世界観: 雪解けの沢で、竹網を持った川漁師の見習いが、瀬を列になって上ってくる銀色の小魚の群れを網のひと振りでまとめてすくい、流れてくる小枝で網を破らないよう腰の魚籠を満たす
 // 残るもの: 正誤(CLEAR/GAME OVER) + すくった数・ひと振りの最多すくい数・破れた回数
 // スタイル: TOON SHADE
+// @art-direction: water
 
 (function (game) {
   var W = game.canvas.width;
@@ -32,7 +33,10 @@
   var FISH_E = ['.ooooo...', 'oLLLLLo.o', 'oLeLLDDoo', 'oDDDDDo.o', '.ooooo...'];
   var FISH_PAL = { o: OUTLINE, L: '#e8f4f8', D: '#9fb8c8', e: OUTLINE };
   var GOLD_PAL = { o: OUTLINE, L: '#ffe680', D: '#e8a820', e: OUTLINE };
-  var TWIG = ['oo......', 'obboo...', '.obbbboo', '..oobbbo', '....ooo.'];
+  var TWIG = [
+    '...oo...o....', '...obo.obo...', '....oboboo...', '..o.obbbo....',
+    '.oboobbo.....', '..obbbbo..o..', '....oobboobo.', '......obbboo.', '.......oo....'
+  ];
   var TWIG_PAL = { o: OUTLINE, b: '#8a5a2a' };
   var CREEL = ['.oooooo.', 'obbbbbbo', 'obBbBbBo', 'obbbbbbo', 'oBbBbBbo', '.oooooo.'];
   var STONE = ['.oooo.', 'oggggo', 'ogGggo', '.oooo.'];
@@ -40,6 +44,7 @@
   var S = { ATTRACT: 0, PLAYING: 1, RESULT: 2 };
   var state = S.ATTRACT;
   var g = null;
+  var finger = null;
 
   function txt(str, x, y, sz, color) {
     game.draw.text(str, x + 4, y + 5, { size: sz, color: OUTLINE, bold: true, align: 'center' });
@@ -47,6 +52,7 @@
   }
 
   function initGame() {
+    finger = null;
     g = {
       fish: [], twigs: [], flying: [], stroke: null, trail: null, caught: 0, bestStroke: 0,
       tears: 0, score: 0, timeLeft: TIME_LIMIT, ready: 0.8, hitStop: 0, finished: false,
@@ -141,6 +147,7 @@
       return;
     }
     g.trail.ok = true;
+    if (!isDemo) game.audio.tone(golds ? 810 : 460 + got * 42, 0.15, { wave: 'sine', slide: 200, volume: 0.19 });
     g.caught += got;
     if (got > g.bestStroke) g.bestStroke = got;
     var big = got >= 4;
@@ -219,14 +226,19 @@
     for (var s = 0; s < 6; s++) {
       game.draw.sprite(STONE, { o: OUTLINE, g: '#8a9aa0', G: '#c8d4d8' }, 90 + s * 180, H * 0.14 + (s % 2) * 20 + Math.sin(t + s) * 3, 16, { anchor: 'center' });
     }
-    game.draw.rect(0, 0, W, H, '#ffffff', 0.03 + 0.03 * Math.sin(t * 1.6));
+    for (var j = 0; j < 12; j++) {
+      var bankX = j * 103 + 27, bankY = H * 0.8 + j % 4 * 24;
+      game.draw.line(bankX, bankY, bankX - 20, bankY - 56, '#516650', 6);
+      game.draw.line(bankX, bankY, bankX + 26, bankY - 82, '#607b50', 7);
+    }
   }
 
   function drawField() {
     var t = game.time.elapsed;
     for (var tw = 0; tw < g.twigs.length; tw++) {
       var w = g.twigs[tw];
-      game.draw.sprite(TWIG, TWIG_PAL, w.x, w.y, 14, { anchor: 'center' });
+      game.draw.circle(w.x, w.y, 44, '#a25854', 0.4);
+      game.draw.sprite(TWIG, TWIG_PAL, w.x, w.y, 10, { anchor: 'center' });
     }
     for (var i = 0; i < g.fish.length; i++) {
       var f = g.fish[i];
@@ -237,8 +249,8 @@
     // 網の線
     var s = g.stroke;
     if (s) for (var p = 1; p < s.pts.length; p++) {
-      game.draw.line(s.pts[p - 1].x, s.pts[p - 1].y, s.pts[p].x, s.pts[p].y, OUTLINE, NET_W * 0.5 + 8);
-      game.draw.line(s.pts[p - 1].x, s.pts[p - 1].y, s.pts[p].x, s.pts[p].y, '#f4ecd0', NET_W * 0.5);
+      game.draw.line(s.pts[p - 1].x, s.pts[p - 1].y, s.pts[p].x, s.pts[p].y, 'rgba(29,66,81,0.28)', NET_W * 2);
+      game.draw.line(s.pts[p - 1].x, s.pts[p - 1].y, s.pts[p].x, s.pts[p].y, '#f4ecd0', 7);
     }
     if (g.trail) {
       var a = g.trail.t / 0.35;
@@ -324,20 +336,23 @@
     if (state === S.RESULT) { state = S.ATTRACT; initGame(); demo.t = 0; return; }
   });
 
-  game.onPress(function (x, y) {
-    if (state !== S.PLAYING) return;
+  game.onPress(function (x, y, id) {
+    if (state !== S.PLAYING || finger !== null) return;
     if (g.finished || g.ready > 0 || g.hitStop > 0) { game.audio.play('se_tap', 0.1); return; }
+    finger = id;
     beginStroke(x, y);
-    game.audio.play('se_tap', 0.12);
+    game.audio.tone(284, 0.07, { wave: 'triangle', slide: 100, volume: 0.14 });
   });
 
-  game.onMove(function (x, y) {
-    if (state !== S.PLAYING || !g.stroke) return;
+  game.onMove(function (x, y, id) {
+    if (state !== S.PLAYING || !g.stroke || id !== finger) return;
     extendStroke(x, y);
     if (g.stroke.len > 1100) { game.audio.play('se_jump', 0.2); endStroke(false); }
   });
 
-  game.onRelease(function (x, y) {
+  game.onRelease(function (x, y, id) {
+    if (id !== finger) return;
+    finger = null;
     if (state !== S.PLAYING || !g.stroke || g.finished) return;
     extendStroke(x, y);
     game.audio.play('se_jump', 0.2);

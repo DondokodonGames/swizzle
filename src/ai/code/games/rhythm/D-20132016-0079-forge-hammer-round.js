@@ -7,6 +7,7 @@
 // 世界観: 一夜限りの鍛冶場を任された見習い鍛冶師が、火床の輝きに合わせて槌を短く打ち、長く押し込む工程を交互にこなす
 // 残るもの: 正誤(CLEAR/GAME OVER) + 成功させた工程の数
 // スタイル: VOXEL BLOCK
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

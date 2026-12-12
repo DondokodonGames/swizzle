@@ -7,6 +7,7 @@
 // 世界観: 山あいのキャンプ場を切り盛りする見習い管理人が、空き地に浮かぶ道具の輪郭を読み取り、山積みの荷物から同じ形を選んで次々と運び込み、寄せられる薪や布の素材を集める
 // 残るもの: 正誤(CLEAR/GAME OVER) + 運び込めた個数
 // スタイル: 2000s HANDHELD PASTEL
+// @art-direction: fabric
 
 (function(game) {
   var W = game.canvas.width;

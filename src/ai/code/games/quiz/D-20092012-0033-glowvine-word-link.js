@@ -7,6 +7,7 @@
 // 世界観: 夜光る蔓草の庭。葉のタイルに眠る単語を指でつなぎ合わせて咲かせ、庭全体を光らせる庭師の仕事
 // 残るもの: 正誤(CLEAR/GAME OVER) + 咲かせた単語数
 // スタイル: 2010s FLAT MOBILE
+// @art-direction: light
 (function(game) {
   var W = game.canvas.width;
   var H = game.canvas.height;

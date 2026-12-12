@@ -7,6 +7,7 @@
 // 世界観: 骨董修復室の作業台で、修復師が回転台に載せた古い壺の口まわりに残る封の蝋を、跳ねる拍に合わせた往復の数だけ布でこすって削り取り、釉薬を傷つけずに壺を元の姿に戻す
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・削り取った封の数・PERFECT/GOOD/MISS数・引っかき傷の数
 // スタイル: 2010s FLAT MOBILE
+// @art-direction: fabric
 var STYLE = { bg: ['#f3eee5', '#ece5d8', '#dccfb9'], main: ['#2e6e68', '#e48a46', '#3a3a4a'], accent: ['#e2564a', '#f3c24f'] };
 
 (function(game) {

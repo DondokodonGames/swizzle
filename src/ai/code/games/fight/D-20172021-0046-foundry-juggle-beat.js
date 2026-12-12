@@ -7,6 +7,7 @@
 // 世界観: 廃工場を根城にする拳闘士が、間合いを計って一撃ごとにタメを作り、明けた瞬間の拳だけで敵を空中に打ち上げ続けてコンボを繋ぐ
 // 残るもの: 正誤(CLEAR/GAME OVER) + 打ち上げ数
 // スタイル: 90s BIG SPRITE
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;

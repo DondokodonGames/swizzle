@@ -1,12 +1,13 @@
 // GH-PS2-0044-cover-dash.js
 // カバーダッシュ — 遮蔽物の間を走る。敵の射線が切れた瞬間だけ動く
 // 操作: サーチライトが自分から外れている間にタップして次の遮蔽物へ走る
-// 終わり: 5つの遮蔽物を進めば成功。ライトが当たっている時に動けば見つかって失敗
+// 終わり: 5つの遮蔽物を進めば成功。ライトが当たっている時に動けば見つかって失敗。開始から26秒で時間切れ
 // @mechanic: timing_window
 // @theme: searchlight_corridor
 // 世界観: 奥へ続く通路。サーチライトが周期的に通路を掃く。光が外れた一瞬だけ、次の遮蔽物まで走れる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 進んだ遮蔽物の数
 // スタイル: MODE7 PSEUDO
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;   // 1080
@@ -74,7 +75,11 @@
     lightOn = true; lightT = 0.7 + Math.random() * 0.3; resolved = false;
   }
 
+  var ROUND_DEADLINE = 26;
+  var roundTimeLeft;
+
   function initGame() {
+    roundTimeLeft = ROUND_DEADLINE;
     pos = 0; done = false; endWait = 0; finished = false;
     ready = 0.8; hitStop = 0; shake = 0;
     newCycle();
@@ -154,6 +159,10 @@
     }
 
     // ── PLAYING ──
+    if (!done) {
+      roundTimeLeft = Math.max(0, roundTimeLeft - dt);
+      if (roundTimeLeft === 0) { ok = false; finish(); }
+    }
     if (done) {
       endWait -= dt;
       if (endWait <= 0) {
@@ -184,6 +193,8 @@
     txt(pos + ' / ' + CHECKPOINTS, W / 2, 100, 34, C.white);
     txt(lightOn ? 'HOLD' : 'GO!', W / 2, H * 0.50, 70, lightOn ? C.bad : C.good);
 
+    game.draw.rect(52, 16, W - 104, 9, '#182032', 0.6);
+    game.draw.rect(52, 16, (W - 104) * roundTimeLeft / ROUND_DEADLINE, 9, roundTimeLeft <= 5 ? '#f57377' : '#cde9e8');
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.62, 70, C.gold);
   });
 

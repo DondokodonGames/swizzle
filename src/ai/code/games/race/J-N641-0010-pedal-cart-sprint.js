@@ -7,6 +7,7 @@
 // 世界観: 空き地の手作りペダルカート整備士見習いが、左右ペダルを交互に踏み込みコースをどこまで走れるかに挑む
 // 残るもの: 正誤(CLEAR/GAME OVER) + 進んだ距離
 // スタイル: 90s 16bit
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;

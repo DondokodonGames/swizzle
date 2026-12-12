@@ -7,6 +7,7 @@
 // 世界観: 香水工房の見習い調香師が、濁った香油の上澄みだけを注ぎ皿の目印いっぱいまで丁寧に注ぎ、瓶に澄んだ一色だけを残す
 // 残るもの: 正誤(CLEAR/GAME OVER) + 澄ませた瓶の本数
 // スタイル: 2000s HANDHELD PASTEL
+// @art-direction: water
 
 (function(game) {
   var W = game.canvas.width;

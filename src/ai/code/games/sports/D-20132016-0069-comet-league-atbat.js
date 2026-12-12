@@ -7,6 +7,7 @@
 // 世界観: 辺境の惑星で開かれる草野球大会。一人二役で投げて打つ選手が、双子の月の下で一打席の攻防を演じる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 投球/打撃の決着数
 // スタイル: 2000s ARCADE POP
+// @art-direction: foliage
 
 (function(game) {
   var W = game.canvas.width;

@@ -7,6 +7,7 @@
 // 世界観: 廃品置き場の一角。バラバラのパーツを拾い集めた整備士が、車体の穴の形に合わせてはめ込み一台のバギーを組み上げる話
 // 残るもの: 正誤(CLEAR/GAME OVER) + 正しくはめたパーツ数
 // スタイル: VOXEL BLOCK
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;

@@ -7,6 +7,7 @@
 // 世界観: 石庭の宝玉花壇。9個の玉が並ぶ花壇で、隣り合う2個だけをつなぎ替えられる庭師が、正しい一組を見極めて同色を3つ並べる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 残り時間
 // スタイル: 2000s HANDHELD PASTEL
+// @art-direction: foliage
 
 (function(game) {
   var W = game.canvas.width;

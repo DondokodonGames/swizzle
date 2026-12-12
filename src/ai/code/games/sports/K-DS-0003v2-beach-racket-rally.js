@@ -7,6 +7,7 @@
 // 世界観: 夏の砂浜で、日焼けした子がラケットひとつで跳ねる球を追いかけ、スイングの拍に乗って一度も落とさずに空へ打ち上げ続ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・PERFECT/GOOD/MISS数・最大連続・打ち上げた数
 // スタイル: MODE7 PSEUDO
+// @art-direction: stone
 var STYLE = { bg: ['#2f8fe0', '#a8dcff', '#1c6aa8'], main: ['#f3d89c', '#e3bf78', '#ff5a5a'], accent: ['#fff36a', '#b46aff'] };
 
 (function (game) {

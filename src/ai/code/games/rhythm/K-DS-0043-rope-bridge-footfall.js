@@ -7,6 +7,7 @@
 // 世界観: 山峡に架かる吊り橋。飛脚が、軋む板の音の合図に合わせて決まった左足・右足の順で踏み鳴らし、渡り切る
 // 残るもの: 正誤(渡り切り/落下)+ 踏めた歩数と最大連続数
 // スタイル: 70s VECTOR
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;

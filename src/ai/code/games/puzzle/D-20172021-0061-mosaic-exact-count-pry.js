@@ -7,6 +7,7 @@
 // 世界観: モザイク工房を任された見習い職人が、掲示された「ちょうどこの枚数」という指示を頼りに、タイルの塊からぴったり同じ枚数でつながった箇所を探し当てて剥がし取り、次の意匠へと工房を進める
 // 残るもの: 正誤(CLEAR/GAME OVER) + 剥がせた回数
 // スタイル: SKEUOMORPH
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

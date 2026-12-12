@@ -7,6 +7,7 @@
 // 世界観: 雪の尾根を越える郵便そりの配達人が、杖の一突きの強さを加減しながら急カーブを曲がり切り、日暮れ前に峠の山小屋へ手紙を届ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 到着タイムとカーブのPERFECT数
 // スタイル: 90s LOW POLY
+// @art-direction: ice
 
 (function (game) {
   var W = game.canvas.width;

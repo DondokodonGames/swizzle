@@ -7,6 +7,7 @@
 // 世界観: 巣箱を抱えた蜂飼いの子が、熟れすぎた巨大果実がどさりと落ちる大果樹の並木道を、影を頼りに車線を選んで丘の上の蜜蔵まで駆け抜ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 走破距離・よけた果実の数・拾った金の花粉
 // スタイル: MODE7 PSEUDO
+// @art-direction: foliage
 
 (function(game) {
   var W = game.canvas.width;

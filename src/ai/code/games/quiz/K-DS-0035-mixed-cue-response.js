@@ -7,6 +7,7 @@
 // 世界観: 独自デザインの試験官の前に座る受験者。入り混じって出る3種の合図それぞれに、正しい手元ゾーンで即応する適性検査
 // 残るもの: 正誤(CLEAR/GAME OVER) + 正答できた回数
 // スタイル: HD POST 3D
+// @art-direction: fabric
 
 (function(game) {
   var W = game.canvas.width;

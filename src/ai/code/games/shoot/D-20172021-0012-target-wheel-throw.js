@@ -7,6 +7,7 @@
 // 世界観: 大道芸の的当て師が高速回転する的に照準を合わせ、空いた場所だけを狙ってブレードを投げ込んでいく
 // 残るもの: 正誤(CLEAR/GAME OVER) + 命中させた本数
 // スタイル: 1BIT INK
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;

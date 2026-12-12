@@ -7,6 +7,7 @@
 // 世界観: 小さな観測フィールドの研究員見習いが、携帯捕獲オーブを手に、草陰にふっと現れる小さな光る生き物を逃げられる前に捕まえる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 捕獲数
 // スタイル: SKEUOMORPH
+// @art-direction: foliage
 
 (function(game) {
   var W = game.canvas.width;

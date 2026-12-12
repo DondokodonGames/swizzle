@@ -7,6 +7,7 @@
 // 世界観: 採掘用トロッコの3本レーン。奥から岩が転がってくる。土煙の予告のあと岩が来るので、来る直前にレーンを移る。避け続けるとまれに幸運な追い風(フィーバー)が来る
 // 残るもの: 正誤(CLEAR/GAME OVER) + 避けた個数
 // スタイル: 8bit PC MONITOR
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;   // 1080

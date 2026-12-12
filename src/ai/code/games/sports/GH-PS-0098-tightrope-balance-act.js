@@ -7,6 +7,7 @@
 // 世界観: 渓谷にかけた一本の綱。旗のはためきが強まると突風が来る合図。軽業師は綱の上で重心を保ちながら対岸を目指す
 // 残るもの: 正誤(CLEAR/GAME OVER) + 到達した進行度%
 // スタイル: 90s 16bit
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;   // 1080

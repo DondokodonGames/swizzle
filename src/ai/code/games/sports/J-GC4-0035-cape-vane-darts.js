@@ -7,6 +7,7 @@
 // 世界観: 岬の風見小屋に弟子入りした風読み見習いが、吹き流しで潮風を読みながら羽根矢を弾き、揺れる的板に5本で親方の合格点を刺す
 // 残るもの: 正誤(CLEAR/GAME OVER) + 5本の合計点・中心命中数
 // スタイル: SKEUOMORPH
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;

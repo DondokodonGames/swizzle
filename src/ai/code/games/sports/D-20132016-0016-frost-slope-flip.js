@@ -7,6 +7,7 @@
 // 世界観: 凍てつく霊峰の直滑降コース。滑走者が次々現れる岩塊をジャンプで飛び越え、空中で宙返りを決めて滑り降りる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 飛び越えた岩数と決めた宙返り数
 // スタイル: MODE7 PSEUDO
+// @art-direction: ice
 
 (function(game) {
   var W = game.canvas.width;

@@ -7,6 +7,7 @@
 // 世界観: 夏至の森の広場で、2匹のリスが回す蔓の大縄を、祭りの鐘が鳴るまでハリネズミの子が拍に乗って跳び続ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 跳んだ回数とPERFECT数・最大連続
 // スタイル: 2000s HANDHELD PASTEL
+// @art-direction: foliage
 
 (function(game) {
   var W = game.canvas.width;

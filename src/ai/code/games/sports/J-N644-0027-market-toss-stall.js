@@ -7,6 +7,7 @@
 // 世界観: 縁日の的当て屋台に立つ見習い店番が、次々渡される小袋を弧を描くように放り、動くかごへ制限時間内にできるだけ多く投げ入れる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 投げ入れた個数
 // スタイル: 2000s ARCADE POP
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;

@@ -7,6 +7,7 @@
 // 世界観: 百貨店の鏡売り場で、開店前の店員が試しに動いてくれるお客さんを壁の売り物の鏡に映し、1枚だけ動きがずれて映るゆがんだ鏡を見つけて棚から外していく
 // 残るもの: 正誤(CLEAR/GAME OVER) + 見つけた鏡の枚数・PERFECT数・スコア
 // スタイル: 2000s ARCADE POP
+// @art-direction: light
 
 (function(game) {
   var STYLE = { bg: ['#fff4fb', '#ffd8ee', '#d8d0ff'], main: ['#ff3c8c', '#2ab8ff', '#ffc81e'], accent: ['#ffffff', '#ff4a3a'] };

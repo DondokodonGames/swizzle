@@ -7,6 +7,7 @@
 // 世界観: 夕暮れの羊飼いの丘で、谷を挟んだ二人の羊飼いが一拍ずつ交互に角笛を吹き交わし、相手が前の小節に吹いた節を同じ順で吹き返して、向かいの丘の羊を一頭ずつ谷越しに呼び寄せる
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・吹き返せた節の数・PERFECT/GOOD/MISS数・最大連続・呼び寄せた羊の数
 // スタイル: 1BIT INK
+// @art-direction: stone
 var STYLE = { bg: ['#f4f1e6', '#e6e1d2'], main: ['#141414', '#f4f1e6', '#6e6a60'], accent: ['#000000', '#ffffff'] };
 
 (function (game) {

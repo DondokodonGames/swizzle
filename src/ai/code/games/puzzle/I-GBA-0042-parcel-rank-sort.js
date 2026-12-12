@@ -7,6 +7,7 @@
 // 世界観: 深夜稼働の無人仕分け場。ロボットの仕分け係が、山積みの小包を大きさの順にベルトのスロットへ収めていく
 // 残るもの: 正誤(CLEAR/GAME OVER) + 収めた個数
 // スタイル: NEO-RETRO
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;

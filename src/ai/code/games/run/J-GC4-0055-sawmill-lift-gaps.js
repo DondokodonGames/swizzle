@@ -7,6 +7,7 @@
 // 世界観: 山あいの製材所で、見習い大工が上下に動く昇降台に乗って仕上げ場へ向かう。流れてくる角材の束の隙間に合わせて台を止め、最後まで振り落とされずに乗り切る
 // 残るもの: 正誤(CLEAR/GAME OVER) + くぐった束の数・PERFECT数
 // スタイル: TOON SHADE
+// @art-direction: wood
 
 (function (game) {
   var W = game.canvas.width;

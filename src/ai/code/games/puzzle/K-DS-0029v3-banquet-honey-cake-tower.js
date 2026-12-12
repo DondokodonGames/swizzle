@@ -7,6 +7,7 @@
 // 世界観: ホテルの宴会場の厨房で、パティシエが跳ねるジャズの拍に合わせ、パレットナイフで蜜がけの焼き菓子を一枚ずつ落として祝宴用の塔に積み上げる
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・積んだ段数・PERFECT/GOOD/MISS数・最大コンボ・最後の傾き
 // スタイル: 2000s HANDHELD PASTEL
+// @art-direction: stone
 var STYLE = { bg: ['#e6dcff', '#dff5ec'], main: ['#ffd27a', '#ff9eb5', '#ffffff'], accent: ['#7ec8e3', '#b08cff'] };
 
 (function(game) {

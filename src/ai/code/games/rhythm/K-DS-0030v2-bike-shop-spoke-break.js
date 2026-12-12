@@ -7,6 +7,7 @@
 // 世界観: 町の自転車屋の作業場で、修理工が振れ取り台に掛けた車輪のスポークのネジを、棚のレコードの拍に合わせてドライバーで一本ずつ締め上げる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 締めたスポーク数・音が抜けた小節で締めた数・PERFECT数・スコア
 // スタイル: PIXEL HD
+// @art-direction: wood
 (function (game) {
   var W = game.canvas.width;
   var H = game.canvas.height;

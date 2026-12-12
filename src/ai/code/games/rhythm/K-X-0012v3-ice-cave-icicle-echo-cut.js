@@ -7,6 +7,7 @@
 // 世界観: 青く凍った洞窟の奥の作業場で、見習いのつらら職人が、天井と壁と床から8方向に伸びるつららを、親方が一小節で見せた氷挽き鋸の向きどおりに次の小節で切り落とし、氷細工の材料を集める
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・切り落とした本数・PERFECT/GOOD/MISS数・向き違いの数・最大コンボ
 // スタイル: TOON SHADE
+// @art-direction: ice
 var STYLE = { bg: ['#14234a', '#1f3c74', '#2f5e9e'], main: ['#d6f6ff', '#6cbfe6', '#ffc94a'], accent: ['#ff6a4a', '#101828'] };
 
 (function (game) {

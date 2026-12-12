@@ -7,6 +7,7 @@
 // 世界観: 菓子工房の見習い職人が、流れてくる菓子それぞれの輪郭に合う飾りだけを選び取り、規定数を検品台に並べていく
 // 残るもの: 正誤(CLEAR/GAME OVER) + 正しく飾れた菓子数
 // スタイル: 2000s ARCADE POP
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;

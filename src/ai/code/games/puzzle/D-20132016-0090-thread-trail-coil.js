@@ -7,6 +7,7 @@
 // 世界観: 裁縫台の上の一本針。生地の上で糸を引きながら進み、伸びた自分の糸跡と迷い込む2本の余り糸を避けて縫い進む職人芸
 // 残るもの: 正誤(CLEAR/GAME OVER) + 縫い進めた長さ(%)
 // スタイル: 8bit HANDHELD
+// @art-direction: fabric
 
 (function(game) {
   var W = game.canvas.width;

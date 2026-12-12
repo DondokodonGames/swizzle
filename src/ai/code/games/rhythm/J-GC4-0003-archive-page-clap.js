@@ -7,6 +7,7 @@
 // 世界観: 閉館後の古書庫で迷子になったしおりの妖精が、拍子を刻んで開閉する巨大な本の間を拍どおりにくぐり抜け、朝までに出口の窓へ帰る
 // 残るもの: 正誤(CLEAR/GAME OVER) + くぐった冊数・PERFECT数・最大コンボのスコア
 // スタイル: 90s PRE-RENDER
+// @art-direction: light
 
 (function (game) {
   var W = game.canvas.width;

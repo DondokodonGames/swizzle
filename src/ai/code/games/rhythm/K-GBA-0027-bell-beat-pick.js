@@ -7,6 +7,7 @@
 // 世界観: 鐘堂に並ぶ三つの鐘。巫女はそれぞれ違う速さで鳴る鐘の中から、印を灯された一つの拍だけを聞き分けて手を叩く
 // 残るもの: 正誤(CLEAR/GAME OVER) + 当てた拍数
 // スタイル: 2000s ARCADE POP
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

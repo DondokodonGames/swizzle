@@ -7,6 +7,7 @@
 // 世界観: 夕暮れの南の島の浜辺の宴で、打楽器奏者が左手の鈴の棒で拍の頭を刻み続けながら、右手で裏拍に灯る側の高い太鼓と低い太鼓を打ち分けて、浜で踊る人たちの輪を止めずに盛り上げる
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・鈴と太鼓それぞれの成功数・PERFECT/GOOD/MISS数・最大コンボ
 // スタイル: 90s BIG SPRITE
+// @art-direction: light
 
 (function (game) {
   var STYLE = { bg: ['#ff9a5a', '#7a4a8a'], main: ['#f2d27a', '#3aa0c8', '#a0643a'], accent: ['#ffef8a', '#ff5a4a'] };

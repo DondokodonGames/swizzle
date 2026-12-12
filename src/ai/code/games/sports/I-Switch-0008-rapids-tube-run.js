@@ -7,6 +7,7 @@
 // 世界観: 渓流を浮き輪で下るカワウソ。流れてくる岩を左右のよろめきだけでかわし、滝つぼの手前まで駆け抜ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 生存した秒数
 // スタイル: 2000s ARCADE POP
+// @art-direction: water
 (function(game) {
   var W = game.canvas.width;
   var H = game.canvas.height;

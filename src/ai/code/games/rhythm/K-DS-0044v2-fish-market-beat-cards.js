@@ -7,6 +7,7 @@
 // 世界観: 夜明けの魚市場の競り場で、見習いの仲買人が、競り人が鈴で打ち鳴らした拍子と同じ型の拍札を並んだ札の中から二枚探し出し、返しの小節で重ねて高く掲げる
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・そろえた対の数・PERFECT/GOOD/MISS数
 // スタイル: SKEUOMORPH
+// @art-direction: water
 
 (function(game) {
   var STYLE = { bg: ['#7a5232', '#4a3020', '#2e1c10'], main: ['#f4e7c9', '#2e4a3c', '#c99a3e'], accent: ['#d2462e', '#ffffff'] };

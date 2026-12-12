@@ -7,6 +7,7 @@
 // 世界観: 雨で外が使えない日の室内練習場で、少年団の控え選手が、拍ごとに左右へ跳ぶ練習用の的へ、裏拍のたびに足元の球を蹴り当てていく
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・命中数・PERFECT/GOOD/MISS数・台車を見送った数・最大コンボ
 // スタイル: SKEUOMORPH
+// @art-direction: water
 
 (function (game) {
   var STYLE = { bg: ['#3b2a1e', '#c99a5b'], main: ['#efe4cc', '#2f6fb0', '#c8372d'], accent: ['#ffcf3f', '#3c8a46'] };

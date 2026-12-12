@@ -7,6 +7,7 @@
 // 世界観: 夜の縁日にある鏡張りの遊戯場。鏡の中の影がふざけて同じ動きを迫ってくるので、あえて逆へ払って鏡を出し抜く遊び
 // 残るもの: 正誤(CLEAR/GAME OVER) + 出し抜けた回数
 // スタイル: MODE7 PSEUDO
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

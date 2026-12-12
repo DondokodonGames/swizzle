@@ -7,6 +7,7 @@
 // 世界観: 秋の農家の縁側で、祖母が渋柿を手の中で回しながら皮を1本につなげてむき、軒先に吊るす干し柿を一つずつ仕込んでいく
 // 残るもの: 正誤(CLEAR/GAME OVER) + むき切った柿の数・切れた回数・最長の皮の長さ・スコア
 // スタイル: 8bit HOME
+// @art-direction: wood
 
 (function (game) {
   var W = game.canvas.width;

@@ -7,6 +7,7 @@
 // 世界観: 楽器職人の工房で、弦張り職人が作業台に立てた木枠の箱琴の弦を押さえ続け、高まる音が満ちる拍で手を離して一本ずつ音の高さを合わせる
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・PERFECT/GOOD/MISS数・伴奏の抜けた小節で合わせた本数・最大コンボ
 // スタイル: VOXEL BLOCK
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;

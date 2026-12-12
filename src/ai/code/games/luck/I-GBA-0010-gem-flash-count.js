@@ -1,12 +1,13 @@
 // I-GBA-0010-gem-flash-count.js
 // ジェムフラッシュカウント — 見世物小屋の壺が一瞬だけ開き、中の宝石の数を覚えて数字ボタンで答える
 // 操作: 壺が一瞬開いて宝石が見える。閉じたら覚えた個数の数字パネルをタップして答える
-// 終わり: 規定回数(3回)連続で正しい個数を答えられれば成功。1回でも外せば失敗
+// 終わり: 規定回数(3回)連続で正しい個数を答えられれば成功。1回でも外せば失敗。開始から26秒で時間切れ
 // @mechanic: counting
 // @theme: carnival_gem_jar
 // 世界観: 縁日の見世物小屋。壺番が一瞬だけ壺を開けて見せる宝石の数を、客が言い当てる当て物芸
 // 残るもの: 正誤(CLEAR/GAME OVER) + 正解した回数
 // スタイル: SKEUOMORPH
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;
@@ -155,8 +156,12 @@
     if (demo.picked && cyc > 3.0) demo.press = false;
   }
 
+  var ROUND_DEADLINE = 26;
+  var roundTimeLeft = ROUND_DEADLINE;
+
   game.onUpdate(function(dt) {
     if (state === S.ATTRACT) {
+      roundTimeLeft = ROUND_DEADLINE;
       bg();
       stepDemo(dt);
       drawJar(phase !== 'closed');
@@ -183,6 +188,10 @@
       return;
     }
 
+    if (state === S.PLAYING && !done) {
+      roundTimeLeft = Math.max(0, roundTimeLeft - dt);
+      if (roundTimeLeft === 0) { ok = false; finished = true; finish(); }
+    }
     if (done) {
       endWait -= dt;
       if (endWait <= 0) {
@@ -208,6 +217,10 @@
     game.draw.rect(60, 150, W - 120, 16, C.ink, 0.3);
     game.draw.rect(60, 150, (W - 120) * (correct / ROUNDS), 16, C.gold);
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.6, 54, C.gold);
+    if (state === S.PLAYING) {
+      game.draw.rect(52, 16, W - 104, 9, '#182032', 0.6);
+      game.draw.rect(52, 16, (W - 104) * roundTimeLeft / ROUND_DEADLINE, 9, roundTimeLeft <= 5 ? '#f57377' : '#cde9e8');
+    }
   });
 
   game.onStart(function() {

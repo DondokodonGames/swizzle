@@ -7,6 +7,7 @@
 // 世界観: 深夜倉庫の仕分け作業。数字クレートを合体させ、伝票に書かれたジャストナンバーぴったりの一箱を仕上げる管理ロボット
 // 残るもの: 正誤(CLEAR/GAME OVER) + 到達した最大クレート値
 // スタイル: 8bit HOME
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;

@@ -7,6 +7,7 @@
 // 世界観: 崩落しかけた坑道を転がり抜ける採掘ドローンが、砕ける鉱石には体当たりし、支柱だけは避けながら出口を目指す
 // 残るもの: 正誤(CLEAR/GAME OVER) + 砕いた鉱石数
 // スタイル: 80s NEON
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

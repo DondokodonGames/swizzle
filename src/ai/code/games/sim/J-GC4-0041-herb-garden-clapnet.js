@@ -7,6 +7,7 @@
 // 世界観: 夜明けの薬草園で灯り番の少女が、二つの網輪をつないだ挟み網で朝露の光をまとった蝶をはさみ取り、灯籠の瓶を夜明けまでに満たす
 // 残るもの: 正誤(CLEAR/GAME OVER) + 捕まえた蝶の数・空振り数
 // スタイル: PIXEL HD
+// @art-direction: foliage
 
 (function(game) {
   var W = game.canvas.width;

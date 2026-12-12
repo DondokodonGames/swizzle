@@ -7,6 +7,7 @@
 // 世界観: 村の人形芝居の舞台裏で、黒衣の裏方が左手で幕の綱を拍ごとに引き、右手で拍の頭に拍子木を打って、三味線が止む間も拍を崩さずに場面を切り替える
 // 残るもの: 正誤(CLEAR/GAME OVER) + 判定スコア(PERFECT/GOOD/MISS数・綱と拍子木それぞれの成功数・最大コンボ)
 // スタイル: 90s PRE-RENDER
+// @art-direction: fabric
 var STYLE = { bg: ['#211812', '#0b0806'], main: ['#7a4f2a', '#c9a227', '#dcd3c0'], accent: ['#9e2b25', '#3d7a68'] };
 
 (function(game) {

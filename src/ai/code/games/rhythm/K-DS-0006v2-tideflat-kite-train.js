@@ -7,6 +7,7 @@
 // 世界観: 夕焼けの干潟で、凧揚げ名人が鳥の形の凧を5枚連ねた連凧を、三拍子の浜風に乗せて風の輪から輪へと導き、羽ばたくように空を舞わせる
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・PERFECT/GOOD/MISS数・最大コンボ・残った凧の枚数
 // スタイル: 2000s BILLBOARD 3D
+// @art-direction: metal
 var STYLE = { bg: ['#2a1c4a', '#c8506a', '#ff9a4a'], main: ['#f4efe2', '#d8402e', '#2e5a8a'], accent: ['#ffd25a', '#5a3a30'] };
 
 (function (game) {

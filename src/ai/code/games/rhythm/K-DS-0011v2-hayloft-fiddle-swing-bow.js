@@ -7,6 +7,7 @@
 // 世界観: 秋の収穫祭の干し草小屋で、村のフィドル弾きが跳ねる拍に合わせて弦を弓で上下にこすり続け、返しがそろうほど響く音で踊りの輪を盛り上げる
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・響きの%・PERFECT/GOOD/MISS数・最大コンボ
 // スタイル: 70s VECTOR
+// @art-direction: foliage
 
 (function(game) {
   var STYLE = { bg: ['#020308', '#0b0a1c'], main: ['#ffb347', '#7ff6ff', '#e8f4ff'], accent: ['#ff4f9a', '#ffe46b'] };

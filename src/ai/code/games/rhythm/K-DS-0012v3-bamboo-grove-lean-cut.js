@@ -7,6 +7,7 @@
 // 世界観: 竹林の伐採場で、竹細工の若い職人が、倒れかかる竹の傾きを見て竹挽き鋸で切り分け、細工用の竹材を揃えていく
 // 残るもの: 正誤(CLEAR/GAME OVER) + 判定スコア(PERFECT/GOOD/MISS数・食いの切り分け数・最大コンボ)
 // スタイル: HD POST 3D
+// @art-direction: foliage
 
 (function(game) {
   var STYLE = { bg: ['#6a6048', '#1c1810'], main: ['#8a9a5c', '#dccfa8', '#5e4630'], accent: ['#ffc860', '#c8583a'] };

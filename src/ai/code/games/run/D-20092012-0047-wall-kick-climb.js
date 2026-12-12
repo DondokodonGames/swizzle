@@ -7,6 +7,7 @@
 // 世界観: 資材搬送用の縦坑を昇るメンテナンスロボット。左右の壁を交互に蹴って昇り続け、壁から突き出す棘バーを避けて頂上のハッチを目指す
 // 残るもの: 正誤(CLEAR/GAME OVER) + 到達段数
 // スタイル: 8bit HANDHELD
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;

@@ -7,6 +7,7 @@
 // 世界観: 山あいの川原にしゃがむ砂金採り。流れてくる皿を見逃さず、浮き上がる瞬間に合わせてすくい上げる
 // 残るもの: 正誤(CLEAR/GAME OVER) + すくえた皿数
 // スタイル: 90s PRE-RENDER
+// @art-direction: water
 
 (function(game) {
   var W = game.canvas.width;

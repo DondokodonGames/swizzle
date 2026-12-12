@@ -7,6 +7,7 @@
 // 世界観: 夜の港の信号小屋にいる見習いの灯台守が、向かいの長屋の窓に一瞬だけ出る船乗りの合図ランタンを見つけ、すぐに応答して船を港へ導く
 // 残るもの: 正誤(CLEAR/GAME OVER) + 応答数・最速反応時間
 // スタイル: 2010s FLAT MOBILE
+// @art-direction: water
 
 (function(game) {
   var W = game.canvas.width;

@@ -7,6 +7,7 @@
 // 世界観: 雪解けの高原の放牧地で、角の生えかけた若い雄羊が群れの仲間と頭を合わせて押し合い、羊飼いの鈴の拍に乗せて蹄を踏み込み、相手を奥の柵際まで下がらせる力比べ遊び
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・押し込んだ歩数・PERFECT/GOOD/MISS数・最大コンボ
 // スタイル: 8bit HOME
+// @art-direction: ice
 var STYLE = { bg: ['#3cb43c', '#2c902c'], main: ['#fcfcfc', '#3c3c3c', '#e4a45c'], accent: ['#e04040', '#fcd840'] };
 
 (function(game) {

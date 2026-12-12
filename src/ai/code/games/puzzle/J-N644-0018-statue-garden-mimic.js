@@ -7,6 +7,7 @@
 // 世界観: 月夜の庭園、先導する石像が目を光らせた一瞬だけ手本の動きを示す。見習いの小石像はその合図の間だけ動きを真似て倣い、光っていない間はじっと固まって見咎められないようにする
 // 残るもの: 正誤(CLEAR/GAME OVER) + 真似できた回数
 // スタイル: 2010s FLAT MOBILE
+// @art-direction: foliage
 
 (function(game) {
   var W = game.canvas.width;

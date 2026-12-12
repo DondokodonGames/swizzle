@@ -7,6 +7,7 @@
 // 世界観: 雨上がりの裏庭で、甲虫の渡し守が葉っぱの小舟を櫂のひと掻きずつ水たまり伝いに漕ぎ、泥に乗り上げる前に排水口の船着き場へ届ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 渡った水たまり数・漕いだ回数
 // スタイル: 2010s FLAT MOBILE
+// @art-direction: water
 
 (function(game) {
   var W = game.canvas.width;

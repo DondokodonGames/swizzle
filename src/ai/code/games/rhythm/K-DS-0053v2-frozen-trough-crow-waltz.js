@@ -7,6 +7,7 @@
 // 世界観: 冬の牧場の朝、凍った水桶の縁に降りたカラスが、三拍子の一拍目ごとにくちばしで氷をつつき、縁のつららの数ぴったりで氷を割って水を飲み、隣の桶へ渡っていく
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・ぴったり割った桶の数・PERFECT/GOOD/MISS数・最大連続
 // スタイル: PIXEL HD
+// @art-direction: ice
 var STYLE = { bg: ['#9ec9ef', '#f7d9c4'], main: ['#1d1b2e', '#a7e3ff', '#8a5a3a'], accent: ['#ffd860', '#ff6a4a'] };
 
 (function(game) {

@@ -7,6 +7,7 @@
 // 世界観: 丘の凧まつりの空で、カエルの気球乗りが、風船にぶら下がって荒らしに来たカラスの一団を吹き矢で追い払い、自分のゴンドラを吊る3つの風船を守り抜く
 // 残るもの: 正誤(CLEAR/GAME OVER) + 割った風船の数・撃ち落とした針・命中率
 // スタイル: 2000s ARCADE POP
+// @art-direction: water
 
 (function(game) {
   var W = game.canvas.width;

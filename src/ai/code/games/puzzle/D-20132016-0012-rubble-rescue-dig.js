@@ -7,6 +7,7 @@
 // 世界観: 落盤事故のあった坑道。積み重なった瓦礫の下に仲間が埋まっており、隙間の形に合う道具を選んで一層ずつ崩し救出する
 // 残るもの: 正誤(CLEAR/GAME OVER) + 崩せた層数
 // スタイル: 90s 16bit
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

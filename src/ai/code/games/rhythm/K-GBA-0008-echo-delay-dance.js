@@ -7,6 +7,7 @@
 // 世界観: 疑似3Dのダンスフロア。相方が踏んだ4マスの足跡を覚え、自分は必ず一拍遅れて同じマスをなぞり返す
 // 残るもの: 正誤(CLEAR/GAME OVER) + 揃った拍数
 // スタイル: MODE7 PSEUDO
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

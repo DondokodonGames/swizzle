@@ -7,6 +7,7 @@
 // 世界観: 羊の毛刈り小屋。見習いの毛刈り職人が、食い気味に刻まれる拍に乗って羊の背の刈り残しの長い毛を探し、一本ずつ摘む
 // 残るもの: 正誤(CLEAR/GAME OVER) + 判定スコア(PERFECT/GOOD/MISS数・最大コンボ・摘んだ本数)
 // スタイル: 2010s FLAT MOBILE
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

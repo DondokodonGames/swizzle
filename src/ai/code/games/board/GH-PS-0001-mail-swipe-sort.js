@@ -1,12 +1,13 @@
 // GH-PS-0001-mail-swipe-sort.js
 // メールスワイプソート — 荷物のランプ色を見て、同じ色の方向へスワイプして仕分ける
 // 操作: 中央の荷物に付いたランプと同じ色のゲートへ向けて、その方向へスワイプする
-// 終わり: 規定件数を正しく仕分ければ成功。3件誤配すれば失敗
+// 終わり: 規定件数を正しく仕分ければ成功。3件誤配すれば失敗。開始から26秒で時間切れ
 // @mechanic: swipe_direction
 // @theme: night_sorting_dock
 // 世界観: 深夜の郵便区分局。ベルトに乗った荷物のランプが行き先の色を示す。上下左右4つのゲートへ、色を見誤らず払い続ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 仕分けた件数
 // スタイル: 2000s HANDHELD PASTEL
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;   // 1080
@@ -73,7 +74,11 @@
     judged = false; judgeGood = false; judgeT = 0;
   }
 
+  var ROUND_DEADLINE = 26;
+  var roundTimeLeft;
+
   function initGame() {
+    roundTimeLeft = ROUND_DEADLINE;
     cleared = 0; misses = 0; done = false; endWait = 0; finished = false;
     ready = 0.8; hitStop = 0; shake = 0;
     newRound();
@@ -166,6 +171,10 @@
       return;
     }
 
+    if (!done) {
+      roundTimeLeft = Math.max(0, roundTimeLeft - dt);
+      if (roundTimeLeft === 0) { ok = false; finish(); }
+    }
     if (done) {
       endWait -= dt;
       if (endWait <= 0) {
@@ -196,6 +205,8 @@
 
     txt(cleared + ' / ' + NEEDED, CX, H * 0.06, 34, C.ink);
     for (var f = 0; f < MISS_LIMIT; f++) game.draw.circle(W - 60 - f * 40, 60, 12, f < misses ? C.bad : '#ffffff80');
+    game.draw.rect(52, 16, W - 104, 9, '#182032', 0.6);
+    game.draw.rect(52, 16, (W - 104) * roundTimeLeft / ROUND_DEADLINE, 9, roundTimeLeft <= 5 ? '#f57377' : '#cde9e8');
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.5, 56, C.gold);
   });
 

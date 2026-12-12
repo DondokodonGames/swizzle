@@ -7,6 +7,7 @@
 // 世界観: 夜間配送を担う小型飛行艇のパイロットが、発光する六角回廊の1周コースを自動巡航しながら迫る障害ゲートをレーン移動でかわし切る
 // 残るもの: 正誤(CLEAR/GAME OVER) + 走破率
 // スタイル: 80s NEON
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

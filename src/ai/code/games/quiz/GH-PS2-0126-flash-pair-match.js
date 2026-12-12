@@ -7,6 +7,7 @@
 // 世界観: 奇術師の卓上。6枚の札が一瞬だけ絵を見せて伏せる。同じ絵の2枚を記憶だけで当て続ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 揃えた対の数
 // スタイル: 8bit HOME
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;   // 1080

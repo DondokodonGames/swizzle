@@ -7,6 +7,7 @@
 // 世界観: 停電した時計工房の地下室に閉じ込められた見習い時計職人が、窓から差す稲光が床を照らす一瞬で抜け穴の配置を覚え、暗闇を手探りで地上への階段まで歩き切る
 // 残るもの: 正誤(CLEAR/GAME OVER) + 抜けた部屋数と残り時間スコア
 // スタイル: 8bit PC MONITOR
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

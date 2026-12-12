@@ -7,6 +7,7 @@
 // 世界観: 砂嵐のあとの赤岩峡谷で、見習いの届け人が水筒の包みを背負って岩の坂を登り、上の崖から風にあおられて転がり落ちてくる回転草や跳ねる岩を横歩きでかわしながら崖上の見張り小屋を目指す
 // 残るもの: 正誤(CLEAR/GAME OVER) + 登った距離%・すれすれ回避(NICE)数
 // スタイル: 90s LOW POLY
+// @art-direction: stone
 
 (function (game) {
   var W = game.canvas.width;

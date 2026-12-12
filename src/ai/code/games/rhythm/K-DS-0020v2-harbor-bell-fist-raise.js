@@ -7,6 +7,7 @@
 // 世界観: 大晦日の夜の港の岸壁で、年越しの見物客の青年が、楽隊のメドレーの拍子が切り替わるたびに溜めた拳を突き上げ、最後は新年の鐘の一打に合わせて一番高く突き上げる
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・PERFECT/GOOD/MISS数・最高の溜め(%)
 // スタイル: MODE7 PSEUDO
+// @art-direction: water
 var STYLE = { bg: ['#0b1030', '#2a1d5c', '#6b3f7f'], main: ['#2e3a5c', '#4a5a85', '#f4c24f'], accent: ['#ff5f8f', '#78e2ff'] };
 
 (function(game) {

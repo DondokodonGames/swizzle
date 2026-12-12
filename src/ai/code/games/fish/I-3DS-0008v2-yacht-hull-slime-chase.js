@@ -7,6 +7,7 @@
 // 世界観: 海辺のヨットハーバーの陸置き場で、船底掃除の作業員が船台に上げたヨットの船底を這い回るぬめりの塊を柄の長いへらで追いかけ、こそげ落として下の塗装の絵柄を見えるようにしていく
 // 残るもの: 正誤(CLEAR/GAME OVER) + 見えた塗装%・こそげた回数・傷の数
 // スタイル: TOON SHADE
+// @art-direction: water
 
 (function(game) {
   var W = game.canvas.width;

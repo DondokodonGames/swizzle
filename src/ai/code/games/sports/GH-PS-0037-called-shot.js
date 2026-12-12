@@ -7,6 +7,7 @@
 // 世界観: 角ばったレーン。的は10本のピン。求められるのは全部倒す力ではなく、言われた数だけ倒す精度
 // 残るもの: 3投ぶんの「狙い vs 実際」。差が0なら PERFECT(300)、±1で GOOD(100)、それ以外 MISS。10本は GAME OVER
 // スタイル: 90s LOW POLY
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;   // 1080
@@ -157,6 +158,12 @@
     game.audio.play('se_jump', 0.4);
   }
 
+  var BOWLING_BALL = [
+    '....HHHH....', '..HMMMMMMH..', '.HMPPMMMPMH.', 'HMMPMMMMPMMH',
+    'HMMMMMPMMMMH', 'HMMMMMMMMMMH', 'SMMMMMMMMMMS', 'SMMMMMMMMMMS',
+    'SSMMMMMMMMSS', '.SSMMMMMMSS.', '..SSSSSSSS..', '....SSSS....'
+  ];
+
   function drawBall() {
     if (!ball) return;
     var t = Math.min(1, ball.t / ball.dur);
@@ -164,10 +171,8 @@
     var x = W / 2 + ball.offset * 240 * (1 - t) + ball.offset * 120 * t;   // 奥ほど中央に収束(レーン幅)
     var r = 48 - 30 * t;
     game.draw.circle(x, y + r * 0.6, r * 1.1, C.ink, 0.35);   // 接地影
-    // 角ばった球: 上下2面
-    game.draw.rect(x - r, y - r, r * 2, r, C.ball);
-    game.draw.rect(x - r, y, r * 2, r, C.ball2);
-    game.draw.line(x - r + jit(), y - r, x + r, y - r, C.ink, 2);
+    game.draw.sprite(BOWLING_BALL, { H: C.white, M: C.ball, S: C.ball2, P: C.ink },
+      x, y, r / 6, { anchor: 'center' });
   }
 
   function drawAim() {
@@ -176,8 +181,8 @@
     var x = W / 2 + aim * 240;
     game.draw.line(W / 2, RELEASE_Y, x, RELEASE_Y - 260, C.white, 8);
     game.draw.circle(x, RELEASE_Y - 260, 22, C.white);
-    game.draw.circle(W / 2, RELEASE_Y, 52, C.ball);
-    game.draw.circle(W / 2, RELEASE_Y, 52, C.ink, 0.0);
+    game.draw.sprite(BOWLING_BALL, { H: C.white, M: C.ball, S: C.ball2, P: C.ink },
+      W / 2, RELEASE_Y, 8.7, { anchor: 'center' });
   }
 
   game.onTap(function() {

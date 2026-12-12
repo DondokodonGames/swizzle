@@ -1,12 +1,13 @@
 // I-GBA-0003-lantern-flame.js
 // ランタンフレイム — 夜市に並ぶ3つの提灯から、本物の炎が灯る1つを見分けて選ぶ
 // 操作: 3つの提灯のうち、揺れ方が本物の炎らしい1つをタップして選ぶ。偽物を選ぶと失敗
-// 終わり: 規定回数(3回)連続で本物を当て続ければ成功。1度でも偽物を選べば失敗
+// 終わり: 規定回数(3回)連続で本物を当て続ければ成功。1度でも偽物を選べば失敗。開始から26秒で時間切れ
 // @mechanic: judge
 // @theme: night_market_lantern
 // 世界観: 夜の縁日の屋台。3つ並んだ提灯のうち2つは偽の明かり、1つだけ本物の炎が揺れている。鑑定人がそれを見抜き続ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 連続で見抜いた数
 // スタイル: 2000s HANDHELD PASTEL
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;
@@ -51,7 +52,11 @@
     revealT = 0.3; revealed = false;
   }
 
+  var ROUND_DEADLINE = 26;
+  var roundTimeLeft;
+
   function initGame() {
+    roundTimeLeft = ROUND_DEADLINE;
     correct = 0; done = false; endWait = 0; finished = false; ready = 0.8; hitStop = 0; shake = 0;
     newRound();
   }
@@ -166,6 +171,10 @@
       return;
     }
 
+    if (!done) {
+      roundTimeLeft = Math.max(0, roundTimeLeft - dt);
+      if (roundTimeLeft === 0) { ok = false; finish(); }
+    }
     if (done) {
       endWait -= dt;
       if (endWait <= 0) {
@@ -189,6 +198,8 @@
     txt(correct + ' / ' + ROUNDS, W / 2, H * 0.06, 32, C.white);
     game.draw.rect(60, 150, W - 120, 16, C.ink, 0.5);
     game.draw.rect(60, 150, (W - 120) * (correct / ROUNDS), 16, C.gold);
+    game.draw.rect(52, 16, W - 104, 9, '#182032', 0.6);
+    game.draw.rect(52, 16, (W - 104) * roundTimeLeft / ROUND_DEADLINE, 9, roundTimeLeft <= 5 ? '#f57377' : '#cde9e8');
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.72, 58, C.gold);
   });
 

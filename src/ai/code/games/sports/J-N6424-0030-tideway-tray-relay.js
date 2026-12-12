@@ -7,6 +7,7 @@
 // 世界観: 港町の見習い配達人が、生きた魚を乗せた盆を落とさぬよう均衡を保ちながら岸壁を走り抜け、突風に耐えて魚市場まで届け切る
 // 残るもの: 正誤(CLEAR/GAME OVER) + 耐えた突風の数
 // スタイル: 90s HANDHELD COLOR
+// @art-direction: water
 
 (function(game) {
   var W = game.canvas.width;

@@ -7,6 +7,7 @@
 // 世界観: 夜明けの鶏舎で、若い雄鶏が屋根の上の先輩の鳴き声に耳を澄まして息を溜め、鳴き終わりのすぐ後の裏拍で自分の番の声を上げて朝を告げる
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・PERFECT/GOOD/MISS数・鳴き継いだ回数
 // スタイル: 70s MONO
+// @art-direction: light
 var STYLE = { bg: ['#000000', '#0c0c0c'], main: ['#ffffff', '#9a9a9a', '#4a4a4a'], accent: ['#ff9a20', '#30ff60'] };
 
 (function (game) {

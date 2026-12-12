@@ -7,6 +7,7 @@
 // 世界観: 港町の和太鼓教室で、入門したての生徒が稽古場の天井から左右に吊り下ろされる大小の紙提灯を見比べ、拍の頭で大きい方が下りた側の皮を打って打ち分けを身につける
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・正しく打てた組数・PERFECT/GOOD/MISS数・最大コンボ
 // スタイル: MODERN AD-GAME
+// @art-direction: light
 
 (function (game) {
   var STYLE = { bg: ['#38c8ff', '#0a5aa8'], main: ['#ffb020', '#ff5a3a', '#7a3a1a'], accent: ['#ffffff', '#ffe600'] };

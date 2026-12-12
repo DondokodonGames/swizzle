@@ -1,12 +1,13 @@
 // GH-DS-0039-verdict-call.js
 // ヴァーディクトコール — 証拠を1つずつ見て、有罪か無罪かを最後に一度だけ決める
 // 操作: 証拠が出るたびに、天秤がどちらに傾くか見る。全部出たら GUILTY / NOT GUILTY のどちらかをタップ
-// 終わり: 天秤の傾きと合っていれば成功。外せば失敗
+// 終わり: 天秤の傾きと合っていれば成功。外せば失敗。開始から24秒で時間切れ
 // @mechanic: judge
 // @theme: courtroom_file
 // 世界観: 端末に表示される証拠ファイル。1つずつ出るたびに天秤が傾く。最後に自分の目で見た傾きどおりに決める
 // 残るもの: 正誤(CLEAR/GAME OVER)
 // スタイル: 8bit PC MONITOR
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;   // 1080
@@ -74,7 +75,11 @@
     }
   }
 
+  var TIME_LIMIT = 24;
+  var timeLeft;
+
   function initGame() {
+    timeLeft = TIME_LIMIT;
     order = [0, 1, 2, 3];
     for (var i = order.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = order[i]; order[i] = order[j]; order[j] = t; }
     shown = 0; showT = 0.6; guiltScore = 0; decided = false; decideWindow = 4.0;
@@ -172,11 +177,15 @@
     }
 
     // ── PLAYING ──
+    if (!done) {
+      timeLeft = Math.max(0, timeLeft - dt);
+      if (timeLeft === 0) { ok = false; finished = true; finish(); }
+    }
     if (done) {
       endWait -= dt;
       if (endWait <= 0) {
         state = S.RESULT;
-        if (ok) game.end.success({ choice: choice });
+        if (ok) game.end.success(1, { choice: choice });
         else game.end.failure({ choice: choice });
       }
     } else if (hitStop > 0) {
@@ -198,6 +207,8 @@
     drawButtons();
 
     txt(shown + ' / ' + EVIDENCE.length, W / 2, H * 0.30, 30, C.text);
+    game.draw.rect(60, 24, W - 120, 10, '#203044', 0.5);
+    game.draw.rect(60, 24, (W - 120) * timeLeft / TIME_LIMIT, 10, timeLeft <= 5 ? '#ff7575' : '#dbdf9f');
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.46, 64, C.gold);
   });
 

@@ -7,6 +7,7 @@
 // 世界観: 浸水が進む地下貯水路。天井から吊るされた発光クラゲ提灯を線でつないで入れ替え、同じ色を3つ揃えて割ると水位が下がる。水位が頭に届く前に規定回数揃えろ
 // 残るもの: 正誤(CLEAR/GAME OVER) + 揃えた回数
 // スタイル: 80s NEON
+// @art-direction: water
 
 (function(game) {
   var W = game.canvas.width;

@@ -7,6 +7,7 @@
 // 世界観: 深夜のカウンター。回るホイールに玉を投げ込み、自分の色の枠に止まれば勝ち。惜しい所で止まることが多い
 // 残るもの: 配当(WIN/LOSE)+ 結果文字(stats.label)。当たった枠の色と外れた枠の色が画面に残る
 // スタイル: SKEUOMORPH
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;   // 1080

@@ -7,6 +7,7 @@
 // 世界観: 海底基地の配管室。旧式の潜水服を着た技師が、割れた弁から噴き出す水を手動で回して止める
 // 残るもの: 正誤(CLEAR/GAME OVER) + 締め切った回転量
 // スタイル: TOON SHADE
+// @art-direction: water
 
 (function(game) {
   var W = game.canvas.width;

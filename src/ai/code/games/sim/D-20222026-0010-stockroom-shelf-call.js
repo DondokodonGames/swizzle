@@ -7,6 +7,7 @@
 // 世界観: 倉庫の新人仕分け係が、次々に運ばれてくる商品を一目で見極め、正しい棚ゾーンへ即座に振り分ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 振り分けた数
 // スタイル: 2010s FLAT MOBILE
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;

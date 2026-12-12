@@ -7,6 +7,7 @@
 // 世界観: 夜行列車の食堂車で、背の高いウェイターが左右の席の客の足踏みに合わせ、跳ねる拍の裏ごとに指を鳴らして車内のビートを保ち続ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・PERFECT/GOOD/MISS数・最大コンボ・鳴らした回数
 // スタイル: 90s BIG SPRITE
+// @art-direction: metal
 var STYLE = { bg: ['#0c0a26', '#24184a', '#4a1a26'], main: ['#c8463a', '#f4e4c0', '#2a5a5a'], accent: ['#ffc040', '#40d8c8'] };
 
 (function(game) {

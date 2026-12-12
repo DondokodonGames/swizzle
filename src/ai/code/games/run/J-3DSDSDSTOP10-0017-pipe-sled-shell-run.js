@@ -7,6 +7,7 @@
 // 世界観: 使われなくなった古い送水管の中を、小さな潜水ソリの清掃係が滑り降り、筒の内壁に貼り付いて光る貝を回り込みながら拾い集めて出口の貯水池を目指す
 // 残るもの: 正誤(CLEAR/GAME OVER) + 集めた貝の数・最大連続数・ぶつかった回数
 // スタイル: 70s VECTOR
+// @art-direction: water
 
 (function (game) {
   var W = game.canvas.width;

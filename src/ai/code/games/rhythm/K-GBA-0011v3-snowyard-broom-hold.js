@@ -7,6 +7,7 @@
 // 世界観: 雪の積もった寺の中庭で、庭掃除の小僧が和尚の木魚の拍に合わせて竹ぼうきを下ろし、決められた拍数だけ掃き進めて石灯籠の手前ぴったりで雪面の線を止める
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・PERFECT/GOOD/MISS数・止められた本数
 // スタイル: HYPERCASUAL 3D
+// @art-direction: ice
 
 (function(game) {
   var W = game.canvas.width;

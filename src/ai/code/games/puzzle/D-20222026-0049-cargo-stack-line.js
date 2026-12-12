@@ -7,6 +7,7 @@
 // 世界観: 深夜の積み込み場を任された荷役係が、落ちてくる荷物を列ごとに積み上げ、規定の一列を隙間なく揃える
 // 残るもの: 正誤(CLEAR/GAME OVER) + 揃えたマス数
 // スタイル: 8bit HANDHELD
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

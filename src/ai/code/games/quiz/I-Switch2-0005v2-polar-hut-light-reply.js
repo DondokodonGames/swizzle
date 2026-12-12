@@ -7,6 +7,7 @@
 // 世界観: 南極の観測基地で、通信係が雪原に散らばる観測小屋のライトが点滅した順を覚え、同じ順に基地の信号灯を小屋の方角へ送って返信する
 // 残るもの: 正誤(CLEAR/GAME OVER) + 返せた組数・正しく送った手数・PERFECT組数・スコア
 // スタイル: 70s VECTOR
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;

@@ -7,6 +7,7 @@
 // 世界観: 雲海を見下ろす高原の電波中継所で、ヘッドセットの技師が前の中継所から跳ねて届く信号の玉を三拍子の1拍目に弾き、光った受信皿へ跳ね送って次の中継所へ合図をつないでいく
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・届けた玉の数・真ん中に入れた数・PERFECT/GOOD/MISS数・最大連続
 // スタイル: 90s PRE-RENDER
+// @art-direction: water
 var STYLE = { bg: ['#141a2e', '#a0607a'], main: ['#8c96a6', '#c8a060', '#1c2230'], accent: ['#4ad8ff', '#ffb84a'] };
 
 (function(game) {

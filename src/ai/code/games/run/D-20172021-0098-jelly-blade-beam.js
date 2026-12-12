@@ -7,6 +7,7 @@
 // 世界観: 研究施設の細道を渡るゼリー状の生体標本が、左右から交互に振り下ろされる刃を体重移動でかわしながら体積を保って対岸を目指す
 // 残るもの: 正誤(CLEAR/GAME OVER) + 保った体積
 // スタイル: 80s NEON
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

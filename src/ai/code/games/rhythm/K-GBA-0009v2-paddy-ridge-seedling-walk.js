@@ -7,6 +7,7 @@
 // 世界観: 田植え前の水田のあぜ道で、苗かごを背負った苗運びの子が、跳ねる音頭の拍に乗って細い畦を一歩ずつ踏み外さずに渡り、向こうの田の植え手へ苗を届ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・PERFECT/GOOD/MISS数・残った苗束・最大コンボ
 // スタイル: 90s HANDHELD COLOR
+// @art-direction: water
 
 (function(game) {
   var STYLE = { bg: ['#cdd8b0', '#a3bd9a'], main: ['#5f8d4e', '#c4aa70', '#4d7a8e'], accent: ['#f0c24a', '#f3eedb'] };

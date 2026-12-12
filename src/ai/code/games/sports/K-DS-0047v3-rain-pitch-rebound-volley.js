@@ -7,6 +7,7 @@
 // 世界観: 雨の練習グラウンドのゴール前で、ユニフォームの選手が、コーチがバーに当てて落とす跳ね返りを裏拍の着地ぎりぎりまで引きつけ、地面すれすれでボレーを蹴り込む居残り練習
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・決めた本数・PERFECT/GOOD/MISS数・いちばん低く蹴れた高さ(cm)・最大連続
 // スタイル: 2010s FLAT MOBILE
+// @art-direction: water
 var STYLE = { bg: ['#7d8fa3', '#748699'], main: ['#3e9a68', '#2f6fe0', '#eef3f7'], accent: ['#ffd23f', '#ff4d6d'] };
 
 (function(game) {

@@ -1,12 +1,13 @@
 // GH-PS-0084-koikoi.js
 // こいこい — 役ができた。続けて倍にするか、ここで取るか
 // 操作: 上半分をタップで札をめくる(続ける)。下半分をタップでその時点の点を取る(止める)
-// 終わり: 25秒。取った点が残る。「続けて増やした回数」と「欲張って失った回数」も残る
+// 終わり: 25秒。取った点が残る。「続けて増やした回数」と「欲張って失った回数」も残る。開始から26秒で時間切れ
 // @mechanic: jackpot_combo
 // @theme: paper_table
 // 世界観: 白黒の畳の上。めくるたびに点は増え、相手の手も進む。相手が先に揃えたら、その回の点は全部消える
 // 残るもの: 取った点(SCORE)。引き際の正誤 = 止めて取れた回数 / 続けて失った回数
 // スタイル: 70s MONO
+// @art-direction: fabric
 
 (function(game) {
   var W = game.canvas.width;   // 1080
@@ -153,8 +154,12 @@
     if (flipAnim > 0) flipAnim -= dt;
   }
 
+  var ROUND_DEADLINE = 26;
+  var roundTimeLeft = ROUND_DEADLINE;
+
   game.onUpdate(function(dt) {
     if (state === S.ATTRACT) {
+      roundTimeLeft = ROUND_DEADLINE;
       if (banked === undefined) initGame();
       tableBg();
       stepDemo(dt);
@@ -191,6 +196,10 @@
     }
 
     // ── PLAYING ──
+    if (state === S.PLAYING && !done) {
+      roundTimeLeft = Math.max(0, roundTimeLeft - dt);
+      if (roundTimeLeft === 0) { finish(); }
+    }
     if (done) {
       endWait -= dt;
       if (endWait <= 0) { state = S.RESULT; game.end.record(finalScore, { banks: banks, busts: busts, flips: flips, lost: pot }); }
@@ -215,6 +224,10 @@
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.62, 96, C.dot);
     if (!done && totalTime > MAX_TIME - 4 && pot > 0 && Math.floor(game.time.elapsed * 4) % 2 === 0) txt('あと' + Math.ceil(MAX_TIME - totalTime) + '秒', W / 2, H * 0.64, 50, C.band);
     scanlines();
+    if (state === S.PLAYING) {
+      game.draw.rect(52, 16, W - 104, 9, '#182032', 0.6);
+      game.draw.rect(52, 16, (W - 104) * roundTimeLeft / ROUND_DEADLINE, 9, roundTimeLeft <= 5 ? '#f57377' : '#cde9e8');
+    }
   });
 
   game.onStart(function() {

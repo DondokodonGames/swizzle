@@ -7,6 +7,7 @@
 // 世界観: 収穫祭の一気飲み大会。丸っこい参加者マスコットが、大ジョッキの傾きを保ってこぼさず飲み干す
 // 残るもの: 正誤(CLEAR/GAME OVER) + 飲み干しゲージ%
 // スタイル: 2000s ARCADE POP
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

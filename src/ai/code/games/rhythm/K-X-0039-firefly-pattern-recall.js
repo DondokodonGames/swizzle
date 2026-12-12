@@ -7,6 +7,7 @@
 // 世界観: 夜の野原で蛍を導く指揮者。蛍が数回瞬く間隔を目に焼き付け、光が消えた暗闇の中でも同じ拍で手を打ち続ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 再現できた拍数
 // スタイル: HD POST 3D
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

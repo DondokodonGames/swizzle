@@ -7,6 +7,7 @@
 // 世界観: 野原にそびえる巨大な花の茎で、アリの見張り役が左右に生えた葉を一段ずつ踏んで登り、花の先から遠くを見張るために拍に乗って上を目指す
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・登った段数・PERFECT/GOOD数・滑った回数・最大コンボ
 // スタイル: 8bit HANDHELD
+// @art-direction: foliage
 
 (function (game) {
   var STYLE = { bg: ['#9bbc0f', '#8bac0f'], main: ['#306230', '#0f380f', '#8bac0f'], accent: ['#0f380f', '#9bbc0f'] };

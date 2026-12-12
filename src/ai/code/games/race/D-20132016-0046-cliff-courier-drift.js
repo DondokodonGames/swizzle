@@ -7,6 +7,7 @@
 // 世界観: 締切間際の夜間配送。崖沿いのヘアピン路を弾丸バンで駆け下り、荷物を時間内に届ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 走破率%とかわした落石数
 // スタイル: MODE7 PSEUDO
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

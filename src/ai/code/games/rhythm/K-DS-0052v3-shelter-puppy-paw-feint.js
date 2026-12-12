@@ -7,6 +7,7 @@
 // 世界観: 動物保護施設の芝生の遊び場で、世話係の職員が、拍の裏に食い込むフェイントを混ぜて前脚を出してくる子犬と向き合い、フェイントには身じろぎせず本気の前脚にだけ手のひらを合わせて遊んでやる
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・合わせた前脚の数・やり過ごしたフェイントの数・PERFECT/GOOD/MISS数・最大コンボ
 // スタイル: MODERN AD-GAME
+// @art-direction: foliage
 var STYLE = { bg: ['#38c8ff', '#e8fbff'], main: ['#ffb020', '#3ad06a', '#ff3d8b'], accent: ['#ffe600', '#1a1a2e'] };
 
 (function(game) {

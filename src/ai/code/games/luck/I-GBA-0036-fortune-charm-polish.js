@@ -7,6 +7,7 @@
 // 世界観: 夜店の占い屋台。店主マスコットが、客に渡す前の曇った護符を指でこすり、内に眠る運勢の光を磨き出す
 // 残るもの: 正誤(CLEAR/GAME OVER) + 磨き上げた進行度%
 // スタイル: 1BIT INK
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

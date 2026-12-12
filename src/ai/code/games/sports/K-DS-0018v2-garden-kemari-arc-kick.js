@@ -7,6 +7,7 @@
 // 世界観: 古都の庭園の蹴鞠場で、四隅に木を植えた砂の庭に立つ若い貴族が、跳ねる拍に乗って落ちてくる鞠の弧を読み、落ちる拍の点へ足を運んで蹴り上げ続ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・蹴り上げた数・裏拍で蹴った数・PERFECT/GOOD/MISS数・最大コンボ
 // スタイル: 70s VECTOR
+// @art-direction: foliage
 
 (function (game) {
   var STYLE = { bg: ['#010207', '#0b0d22'], main: ['#ffb84d', '#6ff0ff', '#eef6ff'], accent: ['#ff5c8a', '#c4ff6a'] };

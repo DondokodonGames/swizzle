@@ -1,12 +1,13 @@
 // K-GBA-0024-festival-routine-copy.js
 // 祭り振り写し — 舞台で光る4つの型を見た順に、消灯後に同じ順でタップしてなぞる
 // 操作: 光った型の順番を覚え、光が消えたら同じ順に型をタップする。ラウンドごとに型数が増え速くなる
-// 終わり: 3ラウンド連続で正しく再現できれば成功。1回でも順番を外せば失敗
+// 終わり: 3ラウンド連続で正しく再現できれば成功。1回でも順番を外せば失敗。開始から26秒で時間切れ
 // @mechanic: memory_sequence
 // @theme: festival_routine_copy
 // 世界観: 夜祭りの舞台に立つ踊り手見習いが、師の振り付けの光る型を目で覚え、消灯後に同じ順でなぞり返す稽古
 // 残るもの: 正誤(CLEAR/GAME OVER) + クリアしたラウンド数
 // スタイル: 2010s FLAT MOBILE
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;
@@ -59,7 +60,11 @@
     showIdx = 0; showT = 0.55; inputIdx = 0; lit = -1; phase = 'show';
   }
 
+  var ROUND_DEADLINE = 26;
+  var roundTimeLeft;
+
   function initGame() {
+    roundTimeLeft = ROUND_DEADLINE;
     round = 0; done = false; endWait = 0; finished = false;
     ready = 0.8; hitStop = 0; shake = 0;
     startRound();
@@ -194,6 +199,10 @@
       return;
     }
 
+    if (!done) {
+      roundTimeLeft = Math.max(0, roundTimeLeft - dt);
+      if (roundTimeLeft === 0) { ok = false; finish(); }
+    }
     if (done) {
       endWait -= dt;
       if (endWait <= 0) {
@@ -216,6 +225,8 @@
     txt(round + ' / ' + TOTAL_ROUNDS, W / 2, H * 0.06, 32, C.white);
     game.draw.rect(60, 150, W - 120, 16, C.ink, 0.5);
     game.draw.rect(60, 150, (W - 120) * (round / TOTAL_ROUNDS), 16, C.gold);
+    game.draw.rect(52, 16, W - 104, 9, '#182032', 0.6);
+    game.draw.rect(52, 16, (W - 104) * roundTimeLeft / ROUND_DEADLINE, 9, roundTimeLeft <= 5 ? '#f57377' : '#cde9e8');
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.83, 58, C.gold);
   });
 

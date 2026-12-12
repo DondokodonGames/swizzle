@@ -7,6 +7,7 @@
 // 世界観: 石造りの教会の聖歌隊の最後列で、いちばん小柄な少年が周りの手拍子に合わせて打ち続け、指揮者の静止の合図にぴたりと止まって、響きが戻る拍で再び手を合わせる
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・PERFECT/GOOD/MISS数・止まり切った回数・戻りの拍を合わせた数
 // スタイル: 90s PRE-RENDER
+// @art-direction: stone
 var STYLE = { bg: ['#0d0a11', '#211924', '#3b2d31'], main: ['#c9a45a', '#8d8895', '#5e1f2c'], accent: ['#ffdf9a', '#ff5a3c'] };
 
 (function(game) {

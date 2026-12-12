@@ -1,12 +1,13 @@
 // I-3DS-0005-causeway-marble-guide.js
 // コーズウェイマーブル — 宙に浮く回廊の細道から落とさぬよう、玉を指で導いて奥の受け皿へ届ける
 // 操作: 玉に指を重ねてドラッグし続け、細道からはみ出さないよう奥の受け皿まで導く
-// 終わり: 受け皿に届けば成功。道の外(隙間)に落とせば失敗
+// 終わり: 受け皿に届けば成功。道の外(隙間)に落とせば失敗。開始から26秒で時間切れ
 // @mechanic: guide_path
 // @theme: floating_causeway_marble
 // 世界観: 霧の谷に浮かぶ石造りの回廊。転がる玉を指で支えながら、細く曲がる道を外れずに奥の受け皿まで送り届ける運搬係
 // 残るもの: 正誤(CLEAR/GAME OVER) + 到達した進行度%
 // スタイル: MODE7 PSEUDO
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;
@@ -94,7 +95,11 @@
     return { dist: best, len: bestLen };
   }
 
+  var ROUND_DEADLINE = 26;
+  var roundTimeLeft;
+
   function initGame() {
+    roundTimeLeft = ROUND_DEADLINE;
     progress = 0; marbleX = PTS[0].x; marbleY = PTS[0].y;
     held = false; done = false; endWait = 0; finished = false;
     ready = 0.8; hitStop = 0; shake = 0;
@@ -205,6 +210,10 @@
       return;
     }
 
+    if (!done) {
+      roundTimeLeft = Math.max(0, roundTimeLeft - dt);
+      if (roundTimeLeft === 0) { ok = false; finish(); }
+    }
     if (done) {
       endWait -= dt;
       if (endWait <= 0) {
@@ -225,6 +234,8 @@
     if (!finished) game.draw.sprite(MARBLE_SPRITE, { '#': C.marble }, marbleX, marbleY, 10, { anchor: 'center' });
 
     txt(Math.round((progress / TOTAL_LEN) * 100) + ' / ' + 100, W / 2, H * 0.06, 32, C.white);
+    game.draw.rect(52, 16, W - 104, 9, '#182032', 0.6);
+    game.draw.rect(52, 16, (W - 104) * roundTimeLeft / ROUND_DEADLINE, 9, roundTimeLeft <= 5 ? '#f57377' : '#cde9e8');
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.50, 58, C.gold);
   });
 

@@ -7,6 +7,7 @@
 // 世界観: 山里の灯籠祭りの夜、見習い灯守りが自分の天灯の小さな火をふいごで守り、谷風に消されていく他の灯を横目に一番高くまで昇らせる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 到達高度と火を適温に保てた割合のスコア
 // スタイル: NEO-RETRO
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

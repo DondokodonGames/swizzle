@@ -7,6 +7,7 @@
 // 世界観: 崩落し始めた坑道を走り抜ける見習い採掘夫。背後から転がってくる巨大な岩に飲まれないよう、連打で全力疾走を続けて出口を目指す
 // 残るもの: 正誤(CLEAR/GAME OVER) + 保った距離の割合
 // スタイル: PIXEL HD
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

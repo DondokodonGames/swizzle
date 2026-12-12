@@ -7,6 +7,7 @@
 // 世界観: 噴煙のおさまった火山の灰の斜面で、観測所の新人研究員が板に乗って滑り降り、突き出た岩の脇すれすれをかすめながら麓の観測小屋へ戻る
 // 残るもの: 正誤(CLEAR/GAME OVER) + かすめ得点・PERFECT数・最接近(cm)
 // スタイル: 90s LOW POLY
+// @art-direction: stone
 var STYLE = { bg: ['#4a4252', '#9a8e92', '#c9bdb0'], main: ['#6e6670', '#3a343e', '#e8e0d4'], accent: ['#ff7a2a', '#3ad0ff'] };
 
 (function (game) {

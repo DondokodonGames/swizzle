@@ -7,6 +7,7 @@
 // 世界観: 雲海に浮かぶ空の漁村で、見習いの網子が雲の底から掛かった大きな雲魚を、魚が身をよじって引く拍の合間にだけ綱を手繰り、夜明けの市が開く前に村の桟橋まで引き上げる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 手繰った回数・PERFECT数・綱を持っていかれた回数
 // スタイル: 70s MONO
+// @art-direction: water
 
 (function(game) {
   var W = game.canvas.width;

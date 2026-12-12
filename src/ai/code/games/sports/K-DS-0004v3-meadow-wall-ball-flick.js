@@ -7,6 +7,7 @@
 // 世界観: 高原の牧草地の段々の石垣の前で、羊飼いの少女が木の球を石垣へ弾き当て、戻ってくる球を拍に乗せて光る石の印へ弾き返し続けて遊ぶ
 // 残るもの: 正誤(CLEAR/GAME OVER) + 弾き返した数・食いの拍で返した数・PERFECT数・最大コンボ・スコア
 // スタイル: PIXEL HD
+// @art-direction: stone
 (function (game) {
   var STYLE = { bg: ['#8ec8f0', '#d8eef8', '#f4f0e0'], main: ['#5aa04a', '#8a8478', '#d8584a'], accent: ['#ffd65a', '#ffffff'] };
   var W = game.canvas.width;

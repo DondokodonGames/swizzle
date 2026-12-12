@@ -7,6 +7,7 @@
 // 世界観: 路地裏の宝石鑑定スタール。鑑定士見習いが、瓜二つの2石から本物だけをその場で見抜いて仕分ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 見抜けた問題数
 // スタイル: 2000s HANDHELD PASTEL
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

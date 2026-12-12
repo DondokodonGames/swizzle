@@ -7,6 +7,7 @@
 // 世界観: 夜の裏路地。追ってくる巨大な影から、低い樽は跳んで越え、頭上のパイプは滑って潜り抜けて逃げ切る
 // 残るもの: 正誤(CLEAR/GAME OVER) + 逃げ切った距離のスコア
 // スタイル: 70s MONO
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;   // 1080

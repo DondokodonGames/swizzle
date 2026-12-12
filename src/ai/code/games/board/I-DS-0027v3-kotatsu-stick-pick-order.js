@@ -7,6 +7,7 @@
 // 世界観: 冬休みの祖母の家のこたつで、孫娘が祖母と向かい合い、天板に崩した竹ひごの山から色ごとに点の違うひごを1本ずつ交互に取り合う(祖母は見える中で一番高いひごを取り、2つ目の山からは孫に高いひごを見せない取り方もしてくる)
 // 残るもの: 正誤(CLEAR/GAME OVER) + 合計点(自分-祖母)・山ごとの勝ち数・スコア
 // スタイル: 8bit PC MONITOR
+// @art-direction: ice
 
 (function(game) {
   var W = game.canvas.width;
@@ -213,7 +214,8 @@
 
   function ending(win) {
     if (fin) return;
-    fin = true; cleared = win; postT = 1.4;
+    fin = true; cleared = win; postT = 0.6;
+    mode = S.RESULT;
     finalScore = score + (win ? (myPts - granPts) * 100 + pilesWon * 200 : 0);
     game.audio.stopBgm();
     game.audio.play(win ? 'se_success' : 'se_failure', 0.55);
@@ -247,7 +249,7 @@
   });
   game.onTap(function(x, y) {
     if (mode === S.ATTRACT) { game.audio.play('se_coin'); mode = S.PLAYING; initGame(); return; }
-    if (mode === S.RESULT) { game.audio.play('se_tap'); mode = S.ATTRACT; initGame(); demo.t = 0; return; }
+    if (mode === S.RESULT && postT <= 0) { game.audio.play('se_tap'); mode = S.ATTRACT; initGame(); demo.t = 0; return; }
   });
 
   // ---- 描画 ----
@@ -416,22 +418,19 @@
       out('SCORE ' + finalScore, W / 2, H * 0.44, 60, V.white);
       out(myPts + ' - ' + granPts + '   ' + pilesWon + ' / ' + PILES.length, W / 2, H * 0.49, 44, V.cyan);
       if (cleared && finalScore > game.best) out('NEW RECORD', W / 2, H * 0.54, 56, V.gold);
-      else out('BEST ' + Math.max(game.best, finalScore), W / 2, H * 0.54, 42, V.gold);
+      out('BEST ' + game.best, W / 2, H * 0.585, 42, V.gold);
       if (!cleared) out('あと' + (granPts - myPts + 1) + '点!', W / 2, H * 0.3, 64, V.red);
-      if (Math.floor(t * 2) % 2 === 0) out('TAP TO CONTINUE', W / 2, H * 0.975, 40, V.white);
-      return;
-    }
-
-    // ---- PLAYING ----
-    if (fin) {
       postT -= dt;
       if (postT <= 0) {
-        mode = S.RESULT;
         var stats = { me: myPts, gran: granPts, pilesWon: pilesWon, safePicks: goodPicks, badPicks: badPicks };
         if (cleared) game.end.success(finalScore, stats);
         else game.end.failure(stats);
       }
-    } else if (stopT > 0) {
+      return;
+    }
+
+    // ---- PLAYING ----
+    if (stopT > 0) {
       stopT -= dt;
       if (stopT <= 0) {
         if (stopKind === 'win') ending(true);

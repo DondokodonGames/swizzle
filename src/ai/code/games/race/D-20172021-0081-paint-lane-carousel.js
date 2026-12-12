@@ -7,6 +7,7 @@
 // 世界観: 塗装検品ラインの球体が回転コンベアの上を転がりながら、次々迫るゲートの色に合わせてタップでレーンを切り替え、塗り分け工程を通り抜ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 通り抜けたゲート数
 // スタイル: 90s PRE-RENDER
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

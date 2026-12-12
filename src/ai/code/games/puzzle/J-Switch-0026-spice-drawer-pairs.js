@@ -7,6 +7,7 @@
 // 世界観: 港町の香辛料問屋の奥の間で、新入りの丁稚が壁一面の百味引き出しを相手に、帳場から次々に回ってくる注文札の香辛料を探し出す。開け損じた引き出しの中身を覚えておくほど、次の注文が速くなる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 納品数・開け損じ数・最速の納品秒
 // スタイル: 90s PRE-RENDER
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;

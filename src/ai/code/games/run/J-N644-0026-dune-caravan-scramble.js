@@ -7,6 +7,7 @@
 // 世界観: 隊商の荷運び人が、崩れゆく砂丘の斜面を足場を選んで駆け上がり、追い上げる砂の奔流に飲み込まれる前に頂上の旗まで登り切る
 // 残るもの: 正誤(CLEAR/GAME OVER) + 到達高度
 // スタイル: 8bit HANDHELD
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

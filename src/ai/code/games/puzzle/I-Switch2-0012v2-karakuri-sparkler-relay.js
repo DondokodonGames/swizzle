@@ -7,6 +7,7 @@
 // 世界観: 祭り前夜のからくり人形の工房で、からくり師が仕掛けの試し打ちをし、段違いに張った飾り綱を走る線香花火の火花を下の綱の真上で落として乗り継がせ、終点のくす玉を開いて人形を飛び出させる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 乗り継いだ段数・PERFECT数・スコア
 // スタイル: 8bit PC MONITOR
+// @art-direction: light
 
 (function(game) {
   var STYLE = { bg: ['#000020', '#000060', '#202040'], main: ['#ff4040', '#ffff40', '#40ffff'], accent: ['#ffffff', '#ff40ff'] };

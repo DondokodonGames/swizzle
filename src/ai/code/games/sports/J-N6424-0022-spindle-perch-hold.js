@@ -7,6 +7,7 @@
 // 世界観: 見世物小屋の軽業師が回転台でグルグル回された直後、目を回しながらも揺れる足場の上でバランスを取り続ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 持ちこたえた時間
 // スタイル: 90s BIG SPRITE
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;

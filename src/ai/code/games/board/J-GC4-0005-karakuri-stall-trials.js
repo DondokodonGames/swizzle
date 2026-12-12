@@ -7,6 +7,7 @@
 // 世界観: 夜店通りのからくり屋台で、店主のからくり人形が矢継ぎ早に出す小さな試しを、見習いの子が一度も落とさず続けてこなし、連勝の倍率を積み上げていく
 // 残るもの: 正誤(CLEAR/GAME OVER) + 突破した試しの数・最大倍率のスコア
 // スタイル: 8bit HOME
+// @art-direction: wood
 
 (function (game) {
   var W = game.canvas.width;

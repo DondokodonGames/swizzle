@@ -7,6 +7,7 @@
 // 世界観: 夜の港の信号所で、信号係が沖の浮標灯の点滅した並び順を覚え、潮で浮標が流されても頭標の形で見分けて桟橋から航路図に線で結んでいく
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア(結んだ本数・一度で結べた本数・残り時間)
 // スタイル: 2000s BILLBOARD 3D
+// @art-direction: water
 
 (function(game) {
   var W = game.canvas.width;

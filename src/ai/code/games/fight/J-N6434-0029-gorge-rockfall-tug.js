@@ -7,6 +7,7 @@
 // 世界観: 墨絵の峡谷の綱引き祭りで、若いアナグマの石工が向こう岸の岩の大男の影と綱を引き合い、崖から落ちる岩の合図の間だけ手を止めて綱を守る
 // 残るもの: 正誤(CLEAR/GAME OVER) + 引き寄せ量・やり過ごした落石の数・残り秒
 // スタイル: 1BIT INK
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

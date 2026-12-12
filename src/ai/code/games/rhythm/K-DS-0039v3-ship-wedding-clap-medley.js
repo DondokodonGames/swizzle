@@ -7,6 +7,7 @@
 // 世界観: 夜の港を出た客船の甲板で開かれる結婚披露宴。招待客たちが掛け声の山ごとに手拍子をそろえ、そろうほど席を立って歓声を上げ、拍の型が変わっても新郎新婦を盛り上げ続ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア(倍率込み)・最大倍率・PERFECT/GOOD/MISS数・そろえた手拍子の数
 // スタイル: NEO-RETRO
+// @art-direction: water
 var STYLE = { bg: ['#1b1f3b', '#3a6b7c'], main: ['#f2e6cc', '#e9a3a6', '#3a6b7c'], accent: ['#ff5e3a', '#f2c14e'] };
 
 (function(game) {

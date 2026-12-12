@@ -7,6 +7,7 @@
 // 世界観: 檻から落ちる捕らわれ人を助ける機関番が、姿形に合う関だけを選んでピンを抜き、安全な広間へ通す
 // 残るもの: 正誤(CLEAR/GAME OVER) + 通した数
 // スタイル: 2010s FLAT MOBILE
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

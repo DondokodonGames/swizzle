@@ -7,6 +7,7 @@
 // 世界観: 高原の湖のほとりの星祭りの夜、村の若者が対岸の合図灯の裏拍に合わせて紙の天灯を手から弾き上げ、夜空の星の川へ届ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 打ち上げた数・星の川に届いた数・PERFECT数・スコア
 // スタイル: 2000s BILLBOARD 3D
+// @art-direction: light
 (function (game) {
   var W = game.canvas.width;
   var H = game.canvas.height;

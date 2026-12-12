@@ -7,6 +7,7 @@
 // 世界観: 凍った湖の穴釣りで、防寒着の釣り人が氷の穴に浮かぶ浮きを見つめ、跳ねる拍で揺れる浮きが当たりの線を越える一瞬にぎりぎりまで引きつけて竿を上げる
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・釣った尾数・PERFECT/GOOD/MISS数・いちばん惜しかった差(cm)
 // スタイル: 8bit PC MONITOR
+// @art-direction: ice
 var STYLE = { bg: ['#000000', '#2040c0'], main: ['#40d0e0', '#f0f0f0', '#30c050'], accent: ['#f0e040', '#d03030'] };
 
 (function(game) {
@@ -233,13 +234,13 @@ var STYLE = { bg: ['#000000', '#2040c0'], main: ['#40d0e0', '#f0f0f0', '#30c050'
   // ---- 入力: 押して上へはじく = 竿を上げる ----
   game.onPress(function(x, y, id) {
     soundOn = true;
-    if (state !== S.PLAYING || over) return;
-    flick = { y0: y, done: false };
+    if (state !== S.PLAYING || over || flick) return;
+    flick = { y0: y, done: false, id: id };
     padT = 0.12;
     game.audio.tone(330, 0.03, { wave: 'square', volume: 0.05 });
   });
   game.onMove(function(x, y, id) {
-    if (!flick || flick.done || state !== S.PLAYING || over) return;
+    if (!flick || flick.id !== id || flick.done || state !== S.PLAYING || over) return;
     if (flick.y0 - y >= FLICK_PX) {
       flick.done = true;
       if (lift() === 'none') game.audio.play('se_tap', 0.2);
@@ -247,6 +248,7 @@ var STYLE = { bg: ['#000000', '#2040c0'], main: ['#40d0e0', '#f0f0f0', '#30c050'
   });
   game.onRelease(function(x, y, id) {
     var f = flick;
+    if (!f || f.id !== id) return;
     flick = null;
     if (!f || state !== S.PLAYING || over) return;
     if (!f.done) { twitchT = 0.2; game.audio.play('se_tap', 0.2); }
@@ -309,8 +311,11 @@ var STYLE = { bg: ['#000000', '#2040c0'], main: ['#40d0e0', '#f0f0f0', '#30c050'
       var px = 30 + p * 128, ph = 70 + (p * 37) % 50;
       for (var l = 0; l < 5; l++) game.draw.rect(px - l * 9, ICE_TOP - ph + l * (ph / 5), 18 + l * 18, ph / 5, C.green);
     }
-    game.draw.rect(820, ICE_TOP - 110, 140, 110, C.magenta);
-    game.draw.rect(810, ICE_TOP - 130, 160, 24, C.white);
+    game.draw.rect(820, ICE_TOP - 110, 140, 110, '#513970');
+    for (var r = 0; r < 5; r++) game.draw.line(820, ICE_TOP - r * 20, 960, ICE_TOP - r * 20, '#715080', 4);
+    game.draw.line(796, ICE_TOP - 104, 884, ICE_TOP - 153, C.white, 16);
+    game.draw.line(884, ICE_TOP - 153, 980, ICE_TOP - 104, C.white, 16);
+    game.draw.rect(840, ICE_TOP - 83, 23, 29, C.magenta);
     game.draw.rect(870, ICE_TOP - 60, 40, 60, C.black);
     // 氷(白とシアンの市松)と穴
     dither(0, ICE_TOP, W, ICE_BOT - ICE_TOP, C.white, C.cyan, 10);
@@ -336,8 +341,13 @@ var STYLE = { bg: ['#000000', '#2040c0'], main: ['#40d0e0', '#f0f0f0', '#30c050'
       game.draw.line(GAUGE_X, y, GAUGE_X + (cm % 10 === 0 ? 34 : 18), y, C.white, 2);
       if (cm % 10 === 0) label('' + cm, GAUGE_X + 70, y, 26, C.cyan);
     }
-    var lineBlink = pendingSink() && songT > pendingSink().t - SPB && Math.floor(t * 12) % 2 === 0;
-    game.draw.line(HOLE_X - 230, LINE_Y, GAUGE_X + 40, LINE_Y, lineBlink ? C.white : C.yellow, 3);
+    var sk = pendingSink();
+    var active = liftWindow(sk);
+    game.draw.line(HOLE_X - 230, LINE_Y, GAUGE_X + 40, LINE_Y, active ? C.yellow : '#91b4c3', active ? 8 : 3);
+    if (active) {
+      game.draw.line(HOLE_X - 78, LINE_Y - 1, HOLE_X - 58, LINE_Y - 24, C.yellow, 6);
+      game.draw.line(HOLE_X + 58, LINE_Y - 24, HOLE_X + 78, LINE_Y - 1, C.yellow, 6);
+    }
     var fy = SURF_Y + floatDepth() * PX_CM;
     game.draw.line(GAUGE_X - 34, fy, GAUGE_X, fy, C.red, 6);
     // 差の線(あと○cm / 越えた分)
@@ -433,12 +443,17 @@ var STYLE = { bg: ['#000000', '#2040c0'], main: ['#40d0e0', '#f0f0f0', '#30c050'
   }
 
   // 親指ゾーン: 竿の握り(上へはじく溝)
+  function liftWindow(sk) {
+    return running && sk && !over && hitStop <= 0 && Math.abs(songT - sk.t) <= GOOD_W;
+  }
+
   function drawGrip(t) {
     frame(60, H * 0.765, W - 120, H * 0.21, C.white);
     var sk = pendingSink();
-    var live = running && sk && songT > sk.t - SPB && !over;
+    var live = liftWindow(sk);
+    var waiting = running && sk && songT >= sk.t - SPB && !over;
     var pr = padT > 0 ? 8 : 0;
-    game.draw.rect(GRIP_X - 70 + pr, GRIP_Y - 150, 140 - pr * 2, 300, live ? C.yellow : C.blue);
+    game.draw.rect(GRIP_X - 70 + pr, GRIP_Y - 150, 140 - pr * 2, 300, live ? C.yellow : waiting ? C.cyan : C.blue);
     game.draw.rect(GRIP_X - 54 + pr, GRIP_Y - 134, 108 - pr * 2, 268, C.black);
     for (var c = 0; c < 3; c++) {
       var cy = GRIP_Y + 90 - c * 80 - (live ? (t * 180) % 80 : 0);

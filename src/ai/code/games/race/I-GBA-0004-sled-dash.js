@@ -7,6 +7,7 @@
 // 世界観: 雪深い山の斜面。橇乗りが左右の雪面を交互に蹴って加速し、麓のゴール旗を目指す
 // 残るもの: 正誤(CLEAR/GAME OVER) + 走破した距離%
 // スタイル: 90s BIG SPRITE
+// @art-direction: ice
 
 (function(game) {
   var W = game.canvas.width;

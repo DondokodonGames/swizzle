@@ -7,6 +7,7 @@
 // 世界観: 小さな評議会拠点を治める領主。地図の縁に現れる無防備な土地を、隣の勢力より早く見抜いて自領に組み込む
 // 残るもの: 正誤(CLEAR/GAME OVER) + 併合数
 // スタイル: 1BIT INK
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

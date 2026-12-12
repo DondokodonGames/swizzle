@@ -7,6 +7,7 @@
 // 世界観: 夏のウォーターパーク、巨大チューブスライドを浮き輪で滑り降りる競走者。2台のライバル浮き輪と並走しながら仕切り板をレーン移動でかわしゴールを目指す
 // 残るもの: 正誤(CLEAR/GAME OVER) + かわした仕切り板の数
 // スタイル: MODE7 PSEUDO
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;

@@ -7,6 +7,7 @@
 // 世界観: 百貨店の裏にあるマネキン工房で、見習いの職人が、親方の白いマネキンが拍に乗って見せたお手本のポーズと、自分の組んだ木のマネキンのポーズが同じかどうかを見分けて○×の札を叩く
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・PERFECT/GOOD/MISS数・最大コンボ・見抜いた違いの数
 // スタイル: SKEUOMORPH
+// @art-direction: metal
 var STYLE = { bg: ['#24573f', '#10301f'], main: ['#c8935a', '#f3ead8', '#7a4e2a'], accent: ['#2fbf71', '#e2463c'] };
 
 (function (game) {

@@ -7,6 +7,7 @@
 // 世界観: 厨房のシンクに置かれた顔つきの鍋。こびりついた汚れのシミをタイムリミット内にこすり落として輝きを取り戻す
 // 残るもの: 正誤(CLEAR/GAME OVER) + 落とせた汚れの数
 // スタイル: SKEUOMORPH
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;

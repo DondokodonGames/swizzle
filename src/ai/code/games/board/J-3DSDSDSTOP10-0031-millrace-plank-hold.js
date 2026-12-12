@@ -7,6 +7,7 @@
 // 世界観: 水車小屋の見習いが、水路の上に渡した長い板の両端を左右の手で一人で支え、麦袋が降ってくる中で石臼の玉を転がり落とさず、粉挽きの鐘が鳴るまで耐える
 // 残るもの: 正誤(CLEAR/GAME OVER) + 耐えた秒数と水平キープ率
 // スタイル: 80s ISO
+// @art-direction: wood
 
 (function (game) {
   var W = game.canvas.width;

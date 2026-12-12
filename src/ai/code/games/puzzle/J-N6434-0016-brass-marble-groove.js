@@ -7,6 +7,7 @@
 // 世界観: 古時計店で修理を習う見習いヤマネが、師匠の木製からくり盤を傾けて真鍮の玉を細くなる溝に沿って運び、閉店の鐘までに鈴の受け口へ落として仕掛けを鳴らす
 // 残るもの: 正誤(CLEAR/GAME OVER) + 到達距離の割合と拾った歯車の数
 // スタイル: SKEUOMORPH
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;

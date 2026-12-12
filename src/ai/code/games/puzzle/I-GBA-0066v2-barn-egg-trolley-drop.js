@@ -7,6 +7,7 @@
 // 世界観: 夕方の古い納屋で、鶏番の少年が梁に渡した綱で卵を乗せた滑車かごを左右に行き来させ、床の卵箱の光ったくぼみの真上に来た瞬間に底板を開けて1つずつ落とし入れる
 // 残るもの: 正誤(CLEAR/GAME OVER・TIME UP) + 詰めた卵の数・ぴったりの数・割った数・平均ずれpx・スコア
 // スタイル: 2010s FLAT MOBILE
+// @art-direction: wood
 
 (function (game) {
   var STYLE = { bg: ['#f6d9a8', '#e9b97a', '#c98a52'], main: ['#ffffff', '#fff3d6', '#8a5a3a'], accent: ['#ff7a59', '#3cc2a0', '#ffd23f'] };

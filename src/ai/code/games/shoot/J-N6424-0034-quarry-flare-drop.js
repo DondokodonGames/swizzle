@@ -1,12 +1,13 @@
 // J-N6424-0034-quarry-flare-drop.js
 // クオリー・フレア・ドロップ — 移動する採掘ゴンドラから照準を定めて信号弾を落とし、地上の発破目印に命中させる
 // 操作: 指で照準線を左右にドラッグして狙いを定め、タップして信号弾を投下する
-// 終わり: 規定数(5発)命中させれば成功。弾切れで命中数が届かなければ失敗
+// 終わり: 規定数(5発)命中させれば成功。弾切れで命中数が届かなければ失敗。開始から26秒で時間切れ
 // @mechanic: aim_shoot
 // @theme: quarry_gondola_flare_drop
 // 世界観: 岩山を行き来する採掘ゴンドラの発破員が、地上を通過する発破目印を照準で狙い、信号弾を撃ち落として命中数を稼ぐ
 // 残るもの: 正誤(CLEAR/GAME OVER) + 命中数
 // スタイル: HD POST 3D
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;
@@ -51,7 +52,11 @@
     return { x: W * (0.2 + Math.random() * 0.6), dir: Math.random() < 0.5 ? 1 : -1, speed: 90 + Math.random() * 90 };
   }
 
+  var ROUND_DEADLINE = 26;
+  var roundTimeLeft;
+
   function initGame() {
+    roundTimeLeft = ROUND_DEADLINE;
     crosshairX = W * 0.5; target = spawnTarget(); flares = []; hits = 0; ammoLeft = AMMO;
     halfCalled = false;
     done = false; endWait = 0; finished = false;
@@ -171,6 +176,10 @@
       return;
     }
 
+    if (!done) {
+      roundTimeLeft = Math.max(0, roundTimeLeft - dt);
+      if (roundTimeLeft === 0) { ok = false; finish(); }
+    }
     if (done) {
       endWait -= dt;
       if (endWait <= 0) {
@@ -193,6 +202,8 @@
 
     txt('HIT ' + hits + ' / ' + NEED_HITS, W / 2, H * 0.06, 28, C.white);
     txt('AMMO ' + ammoLeft, W / 2, H * 0.63, 22, C.gold);
+    game.draw.rect(52, 16, W - 104, 9, '#182032', 0.6);
+    game.draw.rect(52, 16, (W - 104) * roundTimeLeft / ROUND_DEADLINE, 9, roundTimeLeft <= 5 ? '#f57377' : '#cde9e8');
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.45, 56, C.gold);
   });
 

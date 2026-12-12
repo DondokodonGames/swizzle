@@ -7,6 +7,7 @@
 // 世界観: タイル工房の検品台。検品員が並んだ量産タイルの中から模様のズレた1枚を見抜き続ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 見抜いた枚数
 // スタイル: 90s 16bit
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

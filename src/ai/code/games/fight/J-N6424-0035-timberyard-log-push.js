@@ -7,6 +7,7 @@
 // 世界観: 山あいの製材所で行われる丸太乗り大会、選手が丸太台の上で挑戦者を次々と連打の押し合いで弾き出し続ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 弾き出した人数
 // スタイル: 90s LOW POLY
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;

@@ -7,6 +7,7 @@
 // 世界観: 広場に立つ旅の吟遊詩人が、楽曲の音符を一つも落とさず拾い続け、連鎖が伸びるほど舞い込む金色のカードを手繰り寄せる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 拾った数と集めたカード数
 // スタイル: 2000s HANDHELD PASTEL
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

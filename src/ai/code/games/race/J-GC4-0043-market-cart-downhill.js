@@ -7,6 +7,7 @@
 // 世界観: 山あいの朝市へ向かう野菜売りの子が、荷車を押して勢いをつけては飛び乗り、カーブの急さを見て速さを加減しながら4つの坂道を駆け下り、開店の鐘に間に合わせる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 到着タイム・PERFECT数・横転数
 // スタイル: HYPERCASUAL 3D
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

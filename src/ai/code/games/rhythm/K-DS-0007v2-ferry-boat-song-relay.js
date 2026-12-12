@@ -7,6 +7,7 @@
 // 世界観: 川の渡し舟の上で、竿をさす船頭と乗り合いのおばあさん・子ども・旅の若者が、一節ずつ交互に舟歌をつないで向こう岸まで渡っていく
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・PERFECT/GOOD/MISS数・合わせた節の数
 // スタイル: 80s ISO
+// @art-direction: water
 var STYLE = { bg: ['#1a3a78', '#2858a8'], main: ['#b07a40', '#4a9a40', '#f0e8d0'], accent: ['#ffd040', '#40d0c0'] };
 
 (function (game) {

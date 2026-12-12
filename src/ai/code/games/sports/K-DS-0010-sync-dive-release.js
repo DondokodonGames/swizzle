@@ -1,12 +1,13 @@
 // K-DS-0010-sync-dive-release.js
 // シンクロダイブ — 息を溜めて構え、相方の合図とぴったり重なる瞬間に指を離して飛び込む
 // 操作: 指を押さえて息を溜め、ゲージが示す合図の窓に入った瞬間に指を離して飛び込む
-// 終わり: 合図の窓ぴったりで離せば成功(判定PERFECT/GOOD)。早すぎ/溜めすぎれば失敗
+// 終わり: 合図の窓ぴったりで離せば成功(判定PERFECT/GOOD)。早すぎ/溜めすぎれば失敗。開始から26秒で時間切れ
 // @mechanic: hold_charge
 // @theme: synchronized_dive_pair
 // 世界観: プールサイドに並んで立つ飛び込みペア。息を溜めながら構え、相方の合図とぴったり重なる瞬間に手を離して同時に飛び込む
 // 残るもの: 正誤(CLEAR/GAME OVER) + 判定(PERFECT/GOOD/MISS)
 // スタイル: SKEUOMORPH
+// @art-direction: water
 
 (function(game) {
   var W = game.canvas.width;
@@ -158,8 +159,12 @@
     game.draw.rect(bx + bw * TIGHT_LO, by - 8, bw * (TIGHT_HI - TIGHT_LO), bh + 16, C.gold, 0.5);
   }
 
+  var ROUND_DEADLINE = 26;
+  var roundTimeLeft = ROUND_DEADLINE;
+
   game.onUpdate(function(dt) {
     if (state === S.ATTRACT) {
+      roundTimeLeft = ROUND_DEADLINE;
       stepDemo(dt);
       drawScene();
       game.draw.hand(demo.gx, demo.gy, { press: demo.press, scale: 16 });
@@ -181,6 +186,10 @@
       return;
     }
 
+    if (state === S.PLAYING && !done) {
+      roundTimeLeft = Math.max(0, roundTimeLeft - dt);
+      if (roundTimeLeft === 0) { ok = false; finished = true; finish(); }
+    }
     if (done) {
       endWait -= dt;
       if (endWait <= 0) {
@@ -204,6 +213,10 @@
 
     txt(Math.floor(Math.min(1, charge) * 100) + ' / ' + 100, W / 2, H * 0.06, 30, C.ink);
     if (readyIn > 0) txt(readyIn > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.24, 54, C.gold);
+    if (state === S.PLAYING) {
+      game.draw.rect(52, 16, W - 104, 9, '#182032', 0.6);
+      game.draw.rect(52, 16, (W - 104) * roundTimeLeft / ROUND_DEADLINE, 9, roundTimeLeft <= 5 ? '#f57377' : '#cde9e8');
+    }
   });
 
   game.onStart(function() {

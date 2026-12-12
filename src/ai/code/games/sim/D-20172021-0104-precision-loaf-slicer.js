@@ -7,6 +7,7 @@
 // 世界観: 厨房の見習いが焼き上がった生地を、注文書どおりの個数ぴったりに刃で切り分ける腕を競う
 // 残るもの: 正誤(CLEAR/GAME OVER) + 切れた個数
 // スタイル: 2010s FLAT MOBILE
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;

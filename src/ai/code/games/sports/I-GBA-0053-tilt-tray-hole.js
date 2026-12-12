@@ -7,6 +7,7 @@
 // 世界観: 奥行きを感じさせる疑似3Dの木製トレイ。指でトレイの傾きを操り、転がる小さな球を縁から落とさず穴へ導く職人芸
 // 残るもの: 正誤(CLEAR/GAME OVER) + 穴までの到達度%
 // スタイル: MODE7 PSEUDO
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;

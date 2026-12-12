@@ -7,6 +7,7 @@
 // 世界観: 誕生日会の居間で、とんがり帽子の主役の子が、もらった大小の重ね箱を風船で吊って大きい順に下から積み、倒れない1本の塔にしていく
 // 残るもの: 正誤(CLEAR/GAME OVER) + 積んだ箱の数・PERFECT数・スコア
 // スタイル: MODERN AD-GAME
+// @art-direction: water
 
 (function (game) {
   var STYLE = { bg: ['#ffe0ec', '#ffc7d9', '#b8e4ff'], main: ['#ff3b5c', '#2f80ff', '#ffcc00'], accent: ['#18c96a', '#9b4dff'] };
@@ -154,7 +155,7 @@
 
   function finish(ok) {
     if (over) return;
-    over = true; won = ok; endT = 1.4;
+    over = true; won = ok; endT = ok ? 1.4 : 0.9;
     if (ok) score += Math.floor(timeLeft * 30) + hearts * 100;
     mood = ok ? 1 : 2; moodT = 9;
     game.audio.stopBgm();
@@ -380,6 +381,7 @@
 
     // ── PLAYING ──
     var hl = 0;
+    if (!over && ready <= 0 && halt) timeLeft -= dt;
     if (over) {
       endT -= dt;
       if (moodT > 0) moodT -= dt;
@@ -403,8 +405,8 @@
           else setupTower(ti);
         }
       } else tick(dt, 1);
-      if (!over && timeLeft <= 0) { timeLeft = 0; game.feedback.bad(W / 2, H * 0.4, { text: 'TIME UP' }); finish(false); }
     }
+    if (!over && timeLeft <= 0) { timeLeft = 0; game.feedback.bad(W / 2, H * 0.4, { text: 'TIME UP' }); finish(false); }
 
     drawRoom();
     drawTower(phase === 'done' ? slideOut : 0);

@@ -7,6 +7,7 @@
 // 世界観: 磯の貝細工屋台で店番をするヤドカリの見習いが、大波にさらわれて砂浜に散った売り物の貝を、波の前と同じ並びで敷き布の上に戻していく
 // 残るもの: 正誤(CLEAR/GAME OVER) + 正しく戻した貝の数・置き間違い数・残り秒
 // スタイル: 2000s HANDHELD PASTEL
+// @art-direction: water
 
 (function(game) {
   var W = game.canvas.width;

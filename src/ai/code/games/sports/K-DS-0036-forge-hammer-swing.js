@@ -1,12 +1,13 @@
 // K-DS-0036-forge-hammer-swing.js
 // フォージハンマー — 熱した鉄を、振り上げた大槌のタイミングを合わせて打つ
 // 操作: 画面を押し続けて大槌を振り上げ、狙いの力加減のところで指を離して振り下ろす
-// 終わり: 規定回数(5回)を狙い通りに打てれば成功。力加減を外せば失敗
+// 終わり: 規定回数(5回)を狙い通りに打てれば成功。力加減を外せば失敗。開始から26秒で時間切れ
 // @mechanic: hold_charge
 // @theme: forge_hammer_strike
 // 世界観: 鍛冶場の職人が、真っ赤に熱した鉄を大槌で打つ。振り上げる強さが狙いの帯にぴったり合った時だけ良い一打になる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 決めた回数
 // スタイル: SKEUOMORPH
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;   // 1080
@@ -55,7 +56,11 @@
     game.draw.circle(CX, H * 0.70, 34, sparkT > 0 ? C.emberHot : C.ember, 0.9);
   }
 
+  var ROUND_DEADLINE = 26;
+  var roundTimeLeft;
+
   function initGame() {
+    roundTimeLeft = ROUND_DEADLINE;
     struck = 0; done = false; endWait = 0; finished = false;
     ready = 0.8; hitStop = 0; shake = 0;
     round = 0; holding = false; charge = 0; resolved = false; sparkT = 0;
@@ -174,6 +179,10 @@
       return;
     }
 
+    if (!done) {
+      roundTimeLeft = Math.max(0, roundTimeLeft - dt);
+      if (roundTimeLeft === 0) { ok = false; finish(); }
+    }
     if (done) {
       endWait -= dt;
       if (endWait <= 0) {
@@ -200,6 +209,8 @@
     txt(struck + ' / ' + TOTAL, W / 2, H * 0.06, 32, C.white);
     game.draw.rect(60, 150, W - 120, 16, C.anvilDark);
     game.draw.rect(60, 150, (W - 120) * (struck / TOTAL), 16, C.gold);
+    game.draw.rect(52, 16, W - 104, 9, '#182032', 0.6);
+    game.draw.rect(52, 16, (W - 104) * roundTimeLeft / ROUND_DEADLINE, 9, roundTimeLeft <= 5 ? '#f57377' : '#cde9e8');
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.30, 58, C.gold);
   });
 

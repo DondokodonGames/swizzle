@@ -7,6 +7,7 @@
 // 世界観: 夏の草原のバッタ観察会で、昆虫写真家が草の塚から食い気味の拍で跳ねる二匹を見比べ、高く跳んだ一匹だけを着地の拍でシャッターに収めていく
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・撮れた枚数・PERFECT/GOOD/MISS数・最大コンボ
 // スタイル: HYPERCASUAL 3D
+// @art-direction: foliage
 
 (function(game) {
   var STYLE = { bg: ['#f6f8f2', '#dcecd8'], main: ['#5cc46a', '#ffffff', '#a8d8a0'], accent: ['#ff7a4a', '#3a4a5a'] };

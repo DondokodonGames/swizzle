@@ -7,6 +7,7 @@
 // 世界観: 雨の日の玄関先で、散歩帰りの濡れた大型犬が、左右に体をぶるぶる振って毛についた泥はねを玄関マットの外へ振り落とす
 // 残るもの: 正誤(CLEAR/GAME OVER) + 振り落とした泥の数・最大の振りの強さ・スコア
 // スタイル: PIXEL HD
+// @art-direction: water
 
 (function (game) {
   var STYLE = { bg: ['#141c28', '#24364a', '#3f5a6e'], main: ['#c98a4b', '#f2d5a6', '#5a3a22'], accent: ['#ffd36b', '#8fd8ff'] };

@@ -7,6 +7,7 @@
 // 世界観: 山あいの鐘楼で、鐘打ち役が両手のばちで左右の鐘を同時に打つ。合図とずれると音が乱れ失格になる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 成功打数
 // スタイル: 1BIT INK
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

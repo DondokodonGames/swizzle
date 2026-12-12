@@ -7,6 +7,7 @@
 // 世界観: 嵐の夜の送電線技師。判定ラインまで伸びてくる導線を、短い区画はタップで、長い区画は押さえ続けて通電させる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 送電できた区画数
 // スタイル: PIXEL HD
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

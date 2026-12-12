@@ -7,6 +7,7 @@
 // 世界観: 空に浮かぶ祭りの円形闘技台、巨大な球に乗った新入りが次々に迫る挑戦者の球を連打の押し合いで弾き飛ばし、自分だけが台の上に残り続ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 弾き飛ばした数
 // スタイル: 90s BIG SPRITE
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

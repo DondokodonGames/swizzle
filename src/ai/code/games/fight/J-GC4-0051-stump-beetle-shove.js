@@ -7,6 +7,7 @@
 // 世界観: 夏の雑木林の切り株の上で、若いクワガタが縄張りの主と角を組む。主の揺さぶりで崩れそうな重心を細かく立て直し、主が足をもつれさせた一瞬に踏み込んで切り株から押し出す
 // 残るもの: 正誤(CLEAR/GAME OVER) + 押し出すまでの秒数と踏み込み回数
 // スタイル: 2010s FLAT MOBILE
+// @art-direction: fabric
 
 (function (game) {
   var W = game.canvas.width;

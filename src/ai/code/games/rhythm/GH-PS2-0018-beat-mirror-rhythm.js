@@ -7,6 +7,7 @@
 // 世界観: 影絵の鏡合わせダンス。手本は拍ごとに次のポーズへ移るが、自分は必ず1拍遅れてそれを真似る
 // 残るもの: 精度%(SCORE)。BESTと的中拍数が残る
 // スタイル: 90s HANDHELD COLOR
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;   // 1080

@@ -7,6 +7,7 @@
 // 世界観: 嵐の前の波止場で荷揚げ人夫が、荷崩れした木箱の山を頑丈な大箱だけ選んで駆け上がり、てっぺんの信号旗を揚げに行く
 // 残るもの: 正誤(CLEAR/GAME OVER) + 登った段数と即断(PERFECT)回数
 // スタイル: 8bit PC MONITOR
+// @art-direction: wood
 
 (function (game) {
   var W = game.canvas.width;

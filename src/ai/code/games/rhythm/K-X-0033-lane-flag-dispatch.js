@@ -7,6 +7,7 @@
 // 世界観: 分岐駅の操車係。左右どちらかのレールが光って合図を出すたび、旗を光った側へ払って列車を導く
 // 残るもの: 正誤(CLEAR/GAME OVER) + 振り分けられた回数
 // スタイル: 2000s ARCADE POP
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;

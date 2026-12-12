@@ -7,6 +7,7 @@
 // 世界観: サーカス見習いの曲芸師が積み上げた木製スツールの頂点に立ち、風にあおられても崩れずバランス芸を見せ切る
 // 残るもの: 正誤(CLEAR/GAME OVER) + 耐えた秒数
 // スタイル: 2000s ARCADE POP
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

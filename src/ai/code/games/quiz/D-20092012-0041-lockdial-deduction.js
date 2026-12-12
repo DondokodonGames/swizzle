@@ -7,6 +7,7 @@
 // 世界観: 古い金庫の錠前師が、4×4の数字盤に空いた一マスを縦横の並びから推理し、正しい数字を選んで解錠していく
 // 残るもの: 正誤(CLEAR/GAME OVER) + 正解した問題数
 // スタイル: 1BIT INK
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;
@@ -69,10 +70,11 @@
   }
 
   function drawGrid() {
+    var blank = curBlank();
     for (var r = 0; r < 4; r++) {
       for (var c = 0; c < 4; c++) {
         var x = GRID_X0 + c * CELL, y = GRID_Y0 + r * CELL;
-        var isBlank = (r === curBlank().r && c === curBlank().c) && !resolvedAnim;
+        var isBlank = blank && r === blank.r && c === blank.c && !resolvedAnim;
         game.draw.rect(x + 3, y + 3, CELL - 6, CELL - 6, C.paper);
         game.draw.rect(x + 3, y + 3, CELL - 6, 3, C.ink, 0.7);
         game.draw.rect(x + 3, y + CELL - 9, CELL - 6, 3, C.ink, 0.7);

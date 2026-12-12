@@ -7,6 +7,7 @@
 // 世界観: 暗転した書の実演舞台で、蛍光の墨を含ませた大筆を持つ書家が、曲の型の拍が続く間は筆を止め、拍の裏に食い込む自分の間でだけ大きな紙に一筆ずつ決めて、文字ではない光の模様を書き上げる
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・決めた間の数・PERFECT/GOOD/MISS数・待って決めたNICEの数・墨が崩れた回数・最大連続
 // スタイル: 80s NEON
+// @art-direction: light
 var STYLE = { bg: ['#04021a', '#160a3c'], main: ['#00eeff', '#ff2ad4', '#fff23a'], accent: ['#ff8a1a', '#ffffff'] };
 
 (function (game) {

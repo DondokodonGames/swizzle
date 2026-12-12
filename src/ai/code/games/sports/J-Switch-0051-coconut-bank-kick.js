@@ -7,6 +7,7 @@
 // 世界観: 椰子の葉で屋根を葺いた南の島の集会所の土間で、漁師の子が、斜めにしか蹴れない重たい椰子の実を竹の壁に一度跳ね返し、反対側の梁に吊るされた編み籠へ入れる、島の子どもたちの壁当て遊び
 // 残るもの: 正誤(CLEAR/GAME OVER) + 入った球数・真ん中に入った数
 // スタイル: 2010s FLAT MOBILE
+// @art-direction: foliage
 
 (function(game) {
   var W = game.canvas.width;

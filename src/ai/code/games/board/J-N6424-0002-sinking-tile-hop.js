@@ -1,12 +1,13 @@
 // J-N6424-0002-sinking-tile-hop.js
 // 沈む床タイル・ホップ — 沈んでいく床タイルの中から安全なタイルを瞬時に見つけて飛び移り続ける
 // 操作: 割れて沈み始めたタイルを避け、まだ沈んでいない安全なタイルを素早くタップして飛び移る
-// 終わり: 規定回数、安全なタイルへ跳び続ければ成功。沈むタイルを踏む/遅れれば失敗
+// 終わり: 規定回数、安全なタイルへ跳び続ければ成功。沈むタイルを踏む/遅れれば失敗。開始から26秒で時間切れ
 // @mechanic: spot
 // @theme: sinking_ruin_tiles
 // 世界観: 遺跡の試練を受ける見習い冒険者が、次々沈んでいく床タイルの中から安全な一枚を瞬時に見極めて飛び移り続ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 渡り切ったタイル数
 // スタイル: MODE7 PSEUDO
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;
@@ -86,7 +87,11 @@
     sinkTimer = ROUND_TIME;
   }
 
+  var ROUND_DEADLINE = 26;
+  var roundTimeLeft;
+
   function initGame() {
+    roundTimeLeft = ROUND_DEADLINE;
     tiles = newTiles();
     heroIdx = 4;
     hops = 0;
@@ -195,6 +200,10 @@
       return;
     }
 
+    if (!done) {
+      roundTimeLeft = Math.max(0, roundTimeLeft - dt);
+      if (roundTimeLeft === 0) { ok = false; finish(); }
+    }
     if (done) {
       endWait -= dt;
       if (endWait <= 0) {
@@ -232,6 +241,8 @@
     var pct = Math.min(1, hops / TARGET_HOPS);
     game.draw.rect(60, 150, barW, 16, '#0e1a30', 1);
     game.draw.rect(60, 150, barW * pct, 16, C.gold);
+    game.draw.rect(52, 16, W - 104, 9, '#182032', 0.6);
+    game.draw.rect(52, 16, (W - 104) * roundTimeLeft / ROUND_DEADLINE, 9, roundTimeLeft <= 5 ? '#f57377' : '#cde9e8');
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.86, 54, C.gold);
   });
 

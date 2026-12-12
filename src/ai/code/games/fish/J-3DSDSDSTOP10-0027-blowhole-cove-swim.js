@@ -7,6 +7,7 @@
 // 世界観: 岩鯨の群れが眠る深い入り江で、真珠採りの見習いが水底の影を読み、噴き上がる潮柱の間を泳ぎ抜けて夜明けまで潜り続ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + かわした潮吹きの数と拾った真珠
 // スタイル: 90s PRE-RENDER
+// @art-direction: water
 
 (function (game) {
   var W = game.canvas.width;

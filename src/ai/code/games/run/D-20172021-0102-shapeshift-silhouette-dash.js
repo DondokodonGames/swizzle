@@ -7,6 +7,7 @@
 // 世界観: 姿を自在に変えられる精霊の飛脚が、迫るゲートの輪郭を見極めて丸・四角・三角へ瞬時に変身し、道を塞ぐ壁をすり抜けながら先へ進む
 // 残るもの: 正誤(CLEAR/GAME OVER) + 正しく変身できた回数
 // スタイル: 1BIT INK
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

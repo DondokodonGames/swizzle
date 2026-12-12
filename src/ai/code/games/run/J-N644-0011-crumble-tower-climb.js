@@ -7,6 +7,7 @@
 // 世界観: 崩れかけた塔の登攀者が、ひび割れて消えていく足場だけを頼りに、カメラが見上げ続ける塔のてっぺんを目指す
 // 残るもの: 正誤(CLEAR/GAME OVER) + 登れた階数
 // スタイル: HYPERCASUAL 3D
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

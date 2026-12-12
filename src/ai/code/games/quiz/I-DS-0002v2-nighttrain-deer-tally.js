@@ -7,6 +7,7 @@
 // 世界観: 雪国を走る夜行列車の曇った車窓越しに、乗客の子どもが雪原を横切る鹿だけを数え(狐は数えない)、曇り直したガラスに指で頭数ぶんの点を打って家族に知らせる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 正しく数えた駅の数・スコア
 // スタイル: 8bit HANDHELD
+// @art-direction: metal
 
 (function (game) {
   var W = game.canvas.width;

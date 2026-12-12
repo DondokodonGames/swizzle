@@ -7,6 +7,7 @@
 // 世界観: 小惑星の表面で、観測基地の技術者が宇宙服の空気の残りを見ながら光る石のかけらを拾い集め、尽きる寸前にエアロックへ駆け戻る
 // 残るもの: 正誤(CLEAR/GAME OVER) + 石の得点・PERFECT帰還数・最小残り空気(秒)
 // スタイル: 80s NEON
+// @art-direction: light
 var STYLE = { bg: ['#000014', '#0a0040'], main: ['#00f0ff', '#ff2bd6', '#fff23a'], accent: ['#ff8a00', '#ffffff'] };
 
 (function (game) {

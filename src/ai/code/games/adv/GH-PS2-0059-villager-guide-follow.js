@@ -7,6 +7,7 @@
 // 世界観: 夜の村。巡回の光が定期的に走査線のように通る。ランタンを持つ村人を指でなぞって影の中へ導き、光をやり過ごしながら出口へ運ぶ
 // 残るもの: 正誤(CLEAR/GAME OVER) + 到達した進行度%
 // スタイル: 90s LOW POLY
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;   // 1080

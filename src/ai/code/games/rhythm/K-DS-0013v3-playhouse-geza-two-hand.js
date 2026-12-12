@@ -7,6 +7,7 @@
 // 世界観: 地方の芝居小屋の下座で、囃子方が一人で鉦と太鼓を兼ね、跳ねる笛に合わせて左手で鉦を、右手で拍の頭の太鼓を打って舞台の役者の見得を支える
 // 残るもの: 正誤(CLEAR/GAME OVER) + 判定スコア(PERFECT/GOOD/MISS数・鉦と太鼓それぞれの成功数・最大コンボ)
 // スタイル: 8bit HOME
+// @art-direction: fabric
 
 (function(game) {
   var STYLE = { bg: ['#000000', '#503000'], main: ['#a81000', '#f8b800', '#fcfcfc'], accent: ['#00a800', '#0058f8'] };

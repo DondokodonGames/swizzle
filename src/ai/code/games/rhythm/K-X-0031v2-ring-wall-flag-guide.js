@@ -7,6 +7,7 @@
 // 世界観: 円形の城壁に囲まれた町で、小旗を持った観光案内の少女が、城壁の上の円い遊歩道を跳ねる拍に乗って一周し、後ろに続く観光客の列を正門まで連れ帰る
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・灯した灯りの数・PERFECT/GOOD/MISS数・最大連続・残った観光客
 // スタイル: 80s NEON
+// @art-direction: light
 var STYLE = { bg: ['#07031a', '#1a0838'], main: ['#00f0ff', '#ff2bd6', '#ffe14a'], accent: ['#ff7a1a', '#ffffff'] };
 
 (function (game) {

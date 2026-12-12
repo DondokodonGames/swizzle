@@ -7,6 +7,7 @@
 // 世界観: 夕暮れの石造りの館の中庭で開かれる演奏会で、ハープ弾きが奥から届く長い音の帯のあいだ弦を引き絞って溜め、音の終わりの拍で一気に弾き放つ。チェロの伴奏が休む小節も自分の拍を保つ
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・弾けた音数・PERFECT/GOOD/MISS数・最大コンボ
 // スタイル: 2000s BILLBOARD 3D
+// @art-direction: stone
 
 (function(game) {
   var STYLE = { bg: ['#4a5a94', '#f29a6b', '#ffd9a8'], main: ['#d9c7a6', '#e0405e', '#3b82d6'], accent: ['#ffd84a', '#ffffff'] };

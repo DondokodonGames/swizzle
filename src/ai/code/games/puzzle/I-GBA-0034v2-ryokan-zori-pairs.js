@@ -7,6 +7,7 @@
 // 世界観: 老舗旅館の玄関で、下足番の老人が客の脱いで裏返った草履を2つずつめくり、鼻緒と大きさと左右がそろう対を見つけて上がり框で待つ客の足もとへ並べて送り出す
 // 残るもの: 正誤(CLEAR/GAME OVER) + そろえた対の数・取り違え回数・一発で当てた数・スコア
 // スタイル: 90s LOW POLY
+// @art-direction: foliage
 
 (function (game) {
   var W = game.canvas.width;

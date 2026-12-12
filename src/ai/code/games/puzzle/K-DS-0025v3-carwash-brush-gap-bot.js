@@ -7,6 +7,7 @@
 // 世界観: 洗車場の洗車機のトンネルの中で、小型の清掃ロボットがコンベアに乗って進み、拍ごとに降りてくる回転ブラシの門の隙間に体の形を合わせてすり抜け、泡まみれにならずに出口を目指す
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・抜けた門の数・PERFECT/GOOD/MISS数・最大連続
 // スタイル: 90s 16bit
+// @art-direction: metal
 var STYLE = { bg: ['#1a2a6c', '#3a7bd5'], main: ['#ffffff', '#30c8f0', '#ffd23f'], accent: ['#ff4f8b', '#2a2a40'] };
 
 (function(game) {

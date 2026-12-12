@@ -7,6 +7,7 @@
 // 世界観: 町役場の窓口で、新米の係員が隣の先輩の押した判子の数を聞き取り、窓口に並ぶ町の人の書類に同じ数だけ拍に乗って判子を押し、卓上ベルを鳴らして書類を返す
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・数ぴったりで返した書類の数・PERFECT/GOOD/MISS数・押した判子の数
 // スタイル: 90s PRE-RENDER
+// @art-direction: wood
 var STYLE = { bg: ['#101014', '#22222a', '#3a3640'], main: ['#b8986a', '#7c8a98', '#dcd6c6'], accent: ['#d8503a', '#5ac4d4'] };
 
 (function(game) {

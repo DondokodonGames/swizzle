@@ -7,6 +7,7 @@
 // 世界観: 山あいの分校の音楽室で、学級委員が先生の叩いた木琴の数を三拍子の伴奏の中で聞き分け、隣の子のカスタネットに惑わされずに同じ数だけ木琴で打ち返す
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・PERFECT/GOOD/MISS数・数を合わせた回数
 // スタイル: 90s LOW POLY
+// @art-direction: stone
 
 (function(game) {
   var STYLE = { bg: ['#6f8fb8', '#d9c9a0'], main: ['#efe3c4', '#9a6436', '#2f5a46'], accent: ['#ffd23c', '#e2483a'] };

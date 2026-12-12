@@ -7,6 +7,7 @@
 // 世界観: 商店街の合鍵屋で、鍵職人が客の持ち込んだ錠の鍵穴を見て、吊るした2本の鍵のどちらの刃が鍵穴の幅に近いかを見比べ、合うほうを差し込んで回す
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア(開けた錠の数と速さ)
 // スタイル: 70s MONO
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;

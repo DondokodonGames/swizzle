@@ -7,6 +7,7 @@
 // 世界観: 前線基地の攻略にあたる分隊が、僚機と自分の駒を左右同時に操り、押し寄せる敵を捌きながら経験値を稼ぎ拠点コアを制圧する
 // 残るもの: 正誤(CLEAR/GAME OVER) + 制圧ゲージ
 // スタイル: NEO-RETRO
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;

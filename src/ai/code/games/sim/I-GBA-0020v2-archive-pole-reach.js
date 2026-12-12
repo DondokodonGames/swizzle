@@ -7,6 +7,7 @@
 // 世界観: 古い図書館の高い書架の前で、司書が伸縮する取り棒を伸ばし、上段で頼まれた本の背にぴったり届く長さで止めて一冊ずつ抜き取っていく
 // 残るもの: 正誤(CLEAR/GAME OVER) + 取れた冊数と先端のズレ(px)
 // スタイル: 90s PRE-RENDER
+// @art-direction: wood
 var STYLE = { bg: ['#16141c', '#2a2430', '#3b3140'], main: ['#b89a6a', '#6e5638'], accent: ['#f0c75a', '#d0523c'] };
 
 (function (game) {

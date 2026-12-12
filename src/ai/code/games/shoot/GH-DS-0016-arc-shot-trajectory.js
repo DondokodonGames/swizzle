@@ -1,12 +1,13 @@
 // GH-DS-0016-arc-shot-trajectory.js
 // アークショットトラジェクトリ — 揺れる二つのゲージが合った瞬間にタップし、山越えの一発を放つ
 // 操作: 高さゲージと飛距離ゲージが同時に良い値になった瞬間にタップして発射
-// 終わり: 3発の合計得点が目標以上ならクリア。届かなければゲームオーバー
+// 終わり: 3発の合計得点が目標以上ならクリア。届かなければゲームオーバー。開始から26秒で時間切れ
 // @mechanic: trajectory
 // @theme: hilltop_mortar_range
 // 世界観: 丘の砲兵陣地。高さと距離、二つの揺れを同時に読み切って、丘向こうの的へ一発を落とす
 // 残るもの: 正誤(CLEAR/GAME OVER) + 3発合計スコア
 // スタイル: 70s MONO
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;   // 1080
@@ -74,7 +75,11 @@
     shell = null; resultText = ''; resultTextT = 0; warned = false;
   }
 
+  var ROUND_DEADLINE = 26;
+  var roundTimeLeft;
+
   function initGame() {
+    roundTimeLeft = ROUND_DEADLINE;
     shotIdx = 0; totalScore = 0; freqA = 2.1; freqB = 1.6; milestoneShown = false;
     done = false; endWait = 0; finished = false;
     ready = 0.8; hitStop = 0; shake = 0;
@@ -255,6 +260,10 @@
     }
 
     // ── PLAYING ──
+    if (!done) {
+      roundTimeLeft = Math.max(0, roundTimeLeft - dt);
+      if (roundTimeLeft === 0) { ok = false; finish(); }
+    }
     if (done) {
       endWait -= dt;
       if (endWait <= 0) {
@@ -287,6 +296,8 @@
 
     txt('SHOT ' + (shotIdx + 1) + ' / ' + SHOTS_TOTAL, W / 2, H * 0.06, 28, C.white);
     txt(totalScore + ' / ' + SCORE_TARGET, W / 2, H * 0.10, 24, C.gold);
+    game.draw.rect(52, 16, W - 104, 9, '#182032', 0.6);
+    game.draw.rect(52, 16, (W - 104) * roundTimeLeft / ROUND_DEADLINE, 9, roundTimeLeft <= 5 ? '#f57377' : '#cde9e8');
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.46, 56, C.gold);
   });
 

@@ -7,6 +7,7 @@
 // 世界観: 満月の夜の養魚池で、灯籠番の子が向こう岸のサギと早さを競い、跳ねた銀鱗の稚魚を素手で受け止めて生け簀へ移していく
 // 残るもの: 正誤(CLEAR/GAME OVER) + つかんだ数・最速反応(秒)のスコア
 // スタイル: 90s HANDHELD COLOR
+// @art-direction: water
 
 (function(game) {
   var W = game.canvas.width;
@@ -31,11 +32,17 @@
   var state = S.ATTRACT;
 
   var FISH = [
-    ['....ff..', '..ffffff', 'fffkffff', '.fffffff', '..ffffff', '....ff..'],
-    ['...ff...', '..ffffff', 'fffkffff', 'ffffffff', '..ffffff', '...ff...']
+    ['....qqqqq.......', '..qqlllllqq..q..', '.qlwwllllllqqql.', 'qldwlllllllqlllq',
+     '.qllllvllllqqql.', '..qqvvvvvqq..q..', '....qqqqq.......'],
+    ['....qqqqq.......', '..qqlllllqq....q', '.qlwwllllllq.qq.', 'qldwlllllllqqllq',
+     '.qllllvllllqqql.', '..qqvvvvvqq..q..', '....qqqqq.......']
   ];
-  var FISH_PAL = { f: '#c8d0b8', k: '#1e2a44' };
-  var HERON = ['..hh....', '.hkh....', '...h....', '...hh...', '..hhhh..', '..hhhhh.', '...h.h..', '...h.h..'];
+  var FISH_PAL = { q: '#274653', l: '#cdd7a3', v: '#769785', w: '#fff1bf', d: '#363a56' };
+  var HERON = [
+    '...hh......', '..hwwkk....', '..hhw......', '...hw......', '...hw......',
+    '..hwwh.....', '..hwwwwhh..', '..hhwwwwhh.', '...hhhhhhh.', '....k..k...',
+    '....k..k...', '...kk..kk..'
+  ];
   var HANDS = [
     ['ss....ss', 'ss....ss', 'sss..sss', 'ssssssss', '.ssssss.', '..ssss..'],
     ['..ssss..', '.ssssss.', 'ssssssss', 'ssssssss', '.ssssss.', '..ssss..']
@@ -61,7 +68,7 @@
   }
 
   function initGame() {
-    round = 0; caught = 0; misses = 0; best = 0; timeLeft = TIME_LIMIT;
+    round = 0; caught = 0; misses = 0; best = null; timeLeft = TIME_LIMIT;
     grabT = 0; grabHit = false; sparkle = []; heronT = 0;
     ready = 0.8; hitStop = 0; finished = false; done = false; endWait = 0; ok = false; milestone = false;
     newRound();
@@ -74,7 +81,7 @@
 
   function missOne(x, y, isDemo) {
     misses++;
-    game.feedback.bad(x, y, { text: 'MISS', color: C.bad, shake: 6 });
+    game.feedback.bad(x, y, { text: 'MISS', color: C.bad, shake: 6, volume: isDemo ? 0 : undefined });
     if (!isDemo && misses >= LIVES) { loseGame(); return; }
     ev = { phase: 'pause', t: 0.55, x: ev.x, jumpT: 0 };
   }
@@ -82,18 +89,18 @@
   // 実ロジック: つかむ
   function grab(isDemo) {
     grabT = 0.22;
-    game.audio.play('se_tap', 0.35);
+    if (!isDemo) game.audio.play('se_tap', 0.35);
     if (ev.phase === 'jump') {
       var rt = ev.jumpT;
       var fp = fishPos();
       grabHit = true;
       caught++;
       var ms = Math.round(rt * 1000);
-      if (best === 0 || ms < best) best = ms;
+      if (best === null || ms < best) best = ms;
       var perfect = rt < 0.25;
-      game.feedback.good(fp.x, fp.y - 80, { text: perfect ? 'PERFECT' : 'GOOD', color: perfect ? C.gold : C.good, count: 14 });
+      game.feedback.good(fp.x, fp.y - 80, { text: perfect ? 'PERFECT' : 'GOOD', color: perfect ? C.gold : C.good, count: 14, volume: isDemo ? 0 : undefined });
       game.fx.popup((ms / 1000).toFixed(2) + '秒', fp.x, fp.y - 150, { color: C.ink, size: 40 });
-      game.audio.play('se_coin', 0.35);
+      if (!isDemo) game.audio.tone(440 + caught * 63, 0.15, { wave: 'triangle', slide: 160, volume: 0.21 });
       if (!isDemo && caught === 3 && !milestone) {
         milestone = true;
         game.audio.play('se_milestone', 0.45);
@@ -119,12 +126,12 @@
       for (var k = 0; k < feints.length; k++) {
         var fk = feints[k];
         fk.at -= dt;
-        if (fk.at <= 0 && fk.t < 0) { fk.t = 0.6; game.audio.tone('A3', 0.05, { wave: 'sine', volume: 0.05 }); }
+        if (fk.at <= 0 && fk.t < 0) { fk.t = 0.6; if (!isDemo) game.audio.tone('A3', 0.05, { wave: 'sine', volume: 0.05 }); }
         if (fk.t > 0) fk.t -= dt;
       }
       if (ev.t <= 0) {
         ev.phase = 'jump'; ev.jumpT = 0;
-        game.audio.play('se_jump', 0.4);
+        if (!isDemo) game.audio.tone(650, 0.13, { wave: 'sine', slide: 230, volume: 0.24 });
         sparkle.push({ x: ev.x, y: WATER_Y, t: 0.5 });
       }
     } else if (ev.phase === 'jump') {
@@ -160,7 +167,7 @@
     game.audio.stopBgm();
   }
 
-  function scoreNow() { return caught * 150 + (best > 0 ? Math.max(0, 500 - best) : 0) + (ok ? Math.round(timeLeft * 20) : 0); }
+  function scoreNow() { return caught * 150 + (best !== null ? Math.max(0, 500 - best) : 0) + (ok ? Math.round(timeLeft * 20) : 0); }
 
   function drawScene() {
     var t = game.time.elapsed;
@@ -169,10 +176,16 @@
     game.draw.circle(W * 0.78, H * 0.22, 110, C.moon);
     game.draw.circle(W * 0.78, H * 0.22, 170, C.moon, 0.1);
     // 向こう岸とサギ
-    game.draw.rect(0, WATER_Y - 90, W, 90, C.reed);
-    for (var r = 0; r < 14; r++) game.draw.rect(r * 80 + 10, WATER_Y - 150 - (r % 3) * 30 + Math.sin(t * 1.5 + r) * 6, 12, 120, C.reed);
+    game.draw.rect(0, WATER_Y - 43, W, 43, '#30464d');
+    for (var r = 0; r < 20; r++) {
+      var rootX = r * 61 - 28;
+      var top = WATER_Y - 69 - (r * 47) % 94;
+      var lean = Math.sin(t * 1.4 + r) * 13;
+      game.draw.line(rootX, WATER_Y, rootX + lean, top, '#4d695f', 8);
+      game.draw.line(rootX + lean, top + 29, rootX + lean, top, '#888a65', 15);
+    }
     var hx = W * 0.15 + (heronT > 0 ? (0.5 - heronT) * 600 : 0);
-    game.draw.sprite(HERON, { h: '#8a98b0', k: C.gold }, hx, WATER_Y - 160 + Math.sin(t * 2) * 4, 16, { anchor: 'center' });
+    game.draw.sprite(HERON, { h: '#7685a0', w: '#bcc6ba', k: '#d7b96e' }, hx, WATER_Y - 160 + Math.sin(t * 2) * 4, 16, { anchor: 'center' });
     // 水面
     game.draw.gradient(WATER_Y, HAND_Y - 120, [[0, C.water], [1, '#1a2a38']]);
     for (var w = 0; w < 8; w++) game.draw.rect(((w * 170 + t * 30) % 1300) - 110, WATER_Y + 30 + w * 50, 100, 6, C.waterHi, 0.35);
@@ -194,7 +207,8 @@
       var fp = fishPos();
       game.draw.circle(ev.x, WATER_Y + 10, 70, C.waterHi, 0.4);
       game.draw.sprite(FISH[Math.floor(t * 12) % 2], FISH_PAL, fp.x, fp.y, 16, { anchor: 'center', flipY: ev.jumpT > 0.45 });
-      game.draw.circle(fp.x, fp.y, 90, C.moon, 0.12);
+      game.draw.line(fp.x - 113, fp.y - 25, fp.x - 80, fp.y - 51, C.moon, 7);
+      game.draw.line(fp.x + 80, fp.y - 51, fp.x + 113, fp.y - 25, C.moon, 7);
     }
     for (var s = 0; s < sparkle.length; s++) game.draw.circle(sparkle[s].x, sparkle[s].y, 110 * (1 - sparkle[s].t), C.ink, sparkle[s].t);
     // 手前の岸と手(親指ゾーン)
@@ -235,12 +249,15 @@
     demo.gx = W / 2; demo.gy = HAND_Y + 60;
   }
 
-  game.onTap(function(x, y) {
-    if (state === S.ATTRACT) { game.audio.play('se_coin', 0.5); state = S.PLAYING; initGame(); return; }
-    if (state === S.RESULT) { state = S.ATTRACT; initGame(); demo.t = 0; return; }
-    if (finished || ready > 0) { game.audio.play('se_tap', 0.15); return; }
+  game.onPress(function(x, y) {
+    if (state !== S.PLAYING || finished || ready > 0) return;
     if (ev.phase === 'pause') { game.fx.burst(x, y, { color: C.waterHi, count: 3, speed: 80 }); return; }
     grab(false);
+  });
+
+  game.onTap(function() {
+    if (state === S.ATTRACT) { game.audio.play('se_coin', 0.5); music(); state = S.PLAYING; initGame(); return; }
+    if (state === S.RESULT) { state = S.ATTRACT; initGame(); demo.t = 0; }
   });
 
   game.onUpdate(function(dt) {
@@ -251,8 +268,7 @@
       game.draw.hand(demo.gx, demo.gy, { press: demo.press > 0, scale: 13 });
       txt(GAME_TITLE, W / 2, H * 0.1, 96, C.gold);
       txt('BEST ' + (game.best || 0), W / 2, H * 0.145, 40, C.ink);
-      if (Math.floor(game.time.elapsed * 1.8) % 2 === 0) txt('► 100円 投入 ◄', W / 2, H * 0.97, 44, C.gold);
-      else txt('INSERT COIN', W / 2, H * 0.97, 34, C.ink);
+      txt('TAP TO START', W / 2, H * 0.94, 36, C.ink);
       return;
     }
 
@@ -261,7 +277,7 @@
       game.draw.rect(0, H * 0.12, W, H * 0.2, '#101828', 0.7);
       txt(ok ? 'CLEAR' : 'GAME OVER', W / 2, H * 0.17, 100, ok ? C.gold : C.bad);
       txt('SCORE ' + scoreNow(), W / 2, H * 0.225, 48, C.ink);
-      if (best > 0) txt((best / 1000).toFixed(2) + '秒', W / 2, H * 0.265, 38, C.good);
+      if (best !== null) txt((best / 1000).toFixed(2) + '秒', W / 2, H * 0.265, 38, C.good);
       if (!ok && caught < NEEDED) txt('あと' + (NEEDED - caught) + '匹!', W / 2, H * 0.305, 46, C.bad);
       else if (scoreNow() > (game.best || 0)) txt('NEW RECORD', W / 2, H * 0.305, 50, C.gold);
       else txt('BEST ' + (game.best || 0), W / 2, H * 0.305, 40, C.ink);
@@ -274,7 +290,7 @@
       if (hitStop > 0) hitStop -= dt;
       if (endWait <= 0) {
         state = S.RESULT;
-        var stats = { caught: caught, misses: misses, fastestMs: best };
+        var stats = { caught: caught, misses: misses, fastestMs: best === null ? 0 : best };
         if (ok) game.end.success(scoreNow(), stats);
         else game.end.failure(stats);
       }
@@ -296,11 +312,14 @@
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.36, 110, C.gold);
   });
 
-  game.onStart(function() {
+  function music() {
     game.audio.melody([
       ['A4', 1], ['C5', 0.5], ['D5', 0.5], ['E5', 1], ['G5', 1],
       ['E5', 0.5], ['D5', 0.5], ['C5', 1], ['A4', 2]
     ], { tempo: 96, wave: 'triangle', volume: 0.05, loop: true });
+  }
+
+  game.onStart(function() {
     state = S.ATTRACT;
     initGame();
   });

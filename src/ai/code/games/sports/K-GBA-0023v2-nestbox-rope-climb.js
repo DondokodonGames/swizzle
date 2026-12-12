@@ -7,6 +7,7 @@
 // 世界観: 大木の幹に掛けた綱を、樹上の巣箱を点検する庭師が拍ごとに左右の手で手繰って登り、梢の巣箱まで上がる
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・PERFECT/GOOD/MISS数・最大コンボ・つかんだ手数
 // スタイル: 90s LOW POLY
+// @art-direction: foliage
 
 (function(game) {
   var W = game.canvas.width;

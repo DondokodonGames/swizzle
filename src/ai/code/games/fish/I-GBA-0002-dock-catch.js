@@ -7,6 +7,7 @@
 // 世界観: 早朝の魚市場の桟橋。威勢のいい魚屋が、船から放り投げられる魚を受け皿で連続キャッチする実演
 // 残るもの: 正誤(CLEAR/GAME OVER) + キャッチした尾数
 // スタイル: 8bit HANDHELD
+// @art-direction: water
 
 (function(game) {
   var W = game.canvas.width;
@@ -36,18 +37,40 @@
     game.draw.text(str, x, y, { size: sz, color: color, bold: true, align: align || 'center' });
   }
 
-  var MONGER = ['.####.', '######', '.####.', '##..##'];
-  var MONGER2 = ['.####.', '######', '.####.', '#.##.#'];
-  var FISH = ['>#>'];
+  var MONGER = [
+    '.....lllll.....', '...lllllllll...', '....lgggggl....', '....lglklgl....',
+    '.....lgggl.....', '...lklllllkl...', '..lklllllllkl..', '...lklllllkl...',
+    '....kkkkkkk....', '....kkk.kkk....', '...kkk...kkk...'
+  ];
+  var MONGER2 = [
+    'l....lllll....l', 'll.lllllllll.ll', '.kl.lgggggl.lk.', '..lllglklglll..',
+    '....llgggll....', '....klllllk....', '....klllllk....', '....klllllk....',
+    '....kkkkkkk....', '....kkk.kkk....', '...kkk...kkk...'
+  ];
+  var fisherPalette = { l: '#c9ecc9', g: '#8bac62', k: '#4a7038' };
+  var FISH = [
+    '....kkkkk......', '..kklllllkk..k.', '.klglllllllkkgk',
+    'kllklllllllllgk', '.kllllgggkk..k.', '...kkkkkk......'
+  ];
 
   function bg() {
-    game.draw.gradient(0, H, [[0, C.bg2], [1, C.bg]]);
-    for (var i = 0; i < 6; i++) game.draw.rect(0, i * (H / 6), W, 3, '#00000022');
-    game.draw.rect(0, GROUND_Y, W, H - GROUND_Y, C.mid, 0.5);
-    for (var p = 0; p < 5; p++) game.draw.line(p * W / 4, GROUND_Y, p * W / 4, H, C.bg, 4);
-    // 画面枠(携帯モノクロ)
-    game.draw.rect(0, 0, W, 14, C.ink);
-    game.draw.rect(0, H - 14, W, 14, C.ink);
+    game.draw.gradient(0, H, [[0, '#315d36'], [0.31, '#426644'], [0.44, '#264d3a'], [1, '#183c2d']]);
+    for (var i = 0; i < 12; i++) {
+      var px = i * 99 - 22;
+      var y = H * 0.4 - i % 3 * 21;
+      game.draw.line(px, y, px, y - 115 - i * 31 % 73, '#2d5036', 18);
+      game.draw.circle(px, y - 93 - i * 31 % 73, 43, '#52764e', 0.83);
+      var x = (i * 171 + game.time.elapsed * 27) % W;
+      var wy = H * 0.45 + i * 58;
+      game.draw.line(x, wy, x + 70 + i * 3, wy, 'rgba(174,206,151,0.22)', 4);
+    }
+    var deck = GROUND_Y - 57;
+    game.draw.rect(0, deck, W, H - deck, '#36553b');
+    for (var row = 0; row < 6; row++) {
+      var lineY = deck + row * 52;
+      game.draw.line(0, lineY, W, lineY, '#709064', 4);
+      game.draw.line(row * 177 % W, lineY + 10, row * 177 % W + 90, lineY + 10, '#4c7047', 8);
+    }
   }
 
   function newFish(spd) {
@@ -62,23 +85,25 @@
 
   function drawScene(pinch) {
     game.draw.circle(CX, CATCH_Y + 26, 70, C.light, 0.35);
-    game.draw.sprite(pinch ? MONGER2 : MONGER, { '#': C.lightest }, CX, GROUND_Y - 40, 20, { anchor: 'center' });
+    game.draw.sprite(pinch ? MONGER2 : MONGER, fisherPalette, CX, GROUND_Y - 78, 19, { anchor: 'center' });
+  }
+
+  function insideCatchWindow(f) {
+    return Math.abs(f.y - CATCH_Y) + Math.abs(f.x - CX) * 0.3 < 90;
   }
 
   function drawFish(f) {
     if (!f) return;
-    var falling = f.y < CATCH_Y;
-    if (falling && CATCH_Y - f.y < 220) {
-      var blink = Math.floor(game.time.elapsed * 12) % 2 === 0;
-      if (blink) game.draw.circle(f.x, CATCH_Y, 64, C.gold, 0.18);
-    }
-    game.draw.sprite(FISH, { '#': C.lightest, '>': C.lightest }, f.x, f.y, 18, { anchor: 'center' });
+    var open = insideCatchWindow(f);
+    var edge = 90 - Math.abs(f.x - CX) * 0.3;
+    game.draw.line(f.x - 63, CATCH_Y - edge, f.x - 63, CATCH_Y + edge, open ? '#e9f1b0' : '#70947b', open ? 7 : 3);
+    game.draw.line(f.x + 63, CATCH_Y - edge, f.x + 63, CATCH_Y + edge, open ? '#e9f1b0' : '#70947b', open ? 7 : 3);
+    game.draw.sprite(FISH, fisherPalette, f.x, f.y, 10, { anchor: 'center' });
   }
 
   function resolveCatch(x, y) {
     if (!fish || fish.resolved || ready > 0 || done || finished) return;
-    var dist = Math.abs(fish.y - CATCH_Y) + Math.abs(fish.x - CX) * 0.3;
-    var success = dist < 90;
+    var success = insideCatchWindow(fish);
     fish.resolved = true;
     hitStop = success ? 0.1 : 0.3;
     bounce = 0.15;
@@ -86,7 +111,7 @@
       caught++;
       game.feedback.good(fish.x, CATCH_Y, { text: 'CATCH', color: C.good });
       game.fx.burst(fish.x, CATCH_Y, { color: C.gold, count: 12, speed: 300 });
-      game.audio.play('se_good', 0.4);
+      game.audio.tone(450 + caught * 90, 0.15, { wave: 'triangle', slide: 160, volume: 0.20 });
       if (caught === Math.ceil(TOTAL / 2)) game.fx.popup('あと' + (TOTAL - caught) + '!', CX, H * 0.3, { color: C.gold, size: 36 });
     } else {
       dropped++;
@@ -100,10 +125,13 @@
     fish = newFish(560 + round * 60);
   }
 
-  game.onTap(function(x, y) {
+  game.onPress(function(x, y) {
+    if (state === S.PLAYING) resolveCatch(x, y);
+  });
+
+  game.onTap(function() {
     if (state === S.ATTRACT) { game.audio.play('se_coin'); state = S.PLAYING; initGame(); return; }
     if (state === S.RESULT) { state = S.ATTRACT; initGame(); demo.t = 0; return; }
-    if (state === S.PLAYING) { game.audio.play('se_tap', 0.05); resolveCatch(x, y); }
   });
 
   function finish() {
@@ -116,19 +144,16 @@
 
   var demo = { t: 0, gx: CX, gy: CATCH_Y, press: false };
   function stepDemo(dt) {
+    var previous = demo.t % 2.6;
     demo.t += dt;
-    var cyc = demo.t % 2.4;
-    if (cyc < dt || demo.t <= dt) { fish = newFish(600); }
-    if (fish) {
-      fish.y += 600 * dt;
-      demo.gx = fish.x; demo.gy = Math.min(fish.y, CATCH_Y + 60);
-      if (fish.y >= CATCH_Y - 6 && fish.y <= CATCH_Y + 40 && !fish.telegraphed) {
-        fish.telegraphed = true;
-        demo.press = true;
-        game.feedback.good(fish.x, CATCH_Y, { text: 'CATCH', color: C.good });
-        game.audio.play('se_good', 0.2);
-      }
-      if (fish.y > GROUND_Y) { fish = null; demo.press = false; }
+    var cycle = demo.t % 2.6;
+    demo.gx = CX; demo.gy = CATCH_Y + 82;
+    demo.press = cycle >= 1.12 && cycle <= 1.58;
+    if (cycle < 1.12) {
+      fish = { x: CX - 73, y: CATCH_Y - (1.12 - cycle) * 645 };
+    } else {
+      fish = null;
+      if (previous < 1.12) game.fx.burst(CX - 73, CATCH_Y, { color: C.gold, count: 14, speed: 270 });
     }
   }
 
@@ -141,11 +166,7 @@
       game.draw.hand(demo.gx, demo.gy, { press: demo.press, scale: 15 });
       txt(GAME_TITLE, W / 2, H * 0.08, 46, C.white);
       txt('BEST ' + (game.best > 0 ? game.best : '-'), W / 2, H * 0.12, 24, C.gold);
-      if (Math.floor(game.time.elapsed * 1.8) % 2 === 0) {
-        txt('► 100円 投入 ◄', W / 2, H * 0.92, 40, C.gold);
-      } else {
-        txt('INSERT COIN', W / 2, H * 0.92, 28, C.white);
-      }
+      txt('TAP TO START', W / 2, H * 0.93, 36, C.white);
       return;
     }
 
@@ -172,7 +193,9 @@
       ready -= dt;
       if (ready <= 0) game.audio.play('se_tap');
     } else if (!finished) {
+      var wasOpen = insideCatchWindow(fish);
       fish.y += fish.spd * dt;
+      if (!wasOpen && insideCatchWindow(fish)) game.audio.tone(640, 0.10, { wave: 'sine', slide: 150, volume: 0.18 });
       if (fish.y > GROUND_Y && !fish.resolved) {
         fish.resolved = true;
         hitStop = 0.3;

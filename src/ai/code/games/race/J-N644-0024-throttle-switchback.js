@@ -7,6 +7,7 @@
 // 世界観: 見習い整備士が新型かごの試験コースに乗り込み、直線でアクセルを握り込みカーブの警告灯で手を離して、コースアウトせず終点の検査門まで駆け抜ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 走破距離
 // スタイル: MODE7 PSEUDO
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

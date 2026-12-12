@@ -7,6 +7,7 @@
 // 世界観: 気象予報士の研修室で、研修生が窓辺の黒板の前に立つ先輩から拍ごとに示される空の兆しの札を読み、晴れか雨の札を拍に乗って上げて答える朝の稽古
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・正解数・PERFECT/GOOD/MISS数・最大連続
 // スタイル: PIXEL HD
+// @art-direction: water
 var STYLE = { bg: ['#2b3350', '#d8c7a6'], main: ['#ffd84a', '#7d8fa6', '#4aa8ff'], accent: ['#ff8a3d', '#fff6e0'] };
 
 (function (game) {

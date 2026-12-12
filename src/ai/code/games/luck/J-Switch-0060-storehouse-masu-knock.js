@@ -7,6 +7,7 @@
 // 世界観: 古い乾物問屋の蔵で、見習い丁稚のタヌキが、梁から二つずつ吊り下ろされる木の升を見比べ、干し柿が詰まった重い升だけを棒で割って、年の瀬の売り出しの分を集める
 // 残るもの: 正誤(CLEAR/GAME OVER) + 割った数・見極めの速さ・空振り数
 // スタイル: 90s PRE-RENDER
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

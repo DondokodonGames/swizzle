@@ -7,6 +7,7 @@
 // 世界観: 春の土手の豆畑で、豆摘みの子どもが風に揺れるそら豆のさやを両指でつまんで割り開き、ふくらんだ豆だけを籠へ集めていく
 // 残るもの: 正誤(CLEAR/GAME OVER) + 割ったさやの数・取れた豆の数・残り秒のスコア
 // スタイル: HYPERCASUAL 3D
+// @art-direction: foliage
 
 (function(game) {
   var W = game.canvas.width;

@@ -7,6 +7,7 @@
 // 世界観: 藍染め工房の干し場で、染め職人が親方に一瞬見せられた型紙の紋を覚え、風にはためく干された反物の列から同じ紋が染め抜かれた一反を探し出す
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア(見つけた数と見つけた速さ)
 // スタイル: 90s LOW POLY
+// @art-direction: fabric
 
 (function(game) {
   var W = game.canvas.width;

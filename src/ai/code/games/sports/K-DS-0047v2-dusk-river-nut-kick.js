@@ -7,6 +7,7 @@
 // 世界観: 夕暮れの河原で、木の下に立つ少女が落ちてくる木の実を拍の頭で蹴り上げ、川向こうでかごを抱えて走り回る友だちのかごへ返していく
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・かごに入れた数・PERFECT/GOOD/MISS数・最大連続・かごまで足りなかった最小の差(cm)
 // スタイル: NEO-RETRO
+// @art-direction: water
 var STYLE = { bg: ['#1c1838', '#4a3a72'], main: ['#3e7a7a', '#f0d2a0', '#9a6a48'], accent: ['#ff6a3a', '#1c1838'] };
 
 (function(game) {

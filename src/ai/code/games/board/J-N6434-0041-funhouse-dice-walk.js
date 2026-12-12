@@ -7,6 +7,7 @@
 // 世界観: 閉園後の遊園地のからくり迷路館で、ランタンを提げた見回り係のハリネズミが、ふった目の中から回転床の隙間にぴったり合う数を選び、豆電球の灯る出口まで歩き抜ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 使った手数・回転床を踏んだ回数・拾った星
 // スタイル: 90s HANDHELD COLOR
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

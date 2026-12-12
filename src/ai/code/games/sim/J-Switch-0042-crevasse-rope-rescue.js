@@ -7,6 +7,7 @@
 // 世界観: 吹雪の止んだ朝の雪山で、山小屋付きの見習い山岳救助隊員が、氷河の裂け目に落ちた登山者と荷運び犬を、左右の手で交互にザイルを手繰る呼吸を合わせて一人ずつ引き上げ、日が陰る前に全員を山小屋へ連れ帰る
 // 残るもの: 正誤(CLEAR/GAME OVER) + 引き上げた人数・PERFECT数・滑らせた回数
 // スタイル: NEO-RETRO
+// @art-direction: ice
 
 (function(game) {
   var W = game.canvas.width;

@@ -7,6 +7,7 @@
 // 世界観: 夜の打ち上げ台に立つ花火師見習い。導火線に火をつけ、暴れる玉は指示された方角へ弾いて打ち上げる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 成功させた玉の数
 // スタイル: 80s NEON
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

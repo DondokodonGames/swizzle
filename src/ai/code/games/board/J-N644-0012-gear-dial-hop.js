@@ -7,6 +7,7 @@
 // 世界観: 時計塔の見習い機工士が、回転する巨大歯車盤の上で刻一刻と縮んでいく区画を読み、光る安全区画だけへ跳び移り続けて塔底へ落ちずに生き残る
 // 残るもの: 正誤(CLEAR/GAME OVER) + 跳び移れた回数
 // スタイル: 80s NEON
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;

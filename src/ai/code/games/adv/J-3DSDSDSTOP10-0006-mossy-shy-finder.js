@@ -7,6 +7,7 @@
 // 世界観: 霧深い苔の森の調査員が、人の気配を嫌って茂みを渡り歩く毛玉獣「モスポフ」の正面写真を、日が落ちる前に図鑑用に5枚そろえようと追いかける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 撮れた枚数・逃した回数・最高ピント連続
 // スタイル: PIXEL HD
+// @art-direction: foliage
 
 (function(game) {
   var W = game.canvas.width;

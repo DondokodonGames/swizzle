@@ -7,6 +7,7 @@
 // 世界観: 河口を行く蒸気船の汽笛室で、当番の船員が船橋の信号盤に示された玉の数の拍だけ汽笛の綱を引き下ろし続け、霧で伴奏の消える間も拍を数えて汽笛を吹き分ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・PERFECT/GOOD/MISS数・吹き切った汽笛の数・霧の中で吹き切った数
 // スタイル: 70s MONO
+// @art-direction: water
 var STYLE = { bg: ['#000000', '#05080a', '#0b1012'], main: ['#f2f2ea', '#ffb63a', '#62ff8e'], accent: ['#ff4a3a', '#46c4ff'] };
 
 (function(game) {

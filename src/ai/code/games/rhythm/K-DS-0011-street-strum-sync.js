@@ -7,6 +7,7 @@
 // 世界観: 夜の路上で弦楽器をかき鳴らす大道芸人。曲の拍ごとに示される上下の向きに合わせて弦を弾き、通行人を沸かせる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 正しくかき鳴らせた回数
 // スタイル: NEO-RETRO
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

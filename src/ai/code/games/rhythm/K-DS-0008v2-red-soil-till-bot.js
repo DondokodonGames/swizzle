@@ -7,6 +7,7 @@
 // 世界観: 赤い砂の惑星の開拓基地の外れで、二本腕の農作業ロボットが基地の鼓動灯の拍に合わせて硬い赤土へ鍬を左右交互に打ち込み、温室へ続く畝を旗まで耕し伸ばす
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・耕した区画数・PERFECT/GOOD/MISS数・最大コンボ
 // スタイル: 90s LOW POLY
+// @art-direction: stone
 
 (function(game) {
   var STYLE = { bg: ['#2a1420', '#c8603c'], main: ['#b4462a', '#e08a4e', '#6e2a1e'], accent: ['#5ad8c8', '#f4e4b0'] };

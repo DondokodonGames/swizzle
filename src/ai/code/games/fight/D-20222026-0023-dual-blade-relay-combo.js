@@ -7,6 +7,7 @@
 // 世界観: 二刀の剣士コンビが息を合わせ、左右の刃を交互に振るって連携コンボを絶やさず眼前の敵を打ち倒す
 // 残るもの: 正誤(CLEAR/GAME OVER) + 到達したコンボ数
 // スタイル: 90s BIG SPRITE
+// @art-direction: fabric
 
 (function(game) {
   var W = game.canvas.width;

@@ -1,12 +1,13 @@
 // I-Wii-0005-umbrella-juggle-wait.js
 // 傘上げ玉待ち構え — 頭上に傘を構え、玉が落ちてくる合図まで連打せずじっと待ってタップする
 // 操作: 玉が傘に近づく光の合図が出るまで指を我慢し、合図が出た瞬間だけタップして弾き返す
-// 終わり: 規定回数(6回)を正しいタイミングで弾き返せれば成功。合図前に押せば即失敗
+// 終わり: 規定回数(6回)を正しいタイミングで弾き返せれば成功。合図前に押せば即失敗。開始から26秒で時間切れ
 // @mechanic: cooldown_tap
 // @theme: street_umbrella_juggler
 // 世界観: 大道芸の辻。頭上に傘を掲げた曲芸師が、落ちてくる玉を我慢強く待ち、合図の瞬間だけ弾き返し続ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 弾き返せた回数
 // スタイル: HYPERCASUAL 3D
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;
@@ -44,7 +45,11 @@
     game.draw.rect(0, H * 0.68, W, H * 0.14, C.umbrellaDark, 0.3);
   }
 
+  var ROUND_DEADLINE = 26;
+  var roundTimeLeft;
+
   function initGame() {
+    roundTimeLeft = ROUND_DEADLINE;
     caught = 0; done = false; endWait = 0; finished = false;
     ready = 0.8; hitStop = 0; shake = 0; milestoneShown = false;
     cdT = 0; cdReady = false; ballDrop = 0;
@@ -148,6 +153,10 @@
       return;
     }
 
+    if (!done) {
+      roundTimeLeft = Math.max(0, roundTimeLeft - dt);
+      if (roundTimeLeft === 0) { ok = false; finish(); }
+    }
     if (done) {
       endWait -= dt;
       if (endWait <= 0) {
@@ -179,6 +188,8 @@
     txt(caught + ' / ' + TOTAL, W / 2, H * 0.06, 32, C.white);
     game.draw.rect(60, 150, W - 120, 16, C.ink, 0.5);
     game.draw.rect(60, 150, (W - 120) * (caught / TOTAL), 16, C.gold);
+    game.draw.rect(52, 16, W - 104, 9, '#182032', 0.6);
+    game.draw.rect(52, 16, (W - 104) * roundTimeLeft / ROUND_DEADLINE, 9, roundTimeLeft <= 5 ? '#f57377' : '#cde9e8');
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.72, 56, C.gold);
   });
 

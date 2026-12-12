@@ -1,12 +1,13 @@
 // I-GBA-0014-pendulum-tick.js
 // ペンデュラムティック — 時計工房で一定のリズムで振れ続ける大振り子を、狙った真下のタイミングで止める
 // 操作: 一定のリズムで左右に振れる振り子が、中央(真下)を通過する瞬間に合わせてタップする
-// 終わり: 規定回数(4回)続けて中央で止められれば成功。ずれたタイミングで止めれば失敗
+// 終わり: 規定回数(4回)続けて中央で止められれば成功。ずれたタイミングで止めれば失敗。開始から26秒で時間切れ
 // @mechanic: rhythm
 // @theme: clocksmith_pendulum
 // 世界観: 時計工房の作業台。時計職人が調律のため、一定のリズムで振れる大振り子を狙った拍で止め続ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 止められた回数
 // スタイル: HYPERCASUAL 3D
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;
@@ -44,7 +45,11 @@
     omega = Math.PI / tempo;
   }
 
+  var ROUND_DEADLINE = 26;
+  var roundTimeLeft;
+
   function initGame() {
+    roundTimeLeft = ROUND_DEADLINE;
     stopped = 0; done = false; endWait = 0; finished = false; ready = 0.8; hitStop = 0; shake = 0;
     round = 0; theta = Math.PI / 3.2;
     newRound();
@@ -148,6 +153,10 @@
       return;
     }
 
+    if (!done) {
+      roundTimeLeft = Math.max(0, roundTimeLeft - dt);
+      if (roundTimeLeft === 0) { ok = false; finish(); }
+    }
     if (done) {
       endWait -= dt;
       if (endWait <= 0) {
@@ -171,6 +180,8 @@
     txt(stopped + ' / ' + TOTAL, W / 2, H * 0.06, 30, C.ink);
     game.draw.rect(60, 150, W - 120, 16, C.ink, 0.12);
     game.draw.rect(60, 150, (W - 120) * (stopped / TOTAL), 16, C.gold);
+    game.draw.rect(52, 16, W - 104, 9, '#182032', 0.6);
+    game.draw.rect(52, 16, (W - 104) * roundTimeLeft / ROUND_DEADLINE, 9, roundTimeLeft <= 5 ? '#f57377' : '#cde9e8');
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.65, 54, C.gold);
   });
 

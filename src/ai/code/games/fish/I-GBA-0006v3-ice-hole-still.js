@@ -7,6 +7,7 @@
 // 世界観: 冬の湖の氷上釣り小屋で、釣り人が浮きの小さな揺れには手を出さず、魚が餌を呑んで浮きが沈み切った瞬間だけ糸を上げて4匹を狙う
 // 残るもの: 正誤(CLEAR/GAME OVER) + 釣った匹数・残り餌・スコア
 // スタイル: 70s MONO
+// @art-direction: water
 
 (function (game) {
   var W = game.canvas.width;
@@ -37,10 +38,10 @@
   ];
   var BOBBER = ['.#.', '###', '#o#', '###', '.#.'];
   var FISH = [
-    ['..####....', '.######.##', '########.#', '.######.##', '..####....'],
-    ['..####....', '.######..#', '#########.', '.######..#', '..####....'],
+    ['....#####......', '..########...#.', '.####.#####.###', '#############.#', '.###..#####.###', '..########...#.', '....#####......'],
+    ['....#####......', '..########....#', '.####.#######.#', '###############', '.###..#######.#', '..########....#', '....#####......'],
   ];
-  var CAUGHT = ['.####..', '######.', '#######', '######.', '.####..'];
+  var CAUGHT = FISH[0];
 
   var snow = [];
   for (var s = 0; s < 34; s++) snow.push({ x: Math.random() * W, y: Math.random() * H * 0.46, v: 30 + Math.random() * 50, r: 2 + Math.random() * 3 });
@@ -103,14 +104,17 @@
   // ── 描画 ──
   function drawWorld(sink, taut, fx, fishOn, lift, manFrame) {
     game.draw.gradient(0, H, [[0, STYLE.bg[1]], [0.46, '#060a10'], [1, STYLE.bg[0]]]);
-    // 小屋の内壁(ラスター線)
-    for (var y = 250; y < ICE_Y; y += 14) game.draw.rect(0, y, W, 2, WHITE, 0.05);
-    game.draw.rect(W * 0.06, 250, 14, ICE_Y - 250, WHITE, 0.5);
-    game.draw.rect(W * 0.9, 250, 14, ICE_Y - 250, WHITE, 0.5);
-    game.draw.rect(W * 0.06, 250, W * 0.84 + 14, 12, WHITE, 0.5);
-    // 窓の外の雪
-    game.draw.rect(W * 0.68, 330, 170, 140, '#000000', 0.8);
-    game.draw.rect(W * 0.68, 330, 170, 140, WHITE, 0.08);
+    // 窓の枠と木目を水面の合図より暗く保つ。
+    for (var row = 0; row < 12; row++) {
+      var y = 245 + row * 51;
+      game.draw.line(46, y, W - 46, y, '#454349', 2);
+      var notch = 60 + (row * 173) % (W - 190);
+      game.draw.line(notch, y + 14, notch + 72, y + 13, '#302f38', 4);
+    }
+    game.draw.rect(W * 0.68 - 14, 316, 198, 168, '#565361');
+    game.draw.rect(W * 0.68, 330, 170, 140, '#181f32');
+    game.draw.line(W * 0.68 + 85, 330, W * 0.68 + 85, 470, '#565361', 5);
+    game.draw.line(W * 0.68, 398, W * 0.68 + 170, 398, '#565361', 5);
     for (var i = 0; i < snow.length; i++) {
       var p = snow[i];
       if (p.x > W * 0.68 && p.x < W * 0.68 + 170 && p.y > 330 && p.y < 470) game.draw.rect(p.x, p.y, p.r, p.r, WHITE, 0.9);
@@ -124,7 +128,7 @@
     // 氷の下の水(ラスター)
     for (var yy = ICE_Y + 60; yy < H * 0.74; yy += 10) game.draw.rect(0, yy, W, 2, WHITE, 0.06 + 0.02 * Math.sin(yy * 0.05 + game.time.elapsed * 2));
     // 魚影
-    game.draw.sprite(FISH[Math.floor(game.time.elapsed * 6) % 2], { '#': WHITE }, fx, ICE_Y + 180 + Math.sin(game.time.elapsed * 3) * 8, 10, { anchor: 'center', flipX: fx > HOLE_X, alpha: fishOn ? 0.95 : 0.45 });
+    if (fx !== null) game.draw.sprite(FISH[Math.floor(game.time.elapsed * 6) % 2], { '#': WHITE }, fx, ICE_Y + 180 + Math.sin(game.time.elapsed * 3) * 8, 10, { anchor: 'center', flipX: fx > HOLE_X, alpha: fishOn ? 0.95 : 0.45 });
     // 釣り人と竿
     var bob = Math.sin(game.time.elapsed * 2.2) * 4;
     game.draw.sprite(ANGLER[manFrame], { '#': WHITE }, MAN_X, MAN_Y + bob, 16, { anchor: 'center' });
@@ -143,7 +147,11 @@
     }
     // 親指ゾーン: 巻き取りリール(床の道具)
     var reelY = H * 0.84;
-    game.draw.circle(W / 2, reelY, 120, WHITE, 0.12);
+    game.draw.circle(W / 2, reelY, 120, WHITE, taut ? 0.40 : 0.12);
+    if (taut) {
+      game.draw.line(W / 2 - 105, reelY - 154, W / 2 - 52, reelY - 108, AMBER, 11);
+      game.draw.line(W / 2 + 52, reelY - 108, W / 2 + 105, reelY - 154, AMBER, 11);
+    }
     game.draw.circle(W / 2, reelY, 90, '#000000', 0.7);
     var ang = game.time.elapsed * (taut ? 9 : 0.8);
     game.draw.line(W / 2, reelY, W / 2 + Math.cos(ang) * 80, reelY + Math.sin(ang) * 80, WHITE, 8);
@@ -185,7 +193,7 @@
         caught++;
         score += (perfect ? 150 : 100) + Math.floor(timeLeft * 5);
         game.feedback.good(HOLE_X, ICE_Y - 60, { text: perfect ? 'PERFECT' : 'NICE', color: WHITE, count: 16 });
-        game.audio.play('se_coin', 0.5);
+        game.audio.tone(480 + caught * 95, 0.17, { wave: 'triangle', slide: 190, volume: 0.24 });
         reel = 0.55;
         if (caught === 2) { game.fx.popup('2 / ' + NEEDED, W / 2, H * 0.36, { color: AMBER, size: 56 }); game.audio.play('se_milestone', 0.4); }
         if (caught >= NEEDED) { won = true; wrapUp(); }
@@ -237,7 +245,7 @@
     var bitten = cyc >= demo.rd.biteT;
     // フェイント中は手を浮かせたまま静止、本物の引きで押す
     demo.hx = W / 2 + 20;
-    demo.hy = H * 0.8 - (bitten ? 0 : 50);
+    demo.hy = H * 0.84 - (bitten ? 0 : 125);
     demo.press = bitten && cyc > demo.rd.biteT + 0.22 && cyc < demo.rd.biteT + 0.5;
     if (demo.press && !demo.done) {
       demo.done = true;
@@ -262,14 +270,13 @@
     if (mode === MODE.ATTRACT) {
       var cyc = stepDemo(dt);
       var sink = demo.done ? Math.max(-20, 96 - demo.lift * 140) : floatSink(demo.rd, cyc);
-      drawWorld(sink, cyc >= demo.rd.biteT && !demo.done, fishX(demo.rd, cyc), cyc >= demo.rd.biteT, demo.lift, mf);
+      drawWorld(sink, cyc >= demo.rd.biteT && !demo.done, demo.done ? null : fishX(demo.rd, cyc), cyc >= demo.rd.biteT, demo.lift, mf);
       if (demo.done) game.draw.sprite(CAUGHT, { '#': WHITE }, HOLE_X, ICE_Y - 60 - demo.lift * 80, 14, { anchor: 'center' });
       drawBands();
       game.draw.hand(demo.hx, demo.hy, { press: demo.press, scale: 16 });
       ink(TITLE, W / 2, H * 0.07, 60, WHITE);
       ink('BEST ' + (game.best > 0 ? game.best : '-'), W / 2, H * 0.12, 34, AMBER);
-      if (Math.floor(game.time.elapsed * 1.8) % 2 === 0) ink('► 100円 投入 ◄', W / 2, H * 0.95, 44, AMBER);
-      else ink('INSERT COIN', W / 2, H * 0.95, 36, WHITE);
+      ink('TAP TO START', W / 2, H * 0.94, 36, WHITE);
       return;
     }
 
@@ -329,7 +336,7 @@
 
     var sinkNow = reel > 0 ? -30 * (1 - reel / 0.55) : floatSink(rd, rt);
     var lift = reel > 0 ? 1 - reel / 0.55 : 0;
-    drawWorld(sinkNow, bite && !stop, reel > 0 ? HOLE_X : fishX(rd, rt), bite, lift, mf);
+    drawWorld(sinkNow, bite && !stop, reel > 0 ? null : fishX(rd, rt), bite, lift, mf);
     if (reel > 0) game.draw.sprite(CAUGHT, { '#': WHITE }, HOLE_X, ICE_Y - 40 - lift * 120, 14, { anchor: 'center' });
     if (stop) {
       // hit-stop: 対象を白フラッシュ+拡大

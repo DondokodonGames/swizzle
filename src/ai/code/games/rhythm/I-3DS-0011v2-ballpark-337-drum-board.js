@@ -7,6 +7,7 @@
 // 世界観: 夏の地方大会の球場のスタンドで、吹奏楽部の打楽器係が電光掲示板の回の列に合わせて大太鼓で三三七の拍を刻み、拍どおりに叩くほど客席の声援を押し上げて打席の主将に届ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 声援ゲージ%・PERFECT/GOOD/MISS数・最大コンボ
 // スタイル: 70s MONO
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;

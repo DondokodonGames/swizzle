@@ -7,6 +7,7 @@
 // 世界観: 山あいの集落を回る荷馬車引きが、つづら折りの山道を踏み外さず、警告と共に崩れる落石を空いた側へ避けながら配送所まで荷を届ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 到達距離
 // スタイル: 90s 16bit
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

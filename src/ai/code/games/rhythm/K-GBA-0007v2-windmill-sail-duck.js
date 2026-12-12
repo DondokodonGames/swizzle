@@ -7,6 +7,7 @@
 // 世界観: 夕暮れの丘の風車小屋の足元。食い気味の拍で頭の高さまで回り込む羽根と、拍に乗って跳ねてくる麻袋を、粉屋の見習いが伏せて跳んでよけ続ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + SCORE(PERFECT/GOOD/MISS数・最大コンボ)
 // スタイル: 90s LOW POLY
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;

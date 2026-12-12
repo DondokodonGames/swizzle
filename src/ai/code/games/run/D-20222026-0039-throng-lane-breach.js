@@ -7,6 +7,7 @@
 // 世界観: うねる隊道を率いる旗持ちが、演出だけで描かれる敵拠点へ向けて群れを導き、道中の門をくぐるたび数と色を増していく
 // 残るもの: 正誤(CLEAR/GAME OVER) + くぐった門の数
 // スタイル: MODERN AD-GAME
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

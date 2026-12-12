@@ -7,6 +7,7 @@
 // 世界観: 実験の影響で巨大化してしまった研究員見習いが、慌てて市街地を突き進みながら、迫る看板や電線に触れないよう身をかわし続ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 生き延びた時間
 // スタイル: HD POST 3D
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;

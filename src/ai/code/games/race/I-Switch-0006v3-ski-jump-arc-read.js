@@ -7,6 +7,7 @@
 // 世界観: 冬の夜間照明のジャンプ台で、ジャンプ少年団の選手が毎回違うスタートゲートからの勢いを感じ取り、着地斜面の目標線に届く弧を読んで踏み切る
 // 残るもの: 正誤(CLEAR/GAME OVER) + 目標線に入った本数・飛距離(m)・PERFECT数のスコア
 // スタイル: 70s MONO
+// @art-direction: light
 
 (function (game) {
   var W = game.canvas.width, H = game.canvas.height;

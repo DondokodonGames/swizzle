@@ -7,6 +7,7 @@
 // 世界観: 祭り櫓の大太鼓を隣同士で分担する打ち手。太鼓は一つだが受け持ちは左右で分かれており、光った側の音符だけを自分の持ち場として打ち抜く
 // 残るもの: 正誤(CLEAR/GAME OVER) + 打てた回数
 // スタイル: 90s PRE-RENDER
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

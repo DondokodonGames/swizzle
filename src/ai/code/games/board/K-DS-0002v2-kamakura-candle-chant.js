@@ -7,6 +7,7 @@
 // 世界観: 雪の夜のかまくらの中で、輪になった子どもたちが一人ずつ手燭を回し、三拍子の唱えごとを自分の番の拍でだけ唱えて灯を次の子へ渡していく
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・PERFECT/GOOD/MISS数・唱えられた番の数
 // スタイル: 2000s HANDHELD PASTEL
+// @art-direction: light
 var STYLE = { bg: ['#2e3266', '#8d95d6', '#eef1ff'], main: ['#ffd3e1', '#c6f1df', '#fff0b3'], accent: ['#ff6f9c', '#ffad42'] };
 
 (function (game) {

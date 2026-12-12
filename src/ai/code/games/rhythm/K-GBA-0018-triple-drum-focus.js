@@ -7,6 +7,7 @@
 // 世界観: 山あいの祠に並ぶ3つの太鼓。それぞれ違う速さで鳴り続ける中、灯が示す一つだけの拍を聞き分けて打つ修行
 // 残るもの: 正誤(CLEAR/GAME OVER) + 捉えた拍の回数
 // スタイル: PIXEL HD
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

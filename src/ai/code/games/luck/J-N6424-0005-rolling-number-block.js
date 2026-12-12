@@ -7,6 +7,7 @@
 // 世界観: 露店の的当て師見習いが、転がり続ける立方体ブロックを絶妙なタイミングで止め、狙った目の数字を出し切る
 // 残るもの: 正誤(CLEAR/GAME OVER) + 的中回数
 // スタイル: HYPERCASUAL 3D
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;

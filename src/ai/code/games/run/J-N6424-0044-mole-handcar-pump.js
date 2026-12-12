@@ -7,6 +7,7 @@
 // 世界観: 坑道の祭りの夜、モグラの坑夫が手押しトロッコでランプ油の樽を峠の祭り門まで運ぶ。ハンドルが上がりきった一瞬に体重を乗せないと車輪は進まない
 // 残るもの: 正誤(CLEAR/GAME OVER) + 到着タイムとPERFECT数・空振り数
 // スタイル: 8bit HOME
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

@@ -1,12 +1,13 @@
 // GH-PS2-0016-turn-strike-clash.js
 // ターンストライククラッシュ — 交互に一手ずつ、壁を撃ち合う陣地戦
 // 操作: 自分の番は相手壁の亀裂(弱点)側をタップして攻撃。相手の番は狙われる側を先読みしてタップし防御
-// 終わり: 先に相手の壁HPを0にすればクリア。自分の壁HPが先に0になればゲームオーバー
+// 終わり: 先に相手の壁HPを0にすればクリア。自分の壁HPが先に0になればゲームオーバー。開始から26秒で時間切れ
 // @mechanic: turn_attack
 // @theme: floor_arena_duel
 // 世界観: 回転する闘技場の床を挟んで向き合う二枚の防壁。一手ごとに崩し合い、最後まで立つ側を決める
 // 残るもの: 勝敗(CLEAR/GAME OVER) + 残りHP差
 // スタイル: MODE7 PSEUDO
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;   // 1080
@@ -227,6 +228,9 @@
     game.draw.rect(flip ? x + w * (1 - frac) : x, y, w * frac, 18, col);
   }
 
+  var ROUND_DEADLINE = 26;
+  var roundTimeLeft = ROUND_DEADLINE;
+
   game.onUpdate(function(dt) {
     var telegraphIdx, isFeint;
     if (phase === 'oppTelegraph') {
@@ -235,6 +239,7 @@
     }
 
     if (state === S.ATTRACT) {
+      roundTimeLeft = ROUND_DEADLINE;
       floorScene();
       stepDemo(dt);
       var tIdx2, fIdx2;
@@ -273,6 +278,10 @@
     }
 
     // ── PLAYING ──
+    if (state === S.PLAYING && !done) {
+      roundTimeLeft = Math.max(0, roundTimeLeft - dt);
+      if (roundTimeLeft === 0) { ok = false; finished = true; finish(); }
+    }
     if (done) {
       endWait -= dt;
       if (endWait <= 0) {
@@ -305,6 +314,10 @@
     txt(playerHP + ' - ' + oppHP, W / 2, H * 0.06, 30, C.white);
     if (playerHP === 1) txt('あと1発!', W / 2, H * 0.10, 24, C.bad);
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.50, 58, C.gold);
+    if (state === S.PLAYING) {
+      game.draw.rect(52, 16, W - 104, 9, '#182032', 0.6);
+      game.draw.rect(52, 16, (W - 104) * roundTimeLeft / ROUND_DEADLINE, 9, roundTimeLeft <= 5 ? '#f57377' : '#cde9e8');
+    }
   });
 
   game.onStart(function() {

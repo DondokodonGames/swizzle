@@ -7,6 +7,7 @@
 // 世界観: 映画撮影所の裏手で、新人スタント係が次々と倒される張りぼての鐘塔の窓枠に寸分違わず立ち、名物の「窓抜けカット」を一発で撮り切る
 // 残るもの: 正誤(CLEAR/GAME OVER) + やり過ごした本数・ギリギリ回数
 // スタイル: TOON SHADE
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

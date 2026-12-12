@@ -7,6 +7,7 @@
 // 世界観: 門前町の団子屋の夜店で、団子職人が回り台で丸めた2つの団子を見比べ、店の規格の輪に近い方だけを三色の串に刺して並べていく
 // 残るもの: 正誤(CLEAR/GAME OVER) + 刺した団子の数・最速の見極め(秒)・最大コンボ
 // スタイル: 80s NEON
+// @art-direction: wood
 var STYLE = { bg: ['#06061a', '#1a0a30'], main: ['#ff5ac8', '#5af0ff', '#f8f8ff'], accent: ['#ffe04a', '#7aff7a'] };
 
 (function (game) {

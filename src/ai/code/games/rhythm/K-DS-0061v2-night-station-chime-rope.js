@@ -7,6 +7,7 @@
 // 世界観: 終電前の夜の駅の構内放送室で、当番の駅員が流れる曲のメドレーの切れ目ごとにチャイムの綱を引いて押さえ続け、次の曲の頭の拍ぴったりで手を離して曲をつなぐ
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・PERFECT/GOOD/MISS数・つないだ切れ目の数
 // スタイル: PIXEL HD
+// @art-direction: metal
 var STYLE = { bg: ['#070b1e', '#141d44', '#2b2c5c'], main: ['#ffb45a', '#5fd4ff', '#e9e4ff'], accent: ['#ff5f7a', '#7dffb0'] };
 
 (function(game) {

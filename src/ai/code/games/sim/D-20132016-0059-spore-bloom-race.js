@@ -7,6 +7,7 @@
 // 世界観: 培養庭の管理者見習いが、光る胞子の苗床を隣接マスへ次々に咲かせて広げ、定期清掃ドローンが庭を均す前に規定の広さまで育てる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 咲かせたマス数
 // スタイル: TOON SHADE
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

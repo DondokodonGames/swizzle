@@ -7,6 +7,7 @@
 // 世界観: 港の倉庫を改装した稽古小屋で、見習いの役者が、相手役が拍に乗って踏み出した足と同じ足の札を二枚ずつそろえ、返しの小節の同じ拍で床に置いて立ち位置の段取りを覚える
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・そろえた対の数・PERFECT/GOOD/MISS数
 // スタイル: 2010s FLAT MOBILE
+// @art-direction: water
 var STYLE = { bg: ['#f4efe6', '#ebe2d4'], main: ['#2b3a55', '#ef6f6c', '#56c1b7'], accent: ['#ffc145', '#ffffff'] };
 
 (function(game) {

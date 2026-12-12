@@ -7,6 +7,7 @@
 // 世界観: 川沿いの夜市で屋台を任された見習い焼き手が、客の差し出す注文札の数どおりに輪切りの実・茸・葉を鉄板の生地へ乗せ、行列が崩れる前に3枚焼き上げる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 出した枚数とぴったり数
 // スタイル: 2010s FLAT MOBILE
+// @art-direction: wood
 
 (function (game) {
   var W = game.canvas.width;

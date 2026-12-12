@@ -7,6 +7,7 @@
 // 世界観: 整地作業員が、地面のあちこちから次々と突き出す杭を狙い澄まして踏み鎮め、危険な棘杭は避けてノルマを達成する
 // 残るもの: 正誤(CLEAR/GAME OVER) + 正しく踏めた杭数
 // スタイル: VOXEL BLOCK
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;

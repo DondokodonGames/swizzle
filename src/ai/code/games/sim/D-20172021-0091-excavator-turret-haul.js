@@ -7,6 +7,7 @@
 // 世界観: 造成地の重機オペレーター見習いが、旋回台ごとアームを指で回して土山から土をすくい、毎回位置が変わる指定の穴まで運び入れる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 運び入れた回数
 // スタイル: VOXEL BLOCK
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

@@ -7,6 +7,7 @@
 // 世界観: 真夏の麦畑で、刈り手が風に揺れる麦の穂を鎌の一振りでまとめて刈り、畑に埋もれた石を避けながら夕立の前に束を積み上げる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 刈った本数・一振りの最多本数
 // スタイル: MODERN AD-GAME
+// @art-direction: foliage
 var STYLE = { bg: ['#4fc3ff', '#b8ecff', '#ffd84a'], main: ['#ff9f1c', '#1a1a2e'], accent: ['#ffffff', '#ff3d5a'] };
 
 (function (game) {

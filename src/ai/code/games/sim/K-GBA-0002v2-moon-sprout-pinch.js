@@ -7,6 +7,7 @@
 // 世界観: 月面の温室ドーム。天井レールに吊られた園芸ロボットが、人工土から伸びる細い芽を二本のアームで裏拍ごとに間引く
 // 残るもの: 正誤(CLEAR/GAME OVER) + 判定スコア(PERFECT/GOOD/MISS数・最大コンボ)
 // スタイル: 70s MONO
+// @art-direction: foliage
 
 (function(game) {
   var W = game.canvas.width;

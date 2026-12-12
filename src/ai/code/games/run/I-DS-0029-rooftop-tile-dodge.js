@@ -7,6 +7,7 @@
 // 世界観: 嵐の夜の屋根。ぜんまい仕掛けの小さなロボットが、剥がれ落ちる瓦を避けながら煙突まで踏みとどまる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 耐えた秒数
 // スタイル: MODE7 PSEUDO
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;

@@ -7,6 +7,7 @@
 // 世界観: 港祭りの余興、岩場の見張り番が鎖つきの噛みつき亀を頭上で振り回し、波間を漂う木の浮き的めがけて放って、鐘が鳴る前に規定の数だけ噛みつかせる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 噛みついた的の数・最高回転速度
 // スタイル: TOON SHADE
+// @art-direction: water
 
 (function(game) {
   var W = game.canvas.width;

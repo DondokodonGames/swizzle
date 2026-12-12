@@ -7,6 +7,7 @@
 // 世界観: 浮遊する鉱石の鍛造炉。天井に磁力で貼り付いたオーブの塊を、動く発射台から同色を狙い撃ちして崩し降ろす
 // 残るもの: 正誤(CLEAR/GAME OVER) + 割ったオーブ数
 // スタイル: 2000s ARCADE POP
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;

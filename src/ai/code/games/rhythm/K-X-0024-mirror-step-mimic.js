@@ -7,6 +7,7 @@
 // 世界観: 稽古場の四方の足場。手本が一手ずつ順に光って音を鳴らし、見終えた直後に弟子(プレイヤー)が同じ順番で足場を踏んで型を真似る
 // 残るもの: 正誤(CLEAR/GAME OVER) + 真似できたラウンド数
 // スタイル: PIXEL HD
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

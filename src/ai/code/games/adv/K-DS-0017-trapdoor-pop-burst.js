@@ -7,6 +7,7 @@
 // 世界観: 見世物小屋の仕掛け舞台。演者が床下のバネ台に潜み、合図灯が変わる刹那を狙ってトラップドアから飛び出す出し物
 // 残るもの: 正誤(CLEAR/GAME OVER) + 決めた飛び出し回数
 // スタイル: TOON SHADE
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

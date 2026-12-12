@@ -7,6 +7,7 @@
 // 世界観: 夏の農園のひまわり畑の真ん中の広場で、夏祭りに来た少女が、やぐらのスピーカーから流れる曲の拍に合わせて拳を突き上げ、曲が途切れた瞬間はこちらを向くひまわりたちに見られながらぴたりと止まる遊びをする
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・PERFECT/GOOD/MISS数・止まり切った拍数
 // スタイル: 90s HANDHELD COLOR
+// @art-direction: foliage
 var STYLE = { bg: ['#cfcb9c', '#aeb47e', '#e6dfb2'], main: ['#5d6c3b', '#d6a93e', '#7b5030'], accent: ['#bf5a4a', '#3e4b6a'] };
 
 (function(game) {

@@ -7,6 +7,7 @@
 // 世界観: 縁日の屋台の職人。次々に降ってくる色団子を、色ごとに割り当てられた5つのトレーへ瞬時に振り分けて受け止める
 // 残るもの: 正誤(CLEAR/GAME OVER) + 受け止められた個数
 // スタイル: 2000s HANDHELD PASTEL
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

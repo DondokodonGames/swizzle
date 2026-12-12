@@ -7,6 +7,7 @@
 // 世界観: 暗い砂丘のコース。段差を跳ぶたび、機体が空中で回転する。針がまん中(水平)に来た瞬間だけ着地を合わせられる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 着地成功数
 // スタイル: 90s PRE-RENDER
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;   // 1080

@@ -7,6 +7,7 @@
 // 世界観: 閉店後の商店街の洋食屋で、店の息子が自分の誕生日ケーキに並んだロウソクを、勝手口と換気扇の風でなびく炎の向きに合わせて手で払い、ひと吹きずつ消していく
 // 残るもの: 正誤(CLEAR/GAME OVER) + 消したロウソクの数・最大まとめ消し・スコア
 // スタイル: 90s HANDHELD COLOR
+// @art-direction: wood
 
 (function (game) {
   var W = game.canvas.width;

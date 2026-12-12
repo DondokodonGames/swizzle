@@ -7,6 +7,7 @@
 // 世界観: 夕暮れの運河をゆくゴンドラの上で、舟歌の伴奏者が小さな弦楽器の上の弦と下の弦を三拍子の拍ごとに交互に弾き、アーチの暗がりでも曲を止めずに弾き続ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・PERFECT/GOOD/MISS数・最大コンボ・暗がりで弾けた拍数
 // スタイル: VOXEL BLOCK
+// @art-direction: water
 
 (function(game) {
   var STYLE = { bg: ['#ffcf8a', '#f2906a', '#5a4a78'], main: ['#e9d7b8', '#c4a982', '#8d7556'], accent: ['#ffc23d', '#3fb6c8'] };
@@ -250,9 +251,14 @@
   function drawCanal() {
     var t = game.time.elapsed, d = dist();
     var dark = running && isDark(beatN);
-    game.draw.gradient(0, H, [[0, C.sky], [0.2, C.dusk], [0.45, C.night], [1, C.night]]);
+    var hasCanalArt = game.draw.hasImage && game.draw.hasImage('scene');
+    if (hasCanalArt) {
+      game.draw.image('scene', 0, 0, W, H);
+    } else {
+      game.draw.gradient(0, H, [[0, C.sky], [0.2, C.dusk], [0.45, C.night], [1, C.night]]);
+    }
     // 水面(縦にのびる運河)と流れるひし形の波
-    game.draw.rect(250, 420, 580, 1060, '#3a6f8c');
+    game.draw.rect(250, 420, 580, 1060, '#3a6f8c', hasCanalArt ? 0.45 : 1);
     for (var r = 0; r < 14; r++) {
       var wy = 420 + ((r * 97 + d * 1.0) % 1060);
       var wx = 300 + hash(r) * 480;

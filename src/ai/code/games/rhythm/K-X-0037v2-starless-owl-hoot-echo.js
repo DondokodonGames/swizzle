@@ -7,6 +7,7 @@
 // 世界観: 星のない夜の森で、巣立ち前のフクロウの子が、隣の木の親が暗闇で鳴いてみせた高い声・低い声の並びを耳だけで覚え、鳴き終わった直後に同じ並びを同じ拍で鳴き返して、夜の狩りへ連れて行ってもらう
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・返せた声の数・PERFECT/GOOD/MISS数・きれいに返したラウンド数・最大連続
 // スタイル: VOXEL BLOCK
+// @art-direction: foliage
 var STYLE = { bg: ['#03040a', '#0c1426'], main: ['#5a4632', '#1c3a2a', '#c8b48c'], accent: ['#ffc23a', '#7ad8ff'] };
 
 (function (game) {

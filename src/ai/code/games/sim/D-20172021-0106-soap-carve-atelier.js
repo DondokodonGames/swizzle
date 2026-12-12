@@ -7,6 +7,7 @@
 // 世界観: 工房の彫刻家が四角い石鹸の塊を小刀で素早く往復させて削り、制限時間内になめらかな形に仕上げる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 削れた度合い(%)
 // スタイル: PIXEL HD
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

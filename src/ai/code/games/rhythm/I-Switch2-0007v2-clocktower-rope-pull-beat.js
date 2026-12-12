@@ -7,6 +7,7 @@
 // 世界観: 石畳の港町の時計塔で、見習いの鐘撞き少年が正午の時鐘を、塔の拍に合わせて鐘綱を引き下ろし、町いちばんの澄んだ音で鳴らしきる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 澄み度%・PERFECT数・最大コンボ・スコア
 // スタイル: 2010s FLAT MOBILE
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

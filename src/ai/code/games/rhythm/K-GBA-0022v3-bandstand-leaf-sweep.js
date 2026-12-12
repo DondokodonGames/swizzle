@@ -7,6 +7,7 @@
 // 世界観: 落ち葉の舞う秋の公園の野外音楽堂で、譜面番の少女が、町の楽団の演奏中に四方から裏拍で吹き込む落ち葉の束をはたきで来た方へ払い返し、譜面台を守る
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・PERFECT/GOOD/MISS数・最大コンボ
 // スタイル: HD POST 3D
+// @art-direction: foliage
 
 (function(game) {
   var W = game.canvas.width;

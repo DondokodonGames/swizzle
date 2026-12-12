@@ -7,6 +7,7 @@
 // 世界観: 朝の砂浜で、麦わら帽子の少年が、沖の岩に立つ笛吹きの老人が法螺貝で吹いた音と同じ音で鳴る貝殻の笛を、波が並べ替える浜の貝の中から二つ探し出し、次の小節で続けて踏み鳴らして吹き返す
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・そろえた組数・PERFECT/GOOD/MISS数
 // スタイル: MODE7 PSEUDO
+// @art-direction: stone
 var STYLE = { bg: ['#5fb4f0', '#f4e6c4'], main: ['#e9c98e', '#d3ad6e', '#2f8fc4'], accent: ['#ffd24a', '#1b2a4a'] };
 
 (function (game) {

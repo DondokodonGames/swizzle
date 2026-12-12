@@ -7,6 +7,7 @@
 // 世界観: 縁日の屋台の隅で横倒しになった張り子の縁起玉。参道の客が指先で揺すり起こし、まっすぐ立たせて福を呼ぼうとする
 // 残るもの: 正誤(CLEAR/GAME OVER・TIME UP) + 直立キープの到達度%
 // スタイル: SKEUOMORPH
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;   // 1080

@@ -7,6 +7,7 @@
 // 世界観: 春一番の吹く丘の風車小屋で、粉挽きが草をなぎ倒して迫る突風の筋を見極め、羽根に届く直前だけ帆をたたんで羽根を守り、また張り直して挽き続ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 防いだ突風数・残った羽根・PERFECT数
 // スタイル: NEO-RETRO
+// @art-direction: foliage
 
 (function (game) {
   var W = game.canvas.width;

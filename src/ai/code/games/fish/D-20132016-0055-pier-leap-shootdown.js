@@ -7,6 +7,7 @@
 // 世界観: 夜の桟橋にある射的小屋。仕掛けを沈めて誘い出した魚が跳ねる一瞬を狙い撃ちして稼ぐ夜番の射手
 // 残るもの: 正誤(CLEAR/GAME OVER) + 撃ち落とした尾数とコンボ
 // スタイル: PIXEL HD
+// @art-direction: water
 
 (function(game) {
   var W = game.canvas.width;

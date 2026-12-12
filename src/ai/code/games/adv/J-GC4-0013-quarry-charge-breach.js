@@ -7,6 +7,7 @@
 // 世界観: 山あいの採石場で働く見習い発破師が、トロッコ道をふさぐ5枚の岩壁を火薬の加減だけで順に崩し、日が沈む前に谷の出口まで道を通す
 // 残るもの: 正誤(CLEAR/GAME OVER) + 崩した壁の枚数・金帯PERFECT数のスコア
 // スタイル: 90s 16bit
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

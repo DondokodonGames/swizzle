@@ -7,6 +7,7 @@
 // 世界観: 仕分け工場のライン作業員が、ベルトコンベアで流れてくる荷物を判定ゾーンで見極め、左右のシュートへ素早く振り分ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 振り分けた数
 // スタイル: HYPERCASUAL 3D
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;

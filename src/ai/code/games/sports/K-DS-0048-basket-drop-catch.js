@@ -7,6 +7,7 @@
 // 世界観: 夜店の屋台。棚から次々に品物が落ちてくるので、店主が持つ籠をタイミングよく滑らせて受け止める
 // 残るもの: 正誤(CLEAR/GAME OVER) + キャッチ数と取りこぼし数
 // スタイル: 2000s ARCADE POP
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;

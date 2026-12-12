@@ -7,6 +7,7 @@
 // 世界観: 歯車仕掛けの稽古場。一定の速さで縮む光輪が太鼓に重なる一瞬だけを頼りに、中央と縁を寸分違わず打ち分ける鍛錬
 // 残るもの: 正誤(CLEAR/GAME OVER) + 窓内で打てた回数
 // スタイル: 90s 16bit
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;

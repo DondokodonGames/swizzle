@@ -7,6 +7,7 @@
 // 世界観: 木のおもちゃカフェで、客が店主と交互に積み木の塔から1本ずつ抜き取り、真ん中か両端のどちらかが残っていれば段は立つという釣り合いを読んで、崩す役を店主に回す
 // 残るもの: 正誤(CLEAR/GAME OVER) + 抜いた本数と早抜きボーナス
 // スタイル: VOXEL BLOCK
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;

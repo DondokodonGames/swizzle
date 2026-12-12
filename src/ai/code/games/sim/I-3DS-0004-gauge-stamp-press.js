@@ -1,12 +1,13 @@
 // I-3DS-0004-gauge-stamp-press.js
 // ゲージスタンプ — 針が緑のゾーンに来た瞬間にボタンを押して部品に合格印を押す
 // 操作: 左右に振れる針を見て、狙いのゾーンに重なった瞬間に画面下のボタンをタップ
-// 終わり: 規定回数(3回)すべて合格ゾーンで押せれば成功。1回でも外せば失敗
+// 終わり: 規定回数(3回)すべて合格ゾーンで押せれば成功。1回でも外せば失敗。開始から26秒で時間切れ
 // @mechanic: timing_one_shot
 // @theme: inspection_gauge_press
 // 世界観: 工場の検品ラインに立つ検査官。圧力計の針が最良点に来た瞬間だけボタンを押し、部品に合格スタンプを打つ
 // 残るもの: 正誤(CLEAR/GAME OVER) + 合格スタンプ数
 // スタイル: SKEUOMORPH
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;
@@ -64,7 +65,11 @@
     roundResolved = false;
   }
 
+  var ROUND_DEADLINE = 26;
+  var roundTimeLeft;
+
   function initGame() {
+    roundTimeLeft = ROUND_DEADLINE;
     stamped = 0; misses = 0; done = false; endWait = 0; finished = false;
     ready = 0.8; hitStop = 0; shake = 0;
     round = 0;
@@ -193,6 +198,10 @@
       return;
     }
 
+    if (!done) {
+      roundTimeLeft = Math.max(0, roundTimeLeft - dt);
+      if (roundTimeLeft === 0) { ok = false; finish(); }
+    }
     if (done) {
       endWait -= dt;
       if (endWait <= 0) {
@@ -219,6 +228,8 @@
     txt(stamped + ' / ' + TOTAL, W / 2, H * 0.06, 32, C.white);
     game.draw.rect(60, 150, W - 120, 16, C.ink, 0.5);
     game.draw.rect(60, 150, (W - 120) * (stamped / TOTAL), 16, C.gold);
+    game.draw.rect(52, 16, W - 104, 9, '#182032', 0.6);
+    game.draw.rect(52, 16, (W - 104) * roundTimeLeft / ROUND_DEADLINE, 9, roundTimeLeft <= 5 ? '#f57377' : '#cde9e8');
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.62, 58, C.gold);
   });
 
