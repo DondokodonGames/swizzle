@@ -28,3 +28,5 @@ fish/I-Wii-0008v2-gorge-inn-char-strike.js,needs_review,渓流の魚影と魚籠
 fish/K-DS-0033v2-ice-hole-float-lift.js,needs_review,釣り小屋を描き直し・予告と受付中で竿グリップと当たり線の色を区別・操作した指を追跡,Chromiumで浮きと上フリックの実演を確認,30Hzブラウザで8匹捕獲しミス0・放置で失敗,unverified
 fish/I-DS-0002-porthole-wipe.js,needs_review,船の丸窓と魚と汚れを描き直し・ドラッグの経路にそって汚れが落ちる・進み具合で擦り音を変化,Chromiumで拭いた所から魚が見える実演を確認,30Hzブラウザで擦って97%のクリア基準に到達・放置で0%,unverified
 fish/J-Switch-0005-dam-crank-reel.js,needs_review,ダムの水門と落水・リールに時計回りの目印と待つ合図・別の指による角度の上書きを防止,Chromiumで回す動きと張りを見て止める実演を確認,30Hzブラウザで魚3匹を逃さず巻き上げてクリア・放置で失敗,unverified
+fish/I-GBA-0050-sonar-call-match.js,needs_review,ソナー盤と魚を描き直し・基準音と候補の高さをバーでも表示・候補音を順番に再生,Chromiumで基準信号と魚の信号を確認,30Hzブラウザで4回の照合に成功・放置で失敗,unverified
+fish/J-GC4-0034-stream-net-sweep.js,needs_review,川岸と枝を描き直し・網の捕獲幅と枝の接触範囲を表示・すくった音を追加,Chromiumで群れを横切る網の実演を確認,30Hzブラウザで21匹捕獲し網の破れ0・放置で失敗,unverified

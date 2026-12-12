@@ -1,6 +1,6 @@
 // I-GBA-0050-sonar-call-match.js
 // ソナーコールマッチ — 似た魚群の鳴き声の中から、指定された音高の一匹だけを聞き分ける
-// 操作: 最初に流れる基準音を覚え、同じ高さで鳴く魚をタップする
+// 操作: 基準音または下の信号の段数を覚え、同じ音高・段数の魚をタップする
 // 終わり: 規定数(4匹)を正しく聞き分ければ成功。誤ってタップするか時間切れで失敗
 // @mechanic: spot
 // @theme: deep_sea_sonar_operator
@@ -43,17 +43,45 @@
     game.draw.text(str, x, y, { size: sz, color: color, bold: true, align: align || 'center' });
   }
 
-  var FISH = ['..##....', '.######.', '#######.', '.######.', '..##....'];
-  var OPERATOR = ['.###.', '#####', '.#.#.', '##.##'];
+  var FISH = [
+    '....ggggg.......', '..ggcclccgg..g..', '.gclhcleccggglg.',
+    'gclhcccccccccllg', '.gccccccddggglg.', '..ggdddddgg..g..', '....ggggg.......'
+  ];
+  var sonarPalette = { g: '#184860', c: '#73bab9', l: '#a3d9cf', h: '#e5e9be', e: '#213848', d: '#5b8f9e' };
 
   function bg() {
-    game.draw.gradient(0, H, [[0, C.bg], [1, C.bg2]]);
-    for (var i = 0; i < 40; i++) {
-      var nx = (i * 173) % W, ny = (i * 91) % H;
-      game.draw.rect(nx, ny, 2, 2, '#ffffff08');
+    game.draw.gradient(0, H, [[0, '#1a2a46'], [0.23, '#24395b'], [0.68, '#254760'], [1, '#18283e']]);
+    var left = 68, top = H * 0.24, right = W - left, bottom = H * 0.66;
+    game.draw.rect(left - 20, top - 20, right - left + 40, bottom - top + 40, '#526d7e');
+    game.draw.rect(left, top, right - left, bottom - top, '#1d4054');
+    for (var col = 1; col < 10; col++) {
+      var x = left + col * (right - left) / 10;
+      game.draw.line(x, top, x, bottom, '#294f61', 3);
     }
-    for (var r = 1; r <= 3; r++) game.draw.circle(W * 0.5, H * 0.46, r * 120, C.panelEdge, 0.12);
-    game.draw.sprite(OPERATOR, { '#': C.accent }, W * 0.5, H * 0.12, 9, { anchor: 'center' });
+    for (var row = 1; row < 8; row++) {
+      var y = top + row * (bottom - top) / 8;
+      game.draw.line(left, y, right, y, '#294f61', 3);
+    }
+    var scanY = top + (game.time.elapsed * 290) % (bottom - top);
+    for (var trail = 0; trail < 5; trail++) {
+      var yScan = scanY - trail * 9;
+      if (yScan >= top) game.draw.line(left, yScan, right, yScan,
+        trail === 0 ? '#b6dec9' : 'rgba(151,209,198,0.20)', 6);
+    }
+  }
+
+  function drawSignal(x, y, note, color) {
+    for (var i = 0; i < 4; i++) {
+      var height = 14 + i * 10;
+      game.draw.rect(x - 50 + i * 30, y - height, 12, height, i <= note ? color : '#3b6376');
+    }
+  }
+
+  function drawReference() {
+    var x = W / 2, y = H * 0.765;
+    game.draw.circle(x, y, 114, '#233a55');
+    game.draw.circle(x, y, 92, '#436579');
+    drawSignal(x, y + 20, targetIdx, '#f7d791');
   }
 
   var round, targetIdx, targetNote, pingT, pings, answered, roundT, placed, milestoneShown, wrongIdx;
@@ -62,15 +90,7 @@
 
   function newRound(demoMode) {
     targetIdx = demoMode ? 2 : Math.floor(game.random(0, N_FISH));
-    var pool = [0, 1, 2, 3];
-    if (!demoMode) {
-      for (var i = pool.length - 1; i > 0; i--) {
-        var j = Math.floor(game.random(0, i + 1));
-        var t = pool[i]; pool[i] = pool[j]; pool[j] = t;
-      }
-    }
-    pings = [0, 0, 0, 0];
-    for (var k = 0; k < N_FISH; k++) pings[k] = 0.4 + k * 0.55;
+    pings = [0.87, 1.28, 1.69, 2.10];
     targetNote = NOTES[targetIdx];
     answered = false; roundT = 0; wrongIdx = -1; refPlaying = true;
   }
@@ -78,7 +98,7 @@
   function initGame() {
     round = 0; placed = 0; milestoneShown = false;
     done = false; endWait = 0; finished = false;
-    ready = 0.8; hitStop = 0; shake = 0; celebrate = false;
+    ready = 0.8; hitStop = 0; shake = 0; celebrate = false; ok = false;
     newRound(false);
   }
 
@@ -138,9 +158,10 @@
     var wrong = wrongIdx === i && hitStop > 0;
     var target = celebrate && i === targetIdx;
     var col = wrong ? C.bad : (target ? C.gold : C.fish);
-    if (pulse > 0) game.draw.circle(p.x, p.y, 55 + pulse * 30, C.ring, 0.25 * (1 - pulse));
-    game.draw.circle(p.x, p.y, 58, C.panelEdge, 0.5);
-    game.draw.sprite(FISH, { '#': col }, p.x, p.y, 10, { anchor: 'center' });
+    if (pulse > 0) game.draw.circle(p.x, p.y, 96 + pulse * 20, C.ring, 0.30 * pulse);
+    game.draw.circle(p.x, p.y, 90, wrong || target ? col : '#32566b', 0.7);
+    game.draw.sprite(FISH, sonarPalette, p.x, p.y - 16, 10, { anchor: 'center' });
+    drawSignal(p.x, p.y + 59, i, '#a2d6cb');
   }
 
   var demo = { t: 0, gx: W * 0.5, gy: H * 0.9, press: false };
@@ -157,8 +178,7 @@
       demo.press = t >= 1;
       if (t >= 1) {
         answered = true;
-        game.feedback.good(p.x, p.y, { text: 'NICE', color: C.good });
-        game.audio.play('se_tap', 0.15);
+        game.fx.burst(p.x, p.y, { color: C.good, count: 12, speed: 230 });
       }
     }
   }
@@ -169,15 +189,14 @@
       bg();
       stepDemo(dt);
       for (var i = 0; i < N_FISH; i++) {
-        var pulse = 0;
-        if (roundT < 0.5) pulse = 1 - roundT / 0.5; else if (Math.abs((roundT % pings[i]) ) < 0.15) pulse = 0.6;
-        drawFish(i, i === targetIdx ? Math.max(0, 1 - (roundT % 0.9) / 0.9) : 0);
+        var elapsed = roundT - pings[i];
+        drawFish(i, elapsed >= 0 && elapsed < 0.35 ? 1 - elapsed / 0.35 : 0);
       }
+      drawReference();
       game.draw.hand(demo.gx, demo.gy, { press: demo.press, scale: 15 });
       txt(GAME_TITLE, W / 2, H * 0.06, 40, C.white);
       txt('BEST ' + (game.best > 0 ? game.best : '-'), W / 2, H * 0.095, 20, C.gold);
-      if (Math.floor(game.time.elapsed * 1.8) % 2 === 0) txt('► 100円 投入 ◄', W / 2, H * 0.97, 34, C.gold);
-      else txt('INSERT COIN', W / 2, H * 0.97, 24, C.white);
+      txt('TAP TO START', W / 2, H * 0.93, 36, C.white);
       return;
     }
 
@@ -185,6 +204,7 @@
       bg();
       for (var j = 0; j < N_FISH; j++) drawFish(j, 0);
       txt(ok ? 'CLEAR' : 'GAME OVER', W / 2, H * 0.06, 44, ok ? C.good : C.bad);
+      drawReference();
       txt(placed + ' / ' + TOTAL, W / 2, H * 0.105, 26, C.gold);
       if (!ok) txt('あと' + (TOTAL - placed) + '匹!', W / 2, H * 0.145, 24, C.white);
       if (Math.floor(game.time.elapsed * 2) % 2 === 0) txt('TAP TO CONTINUE', W / 2, H * 0.97, 24, C.white);
@@ -211,10 +231,8 @@
         game.audio.tone(targetNote, 0.4, { wave: 'sine', volume: 0.3 });
       }
       for (var k = 0; k < N_FISH; k++) {
-        var prevCyc = Math.floor((roundT - dt) / pings[k]);
-        var curCyc = Math.floor(roundT / pings[k]);
-        if (curCyc !== prevCyc && roundT > 0.9) {
-          game.audio.tone(NOTES[k], 0.22, { wave: 'sine', volume: k === targetIdx ? 0.22 : 0.16 });
+        if (roundT - dt < pings[k] && roundT >= pings[k]) {
+          game.audio.tone(NOTES[k], 0.24, { wave: 'sine', volume: 0.24 });
         }
       }
       if (roundT >= ROUND_T && !answered) {
@@ -227,10 +245,11 @@
 
     bg();
     for (var m = 0; m < N_FISH; m++) {
-      var pl = (roundT < 0.9) ? Math.max(0, 1 - roundT / 0.9) : Math.max(0, 1 - (roundT % pings[m]) / 0.3);
-      drawFish(m, pl > 0.7 ? pl - 0.7 : 0);
+      var elapsedPing = roundT - pings[m];
+      drawFish(m, elapsedPing >= 0 && elapsedPing < 0.35 ? 1 - elapsedPing / 0.35 : 0);
     }
 
+    drawReference();
     txt(placed + ' / ' + TOTAL, W / 2, H * 0.06, 28, C.white);
     game.draw.rect(60, 150, W - 120, 16, C.ink, 0.5);
     game.draw.rect(60, 150, (W - 120) * Math.max(0, 1 - roundT / ROUND_T), 16, C.accent);
@@ -238,7 +257,6 @@
   });
 
   game.onStart(function() {
-    game.audio.bgm('bgm_dark', 0.05);
     state = S.ATTRACT;
     initGame();
   });
