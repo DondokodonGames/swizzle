@@ -151,10 +151,12 @@
   }
 
   function addMiss(what, x, y) {
+    if (over) return;
     misses++; combo = 0;
     stopT = HIT_STOP; stopWhat = what; stumbleT = 0.6;
     say('MISS', x, y - 120);
     sfx(150, 0.16, { wave: 'sawtooth', volume: 0.07, slide: -60 });
+    if (!demoMode && misses >= MAX_MISS) finish(false);
   }
 
   // ---- 左手: 鈴(拍の頭) ----
@@ -229,7 +231,6 @@
         var px = stopWhat === 'bell' ? BELL_X : DRUM[stopWhat].x, py = stopWhat === 'bell' ? BELL_Y : DRUM[stopWhat].y;
         if (!demoMode) game.feedback.bad(px, py - 60, { text: null, shake: 8 });
         else game.fx.shake(5, 0.15);
-        if (!demoMode && misses >= MAX_MISS) finish(false);
       }
     }
     if (over) return;
@@ -304,6 +305,7 @@
     for (var i = 0; i < drums.length; i++) if (!drums[i].res && drums[i].side === side && drums[i].t - songT < 1.5 * SPB && drums[i].t - songT > -GOOD_W) { next = drums[i]; break; }
     var hit = stopT > 0 && stopWhat === side;
     var struck = drumArm > 0 && drumSide === side;
+    var cue = running && !over && next && Math.abs(songT - next.t) <= GOOD_W;
     // 灯籠(灯る側)
     var lx = d.x + d.rx + 30, ly = d.y - 130;
     game.draw.line(lx, ly - 60, lx, d.y + 20, C.woodD, 6);
@@ -319,28 +321,32 @@
     }
     var sc = hit ? 1.15 : 1;
     ellipse(d.x, d.y, d.rx * sc + 10, d.ry * sc + 8, C.woodD);
-    var headCol = hit ? C.white : struck ? C.lit : next && Math.floor(t * 10) % 2 === 0 && next.t - songT < 0.7 ? '#fff6c8' : C.rope;
+    var headCol = hit ? C.white : struck || cue ? C.lit : C.rope;
     ellipse(d.x, d.y, d.rx * sc, d.ry * sc, headCol);
     // 迫る点線の輪(裏拍で太鼓の縁に重なる)
     if (next) {
       var k = Math.max(0, (next.t - songT) / (1.5 * SPB));
-      dotRing(d.x, d.y, d.rx * (1 + k * 1.6), d.ry * (1 + k * 1.6), C.lit, 18, 9);
+      dotRing(d.x, d.y, d.rx * (1 + k * 1.6), d.ry * (1 + k * 1.6), C.lit, 18, cue ? 14 : 9);
     }
+    txt(side === 'H' ? '右上 · 高い太鼓' : '右下 · 低い太鼓', d.x, d.y + d.body + 50, 41, cue ? C.lit : C.white);
+    if (cue) txt('いま打つ', d.x, d.y + 15, 46, C.ink);
   }
 
   function drawBellPad() {
-    var t = game.time.elapsed;
+    var next = bells.find(function(b) { return !b.res && Math.abs(b.t - songT) <= GOOD_W; });
+    var cue = running && !over && next;
     var hit = stopT > 0 && stopWhat === 'bell';
     game.draw.circle(BELL_X, BELL_Y, 150, C.ink, 0.25);
-    game.draw.circle(BELL_X, BELL_Y, 136, hit ? C.white : bellArm > 0 ? C.lit : '#f6dca0');
+    game.draw.circle(BELL_X, BELL_Y, 136, hit ? C.white : bellArm > 0 || cue ? C.lit : '#f6dca0');
     game.draw.circle(BELL_X, BELL_Y, 136 - 14, hit ? C.white : '#ffe8b8');
     game.draw.sprite(BELLS, BELLS_PAL, BELL_X, BELL_Y + (bellArm > 0 ? 10 : 0), 18, { anchor: 'center' });
     // 拍の頭で閉じる輪
     if (running) {
       var u = ((songT / SPB) % 1 + 1) % 1;
       var r = 136 + (1 - u) * 110;
-      dotRing(BELL_X, BELL_Y, r, r, C.gold, 20, 8);
+      dotRing(BELL_X, BELL_Y, cue ? 136 : r, cue ? 136 : r, C.gold, 20, cue ? 13 : 8);
     }
+    txt(cue ? 'いま鈴を振る' : '左 · 拍の頭で鈴', BELL_X, BELL_Y - 175, 40, cue ? C.lit : C.white);
   }
 
   function drawMan() {

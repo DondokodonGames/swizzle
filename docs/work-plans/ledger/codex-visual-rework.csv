@@ -217,3 +217,4 @@ rhythm/K-DS-0046v2-aerobatic-slot-follow.js,needs_review,次の持ち場に入�
 rhythm/K-DS-0049v2-snow-park-sled-echo.js,needs_review,次の旗と左右操作を表示・操縦中の指を固定・全コース転倒でクリアする問題を修正,Chromiumで積雪と旗とそりを撮影,12旗全PERFECTで一致率100・全コース転倒と無操作で失敗,unverified
 rhythm/K-DS-0049v3-dam-crane-hand-signal.js,needs_review,左右レバーに名称を付け返す拍の表示と両手入力の100ms幅を追加,Chromiumでダムと操縦台を撮影,19合図全PERFECTで5ブロック・逆側と片側のみと両手の時間差と無操作で失敗,unverified
 rhythm/K-DS-0051-twin-drum-relay.js,needs_review,祭りの櫓と提灯と太鼓打ちを描き直し左右の太鼓の発光と打音を判定に対応・演出中の誤入力を防いだ,Chromiumで櫓と太鼓を撮影,左右10打ミスなし・逆側と連打と無操作で失敗,unverified
+rhythm/K-DS-0051v2-island-beach-bell-drums.js,needs_review,左の鈴と右上下の太鼓に判定と同期する光と案内を追加・連打で敗北処理が遅れる問題を修正,Chromiumで浜辺と鈴と太鼓を撮影,鈴30回と太鼓20打が全PERFECT・逆の太鼓と連打と無操作は6ミスで終了,unverified
