@@ -37,7 +37,7 @@
     game.draw.text(str, x, y, { size: sz, color: color, bold: true, align: align || 'center' });
   }
 
-  var WATCHER = ['.##.', '####', '.##.', '##.#'];
+  var WATCHER = ['..kkkk....','.khhhhk...','.kswssk...','..kssk....','.kcbbcck..','ksbbbbcsk.','..kbcck...','..kk.kk...'];
 
   function bg() {
     game.draw.gradient(0, H, [[0, C.bg2], [1, C.bg]]);
@@ -45,6 +45,12 @@
     for (var i = 0; i < 6; i++) {
       game.draw.line(0, H * (0.65 + i * 0.05), W, H * (0.65 + i * 0.05), '#ffffff08', 3);
     }
+    for (var pile = 0; pile < 7; pile++) {
+      var px = pile * 180 + 30;
+      game.draw.line(px, H * 0.63, px - 20, H * 0.73 + pile % 3 * 32, C.towerEdge, 12);
+      game.draw.line(px + 8, H * 0.64, px + 45, H * 0.7, C.tower, 5);
+    }
+    game.draw.line(0, H * 0.63, W, H * 0.63, '#8a6f73', 17);
     game.draw.rect(LX - 30, LY + 40, 60, 260, C.towerEdge);
     game.draw.rect(LX - 22, LY + 46, 44, 248, C.tower);
   }
@@ -102,10 +108,17 @@
       var blink = Math.floor(game.time.elapsed * 9) % 2 === 0;
       if (blink) game.draw.circle(LX, LY, 70, C.accent, 0.2);
     }
-    game.draw.circle(LX, LY, 56, s.lit ? C.lampOn : C.lampOff);
-    game.draw.circle(LX, LY, 56, C.towerEdge, 0);
-    if (s.lit) game.draw.circle(LX, LY, 90, C.lampOn, 0.18);
-    game.draw.sprite(WATCHER, { '#': C.white }, LX, LY + 220, 22, { anchor: 'center' });
+    var hot = s.lit && s.litT < 0.5 && !s.resolved;
+    game.draw.circle(LX, LY, 79, '#172a3a');
+    game.draw.circle(LX, LY, 67, '#9e7168');
+    game.draw.circle(LX, LY, 56, hot ? C.lampOn : C.lampOff);
+    if (hot) {
+      game.draw.circle(LX, LY, 90, C.lampOn, 0.24);
+      game.draw.line(LX - 31, LY - 35, LX, LY - 47, '#fff5c4', 8);
+      txt('いま押す', LX, LY + 129, 45, '#fff5c4');
+    }
+    game.draw.sprite(WATCHER, { k: '#243843', h: '#e2b16f', s: '#e6b69a', w: '#f5ebd1', b: '#6c9297', c: '#477482' },
+      LX, LY + 236, 17, { anchor: 'center' });
   }
 
   var demo = { t: 0, gx: LX, gy: H * 0.86, press: false, sig: null };
@@ -166,7 +179,10 @@
       if (ready <= 0) game.audio.play('se_tap');
     } else if (!finished) {
       sig.t += dt;
-      if (!sig.lit && sig.t >= sig.waitDur) { sig.lit = true; sig.litT = 0; }
+      if (!sig.lit && sig.t >= sig.waitDur) {
+        sig.lit = true; sig.litT = 0;
+        game.audio.tone(660, 0.11, { wave: 'sine', volume: 0.2, slide: 180 });
+      }
       if (sig.lit) {
         sig.litT += dt;
         if (sig.litT > 0.9 && !sig.resolved) {

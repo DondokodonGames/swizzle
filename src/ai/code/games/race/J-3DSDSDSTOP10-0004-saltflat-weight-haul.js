@@ -25,8 +25,8 @@
   var DUNE_A = 40, DUNE_B = 55;
   var HOR = H * 0.3, FLOOR_B = H * 0.76, KZ = 620;
 
-  var HAULER = ['...####...', '..######..', '..######..', '...####...', '.########.', '##.####.##', '#..####..#', '...####...', '...#..#...', '..##..##..'];
-  var HAULER2 = ['...####...', '..######..', '..######..', '...####...', '.########.', '##.####.##', '#..####..#', '...####...', '..#....#..', '.##....##.'];
+  var HAULER = ['...hhhh...','..hhhhhh..','...ssss...','...ssss...','.kbccccbk.','sk.bbbb.ks','s..bbbb..s','...bbbb...','...k..k...','..kk..kk..'];
+  var HAULER2 = ['...hhhh...','..hhhhhh..','...ssss...','...ssss...','.kbccccbk.','sk.bbbb.ks','s..bbbb..s','...bbbb...','..k....k..','.kk....kk.'];
   var SLED = ['.##.##.##.', '.##.##.##.', '##########', '#oooooooo#', '##########', '#........#'];
   var FLAG = ['##....', '####..', '######', '####..', '##....', '#.....', '#.....', '#.....'];
   var RIVAL = ['.##.', '####', '.##.', '#..#'];
@@ -54,7 +54,7 @@
     vel += imp;
     if (!demoMode) {
       if (fever && !wasFever) { feverCount++; game.audio.play('se_powerup', 0.5); game.fx.popup('FEVER', W / 2, H * 0.42, { color: C.gold, size: 72 }); }
-      else game.audio.play('se_tap', 0.25);
+      else game.audio.tone(onDune(dist) ? 132 : 192 + tapTimes.length * 9, 0.075, { wave: 'triangle', volume: 0.16, slide: -45 });
       if (taps % 10 === 0) game.feedback.good(W / 2, H * 0.62, { text: fever ? 'NICE' : 'GOOD', color: fever ? C.gold : C.good, sound: 'se_good', volume: 0.3 });
     }
   }
@@ -118,7 +118,13 @@
     var sx = W * 0.5, sy = H * 0.7 + Math.sin(t * 2) * 3;
     game.draw.line(sx, sy - 50, hx, hy + 40, C.ink, 14);
     game.draw.line(sx, sy - 50, hx, hy + 40, fever ? C.gold : C.rope, 8);
-    game.draw.sprite(step ? HAULER : HAULER2, { '#': C.blue }, hx, hy - lean * 0.3, 14, { anchor: 'center' });
+    var isDune = onDune(dist);
+    for (var wake = 0; wake < 8; wake++) {
+      var dx = (wake * 39 + t * vel * 4) % 180 - 90;
+      var dy = (t * vel * 6 + wake * 41) % 170;
+      game.draw.circle(sx + dx, sy + 65 + dy, 4 + wake % 4, isDune ? '#e6ac75' : '#ede3bd', 0.52 - dy / 540);
+    }
+    game.draw.sprite(step ? HAULER : HAULER2, { b: C.blue, h: '#e3ba80', s: '#dfac98', k: '#5b465b', c: '#a5c4bb' }, hx, hy - lean * 0.3, 14, { anchor: 'center' });
     game.draw.sprite(SLED, { '#': '#6a4a2a', 'o': '#505060' }, sx, sy + (onDune(dist) ? Math.sin(t * 30) * 4 : 0), 22, { anchor: 'center' });
     if (fever) game.draw.circle(hx, hy, 130, C.gold, 0.18 + 0.1 * Math.sin(t * 20));
   }
@@ -128,6 +134,9 @@
     game.draw.circle(W / 2, H * 0.87, 130 * s, C.ink, 0.3);
     game.draw.circle(W / 2, H * 0.87, 115 * s, fever ? C.gold : C.red, 1);
     game.draw.line(W / 2 - 80 * s, H * 0.87, W / 2 + 80 * s, H * 0.87, C.rope, 26);
+    for (var tick = 0; tick < 6; tick++) {
+      game.draw.circle(W / 2 - 80 + tick * 32, H * 0.87 + 62, 8, tick < tapTimes.length ? C.gold : C.ink);
+    }
   }
 
   function drawHud(t) {

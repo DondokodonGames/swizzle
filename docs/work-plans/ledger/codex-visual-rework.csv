@@ -75,3 +75,6 @@ race/D-20172021-0010-rolling-breaker-course.js,needs_review,球体と鉱石と�
 race/D-20172021-0042-paddock-dash-trial.js,needs_review,走る動物の絵を描き直し・連打する場所を表示・1タップの二重計上を修正・育成量に応じて音を変化,Chromiumで育成からレースへの移行を確認,30Hzブラウザで育成ゲージ100にして1位・放置は4位,unverified
 race/D-20172021-0081-paint-lane-carousel.js,needs_review,検査ロボットを描き直し・球体と通過先を色と3種の形で示し・レーン移動音を区別,Chromiumで球体とゲートの記号を確認,30Hzブラウザで8つのゲートをすべて通過・放置で失敗,unverified
 race/D-20172021-0096-fork-shortcut-dash.js,needs_review,走者のバンダナと障害物を描き直し・スワイプ方向とクリア条件を表示・4箇所以上の通過を必須にし無操作での入賞を修正,Chromiumで閉じた側と進む方向を表示,30Hzブラウザで5箇所すべて通過・放置で失敗,unverified
+race/I-Switch2-0005-signal-flag-duel.js,needs_review,船着き場と監視役と信号灯を描き直し・受付中だけ点灯し押せる合図と音を表示,Chromiumで待機と点灯の区別を確認,30Hzブラウザで3回すべて受付時間内に押してクリア・放置で失敗,unverified
+race/I-Switch-0006-sled-launch-charge.js,needs_review,ペンギンと橇と雪を描き直し・着地予定点と離す合図を表示・蓄力に応じた発射音を追加,Chromiumで着地点と離す操作を確認,30Hzブラウザで目標枠に着地・放置で失敗,unverified
+race/J-3DSDSDSTOP10-0004-saltflat-weight-haul.js,needs_review,引き手と砂煙を描き直し・連打の回数と綱の張りを視覚化・砂丘と平地で引く音を区別,Chromiumで橇と綱と連打の表示を確認,30Hzブラウザで連打して90m到達・放置で失敗,unverified

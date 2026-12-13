@@ -33,11 +33,19 @@
     game.draw.text(str, x, y, { size: sz, color: color, bold: true, align: align || 'center' });
   }
 
-  var PENGUIN = ['.##.', '####', '.##.'];
+  var PENGUIN = ['...kkkk...','..kaaaak..','..kawwok..','..kwwwwk..','.akwwwwka.','kakwwwwkak','..kkkkkk..','..occcco..','.cccccccc.','kkkkkkkkkk'];
+
+  function penguinPalette(coat) {
+    return { k: '#263947', a: '#648396', w: '#f1f0d8', c: coat, o: '#ecae59' };
+  }
 
   function bg() {
     game.draw.gradient(0, H, [[0, C.bg2], [1, C.bg]]);
-    for (var i = 0; i < 5; i++) game.draw.line(0, H * (0.2 + i * 0.05), W, H * (0.18 + i * 0.05), '#ffffff08', 3);
+    for (var i = 0; i < 15; i++) {
+      var x = (i * 157 + game.time.elapsed * 19) % W;
+      var y = H * 0.21 + (i * 83) % 660;
+      game.draw.line(x, y, x - 42, y + 21, '#d2fbef', 3, 0.35);
+    }
   }
 
   var MIN_POW = 0.42, MAX_POW = 0.62; // 目標ゾーン(0-1)
@@ -94,7 +102,7 @@
     if (state !== S.PLAYING || ready > 0 || launched || finished || !charging) return;
     charging = false;
     resolveLaunch();
-    game.audio.play('se_powerup', 0.4);
+    game.audio.tone(270 + power * 480, 0.17, { wave: 'triangle', volume: 0.18, slide: 140 });
   });
 
   game.onTap(function(x, y) {
@@ -126,6 +134,14 @@
     game.draw.rect(padX - padW / 2, LAUNCH_Y + 40, padW, H, C.pad);
     game.draw.rect(padX - padW / 2, LAUNCH_Y + 40, padW, 14, C.padEdge);
     game.draw.rect(W * 0.14, LAUNCH_Y, W * 0.16, 30, C.snowShade);
+    if (!launched) {
+      var landing = W * (0.14 + 0.72 * power);
+      var releaseReady = power >= MIN_POW && power <= MAX_POW;
+      var rim = releaseReady ? '#dcf6b5' : '#f1ac7c';
+      game.draw.line(landing, LAUNCH_Y + 49, landing, LAUNCH_Y + 123, rim, 8);
+      game.draw.line(landing - 16, LAUNCH_Y + 118, landing + 16, LAUNCH_Y + 118, rim, 8);
+      if (charging && releaseReady) txt('指をはなす', W / 2, LAUNCH_Y + 236, 48, rim);
+    }
   }
 
   var demo = { t: 0, gx: CX, gy: H * 0.86, press: false };
@@ -154,7 +170,7 @@
       stepDemo(dt);
       drawScene();
       game.draw.rect(W * 0.14, LAUNCH_Y - 46, 8 + power * 200, 16, C.gold);
-      game.draw.sprite(PENGUIN, { '#': C.gold }, sledX, sledY, 16, { anchor: 'center' });
+      game.draw.sprite(PENGUIN, penguinPalette(C.gold), sledX, sledY, 13, { anchor: 'center' });
       game.draw.hand(demo.gx, demo.gy, { press: demo.press, scale: 15 });
       txt(GAME_TITLE, W / 2, H * 0.08, 44, C.white);
       txt('BEST ' + (game.best > 0 ? Math.round(game.best) + '%' : '-'), W / 2, H * 0.12, 24, C.gold);
@@ -165,7 +181,7 @@
 
     if (state === S.RESULT) {
       drawScene();
-      game.draw.sprite(PENGUIN, { '#': ok ? C.gold : C.bad }, sledX, sledY, 16, { anchor: 'center' });
+      game.draw.sprite(PENGUIN, penguinPalette(ok ? C.gold : C.bad), sledX, sledY, 13, { anchor: 'center' });
       txt(ok ? 'CLEAR' : 'GAME OVER', W / 2, H * 0.08, 50, ok ? C.good : C.bad);
       txt(Math.round(accuracy) + '%', W / 2, H * 0.13, 30, C.gold);
       if (!ok) txt('あと少し!', W / 2, H * 0.18, 26, C.white);
@@ -199,7 +215,7 @@
 
     drawScene();
     game.draw.rect(W * 0.14, LAUNCH_Y - 46, 8 + power * 200, 16, C.gold);
-    game.draw.sprite(PENGUIN, { '#': finished && !ok ? C.bad : C.gold }, sledX, sledY, 16, { anchor: 'center' });
+    game.draw.sprite(PENGUIN, penguinPalette(finished && !ok ? C.bad : C.gold), sledX, sledY, 13, { anchor: 'center' });
 
     txt(Math.round(power * 100) + '%', W / 2, H * 0.06, 32, C.white);
     game.draw.rect(60, 150, W - 120, 16, C.ink, 0.5);
