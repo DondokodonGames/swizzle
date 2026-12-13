@@ -182,6 +182,12 @@
     game.draw.rect(RIVER_R, 0, W - RIVER_R, H, STYLE.bg[1]);
     game.draw.rect(RIVER_L - 14, 0, 14, H, '#c9b27a');
     game.draw.rect(RIVER_R, 0, 14, H, '#c9b27a');
+    for (var cliff = 0; cliff < 10; cliff++) {
+      var cy = (cliff * 221 + (g ? g.scroll : t * 400)) % (H + 90) - 45;
+      var cx = cliff % 2 ? RIVER_L - 22 : RIVER_R + 19;
+      game.draw.circle(cx, cy, 44 + cliff % 3 * 10, '#5f6054', 0.86);
+      game.draw.line(cx - 12, cy - 36, cx + 19, cy - 9, '#b39b71', 8, 0.62);
+    }
     var sc = g ? g.scroll : t * 400;
     for (var r = 0; r < 18; r++) {
       var ry = ((r * 137 + sc) % (H + 100)) - 50;
@@ -222,10 +228,14 @@
         var bob = Math.sin(t * 5 + i) * 6;
         game.draw.circle(W / 2, by + bob, 74, isAct ? '#ffffff' : '#c4c8d0', isAct ? 1 : 0.55);
         game.draw.circle(W / 2, by + bob, 64, isAct ? STYLE.accent[1] : '#8a8f99', isAct ? 1 : 0.55);
-        var a = isAct ? 1 : 0.45;
+        var a = isAct && gt.t >= 0.1 ? 1 : 0.45;
         if (gt.dir === 'up') game.draw.sprite(ARROW_U, { '#': '#ffffff' }, W / 2, by + bob, 13, { anchor: 'center', alpha: a });
         else game.draw.sprite(ARROW, { '#': '#ffffff' }, W / 2, by + bob, 13, { anchor: 'center', alpha: a, flipX: gt.dir === 'right' });
-        if (isAct && gt.t > gt.tt * 0.65 && Math.floor(t * 10) % 2 === 0) game.draw.circle(W / 2, by + bob, 86, STYLE.accent[0], 0.35);
+        if (isAct) {
+          var remaining = Math.max(0, 1 - gt.t / gt.tt);
+          game.draw.rect(W / 2 - 72, by + bob + 83, 144, 12, '#143a48', 0.82);
+          game.draw.rect(W / 2 - 72, by + bob + 83, 144 * remaining, 12, STYLE.accent[0]);
+        }
       }
     }
   }
@@ -235,6 +245,12 @@
     var x = g.boatX + (g.bump > 0 ? Math.sin(g.bump * 60) * 14 : 0);
     var y = BOAT_Y + Math.sin(t * 3.5) * 6;
     if (g.surge > 0) for (var w = 0; w < 4; w++) game.draw.rect(x - 60 + w * 34, y + 120 + w * 10, 20, 50, '#ffffff', 0.5);
+    for (var wake = 0; wake < 5; wake++) {
+      var wakeY = y + 125 + wake * 19 + (t * 36) % 19;
+      var spread = 20 + wake * 8;
+      game.draw.line(x - spread, wakeY, x - spread - 21, wakeY + 15, '#d3edd5', 4, 0.50 - wake * 0.07);
+      game.draw.line(x + spread, wakeY, x + spread + 21, wakeY + 15, '#d3edd5', 4, 0.50 - wake * 0.07);
+    }
     game.draw.sprite(CANOE, CANOE_PAL, x, y, 20, { anchor: 'center' });
     var lo = g.oarL > 0 ? -40 : 0, ro = g.oarR > 0 ? -40 : 0;
     game.draw.line(x - 30, y, x - 130, y + 30 + lo, '#6b3a1c', 10);

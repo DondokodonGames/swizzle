@@ -56,3 +56,6 @@ race/J-N6424-0009-neon-loop-dash.js,needs_review,ゲートと機体を描き直�
 race/J-N644-0028-mineline-handcart-push.js,needs_review,坑道とトロッコと木箱を描き直し・次に押す取っ手を矢印と左右の音で区別,Chromiumで手押しの実演を表示,30Hzブラウザで左右交互に押して完走・放置で失敗,unverified
 race/J-3DSDSDSTOP10-0011-festival-stilt-stride.js,needs_review,屋台を描き直し・次の足場の表示を常時点灯に変更・足音を調整,Chromiumで左右交互に足を出す実演を表示,30Hzブラウザで転ばず40歩・放置で失敗,unverified
 race/J-3DSDSDSTOP10-0016-paper-doll-screen-dash.js,needs_review,障子の穴が人形に合うと縁の色が変わるよう変更・短いドラッグとタップの重複判定を修正・通過音を追加,Chromiumで障子と形のゲージを表示,30Hzブラウザで障子12枚を無傷で通過・放置で失敗,unverified
+race/D-20172021-0051-relay-line-swerve.js,needs_review,車体と路肩を描き直し・カーブの方向を矢印で明示・左右の通過音を区別,Chromiumで矢印とブースト表示を確認,30Hzブラウザでカーブ3つとブースト1つでクリア・放置で失敗,unverified
+race/D-20172021-0001-tube-slide-sprint.js,needs_review,浮き輪に乗る人物と流れる水を描き直し・レーン境界を中央に合わせ・仕切りの模様と左右の移動音を追加,Chromiumで障害と3レーン表示を確認,30Hzブラウザで仕切り5枚を抜けてクリア・放置で失敗,unverified
+race/J-GC4-0027-gorge-mail-canoe.js,needs_review,岩壁と舟の航跡を描き足し・漕ぐ方向と受付の残り時間をブイに表示,Chromiumで矢印と急流の表示を確認,30Hzブラウザで全10関門をミスなしで通過・放置で失敗,unverified

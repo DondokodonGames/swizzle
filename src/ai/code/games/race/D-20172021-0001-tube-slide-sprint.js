@@ -35,16 +35,25 @@
     game.draw.text(str, x, y, { size: sz, color: color, bold: true, align: align || 'center' });
   }
 
-  var TUBER_SPRITE = ['.##.', '####', '.##.'];
-  var RIVAL_SPRITE = ['.##.', '####'];
+  var TUBER_SPRITE = ['...kkkk...','..khhhhk..','..kssssk..','.kkswskkk.','k##bbbb##k','k########k','.kk####kk.','...kkkk...'];
+  var RIVAL_SPRITE = TUBER_SPRITE;
+
+  function tubePalette(rim) {
+    return { '#': rim, k: '#284660', h: '#e4a860', s: '#e5b69b', w: '#fff3d3', b: '#6e9caf' };
+  }
 
   function bg() {
     var e = game.time.elapsed;
     game.draw.gradient(0, H, [[0, C.sky1], [1, C.sky2]]);
     game.draw.rect(0, 0, W, H, '#ffffff', 0.03 + 0.03 * Math.sin(e * 1.3));
     for (var i = 0; i < LANES.length + 1; i++) {
-      var lx = W * (0.14 + i * 0.36);
+      var lx = W * (0.17 + i * 0.22);
       game.draw.line(lx, H * 0.1, lx, H * 0.95, C.laneEdge, 5);
+    }
+    for (var flow = 0; flow < 18; flow++) {
+      var fx = 105 + (flow * 131) % 870;
+      var fy = (flow * 103 + e * 170) % H;
+      game.draw.line(fx, fy, fx + (flow % 2 ? 7 : -7), fy + 64, '#d4f2f1', 4, 0.32);
     }
     var scroll = (e * 260) % 120;
     for (var s = -1; s < 16; s++) {
@@ -71,7 +80,7 @@
     var nl = playerLane + dir;
     if (nl < 0 || nl > 2) { game.feedback.bad(laneX, PY, { text: 'MISS' }); game.audio.play('se_tap', 0.2); return; }
     playerLane = nl;
-    game.audio.play('se_tap', 0.25);
+    game.audio.tone(dir === 'left' ? 395 : 520, 0.12, { wave: 'sine', volume: 0.14, slide: -115 });
   }
 
   function resolveBar() {
@@ -124,6 +133,10 @@
     }
     game.draw.rect(LANES[b.lane] - 70, y - 20, 140, 40, C.bad);
     game.draw.rect(LANES[b.lane] - 70, y - 20, 140, 10, C.white, 0.6);
+    for (var slat = -2; slat <= 2; slat++) {
+      var x = LANES[b.lane] + slat * 25;
+      game.draw.line(x - 9, y + 13, x + 9, y - 10, '#512c46', 4);
+    }
   }
 
   var demo = { t: 0, gx: LANES[1], gy: H * 0.86, press: false, lastSwipe: 0 };
@@ -151,10 +164,10 @@
     if (state === S.ATTRACT) {
       bg();
       stepDemo(dt);
-      game.draw.sprite(RIVAL_SPRITE, { '#': C.rivalDark }, LANES[0], PY - 40, 16, { anchor: 'center' });
-      game.draw.sprite(RIVAL_SPRITE, { '#': C.rival }, LANES[2], PY - 60, 16, { anchor: 'center' });
+      game.draw.sprite(RIVAL_SPRITE, tubePalette(C.rivalDark), LANES[0], PY - 40, 10, { anchor: 'center' });
+      game.draw.sprite(RIVAL_SPRITE, tubePalette(C.rival), LANES[2], PY - 60, 10, { anchor: 'center' });
       drawBar(bar);
-      game.draw.sprite(TUBER_SPRITE, { '#': C.tube }, laneX, PY, 20, { anchor: 'center' });
+      game.draw.sprite(TUBER_SPRITE, tubePalette(C.tube), laneX, PY, 10, { anchor: 'center' });
       game.draw.hand(demo.gx, demo.gy, { press: demo.press, scale: 15 });
       txt(GAME_TITLE, W / 2, H * 0.08, 44, C.white);
       txt('BEST ' + (game.best > 0 ? game.best : '-'), W / 2, H * 0.12, 24, C.gold);
@@ -168,7 +181,7 @@
 
     if (state === S.RESULT) {
       bg();
-      game.draw.sprite(TUBER_SPRITE, { '#': ok ? C.good : C.bad }, laneX, PY, 20, { anchor: 'center' });
+      game.draw.sprite(TUBER_SPRITE, tubePalette(ok ? C.good : C.bad), laneX, PY, 10, { anchor: 'center' });
       txt(ok ? 'CLEAR' : 'GAME OVER', W / 2, H * 0.08, 50, ok ? C.good : C.bad);
       txt(passed + ' / ' + TOTAL, W / 2, H * 0.13, 32, C.gold);
       if (!ok) txt('あと' + (TOTAL - passed) + '枚!', W / 2, H * 0.18, 26, C.white);
@@ -196,10 +209,10 @@
     if (shake > 0) shake -= dt;
 
     bg();
-    game.draw.sprite(RIVAL_SPRITE, { '#': C.rivalDark }, LANES[0], PY - 40, 16, { anchor: 'center' });
-    game.draw.sprite(RIVAL_SPRITE, { '#': C.rival }, LANES[2], PY - 60, 16, { anchor: 'center' });
+    game.draw.sprite(RIVAL_SPRITE, tubePalette(C.rivalDark), LANES[0], PY - 40, 10, { anchor: 'center' });
+    game.draw.sprite(RIVAL_SPRITE, tubePalette(C.rival), LANES[2], PY - 60, 10, { anchor: 'center' });
     if (!finished) drawBar(bar);
-    game.draw.sprite(TUBER_SPRITE, { '#': C.tube }, laneX, PY, 20, { anchor: 'center' });
+    game.draw.sprite(TUBER_SPRITE, tubePalette(C.tube), laneX, PY, 10, { anchor: 'center' });
 
     txt(passed + ' / ' + TOTAL, W / 2, H * 0.06, 32, C.white);
     game.draw.rect(60, 150, W - 120, 16, C.ink, 0.5);
