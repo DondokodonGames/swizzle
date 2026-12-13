@@ -237,7 +237,7 @@ var STYLE = { bg: ['#0c0a26', '#24184a', '#4a1a26'], main: ['#c8463a', '#f4e4c0'
     else game.feedback.good(hp.x, hp.y - 70, { text: w, color: sideCol(k), size: w === 'PERFECT' ? 58 : 48, count: 12, volume: 0.12 });
     game.fx.burst(hp.x, hp.y, { color: '#ffffff', count: 8, speed: 260 });
     game.fx.burst(PAD[k].x, PAD[k].y, { color: sideCol(k), count: 10, speed: 320 });
-    sfx(2600, 0.04, { wave: 'square', volume: 0.06, slide: -1800 });
+    sfx(1800, 0.045, { wave: 'triangle', volume: 0.14, slide: -1200 });
     sfx(k === 'L' ? 'F5' : 'A5', 0.1, { wave: 'triangle', volume: 0.07 });
     if (!demoMode && combo === 8 && !ms8) {
       ms8 = true;
@@ -511,6 +511,8 @@ var STYLE = { bg: ['#0c0a26', '#24184a', '#4a1a26'], main: ['#c8463a', '#f4e4c0'
       game.draw.sprite(ARROW, { '#': C.ink }, x, 1364, 6, { anchor: 'center', flipX: k === 'R' });
     }
     // 判定の位置
+    var width = GOOD_W * PXS;
+    game.draw.rect(JX - width, 1318, 2 * width, 104, C.amber, 0.16);
     game.draw.rect(JX - 4, 1318, 8, 104, '#ffffff', 0.8);
     game.draw.rect(JX - 34, 1318, 68, 6, '#ffffff', 0.8);
     game.draw.rect(JX - 34, 1416, 68, 6, '#ffffff', 0.8);
@@ -523,13 +525,19 @@ var STYLE = { bg: ['#0c0a26', '#24184a', '#4a1a26'], main: ['#c8463a', '#f4e4c0'
     var nb = nextCue();
     game.draw.gradient(1440, H, [[0, '#0e0812'], [1, '#04020a']]);
     game.draw.rect(0, 1440, W, 6, '#3a0e1a');
+    var onBeat = running && !dark && hitStop <= 0 && nb >= 0 && Math.abs(songT - snapAt(nb)) <= GOOD_W;
     for (var s = 0; s < 2; s++) {
       var k = s ? 'R' : 'L', p = PAD[k];
       var active = running && !dark && face === k;
       game.draw.rect(p.x - 244, 1460, 488, 420, active ? '#2a1a30' : '#140c18');
       game.draw.rect(p.x - 244, 1460, 488, 8, active ? sideCol(k) : '#3a2a40');
       game.draw.rect(p.x - 244, 1872, 488, 8, '#000000', 0.6);
-      var pulse = active ? 1 + beatPulse * 0.12 : 1;
+      var flash = active && onBeat;
+      var pulse = flash ? 1.18 : 1;
+      if (running) {
+        var instruction = dark ? 'トンネル · 待つ' : flash ? 'いま二本指' : k === 'L' ? '左席' : '右席';
+        label(instruction, p.x, 1534, 40, flash ? '#ffffff' : active ? sideCol(k) : '#bcaec0');
+      }
       game.draw.circle(p.x - 80, p.y, 54 * pulse, active ? sideCol(k) : '#3a2a40', active ? 0.9 : 0.6);
       game.draw.circle(p.x + 80, p.y, 54 * pulse, active ? sideCol(k) : '#3a2a40', active ? 0.9 : 0.6);
       game.draw.circle(p.x - 80, p.y, 26, '#ffffff', active ? 0.6 : 0.15);
