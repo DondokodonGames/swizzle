@@ -86,3 +86,5 @@ race/I-Switch-0006v3-ski-jump-arc-read.js,needs_review,選手を描き直し・�
 race/J-N644-0024-throttle-switchback.js,needs_review,車体と速度計を描き直し・減速に必要な距離に応じた離す合図と警告音・通知後にカーブの速度判定が飛んでいた不具合を修正,Chromiumで速度とブレーキ合図を確認,30Hzブラウザで全カーブを抜け完走・押したままだと最初のカーブで失敗,unverified
 race/J-N644-0025-frost-courier-run.js,needs_review,橇と岩と氷柱を異なる形で描き直し・危険レーンと移動音を追加・無操作で突破できないよう障害物の出現時刻を修正,Chromiumで左右移動と障害物を確認,30Hzブラウザで回避しながら完走・放置で失敗,unverified
 race/J-Switch-0064-lavender-tightrope-gust.js,needs_review,綱渡りの棒に握りを描き足し・横風では指を離し平常時と追い風では長押しする指示を表示,Chromiumで突風の表示としゃがむ操作を確認,30Hzブラウザで横風4回を避け完走・放置で失敗,unverified
+race/J-Switch-0035-turf-sled-shoulder.js,needs_review,川岸に草を追加・相手が突進する瞬間を車体のそばに矢印で表示・本合図の音を調整,Chromiumでフェイントと突進を区別して表示,30Hzブラウザで7回すべて最適な時間に押し返す・放置で失敗,unverified
+race/K-DS-0028v3-dragon-boat-drum-sprint.js,needs_review,漕ぎ印を櫂の形で表示し表拍と裏拍を区別・最適な押下時間の矢印・拍や精度に応じた入水音を追加,Chromiumで拍の切り替えと入水線を確認,30Hzブラウザで全36打を最適なタイミングで漕いでクリア・放置で失敗,unverified
