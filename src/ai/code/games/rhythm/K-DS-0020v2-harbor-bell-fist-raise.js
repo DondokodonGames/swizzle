@@ -513,6 +513,12 @@ var STYLE = { bg: ['#0b1030', '#2a1d5c', '#6b3f7f'], main: ['#2e3a5c', '#4a5a85'
     drawHero();
     drawChargeColumn();
     drawBeatStrip();
+    if (state === S.PLAYING && running && cur < TGT.length) {
+      var tg = TGT[cur];
+      var open = holding && Math.abs(songT - tg.beat * SPB) <= GOOD_W;
+      var text = open ? '今、離して拳を上げる' : holding ? '次の拍子の頭まで押し続ける' : '押して拳を溜める';
+      label(text, W / 2, H - 56, 47, C.white);
+    }
   }
 
   // ---- ATTRACT: 実ロジックで1曲目はぴったり、3拍子の曲で4拍数えてしまいMISS、2拍子の曲で決める ----

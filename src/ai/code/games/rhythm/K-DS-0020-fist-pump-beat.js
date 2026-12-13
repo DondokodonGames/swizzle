@@ -37,8 +37,8 @@
     game.draw.text(str, x, y, { size: sz, color: color, bold: true, align: align || 'center' });
   }
 
-  var DANCER_DOWN = ['.##.', '####', '.##.', '.##.', '#.##'];
-  var DANCER_UP =   ['.#..', '.##.', '####', '.##.', '#.##'];
+  var DANCER = ['...hhhhh...', '..hhhhhhh..', '...fefef...', '....fff....', '..jjjjjjj..', '..jjwjjjj..', '...jjjjj...', '...ppppp...', '...p...p...', '..kk...kk..'];
+  var DANCER_PAL = {h:'#493251',f:'#dba27f',e:'#543444',j:'#5997a5',w:'#e8c081',p:'#534066',k:'#2e2442'};
 
   function bg() {
     game.draw.gradient(0, H, [[0, C.bg2], [1, C.bg]]);
@@ -50,7 +50,10 @@
   }
 
   function drawDancer(pumped) {
-    game.draw.sprite(pumped ? DANCER_UP : DANCER_DOWN, { '#': C.gold }, CX, CY, 30, { anchor: 'center' });
+    game.draw.sprite(DANCER, DANCER_PAL, CX, CY, 26, { anchor: 'center' });
+    var handY = CY - (pumped ? 207 : 44);
+    game.draw.line(CX + 74, CY - 17, CX + 136, handY, '#dba27f', 23);
+    game.draw.circle(CX + 136, handY, 21, '#e7b298');
   }
 
   function newBeatDur() {
@@ -65,7 +68,7 @@
   }
 
   function resolveBeat(x, y) {
-    if (finished || ready > 0 || done) return;
+    if (finished || ready > 0 || done || hitStop > 0) return;
     var approachR = Math.max(0, R_START() - (beatT / beatDur) * (R_START() - TARGET_R));
     var diff = Math.abs(approachR - TARGET_R);
     game.audio.play('se_tap', 0.05);
@@ -73,7 +76,8 @@
       hits++; combo++; pumpFlash = 0.15; hitStop = 0.08;
       game.feedback.good(CX, CY - 220, { text: combo >= 3 ? 'PERFECT' : 'GOOD', color: C.good });
       game.fx.burst(CX, CY, { color: C.gold, count: 14, speed: 300 });
-      game.audio.play('se_good', 0.35);
+      game.audio.tone('G4', 0.13, {wave:'triangle',volume:0.16});
+      game.audio.tone('D5', 0.09, {wave:'sine',volume:0.11,slide:145});
       if (hits === Math.ceil(TOTAL / 2)) game.fx.popup('HALFWAY!', CX, CY - 260, { color: C.gold, size: 40 });
       nextBeat(true);
     } else {
@@ -118,14 +122,21 @@
     endWait = 1.3;
   }
 
-  function drawApproach(r, tel) {
-    if (tel) {
-      var blink = Math.floor(game.time.elapsed * 10) % 2 === 0;
-      if (blink && Math.abs(r - TARGET_R) < TOL * 2.2) game.draw.circle(CX, CY, TARGET_R + 6, C.target, 0.3);
+  function drawRing(radius, color, width) {
+    for (var i = 0; i < 38; i++) {
+      var a = i * Math.PI / 19, b = (i + 1) * Math.PI / 19;
+      game.draw.line(CX + Math.cos(a) * radius, CY + Math.sin(a) * radius,
+        CX + Math.cos(b) * radius, CY + Math.sin(b) * radius, color, width);
     }
-    game.draw.circle(CX, CY, TARGET_R, C.targetGlow);
-    game.draw.circle(CX, CY, TARGET_R - 8, C.target, 0.25);
-    game.draw.circle(CX, CY, r, C.ring, 0.9);
+  }
+
+  function drawApproach(r, tel) {
+    var open = Math.abs(r - TARGET_R) <= TOL;
+    drawRing(TARGET_R, '#9e75b0', 10);
+    drawRing(Math.max(12, r), open ? '#fff3ab' : '#e68ab4', open ? 15 : 9);
+    if (tel && state === S.PLAYING && !finished) {
+      txt(open ? '今、拳を上げる！' : '輪が重なったらタップ', CX, H * 0.90, 51, C.white);
+    }
   }
 
   var demo = { t: 0, gx: CX, gy: H * 0.86, press: false, b: 0, bt: 0, bd: 1.4 };
