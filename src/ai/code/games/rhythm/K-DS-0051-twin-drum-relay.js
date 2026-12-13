@@ -34,17 +34,40 @@
     game.draw.text(str, x, y, { size: sz, color: color, bold: true, align: align || 'center' });
   }
 
-  var DRUM_SPRITE = ['.####.', '######', '######', '.####.'];
+  var OPEN = 0.25, CLOSE = 0.85;
+  var DRUMMER = [
+    '...hhhhhh...', '..hhhhhhhh..', '...wwwwww...', '...sissis...',
+    '...ssssss...', '....ssss....', '..jjjjjjjj..', '.jjjwwjjjjj.',
+    'ssjjwwjjjjss', '..jjjjjjjj..', '...nnnnnn...', '...nn..nn...'
+  ];
+  var PAL = { h: '#342237', w: '#ffe4ab', s: '#f2ad80', i: '#492b41', j: '#a13950', n: '#3e3458' };
 
   function bg() {
-    game.draw.gradient(0, H, [[0, C.bg], [1, C.bg2]]);
-    game.draw.rect(W * 0.1, H * 0.1, W * 0.8, H * 0.06, C.yaguraDark, 0.6);
-    game.draw.line(W * 0.1, H * 0.16, W * 0.1, H * 0.85, C.yagura, 14);
-    game.draw.line(W * 0.9, H * 0.16, W * 0.9, H * 0.85, C.yagura, 14);
+    game.draw.gradient(0, H, [[0, '#241938'], [0.62, '#64415a'], [1, '#28243d']]);
+    for (var roof = 0; roof < 9; roof++) {
+      game.draw.rect(55 + roof * 28, 300 - roof * 12, W - 110 - roof * 56, 22, roof % 2 ? '#33283f' : '#514056');
+    }
+    game.draw.rect(82, 322, W - 164, 35, '#8c5749');
+    for (var lamp = 0; lamp < 7; lamp++) {
+      var x = 128 + lamp * 137;
+      game.draw.line(x, 357, x, 420, '#e1aa74', 5);
+      game.draw.circle(x, 448, 63, '#c35d4d', 0.3);
+      game.draw.rect(x - 31, 419, 62, 58, lamp % 2 ? '#f2a65f' : '#df7555');
+      game.draw.line(x - 30, 447, x + 30, 447, '#ffcc9b', 5);
+    }
+    for (var col of [122, W - 122]) {
+      game.draw.rect(col - 19, 354, 38, 1040, '#5b3e49');
+      game.draw.rect(col - 11, 354, 9, 1040, '#a36b56');
+    }
+    game.draw.rect(0, 1280, W, H - 1280, '#422d43');
+    for (var slat = 0; slat < 9; slat++) {
+      game.draw.line(0, 1306 + slat * 67, W, 1306 + slat * 67, '#72504f', 4);
+    }
+    game.draw.sprite(DRUMMER, PAL, W / 2, DY + 120, 23, { anchor: 'center' });
   }
 
   var hits, missCount, done, endWait, finished;
-  var ready, hitStop, shake;
+  var ready, hitStop;
   var side, beatT, beatDur, resolved, hitFlashL, hitFlashR;
 
   function newBeat(idx) {
@@ -54,17 +77,17 @@
 
   function initGame() {
     hits = 0; missCount = 0; done = false; endWait = 0; finished = false;
-    ready = 0.8; hitStop = 0; shake = 0;
+    ready = 0.8; hitStop = 0;
     side = 'L'; hitFlashL = 0; hitFlashR = 0;
     newBeat(0);
   }
 
   function resolveHit(tapSide) {
-    if (resolved || ready > 0 || done || finished) return;
+    if (resolved || ready > 0 || hitStop > 0 || done || finished) return;
     resolved = true;
     var p = beatT / beatDur;
     var correctSide = (tapSide === side);
-    var inWindow = p > 0.25 && p < 0.85;
+    var inWindow = p > OPEN && p < CLOSE;
     var good = correctSide && inWindow;
     hitStop = good ? 0.06 : 0.26;
     if (tapSide === 'L') hitFlashL = 0.15; else hitFlashR = 0.15;
@@ -72,12 +95,11 @@
       hits++;
       game.feedback.good(tapSide === 'L' ? LX : RX, DY, { text: 'HIT', color: C.good });
       game.fx.burst(tapSide === 'L' ? LX : RX, DY, { color: C.gold, count: 10, speed: 260 });
-      game.audio.play('se_good', 0.35);
+      drumSound(tapSide, 1);
       if (hits === Math.ceil(TOTAL / 2)) game.fx.popup('HALFWAY!', W * 0.5, H * 0.3, { color: C.gold, size: 40 });
     } else {
       missCount++;
       game.feedback.bad(tapSide === 'L' ? LX : RX, DY, { text: 'MISS' });
-      shake = 0.2;
       game.audio.play('se_bad', 0.35);
     }
     if (missCount >= MAX_MISS) { ok = false; finished = true; finish(); return; }
@@ -106,10 +128,29 @@
     endWait = 1.3;
   }
 
-  function drawDrum(x, isLit, flash, color) {
-    var scale = isLit ? 1.1 : 1.0;
-    game.draw.circle(x, DY + 46, 60 * scale, C.drumDark, 0.5);
-    game.draw.sprite(DRUM_SPRITE, { '#': flash > 0 ? C.white : (isLit ? C.lit : color) }, x, DY, 20 * scale, { anchor: 'center' });
+  function drumSound(lane, volume) {
+    var pitch = lane === 'L' ? 126 : 191;
+    game.audio.tone(pitch, 0.22, { wave: 'triangle', slide: -68, volume: 0.22 * volume });
+    game.audio.tone(pitch * 4, 0.06, { wave: 'sine', slide: -120, volume: 0.14 * volume });
+  }
+
+  function drawDrum(x, isNext, flash, color) {
+    var phase = beatT / beatDur;
+    var lit = isNext && hitStop <= 0 && phase > OPEN && phase < CLOSE;
+    var y = DY + (flash > 0 ? 13 : 0);
+    game.draw.line(x - 122, y + 100, x - 171, y + 265, '#593b43', 23);
+    game.draw.line(x + 122, y + 100, x + 171, y + 265, '#593b43', 23);
+    game.draw.rect(x - 145, y - 54, 290, 205, '#703b43');
+    for (var i = -4; i <= 4; i++) {
+      var px = x + i * 31;
+      game.draw.line(px, y - 40, x + i * 23, y + 141, '#d09165', 5);
+    }
+    if (lit) game.draw.circle(x, y - 62, 174, C.lit, 0.22);
+    game.draw.circle(x, y - 62, 149, color);
+    game.draw.circle(x, y - 62, 128, flash > 0 || lit ? '#fff0b9' : '#d9ae83');
+    game.draw.circle(x, y - 62, 86, lit ? C.lit : '#a77466', 0.38);
+    txt(x === LX ? '左' : '右', x, y - 48, 63, '#40253d');
+    if (isNext) txt(lit ? 'いま叩く' : '次', x, y + 335, 45, lit ? C.lit : C.white);
   }
 
   var demo = { t: 0, gx: LX, gy: DY - 80, press: false };
@@ -122,12 +163,12 @@
     var tx = side === 'L' ? LX : RX;
     demo.gx += (tx - demo.gx) * Math.min(1, dt * 7);
     demo.gy = DY - 80;
-    if (p > 0.25 && p < 0.5 && !demo.hit) {
+    if (p > OPEN && p < 0.5 && !demo.hit) {
       demo.hit = true;
       demo.press = true;
       if (side === 'L') hitFlashL = 0.15; else hitFlashR = 0.15;
       game.feedback.good(tx, DY, { text: 'HIT', color: C.good, sound: false });
-      game.audio.play('se_good', 0.2);
+      drumSound(side, 0.5);
     }
     if (p >= 1) { side = side === 'L' ? 'R' : 'L'; newBeat(1); demo.hit = false; demo.press = false; }
   }
@@ -182,17 +223,15 @@
         missCount++;
         hitStop = 0.26;
         game.feedback.bad(side === 'L' ? LX : RX, DY, { text: 'MISS' });
-        shake = 0.2;
         game.audio.play('se_bad', 0.35);
         if (missCount >= MAX_MISS) { ok = false; finished = true; finish(); }
         else { side = side === 'L' ? 'R' : 'L'; newBeat(hits); }
       }
     }
-    if (shake > 0) shake -= dt;
 
     bg();
-    drawDrum(LX, !finished && side === 'L', hitFlashL, C.drumL);
-    drawDrum(RX, !finished && side === 'R', hitFlashR, C.drumR);
+    drawDrum(LX, !finished && ready <= 0 && side === 'L', hitFlashL, C.drumL);
+    drawDrum(RX, !finished && ready <= 0 && side === 'R', hitFlashR, C.drumR);
 
     txt(hits + ' / ' + TOTAL, W / 2, H * 0.06, 32, C.white);
     game.draw.rect(60, 150, W - 120, 16, C.ink, 0.5);
@@ -204,7 +243,6 @@
   });
 
   game.onStart(function() {
-    game.audio.melody([['C4', 0.2], ['C4', 0.2], ['G4', 0.2], ['G4', 0.2]], { tempo: 160, wave: 'square', volume: 0.06, loop: true });
     state = S.ATTRACT;
     initGame();
   });
