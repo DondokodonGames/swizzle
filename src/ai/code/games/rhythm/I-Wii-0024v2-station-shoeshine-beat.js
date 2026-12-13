@@ -69,6 +69,10 @@
       game.draw.line(0, y, W, y, '#3a2418', 3);
       for (var x = ((y / 48) % 2) * 60; x < W; x += 120) game.draw.line(x, y, x, y + 48, '#3a2418', 3);
     }
+    game.draw.rect(100, 281, 245, 151, '#302a34');
+    game.draw.rect(113, 294, 219, 125, '#c4a78a');
+    game.draw.line(222, 301, 222, 417, '#69543f', 9);
+    game.draw.line(115, 357, 329, 357, '#69543f', 7);
     // 駅の時計(拍で針が刻む)
     game.draw.circle(W * 0.82, 330, 74, BRASS);
     game.draw.circle(W * 0.82, 330, 62, CLOTH);
@@ -92,7 +96,9 @@
     game.draw.rect(sx - 120, sy - 110, 420, 260, '#3a1e10');
     game.draw.circle(sx - 120, sy + 30, 140, LEATHER);
     game.draw.rect(sx - 120, sy - 100, 410, 240, LEATHER);
-    game.draw.rect(sx - 260, sy + 120, 560, 34, '#24120a');
+    game.draw.rect(sx - 258, sy + 116, 544, 29, '#24120a');
+    game.draw.rect(sx + 107, sy + 140, 179, 30, '#24120a');
+    game.draw.line(sx - 250, sy + 124, sx + 279, sy + 124, '#ba8b63', 6);
     game.draw.circle(sx - 140, sy - 20, 70, '#9a5a30');
     // 艶: 白いハイライトが大きく・はっきりになる
     var k = dull ? 0.05 : shine;
@@ -101,8 +107,17 @@
     if (k > 0.75) for (var s = 0; s < 3; s++) {
       if (Math.floor(t * 4 + s) % 3 === 0) game.draw.sprite(SPARK, { w: WHITE, y: '#fff6c0' }, sx - 220 + s * 160, sy - 90 + (s % 2) * 60, 10, { anchor: 'center' });
     }
-    // 靴ひも
-    for (var h = 0; h < 4; h++) game.draw.line(sx + 70 + h * 40, sy - 90, sx + 90 + h * 40, sy - 60, CLOTH, 4);
+    for (var stitch = 0; stitch < 17; stitch++) {
+      var tx = sx - 217 + stitch * 29;
+      game.draw.line(tx, sy + 103, tx + 11, sy + 106, '#d29b68', 4);
+    }
+    game.draw.line(sx + 152, sy - 80, sx + 152, sy + 70, '#6b3d2a', 7);
+    for (var h = 0; h < 4; h++) {
+      var lx = sx + 55 + h * 41;
+      game.draw.circle(lx, sy - 82, 8, DARK);
+      game.draw.circle(lx + 28, sy - 48, 8, DARK);
+      game.draw.line(lx, sy - 82, lx + 28, sy - 48, CLOTH, 5);
+    }
   }
 
   // ── 布と手(左右の取っ手) ──
@@ -127,6 +142,7 @@
       game.draw.circle(x, y - 10, r * 0.86, BRASS);
       game.draw.circle(x, y - 22, r * 0.6, '#ecc870');
       game.draw.circle(x - r * 0.3, y - r * 0.4, r * 0.18, '#fff4cc');
+      if (lit[s]) game.draw.line(x - 41, y + 142, x + 41, y + 142, WHITE, 11);
     }
   }
 
@@ -237,7 +253,8 @@
     if (state === S.ATTRACT) { game.audio.play('se_coin', 0.45); game.audio.stopBgm(); state = S.PLAYING; initGame(); return; }
     if (state === S.RESULT) { game.audio.play('se_tap', 0.2); state = S.ATTRACT; initGame(); demo.t = 0; return; }
     if (over || ready > 0 || halt) return;
-    tapSide(x < W / 2 ? 0 : 1);
+    var side = x < CX ? 0 : 1;
+    if (Math.hypot(x - PAD_X[side], y - PAD_Y) <= 162) tapSide(side);
   });
 
   // ── ATTRACT ゴースト実演: 拍どおりに左右交互 → 最後の1つを遅れて叩いてMISS ──
