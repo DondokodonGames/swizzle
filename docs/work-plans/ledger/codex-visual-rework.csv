@@ -131,3 +131,6 @@ rhythm/I-3DS-0011v2-ballpark-337-drum-board.js,needs_review,球場に照明と�
 rhythm/I-GBA-0005v2-harbor-rope-chant.js,needs_review,港の水面と歌う子の合図を追加・縄の受付を足元と入力域に表示・拍外の連打でクリアできる判定を修正,Chromiumで縄と拍の手掛かりを確認,30Hzブラウザで18拍すべてPERFECT・連打と放置は3ミスで失敗,unverified
 rhythm/I-GBA-0048v2-paddy-flute-streak.js,needs_review,田植え祭りの旗と苗の受付の目印を追加・倍率と連打の影響を確認,Chromiumで苗と畦の印を確認,30Hzブラウザで26拍PERFECTかつ9400点・連打と放置は未達,unverified
 rhythm/I-Switch2-0007v2-clocktower-rope-pull-beat.js,needs_review,鐘に鋳肌の明暗を追加・受付中の輪を点灯・綱を引く操作を輪の付近で判定,Chromiumで綱と結び目と下向きの指示を確認,30Hzブラウザで17回のドラッグをすべてPERFECT・放置で失敗,unverified
+rhythm/I-Switch2-0007v3-harvest-drum-call-return.js,needs_review,長老と自分の番を切り替えて表示・太鼓の面と縁だけを受け付け・休符が多すぎる譜面を防止,Chromiumで長老と手元の太鼓を確認,30Hzブラウザで16打全PERFECTと休符を確認・放置と連打で失敗,unverified
+rhythm/I-Switch2-0009v2-campfire-echo-dance.js,needs_review,たいまつに連動する手番の指示と足元のジェスチャー図を追加,Chromiumでリーダーと参加者と火のそばのマットを確認,30Hzブラウザでスワイプと手拍子を16動作行い全10往復をクリア・放置で失敗,unverified
+rhythm/I-Wii-0005-umbrella-juggle-wait.js,needs_review,街角と傘と曲芸師を描き直し・弾く音と跳ね返るデモを追加・落ちる間隔と短い受付で早押しと見送りを区別,Chromiumで街角と傘と玉を確認,30Hzブラウザで光る合図に合わせ6回成功・早押しと放置で失敗,unverified

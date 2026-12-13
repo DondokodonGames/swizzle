@@ -23,7 +23,8 @@
   var GAME_TITLE = 'BRELLA WAIT';
   var TOTAL = 6;
   var CX = W * 0.5, CY = H * 0.46;
-  var COOLDOWN = 1.05, WARN = 0.6;
+  var DROP_TIMES = [1.25, 0.98, 1.42, 0.87, 1.34, 1.08];
+  var CATCH_WINDOW = 0.30;
 
   var S = { ATTRACT: 0, PLAYING: 1, RESULT: 2 };
   var state = S.ATTRACT;
@@ -38,11 +39,58 @@
     game.draw.text(str, x, y, { size: sz, color: color, bold: true, align: align || 'center' });
   }
 
-  var PERFORMER_SPRITE = ['.##.', '####', '.##.', '####'];
+  var PERFORMER_SPRITE = [
+    '....iiii....', '...iwwwwi...', '...issssi...', '....sees....',
+    '.....ss.....', '..ttttttt..s', '.ttwttttt.ss', '...tttttts..',
+    '...tttttt...', '...pppppp...', '...pp..pp...', '..iii..iii..'
+  ];
+  var COAT_COLORS = { i: '#1d2236', w: '#ffdf85', s: '#eaaa83', e: '#352b40', t: '#314969', p: '#412e4f' };
+  var BALL_Y = CY - 269;
+
+  function shadow(x, y, rx, ry, color, alpha) {
+    for (var offset = -ry + 2; offset < ry; offset += 4) {
+      var span = rx * Math.sqrt(1 - Math.pow(offset / ry, 2));
+      game.draw.rect(x - span, y + offset, span * 2, 4, color, alpha);
+    }
+  }
+
+  function paintPerformer(open) {
+    shadow(CX, CY + 185, 204, 30, '#30253a', 0.26);
+    game.draw.rect(CX - 174, CY + 133, 348, 44, '#713e57');
+    shadow(CX, CY + 132, 174, 26, '#c48d83', 1);
+    game.draw.line(CX - 147, CY + 158, CX + 146, CY + 158, '#e8b287', 6);
+    game.draw.sprite(PERFORMER_SPRITE, COAT_COLORS, CX, CY, 23, { anchor: 'center' });
+    game.draw.line(CX + 101, CY + 10, CX + 101, CY - 191, '#394357', 14);
+    for (var y = 0; y < 72; y += 4) {
+      var w = 169 * Math.sqrt(Math.max(0, 1 - Math.pow(1 - y / 72, 2)));
+      game.draw.rect(CX + 101 - w, BALL_Y + 28 + y, w * 2, 4, y < 23 ? '#f3ad81' : open ? '#f1b94e' : '#cc5565');
+    }
+    game.draw.line(CX - 68, BALL_Y + 99, CX + 270, BALL_Y + 99, '#65394d', 10);
+  }
+
+  function paintBall(progress) {
+    var y = BALL_Y - (1 - progress * progress) * 406;
+    game.draw.circle(CX + 101, y, 28, '#754842');
+    game.draw.circle(CX + 101, y - 4, 23, '#efba65');
+    game.draw.circle(CX + 93, y - 13, 7, '#fff4cb');
+  }
 
   function bg() {
     game.draw.gradient(0, H, [[0, C.bg], [1, C.bg2]]);
-    game.draw.rect(0, H * 0.68, W, H * 0.14, C.umbrellaDark, 0.3);
+    game.draw.rect(0, H * 0.60, W, H * 0.40, '#967b79');
+    for (var row = 0; row < 8; row++) {
+      var y = H * 0.60 + row * row * 15;
+      game.draw.line(0, y, W, y, '#5d5665', 5);
+    }
+    for (var side = 0; side < 3; side++) {
+      var x = [25, 285, 780][side];
+      game.draw.rect(x, 470, 208, 687, ['#b67970', '#e0a27b', '#9a7886'][side]);
+      for (var j = 0; j < 3; j++) {
+        game.draw.rect(x + 32, 530 + 171 * j, 144, 105, '#625676');
+        game.draw.line(x + 30, 635 + 171 * j, x + 180, 635 + 171 * j, '#eddabc', 9);
+      }
+    }
+    shadow(CX, CY + 160, 278, 55, '#385870', 0.38);
   }
 
   var ROUND_DEADLINE = 26;
@@ -69,7 +117,7 @@
     cdReady = false; cdT = 0; ballDrop = 0;
     game.feedback.good(CX, CY - 150, { text: 'NICE', color: C.good });
     game.fx.burst(CX, CY - 150, { color: C.gold, count: 12, speed: 280 });
-    game.audio.play('se_powerup', 0.4);
+    game.audio.tone('E5', 0.14, { wave: 'sine', volume: 0.20, slide: 160 });
     if (!milestoneShown && caught >= Math.ceil(TOTAL / 2)) {
       milestoneShown = true;
       game.fx.popup('HALFWAY!', CX, CY - 260, { color: C.gold, size: 38 });
@@ -98,10 +146,16 @@
 
   function updateCooldown(dt) {
     cdT += dt;
-    ballDrop = Math.min(1, cdT / COOLDOWN);
-    if (cdT >= COOLDOWN && !cdReady) {
+    var drop = DROP_TIMES[caught];
+    ballDrop = Math.min(1, cdT / drop);
+    if (cdT >= drop && !cdReady) {
       cdReady = true;
-      game.audio.play('se_tap', 0.12);
+      game.audio.tone('C6', 0.08, { wave: 'triangle', volume: 0.13 });
+    }
+    if (cdT > drop + CATCH_WINDOW) {
+      finished = true; ok = false;
+      game.feedback.bad(CX + 101, BALL_Y, { text: 'LATE!' });
+      finish();
     }
   }
 
@@ -111,14 +165,15 @@
     var cyc = demo.t % 3.0;
     if (cyc < dt || demo.t <= dt) { cdT = 0; cdReady = false; ballDrop = 0; demo.tapped = false; }
     cdT += dt;
-    ballDrop = Math.min(1, cdT / COOLDOWN);
-    if (cdT >= COOLDOWN && !demo.tapped) {
+    var drop = DROP_TIMES[0];
+    cdReady = cdT >= drop && cdT <= drop + CATCH_WINDOW;
+    var rebound = Math.max(0, Math.min(1, (cdT - drop) / 0.8));
+    ballDrop = cdT < drop ? cdT / drop : 1 - Math.sin(rebound * Math.PI) * 0.78;
+    demo.press = cdReady;
+    if (cdReady && !demo.tapped) {
       demo.tapped = true;
-      demo.press = true;
-      game.fx.burst(CX, CY - 150, { color: C.gold, count: 10, speed: 260 });
-      game.audio.play('se_powerup', 0.25);
-    } else if (cdT < COOLDOWN) {
-      demo.press = false;
+      game.fx.burst(CX + 101, BALL_Y, { color: C.gold, count: 10, speed: 260 });
+      game.audio.tone('E5', 0.14, { wave: 'sine', volume: 0.13, slide: 160 });
     }
   }
 
@@ -127,10 +182,8 @@
       if (cdT === undefined) initGame();
       bg();
       stepDemo(dt);
-      var by = CY - 150 - (1 - ballDrop) * 380;
-      game.draw.circle(CX, by, 26, C.ball);
-      game.draw.line(CX - 90, CY - 190, CX + 90, CY - 190, C.umbrella, 24);
-      game.draw.sprite(PERFORMER_SPRITE, { '#': C.performer }, CX, CY, 22, { anchor: 'center' });
+      paintPerformer(cdReady);
+      paintBall(ballDrop);
       game.draw.hand(demo.gx, demo.gy, { press: demo.press, scale: 15 });
       txt(GAME_TITLE, W / 2, H * 0.08, 42, C.white);
       txt('BEST ' + (game.best > 0 ? game.best : '-'), W / 2, H * 0.12, 24, C.ink);
@@ -144,8 +197,7 @@
 
     if (state === S.RESULT) {
       bg();
-      game.draw.line(CX - 90, CY - 190, CX + 90, CY - 190, C.umbrella, 24);
-      game.draw.sprite(PERFORMER_SPRITE, { '#': C.performer }, CX, CY, 22, { anchor: 'center' });
+      paintPerformer(false);
       txt(ok ? 'CLEAR' : 'GAME OVER', W / 2, H * 0.08, 48, ok ? C.good : C.bad);
       txt(caught + ' / ' + TOTAL, W / 2, H * 0.13, 30, C.ink);
       if (!ok) txt('あと' + (TOTAL - caught) + '回!', W / 2, H * 0.18, 26, C.white);
@@ -175,17 +227,14 @@
     if (shake > 0) shake -= dt;
 
     bg();
-    var by2 = CY - 150 - (1 - ballDrop) * 380;
-    if (!finished) game.draw.circle(CX, by2, 26, cdReady ? C.gold : C.ball);
-    var glow = cdT / COOLDOWN;
-    if (glow > (COOLDOWN - WARN) / COOLDOWN && !cdReady) {
-      var blink = Math.floor(game.time.elapsed * 9) % 2 === 0;
-      if (blink) game.draw.circle(CX, CY - 190, 110, C.gold, 0.3);
+    paintPerformer(cdReady && !finished);
+    if (!finished) paintBall(ballDrop);
+    if (!finished && ready <= 0) {
+      txt(cdReady ? '今！' : '玉が傘に届くまで待つ', CX, H * 0.82, cdReady ? 91 : 53, cdReady ? '#fff2a1' : C.white);
+      if (cdReady) game.draw.line(CX - 66, H * 0.85, CX + 66, H * 0.85, '#fff2a1', 13);
     }
-    game.draw.line(CX - 90, CY - 190, CX + 90, CY - 190, cdReady ? C.gold : C.umbrella, 24);
-    game.draw.sprite(PERFORMER_SPRITE, { '#': C.performer }, CX, CY, 22, { anchor: 'center' });
 
-    txt(caught + ' / ' + TOTAL, W / 2, H * 0.06, 32, C.white);
+    txt(caught + ' / ' + TOTAL, W / 2, H * 0.06, 48, C.white);
     game.draw.rect(60, 150, W - 120, 16, C.ink, 0.5);
     game.draw.rect(60, 150, (W - 120) * (caught / TOTAL), 16, C.gold);
     game.draw.rect(52, 16, W - 104, 9, '#182032', 0.6);

@@ -410,9 +410,12 @@
     }
     for (var q = 0; q < 4; q++) {
       var dv = DIRV[MOVES[q]];
-      game.draw.circle(W / 2 + dv.x * 120, MAT_Y + dv.y * 120, 12, STYLE.accent[0], mine ? 0.6 : 0.2);
+      drawMoveIcon(MOVES[q], W / 2 + dv.x * 116, MAT_Y + dv.y * 116, 8, STYLE.accent[0], mine ? 0.94 : 0.34);
     }
-    game.draw.circle(W / 2, MAT_Y, 16, STYLE.accent[0], mine ? 0.6 : 0.2);
+    drawMoveIcon('clap', W / 2, MAT_Y, 8, STYLE.main[0], mine ? 0.94 : 0.34);
+    if (phase === 'lead' || mine) {
+      write(mine ? '同じ振りを返す' : 'リーダーの振りを見る', W / 2, MAT_Y + 284, 52, STYLE.accent[0]);
+    }
     // 失敗の因果: 求められた振り(白)と返した振り(赤)
     if (showHl && fail) {
       game.draw.circle(SIDE_X, LEADER.y - 40, 100, STYLE.accent[0], 0.55);
