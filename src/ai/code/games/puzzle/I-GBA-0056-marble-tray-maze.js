@@ -94,7 +94,10 @@
     return { dist: best, len: bestLen };
   }
 
+  var PLAY_LIMIT = 24, playTimeLeft;
+
   function initGame() {
+    playTimeLeft = PLAY_LIMIT;
     progress = 0; marbleX = PTS[0].x; marbleY = PTS[0].y;
     done = false; endWait = 0; finished = false;
     ready = 0.8; hitStop = 0; shake = 0;
@@ -199,6 +202,14 @@
       return;
     }
 
+    if (!done) {
+      playTimeLeft = Math.max(0, playTimeLeft - dt);
+      if (playTimeLeft === 0) {
+        ok = false; finished = true;
+        finish();
+      }
+    }
+
     if (done) {
       endWait -= dt;
       if (endWait <= 0) {
@@ -220,6 +231,7 @@
 
     txt(Math.round((progress / TOTAL_LEN) * 100) + ' / 100', W / 2, H * 0.06, 32, C.white);
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.5, 58, C.gold);
+    if (!done && playTimeLeft <= 5) txt(String(Math.ceil(playTimeLeft)), W - 94, H * 0.17, 43, C.white);
   });
 
   game.onStart(function() {
