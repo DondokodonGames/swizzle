@@ -26,6 +26,8 @@
     lane: '#ffffffaa',
   };
   var PRACTICE_COL = STYLE.main;
+  var PRACTICE_SOUND = ['sine', 'triangle', 'square'];
+  var PRACTICE_LABEL = ['ベル', 'チャイム', '電子音'];
   var LANE_X = [W * 0.28, W * 0.5, W * 0.72];
   var HIT_Y = H * 0.72;
   var NOTE_SPEED = 620;
@@ -80,6 +82,7 @@
       game.draw.circle(x, y, 110, sel ? C.white : '#ffffff88');
       game.draw.sprite(STAR_SHAPE, { '#': PRACTICE_COL[i] }, x, y, 20, { anchor: 'center' });
       if (sel) game.draw.circle(x, y, 122, PRACTICE_COL[i], 0.5);
+      txt(PRACTICE_LABEL[i], x, y + 151, 34, C.ink);
     }
   }
 
@@ -98,7 +101,14 @@
       var nt = notes[n];
       if (nt.done) continue;
       var col = chosenBonus >= 0 ? PRACTICE_COL[chosenBonus] : PRACTICE_COL[nt.lane];
-      game.draw.circle(LANE_X[nt.lane], nt.y, 44, col);
+      var x = LANE_X[nt.lane];
+      game.draw.circle(x, nt.y, 48, '#584564');
+      game.draw.circle(x, nt.y, 42, col);
+      game.draw.line(x + 7, nt.y - 23, x + 7, nt.y + 13, '#fff0ca', 7);
+      game.draw.circle(x - 3, nt.y + 12, 10, '#fff0ca');
+      if (phase === PHASE.PERFORM && Math.abs(nt.y - HIT_Y) < WINDOW_HIT) {
+        game.draw.line(x - 63, HIT_Y + 76, x + 63, HIT_Y + 76, '#e8b96f', 8);
+      }
     }
   }
 
@@ -128,7 +138,7 @@
       notes[best].done = true;
       hitCount++;
       game.feedback.good(LANE_X[lane], HIT_Y, { text: 'GOOD', color: C.good });
-      game.audio.play('se_good', 0.3);
+      game.audio.tone([330, 440, 554][lane], 0.16, { wave: PRACTICE_SOUND[chosenBonus], volume: 0.13, slide: 75 });
       if (!halfCalled && hitCount >= Math.ceil(TARGET / 2)) {
         halfCalled = true;
         game.fx.popup('NICE', W * 0.5, H * 0.3, { color: C.gold, size: 32 });

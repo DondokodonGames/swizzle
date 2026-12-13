@@ -77,6 +77,9 @@
       if (phase === 'show' && i === pattern[showIdx]) col = C.padLit;
       if (phase === 'input' && pattern.indexOf(i) >= 0 && pattern.indexOf(i) < progress) col = C.padDone;
       game.draw.rect(p.x - CELL / 2 + 8, p.y - CELL / 2 + 8, CELL - 16, CELL - 16, col);
+      game.draw.line(p.x - CELL / 2 + 19, p.y - CELL / 2 + 22, p.x + CELL / 2 - 19, p.y - CELL / 2 + 22, '#e5ce9d', 6);
+      txt(['ド', 'レ', 'ミ', 'ファ', 'ソ', 'ラ'][i], p.x, p.y + 15, 41, col === C.padLit || col === C.padDone ? '#241830' : C.ink);
+      if (col === C.padLit) game.draw.circle(p.x, p.y - 72, 13, '#fff1a8');
     }
   }
 
@@ -84,7 +87,7 @@
     if (phase !== 'input' || finished || ready > 0) return;
     var p = cellPos(i);
     if (pattern[progress] === i) {
-      game.audio.tone(NOTES[progress % NOTES.length], 0.25, { wave: 'square', volume: 0.15 });
+      game.audio.tone(NOTES[i], 0.25, { wave: 'triangle', volume: 0.16 });
       game.feedback.good(p.x, p.y, { text: 'GOOD', color: C.good });
       progress++;
       if (progress === Math.ceil(pattern.length / 2)) game.fx.popup('HALFWAY!', p.x, p.y - 100, { color: C.gold, size: 32 });
@@ -144,7 +147,7 @@
       demo.press = lt > 0.3 && lt < 0.5;
       if (lt > 0.3 && lt < 0.3 + dt * 2 && progress <= idx2) {
         progress = idx2 + 1;
-        game.audio.tone(NOTES[idx2 % NOTES.length], 0.2, { wave: 'square', volume: 0.12 });
+        game.audio.tone(NOTES[pattern[idx2]], 0.2, { wave: 'triangle', volume: 0.13 });
         game.feedback.good(p.x, p.y, { text: 'GOOD', color: C.good });
       }
     }
@@ -195,7 +198,7 @@
         showIdx++;
         showT = 0.6;
         if (showIdx >= pattern.length) { phase = 'input'; }
-        else game.audio.tone(NOTES[showIdx % NOTES.length], 0.25, { wave: 'triangle', volume: 0.12 });
+        else game.audio.tone(NOTES[pattern[showIdx]], 0.25, { wave: 'triangle', volume: 0.16 });
       }
       timeLeft -= dt;
     } else if (!finished) {

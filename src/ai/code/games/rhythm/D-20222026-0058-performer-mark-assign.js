@@ -47,6 +47,10 @@
     var pulse = 0.04 + 0.04 * Math.sin(game.time.elapsed * 1.3);
     game.draw.gradient(0, H, [[0, C.bg], [1, C.bg2]]);
     game.draw.rect(0, 0, W, H, '#ff5470', pulse * 0.12);
+    for (var slat = 0; slat < 14; slat++) {
+      var y = H * 0.16 + slat * 93;
+      game.draw.line(0, y, W, y, '#51405b', 5, 0.45);
+    }
   }
 
   var performers, placed, hits, timeLeft, done, endWait, finished, ready, hitStop, shake, halfCalled;
@@ -63,11 +67,15 @@
     ready = 0.8; hitStop = 0; shake = 0; halfCalled = false;
   }
 
+  var MARK_LABELS = ['●', '◆', '▲', '■'];
+
   function drawMarks() {
     for (var i = 0; i < MARKS.length; i++) {
       var m = MARKS[i];
       game.draw.circle(m.x, m.y, MARK_R, placed[i] ? C.kinds[m.kind] : C.mark);
       game.draw.circle(m.x, m.y, MARK_R, C.markEdge, 0.4);
+      game.draw.circle(m.x, m.y, MARK_R - 12, C.kinds[m.kind], placed[i] ? 0.48 : 0.7);
+      txt(placed[i] ? '✓' : MARK_LABELS[m.kind], m.x, m.y + 16, 50, '#fff6d8');
     }
   }
   function drawPerformers() {
@@ -77,7 +85,8 @@
       var x = (i === dragIdx) ? dragX : p.x;
       var y = (i === dragIdx) ? dragY : p.y;
       game.draw.circle(x, y, 56, C.kinds[p.kind]);
-      game.draw.sprite(PERFORMER_SPRITE, { '#': '#160c22' }, x, y, 16, { anchor: 'center' });
+      game.draw.sprite(PERFORMER_SPRITE, { '#': '#251931' }, x, y, 14, { anchor: 'center' });
+      txt(MARK_LABELS[p.kind], x, y + 76, 36, C.kinds[p.kind]);
     }
   }
 
@@ -87,7 +96,7 @@
       if (Math.hypot(x - MARKS[m].x, y - MARKS[m].y) < MARK_R) {
         if (MARKS[m].kind === p.kind && !placed[m]) {
           placed[m] = true; p.alive = false; hits++;
-          game.audio.tone(NOTES[m % NOTES.length], 0.3, { wave: 'square', volume: 0.15 });
+          game.audio.tone(NOTES[p.kind], 0.23, { wave: 'triangle', volume: 0.17, slide: 75 });
           game.feedback.good(x, y, { text: 'GOOD', color: C.good });
           if (hits === Math.ceil(N / 2)) game.fx.popup('HALFWAY!', x, y - 100, { color: C.gold, size: 32 });
           if (hits >= N) {
