@@ -220,3 +220,4 @@ rhythm/K-DS-0051-twin-drum-relay.js,needs_review,祭りの櫓と提灯と太鼓�
 rhythm/K-DS-0051v2-island-beach-bell-drums.js,needs_review,左の鈴と右上下の太鼓に判定と同期する光と案内を追加・連打で敗北処理が遅れる問題を修正,Chromiumで浜辺と鈴と太鼓を撮影,鈴30回と太鼓20打が全PERFECT・逆の太鼓と連打と無操作は6ミスで終了,unverified
 rhythm/K-DS-0051v3-railway-opening-tunnel-roll.js,needs_review,駅で打てる拍と前奏とトンネルの待機を画面に表示・硬直中にバチが動く問題を修正,Chromiumで開通列車とトンネルの画面を撮影,5駅40打全PERFECT・トンネル3打と二重打ちと無操作で失敗,unverified
 rhythm/K-DS-0052v3-shelter-puppy-paw-feint.js,needs_review,金色の肉球と左右の操作を表示し近接するフェイントで次の本気の判定を消す問題を修正,Chromiumで広場と前脚を撮影,本気11回全PERFECT・フェイント10回成功・フェイントへのタップと逆側と無操作で失敗,unverified
+rhythm/K-DS-0053v2-frozen-trough-crow-waltz.js,needs_review,三拍子のつつく判定に輪を同期・割れた水桶では待つ表示・別の指でくちばしが動く問題を修正,Chromiumで牧場と水桶と拍ランプを撮影,全4桶14打PERFECT・割った後も打つと失敗・無操作と連打で失敗,unverified
