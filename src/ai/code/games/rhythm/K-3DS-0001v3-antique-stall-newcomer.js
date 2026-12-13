@@ -395,6 +395,7 @@
       var px = hitNow ? 16 : 13;
       if (showing) game.draw.circle(p.x, p.y, 112, C.yellow, 0.8);
       game.draw.rect(p.x - 70, p.y + 62, 140, 14, C.matD);
+      game.draw.line(p.x - 52, p.y + 74, p.x + 53, p.y + 74, '#9c735e', 4);
       wsprite(SPR[it.spr], hitNow ? WPAL : showing ? HPAL : PALS[it.spr][it.pal], WPAL, p.x + wob, p.y - bob, px, { anchor: 'center' });
     }
     // 風呂敷
@@ -403,7 +404,11 @@
       popRect(x0, MAT_Y - 50, x1 - x0, ROWS * CH + 100, C.cloth);
       for (var d = 0; d < 40; d++) {
         var dx = MAT_X + (d % 5) * 190 + ((Math.floor(d / 5)) % 2) * 95, dy = MAT_Y + Math.floor(d / 5) * 110;
-        if (dx > x0 + 20 && dx < x1 - 20) game.draw.circle(dx, dy, 22, C.clothD);
+        if (dx > x0 + 30 && dx < x1 - 30) {
+          game.draw.circle(dx, dy, 22, C.clothD);
+          game.draw.circle(dx, dy, 10, C.cloth);
+          game.draw.circle(dx - 3, dy - 3, 4, C.white);
+        }
       }
       game.draw.circle(x1 - 10, MAT_Y - 40, 40, C.white);
       game.draw.circle(x1 - 10, MAT_Y - 40, 32, C.clothD);
@@ -413,6 +418,10 @@
   function drawGround() {
     var t = game.time.elapsed;
     // 8回の進み(見つけた=緑、MISS=赤、今=点滅)
+    if (state === S.PLAYING && running && !over && target && !target.res && !coverRange()) {
+      var accepting = Math.abs(songT - target.t) <= GOOD_W;
+      txt(accepting ? '今、新しい品をタップ' : '増えた品を見つける', W / 2, 1540, 45, C.blue);
+    }
     var n = rounds;
     for (var i = 0; i < n; i++) {
       var x = W / 2 - (n - 1) * 56 + i * 112, y = 1590;

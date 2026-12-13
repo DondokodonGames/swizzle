@@ -152,3 +152,6 @@ rhythm/J-N6434-0031-clockface-hand-hop.js,needs_review,文字盤に60目盛り�
 rhythm/J-N6434-0050-atoll-turtle-beat-hop.js,needs_review,環礁の月明かりと甲羅の紋を追加・潜る拍と浮く拍を明示,Chromiumで波と泡と甲羅を確認,30Hzブラウザで泡の拍を飛ばし10回全PERFECTで島に到達・放置と連打で失敗,unverified
 rhythm/J-N644-0017-gearbox-ensemble-beat.js,needs_review,機械室と歯を持つ回転する歯車を描画・切れ目への合図と打音を追加・全8回に無理なく間に合うよう回転開始位置を調整,Chromiumで歯と切り欠きと上の合図を確認,30Hzブラウザで各受付の中央付近を叩き8回成功・放置と連打で失敗,unverified
 rhythm/J-Switch-0007-rainfrog-step-swipe.js,needs_review,田の遠景と葉脈を描き足し・矢印札が受付に入った時に輪を点灯し方向操作を表示,Chromiumで蛙と札と輪を確認,30Hzブラウザで16回の方向スワイプを全PERFECT・放置とタップ連打で失敗,unverified
+rhythm/K-3DS-0001-cue-flash-response.js,needs_review,訓練台と四つの形のボタンを描画・入力域と早押しと残り受付の表示を調整,Chromiumで中央の合図とボタンを確認,30Hzブラウザで対応する6つの形を選択してクリア・放置と連打で失敗,unverified
+rhythm/K-3DS-0001v2-exchange-call-chain.js,needs_review,交換台の栓に回線番号と持ち手を描画・覚える番と返す番の指示を追加・栓の高さに入力域を合わせる,Chromiumで主任の盤と回線番号を確認,30Hzブラウザで予定の回線を所定の拍で14回入力し4ラウンド全PERFECT,unverified
+rhythm/K-3DS-0001v3-antique-stall-newcomer.js,needs_review,ござの品の影と風呂敷の模様を描き足し・品を探す時間とタップを受け付ける拍を表示,Chromiumで風呂敷が開く前後と骨董品を確認,30Hzブラウザで位置が変わる場合を含めた新しい品8点を全PERFECT・放置と連打で失敗,unverified

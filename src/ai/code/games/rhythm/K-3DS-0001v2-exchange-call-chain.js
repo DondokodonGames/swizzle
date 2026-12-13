@@ -343,6 +343,7 @@
       tcirc(300, GY + r * GRH + GRH / 2, 15, LINE_COL[r], LINE_DK[r], 4);
     }
     if (info.round < 0) return;
+    txt(resp ? '同じ拍で回線をつなぐ' : '主任の回線を覚える', 645, GY - 78, 45, C.white);
     var r0 = info.round;
     if (!resp) {
       for (var i = 0; i < calls.length; i++) {
@@ -440,6 +441,8 @@
       var s = hit ? 1.2 : 1;
       trect(x - 50 * s, y, 100 * s, 200 * s, hit ? C.white : LINE_COL[i], hit ? C.white : LINE_DK[i], 6);
       tcirc(x, y, 34 * s, hit ? C.white : C.brass, hit ? C.white : C.brassD, 6);
+      txt(String(i + 1), x, y + 111, 58, C.ink);
+      for (var rib = 0; rib < 3; rib++) game.draw.line(x - 34, y + 157 + rib * 10, x + 34, y + 157 + rib * 10, LINE_DK[i], 4);
     }
   }
 
@@ -495,7 +498,7 @@
   }
 
   game.onPress(function (x, y) {
-    if (state !== S.PLAYING || over || readyT > 0 || y < 700) return;
+    if (state !== S.PLAYING || over || readyT > 0 || y < 1440) return;
     var line = Math.max(0, Math.min(3, Math.floor(x / (W / 4))));
     var r = plug(line);
     if (r === 'free') game.fx.burst(COLX[line], PLUG_Y, { color: C.cream, count: 4, speed: 100 });
