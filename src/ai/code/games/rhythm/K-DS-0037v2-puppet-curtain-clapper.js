@@ -1,7 +1,7 @@
 // K-DS-0037v2-puppet-curtain-clapper.js
 // 人形芝居の幕引き拍子木 — 左手で拍ごとに幕の綱を引き下ろし、右手で拍の頭に拍子木を打って場面を替える。三味線が抜ける2小節も拍を保つ
 // 操作: 画面の左半分=幕の綱(上から下へなぞると1回引く。なぞりが一定距離を越えた瞬間で判定)、右半分=拍子木(押した瞬間で判定)。中段の拍の札は上段=拍子木、下段=綱。綱は毎拍、拍子木は札のある拍(小節の頭と3拍目、最後の小節は毎拍)。拍のずれでPERFECT/GOOD、ずれすぎ・打ち逃し・引き逃しはMISS(札の無い所の空打ちは罰なし)。綱を1回引くごとに幕が4分の1ずつ動き、奇数小節で閉じ、偶数小節で開くと場面が替わっている。3〜4小節目は三味線が抜け(直前の拍で三味線弾きがばちを上げ、下がる音で予告)、拍の光も薄くなるので自分で拍を保つ
-// 終わり: 前奏1小節+6小節(96BPM・約17.5秒・36打)を通せばCLEAR(幕が3回閉じて開き、場面が3回替わる)。MISS4回でGAME OVER
+// 終わり: 前奏1小節+6小節(96BPM・約17.5秒・36操作)を通せばCLEAR(幕が3回閉じて開き、場面が3回替わる)。MISS4回でGAME OVER
 // @mechanic: coop_2zone
 // @theme: puppet_theater_curtain_clapper
 // 世界観: 村の人形芝居の舞台裏で、黒衣の裏方が左手で幕の綱を拍ごとに引き、右手で拍の頭に拍子木を打って、三味線が止む間も拍を崩さずに場面を切り替える
@@ -179,8 +179,8 @@ var STYLE = { bg: ['#211812', '#0b0806'], main: ['#7a4f2a', '#c9a227', '#dcd3c0'
         game.feedback.good(ROPE_X + 90, 1120, { text: grade, color: grade === 'PERFECT' ? BRASS_HI : PAPER, count: grade === 'PERFECT' ? 12 : 7, sound: 'se_tap', volume: 0.15 * v });
       } else {
         R.okR++;
-        game.audio.tone(2600, 0.03, { wave: 'square', volume: 0.12 * v });
-        game.audio.tone(1750, 0.06, { wave: 'square', volume: 0.06 * v });
+        game.audio.tone(1320, 0.045, { wave: 'triangle', volume: 0.16 * v, slide: -450 });
+        game.audio.tone(540, 0.065, { wave: 'triangle', volume: 0.12 * v, slide: -180 });
         game.feedback.good(CLAP_X, CLAP_Y - 200, { text: grade, color: grade === 'PERFECT' ? BRASS_HI : PAPER, count: grade === 'PERFECT' ? 12 : 7, sound: 'se_tap', volume: 0.15 * v });
       }
       if (!R.demo && R.combo % 8 === 0) {
@@ -443,6 +443,8 @@ var STYLE = { bg: ['#211812', '#0b0806'], main: ['#7a4f2a', '#c9a227', '#dcd3c0'
 
   function drawChart() {
     var t = game.time.elapsed;
+    txt('拍子木', CELL_X - 100, CELL_Y + 49, 35, PAPER);
+    txt('幕の綱', CELL_X - 100, CELL_Y + 120, 35, PAPER);
     var cb = Math.max(0, barOf(Math.floor(Math.max(0, R.bp))));
     game.draw.rect(CELL_X - 20, CELL_Y - 20, CELL_W * 8 + 40, CELL_H + 40, SHADOW, 0.6);
     for (var i = 0; i < 8; i++) {
@@ -461,6 +463,12 @@ var STYLE = { bg: ['#211812', '#0b0806'], main: ['#7a4f2a', '#c9a227', '#dcd3c0'
         var n = R.notes[j];
         if (n.b !== b) continue;
         var col = n.st === 'ok' ? BRASS_HI : (n.st === 'miss' ? VELVET : PAPER);
+        var onBeat = !brk && !R.over && R.ready <= 0 && R.stop <= 0 &&
+          n.st === 'wait' && Math.abs((R.bp - n.b) * SPB) <= GOOD_W;
+        if (onBeat) {
+          game.draw.rect(x + 4, CELL_Y + (n.lane === 'R' ? 12 : 79), CELL_W - 16, 62, TEAL, 0.85);
+          col = BRASS_HI;
+        }
         var fl = n === R.stopNote && Math.floor(t * 20) % 2 === 0;
         if (fl) col = '#ffffff';
         var sc = fl ? 1.3 : 1;
@@ -477,7 +485,8 @@ var STYLE = { bg: ['#211812', '#0b0806'], main: ['#7a4f2a', '#c9a227', '#dcd3c0'
     if (R.bp >= 0 && !R.over) {
       var p = R.bp - cb * 4;
       var brkNow = isBreak(cb);
-      var cx = CELL_X + p * CELL_W - 4;
+      var cx = CELL_X + p * CELL_W + 46;
+      if (p >= 3) cx += 10 * (p - 3);
       game.draw.rect(cx - 3, CELL_Y - 16, 6, CELL_H + 32, BRASS_HI, brkNow ? 0.2 : 0.85);
       var k0 = Math.floor(p);
       if (k0 >= 0 && k0 < 4) game.draw.rect(CELL_X + k0 * CELL_W, CELL_Y - 16, CELL_W - 8, 8, BRASS, brkNow ? 0.15 : 0.4 + R.pulse * 0.6);
@@ -488,6 +497,11 @@ var STYLE = { bg: ['#211812', '#0b0806'], main: ['#7a4f2a', '#c9a227', '#dcd3c0'
     var t = game.time.elapsed;
     game.draw.rect(0, 1440, W, H - 1440, BLACK, 0.55);
     game.draw.rect(W / 2 - 3, 1460, 6, H - 1480, WOOD, 0.8);
+    txt('左 · 下へ引く', W / 4, 1455, 38, PAPER);
+    txt('右 · タップ', W * 3 / 4, 1455, 38, PAPER);
+    if (!R.over && isBreak(barOf(Math.floor(R.bp)))) {
+      txt('三味線が休む間も同じ拍で', W / 2, 1840, 37, BRASS_HI);
+    }
     // 左: 綱をなぞり下ろす向きの印
     var lp = (drag.L && !drag.L.done) ? 1 : 0.35;
     for (var i = 0; i < 3; i++) {

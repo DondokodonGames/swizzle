@@ -200,3 +200,4 @@ rhythm/K-DS-0034v2-marble-shop-rubber-bed.js,needs_review,引き具合と玉が�
 rhythm/K-DS-0037-clapper-song-beat.js,needs_review,舞台袖の幕と木の拍子木を描き直し打点の発光と曲の拍と打音を同期,Chromiumでタイトルとプレイを撮影・画面の打点と判定幅を確認,8拍全PERFECTと2ミスからのクリア・無操作と連打で失敗,unverified
 rhythm/K-DS-0034v3-balloon-plant-twin-bounce.js,needs_review,着地点と左右のタップ表示を判定に同期し風船の跳ね音を左右で区別,Chromiumで工場と着地の合図を撮影,左15右14で全PERFECT・無操作と連打で失敗,unverified
 rhythm/K-DS-0036v2-farrier-shoe-count.js,needs_review,親方の番と打つ番を表示し未使用の打点で振り下ろしガイドを点灯,Chromiumで工房と金床と操作ガイドを撮影,4組で14打全PERFECT・無操作と連続スワイプで失敗,unverified
+rhythm/K-DS-0037v2-puppet-curtain-clapper.js,needs_review,幕の綱と拍子木の譜面と操作を対応させて拍のカーソルと木の打音を調整,Chromiumで舞台と休奏中の操作表示を確認,左24回右12回全PERFECTで3場面切り替え・無操作と連打で失敗,unverified
