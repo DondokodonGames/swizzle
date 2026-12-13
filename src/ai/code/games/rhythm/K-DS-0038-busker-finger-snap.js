@@ -6,14 +6,14 @@
 // @theme: street_busker_finger_snap
 // 世界観: 街角のジャズバスカーが、バンドの一定ビートを指を鳴らしてキープし続ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + キープできた拍数と外した回数
-// スタイル: 70s VECTOR
+// スタイル: NEON STREET
 // @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;
   var H = game.canvas.height;
 
-  // 70s VECTOR: 黒背景に細い発光ラインのみ、塗りはほぼ無し
+  // NEON STREET: 窓明かりのある夜の街角と発光する拍の輪
   var C = {
     bg: '#0a0a0e', line: '#ff8a3d', line2: '#3dd6ff', ring: '#ffcf6a',
     good: '#3dd6ff', bad: '#ff3d5a', gold: '#ffcf6a', white: '#f0f0f5', ink: '#050506',
@@ -31,7 +31,7 @@
   var ok = false;
 
   var kept, misses, done, endWait, finished;
-  var ready, hitStop, shake;
+  var ready;
   var cycleT, resolvedThis, snapT;
 
   function txt(str, x, y, sz, color, align) {
@@ -39,13 +39,57 @@
     game.draw.text(str, x, y, { size: sz, color: color, bold: true, align: align || 'center' });
   }
 
-  var HAND_OPEN = ['#.#.#', '#.#.#', '#####', '..#..'];
-  var HAND_SNAP = ['.....', '..#..', '#####', '..#..'];
+  var PLAYER = [
+    '....hhhhhhh....', '..hhhhhhhhhh...', '.hhhhhhhhhhhh..', '..ssssssss.....',
+    '..ssississ.....', '...sssssss.....', '...ssssss......', '....ssss.......',
+    '..jjwwwwjj.....', '.jjjjwwjjjj....', 'jjjjjwjjjjjj...', 'jjjjjjjjjjjj...',
+    'jjj.jjjjj.jjj..', 'jjj.jjjjj..jj..', '...jjjjjjj.....', '...jjjjjjj.....'
+  ];
+  var PLAYER_COLORS = { h: '#544060', s: '#eeb08a', i: '#26192f', j: '#287080', w: '#e8d1ad' };
+  var BASS = ['A2', 'C3', 'E3', 'G2'];
+  var STRIKE_WIDTH = 34;
+  var PERFECT_WIDTH = 14;
+  var BEAT_CUE = PERIOD * (1 - PERFECT_WIDTH / 480);
 
   function streetBg() {
-    game.draw.gradient(0, H, [[0, '#120a1a'], [1, C.bg]]);
-    for (var i = 0; i < 6; i++) game.draw.line(120 + i * 170, H * 0.08, 120 + i * 170, H * 0.9, '#ffffff08', 2);
-    game.draw.line(0, H * 0.82, W, H * 0.82, C.line, 3);
+    game.draw.gradient(0, H, [[0, '#23192f'], [0.64, '#51394b'], [1, '#161621']]);
+    for (var i = 0; i < 5; i++) {
+      var x = i * 240 - 50;
+      game.draw.rect(x, 250 + i % 3 * 105, 180, 870, i % 2 ? '#312843' : '#29233a');
+      for (var floor = 0; floor < 4; floor++) {
+        game.draw.rect(x + 30, 620 + floor * 122, 38, 64, '#79525b');
+        game.draw.rect(x + 106, 620 + floor * 122, 38, 64, floor % 2 ? '#ac744f' : '#664c68');
+      }
+    }
+    game.draw.rect(0, H * 0.64, W, H * 0.36, '#23202b');
+    for (var row = 0; row < 7; row++) {
+      game.draw.line(0, H * 0.66 + row * 88, W, H * 0.66 + row * 88, '#484054', 3);
+    }
+    game.draw.line(180, 485, 180, H * 0.78, '#b08177', 10);
+    game.draw.circle(180, 485, 62, '#f4aa6255');
+    game.draw.circle(180, 485, 20, '#ffe0a2');
+    game.draw.sprite(PLAYER, PLAYER_COLORS, 265, H * 0.72, 29, { anchor: 'center' });
+    game.draw.rect(690, H * 0.71, 170, 162, '#251b2d');
+    game.draw.circle(775, H * 0.71 + 82, 57, '#443953');
+    game.draw.circle(775, H * 0.71 + 82, 21, C.line2, snapT > 0 ? 0.95 : 0.35);
+  }
+
+  function outlineRing(radius, color, width) {
+    for (var i = 0; i < 48; i++) {
+      var a = i * Math.PI / 24, b = (i + 1) * Math.PI / 24;
+      game.draw.line(CX + Math.cos(a) * radius, CY + Math.sin(a) * radius,
+        CX + Math.cos(b) * radius, CY + Math.sin(b) * radius, color, width);
+    }
+  }
+
+  function drawBeat(active) {
+    outlineRing(BASE_R, C.ring, 6);
+    if (!active) return;
+    var radius = ringR(cycleT);
+    var onTime = radius - BASE_R < STRIKE_WIDTH && (state === S.ATTRACT || !resolvedThis);
+    outlineRing(radius, onTime ? C.line2 : C.line, onTime ? 12 : 5);
+    txt(onTime ? 'いま' : '♪', CX, CY + 18, 62, onTime ? C.line2 : C.gold);
+    txt('輪が重なる拍でタップ', CX, H * 0.885, 43, C.white);
   }
 
   function ringR(t) {
@@ -56,7 +100,7 @@
 
   function initGame() {
     kept = 0; misses = 0; done = false; endWait = 0; finished = false;
-    ready = 0.8; hitStop = 0; shake = 0;
+    ready = 0.8;
     cycleT = 0; resolvedThis = false; snapT = 0;
   }
 
@@ -65,18 +109,15 @@
     var r = ringR(cycleT);
     var diff = Math.abs(r - BASE_R);
     snapT = 0.12;
-    if (diff < 34) {
+    if (diff < STRIKE_WIDTH) {
       resolvedThis = true; kept++;
-      hitStop = 0.06;
-      game.feedback.good(CX, CY, { text: diff < 14 ? 'PERFECT' : 'GOOD', color: C.good });
+      game.feedback.good(CX, CY, { text: diff < PERFECT_WIDTH ? 'PERFECT' : 'GOOD', color: C.good });
       game.fx.burst(CX, CY, { color: C.line2, count: 10, speed: 240 });
-      game.audio.play('se_good', 0.3);
+      game.audio.tone(1850, 0.055, { wave: 'triangle', slide: -1050, volume: 0.19 });
       if (kept === Math.ceil(TOTAL / 2)) game.fx.popup('HALFWAY!', CX, H * 0.28, { color: C.gold, size: 38 });
       if (kept >= TOTAL) { ok = true; finished = true; finish(); }
     } else {
       misses++;
-      hitStop = 0.12;
-      shake = 0.12;
       game.feedback.bad(CX, CY, { text: 'MISS' });
       game.audio.play('se_bad', 0.3);
       resolvedThis = true;
@@ -105,10 +146,6 @@
     if (cyc < dt || demo.t <= dt) { kept = 0; }
     cycleT = cyc;
     var r = ringR(cycleT);
-    var p = (cycleT % PERIOD) / PERIOD;
-    if (p < dt / PERIOD * 1.2 && p >= 0) {
-      // fresh cycle start; nothing special
-    }
     if (Math.abs(r - BASE_R) < 10 && snapT <= 0) {
       snapT = 0.12; demo.press = true;
       game.feedback.good(CX, CY, { text: 'PERFECT', color: C.good });
@@ -120,12 +157,9 @@
   game.onUpdate(function(dt) {
     if (state === S.ATTRACT) {
       if (cycleT === undefined) initGame();
-      streetBg();
       stepDemo(dt);
-      var r1 = ringR(cycleT);
-      game.draw.circle(CX, CY, BASE_R, C.ring, 0.5);
-      game.draw.circle(CX, CY, r1, snapT > 0 ? C.line2 : C.line, 1);
-      game.draw.sprite(snapT > 0 ? HAND_SNAP : HAND_OPEN, { '#': C.white }, CX, CY + 260, 20, { anchor: 'center' });
+      streetBg();
+      drawBeat(true);
       game.draw.hand(demo.gx, demo.gy, { press: demo.press, scale: 20 });
       txt(GAME_TITLE, W / 2, H * 0.08, 46, C.white);
       txt('BEST ' + (game.best > 0 ? game.best : '-'), W / 2, H * 0.12, 24, C.gold);
@@ -139,7 +173,7 @@
 
     if (state === S.RESULT) {
       streetBg();
-      game.draw.circle(CX, CY, BASE_R, C.ring, 0.5);
+      drawBeat(false);
       txt(ok ? 'CLEAR' : 'GAME OVER', W / 2, H * 0.08, 50, ok ? C.good : C.bad);
       txt(kept + ' / ' + TOTAL, W / 2, H * 0.13, 32, C.gold);
       if (!ok) txt('あと' + (TOTAL - kept) + '拍!', W / 2, H * 0.18, 26, C.white);
@@ -154,13 +188,14 @@
         if (ok) game.end.success(kept, { kept: kept, misses: misses, total: TOTAL });
         else game.end.failure({ kept: kept, misses: misses, total: TOTAL });
       }
-    } else if (hitStop > 0) {
-      hitStop -= dt;
     } else if (ready > 0) {
       ready -= dt;
       if (ready <= 0) game.audio.play('se_tap');
     } else if (!finished) {
       var prevCyc = cycleT % PERIOD;
+      if (prevCyc < BEAT_CUE && prevCyc + dt >= BEAT_CUE) {
+        game.audio.tone(BASS[Math.floor(cycleT / PERIOD) % BASS.length], 0.36, { wave: 'triangle', volume: 0.21 });
+      }
       cycleT += dt;
       var newCyc = cycleT % PERIOD;
       if (newCyc < prevCyc) {
@@ -168,7 +203,6 @@
         if (!resolvedThis) {
           misses++;
           game.feedback.bad(CX, CY, { text: 'MISS' });
-          shake = 0.1;
           game.audio.play('se_bad', 0.25);
           if (misses >= MAX_MISS) { ok = false; finished = true; finish(); }
         }
@@ -176,15 +210,13 @@
       }
     }
     if (snapT > 0) snapT -= dt;
-    if (shake > 0) shake -= dt;
 
     streetBg();
-    if (!finished) {
-      var r2 = ringR(cycleT);
-      game.draw.circle(CX, CY, BASE_R, C.ring, 0.5);
-      game.draw.circle(CX, CY, r2, snapT > 0 ? C.line2 : C.line, 1);
+    drawBeat(!finished);
+    if (snapT > 0) {
+      game.draw.line(430, H * 0.69, 500, H * 0.65, C.gold, 8);
+      game.draw.line(440, H * 0.72, 520, H * 0.71, C.line2, 6);
     }
-    game.draw.sprite(snapT > 0 ? HAND_SNAP : HAND_OPEN, { '#': C.white }, CX, CY + 260, 20, { anchor: 'center' });
 
     txt(kept + ' / ' + TOTAL, W / 2, H * 0.06, 32, C.white);
     for (var k = 0; k < MAX_MISS; k++) {
@@ -194,7 +226,6 @@
   });
 
   game.onStart(function() {
-    game.audio.melody([['A3', 0.3], ['C4', 0.3], ['E4', 0.3]], { tempo: 126, wave: 'sine', volume: 0.06, loop: true });
     state = S.ATTRACT;
     initGame();
   });
