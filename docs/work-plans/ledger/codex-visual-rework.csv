@@ -225,3 +225,4 @@ rhythm/K-DS-0054v3-highland-ram-head-push.js,needs_review,立ち合いと踏み�
 rhythm/K-DS-0055-paired-step-dance.js,needs_review,提灯の舞台と二人の衣装を描き直し踏む側の表示と音を判定に同期し成功時の着地を演出,Chromiumで舞台と左右の操作を撮影,9回のステップでクリア・逆側と連打と無操作で失敗,unverified
 rhythm/K-DS-0055v2-harbor-loft-foot-cards.js,needs_review,一枚目の準備と二枚目を出す拍を表示し持ち上げた札の入力位置を表示と一致,Chromiumで稽古舞台と足札を撮影,逆さ札と横向き札を含む10組すべてPERFECT・逆の足と無操作と連打で失敗,unverified
 rhythm/K-DS-0056v2-fruit-stall-toss-slice.js,needs_review,頂点の輪を切れる判定幅に同期・スワイプを始めた指を固定・最終ミス時の入力を安全に終了,Chromiumで朝市と果物の軌道を撮影,18個全PERFECTと一筆3回・空振りと早切りと無操作で失敗,unverified
+rhythm/K-DS-0056v3-snow-plaza-ice-chip-show.js,needs_review,短打と長押しの開始・終了を氷の輪と譜面の判定に同期・早離しと離し遅れの分類を修正,Chromiumで雪像広場と譜面を撮影,29判定全PERFECTで25個完成と引き継ぎ2回・早離し4ミスでクリア・無操作と連打で失敗,unverified

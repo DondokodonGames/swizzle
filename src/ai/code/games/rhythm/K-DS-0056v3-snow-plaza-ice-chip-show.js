@@ -207,8 +207,8 @@ var STYLE = { bg: ['#000208', '#061026'], main: ['#7ff6ff', '#ffffff', '#b7a6ff'
   // ---- 判定(本番の指もATTRACTのゴーストも同じ関数) ----
   function pressAt(t, id) {
     if (!running || over || hitStop > 0) return;
-    chisel.hit = 0.14;
     if (holdNote) return;
+    chisel.hit = 0.14;
     var best = null, bd = 9;
     for (var i = 0; i < notes.length; i++) {
       var nt = notes[i];
@@ -231,7 +231,7 @@ var STYLE = { bg: ['#000208', '#061026'], main: ['#7ff6ff', '#ffffff', '#b7a6ff'
     if (id !== undefined && holdId !== undefined && id !== holdId) return;
     var nt = holdNote;
     var d = Math.abs(t - (nt.t + nt.len));
-    if (d > GOOD_W) { missNote(nt, 'early'); return; }
+    if (d > GOOD_W) { missNote(nt, t < nt.t + nt.len ? 'early' : 'late'); return; }
     nt.st = 'done';
     holdNote = null;
     hitJudge(nt, d, true);
@@ -498,12 +498,14 @@ var STYLE = { bg: ['#000208', '#061026'], main: ['#7ff6ff', '#ffffff', '#b7a6ff'
       var nt = notes[i];
       if (nt.st === 'wait' && nt.tossed) {
         var k = clamp((nt.t - songT) / FLY, 0, 1);
-        if (k > 0) ringV(CHX, CHY, (nt.hold ? 90 : 56) + k * 180, nt.hold ? GOLD : WHITE, 2, 18);
+        var entry = running && !over && hitStop <= 0 && !holdNote && Math.abs(nt.t - songT) <= GOOD_W;
+        if (k > 0 || entry) ringV(CHX, CHY, (nt.hold ? 90 : 56) + k * 180, entry ? CYAN : nt.hold ? GOLD : WHITE, entry ? 6 : 2, 18);
       }
       if (nt.st === 'hold') {
         var k2 = clamp((nt.t + nt.len - songT) / nt.len, 0, 1);
         ringV(CHX, CHY, 100 + k2 * 150, GOLD, 3, 20);
-        ringV(CHX, CHY, 100, PINK, 2, 20);
+        var exit = running && !over && hitStop <= 0 && Math.abs(nt.t + nt.len - songT) <= GOOD_W;
+        ringV(CHX, CHY, 100, exit ? CYAN : PINK, exit ? 7 : 2, 20);
       }
     }
   }
@@ -557,13 +559,19 @@ var STYLE = { bg: ['#000208', '#061026'], main: ['#7ff6ff', '#ffffff', '#b7a6ff'
       if (nt.hold) {
         var x2 = HITX + (nt.t + nt.len - songT) * LANE_V;
         if (x2 < 40 || x > W) continue;
-        var xa = Math.max(HITX, x);
+        var xa = nt.st === 'hold' ? HITX : Math.max(40, x);
         path([[xa, LANE_Y - 34], [x2, LANE_Y - 34], [x2, LANE_Y + 34], [xa, LANE_Y + 34]], GOLD, 2.5, true);
         if (nt.st === 'hold') beam(xa, LANE_Y, x2, LANE_Y, GOLD, 4);
       } else {
         if (x < 40 || x > W - 30) continue;
         path([[x, LANE_Y - 34], [x + 30, LANE_Y], [x, LANE_Y + 34], [x - 30, LANE_Y]], WHITE, 2.5, true);
       }
+    }
+    if (running && !over) {
+      var upcoming = notes.find(function(n) { return n.st === 'wait' && Math.abs(n.t - songT) <= GOOD_W; });
+      var hint = holdNote ? (Math.abs(holdNote.t + holdNote.len - songT) <= GOOD_W ? 'いま離す' : '押したまま削る') :
+        upcoming && hitStop <= 0 ? (upcoming.hold ? 'いま押し続ける' : 'いまタップ') : '氷片が届く拍で押す';
+      label(hint, W / 2, LANE_Y - 137, 39, WHITE);
     }
     // 拍の灯(今の小節の拍の数だけ)
     var cb = beatN >= 0 ? beatList[beatN] : { n: 4, i: -1 };
