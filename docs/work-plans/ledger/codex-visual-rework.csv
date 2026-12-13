@@ -110,3 +110,6 @@ race/K-X-0013v3-rainy-night-tram-lamp-chase.js,needs_review,次の灯と到達�
 rhythm/D-20092012-0017-signal-tower-beat.js,needs_review,信号塔とノーツを描き直し・受付中の目印と精度別の音を追加・早押しと取り逃がし判定を整備しノーツを補充,Chromiumで塔と判定線を確認,30Hzブラウザで全8個を取得・1個取り逃しても挽回可能・放置と連打で失敗,unverified
 rhythm/I-GBA-0014-pendulum-tick.js,needs_review,工房と人物と振り子を描き直し・操作が通る範囲を表示・成功音を段階で調整,Chromiumで振り子と中央の範囲を確認,30Hzブラウザで4回すべて中央で止めてクリア・放置で失敗,unverified
 rhythm/I-GBA-0048-lantern-beat-relay.js,needs_review,橋脚と水辺の蛍を描き直し・受付中の目印を表示・成功音を拍ごとに調整,Chromiumで蛍と輪の重なりを確認,30Hzブラウザで8拍すべて成功・放置と連打で失敗,unverified
+rhythm/D-20132016-0077-clocktower-chime-call.js,needs_review,時計台の壁と鐘を鳴らす人物を描き直し・鐘を叩ける範囲を目印で表示・鐘の音を段階で変化,Chromiumで鐘と受付の合図を確認,30Hzブラウザで8つの鐘すべてを鳴らしクリア・放置で失敗,unverified
+rhythm/D-20132016-0079-forge-hammer-round.js,needs_review,金床の輪郭を描き直し・叩く長押し離すの3操作を表示・金槌の成功音を変更,Chromiumで金床と押し続けるゲージを確認,30Hzブラウザで短く押す操作と長押しを交互に行い6回成功・放置で失敗,unverified
+rhythm/I-Switch2-0006-twin-drummer-beat.js,needs_review,奏者と太鼓の金具を描き直し・受付中に輪と矢印の色を変化・左右の太鼓音を区別,Chromiumで太鼓と輪の位置を確認,30Hzブラウザで6拍すべてを叩きクリア・放置と連打で失敗,unverified

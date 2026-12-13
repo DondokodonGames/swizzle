@@ -39,7 +39,7 @@
     game.draw.text(str, x, y, { size: sz, color: color, bold: true, align: align || 'center' });
   }
 
-  var DRUMMER = ['.##.', '####', '.##.', '#..#'];
+  var DRUMMER = ['...kkkk...','..khhhhk..','..kswwsk..','...kssk...','.kkbbbbkk.','ksbbbbbbsk','..kbbbbk..','..kk..kk..'];
 
   function bg() {
     game.draw.gradient(0, H, [[0, C.bg2], [1, C.bg]]);
@@ -67,7 +67,7 @@
       hits++;
       game.feedback.good(DX, DY, { text: 'PERFECT', color: C.good });
       game.fx.burst(DX, DY, { color: C.gold, count: 16, speed: 340 });
-      game.audio.play('se_good', 0.4);
+      game.audio.tone(hits % 2 ? 165 : 205, 0.16, { wave: 'sine', volume: 0.19, slide: -55 });
       game.audio.tone('C5', 0.15, { wave: 'square', volume: 0.15 });
       if (hits === Math.ceil(TOTAL / 2)) game.fx.popup('HALFWAY!', DX, DY - 260, { color: C.gold, size: 40 });
     } else {
@@ -98,14 +98,23 @@
     game.draw.circle(DX, DY, DRUM_R + 30, C.woodEdge);
     game.draw.circle(DX, DY, DRUM_R, C.drum);
     game.draw.circle(DX, DY, DRUM_R - 20, C.drumEdge, 0.3);
+    for (var stud = 0; stud < 10; stud++) {
+      var ang = stud * Math.PI / 5;
+      game.draw.circle(DX + Math.cos(ang) * (DRUM_R + 13), DY + Math.sin(ang) * (DRUM_R + 13), 8, '#cfac77');
+    }
     if (b) {
       var p = b.t / BEAT_DUR;
       // telegraph: 輪が縮んで太鼓に近づく。0.6-0.8s前相当(p>0.55)から警告点滅
       var ringR = DRUM_R + 260 * (1 - Math.min(1, p));
-      game.draw.circle(DX, DY, ringR, C.ring, p > 0.55 ? 0.9 : 0.45);
+      var hot = !b.resolved && p > 0.78 && p < 1;
+      game.draw.circle(DX, DY, ringR, hot ? '#f4d89c' : C.ring, p > 0.55 ? 0.9 : 0.45);
+      if (hot) {
+        game.draw.line(DX - 34, DY - DRUM_R - 102, DX, DY - DRUM_R - 71, '#f4d89c', 8);
+        game.draw.line(DX, DY - DRUM_R - 71, DX + 34, DY - DRUM_R - 102, '#f4d89c', 8);
+      }
     }
-    game.draw.sprite(DRUMMER, { '#': C.white }, DX - 220, DY, 22, { anchor: 'center' });
-    game.draw.sprite(DRUMMER, { '#': C.gold }, DX + 220, DY, 22, { anchor: 'center', flipX: true });
+    game.draw.sprite(DRUMMER, { k: '#473345', h: '#e1ac68', s: '#e9b59a', w: '#f2d6a0', b: '#7da4a0' }, DX - 250, DY, 17, { anchor: 'center' });
+    game.draw.sprite(DRUMMER, { k: '#473345', h: '#ebcb87', s: '#e9b59a', w: '#f2d6a0', b: '#b17a78' }, DX + 250, DY, 17, { anchor: 'center', flipX: true });
   }
 
   var demo = { t: 0, gx: DX, gy: H * 0.86, press: false, b: null };
