@@ -203,7 +203,7 @@ rhythm/K-DS-0036v2-farrier-shoe-count.js,needs_review,親方の番と打つ番�
 rhythm/K-DS-0037v2-puppet-curtain-clapper.js,needs_review,幕の綱と拍子木の譜面と操作を対応させて拍のカーソルと木の打音を調整,Chromiumで舞台と休奏中の操作表示を確認,左24回右12回全PERFECTで3場面切り替え・無操作と連打で失敗,unverified
 rhythm/K-DS-0037v3-pass-gate-board-turns.js,needs_review,見本と返しの案内を板木に表示して自分の札の発光と二人の木の打音を分けた,Chromiumで夜明けの関所と札の強調を撮影,四節10打全PERFECTと点灯直後の10GOODでクリア・相方の拍と連打と無操作で失敗,unverified
 rhythm/K-DS-0038-busker-finger-snap.js,needs_review,夜の路地と奏者を描き縮む輪と低音の拍を同期し指の打音と演出を追加,Chromiumでタイトルとプレイ画面を撮影,判定中央の8拍をミスなくクリア・無操作と連打で失敗,unverified
-rhythm/K-DS-0038v2-dining-car-swing-snap.js,needs_review,食堂車の左右の席と二本指の操作とトンネル待機を表示・レールの判定幅と指の打音を調整,Chromiumで食堂車とレールの表示を撮影,25拍全PERFECT・逆側と一本指と無操作で失敗,unverified
-rhythm/K-DS-0039-jump-clap-sync.js,needs_review,夕暮れの観客席と応援団を描き左右同時タップの合図をゲージと掛け声風の音に同期,Chromiumで観客席と左右のボタンを撮影,左右の二本指で6回成功・同じ側の二本指と一本指と無操作で失敗,unverified
-rhythm/K-DS-0039v2-winter-hall-rope-cheer.js,needs_review,着地と掛け声の左右の操作を表示し実際の判定幅と点灯を同期・手拍子音を調整,Chromiumで公民館と判定帯を撮影,跳ね16回と手拍子12回を全PERFECT・左右同時3回・無操作と連打で失敗,unverified
-rhythm/K-DS-0039v3-ship-wedding-clap-medley.js,needs_review,花の提灯と下の輪を手拍子の判定に対応させ次の拍子の予告と打音を調整,Chromiumで甲板と提灯の表示を撮影,3種類の拍子で25回全PERFECTと倍率8・休符での入力と連打と無操作で失敗,unverified
+rhythm/K-DS-0038v2-dining-car-swing-snap.js,needs_review,食堂車の左右の席と二本指の操作とトンネル待機を表示・レールと打音を調整し離した指を二本指判定から除外,Chromiumで食堂車とレールの表示を撮影,再検証: 25拍全PERFECT・トンネル3回入力で3ミス・一本指の連続入力と逆側で失敗,unverified
+rhythm/K-DS-0039-jump-clap-sync.js,needs_review,夕暮れの観客席と応援団を描き左右同時タップの合図をゲージと掛け声風の音に同期・120ms以内の左右入力を判定,Chromiumで観客席と左右のボタンを撮影,再検証: 左右ほぼ同時で6回成功・長押しからの追加タップと同じ側と一本指で失敗,unverified
+rhythm/K-DS-0039v2-winter-hall-rope-cheer.js,needs_review,再点検待ち。着地と掛け声の左右の操作を表示し実際の判定幅と点灯を同期・手拍子音を調整,Chromiumで公民館と判定帯を撮影,跳ね16回と手拍子12回を全PERFECT・左右同時3回・無操作と連打で失敗,unverified
+rhythm/K-DS-0039v3-ship-wedding-clap-medley.js,needs_review,再点検待ち。花の提灯と下の輪を手拍子の判定に対応させ次の拍子の予告と打音を調整,Chromiumで甲板と提灯の表示を撮影,3種類の拍子で25回全PERFECTと倍率8・休符での入力と連打と無操作で失敗,unverified

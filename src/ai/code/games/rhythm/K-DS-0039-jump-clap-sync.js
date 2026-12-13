@@ -1,6 +1,6 @@
 // K-DS-0039-jump-clap-sync.js
 // ジャンプクラップシンク — 掛け声の山に合わせて両手で同時に画面を叩き、跳びながら手を叩く動きを揃える
-// 操作: 中央のゲージが山の頂点に来た瞬間、画面上の2箇所を同時に(2本指で)タップする
+// 操作: 中央のゲージが山の頂点に来た瞬間、画面の左右を二本指でほぼ同時にタップする
 // 終わり: 規定回数(6回)全て正しいタイミングで両手タップを決めれば成功。1回でも外せば失敗
 // @mechanic: pinch_zone
 // @theme: jump_clap_sync
@@ -45,6 +45,8 @@
   ];
   var FAN_COLORS = { n: '#213457', s: '#ffb58c', i: '#42253d', b: '#be394f', w: '#fff1c1' };
   var CLAP_WINDOW = 0.86;
+  var PAIR_WINDOW = 0.12;
+  var firstPress = null;
 
   function bg() {
     game.draw.gradient(0, H, [[0, '#ffc584'], [0.38, '#e48379'], [1, '#57486f']]);
@@ -71,7 +73,7 @@
   function initGame() {
     hits = 0; done = false; endWait = 0; finished = false;
     ready = 0.8; hitStop = 0; shake = 0; round = 0; jumpFlash = 0;
-    beatT = 0; beatDur = 1.7;
+    beatT = 0; beatDur = 1.7; firstPress = null;
   }
 
   function peakVal() {
@@ -114,14 +116,20 @@
   });
 
   game.onPress(function(x, y, id) {
-    if (state !== S.PLAYING) return;
-    if (game.touches.length === 2) {
-      var a = game.touches[0], b = game.touches[1];
-      if ((a.x < CX) !== (b.x < CX)) resolveClap();
-      else if (!done && !finished && ready <= 0) failClap();
+    if (state !== S.PLAYING || ready > 0 || done || finished) return;
+    if (game.touches.length === 1) {
+      firstPress = { id: id, side: x < CX, time: game.time.elapsed };
       return;
     }
-    game.audio.play('se_tap', 0.04);
+    if (game.touches.length !== 2 || !firstPress || firstPress.id === id) return;
+    var first = firstPress;
+    firstPress = null;
+    if (first.side === (x < CX) || game.time.elapsed - first.time > PAIR_WINDOW) failClap();
+    else resolveClap();
+  });
+
+  game.onRelease(function(x, y, id) {
+    if (firstPress && firstPress.id === id) firstPress = null;
   });
 
   function finish() {

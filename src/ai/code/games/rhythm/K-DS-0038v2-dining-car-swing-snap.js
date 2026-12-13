@@ -320,6 +320,13 @@ var STYLE = { bg: ['#0c0a26', '#24184a', '#4a1a26'], main: ['#c8463a', '#f4e4c0'
     game.audio.tone(x < W / 2 ? 520 : 620, 0.03, { wave: 'square', volume: 0.03 });
     pressAt(x, y, id);
   });
+  game.onRelease(function(x, y, id) {
+    if (state !== S.PLAYING || !pend || pend.id !== id) return;
+    var released = pend;
+    pend = null;
+    if (running && !over && hitStop <= 0) judgeSingle(released);
+  });
+
   game.onTap(function(x, y) {
     if (state === S.ATTRACT) { game.audio.play('se_coin'); state = S.PLAYING; initGame(false); return; }
     if (state === S.RESULT) { game.audio.play('se_tap', 0.3); state = S.ATTRACT; initGame(true); demo.t = 0; return; }
