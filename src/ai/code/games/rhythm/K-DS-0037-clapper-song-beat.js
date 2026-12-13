@@ -1,19 +1,19 @@
 // K-DS-0037-clapper-song-beat.js
 // クラッパーソング — 流れる曲のリズムに合わせて拍子木を打ち鳴らす
 // 操作: 画面上部から降りてくる拍のマーカーが打点ラインに重なった瞬間にタップする
-// 終わり: 規定拍数(8拍)を通し終えれば成功。3回外せば失敗
+// 終わり: 8拍の最後までにミスが2回以下なら成功。3回外せば失敗
 // @mechanic: rhythm
 // @theme: stagehand_clapper_cue
 // 世界観: 舞台袖の進行係が、曲の拍に合わせて拍子木を打って場面転換の合図を出す
 // 残るもの: 正誤(CLEAR/GAME OVER) + PERFECT数と外した回数
-// スタイル: 1BIT INK
-// @art-direction: fabric
+// スタイル: STAGE PRINT
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;
   var H = game.canvas.height;
 
-  // 1BIT INK: 白黒2値+差し色1色のみ。塗りは線描の集積で表現
+  // STAGE PRINT: 幕の赤、木の琥珀色、打点の金色
   var C = {
     bg: '#eae4d8', ink: '#1a1610', line: '#1a1610', accent: '#c0392b',
     good: '#1a1610', bad: '#c0392b', gold: '#c0392b', white: '#eae4d8', paper: '#f4efe4',
@@ -32,22 +32,42 @@
   var ok = false;
 
   var beatsDone, misses, perfects, done, endWait, finished;
-  var ready, hitStop, shake;
-  var markers, spawnT, beatIdx, clapT;
+  var ready;
+  var markers, spawnT, clapT;
 
   function txt(str, x, y, sz, color, align) {
     game.draw.text(str, x + 2, y + 3, { size: sz, color: C.ink, bold: true, align: align || 'center' });
     game.draw.text(str, x, y, { size: sz, color: color, bold: true, align: align || 'center' });
   }
 
-  var CLAPPER_OPEN = ['#....#', '#....#', '#....#', '#....#'];
-  var CLAPPER_SHUT = ['######', '......', '......', '######'];
+  var PERFECT_WINDOW = 0.105;
+  var HIT_WINDOW = 0.18;
+  var BRASS = '#f6cf83';
 
   function stageBg() {
-    game.draw.gradient(0, H, [[0, C.paper], [1, C.bg]]);
-    for (var i = 0; i < 10; i++) game.draw.line(0, i * (H / 10), W, i * (H / 10), '#00000008', 2);
-    game.draw.line(0, HIT_Y, W, HIT_Y, C.ink, 4);
+    game.draw.gradient(0, H, [[0, '#211920'], [0.68, '#4c282b'], [1, '#161319']]);
+    for (var side of [-1, 1]) {
+      for (var fold = 0; fold < 6; fold++) {
+        var x = CX + side * (355 + fold * 40);
+        game.draw.line(x, 0, x + side * 78, H * 0.71, fold % 2 ? '#351b27' : '#713640', 30);
+      }
+      for (var rail = 0; rail < 5; rail++) {
+        game.draw.line(0, H * (0.77 + rail * 0.048), W, H * (0.77 + rail * 0.048), '#6e4833', 3);
+      }
+    }
+    game.draw.rect(CX - 92, H * 0.18, 184, HIT_Y - H * 0.18 + 68, '#1c151c');
+    for (var y = H * 0.18; y < HIT_Y - 80; y += 48) {
+      game.draw.line(CX - 92, y, CX - 78, y, '#9c654b', 3);
+      game.draw.line(CX + 78, y, CX + 92, y, '#9c654b', 3);
+    }
+    var windowHeight = HIT_Y - markerY(TRAVEL - PERFECT_WINDOW);
+    game.draw.rect(CX - 92, HIT_Y - windowHeight, 184, windowHeight * 2, '#744637');
+    game.draw.line(CX - 117, HIT_Y, CX + 117, HIT_Y, BRASS, 7);
+    txt('打点', CX + 182, HIT_Y + 8, 35, BRASS);
+    txt('目印が線に重なったらタップ', CX, H * 0.887, 36, C.paper);
   }
+
+  var SONG = ['D4', 'A4', 'F4', 'A4'];
 
   function newMarkers() {
     var arr = [];
@@ -57,8 +77,8 @@
 
   function initGame() {
     beatsDone = 0; misses = 0; perfects = 0; done = false; endWait = 0; finished = false;
-    ready = 0.8; hitStop = 0; shake = 0;
-    markers = newMarkers(); spawnT = 0; beatIdx = 0; clapT = 0;
+    ready = 0.8;
+    markers = newMarkers(); spawnT = 0; clapT = 0;
   }
 
   function markerY(t) {
@@ -67,32 +87,26 @@
   }
 
   function resolveTap() {
-    if (ready > 0 || done || finished) return;
+    if (ready > 0 || done || finished || clapT > 0) return;
     // find nearest unresolved marker near hit line
     var best = null, bestDist = 1e9;
     for (var i = 0; i < markers.length; i++) {
       var m = markers[i];
       if (m.done) continue;
-      var y = markerY(spawnT - m.t);
-      var d = Math.abs(y - HIT_Y);
+      var d = Math.abs(spawnT - m.t - TRAVEL);
       if (d < bestDist) { bestDist = d; best = m; }
     }
     clapT = 0.15;
-    if (best && bestDist < 130) {
+    if (best && bestDist <= HIT_WINDOW) {
       best.done = true;
-      var perfect = bestDist < 55;
-      hitStop = perfect ? 0.08 : 0.05;
+      var perfect = bestDist <= PERFECT_WINDOW;
       if (perfect) perfects++;
       beatsDone++;
-      game.feedback.good(CX, HIT_Y, { text: perfect ? 'PERFECT' : 'GOOD', color: perfect ? C.gold : C.ink });
+      game.feedback.good(CX, HIT_Y, { text: perfect ? 'PERFECT' : 'GOOD', color: perfect ? BRASS : C.paper });
       game.fx.burst(CX, HIT_Y, { color: C.accent, count: 10, speed: 260 });
-      game.audio.play('se_good', 0.35);
-      if (beatsDone === Math.ceil(TOTAL_BEATS / 2)) game.fx.popup('HALFWAY!', CX, H * 0.30, { color: C.accent, size: 38 });
-      if (beatsDone >= TOTAL_BEATS) { ok = true; finished = true; finish(); }
+      game.audio.tone(perfect ? 720 : 510, 0.055, { wave: 'triangle', volume: 0.22, slide: -260 });
     } else {
       misses++;
-      hitStop = 0.18;
-      shake = 0.14;
       game.feedback.bad(CX, HIT_Y, { text: 'MISS' });
       game.audio.play('se_bad', 0.35);
       if (misses >= MAX_MISS) { ok = false; finished = true; finish(); }
@@ -118,15 +132,29 @@
       var m = markers[i];
       if (m.done) continue;
       var dt2 = spawnT - m.t;
-      if (dt2 < -0.2 || dt2 > TRAVEL + 0.15) continue;
+      if (dt2 < -0.2 || dt2 > TRAVEL + HIT_WINDOW) continue;
       var y = markerY(dt2);
-      var near = Math.abs(y - HIT_Y) < 90;
-      game.draw.circle(CX, y, near ? 30 : 22, near ? C.accent : C.ink, near ? 1 : 0.6);
+      var near = Math.abs(dt2 - TRAVEL) <= PERFECT_WINDOW;
+      game.draw.circle(CX, y, near ? 38 : 30, near ? BRASS : '#b7634d', 1);
+      game.draw.circle(CX, y, 15, near ? '#fff0c8' : '#ebad86', 1);
     }
   }
 
   function drawClapper(open) {
-    game.draw.sprite(open ? CLAPPER_OPEN : CLAPPER_SHUT, { '#': C.ink }, CX, HIT_Y - 210, 34, { anchor: 'center' });
+    var y = H * 0.76;
+    if (!open) {
+      game.draw.circle(CX, y, 72, '#f6cf8344');
+      game.draw.line(CX - 28, y - 84, CX - 70, y - 116, BRASS, 6);
+      game.draw.line(CX + 28, y - 84, CX + 70, y - 116, BRASS, 6);
+    }
+    for (var side of [-1, 1]) {
+      var x = CX + side * (open ? 160 : 116);
+      var tip = CX + side * (open ? 43 : 6);
+      game.draw.line(x, y + 34, tip, y - 34, '#27151b', 72);
+      game.draw.line(x, y + 34, tip, y - 34, '#b46a43', 58);
+      game.draw.line(x, y + 19, tip, y - 47, '#e2a16a', 7);
+      game.draw.circle(x, y + 34, 12, BRASS);
+    }
   }
 
   var demo = { t: 0, gx: CX, gy: H * 0.86, press: false };
@@ -139,9 +167,6 @@
       var m = markers[i];
       if (m.done) continue;
       var d = spawnT - m.t;
-      if (d >= 0 && d <= dt * 1.5 + 0.02) {
-        // marker crosses spawn moment isn't the hit; wait for reaching hit line instead
-      }
       var y = markerY(d);
       if (!m.done && d >= 0 && Math.abs(y - HIT_Y) < 20) {
         m.done = true; demo.press = true; clapT = 0.15;
@@ -160,12 +185,12 @@
       drawMarkers();
       drawClapper(clapT <= 0);
       game.draw.hand(demo.gx, demo.gy, { press: demo.press, scale: 20 });
-      txt(GAME_TITLE, W / 2, H * 0.08, 46, C.ink);
+      txt(GAME_TITLE, W / 2, H * 0.08, 46, C.paper);
       txt('BEST ' + (game.best > 0 ? game.best : '-'), W / 2, H * 0.12, 24, C.accent);
       if (Math.floor(game.time.elapsed * 1.8) % 2 === 0) {
         txt('► 100円 投入 ◄', W / 2, H * 0.94, 40, C.accent);
       } else {
-        txt('INSERT COIN', W / 2, H * 0.94, 28, C.ink);
+        txt('INSERT COIN', W / 2, H * 0.94, 28, C.paper);
       }
       return;
     }
@@ -173,10 +198,10 @@
     if (state === S.RESULT) {
       stageBg();
       drawClapper(true);
-      txt(ok ? 'CLEAR' : 'GAME OVER', W / 2, H * 0.08, 50, ok ? C.ink : C.bad);
+      txt(ok ? 'CLEAR' : 'GAME OVER', W / 2, H * 0.08, 50, ok ? C.paper : BRASS);
       txt('PERFECT ' + perfects + ' / MISS ' + misses, W / 2, H * 0.13, 28, C.accent);
-      if (!ok) txt('あと' + (TOTAL_BEATS - beatsDone) + '拍!', W / 2, H * 0.18, 24, C.ink);
-      if (Math.floor(game.time.elapsed * 2) % 2 === 0) txt('TAP TO CONTINUE', W / 2, H * 0.94, 26, C.ink);
+      if (!ok) txt('あと' + (TOTAL_BEATS - beatsDone) + '拍!', W / 2, H * 0.18, 24, C.paper);
+      if (Math.floor(game.time.elapsed * 2) % 2 === 0) txt('TAP TO CONTINUE', W / 2, H * 0.94, 26, C.paper);
       return;
     }
 
@@ -184,38 +209,41 @@
       endWait -= dt;
       if (endWait <= 0) {
         state = S.RESULT;
-        if (ok) game.end.success(perfects, { perfects: perfects, misses: misses, beats: TOTAL_BEATS });
-        else game.end.failure({ perfects: perfects, misses: misses, beats: TOTAL_BEATS });
+        if (ok) game.end.success(perfects, { perfects: perfects, misses: misses, beats: beatsDone });
+        else game.end.failure({ perfects: perfects, misses: misses, beats: beatsDone });
       }
-    } else if (hitStop > 0) {
-      hitStop -= dt;
     } else if (ready > 0) {
       ready -= dt;
-      if (ready <= 0) game.audio.play('se_tap');
     } else if (!finished) {
+      var previousT = spawnT;
       spawnT += dt;
       // auto-miss markers that fell past the line unclapped
       for (var i = 0; i < markers.length; i++) {
         var m = markers[i];
+        var beat = m.t + TRAVEL;
+        if (previousT < beat && spawnT >= beat) {
+          game.audio.tone(SONG[i % SONG.length], GAP * 0.55, { wave: 'triangle', volume: 0.1 });
+        }
         if (m.done) continue;
         var d = spawnT - m.t;
-        if (d > TRAVEL + 0.16) {
+        if (d > TRAVEL + HIT_WINDOW) {
           m.done = true; misses++;
           game.feedback.bad(CX, HIT_Y, { text: 'MISS' });
-          shake = 0.1;
           game.audio.play('se_bad', 0.3);
-          if (misses >= MAX_MISS) { ok = false; finished = true; finish(); }
+          if (misses >= MAX_MISS) { ok = false; finished = true; finish(); break; }
         }
+      }
+      if (!done && spawnT > (TOTAL_BEATS - 1) * GAP + TRAVEL + HIT_WINDOW) {
+        ok = true; finished = true; finish();
       }
     }
     if (clapT > 0) clapT -= dt;
-    if (shake > 0) shake -= dt;
 
     stageBg();
     if (!finished) drawMarkers();
     drawClapper(clapT <= 0);
 
-    txt(beatsDone + ' / ' + TOTAL_BEATS, W / 2, H * 0.06, 32, C.ink);
+    txt(beatsDone + ' / ' + TOTAL_BEATS, W / 2, H * 0.06, 32, C.paper);
     game.draw.rect(60, 150, W - 120, 16, '#00000022');
     for (var k = 0; k < MAX_MISS; k++) {
       game.draw.circle(W - 90 - k * 44, 158, 12, k < misses ? C.bad : '#00000030');
@@ -224,7 +252,6 @@
   });
 
   game.onStart(function() {
-    game.audio.melody([['D4', 0.25], ['A4', 0.25], ['D5', 0.25], ['A4', 0.25]], { tempo: 84, wave: 'triangle', volume: 0.07, loop: true });
     state = S.ATTRACT;
     initGame();
   });

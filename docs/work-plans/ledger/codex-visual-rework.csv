@@ -197,3 +197,4 @@ rhythm/K-DS-0031v2-highland-sky-lantern-flick.js,needs_review,天灯の上向き
 rhythm/K-DS-0031v3-rooftop-spring-balloon.js,needs_review,ばねの目盛りと旗が揃う発射タイミングを台の強調と文字で提示,Chromiumで旗とばねと高さ帯を確認,下へドラッグして2種の拍子で8個全PERFECT・無操作と連打で失敗,unverified
 rhythm/K-DS-0032v2-barber-chair-nod.js,needs_review,会話とラジオが止まる拍だけ下へなぞる合図を表示,Chromiumで床屋と無音の操作域を確認,無音の8回を下ドラッグで全PERFECT・無操作と連打で失敗,unverified
 rhythm/K-DS-0034v2-marble-shop-rubber-bed.js,needs_review,引き具合と玉が受け台に触れる拍に操作指示を連動,Chromiumで冷まし棚とゴム台を確認,四つのテンポで14玉全PERFECT・無操作と連打で失敗,unverified
+rhythm/K-DS-0037-clapper-song-beat.js,needs_review,舞台袖の幕と木の拍子木を描き直し打点の発光と曲の拍と打音を同期,Chromiumでタイトルとプレイを撮影・画面の打点と判定幅を確認,8拍全PERFECTと2ミスからのクリア・無操作と連打で失敗,unverified
