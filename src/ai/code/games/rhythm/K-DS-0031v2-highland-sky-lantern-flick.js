@@ -404,6 +404,7 @@
     game.draw.sprite(OVAL, SHADOW_PAL, HAND_X, H * 0.955, 26, { anchor: 'center', alpha: 0.55 });
     game.draw.sprite(YOUTH[r.pose], YOUTH_PAL, HAND_X, H * 0.835, 20, { anchor: 'center' });
     // 手の上の天灯(押して上へ払うと持ち上がる)
+    if (state === S.PLAYING && !over && readyT <= 0) txt('合図灯が光る拍で上に弾く', W / 2, H - 49, 45, PAPER);
     if (r.inHand) {
       var ly = HAND_Y - r.lift + Math.sin(tt * 2.4) * 4;
       game.draw.circle(HAND_X, ly, 90, GOLD, 0.12 + 0.05 * Math.sin(tt * 4));

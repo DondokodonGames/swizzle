@@ -473,6 +473,10 @@
       game.draw.circle(PH_X, PH_Y, rr, INK, 0.18);
       game.draw.circle(PH_X, PH_Y, rr - 12, PAPER, 0.18);
     }
+    if (state === S.PLAYING && !over && readyT <= 0) {
+      var resp = r.rounds.some(function(rd) { return r.t >= barStart(rd.rb) && r.t < barStart(rd.rb + 1); });
+      txt(resp ? '同じ回数だけ指を払って締める' : '親方のネジが回った回数を数える', W / 2, H - 61, 45, INK);
+    }
   }
 
   function drawStroke() {

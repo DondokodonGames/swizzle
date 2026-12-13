@@ -191,3 +191,6 @@ rhythm/K-DS-0027v2-clockwork-theater-twin-doors.js,needs_review,針が別々の�
 rhythm/K-DS-0027v3-sundial-garden-lizard-peek.js,needs_review,影と金の印が合う拍を明示・曇りの間は拍を数える指示を表示,Chromiumで石像と影と雲を確認,曇り2回を含む9回すべてPERFECT・放置と連打は失敗,unverified
 rhythm/K-DS-0028v2-paddle-steamer-crank.js,needs_review,反時計回りの入力と蒸気の中で三拍一周を保つ指示を表示,Chromiumで外輪とクランクと湯気を確認,ドラッグを続け全7小節21拍成功・放置とタップ連打は失敗,unverified
 rhythm/K-DS-0030v2-bike-shop-spoke-break.js,needs_review,溜めと離す場所を説明し無音区間で拍を数える指示を表示,Chromiumでスポークとレコードと星の目印を確認,無音2回を含む6本全PERFECT・放置と連打は失敗,unverified
+rhythm/K-DS-0030v3-chair-shop-screw-echo.js,needs_review,親方の回数を数える手番と返す手番の操作を明示,Chromiumで椅子と左右のネジを確認,12回全PERFECTかつ全4脚で同じ拍のボーナス・無操作と連打は失敗,unverified
+rhythm/K-DS-0031-signal-launch-timing.js,needs_review,河岸と紙灯籠を描画・合図音と押して離す指示を追加・押した指だけ離したとき判定,Chromiumで灯籠と点灯を確認,長押しから指を離して5回全成功・無操作と連打は失敗,unverified
+rhythm/K-DS-0031v2-highland-sky-lantern-flick.js,needs_review,天灯の上向きの弾き方と合図灯の拍を明示,Chromiumで手元と夜空の天灯を確認,14個すべてPERFECTかつ星の川へ到達・無操作と連打は失敗,unverified
