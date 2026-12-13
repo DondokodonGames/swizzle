@@ -188,3 +188,6 @@ rhythm/K-DS-0020v3-sunflower-freeze-pump.js,needs_review,伴奏と休符の指�
 rhythm/K-DS-0022v3-choir-riser-bow-count.js,needs_review,数える時間と会釈を受け付ける拍を明示,Chromiumで雛壇と操作域を確認,表拍と裏拍の17回全PERFECTで4ラウンド完了・無操作と連打で失敗,unverified
 rhythm/K-DS-0023v2-deepsea-tag-scanner.js,needs_review,読み取り枠が標識に合った拍を下線と文字で明示,Chromiumで深海魚と枠の重なりを確認,16尾の標識すべてPERFECTで読み取り・無操作と連打で失敗,unverified
 rhythm/K-DS-0027v2-clockwork-theater-twin-doors.js,needs_review,針が別々の扉を指す拍と二本指を使う操作を明示,Chromiumで針と扉を確認,二本指の同時押し10回全PERFECT・無操作と連打で失敗,unverified
+rhythm/K-DS-0027v3-sundial-garden-lizard-peek.js,needs_review,影と金の印が合う拍を明示・曇りの間は拍を数える指示を表示,Chromiumで石像と影と雲を確認,曇り2回を含む9回すべてPERFECT・放置と連打は失敗,unverified
+rhythm/K-DS-0028v2-paddle-steamer-crank.js,needs_review,反時計回りの入力と蒸気の中で三拍一周を保つ指示を表示,Chromiumで外輪とクランクと湯気を確認,ドラッグを続け全7小節21拍成功・放置とタップ連打は失敗,unverified
+rhythm/K-DS-0030v2-bike-shop-spoke-break.js,needs_review,溜めと離す場所を説明し無音区間で拍を数える指示を表示,Chromiumでスポークとレコードと星の目印を確認,無音2回を含む6本全PERFECT・放置と連打は失敗,unverified

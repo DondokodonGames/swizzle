@@ -599,6 +599,9 @@ var STYLE = { bg: ['#000000', '#2038d8'], main: ['#28d8d8', '#f0f0f0', '#e8e828'
     drawShip(t);
     drawEngineRoom(t);
     drawCrank(t);
+    if (state === S.PLAYING && !over) {
+      label(beatN >= FOG_BEAT ? '蒸気の中でも三拍で一周' : '取っ手を押したまま反時計回り', W / 2, H - 52, 46, WHT);
+    }
     for (var s = 0; s < H; s += 8) game.draw.rect(0, s, W, 2, K0, 0.12);
   }
 

@@ -362,6 +362,15 @@
     drawStatues();
     if (cover > 0) game.draw.rect(0, 440, W, 1080, '#002858', 0.32 * cover);
     drawLamps(cover);
+    if (state === S.PLAYING && running && !over) {
+      var b = Math.round(songT / SPB);
+      var cue = cover < 0.5 && !isBreak(b) && cueIndex(b) >= 0 && !judged[b] && Math.abs(songT - b * SPB) <= GOOD_W;
+      if (cue) {
+        var stone = statuePos(statueOfBeat(b));
+        game.draw.line(stone.x - 42, stone.y + 109, stone.x + 42, stone.y + 109, C.gold, 10);
+      }
+      label(isBreak(b) ? '雲の間は拍を数える' : '影が金の印を指したら石像を押す', W / 2, H - 55, 46, C.white);
+    }
     for (var i = 0; i < rings.length; i++) {
       var r = rings[i], d = snap(48 - r.t * 120);
       game.draw.rect(r.x - d, r.y - d, 16, 16, C.white); game.draw.rect(r.x + d - 16, r.y - d, 16, 16, C.white);

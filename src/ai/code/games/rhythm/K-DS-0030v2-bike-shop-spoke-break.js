@@ -548,6 +548,10 @@
     drawMeter(r);
     drawMechanic(r, tt);
     if (r.dark) game.draw.rect(0, 230, W, 1160, INK, 0.28);
+    if (state === S.PLAYING && !over && readyT <= 0) {
+      var words = r.dark ? '音が消えても拍を数える' : r.holding ? '光点が星に届いたら離す' : '押したまま力を溜める';
+      txt(words, W / 2, H - 49, 46, '#fff5d1');
+    }
   }
 
   function drawResult() {
