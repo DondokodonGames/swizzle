@@ -38,11 +38,23 @@
     game.draw.text(str, x, y, { size: sz, color: color, bold: true, align: align || 'center' });
   }
 
-  var SLED_SPRITE = ['..##..', '.####.', '######', '.#..#.'];
+  var SLED_SPRITE = ['...kkkk...','..krrrrk..','..kgwwgk..','...kssk...','..kbbbbk..','.kkbbbbkk.','k########k','kkkkkkkkkk'];
 
   function bg() {
     game.draw.gradient(0, H, [[0, C.bg2], [1, C.bg]]);
-    for (var i = 0; i < 6; i++) game.draw.line(W * (0.1 + i * 0.16), 0, W * 0.5, H * 0.5, C.snowShadow, 3);
+    game.draw.line(W * 0.2, SLED_Y, W * 0.43, SLED_Y - 900, '#a0b8cf', 6);
+    game.draw.line(W * 0.8, SLED_Y, W * 0.57, SLED_Y - 900, '#a0b8cf', 6);
+    for (var tree = 0; tree < 15; tree++) {
+      var ty = 420 + (tree * 193 + game.time.elapsed * 120) % 1230;
+      var tx = tree % 2 ? W * 0.11 : W * 0.89;
+      var lean = tree % 2 ? 9 : -9;
+      game.draw.line(tx, ty, tx + lean, ty - 100, '#627c91', 7);
+      for (var branch = 1; branch < 4; branch++) {
+        var by = ty - 98 + branch * 19;
+        game.draw.line(tx, by, tx - 16 * branch, by + 22, '#7b9da9', 7);
+        game.draw.line(tx, by, tx + 16 * branch, by + 22, '#7b9da9', 7);
+      }
+    }
   }
 
   function drawVoxel(cx, cy, size, topC, leftC, rightC) {
@@ -54,21 +66,22 @@
   function drawRock(r) {
     var y = SLED_Y - 900 + r.t * 900;
     var scale = 30 + r.t * 60;
-    if (r.t > 0.55 && r.t < 0.78) {
-      var blink = Math.floor(game.time.elapsed * 10) % 2 === 0;
-      if (blink) game.draw.circle(r.x, y, scale + 20, C.bad, 0.25);
+    if (r.t > 0.48) {
+      game.draw.circle(r.x, SLED_Y, 90, C.bad, 0.26);
+      game.draw.line(r.x - 27, SLED_Y - 27, r.x + 27, SLED_Y + 27, C.bad, 8);
+      game.draw.line(r.x + 27, SLED_Y - 27, r.x - 27, SLED_Y + 27, C.bad, 8);
     }
     drawVoxel(r.x, y, scale, C.rockTop, C.rockLeft, C.rockRight);
   }
 
   function drawSled(x) {
     game.draw.circle(x + 4, SLED_Y + 44, 60, '#00000020');
-    game.draw.sprite(SLED_SPRITE, { '#': C.sled }, x, SLED_Y, 20, { anchor: 'center' });
+    game.draw.sprite(SLED_SPRITE, { '#': C.sled, k: '#35445d', r: '#d47561', g: '#6f9bb3', w: '#eff8dc', s: '#e9c5a6', b: '#47668a' }, x, SLED_Y, 13, { anchor: 'center' });
     game.draw.rect(x - 50, SLED_Y + 30, 100, 14, C.sledDark);
   }
 
   function newRock() {
-    var side = Math.random() < 0.5 ? -1 : 1;
+    var side = thrown % 3 === 0 ? 0 : Math.random() < 0.5 ? -1 : 1;
     return { x: LANE_X + side * LANE_RANGE, t: 0, dur: Math.max(0.9, 1.5 - thrown * 0.08), resolved: false };
   }
 
@@ -131,6 +144,7 @@
     if (!finished) {
       spawnT -= dt;
       if (spawnT <= 0 && thrown < TOTAL) {
+        game.audio.tone(210, 0.21, { wave: 'triangle', volume: 0.14, slide: 115 });
         rocks.push(newRock());
         thrown++;
         spawnT = 1.5 + Math.random() * 0.4;
@@ -146,7 +160,7 @@
     var holdX = null;
     for (var i = 0; i < rocks.length; i++) {
       var r = rocks[i];
-      if (r.t > 0.3) { holdX = LANE_X - (r.x - LANE_X); demo.gx = holdX; demo.press = true; }
+      if (r.t > 0.3) { holdX = r.x >= LANE_X ? LANE_X - LANE_RANGE : LANE_X + LANE_RANGE; demo.gx = holdX; demo.press = true; }
     }
     if (holdX === null) demo.press = false;
     if (cyc < 6.0) stepGame(dt, holdX !== null ? holdX : sledX);

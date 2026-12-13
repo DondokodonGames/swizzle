@@ -59,3 +59,5 @@ race/J-3DSDSDSTOP10-0016-paper-doll-screen-dash.js,needs_review,障子の穴が�
 race/D-20172021-0051-relay-line-swerve.js,needs_review,車体と路肩を描き直し・カーブの方向を矢印で明示・左右の通過音を区別,Chromiumで矢印とブースト表示を確認,30Hzブラウザでカーブ3つとブースト1つでクリア・放置で失敗,unverified
 race/D-20172021-0001-tube-slide-sprint.js,needs_review,浮き輪に乗る人物と流れる水を描き直し・レーン境界を中央に合わせ・仕切りの模様と左右の移動音を追加,Chromiumで障害と3レーン表示を確認,30Hzブラウザで仕切り5枚を抜けてクリア・放置で失敗,unverified
 race/J-GC4-0027-gorge-mail-canoe.js,needs_review,岩壁と舟の航跡を描き足し・漕ぐ方向と受付の残り時間をブイに表示,Chromiumで矢印と急流の表示を確認,30Hzブラウザで全10関門をミスなしで通過・放置で失敗,unverified
+race/I-GBA-0064-sled-boulder-dodge.js,needs_review,雪道と橇の乗り手を描き直し・岩の到達位置を印で表示・岩の出現音を追加・中央でも回避が必要になるよう調整,Chromiumで危険の印と横移動を確認,30Hzブラウザで岩6個を回避しクリア・放置時は中央の岩に衝突,unverified
+race/J-N6424-0027-windup-bumper-clear.js,needs_review,車と競技場の縁を描き直し・実際の長押しと離す操作で発進・届く距離を表示・衝突時に自車を止める,Chromiumで発進方向と蓄力を表示,30Hzブラウザで4回の長押しと解放で4台を押し出し・放置で失敗,unverified

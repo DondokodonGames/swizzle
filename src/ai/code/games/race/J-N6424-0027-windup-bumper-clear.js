@@ -34,7 +34,7 @@
     game.draw.text(str, x, y, { size: sz, color: color, bold: true, align: align || 'center' });
   }
 
-  var CAR = ['.##.', '####', '####', '.##.'];
+  var CAR = ['..kkkk..','.k####k.','kw####wk','kgssssgk','kgssssgk','k######k','.krrrrk.','..kkkk..'];
 
   function bg() {
     var pulse = 0.03 + 0.03 * Math.sin(game.time.elapsed * 1.3);
@@ -42,6 +42,12 @@
     game.draw.rect(0, 0, W, H, C.gold, pulse * 0.15);
     game.draw.circle(ARENA_CX, ARENA_CY, ARENA_R, C.arenaEdge);
     game.draw.circle(ARENA_CX, ARENA_CY, ARENA_R - 26, C.arena);
+    game.draw.circle(ARENA_CX, ARENA_CY, ARENA_R - 45, '#314258', 0.65);
+    for (var tile = 0; tile < 36; tile++) {
+      var ang = tile * Math.PI / 18;
+      game.draw.line(ARENA_CX + Math.cos(ang) * (ARENA_R - 22), ARENA_CY + Math.sin(ang) * (ARENA_R - 22),
+        ARENA_CX + Math.cos(ang) * (ARENA_R - 5), ARENA_CY + Math.sin(ang) * (ARENA_R - 5), tile % 2 ? '#dfaa6b' : '#514663', 12);
+    }
   }
 
   var player, rivals, cleared, chargeDir, charging, chargeT, roundClock, halfCalled;
@@ -66,23 +72,36 @@
     ready = 0.8; hitStop = 0; shake = 0;
   }
 
+  function carPalette(body) {
+    return { '#': body, k: '#283144', w: '#edd8b0', r: '#cc6960', g: '#5f6d8b', s: '#95c0bf' };
+  }
+
+  function pushRange() {
+    return 125 + Math.min(1, chargeT / 0.5) * 510;
+  }
+
   function drawScene() {
     for (var i = 0; i < rivals.length; i++) {
       var r = rivals[i];
       if (!r.alive) continue;
       var bob = Math.sin(game.time.elapsed * 3 + i) * 4;
-      game.draw.sprite(CAR, { '#': C.rival }, r.x, r.y + bob, 12, { anchor: 'center' });
+      game.draw.sprite(CAR, carPalette(C.rival), r.x, r.y + bob, 10, { anchor: 'center' });
     }
     var chargeGlow = charging ? Math.min(1, chargeT / 0.5) : 0;
     if (charging) {
-      game.draw.line(player.x, player.y, player.x + chargeDir.x * 90, player.y + chargeDir.y * 90, C.gold, 6 + chargeGlow * 6);
+      var range = pushRange();
+      var num = Math.ceil(range / 26);
+      for (var dot = 1; dot <= num; dot++) {
+        var len = range * dot / num;
+        game.draw.circle(player.x + chargeDir.x * len, player.y + chargeDir.y * len, dot === num ? 13 : 5, C.gold, 0.75);
+      }
     }
     game.draw.circle(player.x, player.y, 30 + chargeGlow * 10, C.playerDark, 0.5);
-    game.draw.sprite(CAR, { '#': C.player }, player.x, player.y, 13, { anchor: 'center' });
+    game.draw.sprite(CAR, carPalette(C.player), player.x, player.y, 11, { anchor: 'center' });
   }
 
   function launchPush(x, y) {
-    if (finished || ready > 0 || charging) return;
+    if (finished || ready > 0 || charging || player.travel > 0) return;
     var dx = x - player.x, dy = y - player.y;
     var len = Math.hypot(dx, dy) || 1;
     chargeDir = { x: dx / len, y: dy / len };
@@ -93,19 +112,16 @@
   function releasePush() {
     if (!charging) return;
     charging = false;
-    var power = 620 + Math.min(1, chargeT / 0.5) * 420;
-    player.vx = chargeDir.x * power; player.vy = chargeDir.y * power;
-    game.audio.play('se_jump', 0.3);
+    player.travel = pushRange(); player.dx = chargeDir.x; player.dy = chargeDir.y;
+    game.audio.tone(240 + Math.min(1, chargeT / 0.5) * 260, 0.16, { wave: 'triangle', volume: 0.16, slide: 165 });
   }
 
   game.onTap(function(x, y) {
     if (state === S.ATTRACT) { game.audio.play('se_coin'); state = S.PLAYING; initGame(); return; }
     if (state === S.RESULT) { state = S.ATTRACT; initGame(); demo.t = 0; return; }
-    if (state === S.PLAYING) {
-      if (!charging) launchPush(x, y);
-      else releasePush();
-    }
   });
+  game.onPress(function(x, y) { if (state === S.PLAYING) launchPush(x, y); });
+  game.onRelease(function() { if (state === S.PLAYING) releasePush(); });
 
   function finish() {
     if (state === S.ATTRACT || done) return;
@@ -116,18 +132,20 @@
 
   function stepPhysics(dt) {
     if (charging) chargeT += dt;
-    if (player.vx || player.vy) {
-      player.x += player.vx * dt; player.y += player.vy * dt;
-      player.vx *= Math.max(0.45, 1 - 0.5 * dt); player.vy *= Math.max(0.45, 1 - 0.5 * dt);
+    if (player.travel > 0) {
+      var step = Math.min(player.travel, 870 * dt);
+      player.travel -= step;
+      player.x += player.dx * step; player.y += player.dy * step;
       for (var i = 0; i < rivals.length; i++) {
         var r = rivals[i];
-        if (!r.alive) continue;
+        if (!r.alive || r.vx || r.vy) continue;
         var d = Math.hypot(player.x - r.x, player.y - r.y);
         if (d < 70) {
-          var nx = (r.x - player.x) / (d || 1), ny = (r.y - player.y) / (d || 1);
-          r.vx = nx * 900; r.vy = ny * 900;
+          r.vx = player.dx * 900; r.vy = player.dy * 900;
+          player.travel = 0;
           game.audio.play('se_break', 0.3);
           game.fx.shake(6, 0.1);
+          break;
         }
       }
       var distFromCenter = Math.hypot(player.x - ARENA_CX, player.y - ARENA_CY);
