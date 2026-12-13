@@ -247,6 +247,14 @@
       game.draw.rect(W / 2 - half * 0.45, y, 10 * sc + 1, 6, C.rut, 0.6);
       game.draw.rect(W / 2 + half * 0.45, y, 10 * sc + 1, 6, C.rut, 0.6);
     }
+    for (var tuft = 0; tuft < 14; tuft++) {
+      var td = (tuft * 13 + 126 - dist % 126) % 70;
+      var ts = scaleAt(td), ty = yAt(td);
+      var tx = W / 2 + (tuft % 2 ? 1 : -1) * (426 * ts);
+      for (var reed = -1; reed <= 1; reed++) {
+        game.draw.line(tx, ty, tx + reed * 34 * ts, ty - (52 - Math.abs(reed) * 13) * ts, '#877d56', 3 + 6 * ts);
+      }
+    }
     // ゴール旗(近づくと大きく)
     var gd = GOAL - dist;
     if (gd < 70) {
@@ -321,6 +329,9 @@
     for (var s = -1; s <= 1; s += 2) {
       var cx = W / 2 + s * 250;
       var lit = tapFlash.t > 0 && tapFlash.side === s;
+      var drift = theta + omega * 0.26;
+      var counter = Math.abs(drift) > 0.32 && s * drift < 0 && state !== S.RESULT;
+      if (counter) game.draw.circle(cx, PAD_Y, 179, C.gold, 0.7);
       game.draw.circle(cx, PAD_Y, 150, C.white, 1);
       game.draw.circle(cx, PAD_Y, 138, lit ? C.gold : (s < 0 ? C.blue : C.railR), 1);
       game.draw.circle(cx, PAD_Y, 138, C.white, 0.1 + 0.08 * Math.sin(t * 4 + s));
@@ -380,7 +391,7 @@
     if (state !== S.PLAYING) return;
     var side = x < W / 2 ? -1 : 1;
     if (lean(side)) {
-      game.audio.tone(side < 0 ? 520 : 620, 0.05, { wave: 'square', volume: 0.06 });
+      game.audio.tone(side < 0 ? 400 : 545, 0.08, { wave: 'triangle', volume: 0.13, slide: -70 });
       game.fx.burst(W / 2 + side * 250, PAD_Y, { color: C.gold, count: 5, speed: 160 });
     } else {
       game.audio.play('se_tap', 0.1);

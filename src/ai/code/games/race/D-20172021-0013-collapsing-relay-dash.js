@@ -45,8 +45,8 @@
   }
 
   var RUN_FRAMES = [
-    ['.##.', '####', '.##.', '#..#'],
-    ['.##.', '####', '.##.', '.##.'],
+    ['...kkkk...','..khhhhk..','..kswwsk..','...kssk...','.kkbbbbkk.','ksbbbbbbsk','..kbbbbk..','...k..k...','..kk..kk..'],
+    ['...kkkk...','..khhhhk..','..kswwsk..','...kssk...','..kbbbbk..','.ksbbbsk..','..kbbbbk..','...kkkk...','..kk......'],
   ];
 
   function bg(rc) {
@@ -70,7 +70,10 @@
   function buildGates() {
     var arr = [];
     for (var i = 0; i < GATE_COUNT; i++) {
-      arr.push({ spawnAt: i * GATE_GAP_T + 1.0, laneY: LANES[Math.floor(Math.random() * 3)], passed: false });
+      var arrival = i * GATE_GAP_T + 1 + TRAVEL;
+      var cycle = arrival % PEND_PERIOD;
+      if (cycle < PEND_ACTIVE + 0.25) arrival += PEND_ACTIVE + 0.25 - cycle;
+      arr.push({ spawnAt: arrival - TRAVEL, laneY: LANES[Math.floor(Math.random() * 3)], passed: false });
     }
     return arr;
   }
@@ -95,15 +98,23 @@
 
   function drawScene() {
     var runFrame = Math.floor(game.time.elapsed * 10) % 2;
+    var next = null;
     for (var i = 0; i < gates.length; i++) {
       var g = gates[i];
       if (roundClock < g.spawnAt || g.passed) continue;
       var gx = gateX(g);
       if (gx < -60 || gx > W + 60) continue;
+      if (!next || gx < next.x) next = { x: gx, y: g.laneY };
       game.draw.rect(gx - 22, 0, 44, g.laneY - GAP_H / 2, C.gate);
       game.draw.rect(gx - 22, g.laneY + GAP_H / 2, 44, H - (g.laneY + GAP_H / 2), C.gate);
       game.draw.rect(gx - 22, g.laneY - GAP_H / 2 - 6, 44, 6, C.gateEdge);
       game.draw.rect(gx - 22, g.laneY + GAP_H / 2, 44, 6, C.gateEdge);
+    }
+    if (next && next.x - CX < 490) {
+      var half = GAP_H / 2 - CHAR_R;
+      game.draw.line(CX + 62, next.y - half, CX + 62, next.y + half, C.gateEdge, 6);
+      game.draw.line(CX + 48, next.y - half, CX + 76, next.y - half, C.gateEdge, 6);
+      game.draw.line(CX + 48, next.y + half, CX + 76, next.y + half, C.gateEdge, 6);
     }
     // pendulum
     var pendModT = roundClock % PEND_PERIOD;
@@ -117,7 +128,12 @@
       game.draw.circle(CX, py, PEND_R, C.pendulumGlow, 0.35);
       game.draw.circle(CX, py, PEND_R * 0.7, C.pendulum);
     }
-    game.draw.sprite(RUN_FRAMES[runFrame], { '#': C.runner }, CX, charY, 26, { anchor: 'center' });
+    if (pendModT >= PEND_PERIOD - 0.2 || pendModT < PEND_ACTIVE) {
+      var safeY = H * 0.83;
+      game.draw.line(CX - 36, safeY - 34, CX, safeY, C.gold, 8);
+      game.draw.line(CX, safeY, CX + 36, safeY - 34, C.gold, 8);
+    }
+    game.draw.sprite(RUN_FRAMES[runFrame], { k: '#3d2e53', h: '#e79964', s: '#eac2a9', w: '#f6e5bc', b: C.runner }, CX, charY, 14, { anchor: 'center' });
   }
 
   function fail(x, y, label) {
@@ -172,7 +188,7 @@
       if (t >= 1) g.passed = true;
     }
     var pendModT = roundClock % PEND_PERIOD;
-    if (pendModT >= PEND_PERIOD - PEND_WARN) targetY = H * 0.5;
+    if (pendModT >= PEND_PERIOD - 0.2 || pendModT < PEND_ACTIVE) targetY = H * 0.83;
     charY += (targetY - charY) * Math.min(1, dt * 6);
     demo.gx = CX; demo.gy = charY; demo.press = true;
   }
@@ -227,7 +243,7 @@
           if (Math.abs(charY - g.laneY) > GAP_H / 2 - CHAR_R) { fail(CX, charY, 'MISS'); break; }
           cleared++;
           game.feedback.good(CX, charY, { text: 'PASS', color: C.good });
-          game.audio.play('se_good', 0.25);
+          game.audio.tone(420 + cleared * 47, 0.12, { wave: 'triangle', volume: 0.16, slide: 96 });
           if (!halfCalled && cleared === Math.ceil(GATE_COUNT / 2)) {
             halfCalled = true;
             game.fx.popup('NICE', CX, charY - 90, { color: C.gold, size: 32 });

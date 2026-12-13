@@ -67,3 +67,5 @@ race/J-N6424-0001-balloon-cart-dash.js,needs_review,雲とカートの乗り手�
 race/J-N6434-0032-burrow-drill-dash.js,needs_review,地層に岩の筋を追加・通れる幅と上下にこする操作を表示・掘削速度に合わせて音を変化,Chromiumで岩盤の裂け目と操作面を確認,30Hzブラウザで岩に当たらず深さ360に到達し宝石1個を取得・放置で失敗,unverified
 race/D-20132016-0046-cliff-courier-drift.js,needs_review,バンと路肩を描き直し・実際の走行範囲と岩の到達位置を表示・路肩を踏んだ音を追加,Chromiumで道の曲がりと岩の位置を確認,30Hzブラウザで岩5個を回避し完走・放置で失敗,unverified
 race/D-20172021-0072-dune-tunnel-roll.js,needs_review,相棒球体と砂壁を描き直し・穴に入れる高さを表示・指の高さを行き過ぎず追従・通過音を調整,Chromiumで穴の縁と球体の動きを確認,30Hzブラウザで7つの穴を抜けてクリア・放置で失敗,unverified
+race/D-20172021-0013-collapsing-relay-dash.js,needs_review,走者のアニメーションと関門の通過幅を描き直し・振り子への退避先を表示・関門と振り子が同時に来る時刻を調整・通過音を変化,Chromiumで隙間と退避先の表示を確認,30Hzブラウザで9関門を抜けてクリア・放置で失敗,unverified
+race/J-Switch-0038-mudflat-ostrich-lean.js,needs_review,泥道の草を描き足し・重心の動きに応じて補正方向を表示・左右の操作音を区別,Chromiumで傾きと操作パッドを確認,30Hzブラウザで重心の内部値を取得し転倒せず800m完走・放置で失敗,unverified
