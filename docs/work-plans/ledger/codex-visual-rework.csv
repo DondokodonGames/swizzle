@@ -204,3 +204,4 @@ rhythm/K-DS-0037v2-puppet-curtain-clapper.js,needs_review,幕の綱と拍子木�
 rhythm/K-DS-0037v3-pass-gate-board-turns.js,needs_review,見本と返しの案内を板木に表示して自分の札の発光と二人の木の打音を分けた,Chromiumで夜明けの関所と札の強調を撮影,四節10打全PERFECTと点灯直後の10GOODでクリア・相方の拍と連打と無操作で失敗,unverified
 rhythm/K-DS-0038-busker-finger-snap.js,needs_review,夜の路地と奏者を描き縮む輪と低音の拍を同期し指の打音と演出を追加,Chromiumでタイトルとプレイ画面を撮影,判定中央の8拍をミスなくクリア・無操作と連打で失敗,unverified
 rhythm/K-DS-0038v2-dining-car-swing-snap.js,needs_review,食堂車の左右の席と二本指の操作とトンネル待機を表示・レールの判定幅と指の打音を調整,Chromiumで食堂車とレールの表示を撮影,25拍全PERFECT・逆側と一本指と無操作で失敗,unverified
+rhythm/K-DS-0039-jump-clap-sync.js,needs_review,夕暮れの観客席と応援団を描き左右同時タップの合図をゲージと掛け声風の音に同期,Chromiumで観客席と左右のボタンを撮影,左右の二本指で6回成功・同じ側の二本指と一本指と無操作で失敗,unverified
