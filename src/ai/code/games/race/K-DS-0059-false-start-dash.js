@@ -37,12 +37,18 @@
     game.draw.text(str, x, y, { size: sz, color: color, bold: true, align: align || 'center' });
   }
 
-  var RUNNER = ['..##..', '.####.', '..##..', '.####.', '#.##.#'];
+  var RUNNER = ['...kkkk...','..khhhhk..','..kswssk..','...kssk...','.kkbbbbkk.','ksbbbbbbsk','..kbbbbk..','...kk.k...','..kk..kk..'];
 
   function bg() {
     game.draw.gradient(0, GATE_Y + 60, [[0, C.sky], [1, C.sky2]]);
     game.draw.rect(0, GATE_Y + 60, W, H - GATE_Y - 60, C.trackDark);
     for (var i = 0; i < 6; i++) game.draw.rect(0, GATE_Y + 100 + i * 60, W, 10, C.track);
+    for (var flag = 0; flag < 9; flag++) {
+      var fx = flag * 126 + 28;
+      var fy = GATE_Y - 380 + Math.sin(game.time.elapsed * 2 + flag) * 11;
+      game.draw.line(fx, fy, fx + 78, fy + 17, '#9a7b82', 4);
+      game.draw.line(fx + 20, fy + 2, fx + 32, fy + 32, flag % 2 ? '#cf947a' : '#88b3a8', 13);
+    }
     game.draw.rect(CX - 8, GATE_Y - 160, 16, 220, C.gateDark);
   }
 
@@ -121,12 +127,22 @@
   function drawGateLight(c) {
     var lit = c.phase === 'fake' ? C.flagFake : (c.phase === 'real' ? C.flagReal : '#88888833');
     var blink = c.phase === 'real' ? true : (Math.floor(game.time.elapsed * 8) % 2 === 0);
-    game.draw.circle(CX, GATE_Y - 150, 34, (c.phase !== 'wait' && blink) ? lit : '#88888833');
+    var y = GATE_Y - 150;
+    game.draw.circle(CX, y, 57, '#243748');
+    game.draw.circle(CX, y, 46, '#a28473');
+    game.draw.circle(CX, y, 34, (c.phase !== 'wait' && blink) ? lit : '#383448');
+    if (c.phase === 'fake') {
+      var tilt = Math.sin(game.time.elapsed * 20) * 21;
+      game.draw.line(CX + 45, y + 40, CX + 45 + tilt, y - 58, '#d0a588', 7);
+      game.draw.line(CX + 45 + tilt, y - 50, CX + 100 + tilt, y - 34, C.flagFake, 12);
+    } else if (c.phase === 'real') {
+      txt('いま押す', CX, y + 141, 52, C.white);
+    }
   }
 
   function drawRunner(x, dash) {
     var y = GATE_Y + 70 - dash * 20;
-    game.draw.sprite(RUNNER, { '#': C.white }, x + dash * 120, y, 22, { anchor: 'center' });
+    game.draw.sprite(RUNNER, { k: '#3d3550', h: '#e6ac64', s: '#eabfa4', w: '#f7efd4', b: '#6795ab' }, x + dash * 120, y, 16, { anchor: 'center' });
   }
 
   var demo = { t: 0, gx: CX, gy: GATE_Y - 150, press: false, c: null, rx: W * 0.1, rd: 0 };

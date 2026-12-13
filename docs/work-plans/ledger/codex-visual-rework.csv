@@ -78,3 +78,6 @@ race/D-20172021-0096-fork-shortcut-dash.js,needs_review,走者のバンダナと
 race/I-Switch2-0005-signal-flag-duel.js,needs_review,船着き場と監視役と信号灯を描き直し・受付中だけ点灯し押せる合図と音を表示,Chromiumで待機と点灯の区別を確認,30Hzブラウザで3回すべて受付時間内に押してクリア・放置で失敗,unverified
 race/I-Switch-0006-sled-launch-charge.js,needs_review,ペンギンと橇と雪を描き直し・着地予定点と離す合図を表示・蓄力に応じた発射音を追加,Chromiumで着地点と離す操作を確認,30Hzブラウザで目標枠に着地・放置で失敗,unverified
 race/J-3DSDSDSTOP10-0004-saltflat-weight-haul.js,needs_review,引き手と砂煙を描き直し・連打の回数と綱の張りを視覚化・砂丘と平地で引く音を区別,Chromiumで橇と綱と連打の表示を確認,30Hzブラウザで連打して90m到達・放置で失敗,unverified
+race/GH-PS-0104-redline.js,needs_review,車体後部と速度線を描き直し・シフトの受付を矢印で表示・変速音をギアで区別,Chromiumでスタート合図と回転計を確認,30Hzブラウザで発進を含む5操作がすべて成功し5.97秒・無操作は16.37秒,unverified
+race/I-GBA-0004-sled-dash.js,needs_review,橇と乗り手と雪煙を描き直し・次に蹴る側を表示し音を区別・最高速でも届かなかったゴール距離を修正,Chromiumで交互に蹴る合図を確認,30Hzブラウザで左右を交互に押し100%到達・放置で失敗,unverified
+race/K-DS-0059-false-start-dash.js,needs_review,旗と走者と信号装置を描き直し・フェイントを旗の揺れで示し本合図だけ押す指示を表示,Chromiumで合図とフェイントの画面を確認,30Hzブラウザで本合図だけ5回押しクリア・放置と早押しで失敗,unverified
