@@ -310,6 +310,12 @@ var STYLE = { bg: ['#1a3a78', '#2858a8'], main: ['#b07a40', '#4a9a40', '#f0e8d0'
       var wx = (w * 173 + t * 60) % W, wy = 300 + (w * 97) % 1100;
       game.draw.line(wx, wy, wx + 30, wy + 15, C.waterL, 3);
     }
+    var drift = Math.sin(t * 0.85) * 13;
+    for (var wake = 0; wake < 7; wake++) {
+      var wx2 = 118 + wake * 40 + drift;
+      var wy2 = 880 + wake * 42;
+      game.draw.line(wx2, wy2, wx2 + 30 + wake * 7, wy2 + 16, '#799cc8', 4);
+    }
     // 向こう岸(左上)と手前の岸(右下)
     fillPoly([0, 236, 520, 236, 0, 496], C.grass);
     fillPoly([0, 496, 520, 236, 560, 256, 0, 536], C.grassD);
@@ -446,7 +452,11 @@ var STYLE = { bg: ['#1a3a78', '#2858a8'], main: ['#b07a40', '#4a9a40', '#f0e8d0'
   }
 
   function drawPads(t, ti) {
-    var mine = running && ((!ti.call && ti.singer === YOU) || (ti.call && ti.next === YOU));
+    var mine = running && !ti.call && ti.singer === YOU;
+    var open = mine && NOTES.some(function(note, i) { return !nres[i] && Math.abs(note.T - songT) <= GOOD_W; });
+    if (state === S.PLAYING && running && ti.p >= 0) {
+      label(mine ? '同じ拍・同じ高さで歌う' : 'いまは舟歌を聞く', W / 2, 1880, 46, C.cream);
+    }
     for (var s = 0; s < 2; s++) {
       var pitch = s === 0 ? 'L' : 'H';
       var cx = s === 0 ? 290 : 790, cy = 1660, hw = 210, hh = 105;
@@ -458,6 +468,8 @@ var STYLE = { bg: ['#1a3a78', '#2858a8'], main: ['#b07a40', '#4a9a40', '#f0e8d0'
       fillPoly([cx - hw, cy - z, cx, cy + hh - z, cx, cy + hh, cx - hw, cy], colD);
       fillPoly([cx, cy + hh - z, cx + hw, cy - z, cx + hw, cy, cx, cy + hh], C.ink);
       diamond(cx, cy - z, hw, hh, col);
+      if (open) game.draw.line(cx - 57, cy + 126, cx + 57, cy + 126, C.cream, 10);
+      label(pitch === 'L' ? '低い声' : '高い声', cx, cy + 146, 38, C.cream);
       game.draw.sprite(NOTE, { '#': mine ? C.ink : C.grayD }, cx, cy - z - (pitch === 'H' ? 30 : -6), pitch === 'H' ? 10 : 15, { anchor: 'center' });
     }
     // 拍のランプ(菱形・1拍目が大きい)

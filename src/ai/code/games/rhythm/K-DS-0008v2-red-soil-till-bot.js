@@ -182,6 +182,7 @@
     combo++; maxCombo = Math.max(maxCombo, combo);
     score += (perfect ? 100 : 60) + Math.min(50, combo * 5);
     tilled++;
+    tone(perfect ? 160 : 124, 0.11, { wave: 'triangle', volume: 0.12, slide: -65 });
     var sx = segX(tilled - 1) + SEG / 2;
     game.fx.burst(sx, FURROW_Y - 20, { color: C.soilLit, count: 6, speed: 220 });
     game.feedback.good(sx, FURROW_Y - 90, { text: perfect ? 'PERFECT' : 'GOOD', color: perfect ? C.gold : C.green, size: perfect ? 50 : 42, count: 8, volume: demoMode ? 0 : 0.25 });
@@ -386,6 +387,10 @@
       edge(blade, C.ink, 2);
     }
     game.draw.sprite(art, hot ? BOT_PAL_HOT : BOT_PAL, bx, by - beatPulse * 6, sc, { anchor: 'center' });
+    for (var bolt = -1; bolt <= 1; bolt += 2) {
+      game.draw.circle(bx + bolt * 28, by + 35, 7, C.ink);
+      game.draw.line(bx + bolt * 28 - 3, by + 35, bx + bolt * 28 + 3, by + 35, C.cream, 2);
+    }
     for (var k = 0; k < steam.length; k++) game.draw.circle(steam[k].x, steam[k].y, 18 + (0.9 - steam[k].t) * 30, C.cream, Math.max(0, steam[k].t * 0.5));
   }
 
@@ -409,6 +414,8 @@
       if (padFlash[s] > 0) col = '#ffffff';
       poly(hex, col);
       poly([hex[3], hex[4], hex[5], [px, PAD_Y]], rest ? '#7a2a2a' : (lit ? '#8af0e0' : C.metal), 0.6);
+      var open = lit && Math.abs(nw * SPB - clock) <= GOOD_W;
+      if (open) game.draw.line(px - 62, PAD_Y + 128, px + 62, PAD_Y + 128, C.cream, 11);
       edge(hex, warn && blink ? C.red : C.ink, warn && blink ? 8 : 4);
       // 鍬の刃アイコン(左右)
       var dir = s === 0 ? -1 : 1;
@@ -423,6 +430,9 @@
           game.draw.circle(px, PAD_Y, PAD_R * 0.8, C.cream, 0.12 + beatPulse * 0.2);
         }
       }
+    }
+    if (state === S.PLAYING && clock >= 0) {
+      label(rest ? '排熱中は押さずに待つ' : '光る側の鍬を拍に合わせて押す', W / 2, H * 0.975, 45, C.cream);
     }
   }
 

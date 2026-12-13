@@ -161,3 +161,6 @@ rhythm/K-DS-0005v2-flower-maze-lost-child-spot.js,needs_review,迷子札を明�
 rhythm/K-DS-0006v2-tideflat-kite-train.js,needs_review,風の輪の点灯と受付を揃え・指を押したまま先頭を導く指示を追加,Chromiumで凧の列と風の輪とカモメを確認,30Hzブラウザでドラッグして24輪全PERFECT・カモメとの衝突2回を経てもクリア,unverified
 rhythm/K-DS-0006v3-thundercloud-pigeon-path.js,needs_review,次のマスの点灯を入力受付に合わせ・先頭を押さえる操作と休みの拍を表示,Chromiumで雷雲と鳩の進路と3拍子への切替を確認,30Hzブラウザで指を離さず28マスすべてPERFECT・手紙4通を届けてクリア,unverified
 rhythm/K-DS-0007-chorus-relay-hold.js,needs_review,合唱団を描き直し・各回でお手本の持続音を再生・離す時間の帯と同じ指での長押し判定を追加,Chromiumで合唱と長押しの帯を確認,30Hzブラウザで6回とも目標の長さで指を離してクリア・連打は2ミスで失敗,unverified
+rhythm/K-DS-0007v2-ferry-boat-song-relay.js,needs_review,渡し舟の航跡を追加・聞く番と歌う番を表示・低音と高音をラベルで区別,Chromiumで舟と二種の歌唱台を確認,30Hzブラウザで4節の18音全PERFECT・放置と連打で失敗,unverified
+rhythm/K-DS-0007v3-dawn-coop-rooster-crow.js,needs_review,鶏舎に柵を描き足し・裏拍で離す指示と鳴き声の倍音を追加,Chromiumで鶏と息ゲージを確認,30Hzブラウザで息を溜めて裏拍に離し6回全PERFECT,unverified
+rhythm/K-DS-0008v2-red-soil-till-bot.js,needs_review,機体の金具と鍬の打音を追加・稼働中と排熱中を明示,Chromiumで左右の鍬と受付を確認,30Hzブラウザで休む小節を飛ばして15打全PERFECT・放置と連打で失敗,unverified
