@@ -155,3 +155,6 @@ rhythm/J-Switch-0007-rainfrog-step-swipe.js,needs_review,田の遠景と葉脈�
 rhythm/K-3DS-0001-cue-flash-response.js,needs_review,訓練台と四つの形のボタンを描画・入力域と早押しと残り受付の表示を調整,Chromiumで中央の合図とボタンを確認,30Hzブラウザで対応する6つの形を選択してクリア・放置と連打で失敗,unverified
 rhythm/K-3DS-0001v2-exchange-call-chain.js,needs_review,交換台の栓に回線番号と持ち手を描画・覚える番と返す番の指示を追加・栓の高さに入力域を合わせる,Chromiumで主任の盤と回線番号を確認,30Hzブラウザで予定の回線を所定の拍で14回入力し4ラウンド全PERFECT,unverified
 rhythm/K-3DS-0001v3-antique-stall-newcomer.js,needs_review,ござの品の影と風呂敷の模様を描き足し・品を探す時間とタップを受け付ける拍を表示,Chromiumで風呂敷が開く前後と骨董品を確認,30Hzブラウザで位置が変わる場合を含めた新しい品8点を全PERFECT・放置と連打で失敗,unverified
+rhythm/K-DS-0002v3-hut-mug-relay.js,needs_review,マグに釉薬模様を描き足し・手元に来た拍だけ合図し吹雪では拍を数えることを表示,Chromiumで焚き火とマグと吹雪中の非表示を確認,30Hzブラウザで吹雪中2回を含め5回すべてPERFECT・放置と連打で失敗,unverified
+rhythm/K-DS-0003v3-fairground-clown-juggle.js,needs_review,芸人の衣装を描き足し・実際に次に落ちる側を手と入力面に表示して拍頭で合図が切り替わる問題を修正,Chromiumで曲芸師と左右の入力面を確認,30Hzブラウザで32回全PERFECTかつ倍率9・放置と連打で失敗,unverified
+rhythm/K-DS-0005v2-flower-maze-lost-child-spot.js,needs_review,迷子札を明示し探す段階と裏拍で押せる瞬間を色と短い指示で表示,Chromiumで帽子と風車と裏拍の合図を確認,30Hzブラウザで生け垣を移る終盤を含め10人全PERFECT・放置と連打で失敗,unverified

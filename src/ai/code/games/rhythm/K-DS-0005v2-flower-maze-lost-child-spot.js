@@ -427,7 +427,10 @@
 
   function drawZone(r) {
     var pulse = r && r.halfT > 0 ? r.halfT / 0.16 : 0;
-    game.draw.rect(40, 1452, W - 80, 4, MAG, 0.4 + 0.5 * pulse);
+    var active = current(r);
+    var open = active && !active.res && Math.abs(r.songT - active.tTap) <= GOODW;
+    game.draw.rect(40, 1452, W - 80, open ? 12 : 4, open ? YEL : MAG, open ? 0.95 : 0.4 + 0.5 * pulse);
+    if (state === S.PLAYING && !over) txt(open ? '今、同じ子をタップ' : '黄色い帽子と桃色の風車を探す', W / 2, 1770, 46, WHITE);
   }
 
   function drawHud(r) {
@@ -445,6 +448,7 @@
     glowRect(60, 104, 220, 4, YEL, 0.9);
     game.draw.sprite(FACE, { c: TARGET.cap, h: '#3a2a20', f: SKIN, k: INK, m: MAG }, 140, 164, 7, { anchor: 'center' });
     drawPin(220, 140, 0.7, TARGET.pin, game.time.elapsed, false);
+    txt('迷子札', 307, 134, 35, YEL, 'left');
     // 拍のランプ: 表=水色の丸、裏=桃色の菱(裏がタップの拍)
     var hk = Math.max(0, r.halfK);
     for (var b = 0; b < 8; b++) {

@@ -280,6 +280,14 @@ var STYLE = { bg: ['#000000', '#0b0b0b'], main: ['#ffffff', '#ffd23a', '#46e07a'
     game.draw.rect(120, 662, 840, 8, YEL);
   }
 
+  function pendingBounce() {
+    if (!running) return -1;
+    for (var i = FIRST; i <= LASTB; i++) {
+      if (!res[i] && now <= BT[i] + GOOD_W) return i;
+    }
+    return -1;
+  }
+
   function drawStage(t) {
     // 舞台の床(白い点線) と 芸人
     for (var i = 0; i < 18; i++) dot(80 + i * 54, 1290, 4);
@@ -292,9 +300,13 @@ var STYLE = { bg: ['#000000', '#0b0b0b'], main: ['#ffffff', '#ffd23a', '#46e07a'
     game.draw.line(cx - 90, cy + 50, lh.x, lh.y + 20, WHITE, 16);
     game.draw.line(cx + 90, cy + 50, rh.x, rh.y + 20, WHITE, 16);
     game.draw.sprite(spr, { '#': WHITE }, cx, cy, 14, { anchor: 'center' });
-    game.draw.circle(cx, cy - 7, 14, RED);      // 赤い鼻
+    game.draw.circle(cx, cy - 7, 14, RED);
+    game.draw.circle(cx - 26, cy + 6, 8, RED, 0.65);
+    game.draw.circle(cx + 26, cy + 6, 8, RED, 0.65);
+    for (var button = 0; button < 3; button++) game.draw.circle(cx, cy + 46 + button * 18, 6, RED);      // 赤い鼻
     // 手(白い手袋)。次に球が落ちる側は点滅で光る
-    var next = running && beatN + 1 >= FIRST && beatN + 1 <= LASTB ? sideAt(beatN + 1) : '';
+    var index = pendingBounce();
+    var next = index >= 0 ? sideAt(index) : '';
     var glow = Math.floor(t * 10) % 2 === 0;
     var sides = ['L', 'R'];
     for (var s = 0; s < 2; s++) {
@@ -338,7 +350,8 @@ var STYLE = { bg: ['#000000', '#0b0b0b'], main: ['#ffffff', '#ffd23a', '#46e07a'
       }
     }
     // 押し場所(左右)。次に球が落ちる側の円が点滅
-    var next = running && beatN + 1 >= FIRST && beatN + 1 <= LASTB ? sideAt(beatN + 1) : '';
+    var index = pendingBounce();
+    var next = index >= 0 ? sideAt(index) : '';
     var sides = ['L', 'R'];
     for (var s = 0; s < 2; s++) {
       var pd = PAD[sides[s]], lit = sides[s] === next, pr = padT[sides[s]] > 0;
@@ -348,7 +361,10 @@ var STYLE = { bg: ['#000000', '#0b0b0b'], main: ['#ffffff', '#ffd23a', '#46e07a'
         dot(pd.x + Math.cos(a) * rad, pd.y + Math.sin(a) * rad * 0.55, lit ? 9 : 5);
       }
       if (lit || pr) game.draw.circle(pd.x, pd.y, 120, GRN, pr ? 0.45 : 0.18);
-      game.draw.circle(pd.x, pd.y, 30, GRN, lit ? 1 : 0.4);
+      var open = lit && Math.abs(now - BT[index]) <= GOOD_W;
+      game.draw.circle(pd.x, pd.y, 30, open ? YEL : GRN, lit ? 1 : 0.4);
+      if (open) game.draw.line(pd.x - 49, pd.y + 111, pd.x + 49, pd.y + 111, YEL, 9);
+      label(s === 0 ? '左手' : '右手', pd.x, pd.y + 161, 43, WHITE);
       if (hitStop > 0 && missAt && missAt.side === sides[s]) game.draw.circle(pd.x, pd.y, 140, WHITE, 0.5);
     }
   }
