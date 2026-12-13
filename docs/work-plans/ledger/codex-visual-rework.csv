@@ -222,3 +222,4 @@ rhythm/K-DS-0051v3-railway-opening-tunnel-roll.js,needs_review,駅で打てる�
 rhythm/K-DS-0052v3-shelter-puppy-paw-feint.js,needs_review,金色の肉球と左右の操作を表示し近接するフェイントで次の本気の判定を消す問題を修正,Chromiumで広場と前脚を撮影,本気11回全PERFECT・フェイント10回成功・フェイントへのタップと逆側と無操作で失敗,unverified
 rhythm/K-DS-0053v2-frozen-trough-crow-waltz.js,needs_review,三拍子のつつく判定に輪を同期・割れた水桶では待つ表示・別の指でくちばしが動く問題を修正,Chromiumで牧場と水桶と拍ランプを撮影,全4桶14打PERFECT・割った後も打つと失敗・無操作と連打で失敗,unverified
 rhythm/K-DS-0054v3-highland-ram-head-push.js,needs_review,立ち合いと踏み込みの光を判定幅に同期・拍外の入力後も次の印を打てるよう調整し蹄の打音を変更,Chromiumで高原と羊の押し合いと譜面を撮影,16打全PERFECTで勝利・二重入力と無操作で失敗,unverified
+rhythm/K-DS-0055-paired-step-dance.js,needs_review,提灯の舞台と二人の衣装を描き直し踏む側の表示と音を判定に同期し成功時の着地を演出,Chromiumで舞台と左右の操作を撮影,9回のステップでクリア・逆側と連打と無操作で失敗,unverified

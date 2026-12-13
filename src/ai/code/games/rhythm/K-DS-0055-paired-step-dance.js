@@ -13,7 +13,7 @@
   var W = game.canvas.width;
   var H = game.canvas.height;
 
-  // 2000s HANDHELD PASTEL: 淡いパステル配色、丸みのある輪郭、白ハイライト
+  // 2000s HANDHELD PASTEL: 提灯の舞台と色違いの舞い手
   var C = {
     bg: '#fdeef0', bg2: '#f6dde6', floor: '#e8c8d8', floorLine: '#d8a8c0',
     partnerA: '#ff9ac2', partnerB: '#8ab8ff', good: '#5ad98a', bad: '#ff6a7a',
@@ -30,7 +30,7 @@
   var ok = false;
 
   var synced, miss, done, endWait, finished;
-  var ready, hitStop, shake;
+  var ready, hitStop;
   var beatT, beatDur, beatPhase, side;
 
   function txt(str, x, y, sz, color, align) {
@@ -38,12 +38,34 @@
     game.draw.text(str, x, y, { size: sz, color: color, bold: true, align: align || 'center' });
   }
 
-  var DANCER = ['..##..', '.####.', '..##..', '.####.', '#.##.#'];
+  var DANCER = [
+    '....hhhh....', '...hhhhhh...', '...ssssss...', '...sisiss...',
+    '....ssss....', '..jjwwjj....', '.jjjjwjjjj..', 's.jjjwjjjj.s',
+    '..jjjjjjjj..', '...wwwwww...', '..jjjjjjjj..', '..jjjjjjjj..',
+    '...nn..nn...', '..ww....ww..'
+  ];
+  var PAL_A = { h: '#592e4b', s: '#f4bd92', i: '#42283f', j: '#bb4668', w: '#ffdf9c', n: '#3b2848' };
+  var PAL_B = { h: '#3a324a', s: '#dca17d', i: '#42283f', j: '#3a719c', w: '#ffe8c2', n: '#313451' };
+  var OPEN = 0.34, CLOSE = 0.66;
+  var stepFlash = 0, lastSide = 0;
 
   function bg() {
-    game.draw.gradient(0, H, [[0, C.bg], [1, C.bg2]]);
-    game.draw.rect(0, H * 0.6, W, H * 0.3, C.floor);
-    for (var i = 0; i < 6; i++) game.draw.line(0, H * 0.6 + i * 30, W, H * 0.6 + i * 30, C.floorLine, 2);
+    game.draw.gradient(0, H, [[0, '#f4cfb5'], [0.51, '#e09c93'], [1, '#754f6d']]);
+    for (var x = 136; x < W; x += 204) {
+      game.draw.line(x, 254, x, 392, '#81515d', 6);
+      game.draw.circle(x, 414, 72, '#ffe7b05c');
+      game.draw.rect(x - 42, 376, 84, 74, '#f0a775');
+      game.draw.line(x - 40, 415, x + 40, 415, '#ffdf9e', 6);
+    }
+    game.draw.rect(40, 550, W - 80, 42, '#744051');
+    for (var rail = 0; rail < 8; rail++) {
+      game.draw.rect(76 + rail * 132, 573, 14, 264, '#a26063');
+    }
+    game.draw.rect(0, H * 0.46, W, H * 0.54, '#94636a');
+    for (var row = 0; row < 12; row++) {
+      var y = H * 0.49 + row * 90;
+      game.draw.line(0, y, W, y, '#b88179', 5);
+    }
   }
 
   function nextBeatDur() {
@@ -52,8 +74,8 @@
 
   function initGame() {
     synced = 0; miss = 0; done = false; endWait = 0; finished = false;
-    ready = 0.8; hitStop = 0; shake = 0;
-    beatT = 0; beatDur = nextBeatDur(); beatPhase = 0;
+    ready = 0.8; hitStop = 0; stepFlash = 0; lastSide = 0;
+    beatT = 0; beatPhase = 0; beatDur = nextBeatDur();
     side = Math.random() < 0.5 ? -1 : 1;
   }
 
@@ -62,7 +84,7 @@
   function stepTap(inputSide) {
     if (ready > 0 || done || hitStop > 0 || finished) return;
     game.audio.play('se_tap', 0.05);
-    var inWindow = beatPhase > 0.34 && beatPhase < 0.66;
+    var inWindow = beatPhase > OPEN && beatPhase < CLOSE;
     var correct = inputSide === side;
     var zx = zoneX(side);
     if (inWindow && correct) {
@@ -70,19 +92,19 @@
       hitStop = 0.08;
       game.feedback.good(zx, ROW_Y, { text: 'SYNC', color: C.good });
       game.fx.burst(zx, ROW_Y, { color: C.gold, count: 14, speed: 280 });
-      game.audio.play('se_good', 0.32);
+      lastSide = inputSide; stepFlash = 0.25;
+      game.audio.tone(262, 0.13, { wave: 'triangle', volume: 0.18, slide: -130 });
       if (synced === Math.ceil(TOTAL / 2)) game.fx.popup('HALFWAY!', CX, ROW_Y - 220, { color: C.gold, size: 40 });
       side = Math.random() < 0.5 ? -1 : 1;
-      beatT = 0; beatDur = nextBeatDur();
+      beatT = 0; beatPhase = 0; beatDur = nextBeatDur();
       if (synced >= TOTAL) { ok = true; finished = true; finish(); }
     } else {
       miss++;
       hitStop = 0.28;
       game.feedback.bad(zx, ROW_Y, { text: 'MISS' });
-      shake = 0.24;
       game.audio.play('se_bad', 0.4);
       side = Math.random() < 0.5 ? -1 : 1;
-      beatT = 0; beatDur = nextBeatDur();
+      beatT = 0; beatPhase = 0; beatDur = nextBeatDur();
       if (miss >= MAX_MISS) { ok = false; finished = true; finish(); }
     }
   }
@@ -102,20 +124,31 @@
   }
 
   function drawZones(activeSide, phase) {
+    var cue = phase > OPEN && phase < CLOSE && hitStop <= 0;
+    var y = H * 0.755;
     for (var s = -1; s <= 1; s += 2) {
-      var x = zoneX(s);
-      var active = s === activeSide;
-      var glow = active && phase > 0.34 && phase < 0.66 && Math.floor(game.time.elapsed * 12) % 2 === 0;
-      game.draw.circle(x, ROW_Y + 130, 100, active ? (glow ? C.gold : '#ffb64844') : '#00000010');
+      var x = zoneX(s), armed = s === activeSide;
+      game.draw.rect(x - 171, y - 82, 342, 164, armed && cue ? C.gold : '#63435e');
+      txt(s < 0 ? '左足' : '右足', x, y + 16, 59, armed && cue ? C.ink : C.white);
+      if (armed && !cue) txt('次の足', x, y - 102, 35, C.white);
     }
+    txt(cue ? 'いま同じ足を踏む' : '相方が踏む側をタップ', CX, H * 0.866, 42, C.white);
   }
 
   function drawDancers(lean) {
-    game.draw.sprite(DANCER, { '#': C.partnerA }, CX - 100 + lean, ROW_Y, 22, { anchor: 'center' });
-    game.draw.sprite(DANCER, { '#': C.partnerB }, CX + 100 - lean, ROW_Y, 22, { anchor: 'center' });
+    var bob = stepFlash * 104;
+    var y = ROW_Y - bob;
+    game.draw.sprite(DANCER, PAL_A, CX - 205 + lean, y, 25, { anchor: 'center' });
+    game.draw.sprite(DANCER, PAL_B, CX + 205 + lean, y, 25, { anchor: 'center' });
+    if (stepFlash > 0) {
+      for (var i = -1; i <= 1; i += 2) {
+        var x = CX + i * 205 + lastSide * 65;
+        game.draw.line(x - 30, ROW_Y + 198, x + 30, ROW_Y + 198, C.gold, 10);
+      }
+    }
   }
 
-  var demo = { t: 0, gx: zoneX(-1), gy: ROW_Y + 130, press: false, bt: 0, bd: 0.85, s: -1 };
+  var demo = { t: 0, gx: zoneX(-1), gy: H * 0.755, press: false, bt: 0, bd: 0.85, s: -1 };
   function stepDemo(dt) {
     demo.t += dt;
     var cyc = demo.t % 4.0;
@@ -124,7 +157,7 @@
     var p = demo.bt / demo.bd;
     beatPhase = Math.min(1, p);
     side = demo.s;
-    if (p > 0.34 && p < 0.66 && !demo.struck) {
+    if (p > OPEN && p < CLOSE && !demo.struck) {
       demo.struck = true;
       demo.gx = zoneX(demo.s); demo.press = true;
       game.audio.play('se_good', 0.18);
@@ -133,11 +166,12 @@
   }
 
   game.onUpdate(function(dt) {
+    stepFlash = Math.max(0, stepFlash - dt);
     if (state === S.ATTRACT) {
       bg();
       stepDemo(dt);
       drawZones(side, beatPhase);
-      drawDancers((beatPhase > 0.34 && beatPhase < 0.66) ? side * 10 : 0);
+      drawDancers((beatPhase > OPEN && beatPhase < CLOSE) ? side * 10 : 0);
       game.draw.hand(demo.gx, demo.gy, { press: demo.press, scale: 22 });
       txt(GAME_TITLE, W / 2, H * 0.08, 44, C.ink);
       txt('BEST ' + (game.best > 0 ? game.best : '-'), W / 2, H * 0.12, 24, C.gold);
@@ -172,22 +206,24 @@
       ready -= dt;
       if (ready <= 0) game.audio.play('se_tap');
     } else if (!finished) {
+      var prev = beatPhase;
       beatT += dt;
       beatPhase = Math.min(1, beatT / beatDur);
+      if (prev <= OPEN && beatPhase > OPEN) {
+        game.audio.tone(side < 0 ? 349 : 523, 0.10, { wave: 'triangle', volume: 0.14, slide: -180 });
+      }
       if (beatPhase >= 1) {
         miss++;
         hitStop = 0.28;
         game.feedback.bad(zoneX(side), ROW_Y, { text: 'MISS' });
-        shake = 0.24;
         game.audio.play('se_bad', 0.4);
         side = Math.random() < 0.5 ? -1 : 1;
-        beatT = 0; beatDur = nextBeatDur();
+        beatT = 0; beatPhase = 0; beatDur = nextBeatDur();
         if (miss >= MAX_MISS) { ok = false; finished = true; finish(); }
       }
     }
-    if (shake > 0) shake -= dt;
 
-    var lean = (!finished && beatPhase > 0.34 && beatPhase < 0.66) ? side * 10 : 0;
+    var lean = (!finished && beatPhase > OPEN && beatPhase < CLOSE) ? side * 10 : 0;
     bg();
     drawZones(finished ? 0 : side, beatPhase);
     drawDancers(lean);
@@ -202,7 +238,6 @@
   });
 
   game.onStart(function() {
-    game.audio.melody([['G4', 0.3], ['E4', 0.3], ['C4', 0.3], ['D4', 0.6]], { tempo: 118, wave: 'triangle', volume: 0.06, loop: true });
     state = S.ATTRACT;
     initGame();
   });
