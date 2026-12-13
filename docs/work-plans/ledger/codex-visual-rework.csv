@@ -206,3 +206,4 @@ rhythm/K-DS-0038-busker-finger-snap.js,needs_review,夜の路地と奏者を描�
 rhythm/K-DS-0038v2-dining-car-swing-snap.js,needs_review,食堂車の左右の席と二本指の操作とトンネル待機を表示・レールの判定幅と指の打音を調整,Chromiumで食堂車とレールの表示を撮影,25拍全PERFECT・逆側と一本指と無操作で失敗,unverified
 rhythm/K-DS-0039-jump-clap-sync.js,needs_review,夕暮れの観客席と応援団を描き左右同時タップの合図をゲージと掛け声風の音に同期,Chromiumで観客席と左右のボタンを撮影,左右の二本指で6回成功・同じ側の二本指と一本指と無操作で失敗,unverified
 rhythm/K-DS-0039v2-winter-hall-rope-cheer.js,needs_review,着地と掛け声の左右の操作を表示し実際の判定幅と点灯を同期・手拍子音を調整,Chromiumで公民館と判定帯を撮影,跳ね16回と手拍子12回を全PERFECT・左右同時3回・無操作と連打で失敗,unverified
+rhythm/K-DS-0039v3-ship-wedding-clap-medley.js,needs_review,花の提灯と下の輪を手拍子の判定に対応させ次の拍子の予告と打音を調整,Chromiumで甲板と提灯の表示を撮影,3種類の拍子で25回全PERFECTと倍率8・休符での入力と連打と無操作で失敗,unverified
