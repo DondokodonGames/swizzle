@@ -70,7 +70,7 @@
   }
 
   function initGame() {
-    beatIdx = 0; clock = 0; nextBeat = 1.0; curDir = null; isFake = false; hitThisBeat = true;
+    beatIdx = 0; clock = 0; nextBeat = BEAT; curDir = null; isFake = false; hitThisBeat = true;
     judges = []; done = false; endWait = 0; ready = 0.8; hitStop = 0; shake = 0; flashArrow = 0; swipeStart = null;
   }
 
@@ -79,7 +79,7 @@
     // 3拍に1回は裏拍の偽矢印(奇数拍寄り)。序盤3拍は無し
     isFake = beatIdx > 2 && beatIdx % 2 === 1 && Math.random() < 0.4;
     hitThisBeat = false;
-    flashArrow = 0.5;
+    flashArrow = BEAT;
   }
 
   function judgeMiss() {
@@ -95,7 +95,7 @@
   function onSwipe(dir) {
     if (done || ready > 0 || hitThisBeat) return;
     hitThisBeat = true;
-    var toBeat = Math.abs(clock - nextBeat);
+    var toBeat = BEAT - (nextBeat - clock);
     if (isFake) {
       // 偽拍は踏んだら失敗
       judges.push('FAKE');
@@ -112,7 +112,7 @@
     var judge = toBeat < 0.08 ? 'PERFECT' : 'GOOD';
     judges.push(judge);
     game.feedback.good(dirX(curDir), dirY(curDir), { text: judge, color: judge === 'PERFECT' ? C.gold : C.good });
-    game.audio.play('se_good', 0.4);
+    game.audio.tone(judge === 'PERFECT' ? 'A5' : 'E5', 0.13, { wave: 'triangle', volume: 0.18 });
   }
 
   game.onSwipe(function(dir) { game.audio.play('se_tap', 0.15); if (state === S.PLAYING) onSwipe(dir); });
@@ -142,6 +142,8 @@
     var ax = x + dx * 40, ay = y + dy * 40;
     game.draw.line(ax, ay, x - dy * 30 - dx * 10, y + dx * 30 - dy * 10, C.white, active ? 8 : 4);
     game.draw.line(ax, ay, x + dy * 30 - dx * 10, y - dx * 30 - dy * 10, C.white, active ? 8 : 4);
+    if (fake) txt('×', x, y + 14, 78, '#fff2ff');
+    if (active) game.draw.line(x - 51, y + 76, x + 51, y + 76, fake ? '#f1b5ff' : C.white, 10);
   }
 
   game.onUpdate(function(dt) {
@@ -153,8 +155,8 @@
       var showFake = cyc > 1.2 && cyc < 1.8;
       for (var i = 0; i < DIRS.length; i++) drawArrow(DIRS[i], DIRS[i] === 'right' && !showFake, false);
       if (showFake) drawArrow('left', true, true);
-      var gx = CX + (cyc < 1.2 ? RING : showFake ? -60 : 0), gy = CY;
-      game.draw.hand(gx, gy, { press: cyc < 0.2 || (cyc > 1.2 && cyc < 1.4), scale: 16 });
+      var gx = CX + (cyc < 1.2 ? RING * Math.min(1, cyc / 0.45) : 0), gy = CY;
+      game.draw.hand(gx, gy, { press: cyc < 0.45, scale: 16 });
       txt(GAME_TITLE, W / 2, H * 0.10, 76, C.white);
       txt('BEST ' + String(game.best) + '%', W / 2, H * 0.15, 38, C.gold);
       if (Math.floor(game.time.elapsed * 1.8) % 2 === 0) {
@@ -211,8 +213,12 @@
 
     floorBg();
     game.draw.sprite(FOOT_SPRITE, FOOT_PAL, CX, CY, 10, { anchor: 'center' });
-    for (var d = 0; d < DIRS.length; d++) drawArrow(DIRS[d], DIRS[d] === curDir && flashArrow > 0.15, DIRS[d] === curDir && isFake);
+    for (var d = 0; d < DIRS.length; d++) drawArrow(DIRS[d], DIRS[d] === curDir && !hitThisBeat, DIRS[d] === curDir && isFake);
 
+    txt(isFake ? '× は見送る' : '光る方向へスワイプ', CX, H * 0.72, 55, C.white);
+    var remaining = Math.max(0, Math.min(1, (nextBeat - clock) / BEAT));
+    game.draw.rect(180, H * 0.77, W - 360, 16, C.ink);
+    game.draw.rect(180, H * 0.77, (W - 360) * remaining, 16, isFake ? '#f1b5ff' : C.gold);
     var frac = beatIdx / BEATS;
     game.draw.rect(60, 40, W - 120, 24, C.ink);
     game.draw.rect(60, 40, (W - 120) * frac, 24, C.gold);
