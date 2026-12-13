@@ -99,3 +99,4 @@ race/K-DS-0059v2-sled-dog-start-dash.js,needs_review,犬のハーネスを色で
 race/J-3DSDSDSTOP10-0022-ridge-post-sled.js,needs_review,速度に合わせた雪煙を追加・カーブ前で減速が必要なとき下向き操作を表示・警告音を調整,Chromiumで旗と上下のフリックを確認,30Hzブラウザで3つのカーブをすべて最適な速度で通過し520m完走・放置で失敗,unverified
 race/J-N6434-0022-crystal-sway-rail.js,needs_review,坑道の岩面を描き足し・傾ける側とかがむ操作を受付時間に合わせて示し・3方向の成功音を区別,Chromiumで梁と傾いた線路を確認,30Hzブラウザで12回すべて合図に合わせて200m完走・放置で失敗,unverified
 race/J-GC4-0043-market-cart-downhill.js,needs_review,荷車の巻き上げと放す合図をゲージに追加・転がる荷車の砂煙と目標帯の通知音を調整,Chromiumで坂と操作の合図を確認,30Hzブラウザで4区間すべて最適な勢いでクリア・放置で時間切れ,unverified
+race/D-20092012-0019-canyon-grip-circuit.js,needs_review,車体と通過許容幅を描画・矢印を実際に曲がる方向へ修正・説明どおり下を短く押して減速しカーブを通る判定と音を追加,Chromiumでドラッグと短いブレーキを表示,30Hzブラウザで全4カーブを通過・無操作で最初のカーブに失敗,unverified

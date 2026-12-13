@@ -32,7 +32,7 @@
   var state = S.ATTRACT;
   var ok = false;
 
-  var CAR = ['.##.', '####', '####'];
+  var CAR = ['..kkkkkk..','.kwrrrrwk.','kwsssssswk','kgssssssgk','kgrrrrrrgk','krrdddrrrk','.kwwrrwwk.','..kkkkkk..'];
 
   function txt(str, x, y, sz, color, align) {
     game.draw.text(str, x + 2, y + 3, { size: sz, color: C.ink, bold: true, align: align || 'center' });
@@ -90,16 +90,16 @@
   });
   game.onRelease(function() { steer *= 0.3; game.audio.play('se_tap', 0.03); });
 
-  var braking = false;
-  game.onHold(function(x, y, dur) {
-    if (state !== S.PLAYING || ready > 0 || finished) return;
-    if (y > H * 0.8) {
-      braking = true;
-      brakeFlash = 0.3;
-      game.feedback.good(x, y, { text: 'BRAKE', color: C.good, count: 3 });
-      game.audio.play('se_tap', 0.25);
+  function applyBrake() {
+    var corner = corners[cIdx];
+    if (!corner || !corner.telegraphed || corner.resolved || !corner.needBrake) return;
+    corner.needBrake = false;
+    brakeFlash = 0.3;
+    if (state === S.PLAYING) {
+      game.feedback.good(CX, H * 0.89, { text: 'BRAKE', color: C.good, count: 3 });
+      game.audio.tone(236, 0.17, { wave: 'triangle', volume: 0.19, slide: -100 });
     }
-  });
+  }
 
   function finish() {
     if (done) return;
@@ -112,12 +112,13 @@
   game.onTap(function(x, y) {
     if (state === S.ATTRACT) { game.audio.play('se_coin'); state = S.PLAYING; initGame(); return; }
     if (state === S.RESULT) { game.audio.play('se_tap', 0.1); state = S.ATTRACT; initGame(); demo.t = 0; return; }
+    if (ready <= 0 && !finished && y > H * 0.8) applyBrake();
   });
 
   function updateGame(dt) {
-    var speed = braking ? 260 : 620;
+    var speed = brakeFlash > 0 ? 260 : 620;
     scroll += speed * dt * 0.01;
-    braking = false;
+    brakeFlash = Math.max(0, brakeFlash - dt);
     var c = corners[cIdx];
     if (!c) return;
     c.dist += speed * dt;
@@ -129,9 +130,9 @@
     var offBounds = Math.abs(carX - (CX - curveNow * 240)) > 230;
     if (c.dist > 1100 && !c.resolved) {
       c.resolved = true;
-      if (offBounds) {
+      if (offBounds || c.needBrake) {
         hitStop = 0.35; shake = 0.3;
-        game.feedback.bad(carX, CAR_Y, { text: 'HIT' });
+        game.feedback.bad(carX, CAR_Y, { text: c.needBrake ? 'BRAKE MISS' : 'HIT' });
         game.audio.play('se_bad', 0.4);
         ok = false; finished = true; finish();
       } else {
@@ -158,6 +159,7 @@
     if (!finished) {
       var c = corners[cIdx];
       if (c && c.telegraphed && !c.resolved) {
+        if (c.needBrake) applyBrake();
         steer = c.dir * -0.9;
         demo.gx = carX + steer * 200;
         demo.press = true;
@@ -216,7 +218,7 @@
     }
     if (shake > 0) shake -= dt;
     if (warnT > 0) warnT -= dt;
-    if (brakeFlash > 0) brakeFlash -= dt;
+
 
     bg(); drawRoad(curveNow, scroll); drawCar(); drawWarn();
 
@@ -230,14 +232,18 @@
     var c = corners[cIdx];
     if (!c || !c.telegraphed || c.resolved) return;
     var blink = Math.floor(game.time.elapsed * 10) % 2 === 0;
-    game.draw.text(c.dir < 0 ? '◄' : '►', CX + c.dir * 260, H * 0.42, { size: 70, color: blink ? C.bad : C.gold, align: 'center', bold: true });
+    game.draw.text(c.dir > 0 ? '◄' : '►', CX - c.dir * 260, H * 0.42, { size: 70, color: blink ? C.bad : C.gold, align: 'center', bold: true });
+    var center = CX - curveNow * 240;
+    game.draw.line(center - 230, CAR_Y - 46, center - 230, CAR_Y + 23, '#f8dbab', 6);
+    game.draw.line(center + 230, CAR_Y - 46, center + 230, CAR_Y + 23, '#f8dbab', 6);
+    if (c.needBrake) txt('下をタップでブレーキ', CX, H * 0.91, 46, C.white);
   }
 
   function drawCar() {
     var bob = Math.sin(game.time.elapsed * 6) * 4;
     var lean = steer * 14;
     game.draw.circle(carX, CAR_Y + 40, 60, '#00000030');
-    game.draw.sprite(CAR, { '#': C.car }, carX + lean, CAR_Y + bob, 20, { anchor: 'center' });
+    game.draw.sprite(CAR, { k: '#2e2a3e', w: '#f6deaf', r: C.car, s: '#7fb4b9', g: '#6a677d', d: '#cb8f79' }, carX + lean, CAR_Y + bob, 16, { anchor: 'center' });
     if (brakeFlash > 0) game.draw.rect(carX - 46, CAR_Y + 44, 92, 14, C.bad, brakeFlash * 2);
   }
 
