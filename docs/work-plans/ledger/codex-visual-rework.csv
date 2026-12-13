@@ -65,3 +65,5 @@ race/J-N6424-0042-tin-beetle-crank.js,needs_review,停止予定位置を目印�
 race/J-Switch-0017-canefield-brake-trolley.js,needs_review,畑の畝とブレーキの表示を追加・荷受け台での停車予定位置を表示,Chromiumで速度計と停車目印を確認,30Hzブラウザで速度と踏切の状態を取得し3つの曲線を抜けて荷受け台の中央に停車・放置で失敗,unverified
 race/J-N6424-0001-balloon-cart-dash.js,needs_review,雲とカートの乗り手と棘の枝を描き直し・危険レーンを印で表示・左右の移動音を追加,Chromiumで枝の位置と残り風船を表示,30Hzブラウザで風船3個を保って完走・放置で失敗,unverified
 race/J-N6434-0032-burrow-drill-dash.js,needs_review,地層に岩の筋を追加・通れる幅と上下にこする操作を表示・掘削速度に合わせて音を変化,Chromiumで岩盤の裂け目と操作面を確認,30Hzブラウザで岩に当たらず深さ360に到達し宝石1個を取得・放置で失敗,unverified
+race/D-20132016-0046-cliff-courier-drift.js,needs_review,バンと路肩を描き直し・実際の走行範囲と岩の到達位置を表示・路肩を踏んだ音を追加,Chromiumで道の曲がりと岩の位置を確認,30Hzブラウザで岩5個を回避し完走・放置で失敗,unverified
+race/D-20172021-0072-dune-tunnel-roll.js,needs_review,相棒球体と砂壁を描き直し・穴に入れる高さを表示・指の高さを行き過ぎず追従・通過音を調整,Chromiumで穴の縁と球体の動きを確認,30Hzブラウザで7つの穴を抜けてクリア・放置で失敗,unverified
