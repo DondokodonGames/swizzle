@@ -36,3 +36,7 @@ fish/I-GBA-0062-reel-exact-wind.js,needs_review,桟橋と魚とリールを描�
 fish/J-GC4-0001-reef-ring-ascent.js,needs_review,海中の岩壁と潜水士を描き直し・輪の通過幅を表示・隣の輪への移動距離と通過音を調整,Chromiumで左右に蹴って輪へ向かう実演を確認,30Hzブラウザで輪8つを通って浮上しクリア・放置で失敗,unverified
 fish/I-3DS-0008v2-yacht-hull-slime-chase.js,needs_review,船の舷窓と港の波を描き直し・スライムの判定範囲と残り回数を表示・こそげる音を変化,Chromiumで動くスライムを狙う実演を確認,30Hzブラウザで3段階を傷なしでクリア・放置で失敗,unverified
 fish/J-N641vs3-0007-deep-glow-roundup.js,needs_review,海底と潜水士と発光生物を描き直し・残りタップ数の表示・命中と捕獲の音を区別,Chromiumで追いかけて複数回押す実演を確認,30Hzブラウザで4匹捕獲・放置で失敗,unverified
+fish/D-20132016-0055-pier-leap-shootdown.js,needs_review,夜の桟橋と魚を描き直し・空中の魚を括弧で表示・押下で判定,Chromiumでさざ波から飛び出す魚を表示,30Hzブラウザで6匹すべて命中しクリア・放置で失敗,unverified
+fish/I-Switch2-0014-twin-hand-angler.js,needs_review,釣り人と小舟と道具を描き直し・捕獲の瞬間を表示・4匹目後に巻き取りを続けられるよう調整,Chromiumで左右の操作を表示,30Hzブラウザで12回の巻き取りと4匹捕獲でクリア・放置で失敗,unverified
+fish/J-3DSDSDSTOP10-0033-bridge-hoop-net.js,needs_review,橋と岸を描き直し・魚の軌道と網の落下をもとに操作の合図を表示・捕獲音を調整,Chromiumで網を落とす実演を確認,30Hzブラウザで6匹をミスなしで捕獲・放置で失敗,unverified
+fish/J-N6434-0008-tidepool-dart-catch.js,needs_review,潮だまりと植生を描き直し・クラゲと網の範囲を表示・魚の種類で効果音を区別,Chromiumで魚とクラゲを表示,30Hzブラウザで8匹を連続捕獲しクリア・放置で失敗,unverified

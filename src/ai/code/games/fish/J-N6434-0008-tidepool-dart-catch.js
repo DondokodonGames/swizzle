@@ -155,13 +155,19 @@
     toonCircle(POOL.x1 + 10, (POOL.y0 + POOL.y1) / 2, 90, TS.rock, TS.rock2);
     // 水面(輪郭 → 2階調)
     game.draw.rect(POOL.x0 - 8, POOL.y0 - 8, POOL.x1 - POOL.x0 + 16, POOL.y1 - POOL.y0 + 16, TS.line);
-    game.draw.rect(POOL.x0, POOL.y0, POOL.x1 - POOL.x0, POOL.y1 - POOL.y0, TS.water);
+    game.draw.gradient(POOL.y0, POOL.y1, [[0, '#80bdba'], [0.45, TS.water], [1, TS.water2]]);
     game.draw.rect(POOL.x0, POOL.y0 + (POOL.y1 - POOL.y0) * 0.55, POOL.x1 - POOL.x0, (POOL.y1 - POOL.y0) * 0.45, TS.water2);
     // 水面のきらめき(常時)
     for (var s = 0; s < 10; s++) {
       var sx = POOL.x0 + ((s * 97 + t * 40) % (POOL.x1 - POOL.x0));
       var sy = POOL.y0 + 40 + (s * 131) % (POOL.y1 - POOL.y0 - 80);
       game.draw.rect(sx, sy, 50, 8, TS.white, 0.35 + 0.2 * Math.sin(t * 3 + s));
+    }
+    for (var k = 0; k < 7; k++) {
+      var kelpX = POOL.x0 + 28 + k * (POOL.x1 - POOL.x0 - 56) / 6;
+      var kelpY = POOL.y1 - 14 - (k % 3) * 13;
+      game.draw.line(kelpX, kelpY, kelpX - 17, kelpY - 47, '#53887e', 7);
+      game.draw.line(kelpX, kelpY, kelpX + 23, kelpY - 36, '#61948a', 8);
     }
     // 満ちてくる潮(残り時間の目安)
     var tide = 1 - Math.max(0, timeLeft) / TIME_LIMIT;
@@ -183,11 +189,18 @@
     if (jelly.phase !== 'hidden') {
       var a = jelly.phase === 'rising' ? 0.25 + 0.35 * Math.abs(Math.sin(t * 14)) : 1;
       game.draw.circle(jelly.x, jelly.y, 80, TS.jelly, 0.2 * a + 0.1 * Math.sin(t * 6));
+      game.draw.line(jelly.x - 20, jelly.y - 100, jelly.x + 20, jelly.y - 67, '#844961', 9);
+      game.draw.line(jelly.x + 20, jelly.y - 100, jelly.x - 20, jelly.y - 67, '#844961', 9);
       game.draw.sprite(JELLY, { k: TS.line, j: TS.jelly, s: TS.jelly2, w: TS.white }, jelly.x, jelly.y + Math.sin(t * 3) * 8, 13, { anchor: 'center', alpha: a });
     }
     for (var n = 0; n < nets.length; n++) {
       var nt = nets[n], r = 40 + (0.3 - nt.t) * 200;
       game.draw.circle(nt.x, nt.y, r + 6, TS.line, nt.t * 2);
+      if (nt.t > 0.13) {
+        game.draw.line(nt.x + 28, nt.y + 24, nt.x + 67, nt.y + 71, '#80645a', 9);
+        game.draw.line(nt.x - 17, nt.y - 20, nt.x + 19, nt.y + 19, '#c4dfc9', 4);
+        game.draw.line(nt.x + 17, nt.y - 20, nt.x - 19, nt.y + 19, '#c4dfc9', 4);
+      }
       game.draw.circle(nt.x, nt.y, r, TS.white, nt.t * 1.5);
     }
   }
@@ -244,6 +257,7 @@
     if (r.res === 'catch') {
       var add = r.gold ? 3 : 1;
       caught = Math.min(NEEDED, caught + add);
+      game.audio.tone(r.gold ? 870 : 440 + combo * 36, 0.13, { wave: 'sine', slide: 165, volume: 0.20 });
       combo++; if (combo > maxCombo) maxCombo = combo;
       flashFish = { x: r.fish.x, y: r.fish.y, t: 0.25 };
       game.feedback.good(r.fish.x, r.fish.y, { text: r.gold ? 'x3' : (combo >= 3 ? 'PERFECT' : 'NICE'), color: r.gold ? TS.gold : TS.green, sound: r.gold ? 'se_powerup' : 'se_coin' });
@@ -251,6 +265,7 @@
       if (caught >= NEEDED) endRound(true, 'clear');
     } else if (r.res === 'sting') {
       combo = 0; timeLeft = Math.max(0, timeLeft - 2);
+      game.audio.tone(220, 0.15, { wave: 'triangle', slide: -105, volume: 0.23 });
       game.feedback.bad(x, y, { text: 'MISS', flashColor: TS.jelly });
     } else if (r.res === 'spook') {
       combo = 0;

@@ -98,19 +98,19 @@
         if (f.st !== 'air') continue;
         if (Math.hypot(f.x - NX, f.y - (net.y + 20)) < CATCH_R) {
           f.st = 'net'; f.gone = 0.5; net.got = f;
-          net.s = 'rise'; net.t = 0;
+          net.s = 'rise'; net.t = 0; net.riseY = net.y;
           onCatch(f, isDemo);
           return;
         }
       }
       if (u >= 1) {
-        net.s = 'rise'; net.t = 0;
+        net.s = 'rise'; net.t = 0; net.riseY = net.y;
         onEmpty(isDemo);
       }
     } else if (net.s === 'rise') {
       net.t += dt;
       var v = Math.min(1, net.t / RISE_T);
-      net.y = NET_BOTTOM - (NET_BOTTOM - NET_TOP) * v;
+      net.y = net.riseY + (NET_TOP - net.riseY) * v;
       if (v >= 1) { net.s = 'idle'; net.y = NET_TOP; net.got = null; }
     }
   }
@@ -121,7 +121,7 @@
     if (f.gold) golds++;
     focus = f;
     game.feedback.good(NX, net.y - 60, { text: f.gold ? 'PERFECT' : 'GOOD', color: f.gold ? C.white : C.hi, count: f.gold ? 18 : 10 });
-    game.audio.play('se_coin', 0.35);
+    game.audio.tone(f.gold ? 840 : 470 + caught * 62, 0.15, { wave: 'triangle', slide: 160, volume: 0.22 });
     if (!halfShown && caught >= NEEDED / 2) {
       halfShown = true;
       game.audio.play('se_milestone', 0.5);
@@ -159,11 +159,14 @@
   }
 
   // ── input ─────────────────────────────────────────────────────────
-  game.onTap(function(x, y) {
+  game.onPress(function() {
+    if (state !== S.PLAYING || phase !== 'play' || hitStop > 0) return;
+    if (!dropNet(false)) game.audio.tone('C4', 0.04, { wave: 'square', volume: 0.03 });
+  });
+
+  game.onTap(function() {
     if (state === S.ATTRACT) { game.audio.play('se_coin', 0.6); state = S.PLAYING; initGame(); return; }
     if (state === S.RESULT) { state = S.ATTRACT; initGame(); demo.t = 0; return; }
-    if (phase !== 'play' || hitStop > 0) return;
-    if (!dropNet(false)) game.audio.tone('C4', 0.04, { wave: 'square', volume: 0.03 });
   });
 
   // ── demo(魚の弧から真下を通る時刻を読んで落とす。3回に1回は早すぎる)───
@@ -220,7 +223,11 @@
     }
     // 石橋(上)
     game.draw.rect(0, H * 0.28, W, 36, C.k);
-    for (var b = 0; b < W; b += 90) game.draw.rect(b + 4, H * 0.28 + 4, 82, 28, C.d);
+    for (var b = 0; b < W; b += 90) {
+      game.draw.rect(b + 4, H * 0.28 + 4, 82, 28, C.d);
+      game.draw.line(b + 9, H * 0.28 + 7, b + 76, H * 0.28 + 7, C.m, 4);
+    }
+    game.draw.line(NX, NET_TOP + 60, NX, WATER - 22, 'rgba(196,216,106,0.36)', 4);
     // 川底の石(親指ゾーン)
     game.draw.rect(0, H * 0.79, W, H * 0.21, C.k);
     for (var st = 0; st < 8; st++) game.draw.circle(st * 150 + 60, H * 0.8 + (st % 2) * 26, 58, C.d);
@@ -242,6 +249,15 @@
       }
       if (f.st === 'splash') { game.draw.circle(f.x1, WATER + 10, 60 * (1 - f.gone * 2), C.l, 0.5); continue; }
       if (f.st === 'net') continue;
+      if (net.s === 'idle') {
+        var center = (NX - f.x0) / (f.x1 - f.x0);
+        var centerY = WATER - (WATER - f.apex) * 4 * center * (1 - center);
+        var fall = DROP_T * Math.sqrt(Math.max(0, (centerY - 20 - NET_TOP) / (NET_BOTTOM - NET_TOP)));
+        if (Math.abs((center - f.u) * f.T - fall) < 0.075) {
+          game.draw.line(NX - 29, centerY - 92, NX, centerY - 62, C.white, 8);
+          game.draw.line(NX, centerY - 62, NX + 29, centerY - 92, C.white, 8);
+        }
+      }
       var goingRight = f.x1 > f.x0;
       // 残像
       game.draw.sprite(FISH[0], { d: C.d, m: C.m, l: C.l, k: C.k }, f.x - (goingRight ? 40 : -40), f.y + 10, 9, { anchor: 'center', flipX: !goingRight, alpha: 0.3 });
