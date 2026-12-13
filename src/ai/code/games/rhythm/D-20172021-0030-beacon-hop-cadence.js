@@ -44,7 +44,7 @@
     game.draw.text(str, x, y, { size: sz, color: color, bold: true, align: align || 'center' });
   }
 
-  var DRONE_SPRITE = ['.#.', '###', '.#.'];
+  var DRONE_SPRITE = ['...kkkk...','..kwsswk..','.kgssssgk.','kkggggggkk','kggwggwggk','.kkkkkkkk.','..r....r..'];
 
   function bg() {
     var pulse = 0.03 + 0.03 * Math.sin(game.time.elapsed * 1.3);
@@ -90,13 +90,18 @@
       }
       game.draw.circle(BEACON_X[l], BEACON_Y, 40, glow, alpha);
       game.draw.circle(BEACON_X[l], BEACON_Y, 40, C.white, isActive ? 0.25 : 0.08);
+      if (isActive && st === 'open' && !resolved) {
+        var x = BEACON_X[l];
+        game.draw.line(x - 20, BEACON_Y - 78, x, BEACON_Y - 53, '#f3dea0', 8);
+        game.draw.line(x, BEACON_Y - 53, x + 20, BEACON_Y - 78, '#f3dea0', 8);
+      }
     }
   }
 
   function drawDrone() {
     var bob = Math.sin(game.time.elapsed * 6) * 5;
     game.draw.circle(droneX, droneY + bob, 26, C.droneDark, 0.5);
-    game.draw.sprite(DRONE_SPRITE, { '#': C.drone }, droneX, droneY + bob - 6, 14, { anchor: 'center' });
+    game.draw.sprite(DRONE_SPRITE, { k: '#3a405a', g: C.drone, w: '#efdfb3', s: '#83bac0', r: '#df8b74' }, droneX, droneY + bob - 6, 12, { anchor: 'center' });
     game.draw.circle(droneX - 6, droneY + bob - 14, 5, C.white, 0.6);
   }
 
@@ -108,7 +113,7 @@
   }
 
   function resolveTap(l) {
-    if (resolved || ready > 0 || done || finished) return;
+    if (resolved || ready > 0 || done || finished || hitStop > 0) return;
     var p = beatT / BEAT;
     var st = beaconState(p);
     if (l === active && st === 'open') {
@@ -117,10 +122,10 @@
       hitStop = 0.06;
       dronePos = active;
       game.feedback.good(BEACON_X[active], BEACON_Y, { text: 'NICE', color: C.good });
-      game.audio.play('se_good', 0.3);
+      game.audio.tone(393 + active * 85, 0.11, { wave: 'triangle', volume: 0.17, slide: 115 });
       if (passed === 4) game.fx.popup('あと' + (TOTAL - passed) + '!', W * 0.5, H * 0.3, { color: C.gold, size: 36 });
       if (passed >= TOTAL) { ok = true; finished = true; finish(); return; }
-      active = pickActive(dronePos); beatT = 0;
+      active = pickActive(dronePos); beatT = 0; resolved = false;
     } else {
       resolved = true;
       ok = false; finished = true;

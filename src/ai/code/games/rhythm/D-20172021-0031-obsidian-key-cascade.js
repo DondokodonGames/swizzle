@@ -77,13 +77,19 @@
     game.draw.rect(LANE_X[keyLane] - 58, keyY - 34, 116, 68, C.keyGloss);
     game.draw.rect(LANE_X[keyLane] - 58, keyY - 34, 116, 68, C.key, 0.75);
     game.draw.rect(LANE_X[keyLane] - 50, keyY - 28, 100, 10, C.keyHi, 0.6);
+    var cx = LANE_X[keyLane];
+    game.draw.line(cx - 46, keyY + 22, cx + 46, keyY + 22, '#71778f', 6);
+    game.draw.line(cx - 46, keyY - 19, cx - 46, keyY + 19, '#e8c695', 4);
+    if (keyY > HIT_Y - WIN_PX && keyY < HIT_Y + WIN_PX) {
+      game.draw.line(cx - 62, HIT_Y + WIN_PX + 45, cx + 62, HIT_Y + WIN_PX + 45, '#e8d9a3', 8);
+    }
   }
 
   function pass(x, y) {
     resolved = true; active = false; hits++;
     hitStop = 0.08;
     game.feedback.good(x, y, { text: 'HIT', color: C.good });
-    game.audio.play('se_good', 0.3);
+    game.audio.tone(330 * Math.pow(1.23, keyLane), 0.19, { wave: 'triangle', volume: 0.17, slide: -55 });
     if (hits === 4) game.fx.popup('あと' + (TOTAL - hits) + '!', W * 0.5, H * 0.3, { color: C.gold, size: 36 });
     if (hits >= TOTAL) { ok = true; finished = true; finish(); return; }
     newKey();

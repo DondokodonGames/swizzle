@@ -116,3 +116,6 @@ rhythm/I-Switch2-0006-twin-drummer-beat.js,needs_review,奏者と太鼓の金具
 rhythm/D-20132016-0030-meteor-sort-drop.js,needs_review,隕石を岩の形に描き直し・黒を押し白を見送る合図を表示・進捗と成功音を調整,Chromiumで2種の隕石と判定窓を確認,30Hzブラウザで黒4個を取り白2個を見送ってクリア・放置と連打で失敗,unverified
 rhythm/D-20132016-0040-beat-lane-swerve.js,needs_review,球体を描き直し・受付中に安全レーンを表示・拍の受付時間と次の障害の判定を修正・左右の成功音を追加,Chromiumで方向と切り替えができる時間の表示を確認,30Hzブラウザで7拍すべて横移動しクリア・放置で失敗,unverified
 rhythm/D-20132016-0078-firework-fuse-relay.js,needs_review,打ち上げ台を描き直し・スワイプの方向とタップ操作を一貫表示・導火線の残り時間と2種類の音を追加,Chromiumで導火線と矢印の表示を確認,30Hzブラウザで8個すべてをタップとスワイプで点火・放置で失敗,unverified
+rhythm/D-20172021-0030-beacon-hop-cadence.js,needs_review,ドローンを描き直し・押せるビーコンに矢印を表示・次の拍が反応しない不具合を修正・位置で音を変化,Chromiumで点灯と矢印を確認,30Hzブラウザで8拍すべて成功・放置で失敗,unverified
+rhythm/D-20172021-0031-obsidian-key-cascade.js,needs_review,黒鍵の表面と縁を描き足し・判定内のレーンを強調・黒鍵の音をレーンごとに変更,Chromiumで鍵と受け付けるレーンを確認,30Hzブラウザで7鍵すべて成功・放置で失敗,unverified
+rhythm/D-20172021-0043-twin-bell-chord-call.js,needs_review,左右の鐘を結ぶ受付の目印と和音を追加・押しっぱなしでなく受付内の新しい同時押しを判定,Chromiumで鐘と同時押しの合図を確認,30Hzブラウザで4回の二本指入力でクリア・両方押したままでは0回,unverified
