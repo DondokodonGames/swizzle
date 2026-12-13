@@ -72,3 +72,6 @@ race/J-Switch-0038-mudflat-ostrich-lean.js,needs_review,泥道の草を描き足
 race/D-20132016-0042-zigzag-corner-turn.js,needs_review,球体と曲がり角の合図を描き直し・受付時間と点灯を一致させ・早押し3回で終了する判定と残り回数を追加,Chromiumで球体と曲がり角の合図を確認,30Hzブラウザで6箇所の曲がり角を通過・放置と連打で失敗,unverified
 race/D-20132016-0044-dune-drift-steer.js,needs_review,砂丘とバギーとタイヤ跡を描き直し・実際の走行許容幅を表示・操作開始音を変更,Chromiumで砂道とバギーの位置を確認,30Hzブラウザで車線を外れず完走・放置で失敗,unverified
 race/D-20172021-0010-rolling-breaker-course.js,needs_review,球体と鉱石と柱を形で描き分け・壊せる鉱石に矢印と柱に×を表示・鉱石を割った音を変更,Chromiumで鉱石と柱の区別を確認,30Hzブラウザで鉱石10個を壊して無傷で完走・放置で失敗,unverified
+race/D-20172021-0042-paddock-dash-trial.js,needs_review,走る動物の絵を描き直し・連打する場所を表示・1タップの二重計上を修正・育成量に応じて音を変化,Chromiumで育成からレースへの移行を確認,30Hzブラウザで育成ゲージ100にして1位・放置は4位,unverified
+race/D-20172021-0081-paint-lane-carousel.js,needs_review,検査ロボットを描き直し・球体と通過先を色と3種の形で示し・レーン移動音を区別,Chromiumで球体とゲートの記号を確認,30Hzブラウザで8つのゲートをすべて通過・放置で失敗,unverified
+race/D-20172021-0096-fork-shortcut-dash.js,needs_review,走者のバンダナと障害物を描き直し・スワイプ方向とクリア条件を表示・4箇所以上の通過を必須にし無操作での入賞を修正,Chromiumで閉じた側と進む方向を表示,30Hzブラウザで5箇所すべて通過・放置で失敗,unverified

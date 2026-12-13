@@ -65,7 +65,7 @@
   var done, endWait, finished, ready, hitStop, shake, milestoneShown;
 
   function newGate() {
-    blockLane = Math.random() < 0.5 ? 0 : 1;
+    blockLane = gateIdx < 2 || Math.random() < 0.5 ? 0 : 1;
     gateT = 0; gateResolved = false; awaitingInput = false;
   }
 
@@ -91,7 +91,7 @@
       correctCount++;
       playerProg += 0.22;
       game.feedback.good(LANE_X[chosenLane], RUNNER_Y, { text: 'NICE', color: C.good });
-      game.audio.play('se_good', 0.4);
+      game.audio.tone(chosenLane === 0 ? 460 : 575, 0.13, { wave: 'triangle', volume: 0.15, slide: 145 });
       if (correctCount === Math.ceil(TOTAL_GATES / 2) && !milestoneShown) {
         milestoneShown = true;
         game.fx.popup('GOOD!', W / 2, RUNNER_Y - 200, { color: C.gold, size: 36 });
@@ -103,7 +103,8 @@
 
   game.onSwipe(function(dir) {
     if (state === S.PLAYING && ready <= 0 && !finished && awaitingInput) {
-      var target = dir === 'left' ? 0 : dir === 'right' ? 1 : lane;
+      if (dir !== 'left' && dir !== 'right') return;
+      var target = dir === 'left' ? 0 : 1;
       lane = target;
       game.audio.play('se_tap', 0.15);
       resolveGate(target);
@@ -131,7 +132,7 @@
       if (gateIdx >= TOTAL_GATES) {
         var rank = 1;
         for (var r = 0; r < 3; r++) if (rivalProg[r] > playerProg) rank++;
-        ok = rank <= 2;
+        ok = rank <= 2 && correctCount >= TOTAL_GATES - 1;
         finished = true; hitStop = 0.25;
         if (ok) {
           game.fx.burst(W / 2, RUNNER_Y, { color: C.gold, count: 22, speed: 400 });
@@ -159,9 +160,22 @@
       var flash = Math.floor(game.time.elapsed * 8) % 2 === 0;
       game.draw.rect(LANE_X[bLane] - 60, gy - 40, 120, 80, flash ? C.blockWarn : C.block);
       game.draw.rect(LANE_X[bLane] - 60, gy - 40, 120, 12, C.blockWarn, 0.6);
+      for (var slat = -2; slat <= 2; slat++) {
+        var bx = LANE_X[bLane] + slat * 20;
+        game.draw.line(bx - 9, gy + 34, bx + 9, gy - 18, '#503b5a', 6);
+      }
+      var open = LANE_X[1 - bLane], ay = RUNNER_Y - 126;
+      var dir = bLane === 0 ? 1 : -1;
+      game.draw.line(open - dir * 30, ay, open + dir * 32, ay, C.good, 9);
+      game.draw.line(open + dir * 7, ay - 23, open + dir * 32, ay, C.good, 9);
+      game.draw.line(open + dir * 7, ay + 23, open + dir * 32, ay, C.good, 9);
     }
     var f2 = Math.floor(game.time.elapsed * 10) % RUNNER_F.length;
-    game.draw.sprite(RUNNER_F[f2], { '#': C.runner }, LANE_X[lLane], RUNNER_Y, 16, { anchor: 'center' });
+    var x = LANE_X[lLane];
+    game.draw.circle(x, RUNNER_Y + 38, 48, '#523f50', 0.29);
+    game.draw.sprite(RUNNER_F[f2], { '#': C.runner }, x, RUNNER_Y, 16, { anchor: 'center' });
+    game.draw.line(x - 26, RUNNER_Y - 36, x + 41, RUNNER_Y - 36, '#ecc587', 8);
+    game.draw.line(x + 26, RUNNER_Y - 30, x + 61, RUNNER_Y - 18 + Math.sin(game.time.elapsed * 18) * 6, '#d17f6d', 6);
   }
 
   var demo = { t: 0, gx: LANE_X[0], gy: H * 0.94, press: false, lane: 0 };
@@ -230,6 +244,7 @@
     drawScene(lane, playerProg, rivalProg, gateT, blockLane, awaitingInput);
 
     txt(correctCount + ' / ' + TOTAL_GATES, W / 2, H * 0.06, 30, C.white);
+    txt('4つ以上通過して2位以内', W / 2, H * 0.105, 28, C.white);
     var pct = gateIdx / TOTAL_GATES;
     game.draw.rect(60, 150, W - 120, 16, '#00000055', 1);
     game.draw.rect(60, 150, (W - 120) * pct, 16, C.gold);

@@ -40,7 +40,7 @@
     game.draw.text(str, x, y, { size: sz, color: color, bold: true, align: align || 'center' });
   }
 
-  var INSPECT = ['.##.', '####', '.##.'];
+  var INSPECT = ['..kkkkkk..','.kmmmmmmk.','kmwmmwmkmk','kmwmmwmkmk','kmmmmmmmmk','.kkmmmmkk.','..kkkkkk..'];
 
   function bg() {
     game.draw.gradient(0, H, [[0, C.bg], [1, C.bg2]]);
@@ -49,13 +49,25 @@
       game.draw.rect(nx, ny, 2, 2, C.white, 0.04);
     }
     game.draw.rect(0, H * 0.70, W, 12, C.beltDark, 0.8);
-    game.draw.sprite(INSPECT, { '#': C.gold }, W * 0.5, H * 0.10, 14, { anchor: 'center' });
+    game.draw.sprite(INSPECT, { k: '#312a48', m: '#a0686c', w: C.gold }, W * 0.5, H * 0.10, 14, { anchor: 'center' });
   }
 
   function drawLanes() {
     for (var l = 0; l < 3; l++) {
       game.draw.rect(LANES_X[l] - 60, H * 0.30, 120, H * 0.42, LANE_COLORS[l], 0.14);
       game.draw.line(LANES_X[l] - 60, H * 0.30, LANES_X[l] - 60, H * 0.72, C.belt, 3, 0.5);
+    }
+  }
+
+  function laneMark(lane, x, y, scale) {
+    var radius = 12 * scale;
+    if (lane === 0) game.draw.circle(x, y, radius, C.white);
+    else if (lane === 1) game.draw.rect(x - radius, y - radius, radius * 2, radius * 2, C.white);
+    else {
+      game.draw.line(x, y - radius, x + radius, y, C.white, 5 * scale);
+      game.draw.line(x + radius, y, x, y + radius, C.white, 5 * scale);
+      game.draw.line(x, y + radius, x - radius, y, C.white, 5 * scale);
+      game.draw.line(x - radius, y, x, y - radius, C.white, 5 * scale);
     }
   }
 
@@ -69,13 +81,15 @@
     }
     game.draw.rect(LANES_X[reqLane] - 56, gy - 20, 112, 40, LANE_COLORS[reqLane], 0.9);
     game.draw.rect(LANES_X[reqLane] - 56, gy - 20, 112, 6, C.white, 0.4);
+    laneMark(reqLane, LANES_X[reqLane], gy + 1, 1);
+    if (!judged) laneMark(reqLane, LANES_X[reqLane], BALL_Y + 80, 1.5);
   }
 
   function drawBall() {
     var bob = Math.sin(game.time.elapsed * 8) * 4;
     game.draw.circle(LANES_X[curLane], BALL_Y + bob, 32, '#12101a', 0.6);
     game.draw.circle(LANES_X[curLane], BALL_Y + bob, 28, LANE_COLORS[curLane]);
-    game.draw.circle(LANES_X[curLane] - 8, BALL_Y + bob - 8, 8, C.white, 0.6);
+    laneMark(curLane, LANES_X[curLane], BALL_Y + bob, 1);
   }
 
   var passed, curLane, reqLane, beatT, judged, judgeOk, halfShown;
@@ -94,7 +108,7 @@
   function cycle() {
     if (state !== S.PLAYING || ready > 0 || finished) return;
     curLane = (curLane + 1) % 3;
-    game.audio.play('se_tap', 0.15);
+    game.audio.tone(320 + curLane * 120, 0.095, { wave: 'triangle', volume: 0.15, slide: 90 });
     game.fx.burst(LANES_X[curLane], BALL_Y, { color: LANE_COLORS[curLane], count: 6, speed: 160 });
   }
 
