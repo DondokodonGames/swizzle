@@ -110,7 +110,7 @@
     tickAcc += Math.abs(steer - before);
     if (tickAcc > 0.35) {
       tickAcc = 0;
-      if (live) game.audio.tone(steer > 0 ? 'E5' : 'C5', 0.03, { wave: 'square', volume: 0.03 });
+      if (live) game.audio.tone(steer > 0 ? 420 : 310, 0.06, { wave: 'triangle', volume: 0.12, slide: -46 });
     }
   }
 
@@ -222,6 +222,12 @@
     // 宿場
     var iy = BUS_Y - (COURSE + 120 - dist);
     if (iy > 150 && iy < H * 0.7) game.draw.sprite(INN, PAL, centerAt(COURSE) + HALF + 90, iy, 16, { anchor: 'center' });
+    for (var guard = 0; guard < 8; guard++) {
+      var gy = 290 + (dist * 1.0 + guard * 141) % 1090;
+      var gx = centerAt(dist + BUS_Y - gy) - HALF;
+      game.draw.line(gx - 27, gy - 45, gx - 27, gy + 16, '#93766f', 9);
+      game.draw.line(gx - 45, gy - 34, gx - 10, gy - 34, '#dec193', 7);
+    }
     // 霧(流れる帯)
     for (var f = 0; f < 5; f++) {
       var fy = 300 + f * 180 + Math.sin(t * 0.6 + f) * 30;
@@ -232,6 +238,10 @@
   function drawBus(dt) {
     var t = game.time.elapsed;
     var rumble = shoulderT > 0 ? Math.sin(t * 60) * 8 : 0;
+    var roadX = centerAt(dist);
+    var edgeColor = shoulderT > 0 ? '#d7836d' : '#e8d3a0';
+    game.draw.line(roadX - HALF, BUS_Y - 35, roadX - HALF, BUS_Y + 34, edgeColor, 7);
+    game.draw.line(roadX + HALF, BUS_Y - 35, roadX + HALF, BUS_Y + 34, edgeColor, 7);
     game.draw.rect(busX - 70, BUS_Y + 90, 140, 16, G0, 0.35);
     if (shoulderT > 0 && Math.floor(t * 14) % 2 === 0) game.draw.circle(busX, BUS_Y, 130, G0, 0.3);
     game.draw.sprite(Math.floor(t * 8) % 2 ? BUS : BUS2, PAL, busX + rumble + steer * 6, BUS_Y + Math.sin(t * 9) * 2, 11, { anchor: 'center' });
@@ -257,6 +267,13 @@
     game.draw.circle(WX + Math.cos(top) * (WR - 2), WY + Math.sin(top) * (WR - 2), 22, G3);
     game.draw.circle(WX, WY, 46, G0);
     game.draw.circle(WX, WY, 30, G2);
+    if (shoulderT > 0) {
+      var side = busX > centerAt(dist) ? -1 : 1;
+      var x = WX + side * (WR + 110);
+      game.draw.line(x - side * 25, WY, x + side * 29, WY, '#e8d3a0', 9);
+      game.draw.line(x + side * 29, WY, x + side * 8, WY - 21, '#e8d3a0', 9);
+      game.draw.line(x + side * 29, WY, x + side * 8, WY + 21, '#e8d3a0', 9);
+    }
     // 切れ角メーター
     game.draw.rect(WX - 300, WY - WR - 60, 600, 14, G0, 0.6);
     game.draw.rect(WX - 4 + steer / STEER_MAX * 290, WY - WR - 70, 10, 34, G3);
