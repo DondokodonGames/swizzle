@@ -101,7 +101,7 @@
     pushes++; if (fresh) perfects++;
     cdMax = leverReturn(); cd = cdMax; lever = 0; readyPing = false; pumpT = 0.2;
     if (live) {
-      game.audio.play('se_tap', 0.3);
+      game.audio.tone(fresh ? 540 : 330, 0.13, { wave: 'triangle', volume: 0.19, slide: -95 });
       game.feedback.good(cx, cy, { text: fresh ? 'PERFECT' : 'GOOD', color: fresh ? C.gold : C.green, size: 46, count: fresh ? 10 : 6 });
     } else game.fx.burst(cx, cy, { color: C.green, count: 6, speed: 180 });
   }
@@ -209,6 +209,9 @@
     game.draw.rect(x - 150, y - 110, 300, 80, C.woodDark);
     game.draw.rect(x - 144, y - 104, 288, 26, C.woodLight);
     game.draw.rect(x - 144, y - 78, 288, 42, C.wood);
+    for (var plank = 0; plank < 3; plank++) {
+      game.draw.line(x - 113, y - 49 - plank * 17, x + 114, y - 49 - plank * 17, C.woodLight, 3);
+    }
     game.draw.sprite(LOG, { d: C.woodDark, l: C.woodLight, w: '#f5d9a8' }, x - 70, y - 140, 12, { anchor: 'center' });
     // 車輪(回転を点で表す)
     var rot = dist * 2.2;
@@ -256,7 +259,13 @@
       var lit = i / 16 < lever;
       game.draw.circle(bx + Math.cos(a) * 136, by + Math.sin(a) * 136, 9, lit ? C.gold : C.brassDark);
     }
-    if (readyNow) game.draw.circle(bx, by, 180 + 10 * Math.sin(t * 12), C.green, 0.18);
+    if (readyNow) {
+      game.draw.circle(bx, by, 180 + 10 * Math.sin(t * 12), C.green, 0.18);
+      game.draw.line(bx - 32, by - 10, bx, by + 23, C.white, 10);
+      game.draw.line(bx, by + 23, bx + 32, by - 10, C.white, 10);
+    } else {
+      game.draw.line(bx - 28, by, bx + 28, by, C.white, 9);
+    }
   }
 
   function drawHud() {

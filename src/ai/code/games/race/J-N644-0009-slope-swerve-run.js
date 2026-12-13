@@ -37,8 +37,8 @@
     game.draw.text(str, x, y, { size: sz, color: color, bold: true, align: align || 'center' });
   }
 
-  var SKIER_SPRITE = ['.##.', '####', '.##.', '#..#'];
-  var ROCK_SPRITE = ['.##.', '####'];
+  var SKIER_SPRITE = ['...kkkk...','..krrrrk..','..kgwwgk..','...kssk...','.kkbbbbkk.','ksbbbbbbsk','..kbbbbk..','..kk..kk..','.kk....kk.'];
+  var ROCK_SPRITE = ['....kk....','..kkwwkk..','.kwgwwggk.','kgwgddgddk','kggddddgdk','.kkkkkkkk.'];
 
   function widthAt(t) { return 90 + t * (W * 0.82 - 90); }
   function yAt(t) { return HORIZON_Y + t * (FOOT_Y - HORIZON_Y); }
@@ -46,6 +46,18 @@
 
   function bg() {
     game.draw.gradient(0, HORIZON_Y, [[0, C.sky], [1, C.sky2]]);
+    game.draw.gradient(HORIZON_Y, H, [[0, '#bfd6df'], [1, '#7097b3']]);
+    for (var pine = 0; pine < 14; pine++) {
+      var z = ((game.time.elapsed * 0.36 + pine / 7) % 1);
+      var ty = yAt(z), tx = xAt(pine % 2 ? 1.25 : -1.25, z);
+      var height = 18 + z * 105;
+      game.draw.line(tx, ty, tx, ty - height, '#4b6476', 4 + 8 * z);
+      for (var branch = 1; branch < 4; branch++) {
+        var top = ty - height * (1 - branch * 0.17);
+        game.draw.line(tx, top, tx - height * branch * 0.09, top + height * 0.23, '#3c757c', 6 + 7 * z);
+        game.draw.line(tx, top, tx + height * branch * 0.09, top + height * 0.23, '#3c757c', 6 + 7 * z);
+      }
+    }
     var bands = 22;
     for (var i = 0; i < bands; i++) {
       var t0 = i / bands, t1 = (i + 1) / bands;
@@ -119,7 +131,7 @@
     for (var i = rocks.length - 1; i >= 0; i--) {
       var r = rocks[i];
       r.t += dt / APPROACH;
-      if (!r.warned && r.t > 0.65) { r.warned = true; game.audio.play('se_tap', 0.06); }
+      if (!r.warned && r.t > 0.65) { r.warned = true; game.audio.tone(320, 0.12, { wave: 'triangle', volume: 0.17, slide: -85 }); }
       if (r.t >= 1) {
         if (Math.abs(r.norm - playerNorm) < HIT_TOL) { rocks.splice(i, 1); ownHit(); if (finished) return; }
         else { rocks.splice(i, 1); game.fx.popup('NICE', xAt(r.norm, 1), FOOT_Y - 60, { color: C.gold, size: 24 }); }
@@ -145,12 +157,21 @@
       var r = rocks[i];
       var x = xAt(r.norm, r.t), y = yAt(r.t);
       var sz = 14 + r.t * 60;
-      var danger = r.t > 0.8 && Math.floor(game.time.elapsed * 12) % 2 === 0;
-      game.draw.sprite(ROCK_SPRITE, { '#': danger ? C.bad : C.rock }, x, y, sz / 4, { anchor: 'center' });
+      var danger = r.t > 0.75;
+      game.draw.sprite(ROCK_SPRITE, { k: '#294559', g: C.rock, d: '#587182', w: '#d4e4e5' }, x, y, sz / 8, { anchor: 'center' });
+      if (danger) {
+        var mark = sz * 0.35;
+        game.draw.line(x - mark, y - mark, x + mark, y + mark, C.bad, 6);
+        game.draw.line(x - mark, y + mark, x + mark, y - mark, C.bad, 6);
+      }
     }
     var px = xAt(playerNorm, 1);
     game.draw.circle(px, FOOT_Y + 60, 50, C.skierDark, 0.4);
-    game.draw.sprite(SKIER_SPRITE, { '#': hitFlash > 0 ? C.bad : C.skier }, px, FOOT_Y, 30, { anchor: 'center' });
+    for (var side = -1; side <= 1; side += 2) {
+      game.draw.line(px + side * 39, FOOT_Y + 20, px + side * 53, FOOT_Y + 105, '#39667f', 12);
+      game.draw.line(px + side * 53, FOOT_Y + 105, px + side * 64, FOOT_Y + 176, '#dae8df', 5, 0.62);
+    }
+    game.draw.sprite(SKIER_SPRITE, { k: '#314659', r: hitFlash > 0 ? C.bad : '#b96054', s: '#dca983', b: C.skier, w: '#d9f6ec', g: '#4a6983' }, px, FOOT_Y, 13, { anchor: 'center' });
     for (var k = 0; k < MAX_HP; k++) {
       game.draw.circle(W * 0.5 - 60 + k * 60, H * 0.16, 14, k < hp ? C.gold : C.ink, k < hp ? 1 : 0.3);
     }

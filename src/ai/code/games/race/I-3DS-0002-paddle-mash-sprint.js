@@ -33,11 +33,20 @@
     game.draw.text(str, x, y, { size: sz, color: color, bold: true, align: align || 'center' });
   }
 
-  var PADDLER = ['.##.', '####', '.##.', '####'];
+  var PADDLER = ['....kkkk....','...khhhhk...','...kssssk...','....ssss....','...kccccc...','..kcccccss..','...kccccc...','...kkkkkk...'];
 
   function bg() {
     game.draw.gradient(0, H, [[0, C.bg2], [1, C.bg]]);
-    for (var i = 0; i < 12; i++) game.draw.line(0, i * H / 12, W, i * H / 12, '#ffffff08');
+    var t = game.time.elapsed;
+    for (var i = 0; i < 22; i++) {
+      var x = (i * 211 + t * 38) % W;
+      var y = H * 0.22 + i * 61;
+      game.draw.line(x, y, x + 38 + (i * 17) % 108, y, '#ace3d7', 4, 0.24);
+    }
+    for (var r = 0; r < 16; r++) {
+      var rx = r * 71;
+      game.draw.line(rx, H * 0.25, rx + 21, H * 0.2 - (r % 3) * 23, '#84a975', 9);
+    }
   }
 
   var mashes, timeLeft, rivalProg, milestoneShown, done, endWait, finished, paddleFlip;
@@ -54,7 +63,7 @@
     mashes++;
     paddleFlip = !paddleFlip;
     game.feedback.good(x, y, { text: '', color: C.river, count: 3 });
-    game.audio.play('se_tap', 0.12);
+    game.audio.tone(paddleFlip ? 285 : 235, 0.07, { wave: 'triangle', volume: 0.15, slide: -65 });
     if (!milestoneShown && mashes >= Math.floor(GOAL * 0.6)) {
       milestoneShown = true;
       game.fx.popup('あと' + (GOAL - mashes) + '回!', W * 0.5, H * 0.35, { color: C.gold, size: 34 });
@@ -82,16 +91,34 @@
     endWait = 1.3;
   }
 
+  function drawBoat(x, y, main) {
+    var rim = main ? '#eac88f' : '#b1bcc4';
+    var hull = main ? '#bd714f' : '#708492';
+    for (var plank = 0; plank < 5; plank++) {
+      game.draw.rect(x - 110 + plank * 10, y + plank * 7, 220 - plank * 20, 7, plank % 2 ? hull : rim);
+    }
+    game.draw.sprite(PADDLER, { k: '#283b49', s: '#e7a986', h: rim, c: hull }, x - 10, y - 42, 9, { anchor: 'center' });
+    var tip = paddleFlip && main ? -52 : 63;
+    game.draw.line(x + 17, y - 41, x + tip, y + 16, '#bf986a', 9);
+    game.draw.circle(x + tip, y + 19, 14, rim);
+    for (var wave = 0; wave < 3; wave++) {
+      game.draw.line(x - 117 - wave * 22, y + 36 + wave * 11, x - 54, y + 36 + wave * 11, '#c3e9d4', 3, 0.44);
+    }
+  }
+
   function drawScene() {
     var t = Math.min(1, mashes / GOAL);
     var boatX = W * 0.2 + t * W * 0.6;
     var rivalX = W * 0.2 + Math.min(1, rivalProg) * W * 0.6;
     game.draw.rect(0, H * 0.55, W, H * 0.16, C.riverDark, 0.6);
-    game.draw.circle(rivalX, H * 0.6, 30, C.rival);
+    drawBoat(rivalX, H * 0.6, false);
     game.draw.rect(0, H * 0.36, W, H * 0.16, C.river, 0.6);
     var bob = Math.sin(game.time.elapsed * 10) * (paddleFlip ? 6 : -6);
-    game.draw.sprite(PADDLER, { '#': C.boat }, boatX, H * 0.42 + bob, 11, { anchor: 'center' });
-    game.draw.line(W * 0.85, H * 0.2, W * 0.85, H * 0.95, C.gold, 8);
+    drawBoat(boatX, H * 0.42 + bob, true);
+    for (var square = 0; square < 16; square++) {
+      game.draw.rect(W * 0.8 + (square % 2) * 9, H * 0.35 + square * 39, 24, 27, square % 2 ? C.ink : C.gold);
+    }
+    if (!finished) txt('あと ' + (GOAL - mashes) + ' 漕ぎ', W / 2, H * 0.78, 50, C.white);
   }
 
   var demo = { t: 0, gx: W * 0.5, gy: H * 0.42, press: false };

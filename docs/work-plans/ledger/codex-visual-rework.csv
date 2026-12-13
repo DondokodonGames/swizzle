@@ -48,3 +48,7 @@ fish/J-N644-0029-seabed-relic-diver.js,needs_review,潜水士と海藻と遺物�
 fish/J-3DSDSDSTOP10-0027-blowhole-cove-swim.js,needs_review,水中の岩場を描き直し・危険マスを影と×で表示・真珠取得音を区別,Chromiumでスワイプの実演と海底の影を表示,30Hzブラウザで噴出8回回避と真珠1個を確認・放置で失敗,unverified
 fish/I-Wii-0018v2-ayu-weir-arc-catch.js,needs_review,受けざるに編み目と捕獲範囲を表示・中央で受けた音を区別,Chromiumで弧とざるの実演を表示,30Hzブラウザで落下座標を取得して7匹捕獲しクリア・放置で失敗,unverified
 fish/I-Wii-0015v2-pond-carp-tug-turns.js,needs_review,桟橋の網を描き直し・長押しと指を離す合図を表示・巻ける音を調整,Chromiumで水しぶきから巻き取りへ移る実演を確認,30Hzブラウザで糸を切らずに鯉を取り込んでクリア・放置で失敗,unverified
+race/I-3DS-0002-paddle-mash-sprint.js,needs_review,漕ぎ手と競争相手の小舟を描き分け・残りの漕ぎ数を表示・交互のパドル音と水面を追加,Chromiumで漕ぐ動作とゴールを表示,30Hzブラウザで34回漕いでクリア・放置で失敗,unverified
+race/J-N644-0009-slope-swerve-run.js,needs_review,奥行きのある斜面と滑走者と岩を描き直し・近づく岩に印と接近音を追加,Chromiumで左右への滑走と岩を表示,30Hzブラウザでノーダメージの18秒滑走でクリア・放置で失敗,unverified
+race/J-N6434-0027-timberline-lever-handcar.js,needs_review,木製トロッコの板を描き足し・レバーの押せる状態を矢印と線で区別・押下音を変化,Chromiumでレバーが戻る実演を確認,30Hzブラウザで17回すべて適切なタイミングで押して100m到達・放置で失敗,unverified
+race/J-Switch-0003-trike-beat-pedal.js,needs_review,乗り手と三輪車を配色で描き分け・最適な押下タイミングの矢印と効果音を追加,Chromiumでペダルと拍の輪を表示,30Hzブラウザで18回すべて最適なタイミングで押して90m到達・放置で失敗,unverified
