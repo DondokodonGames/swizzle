@@ -146,3 +146,6 @@ rhythm/J-GC4-0003-archive-page-clap.js,needs_review,書物の装丁を描き足�
 rhythm/J-GC4-0052-lilypad-beat-hop.js,needs_review,池の岸と葉脈を描き足し・葉の点灯条件を入力受付に合わせる,Chromiumで蓮池と予告の輪を確認,30Hzブラウザで20拍すべて正しい葉へ跳び全PERFECT・放置と連打は失敗,unverified
 rhythm/J-N6424-0014-beacon-recital.js,needs_review,灯台と光線を描画・連続で同じ灯台が点灯する場合も区別・入力の間隔と開始時の制限時間を修正,Chromiumで灯台4種と返答の進行表示を確認,30Hzブラウザで点灯順を読み取り5段階計15回を規定の拍でクリア,unverified
 rhythm/J-N6424-0028-windup-courier-dash.js,needs_review,町並みとゼンマイ付き人形を描画・拍の入力を一回に制限し拍の外では後退,Chromiumで人形と残り距離と光る合図を確認,30Hzブラウザで11回の拍入力でゴール・放置と連打は距離0で失敗,unverified
+rhythm/J-N6424-0040-vine-rope-skip.js,needs_review,森の木立を追加・蔓を跳ぶタイミングを手元の光と下線で表示,Chromiumで回し手と蔓と跳ぶ合図を確認,30Hzブラウザで蔓を16回全PERFECTで跳び切り・放置と連打は3ミスで失敗,unverified
+rhythm/J-N6434-0018-drumbird-pose-call.js,needs_review,砂漠の祭りの旗を追加・決めの拍を星と足元に描画・早押しで拍を飛ばす判定を追加,Chromiumで太鼓鳥と踊り手と決めの合図を確認,30Hzブラウザで9ポーズをすべてPERFECTでクリア・放置と連打で失敗,unverified
+rhythm/J-N6434-0031-clockface-hand-hop.js,needs_review,文字盤に60目盛りと数字を追加・針が並ぶ受付を振り子と指示に連動,Chromiumで時計と針先と振り子を確認,30Hzブラウザで9回全PERFECTで針を渡り切り・放置と連打で失敗,unverified

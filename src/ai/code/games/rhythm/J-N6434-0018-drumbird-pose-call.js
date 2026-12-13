@@ -182,6 +182,11 @@
       var ax = W * (0.08 + a * 0.14), jump = Math.max(0, Math.sin(el * 7 + a)) * 16;
       game.draw.sprite(CACTUS[0], { g: '#c05a30', k: '#c05a30' }, ax, H * 0.90 - jump, 9, { anchor: 'center', alpha: 0.35 });
     }
+    for (var flag = 0; flag < 8; flag++) {
+      var fx = flag * 142, fy = H * 0.32 + Math.sin(flag * 0.44) * 37;
+      game.draw.line(fx, fy, fx + 142, H * 0.32 + Math.sin((flag + 1) * 0.44) * 37, C.sandDark, 5);
+      game.draw.line(fx + 37, fy + 3, fx + 44, fy + 38, flag % 2 ? C.red : C.blue, 19);
+    }
     // 舞台
     game.draw.rect(W * 0.18, H * 0.63, W * 0.64, 40, C.white);
     game.draw.rect(W * 0.18, H * 0.63 + 40, W * 0.64, 30, C.blue);
@@ -203,6 +208,8 @@
     var starHot = nextPose && Math.abs(songT - nextPose.t) < GOOD_W;
     game.draw.circle(W * 0.2 + 3 * 130 + 40, H * 0.18, 60, C.white);
     game.draw.circle(W * 0.2 + 3 * 130 + 40, H * 0.18, 50, starHot ? C.gold : '#fff8c0');
+    txt('★', W * 0.2 + 3 * 130 + 40, H * 0.18, 53, starHot ? C.ink : C.sandDark);
+    if (phase === 'play') txt(starHot ? '今、ポーズ！' : '太鼓の合図を待つ', W / 2, H * 0.795, 55, C.ink);
     // 踊り手と迫る光の輪(決めの拍の予告)
     var dx = W * 0.62, dy = H * 0.52;
     if (nextPose) {
@@ -216,6 +223,7 @@
     var sprite = CACTUS[pose] || CACTUS[0];
     var bounce = Math.abs(Math.sin((songT > 0 ? songT : el) * Math.PI / BEAT)) * 12;
     game.draw.sprite(sprite, CACTUS_PAL, dx, dy - bounce, 22, { anchor: 'center' });
+    if (starHot && phase === 'play') game.draw.line(dx - 74, dy + 145, dx + 74, dy + 145, C.gold, 12);
     if (poseT > 0) game.draw.circle(dx, dy, 140, C.gold, poseT);
   }
 
@@ -265,6 +273,7 @@
     if (phase !== 'play') { game.audio.play('se_tap', 0.1); return; }
     var r = tapAt(true);
     if (r === 'stray') {
+      if (poseList[posePtr].t - songT < BEAT * 2) judge('MISS', true);
       game.audio.tone('D3', 0.06, { wave: 'triangle', volume: 0.06 });
       game.fx.burst(x, y, { color: C.white, count: 4, speed: 120 });
     }

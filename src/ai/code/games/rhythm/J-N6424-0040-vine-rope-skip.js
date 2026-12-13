@@ -21,6 +21,7 @@
   var NEEDED = 16;
   var LIVES = 3;
   var LEAD = 0.1;
+  var PERFECT_WINDOW = 0.06;
   var JUMP_T = 0.36;
   var JUMP_H = 190;
   var HAND_Y = H * 0.46;
@@ -109,7 +110,7 @@
     var lifted = r.air >= 0 && heroLift() > 40;
     if (lifted) {
       var off = Math.abs(r.jumpStart - r.T[k]);
-      var perfect = off < 0.06;
+      var perfect = off < PERFECT_WINDOW;
       r.count++;
       r.combo++;
       if (r.combo > r.maxCombo) r.maxCombo = r.combo;
@@ -208,6 +209,13 @@
     }
     game.draw.line(0, H * 0.29, W, H * 0.29, '#c98a5b', 3);
     game.draw.sprite(BELL, { y: STYLE.accent[1], c: '#8d6e63' }, W / 2, H * 0.37 + Math.sin(t * 3) * 6, 14, { anchor: 'center' });
+    for (var trunk = 0; trunk < 7; trunk++) {
+      var tx = trunk * 172 + 21;
+      var ty = H * (0.43 + (trunk % 3) * 0.03);
+      game.draw.line(tx, H * 0.58, tx - 14, ty, '#786951', 21);
+      game.draw.circle(tx - 17, ty, 77 - (trunk % 2) * 12, '#6ca48b');
+      game.draw.circle(tx - 45, ty - 25, 42, '#9ec5a0');
+    }
     game.draw.rect(0, FEET_Y + 40, W, 12, '#8fd6b4');
     for (var g = 0; g < 14; g++) game.draw.circle(g * 84 + 30, FEET_Y + 60 + (g % 3) * 30, 14, '#ffffff', 0.5);
     game.draw.rect(0, 0, W, H, '#ffffff', 0.04 + 0.04 * Math.sin(t * 1.6));
@@ -248,7 +256,11 @@
     var near = Math.min(ph, 1 - ph);
     var glow = Math.max(0, 1 - near * 6);
     game.draw.circle(W / 2, H * 0.82, 150 + glow * 20, '#ffffff', 0.35 + glow * 0.35);
-    game.draw.circle(W / 2, H * 0.82, 120, '#b39ddb', 0.8);
+    var target = r.T[r.passIdx];
+    var open = target !== undefined && Math.abs(r.songT - target) < PERFECT_WINDOW && r.air < 0 && r.trip <= 0 && r.hitStop <= 0;
+    game.draw.circle(W / 2, H * 0.82, 120, open ? '#ffee9a' : '#b39ddb', 0.8);
+    if (open) game.draw.line(W / 2 - 51, H * 0.91, W / 2 + 51, H * 0.91, '#786175', 10);
+    if (state === S.PLAYING && !r.over && r.ready <= 0) txt('拍に合わせて蔓を跳ぶ', W / 2, H * 0.95, 48, '#543c50');
     game.draw.sprite(HOG_AIR, HOG_PAL, W / 2, H * 0.82 + Math.sin(t * 5) * 4, 8, { anchor: 'center' });
   }
 
