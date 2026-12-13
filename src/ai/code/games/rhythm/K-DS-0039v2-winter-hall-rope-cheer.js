@@ -188,7 +188,7 @@ var STYLE = { bg: ['#9bbc0f', '#8bac0f'], main: ['#306230', '#0f380f', '#8bac0f'
     else game.feedback.good(jp.x, jp.y - 150, { text: both ? 'NICE' : w, color: K0, size: w === 'PERFECT' ? 54 : 44, count: 10, volume: 0.1 });
     game.fx.burst(c.zone === 'L' ? KX - 40 : KX, c.zone === 'L' ? KY : KY - 190, { color: K1, count: 8, speed: 240 });
     if (c.zone === 'L') sfx(170, 0.08, { wave: 'triangle', volume: 0.12, slide: 140 });
-    else { sfx(1900, 0.03, { wave: 'square', volume: 0.05 }); sfx(1300, 0.04, { wave: 'square', volume: 0.04 }); }
+    else sfx(1480, 0.065, { wave: 'triangle', volume: 0.15, slide: -780 });
     if (!demoMode && !halfDone && hitsL + hitsR >= Math.ceil((totL + totR) / 2)) {
       halfDone = true;
       game.audio.play('se_milestone', 0.45);
@@ -383,6 +383,9 @@ var STYLE = { bg: ['#9bbc0f', '#8bac0f'], main: ['#306230', '#0f380f', '#8bac0f'
       }
     }
     // 判定の輪
+    var band = LPX * GOOD_W;
+    game.draw.rect(LJX - band, LANE_Y - 54, band * 2, 108, K0, 0.16);
+    game.draw.rect(RJX - band, LANE_Y - 54, band * 2, 108, K0, 0.16);
     var fl = flashT > 0 && hitStop > 0;
     ringLine(LJX, LANE_Y + 6, 34 + beatPulse * 6, fl && flashZone === 'L' ? K0 : K1, fl && flashZone === 'L' ? 10 : 6);
     ringLine(RJX, LANE_Y - 12, 40 + beatPulse * 6, fl && flashZone === 'R' ? K0 : K1, fl && flashZone === 'R' ? 10 : 6);
@@ -391,13 +394,11 @@ var STYLE = { bg: ['#9bbc0f', '#8bac0f'], main: ['#306230', '#0f380f', '#8bac0f'
   // 親指ゾーン: 左=跳ねる(ばね)、右=手拍子(両手)
   function drawPads() {
     game.draw.gradient(1440, H, [[0, K2], [1, K1]]);
-    var t = game.time.elapsed;
     for (var s = 0; s < 2; s++) {
       var z = s ? 'R' : 'L';
       var x0 = s ? 552 : 28;
-      var c = null;
-      for (var i = 0; i < cues.length; i++) if (cues[i].zone === z && !cues[i].res && cues[i].t - songT < 0.45 && cues[i].t - songT > -GOOD_W) { c = cues[i]; break; }
-      var hot = c && running && Math.floor(t * 10) % 2 === 0;
+      var c = nearestCue(z, songT);
+      var hot = running && !over && hitStop <= 0 && c && Math.abs(c.t - songT) <= GOOD_W;
       var pr = padFx[z] > 0;
       game.draw.rect(x0, 1466 + (pr ? 8 : 0), 500, 400, hot ? K3 : K2);
       game.draw.rect(x0, 1466 + (pr ? 8 : 0), 500, 10, K0);
@@ -406,6 +407,8 @@ var STYLE = { bg: ['#9bbc0f', '#8bac0f'], main: ['#306230', '#0f380f', '#8bac0f'
       game.draw.rect(x0 + 490, 1466 + (pr ? 8 : 0), 10, 400, K0);
       if (z === 'L') game.draw.sprite(SPRING, { k: K0 }, x0 + 250, 1666 + (pr ? 18 : 0), 26, { anchor: 'center' });
       else game.draw.sprite(HANDS, { k: K0 }, x0 + 250, 1666 + (pr ? 8 : 0), 30, { anchor: 'center' });
+      label(z === 'L' ? '左 · 着地で押す' : '右 · 山の頂点で押す', x0 + 250, 1790, 36, K0);
+      if (hot) label('いま押す', x0 + 250, 1544, 38, K0);
     }
   }
 
