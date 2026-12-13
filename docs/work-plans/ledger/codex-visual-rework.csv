@@ -119,3 +119,6 @@ rhythm/D-20132016-0078-firework-fuse-relay.js,needs_review,打ち上げ台を描
 rhythm/D-20172021-0030-beacon-hop-cadence.js,needs_review,ドローンを描き直し・押せるビーコンに矢印を表示・次の拍が反応しない不具合を修正・位置で音を変化,Chromiumで点灯と矢印を確認,30Hzブラウザで8拍すべて成功・放置で失敗,unverified
 rhythm/D-20172021-0031-obsidian-key-cascade.js,needs_review,黒鍵の表面と縁を描き足し・判定内のレーンを強調・黒鍵の音をレーンごとに変更,Chromiumで鍵と受け付けるレーンを確認,30Hzブラウザで7鍵すべて成功・放置で失敗,unverified
 rhythm/D-20172021-0043-twin-bell-chord-call.js,needs_review,左右の鐘を結ぶ受付の目印と和音を追加・押しっぱなしでなく受付内の新しい同時押しを判定,Chromiumで鐘と同時押しの合図を確認,30Hzブラウザで4回の二本指入力でクリア・両方押したままでは0回,unverified
+rhythm/D-20172021-0044-alley-organ-spin.js,needs_review,円盤に残り時間の目盛りを描画・縁を一方向へ回した角度を判定し小さな往復操作の水増しを修正・回転成立音を追加,Chromiumで円盤の縁と残り時間を確認,30Hzブラウザで4拍すべて円周を回して成功・放置で失敗,unverified
+rhythm/D-20172021-0045-troubadour-card-chain.js,needs_review,金色の音符カードの意匠を描き足し・押せる時間を輪の下に表示・カードと通常音符の音を区別,Chromiumで輪とカードを確認,30Hzブラウザで5連鎖とカード1枚を確認しクリア・放置で失敗,unverified
+rhythm/D-20172021-0080-fuseline-beat-switch.js,needs_review,レールの端子を描き足し・断線を×で表示・切り替えの指示と移動音を追加,Chromiumで上下の線と断線表示を確認,30Hzブラウザで9拍すべて断線を避けクリア・放置で失敗,unverified
