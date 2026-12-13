@@ -170,3 +170,6 @@ rhythm/K-DS-0011v2-hayloft-fiddle-swing-bow.js,needs_review,フィドルの胴�
 rhythm/K-DS-0011v3-canal-gondola-waltz-pluck.js,needs_review,弦に糸巻きと上弦下弦の表示を追加・受付と点灯を同期,Chromiumで運河と弦の点灯を確認,30Hzブラウザで暗がり6拍を含む33打すべてPERFECTでクリア,unverified
 rhythm/K-DS-0012v2-clockwork-hall-fan-parry.js,needs_review,受け輪に応じた方向と入力の拍を表示,Chromiumで人形と受け輪の合図を確認,三つの拍型で16回全PERFECT・操作なしと連打では失敗,unverified
 rhythm/K-DS-0012v3-bamboo-grove-lean-cut.js,needs_review,竹の節を横切る両端と入力の拍を表示,Chromiumで竹の角度と節と拍の目印を確認,12本全PERFECTで半拍前の6本を含めクリア・操作なしと連打では失敗,unverified
+rhythm/K-DS-0013-festival-drum-call.js,needs_review,祭りの提灯と打ち手を描画・太鼓の打音を追加・拍外の連打を判定,Chromiumで太鼓の打点と叩く動きを確認,10打全成功・無操作と拍外の連打は失敗,unverified
+rhythm/K-DS-0013v2-houseboat-bow-drum-roll.js,needs_review,白波の最初の一打と残りの打数を表示,Chromiumで船と白波と泡を確認,12拍の初打すべてPERFECTと追い打ち24回で成功・一打だけでは失敗,unverified
+rhythm/K-DS-0013v3-playhouse-geza-two-hand.js,needs_review,鉦と太鼓の受付を点灯し両手同時の箇所を明示,Chromiumで両レーンと楽器を確認,鉦13打と太鼓18打を全PERFECT・終盤の同時押しを確認,unverified

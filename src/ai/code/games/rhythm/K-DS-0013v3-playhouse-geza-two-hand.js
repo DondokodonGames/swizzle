@@ -377,6 +377,14 @@
     // 判定線
     game.draw.rect(LANE.L - LANE_W / 2, JUDGE_Y - 8, LANE_W, 16, C.gold, 0.6 + R.pulse * 0.4);
     game.draw.rect(LANE.R - LANE_W / 2, JUDGE_Y - 8, LANE_W, 16, C.red, 0.6 + R.pulse * 0.4);
+    if (state === S.PLAYING && R.ready <= 0 && !R.over) {
+      var due = R.notes.filter(function(n) { return n.st === 'wait' && Math.abs((R.bp - n.b) * SPB) <= WIN_G; });
+      for (var i = 0; i < due.length; i++) {
+        var x = LANE[due[i].lane];
+        game.draw.line(x - 62, JUDGE_Y + 24, x + 62, JUDGE_Y + 24, C.cream, 10);
+      }
+      if (due.length === 2 && due[0].mie && due[1].mie) txt('左右同時', W / 2, JUDGE_Y + 77, 49, C.cream);
+    }
     // 札
     for (var i = 0; i < R.notes.length; i++) {
       var n = R.notes[i];
@@ -407,6 +415,8 @@
     game.draw.sprite(DRUM, DRUM_PAL, BTN.R.x, BTN.R.y + (pr > 0 ? 8 : 0), pr > 0 ? 26 : 24, { anchor: 'center' });
     if (pl > 0) game.draw.rect(BTN.L.x - 150, BTN.L.y - 150, 300, 300, C.gold, 0.25);
     if (pr > 0) game.draw.rect(BTN.R.x - 150, BTN.R.y - 150, 300, 300, C.red, 0.25);
+    txt('鉦', BTN.L.x, BTN.L.y + 165, 40, C.cream);
+    txt('太鼓', BTN.R.x, BTN.R.y + 165, 40, C.cream);
     // 囃子方(両手で兼ねる)
     var frame = pl > 0 ? MAN_L : (pr > 0 ? MAN_R : MAN_A);
     game.draw.sprite(frame, MAN_PAL, MAN.x, MAN.y - snap(R.pulse * 8) + snap(Math.sin(e * 2.5) * 4), 14, { anchor: 'center' });

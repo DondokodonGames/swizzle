@@ -454,6 +454,11 @@
     drawWaves();
     game.draw.rect(0, BOW_Y - 3, W, 6, C.lamp, 0.35 + R.pulse * 0.5);
     drawBoat();
+    if (state === S.PLAYING && R.ready <= 0 && !R.over) {
+      var roll = R.rolls.find(function(r) { return r.st === 'wait' && (r.head || Math.abs(R.bp - r.b) <= 0.2); });
+      var words = roll ? (roll.head ? '残り ' + Math.max(0, roll.need - roll.taps) + ' 打' : '白波が届いたら一打目') : '白波を待つ';
+      txt(words, W / 2, H * 0.944, 52, C.foam);
+    }
   }
 
   function speedBadge(x, y) {
