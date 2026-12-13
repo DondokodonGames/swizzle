@@ -300,7 +300,7 @@ var STYLE = { bg: ['#211c17', '#4a3f33'], main: ['#b89f7e', '#6e5a45', '#d9c7a6'
 
   // ---- 入力 ----
   game.onPress(function(x, y) {
-    if (state !== S.PLAYING || over || readyT > 0 || y < 230) return;
+    if (state !== S.PLAYING || over || readyT > 0 || hitStop > 0 || y < 230) return;
     var col = x < 360 ? 0 : (x < 720 ? 1 : 2);
     game.audio.tone(520 + col * 130, 0.03, { wave: 'triangle', volume: 0.04 });
     keeperX = HOLE_X[col] * 0.35 + CX * 0.65;
@@ -458,14 +458,22 @@ var STYLE = { bg: ['#211c17', '#4a3f33'], main: ['#b89f7e', '#6e5a45', '#d9c7a6'
     game.draw.rect(0, 1440, W, 6, WD);
     var next = null;
     for (var i = 0; i < notes.length; i++) if (!notes[i].res && notes[i].t > songT - GOOD_W) { next = notes[i]; break; }
+    var blackout = isBreakBar(barOf(songT));
+    if (running && !over) {
+      label(blackout ? '消灯中 · 直前と同じ拍で落とす' : '盆が来る穴のパッドを押す', CX, 1515, 38, HL);
+    }
     for (var c = 0; c < 3; c++) {
       var x0 = c * 360 + 16, cx = c * 360 + 180, cy = 1680;
-      var lit = padT[c] > 0;
+      var cue = running && !over && hitStop <= 0 && next && !blackout && !next.brk &&
+        next.col === c && Math.abs(songT - next.t) <= GOOD_W;
+      var lit = padT[c] > 0 || cue;
       game.draw.rect(x0, 1470, 328, 420, lit ? HL : WD, lit ? 0.55 : 0.35);
       game.draw.rect(x0, 1470, 328, 6, HL, 0.5);
       ellipse(cx, cy + 40, 70, 16, DK, 0.9);
       drawTemari(cx, cy - 20, 40, lit ? 1 : 0.75);
-      if (next && running && next.col === c && !next.brk) {
+      label(['左', '中央', '右'][c], cx, cy + 134, 42, HL);
+      if (cue) label('いま落とす', cx, cy - 93, 37, HL);
+      if (next && running && next.col === c && !blackout && !next.brk) {
         var pr = (next.t - songT) / (2 * SPB);
         if (pr <= 1) {
           var r = 84 + clamp(pr, 0, 1) * 130;

@@ -227,3 +227,4 @@ rhythm/K-DS-0055v2-harbor-loft-foot-cards.js,needs_review,一枚目の準備と�
 rhythm/K-DS-0056v2-fruit-stall-toss-slice.js,needs_review,頂点の輪を切れる判定幅に同期・スワイプを始めた指を固定・最終ミス時の入力を安全に終了,Chromiumで朝市と果物の軌道を撮影,18個全PERFECTと一筆3回・空振りと早切りと無操作で失敗,unverified
 rhythm/K-DS-0056v3-snow-plaza-ice-chip-show.js,needs_review,短打と長押しの開始・終了を氷の輪と譜面の判定に同期・早離しと離し遅れの分類を修正,Chromiumで雪像広場と譜面を撮影,29判定全PERFECTで25個完成と引き継ぎ2回・早離し4ミスでクリア・無操作と連打で失敗,unverified
 rhythm/K-DS-0058v2-yarn-yoke-stack.js,needs_review,左右の皿と同時入力を点灯で案内し同時落下の途中で天秤が崩れる判定を修正,Chromiumで毛糸倉庫と受け皿を撮影,32個全PERFECT・片側2個差で同時に受けて31個1ミスでクリア・片側のみと無操作で失敗,unverified
+rhythm/K-DS-0058v3-storehouse-temari-drop.js,needs_review,左右中央の穴と打点を明示し消灯中は前の拍を覚える案内のみ表示・硬直中の誤反応を修正,Chromiumで蔵と梁と操作欄を撮影し確認,消灯中の6個を含む21個全PERFECT・消灯を全て見送りと逆の穴と無操作で失敗,unverified
