@@ -225,7 +225,7 @@
     else { R.good++; R.score += 50 + R.combo * 5; }
     game.feedback.good(TUBE_X[bl.side], PADDLE_Y - 170, { text: grade, color: grade === 'PERFECT' ? C.yel : C.good, count: grade === 'PERFECT' ? 14 : 8 });
     game.fx.burst(TUBE_X[bl.side], PADDLE_Y - 20, { color: BAL_COL[bl.col][0], count: 10, speed: 320 });
-    if (!R.demo) game.audio.tone(bl.side === 0 ? 'G5' : 'C6', 0.07, { wave: 'square', volume: 0.06 });
+    if (!R.demo) game.audio.tone(bl.side === 0 ? 490 : 640, 0.12, { wave: 'triangle', slide: 280, volume: 0.12 });
     if (!R.demo && R.combo % 8 === 0) {
       game.fx.popup(R.combo + ' COMBO', W / 2, 900, { color: C.yel, size: 70 });
       game.audio.play('se_milestone', 0.5);
@@ -447,12 +447,16 @@
     var press = R.padT[side] > 0;
     var lift = press ? -26 * (R.padT[side] / 0.16) : 0;
     var nx = nearestFall(side);
-    var soon = nx && nx.b - R.bp < 0.5;
-    // 着地の目印(跳ね台の上で縮む輪の代わりに、迫る菱形の枠)
+    var soon = nx && Math.abs(landT(nx) - R.bp * SPB) <= WIN_G;
     if (nx) {
-      var k = Math.max(0, Math.min(1, (nx.b - R.bp)));
+      var k = Math.max(0, Math.min(1, nx.b - R.bp));
       var hw = 120 + k * 120;
-      polyEdge([[x, PADDLE_Y - 40 - hw * 0.5], [x + hw, PADDLE_Y - 40], [x, PADDLE_Y - 40 + hw * 0.5], [x - hw, PADDLE_Y - 40]], soon ? C.yel : C.steelHi, 5);
+      var centerY = PADDLE_Y - BR;
+      polyEdge([[x, centerY - hw * 0.5], [x + hw, centerY], [x, centerY + hw * 0.5], [x - hw, centerY]], soon ? C.yel : C.steelHi, soon ? 9 : 4);
+      if (soon && !R.over) {
+        game.draw.line(x - 148, PADDLE_Y, x - 112, PADDLE_Y, C.yel, 8);
+        game.draw.line(x + 112, PADDLE_Y, x + 148, PADDLE_Y, C.yel, 8);
+      }
     }
     // 支柱とばね
     for (var z = 0; z < 4; z++) game.draw.line(x - 30, PADDLE_Y + 20 + z * 22 + lift * (1 - z / 4), x + 30, PADDLE_Y + 31 + z * 22 + lift * (1 - z / 4), C.steelHi, 8);
@@ -479,7 +483,7 @@
       var x = s === 0 ? 270 : 810;
       var press = R.padT[s] > 0;
       var nx = nearestFall(s);
-      var soon = nx && nx.b - R.bp < 0.5;
+      var soon = !R.over && nx && Math.abs(landT(nx) - R.bp * SPB) <= WIN_G;
       var r = press ? 150 : 165;
       var pts = [];
       for (var i = 0; i < 6; i++) {
@@ -489,8 +493,11 @@
       polyFill(pts, press ? C.padHi : C.steelDk);
       polyFill(pts, press ? C.white : (soon ? C.pad : C.steel), BTN_Y - r * 0.2);
       polyEdge(pts, soon ? C.yel : C.ink, 6);
+      txt(s === 0 ? '左' : '右', x, BTN_Y, 56, soon ? C.yel : C.white);
+      if (soon) txt('タップ', x, BTN_Y + 68, 34, C.yel);
     }
-    game.draw.line(540, 1470, 540, 1860, C.steel, 6);
+    if (!R.over) txt('風船が台に触れたら同じ側をタップ', W / 2, BTN_Y - 153, 38, C.white);
+    game.draw.line(540, 1540, 540, 1860, C.steel, 6);
   }
 
   function drawWorld() {

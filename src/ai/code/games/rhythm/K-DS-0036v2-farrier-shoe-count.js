@@ -498,6 +498,18 @@ var STYLE = { bg: ['#0b0a33', '#02000f'], main: ['#00f0ff', '#ff2bd6', '#ffe14d'
   function drawApprentice() {
     var t = game.time.elapsed;
     var lifted = flick && !flick.done;
+    var beat = Math.floor(clock / BAR);
+    var slot = Math.round((clock - beat * BAR) / EIGHTH);
+    var round = curRound();
+    var response = !over && inResponse() && round && !round.judged && !round.over;
+    var strikeNow = response && slot < 8 && !round.used[slot] &&
+      Math.abs(clock - (beat * BAR + slot * EIGHTH)) <= GOOD_W;
+    if (!over && clock >= 0 && round) {
+      var instruction = response
+        ? '聞いた回数だけ拍に合わせて下へ'
+        : '親方が打つ回数を数える';
+      label(instruction, PAD_X, PAD_TOP - 76, 42, strikeNow ? YEL : CYAN);
+    }
     var striking = swingT > 0.06;
     var bob = Math.sin(t * 3.4) * 4 - beatPulse * 6;
     if (oopsT > 0 && !striking) bob += Math.sin(t * 40) * 4;
@@ -519,7 +531,7 @@ var STYLE = { bg: ['#0b0a33', '#02000f'], main: ['#00f0ff', '#ff2bd6', '#ffe14d'
     var frameCol = resp ? YEL : CYAN;
     if (turnWarn > 0 && Math.floor(t * 14) % 2 === 0) frameCol = YEL;
     nrect(70, LAMP_Y - 62, W - 140, 124, frameCol, 4);
-    var cur = b >= 0 && !over ? Math.floor((clock - b * BAR) / EIGHTH + 0.5) % 8 : -1;
+    var cur = b >= 0 && !over ? Math.round((clock - b * BAR) / EIGHTH) : -1;
     for (var k = 0; k < 8; k++) {
       var x = 160 + k * 108;
       var r = k % 2 === 0 ? 30 : 16;
@@ -535,10 +547,22 @@ var STYLE = { bg: ['#0b0a33', '#02000f'], main: ['#00f0ff', '#ff2bd6', '#ffe14d'
   function drawPad() {
     var t = game.time.elapsed;
     var lifted = flick && !flick.done;
-    nline(PAD_X, PAD_TOP, PAD_X, PAD_BOT, lifted ? YEL : DIM, 6);
+    var beat = Math.floor(clock / BAR);
+    var slot = Math.round((clock - beat * BAR) / EIGHTH);
+    var round = curRound();
+    var response = !over && inResponse() && round && !round.judged && !round.over;
+    var strikeNow = response && slot < 8 && !round.used[slot] &&
+      Math.abs(clock - (beat * BAR + slot * EIGHTH)) <= GOOD_W;
+    if (!over && clock >= 0 && round) {
+      var instruction = response
+        ? '聞いた回数だけ拍に合わせて下へ'
+        : '親方が打つ回数を数える';
+      label(instruction, PAD_X, PAD_TOP - 76, 42, strikeNow ? YEL : CYAN);
+    }
+    nline(PAD_X, PAD_TOP, PAD_X, PAD_BOT, lifted || strikeNow ? YEL : DIM, 6);
     for (var i = 0; i < 3; i++) {
       var y = PAD_TOP + 60 + ((t * 220 + i * 90) % 270);
-      var c = inResponse() ? YEL : DIM;
+      var c = strikeNow ? YEL : response ? CYAN : DIM;
       nline(PAD_X - 60, y - 34, PAD_X, y, c, 6);
       nline(PAD_X + 60, y - 34, PAD_X, y, c, 6);
     }
