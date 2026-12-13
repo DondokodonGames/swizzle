@@ -216,7 +216,7 @@ var STYLE = { bg: ['#0c0a2c', '#2a1460', '#4a1a6a'], main: ['#ffd23f', '#22e3ff'
     say(perfect ? 'PERFECT' : 'GOOD', L.x, L.y - 110);
     if (!demoMode) game.feedback.good(L.x, L.y, { text: '+' + pts, color: perfect ? C.yellow : C.cyan, count: perfect ? 12 : 7, volume: 0.4 });
     else game.fx.burst(L.x, L.y, { color: C.yellow, count: 8, speed: 280 });
-    sfx(440 * Math.pow(1.06, Math.min(combo, 16)), 0.06, { wave: 'square', volume: 0.05 });
+    sfx((L.stop ? 550 : 420) * Math.pow(1.045, Math.min(combo, 16)), 0.12, { wave: 'triangle', volume: 0.13, slide: 100 });
     if (L.stop) {
       stopsOk++; pax += 3;
       score += 200;
@@ -422,6 +422,17 @@ var STYLE = { bg: ['#0c0a2c', '#2a1460', '#4a1a6a'], main: ['#ffd23f', '#22e3ff'
         if (ahead === 0) {
           var toT = beatT[M.k] - songT, span = beatT[M.k] - beatT[M.k - 1];
           var rr = 40 + Math.max(0, toT / span) * 110;
+          if (toT < 0.23) {
+            var home = Math.hypot(tram.x - M.x, tram.y - M.y) <= G_R;
+            var rim = home ? '#c6edb0' : '#ffe4a2';
+            game.draw.line(M.x - 24, M.y - 84, M.x, M.y - 61, rim, 7);
+            game.draw.line(M.x, M.y - 61, M.x + 24, M.y - 84, rim, 7);
+            if (M.stop) {
+              game.draw.line(M.x - 55, M.y + 64, M.x + 55, M.y + 64, rim, 6);
+              game.draw.line(M.x - 55, M.y + 64, M.x - 55, M.y + 40, rim, 6);
+              game.draw.line(M.x + 55, M.y + 64, M.x + 55, M.y + 40, rim, 6);
+            }
+          }
           for (var q = 0; q < 18; q++) {
             var aq = q / 18 * Math.PI * 2;
             game.draw.circle(M.x + Math.cos(aq) * rr, M.y + Math.sin(aq) * rr, 7, C.ink);

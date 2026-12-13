@@ -105,3 +105,5 @@ race/J-N6434-0017-whirlcove-float-paddle.js,needs_review,浮き輪の航跡を�
 race/J-N6434-0053-gutter-puddle-skiff.js,needs_review,次の水たまりを矢印で表示・泥と石の両方に対して軌道を警告・停止予測と移動の計算を揃え・引く長さに応じて音を変化,Chromiumで水たまりと軌道を確認,30Hzブラウザで水路の内部座標を用いて3回の操作で排水口に到達・放置で失敗,unverified
 race/GH-PS2-0054-bike-jack.js,needs_review,重なっていたバイクを見分けられるように描き直し・並んだ時だけ操作の合図を表示・成功音と記録の数値を整備,Chromiumで2台の位置と受付時間を確認,30Hzブラウザで並びの誤差0.5mで成功・放置と早押しで失敗,unverified
 race/J-N644-0009v2-ash-slope-graze-board.js,needs_review,岩と接触する幅を手前に表示・板の切り返しに灰の飛沫を追加・危険音を調整,Chromiumで接触幅と灰の動きを確認,30Hzブラウザで岩と板の位置を取得し10回すれ違って完走・放置で失敗,unverified
+race/K-X-0033v2-copper-mine-trolley-swerve.js,needs_review,車体が次の線路に届くまでの時間を見込んで切り替え方向を表示・線路移動の音を左右で区別,Chromiumで信号と継ぎ目と横移動の合図を確認,30Hzブラウザで23回すべて乗り換え成功・放置で失敗,unverified
+race/K-X-0013v3-rainy-night-tram-lamp-chase.js,needs_review,次の灯と到達範囲を区別し停留所を記号で表示・停留所到着音を区別,Chromiumで雨の街と灯の残り時間を確認,30Hzブラウザで軌道の内部座標を使い灯32個をすべて最適な時間に通過・放置で失敗,unverified
