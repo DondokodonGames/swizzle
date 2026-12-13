@@ -86,7 +86,7 @@
     btnR = 0.18;
     if (hookT >= 0 || falling) { if (live) game.audio.tone(200, 0.04, { wave: 'square', volume: 0.03 }); return false; }
     hookT = 0;
-    if (live) game.audio.tone('E3', 0.1, { wave: 'triangle', volume: 0.06, slide: -80 });
+    if (live) game.audio.tone('E3', 0.13, { wave: 'triangle', volume: 0.14, slide: -125 });
     return true;
   }
   function hookDepth() {
@@ -174,6 +174,22 @@
 
   // ── ATTRACT: AI が本物の hop/hook/stepWorld で両手を使い分ける ──
   var demo = { t: 0, gx: W * 0.25, gy: H * 0.86, press: false, pt: 0 };
+  function suggestedMove() {
+    var side = null;
+    for (var i = 0; i < items.length; i++) {
+      var it = items[i];
+      if (it.got) continue;
+      var lead = (it.wx - scroll) / speed;
+      if (it.hi && lead > 0.18 && lead < 0.26 && !air) side = 'L';
+      if (!it.hi && lead > 0.05 && lead < 0.12 && hookT < 0) side = 'R';
+    }
+    for (var g = 0; g < gaps.length; g++) {
+      var gl = (gaps[g].x0 - scroll) / speed;
+      if (gl > 0.02 && gl < 0.1 && !air) return 'L';
+    }
+    return side;
+  }
+
   function stepDemo(dt) {
     demo.t += dt;
     var cyc = demo.t % 7.0;
@@ -181,18 +197,7 @@
     if (falling) { stepWorld(dt, false); if (cy > H + 200) { initGame(); ready = 0; } return; }
     stepWorld(dt, false);
     demo.pt -= dt;
-    var want = null;
-    for (var i = 0; i < items.length; i++) {
-      var it = items[i];
-      if (it.got) continue;
-      var lead = (it.wx - scroll) / speed;
-      if (it.hi && lead > 0.18 && lead < 0.26 && !air) want = 'L';
-      if (!it.hi && lead > 0.05 && lead < 0.12 && hookT < 0) want = 'R';
-    }
-    for (var g = 0; g < gaps.length; g++) {
-      var gl = (gaps[g].x0 - scroll) / speed;
-      if (gl > 0.02 && gl < 0.1 && !air) want = 'L';
-    }
+    var want = suggestedMove();
     if (want === 'L') { hop(false); demo.pt = 0.2; demo.side = 'L'; }
     if (want === 'R') { hook(false); demo.pt = 0.2; demo.side = 'R'; }
     var tx = demo.side === 'R' ? W * 0.75 : W * 0.25;
@@ -213,7 +218,12 @@
       var ix = ((i * 420 - scroll * 0.2) % (W + 500) + W + 500) % (W + 500) - 250;
       var iy = H * 0.3 + (i % 2) * 90 + Math.sin(t * 0.7 + i) * 10;
       game.draw.circle(ix, iy, 110, '#8a8070', 0.55);
-      game.draw.circle(ix, iy - 70, 80, C.leaf, 0.5);
+      game.draw.line(ix + 13, iy + 14, ix + 10, iy - 109, '#76676d', 17);
+      for (var crown = 0; crown < 5; crown++) {
+        var cx = ix - 77 + crown * 38, cy = iy - 79 - (crown % 3) * 22;
+        game.draw.circle(cx, cy, 39, crown % 2 ? '#668872' : C.leaf, 0.8);
+        game.draw.circle(cx + 14, cy + 14, 10, C.fruit, 0.75);
+      }
       game.draw.rect(ix - 110, iy, 220, 40, '#7a6e60', 0.5);
     }
     for (var k = 0; k < 5; k++) {
@@ -286,6 +296,13 @@
     game.draw.circle(W * 0.75, H * 0.86, 120, btnR > 0 ? C.fruitLow : C.white, btnR > 0 ? 0.7 : 0.25);
     game.draw.sprite(UP_ICON, { w: C.white }, W * 0.25, H * 0.86, 16, { anchor: 'center' });
     game.draw.sprite(DN_ICON, { w: C.white }, W * 0.75, H * 0.86, 16, { anchor: 'center' });
+    if (!finished && ready <= 0) {
+      var move = suggestedMove();
+      if (move) {
+        var x = W * (move === 'L' ? 0.25 : 0.75);
+        game.draw.line(x - 51, H * 0.79, x + 51, H * 0.79, '#f9e1a1', 10);
+      }
+    }
   }
 
   function drawHud() {

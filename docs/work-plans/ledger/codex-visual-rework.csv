@@ -81,3 +81,5 @@ race/J-3DSDSDSTOP10-0004-saltflat-weight-haul.js,needs_review,引き手と砂煙
 race/GH-PS-0104-redline.js,needs_review,車体後部と速度線を描き直し・シフトの受付を矢印で表示・変速音をギアで区別,Chromiumでスタート合図と回転計を確認,30Hzブラウザで発進を含む5操作がすべて成功し5.97秒・無操作は16.37秒,unverified
 race/I-GBA-0004-sled-dash.js,needs_review,橇と乗り手と雪煙を描き直し・次に蹴る側を表示し音を区別・最高速でも届かなかったゴール距離を修正,Chromiumで交互に蹴る合図を確認,30Hzブラウザで左右を交互に押し100%到達・放置で失敗,unverified
 race/K-DS-0059-false-start-dash.js,needs_review,旗と走者と信号装置を描き直し・フェイントを旗の揺れで示し本合図だけ押す指示を表示,Chromiumで合図とフェイントの画面を確認,30Hzブラウザで本合図だけ5回押しクリア・放置と早押しで失敗,unverified
+race/J-N6434-0058-sky-orchard-railcart.js,needs_review,浮島を果樹のある外見に変更・跳ぶのと鉤を下ろす合図をそれぞれの操作位置に表示・鉤の音を調整,Chromiumでレールの切れ目と上下の実を確認,30Hzブラウザで上6個と下4個を集めて切れ目2箇所を通過・放置で失敗,unverified
+race/I-Switch-0006v3-ski-jump-arc-read.js,needs_review,選手を描き直し・今踏み切れば目標に届くときに印を表示・飛行予測と実際の更新間隔を揃え・着地音を調整,Chromiumで踏み切りと着地目標を確認,30Hzブラウザで3本をミスなしで目標内に着地・放置と連打で失敗,unverified

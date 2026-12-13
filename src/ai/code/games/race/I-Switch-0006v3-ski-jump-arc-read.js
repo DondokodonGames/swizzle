@@ -32,7 +32,7 @@
   var SK_FLY_B = ['.......hh.', '......hhfe', '..ssssss..', 'sssssss...', 's.........', '.k.....k..', '..k...k...', '...k.k....'];
   var SK_LAND = ['...hh...', '..hhhh..', '..hfeh..', '..ssss..', '.ssssss.', '.s.ss.s.', '..s..s..', 'kkkkkkkkkk'];
   var SK_DOWN = ['..........', '..........', '..........', '.k..hh..k.', '..khhfek..', 'sssssssss.', '.s.s..s.s.', 'kk......kk'];
-  var SK_PAL = { h: STYLE.main[0], f: '#d8d8d8', e: '#000000', s: STYLE.main[0], k: STYLE.main[1] };
+  var SK_PAL = { h: '#e9b873', f: '#dca992', e: '#29394d', s: '#6ca7a5', k: '#575d7f' };
   var SK_HOT = { h: '#ffffff', f: '#ffffff', e: '#ffffff', s: '#ffffff', k: '#ffffff' };
 
   function hillY(x) {
@@ -44,7 +44,7 @@
 
   function freshMeet() {
     return {
-      st: 'ready', readyT: 0.8, clock: TIME_LIMIT,
+      st: 'ready', readyT: 0.8, clock: TIME_LIMIT, stepBank: 0,
       jump: -1, d: 0, v: 0, popped: false, air: null, trail: [], ghosts: [],
       k: 0, kHalf: 46, results: [], hits: 0, misses: 0, perfects: 0, score: 0, bestM: 0, closest: 9999,
       landT: 0, crouch: 0, stopT: 0, won: false, culprit: null, prevBest: 0, partyT: 0,
@@ -119,6 +119,7 @@
       j.score += (perfect ? 300 : 150) + m * 2;
       j.bestM = Math.max(j.bestM, m);
       game.feedback.good(x, hillY(x) - 90, { text: perfect ? 'PERFECT' : 'GOOD', color: perfect ? STYLE.accent[1] : '#ffffff', size: 52 });
+      game.audio.tone(perfect ? 712 : 480, 0.16, { wave: 'triangle', volume: 0.16, slide: 150 });
       game.fx.popup(m + 'm', x, hillY(x) - 170, { color: '#ffffff', size: 44 });
       if (j.hits === 2) { game.fx.popup('2 / ' + NEED, W / 2, H * 0.22, { color: STYLE.accent[1], size: 60 }); game.audio.play('se_milestone', 0.45); }
       if (j.hits >= NEED) { j.st = 'stop'; j.stopT = 0.55; j.won = true; return; }
@@ -136,6 +137,15 @@
   }
 
   function advance(dt) {
+    var step = 1 / 60;
+    j.stepBank += dt;
+    while (j.stepBank + 0.000001 >= step && j.st === 'run') {
+      j.stepBank = Math.max(0, j.stepBank - step);
+      stepJump(step);
+    }
+  }
+
+  function stepJump(dt) {
     j.clock -= dt;
     if (j.crouch > 0) j.crouch -= dt;
     if (j.landT > 0) {
@@ -255,6 +265,12 @@
     if (!j.air && j.d > L1 && j.st === 'run') {
       var pp = posAt(j.d), tv = takeoffVel(j.v, pp.u, popAt(j.d));
       var ax = pp.x, ay = pp.y, vx = tv.vx, vy = tv.vy;
+      var actualLanding = flyFrom(ax, ay, vx, vy);
+      var inBand = Math.abs(actualLanding - j.k) <= j.kHalf;
+      if (inBand) {
+        game.draw.line(x - 26, y - 88, x, y - 60, '#f9df8c', 8);
+        game.draw.line(x, y - 60, x + 26, y - 88, '#f9df8c', 8);
+      }
       var steps = Math.round(60 * STUB[Math.max(0, j.jump)]);
       for (var i = 0; i < steps; i++) {
         vy += GRAV / 60; ax += vx / 60; ay += vy / 60;
