@@ -194,3 +194,6 @@ rhythm/K-DS-0030v2-bike-shop-spoke-break.js,needs_review,溜めと離す場所�
 rhythm/K-DS-0030v3-chair-shop-screw-echo.js,needs_review,親方の回数を数える手番と返す手番の操作を明示,Chromiumで椅子と左右のネジを確認,12回全PERFECTかつ全4脚で同じ拍のボーナス・無操作と連打は失敗,unverified
 rhythm/K-DS-0031-signal-launch-timing.js,needs_review,河岸と紙灯籠を描画・合図音と押して離す指示を追加・押した指だけ離したとき判定,Chromiumで灯籠と点灯を確認,長押しから指を離して5回全成功・無操作と連打は失敗,unverified
 rhythm/K-DS-0031v2-highland-sky-lantern-flick.js,needs_review,天灯の上向きの弾き方と合図灯の拍を明示,Chromiumで手元と夜空の天灯を確認,14個すべてPERFECTかつ星の川へ到達・無操作と連打は失敗,unverified
+rhythm/K-DS-0031v3-rooftop-spring-balloon.js,needs_review,ばねの目盛りと旗が揃う発射タイミングを台の強調と文字で提示,Chromiumで旗とばねと高さ帯を確認,下へドラッグして2種の拍子で8個全PERFECT・無操作と連打で失敗,unverified
+rhythm/K-DS-0032v2-barber-chair-nod.js,needs_review,会話とラジオが止まる拍だけ下へなぞる合図を表示,Chromiumで床屋と無音の操作域を確認,無音の8回を下ドラッグで全PERFECT・無操作と連打で失敗,unverified
+rhythm/K-DS-0034v2-marble-shop-rubber-bed.js,needs_review,引き具合と玉が受け台に触れる拍に操作指示を連動,Chromiumで冷まし棚とゴム台を確認,四つのテンポで14玉全PERFECT・無操作と連打で失敗,unverified

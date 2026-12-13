@@ -586,14 +586,18 @@ var STYLE = { bg: ['#1d2233', '#3b6f86'], main: ['#e4473c', '#f2efe6', '#4f8fa8'
     game.draw.rect(56, top, W - 112, bot - top, C.ink);
     game.draw.rect(68, top + 12, W - 136, bot - top - 24, C.cream);
     for (var s = 0; s < 9; s++) game.draw.rect(110 + s * 106, top + 12, 30, bot - top - 24, C.blue, 0.35);
-    var live = restCueNear(SPB) && state !== S.RESULT;
+    var cue = restCueNear(SPB);
+    var live = cue && state !== S.RESULT;
+    if (state === S.PLAYING && running && !over) {
+      label(cue && cue.near ? '今、下へなぞって頷く' : '話とラジオが止まるまで待つ', W / 2, H - 72, 46, C.ink);
+    }
     var pr = padT > 0 ? 6 : 0;
     game.draw.rect(PAD_X - 86 + pr, TRACK_TOP - 30, 172 - pr * 2, 300, live ? C.brass : C.ink, live ? 0.9 : 0.75);
     game.draw.rect(PAD_X - 70 + pr, TRACK_TOP - 14, 140 - pr * 2, 268, C.tealDk);
     for (var c = 0; c < 3; c++) {
       var cy = TRACK_TOP + 40 + c * 72 + (live ? ((t * 160) % 72) : 0);
       if (cy > TRACK_TOP + 230) continue;
-      var col = live ? C.white : C.teal;
+      var col = cue && cue.near ? C.brass : live ? C.white : C.teal;
       game.draw.line(PAD_X - 40, cy, PAD_X, cy + 34, col, 10);
       game.draw.line(PAD_X + 40, cy, PAD_X, cy + 34, col, 10);
     }

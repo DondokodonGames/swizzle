@@ -541,6 +541,10 @@
       game.draw.line(PAD.x - 60, cy - 24, PAD.x, cy + 12, col, 10);
       game.draw.line(PAD.x, cy + 12, PAD.x + 60, cy - 24, col, 10);
     }
+    if (state === S.PLAYING && !R.over) {
+      var cue = R.ms.find(function(m) { return (m.st === 'wait' || m.st === 'run') && Math.abs(m.L - R.bp) <= 0.16; });
+      txt(R.armed && cue ? '今、指を離す！' : R.armed ? '玉が台に触れるまで待つ' : '下へ引いてゴムを伸ばす', W / 2, H - 55, 46, C.cream);
+    }
     var hy = PAD.y + (R.pull ? R.depth : 0);
     game.draw.circle(PAD.x, hy, 46, C.ink);
     game.draw.circle(PAD.x, hy, 38, R.armed ? C.good : C.rubber);
