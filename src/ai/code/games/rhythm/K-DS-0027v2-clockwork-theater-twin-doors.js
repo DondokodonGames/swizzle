@@ -417,6 +417,12 @@
     drawDial();
     drawBulbs();
     drawOperator(demoHands);
+    if (state === S.PLAYING && running) {
+      var b = Math.round(songT / SPB);
+      var cue = info[b] && info[b].kind === 'cue' && !judged[b];
+      var open = cue && Math.abs(songT - b * SPB) <= GOOD_W;
+      label(open ? '今、二つの扉を同時に押す' : '二つの針が別々の扉を指す拍を待つ', W / 2, H - 53, 44, NEON.white);
+    }
     for (var i = 0; i < rings.length; i++) ring(rings[i].x, rings[i].y, 70 - rings[i].t * 120, NEON.white, 2, 16);
   }
 

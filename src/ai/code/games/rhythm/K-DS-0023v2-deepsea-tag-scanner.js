@@ -322,7 +322,11 @@
     }
     var col = R.flash > 0 ? C.cream : C.orange;
     var s = FRAME_HALF, t = 14, l = 44;
-    if (hot) game.draw.rect(x - s, FY - s, s * 2, s * 2, C.orange, 0.3);
+    if (hot) {
+      game.draw.rect(x - s, FY - s, s * 2, s * 2, C.orange, 0.3);
+      game.draw.line(x - 58, FY + s + 62, x + 58, FY + s + 62, C.cream, 9);
+    }
+    if (state === S.PLAYING && !R.over) txt(hot ? '今、標識を読む' : '標識の魚に枠が重なるまで待つ', W / 2, H - 63, 46, C.cream);
     // 四隅の括弧
     game.draw.rect(x - s, FY - s, l, t, col); game.draw.rect(x - s, FY - s, t, l, col);
     game.draw.rect(x + s - l, FY - s, l, t, col); game.draw.rect(x + s - t, FY - s, t, l, col);

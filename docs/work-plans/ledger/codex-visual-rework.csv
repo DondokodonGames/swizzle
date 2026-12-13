@@ -185,3 +185,6 @@ rhythm/K-DS-0019-stage-step-stomp.js,needs_review,舞台とダンサーを描画
 rhythm/K-DS-0020-fist-pump-beat.js,needs_review,腕を上げるダンサーを描画・輪を線で描き重なりを表示・成功音と受付判定を調整,Chromiumで二つの輪と拳の動きを確認,輪の重なりで6回成功・無操作と連打は失敗,unverified
 rhythm/K-DS-0020v2-harbor-bell-fist-raise.js,needs_review,溜めと拍子の切替で指を離す合図を表示,Chromiumで年越しの花火と溜め柱を確認,拍子の異なる5回で長押しから離して全PERFECT・無操作と連打は失敗,unverified
 rhythm/K-DS-0020v3-sunflower-freeze-pump.js,needs_review,伴奏と休符の指示を明示・ミス演出で次の拍まで入力できない問題を修正,Chromiumでひまわりの向きと休止を確認,休止9拍を守り成功・最初の1ミスからも19拍全PERFECTでクリア,unverified
+rhythm/K-DS-0022v3-choir-riser-bow-count.js,needs_review,数える時間と会釈を受け付ける拍を明示,Chromiumで雛壇と操作域を確認,表拍と裏拍の17回全PERFECTで4ラウンド完了・無操作と連打で失敗,unverified
+rhythm/K-DS-0023v2-deepsea-tag-scanner.js,needs_review,読み取り枠が標識に合った拍を下線と文字で明示,Chromiumで深海魚と枠の重なりを確認,16尾の標識すべてPERFECTで読み取り・無操作と連打で失敗,unverified
+rhythm/K-DS-0027v2-clockwork-theater-twin-doors.js,needs_review,針が別々の扉を指す拍と二本指を使う操作を明示,Chromiumで針と扉を確認,二本指の同時押し10回全PERFECT・無操作と連打で失敗,unverified

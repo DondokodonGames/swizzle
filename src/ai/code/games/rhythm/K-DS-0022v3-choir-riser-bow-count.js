@@ -425,6 +425,12 @@
     var wr = windowRound();
     var live = !!wr && !R.over;
     var push = R.me > 0.2 ? 14 : 0;
+    if (state === S.PLAYING && !R.over) {
+      var cue = wr && Math.round(R.clock / SPB - wr.off);
+      var open = wr && Math.abs(R.clock - stepTime(wr, cue)) <= GOOD_W && wr.slots.indexOf(cue) < 0;
+      txt(live ? (open ? '今、会釈する' : '拍に合わせて会釈') : '会釈した人数を数える', W / 2, H - 58, 46, C.violet);
+      if (open) game.draw.line(BTN_X - 60, BTN_Y - BTN_R - 24, BTN_X + 60, BTN_Y - BTN_R - 24, C.pink, 9);
+    }
     game.draw.circle(BTN_X, BTN_Y + 18, BTN_R + 12, C.violet, 0.4);
     game.draw.circle(BTN_X, BTN_Y + push, BTN_R + 12, C.white);
     game.draw.circle(BTN_X, BTN_Y + push, BTN_R, live ? C.pink : C.dim);
