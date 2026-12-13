@@ -377,6 +377,11 @@ var STYLE = { bg: ['#05051a', '#160c46'], main: ['#00f0ff', '#ff2bd6', '#ffe94a'
     drawRoom(t);
     drawLid(t);
     drawJacks(t);
+    if (state === S.PLAYING && !over) {
+      var words = lampMode === 'open' ? '今、跳ね出す！' : '蓋が開くまで待つ';
+      label(words, W / 2, H - 74, 47, lampMode === 'open' ? C.cyan : C.white);
+      if (lampMode === 'open') game.draw.line(W / 2 - 78, H - 114, W / 2 + 78, H - 114, C.cyan, 10);
+    }
     scanlines();
   }
 

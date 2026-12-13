@@ -179,3 +179,6 @@ rhythm/K-DS-0015v3-vineyard-post-waltz-drive.js,needs_review,杭打ちの構え�
 rhythm/K-DS-0016-echo-disc-scratch.js,needs_review,DJとスピーカーを描画・残り時間と操作を表示・短いぶれと離したタップを往復から除外・スクラッチ音を追加,Chromiumで照明とレコードの合図を確認,同じ指を押したまま往復して6回クリア・無操作とタップ連打は失敗,unverified
 rhythm/K-DS-0016v2-potter-wheel-waltz.js,needs_review,縁を回す指示と泥しょうで印が隠れる区間の説明を表示,Chromiumで指の回転とろくろの印を確認,8小節24拍全PERFECT・無操作とタップ連打は失敗,unverified
 rhythm/K-DS-0016v3-abbey-board-damper.js,needs_review,木槌の指す列を踏む指示と離す拍の数え方を表示,Chromiumで押さえ板と消灯を確認,消灯2回を含む全4回で押す・離すの8判定PERFECT・無操作と連打は失敗,unverified
+rhythm/K-DS-0017v2-snowfield-rabbit-hop.js,needs_review,足音の休みと待機を画面下で区別し跳ぶ拍の目印を追加,Chromiumで雪穴と見回りと跳躍を確認,無音の8拍すべてPERFECT・無操作と連打は失敗,unverified
+rhythm/K-DS-0017v3-toybox-jack-spring.js,needs_review,蓋が開いた拍に光と操作テキストを連動,Chromiumで蓋と人形の飛び出しを確認,9回全PERFECTと冠9個・無操作と連打は失敗,unverified
+rhythm/K-DS-0019-stage-step-stomp.js,needs_review,舞台とダンサーを描画・受付の枠と左右に異なる打音を追加・パネル外では踏まない,Chromiumで左右パネルの位置と点灯を確認,交互10回全成功・無操作とランダム連打は失敗,unverified

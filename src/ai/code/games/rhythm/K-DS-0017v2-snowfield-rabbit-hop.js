@@ -370,6 +370,12 @@ var STYLE = { bg: ['#16214f', '#4d3f86', '#d98aa6'], main: ['#f4f8ff', '#9fc4e8'
     drawHoles(t);
     drawRabbit(t);
     drawPrints();
+    if (state === S.PLAYING && !over && songT >= 0) {
+      var beat = Math.round(songT / SPB);
+      var open = isGap(beat) && !res[beat] && Math.abs(songT - beat * SPB) <= GOOD_W;
+      label(open ? '足音が止まったら跳ぶ' : '見回りが通るまで待つ', W / 2, H - 78, 50, C.white);
+      if (open) game.draw.line(W / 2 - 78, H - 130, W / 2 + 78, H - 130, C.ice, 8);
+    }
   }
 
   function drawHud() {
