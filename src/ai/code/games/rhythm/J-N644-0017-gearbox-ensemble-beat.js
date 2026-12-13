@@ -23,7 +23,7 @@
   var GAME_TITLE = 'GEAR BEAT';
   var TOTAL = 8;
   var CX = W * 0.5, CY = H * 0.46;
-  var GEAR_R = 150;
+  var GEAR_R = 230;
   var NOTCH_DEG = 46;
   var MARKER_ANGLE = 270;
   var SPEED_BASE = [96, 118, 134, 150, 168, 148, 176, 160];
@@ -51,6 +51,12 @@
       game.draw.circle(x, H * 0.2, 40, C.floor, 0.08);
     }
     game.draw.rect(0, H * 0.82, W, H * 0.18, C.floorDark, 0.6);
+    for (var pipe = 0; pipe < 5; pipe++) {
+      var x = pipe * 245 + 55;
+      game.draw.line(x, 337, x, H * 0.82, '#423d58', 34);
+      game.draw.line(x + 6, 337, x + 6, H * 0.82, '#787085', 6);
+      game.draw.rect(x - 25, H * 0.32 + pipe % 3 * 242, 50, 19, '#b08472');
+    }
   }
 
   function drawDrummer(hit) {
@@ -60,7 +66,7 @@
   }
 
   function speedFor(n) { return SPEED_BASE[Math.min(n, SPEED_BASE.length - 1)]; }
-  function rotationDeg() { return (spin * speed) % 360; }
+  function rotationDeg() { return (92 + spin * speed) % 360; }
   function notchOpen(absAngle) {
     var rel = ((absAngle - rotationDeg()) % 360 + 360) % 360;
     return rel < NOTCH_DEG;
@@ -81,14 +87,15 @@
   }
 
   function resolveBeat() {
-    if (finished || ready > 0 || done) return;
+    if (finished || ready > 0 || hitStop > 0 || done) return;
     game.audio.play('se_tap', 0.05);
     var open = notchOpen(MARKER_ANGLE);
     if (open) {
       hits++; combo++; pumpFlash = 0.15; hitStop = 0.08;
       game.feedback.good(CX, CY - 200, { text: combo >= 3 ? 'PERFECT' : 'GOOD', color: C.good });
       game.fx.burst(CX, CY, { color: C.gold, count: 14, speed: 300 });
-      game.audio.play('se_good', 0.35);
+      game.audio.tone(196 + hits * 17, 0.27, { wave: 'triangle', volume: 0.19, slide: -65 });
+      game.audio.tone('G5', 0.075, { wave: 'square', volume: 0.08 });
       if (!halfShown && hits >= Math.ceil(TOTAL / 2)) {
         halfShown = true;
         game.fx.popup('HALFWAY!', CX, CY - 240, { color: C.gold, size: 40 });
@@ -114,21 +121,30 @@
   });
 
   function drawGear() {
-    var steps = 28;
+    var steps = 60;
+    game.draw.circle(CX, CY, GEAR_R - 51, '#493444');
+    game.draw.circle(CX, CY, GEAR_R - 64, pumpFlash > 0 ? '#c28572' : '#785260');
     for (var i = 0; i < steps; i++) {
-      var a = (i / steps) * 360;
+      var a = (i / steps) * 360 + rotationDeg();
       if (notchOpen(a)) continue;
-      var rad = a * Math.PI / 180;
-      var px = CX + Math.cos(rad) * GEAR_R, py = CY + Math.sin(rad) * GEAR_R;
-      game.draw.circle(px, py, 15, C.gearDark);
-      game.draw.circle(px, py, 10, C.gear);
+      var rad = a * Math.PI / 180, x = Math.cos(rad), y = Math.sin(rad);
+      game.draw.line(CX + x * (GEAR_R - 50), CY + y * (GEAR_R - 50),
+        CX + x * (GEAR_R + (i % 3 === 0 ? 14 : -6)), CY + y * (GEAR_R + (i % 3 === 0 ? 14 : -6)), i % 3 === 0 ? C.gear : C.gearDark, 23);
     }
+    for (var spoke = 0; spoke < 5; spoke++) {
+      var angle = spoke * 2 * Math.PI / 5 + rotationDeg() * Math.PI / 180;
+      game.draw.line(CX, CY, CX + Math.cos(angle) * 153, CY + Math.sin(angle) * 153, '#ba936f', 22);
+    }
+    game.draw.circle(CX, CY, 52, '#583746');
+    game.draw.circle(CX, CY, 35, C.gold);
     var mrad = MARKER_ANGLE * Math.PI / 180;
     var mx = CX + Math.cos(mrad) * GEAR_R, my = CY + Math.sin(mrad) * GEAR_R;
     var open = notchOpen(MARKER_ANGLE);
     var pulse = 0.5 + 0.5 * Math.sin(game.time.elapsed * (open ? 11 : 6));
     game.draw.circle(mx, my, 22, open ? C.good : C.marker, 0.5 + 0.4 * pulse);
-    game.draw.circle(CX, CY, GEAR_R - 18, C.markerGlow, 0.3);
+    game.draw.line(mx - 22, my - 69, mx, my - 35, open ? '#fff6bd' : C.marker, 10);
+    game.draw.line(mx + 22, my - 69, mx, my - 35, open ? '#fff6bd' : C.marker, 10);
+    if (state === S.PLAYING && !finished && ready <= 0) txt(open ? '今、叩く' : '歯車の切れ目が上に来たらタップ', CX, H * 0.94, 48, C.white);
   }
 
   var demo = { t: 0, gx: CX, gy: H * 0.82, press: false, b: 0 };

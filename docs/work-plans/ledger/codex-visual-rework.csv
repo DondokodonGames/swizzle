@@ -149,3 +149,6 @@ rhythm/J-N6424-0028-windup-courier-dash.js,needs_review,町並みとゼンマイ
 rhythm/J-N6424-0040-vine-rope-skip.js,needs_review,森の木立を追加・蔓を跳ぶタイミングを手元の光と下線で表示,Chromiumで回し手と蔓と跳ぶ合図を確認,30Hzブラウザで蔓を16回全PERFECTで跳び切り・放置と連打は3ミスで失敗,unverified
 rhythm/J-N6434-0018-drumbird-pose-call.js,needs_review,砂漠の祭りの旗を追加・決めの拍を星と足元に描画・早押しで拍を飛ばす判定を追加,Chromiumで太鼓鳥と踊り手と決めの合図を確認,30Hzブラウザで9ポーズをすべてPERFECTでクリア・放置と連打で失敗,unverified
 rhythm/J-N6434-0031-clockface-hand-hop.js,needs_review,文字盤に60目盛りと数字を追加・針が並ぶ受付を振り子と指示に連動,Chromiumで時計と針先と振り子を確認,30Hzブラウザで9回全PERFECTで針を渡り切り・放置と連打で失敗,unverified
+rhythm/J-N6434-0050-atoll-turtle-beat-hop.js,needs_review,環礁の月明かりと甲羅の紋を追加・潜る拍と浮く拍を明示,Chromiumで波と泡と甲羅を確認,30Hzブラウザで泡の拍を飛ばし10回全PERFECTで島に到達・放置と連打で失敗,unverified
+rhythm/J-N644-0017-gearbox-ensemble-beat.js,needs_review,機械室と歯を持つ回転する歯車を描画・切れ目への合図と打音を追加・全8回に無理なく間に合うよう回転開始位置を調整,Chromiumで歯と切り欠きと上の合図を確認,30Hzブラウザで各受付の中央付近を叩き8回成功・放置と連打で失敗,unverified
+rhythm/J-Switch-0007-rainfrog-step-swipe.js,needs_review,田の遠景と葉脈を描き足し・矢印札が受付に入った時に輪を点灯し方向操作を表示,Chromiumで蛙と札と輪を確認,30Hzブラウザで16回の方向スワイプを全PERFECT・放置とタップ連打で失敗,unverified
