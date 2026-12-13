@@ -558,6 +558,10 @@ var STYLE = { bg: ['#fbe3ee', '#e2f4ec', '#f8f2d8'], main: ['#7cc9a6', '#f49bbb'
     game.draw.circle(PAD_X + 34, PAD_Y - 10, 54, lc);
     game.draw.line(PAD_X - 70, PAD_Y + 46, PAD_X + 70, PAD_Y - 46, '#ffffff', 8);
     if (lockT > 0) game.draw.circle(PAD_X, PAD_Y, PAD_R, '#ffffff', 0.5);
+    if (state === S.PLAYING) {
+      var text = !ph.resp ? '長の声と長さを覚える' : pressed ? '声の長さに合わせて離す' : '同じ拍に押して鳴き返す';
+      label(text, W / 2, H - 48, 47, INK);
+    }
   }
 
   function drawHitFlash() {

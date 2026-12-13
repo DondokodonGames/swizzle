@@ -34,11 +34,17 @@
     game.draw.text(str, x, y, { size: sz, color: color, bold: true, align: align || 'center' });
   }
 
-  var WORKER = ['..##..', '.####.', '..##..', '#####.', '.##.#.'];
+  var WORKER = ['..hhhhh..','.hwwwwwh.','..fefef..','...fff...','..ttttt..','.ttttttt.','...ppp...','..pp.pp..','..kk.kk..'];
+  var WORKER_PAL = {h:'#5a3a38',w:'#edb858',f:'#c88d69',e:'#4c2e39',t:'#57747a',p:'#544357',k:'#342735'};
 
   function bg() {
     game.draw.gradient(0, H, [[0, C.bg2], [0.6, C.bg], [1, C.dirtDark]]);
     for (var i = 0; i < 5; i++) game.draw.rect(W * (0.1 + i * 0.2), H * 0.1, 6, H * 0.4, '#ffffff05');
+    for (var i = 0; i < 9; i++) {
+      var x = i * 129 - 30;
+      game.draw.line(x, GROUND_Y + 42, x + 35, GROUND_Y - 222 - i % 3 * 28, '#66504a', 20);
+      if (i < 8) game.draw.line(x + 27, GROUND_Y - 132, x + 162, GROUND_Y - 140, '#9b7253', 12);
+    }
     game.draw.rect(0, GROUND_Y + 40, W, H, C.dirt);
     game.draw.rect(0, GROUND_Y + 40, W, 10, C.dirtDark);
   }
@@ -52,10 +58,10 @@
     ready = 0.8; hitStop = 0; shake = 0; milestoneShown = false;
   }
 
-  // 掛矢の振り角: 0=最下点(打ち込み)/1=最上点。beatTが0→intervalで 上→下 のサイクル
+  // 命中受付の開始に合わせて掛矢が折り返す。
   function malletAngle(t, iv) {
     var p = t / iv;
-    return Math.sin(p * Math.PI) * -1 + 1; // 0(下)->1(上)->0(下) の山なり反転
+    return p < 0.72 ? p / 0.72 : Math.max(0, (1 - p) / 0.28);
   }
 
   function tryStrike(x, y) {
@@ -71,7 +77,8 @@
       var golden = beatIdx % 4 === 0;
       game.feedback.good(CX, GROUND_Y, { text: golden ? 'PERFECT' : 'GOOD', color: golden ? C.gold : C.good });
       game.fx.burst(CX, GROUND_Y, { color: golden ? C.gold : C.good, count: golden ? 20 : 12, speed: 300 });
-      game.audio.play(golden ? 'se_milestone' : 'se_good', 0.35);
+      game.audio.tone(104, 0.18, {wave:'triangle', volume:0.22, slide:-45});
+      if (golden) game.audio.play('se_milestone', 0.26);
       interval = Math.max(0.62, interval - 0.03);
       if (sunk >= Math.ceil(TOTAL / 2) && !milestoneShown) {
         milestoneShown = true;
@@ -108,12 +115,17 @@
     var depth = 40 + sunkLocal * 12;
     game.draw.rect(CX - 20, GROUND_Y - 220 + depth, 40, 260, C.stakeDark);
     game.draw.rect(CX - 20, GROUND_Y - 220 + depth, 40, 14, C.stake);
-    var headX = CX + Math.sin(0) * 0;
     var headY = GROUND_Y - 260 - swingA * 320;
     game.draw.line(CX, headY, CX, GROUND_Y - 240 + depth, C.malletDark, 14);
-    game.draw.circle(CX, headY, 46, C.mallet);
-    game.draw.circle(CX, headY, 46, C.malletDark, 0.3);
-    game.draw.sprite(WORKER, { '#': C.white }, CX + 150, GROUND_Y - 40, 20, { anchor: 'center' });
+    game.draw.rect(CX - 54, headY - 28, 108, 56, C.malletDark);
+    game.draw.rect(CX - 50, headY - 23, 100, 38, C.mallet);
+    game.draw.line(CX - 30, headY - 5, CX + 28, headY - 8, '#b37955', 5);
+    game.draw.sprite(WORKER, WORKER_PAL, CX + 203, GROUND_Y - 83, 23, { anchor: 'center' });
+    if (state === S.PLAYING && ready <= 0 && !finished) {
+      var open = beatT / interval >= 0.72;
+      txt(open ? '今、打つ！' : '掛矢が落ち始めたらタップ', CX, H * 0.89, 48, C.white);
+      if (open) game.draw.line(CX - 60, GROUND_Y + 87, CX + 60, GROUND_Y + 87, C.gold, 11);
+    }
     if (strikeFlash) game.draw.circle(CX, GROUND_Y - 200 + depth, 70, C.gold, 0.35);
   }
 

@@ -173,3 +173,6 @@ rhythm/K-DS-0012v3-bamboo-grove-lean-cut.js,needs_review,竹の節を横切る�
 rhythm/K-DS-0013-festival-drum-call.js,needs_review,祭りの提灯と打ち手を描画・太鼓の打音を追加・拍外の連打を判定,Chromiumで太鼓の打点と叩く動きを確認,10打全成功・無操作と拍外の連打は失敗,unverified
 rhythm/K-DS-0013v2-houseboat-bow-drum-roll.js,needs_review,白波の最初の一打と残りの打数を表示,Chromiumで船と白波と泡を確認,12拍の初打すべてPERFECTと追い打ち24回で成功・一打だけでは失敗,unverified
 rhythm/K-DS-0013v3-playhouse-geza-two-hand.js,needs_review,鉦と太鼓の受付を点灯し両手同時の箇所を明示,Chromiumで両レーンと楽器を確認,鉦13打と太鼓18打を全PERFECT・終盤の同時押しを確認,unverified
+rhythm/K-DS-0014v2-canopy-gibbon-whoop.js,needs_review,聞く番と鳴く番を明示・声の長さに合わせて離す操作を表示,Chromiumで上下の場面と鳴く操作を確認,4ラウンド18声全PERFECT・無操作と連打は失敗,unverified
+rhythm/K-DS-0015-pile-stake-pound.js,needs_review,作業者と現場と掛矢を描画・下降の開始を入力受付に同期・木の打音を追加,Chromiumで掛矢の動きと受付の合図を確認,8本とも無失敗で打ち込み・無操作と連打は失敗,unverified
+rhythm/K-DS-0015v3-vineyard-post-waltz-drive.js,needs_review,杭打ちの構えと放す拍を画面内に表示,Chromiumで葡萄棚の持続操作と打点を確認,太い杭2本を含む9本全PERFECT・無操作と連打は失敗,unverified
