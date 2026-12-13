@@ -167,7 +167,7 @@ var STYLE = { bg: ['#1b1f3b', '#3a6b7c'], main: ['#f2e6cc', '#e9a3a6', '#3a6b7c'
 
   function lanternPos(b) {
     var be = beats[b], bar = bars[be.bar];
-    return { x: 140 + (be.i + 0.5) * 800 / bar.n, y: 560 };
+    return { x: 140 + (be.i + 0.5) * 800 / bar.n, y: 590 };
   }
 
   function hitAt(b, d) {
@@ -283,7 +283,7 @@ var STYLE = { bg: ['#1b1f3b', '#3a6b7c'], main: ['#f2e6cc', '#e9a3a6', '#3a6b7c'
   }
 
   // 電飾の綱: 下=今の小節(大きな提灯)、上=次の小節(小さな提灯)。光の粒が拍の頭ごとに提灯へ届く
-  function drawGarland(barIdx, y, scale, isNow) {
+  function drawGarland(barIdx, y, scale, isNow, cue) {
     var bar = bars[barIdx];
     if (!bar) return;
     var t = game.time.elapsed;
@@ -305,7 +305,8 @@ var STYLE = { bg: ['#1b1f3b', '#3a6b7c'], main: ['#f2e6cc', '#e9a3a6', '#3a6b7c'
         var px = (flash ? 22 : 18) * scale;
         if (isNow) {
           var near = clamp(1 - (be.t - songT) / (SPB * 1.2), 0, 1);
-          if (!be.res && near > 0) game.draw.circle(x, y + sway, 40 + near * 50, GD, 0.12 + near * 0.18);
+          if (!be.res && be.t > songT && near > 0) game.draw.circle(x, y + sway, 40 + near * 50, GD, 0.12 + near * 0.18);
+          if (be === cue) ringLine(x, y + sway, 75, CR, 8);
         }
         game.draw.sprite(LANTERN, pal, x, y + sway, px, { anchor: 'center', alpha: isNow ? 1 : 0.75 });
       } else {
@@ -364,8 +365,7 @@ var STYLE = { bg: ['#1b1f3b', '#3a6b7c'], main: ['#f2e6cc', '#e9a3a6', '#3a6b7c'
     return beat && beat.clap && (beat.intro || !beat.res) && Math.abs(songT - beat.t) <= GOOD_W ? beat : null;
   }
 
-  function drawThumb() {
-    var cue = clapCue();
+  function drawThumb(cue) {
     game.draw.gradient(1440, H, [[0, NV], [1, '#11142a']]);
     game.draw.rect(0, 1440, W, 10, CR);
     for (var m = 0; m < MULT_MAX; m++) {
@@ -401,9 +401,10 @@ var STYLE = { bg: ['#1b1f3b', '#3a6b7c'], main: ['#f2e6cc', '#e9a3a6', '#3a6b7c'
       label('次の拍子 · ' + meter, W / 2, 274, 38, GD);
     }
     drawGarland(curBar + 1, 380, 0.6, false);
-    drawGarland(curBar, 590, 1, true);
+    var cue = clapCue();
+    drawGarland(curBar, 590, 1, true, cue);
     drawDeck();
-    drawThumb();
+    drawThumb(cue);
     if (switchT > 0) game.draw.rect(0, 230, W, 1210, GD, switchT * 0.25);
     for (var y = 0; y < H; y += 8) game.draw.rect(0, y, W, 2, '#000000', 0.07);
   }

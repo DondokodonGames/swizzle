@@ -283,7 +283,7 @@ var STYLE = { bg: ['#9bbc0f', '#8bac0f'], main: ['#306230', '#0f380f', '#8bac0f'
     // 三角の小旗(拍で揺れる)
     for (var f = 0; f < 18; f++) {
       var fx = 30 + f * 60, sway = Math.sin(t * 3 + f) * 3 + beatPulse * 4;
-      for (var r = 0; r < 4; r++) game.draw.rect(fx + r * 6, 520 + r * 8 + sway, 36 - r * 12, 8, f % 2 ? K0 : K1);
+      for (var r = 0; r < 3; r++) game.draw.rect(fx + r * 6, 520 + r * 8 + sway, 36 - r * 12, 8, f % 2 ? K0 : K1);
     }
     game.draw.line(0, 518, W, 518, K0, 3);
     // 板張りの床
@@ -394,10 +394,13 @@ var STYLE = { bg: ['#9bbc0f', '#8bac0f'], main: ['#306230', '#0f380f', '#8bac0f'
   // 親指ゾーン: 左=跳ねる(ばね)、右=手拍子(両手)
   function drawPads() {
     game.draw.gradient(1440, H, [[0, K2], [1, K1]]);
+    var left = nearestCue('L', songT), right = nearestCue('R', songT);
+    var together = running && !over && hitStop <= 0 && left && right &&
+      left.t === right.t && Math.abs(left.t - songT) <= GOOD_W;
     for (var s = 0; s < 2; s++) {
       var z = s ? 'R' : 'L';
       var x0 = s ? 552 : 28;
-      var c = nearestCue(z, songT);
+      var c = z === 'L' ? left : right;
       var hot = running && !over && hitStop <= 0 && c && Math.abs(c.t - songT) <= GOOD_W;
       var pr = padFx[z] > 0;
       game.draw.rect(x0, 1466 + (pr ? 8 : 0), 500, 400, hot ? K3 : K2);
@@ -408,7 +411,7 @@ var STYLE = { bg: ['#9bbc0f', '#8bac0f'], main: ['#306230', '#0f380f', '#8bac0f'
       if (z === 'L') game.draw.sprite(SPRING, { k: K0 }, x0 + 250, 1666 + (pr ? 18 : 0), 26, { anchor: 'center' });
       else game.draw.sprite(HANDS, { k: K0 }, x0 + 250, 1666 + (pr ? 8 : 0), 30, { anchor: 'center' });
       label(z === 'L' ? '左 · 着地で押す' : '右 · 山の頂点で押す', x0 + 250, 1790, 36, K0);
-      if (hot) label('いま押す', x0 + 250, 1544, 38, K0);
+      if (hot) label(together ? '左右同時' : 'いま押す', x0 + 250, 1544, 38, K0);
     }
   }
 
