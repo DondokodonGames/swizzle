@@ -63,3 +63,5 @@ race/I-GBA-0064-sled-boulder-dodge.js,needs_review,雪道と橇の乗り手を�
 race/J-N6424-0027-windup-bumper-clear.js,needs_review,車と競技場の縁を描き直し・実際の長押しと離す操作で発進・届く距離を表示・衝突時に自車を止める,Chromiumで発進方向と蓄力を表示,30Hzブラウザで4回の長押しと解放で4台を押し出し・放置で失敗,unverified
 race/J-N6424-0042-tin-beetle-crank.js,needs_review,停止予定位置を目印で表示・巻く向きと指を離す合図を追加・巻き具合による音を区別,Chromiumで巻き取りと試走を確認,30Hzブラウザで目標巻き数を取得し3回すべて目標に停車・放置で失敗,unverified
 race/J-Switch-0017-canefield-brake-trolley.js,needs_review,畑の畝とブレーキの表示を追加・荷受け台での停車予定位置を表示,Chromiumで速度計と停車目印を確認,30Hzブラウザで速度と踏切の状態を取得し3つの曲線を抜けて荷受け台の中央に停車・放置で失敗,unverified
+race/J-N6424-0001-balloon-cart-dash.js,needs_review,雲とカートの乗り手と棘の枝を描き直し・危険レーンを印で表示・左右の移動音を追加,Chromiumで枝の位置と残り風船を表示,30Hzブラウザで風船3個を保って完走・放置で失敗,unverified
+race/J-N6434-0032-burrow-drill-dash.js,needs_review,地層に岩の筋を追加・通れる幅と上下にこする操作を表示・掘削速度に合わせて音を変化,Chromiumで岩盤の裂け目と操作面を確認,30Hzブラウザで岩に当たらず深さ360に到達し宝石1個を取得・放置で失敗,unverified
