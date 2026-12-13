@@ -101,3 +101,5 @@ race/J-N6434-0022-crystal-sway-rail.js,needs_review,坑道の岩面を描き足�
 race/J-GC4-0043-market-cart-downhill.js,needs_review,荷車の巻き上げと放す合図をゲージに追加・転がる荷車の砂煙と目標帯の通知音を調整,Chromiumで坂と操作の合図を確認,30Hzブラウザで4区間すべて最適な勢いでクリア・放置で時間切れ,unverified
 race/D-20092012-0019-canyon-grip-circuit.js,needs_review,車体と通過許容幅を描画・矢印を実際に曲がる方向へ修正・説明どおり下を短く押して減速しカーブを通る判定と音を追加,Chromiumでドラッグと短いブレーキを表示,30Hzブラウザで全4カーブを通過・無操作で最初のカーブに失敗,unverified
 race/J-Switch-0036-mist-pass-bus-wheel.js,needs_review,霧の峠道にガードレールを描き足し・車体が外れる境界と戻す方向を表示・操舵音を変更,Chromiumでハンドルと路肩の表示を確認,30Hzブラウザで道路の先と切れ角を取得し無傷で完走・放置では3回脱輪,unverified
+race/J-N6434-0017-whirlcove-float-paddle.js,needs_review,浮き輪の航跡を速度と向きに合わせて描画・渦の中心を記号で区別・左右の水かき音を調整,Chromiumで渦と航跡と方向を確認,30Hzブラウザで渦と進行位置を読み1回渦に触れつつ完走・放置で失敗,unverified
+race/J-N6434-0053-gutter-puddle-skiff.js,needs_review,次の水たまりを矢印で表示・泥と石の両方に対して軌道を警告・停止予測と移動の計算を揃え・引く長さに応じて音を変化,Chromiumで水たまりと軌道を確認,30Hzブラウザで水路の内部座標を用いて3回の操作で排水口に到達・放置で失敗,unverified
