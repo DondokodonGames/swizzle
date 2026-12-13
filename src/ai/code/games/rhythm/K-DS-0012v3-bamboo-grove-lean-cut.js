@@ -459,7 +459,12 @@
       var a = axisOf(deg), nx = -a.y, ny = a.x;
       var px = bx + a.x * NODE_R, py = BASE_Y + a.y * NODE_R;
       bloom(px, py, 120, c.syn ? C.warm : C.white, 0.35 + R.pulse * 0.25);
+      var open = c.st === 'wait' && Math.abs((R.bp - c.b) * SPB) <= WIN_G && R.stop <= 0;
       game.draw.line(px - nx * 70, py - ny * 70, px + nx * 70, py + ny * 70, c.syn ? C.warm : C.white, 14);
+      if (open) {
+        game.draw.circle(px - nx * 94, py - ny * 94, 11, C.white);
+        game.draw.circle(px + nx * 94, py + ny * 94, 11, C.white);
+      }
       // 葉のざわめき
       var tipx = bx + a.x * STALK_LEN, tipy = BASE_Y + a.y * STALK_LEN;
       for (var k = 0; k < 5; k++) game.draw.circle(tipx + Math.sin(e * 30 + k) * 50, tipy + k * 40 + 60, 30, C.bambooL, 0.6);
@@ -564,6 +569,7 @@
   }
 
   function drawHud() {
+    if (!R.over && R.ready <= 0) txt('光る節を横切るように引く', W / 2, H * 0.951, 49, C.white);
     game.draw.rect(0, 0, W, 232, C.ink, 0.6);
     txt('SCORE ' + R.score, 50, 74, 48, C.white, 'left');
     txt('BEST ' + game.best, W - 50, 74, 34, C.warm, 'right');

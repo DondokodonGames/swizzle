@@ -598,6 +598,15 @@
     var r = 100 + R.pulse * 26;
     ring(CP.x, CP.y, r, SEC_COL[si], 10, 0.12 + R.pulse * 0.15);
     ring(CP.x, CP.y, 40, C.paper, 6, 0);
+    if (state === S.PLAYING && !R.over && R.ready <= 0) {
+      var h = R.hits.find(function(hit) { return hit.st === 'wait' && Math.abs((R.bp - hit.b) * SPB) <= WIN_G; });
+      if (h) {
+        var mark = h.t === 'H' ? '↓' : h.t === 'L' ? '↑' : '← →';
+        txt(mark, CP.x, CP.y, 58, C.paper);
+        game.draw.line(CP.x - 65, CP.y + 129, CP.x + 65, CP.y + 129, C.gold, 10);
+      }
+      txt('動きが輪に届いた拍で払う', W / 2, H * 0.949, 49, C.paper);
+    }
   }
 
   function drawStrip() {

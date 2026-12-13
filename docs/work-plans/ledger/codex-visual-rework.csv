@@ -168,3 +168,5 @@ rhythm/K-DS-0010v3-ice-shelf-penguin-cue.js,needs_review,氷山の稜線を描�
 rhythm/K-DS-0011-street-strum-sync.js,needs_review,街角と奏者と弦楽器を描画・上下の矢印とコード音を追加・同じ拍への再入力の判定を修正,Chromiumで奏者と上下の合図を確認,30Hzブラウザで10回の上下スワイプ全成功・放置と連打で失敗,unverified
 rhythm/K-DS-0011v2-hayloft-fiddle-swing-bow.js,needs_review,フィドルの胴を描き足し・跳ねた裏拍と休止を操作指示に反映,Chromiumで弓と返しを確認,30Hzブラウザで休止4拍を守り46打すべてPERFECTでクリア,unverified
 rhythm/K-DS-0011v3-canal-gondola-waltz-pluck.js,needs_review,弦に糸巻きと上弦下弦の表示を追加・受付と点灯を同期,Chromiumで運河と弦の点灯を確認,30Hzブラウザで暗がり6拍を含む33打すべてPERFECTでクリア,unverified
+rhythm/K-DS-0012v2-clockwork-hall-fan-parry.js,needs_review,受け輪に応じた方向と入力の拍を表示,Chromiumで人形と受け輪の合図を確認,三つの拍型で16回全PERFECT・操作なしと連打では失敗,unverified
+rhythm/K-DS-0012v3-bamboo-grove-lean-cut.js,needs_review,竹の節を横切る両端と入力の拍を表示,Chromiumで竹の角度と節と拍の目印を確認,12本全PERFECTで半拍前の6本を含めクリア・操作なしと連打では失敗,unverified
