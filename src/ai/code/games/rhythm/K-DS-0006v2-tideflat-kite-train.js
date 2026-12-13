@@ -445,8 +445,10 @@ var STYLE = { bg: ['#2a1c4a', '#c8506a', '#ff9a4a'], main: ['#f4efe2', '#d8402e'
       game.draw.circle(rg.x, rg.y, R * CORE, col, near ? 0.3 : 0.12);
       ringLine(rg.x, rg.y, R, col, near ? 5 : 2);
       if (near && songT < T + GOOD_W) ringLine(rg.x, rg.y, R * (1 + u * 1.6), col, 3);
-      // 拍の頭で光る芯
-      if (near && Math.abs(songT - T) < 0.08) game.draw.circle(rg.x, rg.y, R * CORE, C.white, 0.5);
+      if (near && Math.abs(songT - T) <= GOOD_W) {
+        game.draw.circle(rg.x, rg.y, R * CORE, C.white, 0.5);
+        game.draw.line(rg.x - 28, rg.y + R + 13, rg.x + 28, rg.y + R + 13, C.paper, 7);
+      }
     }
     for (var f = ringFx.length - 1; f >= 0; f--) {
       var e = ringFx[f];
@@ -535,6 +537,7 @@ var STYLE = { bg: ['#2a1c4a', '#c8506a', '#ff9a4a'], main: ['#f4efe2', '#d8402e'
       ringLine(finger.x, finger.y, 34, C.paper, 2);
     }
     drawLamps();
+    if (state === S.PLAYING && running && !over) label('押したまま先頭の凧を風の輪へ', W / 2, H * 0.962, 45, C.paper);
     if (flashT > 0) game.draw.rect(0, 0, W, H, C.bad, 0.18 * flashT / HIT_STOP);
   }
 

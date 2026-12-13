@@ -385,7 +385,10 @@ var STYLE = { bg: ['#000008', '#000044'], main: ['#ffffff', '#00ffff', '#2040ff'
     var col = ENTRY[e - 1] >= SWITCH_BEAT ? C.magenta : C.yellow;
     var g = u * 60;
     frame(x - g, y - g, CS + g * 2, CS + g * 2, col);
-    if (Math.abs(songT - T) < 0.08) game.draw.rect(x, y, CS, CS, col, 0.35);
+    if (Math.abs(songT - T) <= GOOD_W) {
+      game.draw.rect(x, y, CS, CS, col, 0.35);
+      game.draw.line(x + CS * 0.23, y + CS * 0.83, x + CS * 0.77, y + CS * 0.83, C.white, 6);
+    }
     // 早く着いたときの境目(拍の頭まで待つ)
     if (grabbed && !lost) {
       var fc = cellAt(finger.x, finger.y);
@@ -419,6 +422,10 @@ var STYLE = { bg: ['#000008', '#000044'], main: ['#ffffff', '#00ffff', '#2040ff'
     if (hitStop > 0) game.draw.circle(x, y, 70, C.white, 0.5 * hitStop / HIT_STOP);
     var face = pos < LAST ? cellCenter(pos + 1).x < x : false;
     game.draw.sprite(flap ? PIG_A : PIG_B, hitStop > 0 ? PPAL_HIT : PPAL, x, y, 8 * big, { anchor: 'center', flipX: face });
+    if (state === S.PLAYING && running && !over) {
+      var rest = isRestBeat(beatN) && beatT < SPB * 0.55;
+      label(!grabbed ? '先頭の鳩を押さえる' : rest ? '休みの拍はその場で待つ' : '指を離さず次の枠へ', W / 2, 1810, 46, C.white);
+    }
     if (state === S.PLAYING && !grabbed && running && !over) {
       game.draw.circle(x, y, 60 + Math.sin(t * 8) * 8, C.cyan, 0.15);
     }

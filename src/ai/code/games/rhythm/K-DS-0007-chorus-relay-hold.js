@@ -36,7 +36,8 @@
     game.draw.text(str, x, y, { size: sz, color: color, bold: true, align: align || 'center' });
   }
 
-  var SINGER = ['.##.', '####', '.##.', '.##.'];
+  var SINGER = ['...hhh...', '..hhhhh..', '..fefef..', '...fff...', '..ttttt..', '.twwwwtt.', '.twwwwtt.', '..ttttt..', '...b.b...'];
+  var VOICES = ['F4', 'A4', 'C5', 'D5', 'G4', 'F4'];
   var BAR_X = W * 0.18, BAR_W = W * 0.64, BAR_Y = H * 0.66, BAR_H = 46;
 
   function posAt(i) {
@@ -46,14 +47,20 @@
 
   function bg() {
     game.draw.gradient(0, H, [[0, C.bg], [1, C.bg2]]);
+    for (var step = 0; step < 5; step++) {
+      game.draw.line(100 - step * 14, CY - 110 + step * 85, W - 100 + step * 14, CY - 110 + step * 85, '#805970', 11);
+    }
     for (var i = 0; i < N_SLOTS; i++) {
       var p = posAt(i);
       game.draw.circle(p.x, p.y, 58, i === round % N_SLOTS ? C.singerLit : C.singer, i === round % N_SLOTS ? 0.9 : 0.4);
-      game.draw.sprite(SINGER, { '#': C.white }, p.x, p.y, 15, { anchor: 'center' });
+      var active = i === round % N_SLOTS;
+      var costume = ['#57466b', '#416c71', '#9b606f'][i % 3];
+      game.draw.sprite(SINGER, { h: '#633f51', f: '#efac90', e: '#403650', t: costume, w: C.white, b: '#453453' }, p.x, p.y, 17, { anchor: 'center' });
+      if (active && (holding || previewT > 0)) txt('♪', p.x + 88, p.y - 65, 65, C.gold);
     }
   }
 
-  var round, misses, holding, holdStart, holdDur, targetDur, resolved, done, endWait, finished, readyIn, hitStop, shake, flashOk, flashT;
+  var round, misses, holding, holdStart, holdDur, targetDur, resolved, done, endWait, finished, readyIn, hitStop, shake, flashOk, flashT, previewT, previewPlayed, holdId;
 
   function newTarget() { return 0.6 + Math.random() * 0.7; }
 
@@ -62,15 +69,17 @@
     targetDur = newTarget(); resolved = false;
     done = false; endWait = 0; finished = false;
     readyIn = 0.8; hitStop = 0; shake = 0; flashOk = true; flashT = 0;
+    previewT = targetDur; previewPlayed = false; holdId = null;
   }
 
-  function beginHold() {
-    if (readyIn > 0 || done || finished || hitStop > 0 || holding) return;
+  function beginHold(id) {
+    if (previewT > 0 || readyIn > 0 || done || finished || hitStop > 0 || holding) return;
+    holdId = id;
     holding = true; holdStart = game.time.elapsed; holdDur = 0;
   }
 
-  function endHold() {
-    if (!holding) return;
+  function endHold(id) {
+    if (!holding || id !== holdId) return;
     holding = false;
     var d = game.time.elapsed - holdStart;
     resolve(d);
@@ -87,23 +96,23 @@
       game.audio.play('se_good', 0.3);
       if (round === Math.floor(TOTAL / 2)) { game.fx.popup(round + ' / ' + TOTAL, CX, CY - 240, { color: C.gold, size: 36 }); game.audio.play('se_milestone', 0.3); }
       if (round >= TOTAL) { ok = true; finished = true; finish(); return; }
-      targetDur = newTarget(); resolved = false;
+      targetDur = newTarget(); previewT = targetDur; previewPlayed = false; resolved = false;
     } else {
       misses++;
       hitStop = 0.3; shake = 0.2; flashOk = false; flashT = 0.22;
       game.feedback.bad(CX, CY, { text: d < targetDur ? 'SHORT' : 'LONG' });
       game.audio.play('se_bad', 0.3);
       if (misses >= MISS_LIMIT) { ok = false; finished = true; finish(); return; }
-      targetDur = newTarget(); resolved = false;
+      targetDur = newTarget(); previewT = targetDur; previewPlayed = false; resolved = false;
     }
   }
 
   game.onTap(function(x, y) {
-    if (state === S.ATTRACT) { game.audio.play('se_coin'); state = S.PLAYING; initGame(); return; }
+    if (state === S.ATTRACT) { game.audio.stopBgm(); game.audio.play('se_coin'); state = S.PLAYING; initGame(); return; }
     if (state === S.RESULT) { state = S.ATTRACT; initGame(); demo.t = 0; return; }
   });
-  game.onPress(function(x, y) { if (state === S.PLAYING) { game.audio.play('se_tap', 0.15); beginHold(); } });
-  game.onRelease(function(x, y) { if (state === S.PLAYING) { game.audio.play('se_tap', 0.05); endHold(); } });
+  game.onPress(function(x, y, id) { if (state === S.PLAYING) beginHold(id); });
+  game.onRelease(function(x, y, id) { if (state === S.PLAYING) endHold(id); });
 
   function finish() {
     if (done) return;
@@ -115,6 +124,13 @@
   }
 
   function stepRound(dt) {
+    if (previewT > 0) {
+      if (!previewPlayed) {
+        game.audio.tone(VOICES[round], previewT, { wave: 'sine', volume: 0.14 });
+        previewPlayed = true;
+      }
+      previewT -= dt;
+    }
     if (holding) {
       holdDur = game.time.elapsed - holdStart;
       if (holdDur > targetDur + TOL + 0.25) {
@@ -144,6 +160,11 @@
     if (holding || (state === S.ATTRACT)) game.draw.rect(BAR_X, BAR_Y, fillW, BAR_H, C.barFill);
     var loX = BAR_X + ((targetDur - TOL) / (targetDur + TOL + 0.3)) * BAR_W;
     var hiX = BAR_X + ((targetDur + TOL) / (targetDur + TOL + 0.3)) * BAR_W;
+    game.draw.rect(loX, BAR_Y - 3, hiX - loX, BAR_H + 6, C.gold, 0.4);
+    if (state === S.PLAYING && !finished && readyIn <= 0) {
+      var label = previewT > 0 ? 'お手本を聞く' : !holding ? '押して歌い始める' : holdDur < targetDur - TOL ? 'そのまま押さえる' : '枠に入ったら離す';
+      txt(label, CX, H * 0.79, 55, C.ink);
+    }
     game.draw.line(loX, BAR_Y - 10, loX, BAR_Y + BAR_H + 10, C.bracket, 5);
     game.draw.line(hiX, BAR_Y - 10, hiX, BAR_Y + BAR_H + 10, C.bracket, 5);
   }

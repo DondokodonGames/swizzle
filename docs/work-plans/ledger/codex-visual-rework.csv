@@ -158,3 +158,6 @@ rhythm/K-3DS-0001v3-antique-stall-newcomer.js,needs_review,ござの品の影と
 rhythm/K-DS-0002v3-hut-mug-relay.js,needs_review,マグに釉薬模様を描き足し・手元に来た拍だけ合図し吹雪では拍を数えることを表示,Chromiumで焚き火とマグと吹雪中の非表示を確認,30Hzブラウザで吹雪中2回を含め5回すべてPERFECT・放置と連打で失敗,unverified
 rhythm/K-DS-0003v3-fairground-clown-juggle.js,needs_review,芸人の衣装を描き足し・実際に次に落ちる側を手と入力面に表示して拍頭で合図が切り替わる問題を修正,Chromiumで曲芸師と左右の入力面を確認,30Hzブラウザで32回全PERFECTかつ倍率9・放置と連打で失敗,unverified
 rhythm/K-DS-0005v2-flower-maze-lost-child-spot.js,needs_review,迷子札を明示し探す段階と裏拍で押せる瞬間を色と短い指示で表示,Chromiumで帽子と風車と裏拍の合図を確認,30Hzブラウザで生け垣を移る終盤を含め10人全PERFECT・放置と連打で失敗,unverified
+rhythm/K-DS-0006v2-tideflat-kite-train.js,needs_review,風の輪の点灯と受付を揃え・指を押したまま先頭を導く指示を追加,Chromiumで凧の列と風の輪とカモメを確認,30Hzブラウザでドラッグして24輪全PERFECT・カモメとの衝突2回を経てもクリア,unverified
+rhythm/K-DS-0006v3-thundercloud-pigeon-path.js,needs_review,次のマスの点灯を入力受付に合わせ・先頭を押さえる操作と休みの拍を表示,Chromiumで雷雲と鳩の進路と3拍子への切替を確認,30Hzブラウザで指を離さず28マスすべてPERFECT・手紙4通を届けてクリア,unverified
+rhythm/K-DS-0007-chorus-relay-hold.js,needs_review,合唱団を描き直し・各回でお手本の持続音を再生・離す時間の帯と同じ指での長押し判定を追加,Chromiumで合唱と長押しの帯を確認,30Hzブラウザで6回とも目標の長さで指を離してクリア・連打は2ミスで失敗,unverified
