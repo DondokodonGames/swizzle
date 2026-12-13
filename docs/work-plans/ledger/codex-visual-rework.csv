@@ -44,3 +44,7 @@ fish/D-20172021-0059-tank-shoal-slice.js,needs_review,4種の魚を形と模様�
 fish/I-Wii-0015-hook-set-pull.js,needs_review,葦のある岸と竿と浮きを描き直し・浮きの反応と引く合図を表示・掛けた魚の数に応じた音,Chromiumで竿を下に引く実演を確認,30Hzブラウザで5回すべて引き合わせに成功・放置で失敗,unverified
 fish/J-Switch-0040-canal-balloon-pinch.js,needs_review,水路の縁と水風船を描き直し・指を置く位置を表示・金色の風船を取る音を区別,Chromiumで指を2本置いて捕る実演を確認,30Hzブラウザで金2個を含む8点分を取りクリア・放置で失敗,unverified
 fish/J-Switch-0054-cloudsea-haul-beat.js,needs_review,空中の船と綱を描き直し・結び目を押せる時間を判定位置に表示・拍に合った強さで効果音を区別,Chromiumで綱の動きと拍の合図を確認,30Hzブラウザで綱を14回引き綱を取られずクリア・放置で失敗,unverified
+fish/J-N644-0029-seabed-relic-diver.js,needs_review,潜水士と海藻と遺物をごみと区別できる形で描き直し・回収数に応じて音を変化,Chromiumで光る縁と回収対象を表示,30Hzブラウザで遺物5個を回収してクリア・放置で失敗,unverified
+fish/J-3DSDSDSTOP10-0027-blowhole-cove-swim.js,needs_review,水中の岩場を描き直し・危険マスを影と×で表示・真珠取得音を区別,Chromiumでスワイプの実演と海底の影を表示,30Hzブラウザで噴出8回回避と真珠1個を確認・放置で失敗,unverified
+fish/I-Wii-0018v2-ayu-weir-arc-catch.js,needs_review,受けざるに編み目と捕獲範囲を表示・中央で受けた音を区別,Chromiumで弧とざるの実演を表示,30Hzブラウザで落下座標を取得して7匹捕獲しクリア・放置で失敗,unverified
+fish/I-Wii-0015v2-pond-carp-tug-turns.js,needs_review,桟橋の網を描き直し・長押しと指を離す合図を表示・巻ける音を調整,Chromiumで水しぶきから巻き取りへ移る実演を確認,30Hzブラウザで糸を切らずに鯉を取り込んでクリア・放置で失敗,unverified

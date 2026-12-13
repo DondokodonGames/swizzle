@@ -108,7 +108,7 @@
     if (pearl && pearl.r === cr && pearl.c === cc) {
       pearls++;
       game.fx.popup('+' + pearls, cellX(cc), cellY(cr) - 90, { color: COL.pearl, size: 48 });
-      if (!silent) game.audio.play('se_coin', 0.4);
+      if (!silent) game.audio.tone('E6', 0.17, { wave: 'sine', volume: 0.22, slide: 120 });
       placePearl();
     }
     return 'move';
@@ -153,6 +153,12 @@
       var x = W * (i / 6) + Math.sin(t * 0.4 + i) * 60;
       game.draw.rect(x, 0, 36, H * 0.8, COL.foam, 0.05);
     }
+    for (var rock = 0; rock < 13; rock++) {
+      var rx = rock < 7 ? (rock * 17) % 85 : W - (rock * 19) % 90;
+      var ry = H * 0.32 + (rock * 113) % (H * 0.45);
+      game.draw.circle(rx, ry, 52 + rock % 4 * 9, COL.deep, 0.55);
+      game.draw.line(rx, ry + 25, rx + (rock % 2 ? 31 : -31), ry - 57, COL.aqua, 6, 0.35);
+    }
     // 眠る岩鯨(遠景)
     game.draw.sprite(WHALE, PAL_WHALE, W * 0.2 + Math.sin(t * 0.3) * 40, H * 0.2 + Math.sin(t * 0.7) * 8, 16, { anchor: 'center', alpha: 0.8 });
     game.draw.sprite(WHALE, PAL_WHALE, W * 0.8 + Math.cos(t * 0.25) * 40, H * 0.82 + Math.sin(t * 0.6) * 8, 18, { anchor: 'center', flipX: true, alpha: 0.8 });
@@ -181,7 +187,9 @@
         // telegraph: 水底を影が滑り込み、泡が立つ
         var k = Math.min(1, wave.t / wave.warn);
         game.draw.circle(tx, ty, 40 + 70 * k, COL.shadow, 0.35 + 0.35 * k);
-        if (Math.floor(t * 12) % 2 === 0) game.draw.rect(tx - CELL / 2 + 16, ty - CELL / 2 + 16, CELL - 32, CELL - 32, COL.bad, 0.18);
+        game.draw.rect(tx - CELL / 2 + 16, ty - CELL / 2 + 16, CELL - 32, CELL - 32, COL.bad, 0.10 + 0.14 * k);
+        game.draw.line(tx - 36, ty - 36, tx + 36, ty + 36, COL.bad, 8);
+        game.draw.line(tx + 36, ty - 36, tx - 36, ty + 36, COL.bad, 8);
         for (var b = 0; b < 4; b++) game.draw.circle(tx + Math.sin(t * 7 + b * 2) * 60, ty + 60 - ((t * 200 + b * 40) % 120), 8, COL.foam, 0.6);
       } else {
         var hgt = Math.sin(Math.min(1, wave.t / BLOW) * Math.PI);
