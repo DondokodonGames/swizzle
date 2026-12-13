@@ -105,8 +105,9 @@ var STYLE = { bg: ['#000000', '#24188c'], main: ['#a85c18', '#fcfcfc', '#f8b800'
 
   // ---- 音 ----
   function boardSound(who, v) {
-    if (who === 'P') { game.audio.tone(620, 0.07, { wave: 'square', volume: 0.09 * v }); game.audio.tone(310, 0.1, { wave: 'triangle', volume: 0.12 * v }); }
-    else { game.audio.tone(930, 0.07, { wave: 'square', volume: 0.09 * v }); game.audio.tone(465, 0.1, { wave: 'triangle', volume: 0.12 * v }); }
+    var pitch = who === 'P' ? 310 : 465;
+    game.audio.tone(pitch * 3, 0.04, { wave: 'triangle', volume: 0.12 * v, slide: -pitch });
+    game.audio.tone(pitch, 0.095, { wave: 'triangle', volume: 0.14 * v, slide: -70 });
   }
   function partnerStrike(v) {
     pT = 0.14;
@@ -411,14 +412,23 @@ var STYLE = { bg: ['#000000', '#24188c'], main: ['#a85c18', '#fcfcfc', '#f8b800'
     }
   }
 
-  function drawStrip(R) {
+  function readyNote(round, bar) {
+    if (!round || over || hitStop > 0 || bar < 0) return null;
+    var response = isCall(bar) ? bar + 1 : bar;
+    return round.notes.find(function(note) {
+      return note.owner === 'Y' && note.st === 'wait' &&
+        Math.abs(clock - (response * BAR + note.k * EIGHTH)) <= GOOD_W;
+    }) || null;
+  }
+
+  function drawStrip(R, cue) {
     var t = game.time.elapsed;
     var b = clock >= 0 ? Math.floor(clock / BAR) : -1;
     var call = b < 0 || isCall(b);
     game.draw.rect(CELL_X - 24, STRIP_Y - 80, CELL_W * 8 + 48, 160, BLACK);
     game.draw.rect(CELL_X - 24, STRIP_Y - 80, CELL_W * 8 + 48, 8, call ? BLUE : RED);
     game.draw.rect(CELL_X - 24, STRIP_Y + 72, CELL_W * 8 + 48, 8, call ? BLUE : RED);
-    var cur = b >= 0 && !over ? Math.floor((clock - b * BAR) / EIGHTH + 0.5) % 8 : -1;
+    var cur = b >= 0 && !over ? Math.round((clock - b * BAR) / EIGHTH) : -1;
     for (var k = 0; k < 8; k++) {
       var x = CELL_X + k * CELL_W;
       game.draw.rect(x + 8, STRIP_Y - 56, CELL_W - 16, 112, k % 2 === 0 ? '#2c2c2c' : '#1c1c1c');
@@ -433,25 +443,28 @@ var STYLE = { bg: ['#000000', '#24188c'], main: ['#a85c18', '#fcfcfc', '#f8b800'
       if (R.assigned) col = n.owner === 'P' ? BLUE : RED;
       var done = n.st === 'ok', miss = n.st === 'miss';
       var flash = hitStop > 0 && failAt && Math.abs(failAt.x - cx) < 4 && failAt.y === STRIP_Y;
+      var active = n === cue;
+      if (active) game.draw.rect(cx - 44, STRIP_Y - 57, 88, 108, GOLD);
       var sz = flash ? 88 : 64;
       game.draw.rect(cx - sz / 2, STRIP_Y - sz / 2 - 8, sz, sz * 0.7, flash ? WHITE : (miss ? '#5c5c5c' : col));
+      if (active) txt('打つ', cx, STRIP_Y + 36, 30, BLACK);
       if (done) game.draw.rect(cx - 16, STRIP_Y - 24, 32, 16, GOLD);
       if (miss) { game.draw.rect(cx - 24, STRIP_Y - 30, 48, 8, RED); }
       // 持ち主の印(相方=丸い陣笠の点 / 自分=四角)
-      if (R.assigned && !flash) {
+      if (R.assigned && !flash && !active) {
         if (n.owner === 'P') game.draw.circle(cx, STRIP_Y + 32, 10, BLUE);
         else game.draw.rect(cx - 10, STRIP_Y + 22, 20, 20, RED);
       }
     }
   }
 
-  function drawPad() {
+  function drawPad(cue) {
     var pr = yT > 0;
     game.draw.rect(0, 1440, W, H - 1440, '#1c1408');
     for (var x = 0; x < W; x += 64) game.draw.rect(x, 1440, 32, 8, DARKWOOD);
     var sh = pr ? 16 : 0;
     game.draw.rect(PAD_X() - 320, PAD_Y - 112 + sh, 640, 208, BLACK);
-    game.draw.rect(PAD_X() - 304, PAD_Y - 128 + sh, 608, 208, pr ? GOLD : WOOD);
+    game.draw.rect(PAD_X() - 304, PAD_Y - 128 + sh, 608, 208, pr || cue ? GOLD : WOOD);
     game.draw.rect(PAD_X() - 304, PAD_Y - 128 + sh, 608, 16, RED);
     game.draw.rect(PAD_X() - 240, PAD_Y - 72 + sh, 480, 12, DARKWOOD);
     game.draw.rect(PAD_X() - 200, PAD_Y - 24 + sh, 400, 12, DARKWOOD);
@@ -491,8 +504,14 @@ var STYLE = { bg: ['#000000', '#24188c'], main: ['#a85c18', '#fcfcfc', '#f8b800'
     drawBoard(Y_BOARD, BOARD_Y, 'Y', yT > 0, yFlash);
     drawGuard(P_X, 'P', pT, PAL_P);
     drawGuard(Y_X, 'Y', yT, PAL_Y);
-    drawStrip(R);
-    drawPad();
+    var bar = Math.floor(clock / BAR);
+    var cue = readyNote(R, bar);
+    drawStrip(R, cue);
+    drawPad(cue);
+    if (!over) {
+      var instruction = cue ? 'いま押す' : isCall(bar) || bar < 0 ? '相方の見本を聞く' : '赤い札の拍だけ押す';
+      txt(instruction, W / 2, PAD_Y + 142, 42, cue ? GOLD : WHITE);
+    }
     for (var s = 0; s < H; s += 8) game.draw.rect(0, s, W, 2, BLACK, 0.14);
   }
 
