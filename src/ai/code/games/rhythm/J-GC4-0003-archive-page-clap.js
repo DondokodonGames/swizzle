@@ -241,6 +241,11 @@
       game.draw.line(lx - 24 * sc, cy - hgt / 2 + (30 + p * 55) * sc, lx - 2, cy - hgt / 2 + (30 + p * 55) * sc, '#b8a88a', 2);
       game.draw.line(rx + 2, cy - hgt / 2 + (30 + p * 55) * sc, rx + 24 * sc, cy - hgt / 2 + (30 + p * 55) * sc, '#b8a88a', 2);
     }
+    for (var band = 0; band < 3; band++) {
+      var by = cy + (band - 1) * 63 * sc;
+      game.draw.line(lx - half + 30 * sc, by, lx - 45 * sc, by, '#2c2237', 4 * sc);
+      game.draw.line(rx + 45 * sc, by, rx + half - 30 * sc, by, '#2c2237', 4 * sc);
+    }
     // 金の縁
     game.draw.line(lx - half, cy - hgt / 2, lx, cy - hgt / 2, STYLE.main[0], 6 * sc);
     game.draw.line(rx, cy - hgt / 2, rx + half, cy - hgt / 2, STYLE.main[0], 6 * sc);
@@ -281,7 +286,15 @@
       var openB = g0 && isOpenBeat(g0, beatNo - (beatNo % 4) + k);
       game.draw.circle(W * (0.2 + k * 0.2), H * 0.87, on ? 46 + flap * 120 : 34, openB ? STYLE.accent[0] : STYLE.accent[1], on ? 0.95 : 0.35);
     }
-    game.draw.rect(W * 0.1, H * 0.87 - 4, W * 0.8 * (Math.abs(nb.d) < WINDOW ? 1 : 0), 8, STYLE.main[0], 0.3);
+    var book = gates[passed];
+    var open = book && isOpenBeat(book, nb.n) && Math.abs(nb.d) <= WINDOW && !freeze && transit <= 0 && nb.n !== lastPassBeat;
+    if (open) {
+      game.draw.line(W * 0.39, GATE_Y + 132, W * 0.50, GATE_Y + 98, '#e8fbee', 9);
+      game.draw.line(W * 0.61, GATE_Y + 132, W * 0.50, GATE_Y + 98, '#e8fbee', 9);
+    }
+    if (!ended && ready <= 0) {
+      txt(open ? '今、通る' : '本が開ききるのを待つ', W * 0.5, H * 0.936, 49, STYLE.main[1]);
+    }
   }
 
   function drawHud() {

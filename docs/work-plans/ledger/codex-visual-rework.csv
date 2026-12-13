@@ -140,3 +140,6 @@ rhythm/I-Wii-0017-gong-strike-timing.js,needs_review,楽屋と枠付きゴング
 rhythm/I-Wii-0021-firefly-lantern-sway.js,needs_review,川辺の人物と提灯と蛍を描き直し・拍に合うかを下の灯りで表示・開始前に一拍置き連打をミスにする,Chromiumで提灯と手元の受付を確認,30Hzブラウザで8拍全成功・連打と放置は3ミスで失敗,unverified
 rhythm/I-Wii-0024v2-station-shoeshine-beat.js,needs_review,駅の窓と革靴の縫目を描き足し・受付中の取っ手を明示し入力域を手元に合わせる,Chromiumで靴と取っ手を確認,30Hzブラウザで左右32打すべてPERFECTで艶100%・放置と連打は失敗,unverified
 rhythm/I-Wii-0025-twin-bell-strike.js,needs_review,鐘楼と鐘を描き直し・左右同時押しの合図と和音を追加・離した指を判定から外す,Chromiumで二つの鐘と同時押しの目印を確認,30Hzブラウザで二本指の同時押し5回成功・一本指で左右を連続タップすると0回,unverified
+rhythm/I-Wii-0025v2-drum-school-baton-split.js,needs_review,左右の楽器名とロールの残り時間を明示・指を早く離した場合と時間切れの成功判定を修正,Chromiumで指揮役と演奏面を確認,30Hzブラウザで左長押し中に右を叩く入力を含め33打すべてPERFECT,unverified
+rhythm/J-3DSDSDSTOP10-0007-gorge-plank-beat.js,needs_review,遠い山と崖と板の質感を描き足し・案内太鼓と足元の受付を連動,Chromiumで橋の揺れとタイミングの輪を確認,30Hzブラウザで18拍全PERFECTで対岸に到達・放置と連打は転落,unverified
+rhythm/J-GC4-0003-archive-page-clap.js,needs_review,書物の装丁を描き足し・開く拍にだけ通過口と操作を表示,Chromiumで本の開閉と通過口を確認,30Hzブラウザで開いた12冊を通り全PERFECT・放置と連打は失敗,unverified

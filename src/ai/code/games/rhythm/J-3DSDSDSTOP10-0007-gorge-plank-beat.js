@@ -118,13 +118,25 @@
     game.draw.gradient(0, H, [[0, STYLE.bg[0]], [0.45, STYLE.bg[1]], [0.75, STYLE.bg[2]], [1, '#3a4a3a']]);
     game.draw.rect(0, 0, W, H, C.cream, 0.03 + 0.03 * Math.sin(t * 1.5));
     // 遠い峰と谷底の霧
-    for (var m = 0; m < 5; m++) game.draw.rect(m * 240 - 30, H * 0.2 + (m % 2) * 30, 260, H * 0.2, '#7a8a8a', 0.6);
+    for (var m = 0; m < 5; m++) {
+      var mx = m * 270 + 25;
+      var summit = H * 0.16 + (m * 43) % 145;
+      for (var ridge = 0; ridge < 24; ridge++) {
+        var w = ridge * (9 + m % 3);
+        game.draw.rect(mx - w, summit + 18 * ridge, w * 2, 18, m % 2 ? '#91a297' : '#849888');
+      }
+    }
     for (var f = 0; f < 4; f++) game.draw.rect(((t * 30 + f * 320) % (W + 300)) - 150, H * 0.66 + f * 12, 260, 22, C.cream, 0.25);
     // 崖(左右)
     game.draw.rect(0, H * 0.52, W * 0.12, H * 0.22, C.cliff, 1);
     game.draw.rect(W * 0.88, H * 0.52, W * 0.12, H * 0.22, C.cliff, 1);
     game.draw.rect(0, H * 0.52, W * 0.12, 16, C.green, 1);
     game.draw.rect(W * 0.88, H * 0.52, W * 0.12, 16, C.green, 1);
+    for (var facet = 0; facet < 6; facet++) {
+      var x = 14 + facet * 19, y = H * 0.55 + facet % 2 * 55;
+      game.draw.line(x, y, x - 15, y + 192, '#887e67', 6);
+      game.draw.line(W - x, y, W - x + 15, y + 192, '#887e67', 6);
+    }
     game.draw.sprite(TEAHOUSE, { '#': C.plank }, W * 0.94, H * 0.47, 12, { anchor: 'center' });
     for (var c = 0; c < 2; c++) game.draw.sprite(CROW, { '#': C.ink }, ((t * 60 + c * 520) % (W + 100)) - 50, H * 0.16 + c * 70 + Math.sin(t * 4 + c) * 10, 8, { anchor: 'center' });
   }
@@ -139,7 +151,9 @@
       var xa = W * 0.12 + a * W * 0.76, xb = W * 0.12 + b * W * 0.76;
       var ya = y0 + Math.sin(a * Math.PI) * sag + Math.sin(a * Math.PI) * off * 0.4;
       var yb = y0 + Math.sin(b * Math.PI) * sag + Math.sin(b * Math.PI) * off * 0.4;
+      game.draw.line(xa, ya + 8, xb, yb + 8, '#513d39', 28);
       game.draw.line(xa, ya, xb, yb, C.plank, 22);
+      game.draw.line(xa, ya - 5, xb, yb - 5, '#c59b6b', 4);
       game.draw.line(xa, ya - 70, xb, yb - 70, C.rope, 5);
       game.draw.line(xa, ya, xa, ya - 70, C.rope, 4);
     }
@@ -166,7 +180,9 @@
     game.draw.rect(0, LANE_Y - 70, W, 8, C.cream, 0.4);
     game.draw.circle(HIT_X, LANE_Y, 72, C.cream, 0.9);
     game.draw.circle(HIT_X, LANE_Y, 58, C.lane, 1);
-    game.draw.circle(HIT_X, LANE_Y, 58, C.gold, 0.15 + 0.15 * Math.sin(songT / BEAT * Math.PI * 2));
+    var open = notes.some(function(note) { return note.st === 0 && Math.abs(note.t - songT) <= WIN_GOOD; });
+    game.draw.circle(HIT_X, LANE_Y, 58, C.gold, open ? 0.88 : 0.17);
+    if (open) game.draw.line(HIT_X - 43, LANE_Y + 82, HIT_X + 43, LANE_Y + 82, '#ffedbc', 10);
     for (var i = 0; i < notes.length; i++) {
       var n = notes[i];
       if (n.st === 1) continue;
@@ -177,6 +193,7 @@
   }
 
   function drawHud(t) {
+    txt('太鼓が輪に重なったらタップ', W / 2, H * 0.91, 48, C.cream);
     txt(stepped + ' / ' + NEEDED, W / 2, H * 0.05, 62, C.cream);
     txt('SCORE ' + score, W * 0.18, H * 0.05, 30, C.cream);
     if (combo >= 3) txt('COMBO ' + combo, W * 0.82, H * 0.05, 34, C.gold);

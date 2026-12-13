@@ -155,12 +155,12 @@
         if (lt - n.t > GOOD_W + 0.02) judgeMiss(n, demo);
       } else if (n.st === 3) {
         allDone = false;
-        if (lt >= n.t + n.len) {
+        if (!holdL && lt > n.t + 0.12) {
+          judgeMiss(n, demo);
+        } else if (lt >= n.t + n.len) {
           n.st = 1; judged++; score += 150;
           game.fx.popup('NICE', PAD.L.x, PAD.L.y - 150, { color: C.good, size: 52 });
           game.audio.play('se_powerup', 0.4);
-        } else if (!holdL && lt > n.t + 0.12) {
-          judgeMiss(n, demo);
         } else {
           rollTick -= dt;
           if (rollTick <= 0) {
@@ -353,6 +353,10 @@
     ellipse(c.x, c.y - 6 + wob * 0.3, c.rx - 10, c.ry - 6, C.cym);
     ellipse(c.x - 50, c.y - 14, 50, 10, '#fff2b0', 0.7);
     game.draw.circle(c.x, c.y - 6, 12, C.cymDark);
+    game.draw.line(12, H * 0.744, W / 2 - 10, H * 0.744, C.snare, 8);
+    game.draw.line(W / 2 + 10, H * 0.744, W - 12, H * 0.744, C.cym, 8);
+    label('小太鼓', s.x, H * 0.94, 42, C.cream);
+    label('シンバル', c.x, H * 0.90, 42, C.cream);
   }
 
   // 近づく輪(振り下ろしの瞬間に打面と重なる)とロールの長さバー
@@ -373,6 +377,7 @@
         game.draw.rect(bx - 6, by - 6, 332, 40, C.ink, 0.7);
         game.draw.rect(bx, by, 320 * left, 28, n.st === 3 ? C.good : C.snare);
         for (var q = 1; q < 4; q++) game.draw.rect(bx + q * 80, by, 4, 28, C.ink, 0.5);
+        label('バーが消えるまで長押し', p.x, by - 34, 35, C.cream);
       }
       if (n.flash > 0) {
         if (n.st === 2) ring(p.x, p.y, p.rx + 20, p.ry + 12, C.hot, 10);
@@ -525,7 +530,7 @@
           game.fx.popup('NICE', W / 2, H * 0.42, { color: C.good, size: 72 });
           game.audio.play('se_milestone', 0.45);
         }
-      } else if (!over && playT > TIME_LIMIT) finishRun(lives > 0);
+      } else if (!over && playT > TIME_LIMIT) finishRun(false);
     }
 
     drawScene(over && !won && stopT > 0);
