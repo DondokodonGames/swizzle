@@ -82,7 +82,14 @@
     var lean = (bal / CRASH_LIMIT) * 130;
     var wob = Math.sin(game.time.elapsed * 6) * 4;
     game.draw.circle(CX + lean, H * 0.86 + 26, 70, C.ink, 0.35);
-    game.draw.sprite(DRONE, { '#': C.gold }, CX + lean + wob * 0.2, H * 0.84, 24, { anchor: 'center' });
+    var px = CX + lean + wob * 0.2, py = H * 0.84;
+    game.draw.line(px - 112, py + 12, px - 75, py + 74, '#79b6ac', 14, 0.7);
+    game.draw.line(px + 112, py + 12, px + 75, py + 74, '#79b6ac', 14, 0.7);
+    game.draw.sprite(DRONE, { '#': C.gold }, px, py, 24, { anchor: 'center' });
+    game.draw.rect(px - 43, py - 25, 86, 33, '#4e7885');
+    game.draw.rect(px - 18, py - 22, 35, 7, '#bae6db');
+    game.draw.circle(px - 68, py + 18, 11, '#f08c73');
+    game.draw.circle(px + 68, py + 18, 11, '#f08c73');
   }
 
   function cornerArrow(dir, on) {
@@ -96,6 +103,7 @@
     var correct = side === -corner.dir;
     if (correct) {
       balance -= corner.dir * CORRECT_STEP;
+      game.audio.tone(380 + (side > 0 ? 140 : 0), 0.11, { wave: 'triangle', volume: 0.16, slide: 100 });
       game.feedback.good(x, y, { text: 'GOOD', color: C.good, size: 30 });
     } else {
       balance += corner.dir * WRONG_STEP;
@@ -233,6 +241,11 @@
     drawRoad(curveAmt2);
     cornerArrow(corner.dir, !finished && corner.phase === 'gap' && Math.floor(game.time.elapsed * 6) % 2 === 0);
     drawVehicle(balance);
+    if (!finished && corner.phase === 'active' && balance * corner.dir > 15) {
+      var pad = W * (corner.dir > 0 ? 0.23 : 0.77), py = H * 0.87;
+      game.draw.line(pad - 27, py - 26, pad, py, '#b9e9aa', 9);
+      game.draw.line(pad, py, pad + 27, py - 26, '#b9e9aa', 9);
+    }
 
     txt(cornersCleared + ' / ' + CORNERS_TOTAL, W / 2, H * 0.06, 32, C.white);
     game.draw.rect(W * 0.15, H * 0.16, W * 0.7, 18, C.ink, 0.5);

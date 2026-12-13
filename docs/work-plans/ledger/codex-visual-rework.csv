@@ -91,3 +91,5 @@ race/K-DS-0028v3-dragon-boat-drum-sprint.js,needs_review,漕ぎ印を櫂の形�
 race/J-N641-0010-pedal-cart-sprint.js,needs_review,沿道の植物とカートの乗り手を描き直し・次に押すペダルを示し左右の音を区別,Chromiumで交互のペダルと車体の表示を確認,30Hzブラウザで左右交互に押して100m到達・放置で失敗,unverified
 race/J-GC4-0011-stilt-festival-sprint.js,needs_review,観客の服と提灯を描き足し・次の足場を矢印で表示・左右の踏み込み音を調整,Chromiumで竹馬と操作する側を確認,30Hzブラウザでよろめかず勝利・放置で失敗,unverified
 race/D-20092012-0074-slope-courier-balance.js,needs_review,乗り手と路面の段差を描き直し・重心が傾いたときに戻す側を表示・バランスを崩すと修正が必要になるよう調整,Chromiumで重心ゲージと操作する側を確認,30Hzブラウザで10回の重心補正で完走・放置で失敗,unverified
+race/D-20092012-0020-drift-relay.js,needs_review,機体の操縦席と噴射を描き足し・重心を戻す側の矢印を表示・正しい側を押した音を追加,Chromiumで機体の傾きと左右の補正操作を確認,30Hzブラウザでカーブ4つをすべて通過・放置で失敗,unverified
+race/GH-DS-0014-tree-launch.js,needs_review,車体とランプの支柱とスタートラインを描き直し・緑の点灯時だけ押す合図を表示・スタート音を調整,Chromiumでオレンジ点灯から緑への切り替えを確認,30Hzブラウザで緑の初フレームで反応・早押しは失格・放置は有効記録なし,unverified

@@ -42,6 +42,13 @@
     for (var i = 0; i < 6; i++) game.draw.rect(60 + i * 170, H * 0.80, 90, H * 0.16, C.off, 0.25);
     // ツリー本体(大きいドットの縦柱)
     game.draw.rect(CX - 90, H * 0.22, 180, H * 0.32, '#1a1a24');
+    game.draw.line(CX - 80, H * 0.24, CX - 80, H * 0.58, '#ad9291', 6);
+    game.draw.line(CX + 80, H * 0.24, CX + 80, H * 0.58, '#ad9291', 6);
+    for (var step = 0; step < 11; step++) {
+      var px = step * 100;
+      game.draw.rect(px, H * 0.81, 50, 24, step % 2 ? '#d8ba99' : '#635472', 0.75);
+      game.draw.rect(px + 50, H * 0.834, 50, 24, step % 2 ? '#d8ba99' : '#635472', 0.75);
+    }
   }
 
   function drawLamp(i, on, color) {
@@ -117,15 +124,18 @@
     if (demo.phaseT < -1.0) { demo.phase = 'wait'; demo.phaseT = 1.0; demo.lampsOn = 0; demo.press = false; }
   }
 
-  var CAR_SPRITE = ['.##.', '####', '####', '#..#'];
-  var CAR_PAL = { '#': C.accent };
+  var CAR_SPRITE = ['..kkkkkk..','.kwbbbbwk.','kbbbbbbbbk','kbssbbssbk','kcbbbbbbck','kllccccllk','.kk....kk.'];
 
   function drawTree(lampsOnN, isGo) {
     for (var i = 0; i < 3; i++) drawLamp(i, isGo ? false : i < lampsOnN, C.amber);
     // 緑ランプ(下)
     game.draw.circle(CX, H * 0.56, 70, isGo ? C.green : C.off, isGo ? 1 : 0.5);
-    if (isGo) game.draw.circle(CX, H * 0.56, 105, C.green, 0.2);
-    game.draw.sprite(CAR_SPRITE, CAR_PAL, CX, H * 0.68, 18, { anchor: 'center' });
+    if (isGo) {
+      game.draw.circle(CX, H * 0.56, 105, C.green, 0.2);
+      txt('いま押す', CX, H * 0.64, 45, C.green);
+    }
+    game.draw.sprite(CAR_SPRITE, { k: '#302d41', w: '#f1dfb6', b: C.amber, s: '#70949e', c: '#a76a72', l: '#ef886d' },
+      CX, H * 0.73, 17, { anchor: 'center' });
   }
 
   game.onUpdate(function(dt) {
@@ -178,7 +188,7 @@
       if (phase === 'wait' && phaseT <= 0) { phase = 'amber'; lampsOn = 1; phaseT = 0.42; game.audio.tone(440, 0.08, { wave: 'square', volume: 0.15 }); }
       else if (phase === 'amber' && phaseT <= 0) {
         lampsOn++;
-        if (lampsOn > 3) { phase = 'go'; goAt = game.time.elapsed; game.audio.tone(880, 0.1, { wave: 'square', volume: 0.2 }); game.fx.popup('GO', CX, LAMP_Y[1], { color: C.green, size: 60 }); }
+        if (lampsOn > 3) { phase = 'go'; goAt = game.time.elapsed; game.audio.tone(880, 0.13, { wave: 'sine', volume: 0.2, slide: 105 }); game.fx.popup('GO', CX, LAMP_Y[1], { color: C.green, size: 60 }); }
         else { phaseT = 0.42; game.audio.tone(440, 0.08, { wave: 'square', volume: 0.15 }); }
       }
     }
