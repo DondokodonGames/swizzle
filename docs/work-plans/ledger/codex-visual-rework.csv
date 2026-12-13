@@ -103,3 +103,5 @@ race/D-20092012-0019-canyon-grip-circuit.js,needs_review,車体と通過許容�
 race/J-Switch-0036-mist-pass-bus-wheel.js,needs_review,霧の峠道にガードレールを描き足し・車体が外れる境界と戻す方向を表示・操舵音を変更,Chromiumでハンドルと路肩の表示を確認,30Hzブラウザで道路の先と切れ角を取得し無傷で完走・放置では3回脱輪,unverified
 race/J-N6434-0017-whirlcove-float-paddle.js,needs_review,浮き輪の航跡を速度と向きに合わせて描画・渦の中心を記号で区別・左右の水かき音を調整,Chromiumで渦と航跡と方向を確認,30Hzブラウザで渦と進行位置を読み1回渦に触れつつ完走・放置で失敗,unverified
 race/J-N6434-0053-gutter-puddle-skiff.js,needs_review,次の水たまりを矢印で表示・泥と石の両方に対して軌道を警告・停止予測と移動の計算を揃え・引く長さに応じて音を変化,Chromiumで水たまりと軌道を確認,30Hzブラウザで水路の内部座標を用いて3回の操作で排水口に到達・放置で失敗,unverified
+race/GH-PS2-0054-bike-jack.js,needs_review,重なっていたバイクを見分けられるように描き直し・並んだ時だけ操作の合図を表示・成功音と記録の数値を整備,Chromiumで2台の位置と受付時間を確認,30Hzブラウザで並びの誤差0.5mで成功・放置と早押しで失敗,unverified
+race/J-N644-0009v2-ash-slope-graze-board.js,needs_review,岩と接触する幅を手前に表示・板の切り返しに灰の飛沫を追加・危険音を調整,Chromiumで接触幅と灰の動きを確認,30Hzブラウザで岩と板の位置を取得し10回すれ違って完走・放置で失敗,unverified
