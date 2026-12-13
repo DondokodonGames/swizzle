@@ -224,3 +224,4 @@ rhythm/K-DS-0053v2-frozen-trough-crow-waltz.js,needs_review,三拍子のつつ�
 rhythm/K-DS-0054v3-highland-ram-head-push.js,needs_review,立ち合いと踏み込みの光を判定幅に同期・拍外の入力後も次の印を打てるよう調整し蹄の打音を変更,Chromiumで高原と羊の押し合いと譜面を撮影,16打全PERFECTで勝利・二重入力と無操作で失敗,unverified
 rhythm/K-DS-0055-paired-step-dance.js,needs_review,提灯の舞台と二人の衣装を描き直し踏む側の表示と音を判定に同期し成功時の着地を演出,Chromiumで舞台と左右の操作を撮影,9回のステップでクリア・逆側と連打と無操作で失敗,unverified
 rhythm/K-DS-0055v2-harbor-loft-foot-cards.js,needs_review,一枚目の準備と二枚目を出す拍を表示し持ち上げた札の入力位置を表示と一致,Chromiumで稽古舞台と足札を撮影,逆さ札と横向き札を含む10組すべてPERFECT・逆の足と無操作と連打で失敗,unverified
+rhythm/K-DS-0056v2-fruit-stall-toss-slice.js,needs_review,頂点の輪を切れる判定幅に同期・スワイプを始めた指を固定・最終ミス時の入力を安全に終了,Chromiumで朝市と果物の軌道を撮影,18個全PERFECTと一筆3回・空振りと早切りと無操作で失敗,unverified
