@@ -192,7 +192,7 @@
 
   // 櫂を入れる(入力とデモで共通)
   function pressAt() {
-    if (!running || over || hitStop > 0) return 'none';
+    if (!running || over || hitStop > 0 || holding) return 'none';
     var t = songT;
     padT = 0.14;
     var best = null, bd = 1e9;
@@ -204,7 +204,7 @@
     if (best && bd <= GOOD_W && !xs.failed) {
       best.hit = grade(t - ts(best), cellCX(best.s), ROW_P_Y - 100);
       game.audio.tone('A4', best.e > 0 ? (best.e - best.s) * E : 0.08, { wave: 'square', volume: 0.1 });
-      game.audio.tone(140, 0.08, { wave: 'sawtooth', volume: 0.05, slide: -60 });
+      game.audio.tone(210, 0.16, { wave: 'triangle', volume: 0.13, slide: -135 });
       if (best.e > 0) holding = best;
       return 'ok';
     }
@@ -226,7 +226,7 @@
     holding = null;
     if (xs.failed || over) return;
     var d = songT - te(n);
-    if (d < -GOOD_W) { missAt(n, 1, n.e - 1); return; }
+    if (Math.abs(d) > GOOD_W) { missAt(n, 1, n.e - 1); return; }
     n.rel = grade(d, cellCX(n.e - 1), ROW_P_Y - 100);
     game.audio.tone('E5', 0.06, { wave: 'square', volume: 0.07, slide: 300 });
   }
@@ -245,13 +245,14 @@
   }
 
   // ---- 入力 ----
-  game.onPress(function(x, y) {
+  game.onPress(function(x, y, id) {
     if (state !== S.PLAYING || readyT > 0) return;
     var res = pressAt();
+    if (res === 'ok' && holding) holding.id = id;
     if (res === 'none') game.audio.play('se_tap', 0.15);
   });
-  game.onRelease(function(x, y) {
-    if (state !== S.PLAYING || !holding) return;
+  game.onRelease(function(x, y, id) {
+    if (state !== S.PLAYING || !holding || holding.id !== id) return;
     game.audio.tone(300, 0.03, { wave: 'square', volume: 0.04 });
     releaseAt();
   });
@@ -397,9 +398,21 @@
     var sf = running ? slotF() : -1;
     var mine = sf >= 8 - (xs.cueP ? 3 : 0);
     var pressing = padT > 0 || !!holding;
+    var cue = !holding && notes.find(function(n) {
+      return !n.hit && Math.abs(songT - ts(n)) <= GOOD_W;
+    });
+    var liftNow = holding && Math.abs(songT - te(holding)) <= GOOD_W;
+    var active = running && !over && hitStop <= 0 && !xs.failed;
+    var lit = active && (cue || liftNow);
     var x0 = 120, x1 = W - 120, y0 = PAD_Y - 170, y1 = PAD_Y + 170;
     game.draw.rect(x0, y0, x1 - x0, y1 - y0, mine ? C.green : '#141414', mine ? (pressing ? 0.45 : 0.16) : 1);
-    var lc = mine ? C.green : C.dim;
+    var lc = lit ? C.white : mine ? C.green : C.dim;
+    if (active) {
+      var hint = liftNow ? 'いま櫂を抜く' : holding ? '押したまま待つ' :
+        cue ? (cue.e > 0 ? 'いま押さえる' : 'いまタップ') :
+        sf < 8 ? '舵取りの見本を聞く' : '印が来たら漕ぐ';
+      label(hint, W / 2, y0 + 64, 40, lc);
+    }
     game.draw.line(x0, y0, x1, y0, lc, 6); game.draw.line(x0, y1, x1, y1, lc, 6);
     game.draw.line(x0, y0, x0, y1, lc, 6); game.draw.line(x1, y0, x1, y1, lc, 6);
     // 櫂の絵
