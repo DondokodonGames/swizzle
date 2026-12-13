@@ -309,14 +309,14 @@ var STYLE = { bg: ['#7a7060', '#3c362e'], main: ['#c8b89a', '#8a7a64', '#e6dcc6'
     if (state === S.RESULT && resultT > 0.6) { game.audio.play('se_tap', 0.3); state = S.ATTRACT; initRun(true); demo.t = 0; demo.cyc = 0; return; }
   });
 
-  game.onPress(function(x, y) {
-    if (state !== S.PLAYING || over) return;
-    drag = { x: x, y: y };
+  game.onPress(function(x, y, id) {
+    if (state !== S.PLAYING || over || drag) return;
+    drag = { id: id, x: x, y: y };
     game.audio.tone(620, 0.03, { wave: 'triangle', volume: 0.03 });
   });
 
-  game.onMove(function(x, y) {
-    if (state !== S.PLAYING || !drag || over) return;
+  game.onMove(function(x, y, id) {
+    if (state !== S.PLAYING || !drag || drag.id !== id || over) return;
     var dx = x - drag.x, dy = y - drag.y;
     drag.x = x; drag.y = y;
     if (hitStop > 0) return;
@@ -328,8 +328,8 @@ var STYLE = { bg: ['#7a7060', '#3c362e'], main: ['#c8b89a', '#8a7a64', '#e6dcc6'
     }
   });
 
-  game.onRelease(function(x, y) {
-    if (!drag) return;
+  game.onRelease(function(x, y, id) {
+    if (!drag || drag.id !== id) return;
     drag = null;
     if (state === S.PLAYING && !over) game.audio.tone(440, 0.03, { wave: 'triangle', volume: 0.02 });
   });
@@ -429,7 +429,8 @@ var STYLE = { bg: ['#7a7060', '#3c362e'], main: ['#c8b89a', '#8a7a64', '#e6dcc6'
       var s = slotXY(ne.form, 4, clock);
       bloom(s.x, s.y, 40, C.amber, 0.1 + (1 - k) * 0.12);
       game.draw.sprite(PLANE[0], GHOSTPAL, s.x, s.y, 8, { anchor: 'center', alpha: 0.28 });
-      ring(s.x, s.y, R_IN, C.amber, 5, true);
+      var windowOpen = clock >= ne.t - EARLY_W && clock <= ne.t + LATE_W;
+      ring(s.x, s.y, R_IN, windowOpen ? C.cream : C.amber, windowOpen ? 8 : 5, !windowOpen);
       ring(s.x, s.y, R_IN + k * 150, C.amber, 3, false);
       // 自機から次の持ち場への点線
       var n = 10;
@@ -488,9 +489,16 @@ var STYLE = { bg: ['#7a7060', '#3c362e'], main: ['#c8b89a', '#8a7a64', '#e6dcc6'
   function drawThumbZone() {
     game.draw.rect(60, H * 0.78, W - 120, 360, '#1a1612', 0.18);
     game.draw.rect(60, H * 0.78, W - 120, 4, C.sand, 0.35);
+    if (!over) {
+      var upcoming = nextMove();
+      var delta = upcoming ? upcoming.t - clock : Infinity;
+      var hint = delta <= EARLY_W && delta >= -LATE_W ? 'いま次の輪へ入る' :
+        delta <= TELE_T ? '外輪が縮んだら次の位置へ' : '指で白い機体を動かす';
+      label(hint, W / 2, H * 0.92, 42, C.cream);
+    }
     if (drag && state === S.PLAYING) {
-      game.draw.circle(game.input.x, game.input.y, 60, C.amber, 0.18);
-      game.draw.circle(game.input.x, game.input.y, 26, C.amber, 0.35);
+      game.draw.circle(drag.x, drag.y, 60, C.amber, 0.18);
+      game.draw.circle(drag.x, drag.y, 26, C.amber, 0.35);
     }
   }
 

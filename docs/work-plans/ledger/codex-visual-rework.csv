@@ -213,3 +213,4 @@ rhythm/K-DS-0043-rope-bridge-footfall.js,needs_review,峡谷と板の吊り橋�
 rhythm/K-DS-0044-echo-verse-relay.js,needs_review,広場と二人の歌い手を描き直し呼びかけの旋律と返す合図を同期・最後の節を逃しても結果を確定,Chromiumで広場と判定線を撮影,全6節PERFECT・最初と最後を逃しても4節でクリア・無操作と連打で失敗,unverified
 rhythm/K-DS-0044v2-fish-market-beat-cards.js,needs_review,競り場の拍ランプをつまむ拍と重ねる拍の判定に同期・別の指が札を動かしたり落としたりする問題を修正,Chromiumで黒板と拍札の操作を撮影,全4組8判定PERFECT・別の指を加えても成功・別柄と早離しと無操作で失敗,unverified
 rhythm/K-DS-0044v3-gorge-raft-paddle-call.js,needs_review,舵取りと自分の番を区別して突きと溜めの入水・抜水を表示し水音と指の判定を調整,Chromiumで急流と櫂の操作表示を撮影,4往復16判定全PERFECT・別の指を加えても4往復成功・早離しと連打と無操作で失敗,unverified
+rhythm/K-DS-0046v2-aerobatic-slot-follow.js,needs_review,次の持ち場に入れる判定幅で輪と操作案内を切り替え・操縦する指を固定,Chromiumで隊形と持ち場を撮影,隊形変更22回全PERFECT・早すぎる移動と無操作と乱入力で失敗,unverified
