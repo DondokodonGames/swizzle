@@ -35,7 +35,7 @@
     game.draw.text(str, x, y, { size: sz, color: color, bold: true, align: align || 'center' });
   }
 
-  var CART_SPRITE = ['.####.', '######', '.#..#.'];
+  var CART_SPRITE = ['..kkkkkk..','.kwwwwwwk.','kwwwbbwwwk','kwssbbsswk','kbssbbssbk','kb######bk','kr######rk','.kkkkkkkk.'];
 
   var CURVES = [520, 980, 1440, 1880];
 
@@ -64,17 +64,28 @@
     return -1;
   }
 
+  function brakingDistance() {
+    var deceleration = MAX_SPEED * (1 - DRAG);
+    return Math.max(0, (speed * speed - CURVE_LIMIT * CURVE_LIMIT) / (2 * deceleration));
+  }
+
   function drawScene() {
     bg();
     var nc = nextCurve();
     if (nc > 0) {
       var d = nc - dist;
-      var warn = d < 260;
-      var flashOn = warn && Math.floor(game.time.elapsed * 9) % 2 === 0;
-      game.draw.rect(0, H * 0.34, W, 14, flashOn ? C.bad : C.stripe, warn ? 0.9 : 0.25);
+      var warn = d <= brakingDistance() + 35;
+      game.draw.rect(0, H * 0.34, W, 14, warn ? C.bad : C.stripe, warn ? 0.9 : 0.25);
+      if (warn && !finished) txt('指をはなす', W / 2, H * 0.75, 46, C.gold);
     }
     var bounce = Math.sin(game.time.elapsed * 18) * (pressing ? 5 : 2);
-    game.draw.sprite(CART_SPRITE, { '#': C.cart }, W * 0.5, H * 0.80 + bounce, 30, { anchor: 'center' });
+    game.draw.sprite(CART_SPRITE, { '#': C.cart, k: '#2f2d45', w: '#e9d7a6', b: '#526d82', s: '#8eacb8', r: '#e67e64' },
+      W / 2, H * 0.80 + bounce, 17, { anchor: 'center' });
+    var meterX = W * 0.23, meterY = H * 0.91, meterW = W * 0.54;
+    game.draw.rect(meterX, meterY, meterW, 18, C.ink, 0.8);
+    game.draw.rect(meterX, meterY, meterW * speed / MAX_SPEED, 18, C.gold);
+    game.draw.line(meterX + meterW * CURVE_LIMIT / MAX_SPEED, meterY - 8,
+      meterX + meterW * CURVE_LIMIT / MAX_SPEED, meterY + 25, C.white, 5);
   }
 
   function crash(x, y) {
@@ -105,13 +116,16 @@
   function stepRound(dt) {
     if (pressing) speed = Math.min(MAX_SPEED, speed + ACCEL * dt);
     else speed = Math.max(0, speed - (MAX_SPEED - MAX_SPEED * DRAG) * dt);
+    var previousDist = dist;
     dist += speed * dt;
 
     for (var i = 0; i < CURVES.length; i++) {
-      if (i === warnedIdx) continue;
       var d = CURVES[i] - dist;
-      if (d < 260 && d > 0) { warnedIdx = i; game.audio.play('se_tap', 0.08); }
-      if (d < 8 && d > -40) {
+      if (i !== warnedIdx && d > 0 && d <= brakingDistance() + 35) {
+        warnedIdx = i;
+        game.audio.tone(300, 0.15, { wave: 'triangle', volume: 0.19, slide: -90 });
+      }
+      if (previousDist < CURVES[i] && dist >= CURVES[i]) {
         if (speed > CURVE_LIMIT) { crash(W * 0.5, H * 0.78); return; }
         warnedIdx = i;
         game.feedback.good(W * 0.5, H * 0.5, { text: 'GOOD', color: C.good });
@@ -141,7 +155,7 @@
     demo.gy = H * 0.86;
     if (cyc < 3.4) {
       var nc = nextCurve();
-      var press = nc < 0 || (nc - dist) > 150;
+      var press = nc < 0 || (nc - dist) > brakingDistance() + 35;
       pressing = press;
       demo.press = press;
       stepRoundDemo(dt);

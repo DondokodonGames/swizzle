@@ -245,6 +245,9 @@
     game.draw.line(p.x - 150, p.y + 10 + tilt, p.x + 150, p.y + 10 - tilt, C.ink, 8);
     game.draw.circle(p.x - 150, p.y + 10 + tilt, 12, C.red);
     game.draw.circle(p.x + 150, p.y + 10 - tilt, 12, C.blue);
+    for (var wrap = -2; wrap <= 2; wrap++) {
+      game.draw.line(p.x + wrap * 10 - 2, p.y + 7, p.x + wrap * 10 + 2, p.y + 16, '#dcbe8d', 4);
+    }
     game.draw.sprite(WALKER[fr], PAL_W, p.x, p.y + (crouch ? 10 : 0) + Math.sin(t * 5) * 2, hl ? 16 : 12, { anchor: 'center' });
   }
 
@@ -255,6 +258,12 @@
     game.draw.circle(W / 2, H * 0.87, r + 12, C.white);
     game.draw.circle(W / 2, H * 0.87, r, holding ? C.blue : '#9ac8ff');
     game.draw.sprite(WALKER[holding ? Math.floor(t * 8) % 2 : 2], PAL_W, W / 2, H * 0.87, 10, { anchor: 'center' });
+    if (phase === 'play') {
+      var danger = gust.st !== 'calm' && !gust.tail;
+      var cue = danger ? '指をはなす' : '長押しで進む';
+      var cueColor = danger ? C.red : gust.tail && gust.st !== 'calm' ? C.gold : C.ink;
+      txt(cue, W / 2, H * 0.965, 38, cueColor);
+    }
     // 進み具合
     game.draw.rect(80, H * 0.79, W - 160, 16, C.ink, 0.25);
     game.draw.rect(80, H * 0.79, (W - 160) * dist, 16, C.green);
