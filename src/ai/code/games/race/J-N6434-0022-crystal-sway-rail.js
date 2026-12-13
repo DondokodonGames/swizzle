@@ -155,7 +155,7 @@
       boost = Math.min(15, boost + 3.4 + (combo >= 5 ? 1.6 : 0));
       if (live) {
         var perfect = rel < 3 && rel > -1;
-        game.audio.play('se_jump', 0.3);
+        game.audio.tone(dir === 'down' ? 270 : dir === 'left' ? 420 : 565, 0.14, { wave: 'triangle', volume: 0.17, slide: 105 });
         game.feedback.good(cx, CART_Y - 120, {
           text: combo >= 5 ? 'x' + combo : perfect ? 'PERFECT' : 'GOOD',
           color: combo >= 5 ? C.gold : C.lime, size: 54, count: 10,
@@ -255,6 +255,8 @@
         var yy = y + off;
         var bob = Math.sin(t * 2 + y * 0.01) * 6;
         var xL = k === 0 ? 150 : 60;
+        game.draw.line(xL - 15, yy + 60, xL + 45, yy - 84, '#48315e', 14, 0.71);
+        game.draw.line(W - xL + 15, yy + gap * 0.5 + 60, W - xL - 45, yy + gap * 0.5 - 84, '#394975', 14, 0.71);
         game.draw.sprite(CRYSTAL, { c: k === 0 ? C.pinkDim : C.pink, w: C.white }, xL + bob, yy, k === 0 ? 10 : 14, { anchor: 'center', alpha: k === 0 ? 0.6 : 0.9 });
         game.draw.sprite(CRYSTAL, { c: k === 0 ? C.cyanDim : C.cyan, w: C.white }, W - xL - bob, yy + gap * 0.5, k === 0 ? 10 : 14, { anchor: 'center', alpha: k === 0 ? 0.6 : 0.9 });
       }
@@ -329,6 +331,13 @@
     game.draw.sprite(CHEV_R, { w: lean > 0 ? C.gold : C.cyan }, W / 2 + 80, py, 9, { anchor: 'center' });
     game.draw.sprite(SPIKES, { r: duckT > 0 ? C.gold : C.red }, W / 2, py + 70, 6, { anchor: 'center' });
     game.draw.circle(W / 2, py, 16 + 4 * Math.sin(t * 5), C.white, 0.7);
+    var next = phase === 'play' ? activeHazard() : null;
+    if (next) {
+      var side = needDir(next);
+      var marker = W / 2 + (side === 'left' ? -80 : side === 'right' ? 80 : 0);
+      game.draw.line(marker - 23, py - 139, marker + 23, py - 139, '#ffdf96', 8);
+      if (side === 'down') game.draw.line(marker, py - 136, marker, py - 107, '#ffdf96', 8);
+    }
   }
 
   function drawHud() {
