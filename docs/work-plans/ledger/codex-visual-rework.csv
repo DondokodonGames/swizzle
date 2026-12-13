@@ -128,3 +128,6 @@ rhythm/D-20222026-0021-encore-note-tuneup.js,needs_review,練習メニューに�
 rhythm/GH-PS2-0018-beat-mirror-rhythm.js,needs_review,方向を示す影絵と鏡面を描画・上下の役割を区別・上の手本を覚える課題を復元し12拍すべて採点,Chromiumで方向と入力面と残り拍表示を確認,30Hzブラウザで手本の1拍前の方向を記憶し12拍全正解・放置は0点,unverified
 rhythm/GH-PS2-0027-back-step.js,needs_review,偽矢印に×を追加・拍の残り時間を表示・拍頭を基準にPERFECTを判定・ジェスチャーに合わせデモを修正,Chromiumで矢印と偽拍表示を確認,30Hzブラウザで正しい11拍をスワイプし罠5拍を見送り100点・放置19点,unverified
 rhythm/I-3DS-0011v2-ballpark-337-drum-board.js,needs_review,球場に照明と観客席の段を追加・太鼓と掲示板の受付を連動・太鼓の打音を低音と打面音で構成,Chromiumで球場と太鼓と掲示板を確認,30Hzブラウザで休符を見送り25打PERFECT・放置や連打は失敗,unverified
+rhythm/I-GBA-0005v2-harbor-rope-chant.js,needs_review,港の水面と歌う子の合図を追加・縄の受付を足元と入力域に表示・拍外の連打でクリアできる判定を修正,Chromiumで縄と拍の手掛かりを確認,30Hzブラウザで18拍すべてPERFECT・連打と放置は3ミスで失敗,unverified
+rhythm/I-GBA-0048v2-paddy-flute-streak.js,needs_review,田植え祭りの旗と苗の受付の目印を追加・倍率と連打の影響を確認,Chromiumで苗と畦の印を確認,30Hzブラウザで26拍PERFECTかつ9400点・連打と放置は未達,unverified
+rhythm/I-Switch2-0007v2-clocktower-rope-pull-beat.js,needs_review,鐘に鋳肌の明暗を追加・受付中の輪を点灯・綱を引く操作を輪の付近で判定,Chromiumで綱と結び目と下向きの指示を確認,30Hzブラウザで17回のドラッグをすべてPERFECT・放置で失敗,unverified

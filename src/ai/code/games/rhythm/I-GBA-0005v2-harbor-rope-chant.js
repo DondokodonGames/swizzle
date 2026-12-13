@@ -19,6 +19,7 @@
   var SONG = [{ bpm: 100, n: 6 }, { bpm: 118, n: 6 }, { bpm: 138, n: 6 }];
   var COUNT_IN = 2;
   var LIVES = 3;
+  var HIT_WINDOW = 0.16;
   var TIME_LIMIT = 14;
   var TUNE = ['A4', 'C5', 'E5', 'C5', 'D5', 'B4'];
 
@@ -70,7 +71,6 @@
   }
 
   function jump() {
-    S.hop = 0.3;
     var best = null, bd = 9;
     for (var i = 0; i < S.beats.length; i++) {
       var bt = S.beats[i];
@@ -78,7 +78,12 @@
       var d = Math.abs(S.clock - bt.at);
       if (d < bd) { bd = d; best = bt; }
     }
-    if (!best || bd > 0.2) { game.audio.play('se_tap', 0.2); return; }
+    if (!best) return;
+    if (bd > HIT_WINDOW) {
+      if (S.clock >= S.beats[COUNT_IN].at) missBeat(best);
+      return;
+    }
+    S.hop = 0.3;
     best.done = true;
     if (bd < 0.07) { best.res = 'P'; S.perfect++; } else { best.res = 'G'; S.good++; }
     S.combo++; S.maxCombo = Math.max(S.maxCombo, S.combo);
@@ -92,6 +97,15 @@
     if (judgedCount() >= totalBeats()) { S.ended = true; S.win = S.lives > 0; S.hold = 0.5; }
   }
 
+  function missBeat(beat) {
+    beat.done = true; beat.res = 'M'; S.miss++; S.combo = 0; S.lives--;
+    S.snag = S.lives <= 0 ? 0.5 : 0.28; S.snagBeat = beat;
+    game.fx.flash('#ffffff', 0.1);
+    game.feedback.bad(CX, CY - 40, { text: 'MISS', size: 46, shake: 5 });
+    if (S.lives <= 0) { S.ended = true; S.win = false; S.hold = 0.1; }
+    else checkDone();
+  }
+
   function songStep(dt) {
     S.clock += dt;
     S.total -= dt;
@@ -101,7 +115,7 @@
     while (S.next < S.beats.length && S.clock >= S.beats[S.next].at) {
       var bt = S.beats[S.next];
       var note = bt.sec < 0 ? 'E4' : TUNE[S.next % TUNE.length];
-      game.audio.tone(note, 0.12, { wave: 'square', volume: 0.07 });
+      game.audio.tone(note, 0.16, { wave: 'triangle', volume: 0.12, slide: 12 });
       S.pulse = 0.12;
       if (bt.sec > S.secShown && bt.sec < 9) {
         S.secShown = bt.sec;
@@ -119,13 +133,8 @@
     }
     for (var i = 0; i < S.beats.length; i++) {
       var b = S.beats[i];
-      if (b.judge && !b.done && S.clock > b.at + 0.16) {
-        b.done = true; b.res = 'M'; S.miss++; S.combo = 0; S.lives--;
-        S.snag = S.lives <= 0 ? 0.5 : 0.28; S.snagBeat = b;
-        game.fx.flash('#ffffff', 0.1);
-        game.feedback.bad(CX, CY - 40, { text: 'MISS', size: 46, shake: 5 });
-        if (S.lives <= 0) { S.ended = true; S.win = false; S.hold = 0.1; }
-        else checkDone();
+      if (b.judge && !b.done && S.clock > b.at + HIT_WINDOW) {
+        missBeat(b);
         return;
       }
     }
@@ -167,6 +176,11 @@
       game.draw.rect(sx + 8, H * 0.2, 50, 44, '#e8e8f0');
     }
     game.draw.sprite(GULL, { '#': '#ffffff' }, W * 0.2 + Math.sin(t * 0.7) * 120, H * 0.14 + Math.sin(t * 2) * 10, 8, { anchor: 'center' });
+    for (var ripple = 0; ripple < 8; ripple++) {
+      var sx = (ripple * 151 + t * 25) % W;
+      var sy = H * 0.248 + (ripple % 3) * 22;
+      game.draw.line(sx, sy, sx + 72, sy, '#b3dbda', 4, 0.49);
+    }
     // 路地の壁(左右の建物、影で高さ)
     game.draw.rect(0, H * 0.3, W * 0.18, H * 0.5, STYLE.main[0]);
     game.draw.rect(W * 0.82, H * 0.3, W * 0.18, H * 0.5, '#9e4f2a');
@@ -211,6 +225,10 @@
     var bob = Math.sin(game.time.elapsed * 5) * 3;
     game.draw.sprite(lift > 20 ? GIRL_UP : GIRL, S.snag > 0 ? GIRL_HIT : GIRL_PAL, CX, CY - 80 - lift + bob, S.snag > 0 ? 24 : 20, { anchor: 'center' });
     if (front) rope();
+    for (var k = 0; k < 2; k++) {
+      var singer = k === 0 ? hL : hR;
+      if (sing) lettering('♪', singer.x, singer.y - 164, 49, STYLE.accent[0]);
+    }
   }
 
   function beatLane() {
@@ -218,11 +236,15 @@
     var y = H * 0.87;
     game.draw.circle(CX, y, 90, STYLE.main[2], 0.6);
     game.draw.circle(CX, y, 30, STYLE.accent[0], 0.9);
+    var open = S.beats.some(function(beat) {
+      return beat.judge && !beat.done && Math.abs(beat.at - S.clock) <= HIT_WINDOW;
+    });
+    if (open) game.draw.line(CX - 54, y + 70, CX + 54, y + 70, '#fff4bf', 9);
     for (var i = 0; i < S.beats.length; i++) {
       var b = S.beats[i];
       if (!b.judge || b.done) continue;
       var until = b.at - S.clock;
-      if (until < -0.2 || until > 1.2) continue;
+      if (until < -HIT_WINDOW || until > 1.2) continue;
       var r = 30 + Math.max(0, until) * 200;
       game.draw.circle(CX, y, r, STYLE.accent[1], 0.25);
       game.draw.circle(CX + (until * 380), y, 22, SONG[b.sec] && b.sec === 2 ? STYLE.accent[0] : STYLE.accent[1], 0.9);
@@ -231,6 +253,7 @@
   }
 
   function hud() {
+    lettering('縄が足元に来たらタップ', CX, H * 0.94, 44, '#fff4dc');
     lettering(judgedCount() + ' / ' + totalBeats(), W * 0.2, 70, 46, STYLE.main[1]);
     for (var i = 0; i < LIVES; i++) game.draw.circle(W * 0.62 + i * 70, 70, 24, i < S.lives ? STYLE.main[0] : '#3a3a4a');
     lettering('x' + S.combo, W * 0.88, 70, 40, STYLE.accent[0]);
