@@ -193,6 +193,11 @@
   function drawField() {
     var t = game.time.elapsed;
     game.draw.gradient(0, H, [[0, '#7aa84a'], [0.5, STYLE.bg[0]], [1, STYLE.bg[1]]]);
+    for (var ridge = 0; ridge < 11; ridge++) {
+      var x = (ridge * 121 - camX * 0.25) % (W + 120);
+      if (x < 0) x += W + 120;
+      game.draw.line(x, 0, x - 78, H * 0.72, '#3a7349', 3, 0.35);
+    }
     var off = ((camY % 70) + 70) % 70;
     for (var r = 0; r < 26; r++) game.draw.rect(0, r * 70 - off, W, 30, '#6f9d40', 0.5);
     for (var i = 0; i < DECOR.length; i++) {
@@ -290,8 +295,19 @@
     game.draw.circle(gx, gy, R + 12, '#d8d2c2');
     game.draw.circle(gx, gy, R, C.paper);
     var nc = nextCurve(s);
+    var flat = segAt(s).type === 'flat';
+    var stopAt = s + v * v / (2 * BRAKE);
+    if (flat) {
+      var inBay = stopAt >= BAY0 && stopAt <= BAY1;
+      var land = ptAt(Math.min(TOTAL, stopAt));
+      var lx = land.x - camX, ly = land.y - camY;
+      var outline = inBay ? '#f5dd80' : '#f6c4a4';
+      game.draw.line(lx - 72, ly, lx + 72, ly, outline, 6);
+      game.draw.line(lx - 72, ly - 16, lx - 72, ly + 16, outline, 6);
+      game.draw.line(lx + 72, ly - 16, lx + 72, ly + 16, outline, 6);
+    }
     var target = null;
-    if (segAt(s).type === 'flat' || !nc) target = null;
+    if (flat || !nc) target = null;
     else if (nc.s0 - s < 900) target = nc;
     if (target) {
       for (var a = target.limit - GOOD_W; a <= target.limit; a += 6) {
@@ -320,6 +336,7 @@
     game.draw.circle(bx, by + (press ? 14 : 0), 128 * pulse, press ? '#a61f18' : C.red);
     game.draw.circle(bx - 30, by - 40 + (press ? 14 : 0), 48, '#ffffff', press ? 0.15 : 0.35);
     game.draw.rect(bx - 60, by - 14 + (press ? 14 : 0), 120, 28, '#ffffff', 0.85);
+    txt('ブレーキ', bx, by + 173, 34, C.paper);
   }
 
   function drawHud() {
