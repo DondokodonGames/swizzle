@@ -71,8 +71,13 @@
   function drawTile(t, wobble) {
     if (!t) return;
     var col = t.color === 'B' ? C.p0 : C.p3;
-    game.draw.rect(CX - 70 + wobble, t.y - 60, 140, 120, C.p1);
-    game.draw.rect(CX - 60 + wobble, t.y - 50, 120, 100, col);
+    var x = CX + wobble;
+    var rock = ['...kkkk...','..kggggk..','.kgwwgggk.','kggwwggggk','kgggggwwgk','.kggggggk.','..kkggkk..','....kk....'];
+    game.draw.sprite(rock, { k: C.p1, g: col, w: t.color === 'B' ? C.p2 : C.white },
+      x, t.y, 15, { anchor: 'center' });
+    if (Math.abs(t.y - HIT_Y) < WIN_HALF) {
+      txt(t.color === 'B' ? 'いま押す' : '白は見送る', CX, HIT_Y + WIN_HALF + 73, 40, C.p3);
+    }
     game.draw.circle(CX + wobble, t.y, 14, t.color === 'B' ? C.p2 : C.p1, 0.6);
   }
 
@@ -97,7 +102,7 @@
       cleared++; catchFlash = 0.15; hitStop = 0.08;
       game.feedback.good(CX, HIT_Y, { text: 'HIT', color: C.p3 });
       game.fx.burst(CX, HIT_Y, { color: C.p2, count: 14, speed: 340 });
-      game.audio.play('se_break', 0.4);
+      game.audio.tone(260 + cleared * 42, 0.14, { wave: 'triangle', volume: 0.19, slide: -120 });
       if (cleared === Math.ceil(TOTAL / 2)) { game.fx.popup(cleared + ' / ' + TOTAL, W / 2, H * 0.14, { color: C.p2, size: 36 }); game.audio.play('se_milestone', 0.4); }
       passTile();
     } else {
@@ -191,8 +196,8 @@
       drawWindow();
       game.draw.sprite(CATCHER, { '#': C.p1, o: C.p2 }, CX, H * 0.86, 16, { anchor: 'center' });
       txt(ok ? 'CLEAR' : 'GAME OVER', W / 2, H * 0.08, 44, C.white);
-      txt(cleared + ' / ' + TOTAL, W / 2, H * 0.12, 26, C.gold);
-      if (!ok && cleared === TOTAL - 1) txt('あと1個!', W / 2, H * 0.16, 22, C.p2);
+      txt(idx + ' / ' + TOTAL, W / 2, H * 0.12, 26, C.gold);
+      if (!ok && idx === TOTAL - 1) txt('あと1個!', W / 2, H * 0.16, 22, C.p2);
       if (ok && (game.best === 0 || cleared >= game.best)) txt('NEW RECORD', W / 2, H * 0.16, 22, C.p2);
       if (Math.floor(elapsed * 2) % 2 === 0) txt('TAP TO CONTINUE', W / 2, H * 0.96, 22, C.white);
       return;
@@ -219,7 +224,7 @@
     drawTile(finished ? null : tile, 0);
     game.draw.sprite(CATCHER, { '#': C.p1, o: catchFlash > 0 ? C.p3 : C.p2 }, CX, H * 0.86 + bob * 0.3, 16, { anchor: 'center' });
 
-    txt(cleared + ' / ' + TOTAL, W / 2, H * 0.06, 28, C.white);
+    txt(idx + ' / ' + TOTAL, W / 2, H * 0.06, 28, C.white);
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.30, 48, C.p2);
   });
 
