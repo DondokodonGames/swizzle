@@ -70,7 +70,7 @@
     if (dir === 'left' && lane > 0) lane--;
     else if (dir === 'right' && lane < 2) lane++;
     else { game.feedback.bad(LANES[lane], SHIP_Y, { text: 'MISS' }); game.audio.play('se_tap', 0.15); return; }
-    game.audio.play('se_tap', 0.2);
+    game.audio.tone(dir === 'left' ? 360 : 510, 0.11, { wave: 'triangle', volume: 0.16, slide: 95 });
     game.fx.popup('', LANES[lane], SHIP_Y - 60, { color: C.ship, size: 1 });
   }
 
@@ -94,7 +94,7 @@
 
   function crash(g) {
     ok = false; finished = true; hitStop = 0.35; shake = 0.3;
-    game.feedback.bad(LANES[g.lane], SHIP_Y, { text: 'MISS' });
+    game.feedback.bad(LANES[lane], SHIP_Y, { text: 'MISS' });
     game.fx.flash(C.bad, 0.2);
     game.audio.play('se_bad', 0.45);
     finish();
@@ -119,7 +119,7 @@
       if (!g.warned && g.y > SHIP_Y - (H * 0.62) * speedMul * WARN_LEAD) g.warned = true;
       if (!g.passed && g.y >= SHIP_Y - 40 && g.y <= SHIP_Y + 40) {
         g.passed = true;
-        if (g.lane === lane) {
+        if ((g.gold && g.lane === lane) || (!g.gold && g.lane !== lane)) {
           if (g.gold) {
             game.feedback.good(LANES[g.lane], SHIP_Y, { text: 'NICE', color: C.gold });
             game.audio.play('se_powerup', 0.3);
@@ -147,15 +147,24 @@
       var g = gates[i];
       var col = g.gold ? C.gold : (g.warned ? C.gateWarn : C.gate);
       for (var L = 0; L < 3; L++) {
-        if (L === g.lane) continue;
+        if ((g.gold && L !== g.lane) || (!g.gold && L === g.lane)) continue;
         game.draw.rect(LANES[L] - 66, g.y - 44, 132, 88, col, g.warned && !g.gold ? 0.85 : 0.55);
+        if (!g.gold) {
+          game.draw.line(LANES[L] - 28, g.y - 24, LANES[L] + 28, g.y + 24, C.bg, 8);
+          game.draw.line(LANES[L] + 28, g.y - 24, LANES[L] - 28, g.y + 24, C.bg, 8);
+        } else game.draw.circle(LANES[L], g.y, 25, C.gold);
       }
       if (g.warned && !g.passed) {
         var a = 0.4 + 0.4 * Math.sin(game.time.elapsed * 16);
         game.draw.circle(LANES[g.lane], SHIP_Y, 80, C.gateWarn, a * 0.35);
       }
     }
-    game.draw.sprite(SHIP, { '#': C.ship }, LANES[lane], SHIP_Y, 16, { anchor: 'center' });
+    var shipX = LANES[lane];
+    game.draw.line(shipX - 24, SHIP_Y + 30, shipX - 11, SHIP_Y + 94, C.railGlow, 9, 0.62);
+    game.draw.line(shipX + 24, SHIP_Y + 30, shipX + 11, SHIP_Y + 94, C.railGlow, 9, 0.62);
+    game.draw.sprite(SHIP, { '#': C.ship }, shipX, SHIP_Y, 16, { anchor: 'center' });
+    game.draw.circle(shipX, SHIP_Y - 6, 16, C.bg);
+    game.draw.circle(shipX - 3, SHIP_Y - 10, 8, C.railGlow);
   }
 
   var demo = { t: 0, gx: LANES[1], gy: SHIP_Y, press: false };
@@ -166,8 +175,8 @@
     stepRun(dt);
     for (var i = 0; i < gates.length; i++) {
       var g = gates[i];
-      if (!g.passed && g.warned && g.lane === lane) {
-        var target = lane === 1 ? (game.random(0, 1) < 0.5 ? 0 : 2) : 1;
+      if (!g.gold && !g.passed && g.warned && g.lane !== lane) {
+        var target = g.lane;
         moveLane(target > lane ? 'right' : 'left');
       }
     }

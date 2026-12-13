@@ -84,7 +84,7 @@
     if (st.streak > st.best) st.best = st.streak;
     st.tilt = st.tilt * 0.62 + side * 0.08;
     st.dist += mult();
-    game.audio.tone(side < 0 ? 'C5' : 'G5', 0.05, { wave: 'square', volume: 0.05 });
+    game.audio.tone(side < 0 ? 'C5' : 'G5', 0.05, { wave: 'triangle', volume: 0.13 });
     if (st.streak === 8 || st.streak === 16) {
       game.feedback.good(WALKER_X, GROUND_Y - 560, { text: 'x' + mult(), color: YEL });
     } else if (st.streak % 4 === 0) {
@@ -164,7 +164,12 @@
     // 屋台の並び
     for (var i = -1; i < 5; i++) {
       var sx = i * 360 - off;
-      frame(sx + 20, GROUND_Y - 330, 300, 330, CYA);
+      game.draw.rect(sx + 20, GROUND_Y - 330, 300, 330, '#12172f');
+      frame(sx + 20, GROUND_Y - 330, 300, 330, '#856e7c');
+      for (var pole = 0; pole < 3; pole++) {
+        game.draw.rect(sx + 44 + pole * 119, GROUND_Y - 318, 13, 312, '#a4796c');
+        game.draw.rect(sx + 56 + pole * 86, GROUND_Y - 185, 48, 36, '#aa7166');
+      }
       game.draw.rect(sx + 20, GROUND_Y - 360, 300, 30, (i % 2 === 0) ? RED : MAG);
       game.draw.line(sx + 40, GROUND_Y - 200, sx + 300, GROUND_Y - 200, CYA, 2);
     }
@@ -239,9 +244,14 @@
       var px = i === 0 ? 40 : W / 2 + 20;
       var pw = W / 2 - 60;
       var lit = st.padFlash[i] > 0;
-      var cue = (want === side || want === 0) && Math.floor(game.time.elapsed * 6) % 2 === 0 && state !== S.RESULT;
+      var cue = (want === side || want === 0) && state !== S.RESULT;
       game.draw.rect(px, PAD_Y, pw, PAD_H, lit ? CYA : BLU, lit ? 0.9 : 0.6);
       frame(px, PAD_Y, pw, PAD_H, cue ? YEL : CYA);
+      if (cue) {
+        var middle = px + pw / 2;
+        game.draw.line(middle - 25, PAD_Y - 42, middle, PAD_Y - 16, YEL, 8);
+        game.draw.line(middle, PAD_Y - 16, middle + 25, PAD_Y - 42, YEL, 8);
+      }
       game.draw.sprite(FOOT, { '#': lit ? BLK : WHT }, px + pw / 2, PAD_Y + PAD_H / 2, 22, { anchor: 'center', flipX: side < 0 });
     }
   }

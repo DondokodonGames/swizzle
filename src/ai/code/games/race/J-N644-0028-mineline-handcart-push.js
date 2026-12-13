@@ -37,13 +37,19 @@
     game.draw.text(str, x, y, { size: sz, color: color, bold: true, align: align || 'center' });
   }
 
-  var CART_SPRITE = ['####', '####', '.##.'];
-  var CRATE_SPRITE = ['####', '#..#', '####'];
+  var CART_SPRITE = ['..kkkkkkkkkk..','..khhhhhhhhk..','.kggggggggggk.','kggdgdgdgdgggk','.kggggggggggk.','..kkkkkkkkkk..','...kk....kk...'];
+  var CRATE_SPRITE = ['kkkkkkkk','khgghghk','kghggghk','kgghgghk','kggghghk','khhggghk','kkkkkkkk'];
 
   function bg() {
     game.draw.gradient(0, H, [[0, C.sky], [1, C.sky2]]);
     var t = game.time.elapsed;
     game.draw.rect(0, H * 0.62, W, H * 0.30, C.railTop);
+    for (var rock = 0; rock < 12; rock++) {
+      var ry = 330 + (rock * 127 + t * 53) % 1190;
+      var rx = rock % 2 ? 85 : W - 85;
+      game.draw.circle(rx, ry, 50 + (rock % 3) * 15, '#342b3b', 0.52);
+      game.draw.line(rx, ry - 32, rx - 22, ry + 21, '#887266', 6, 0.62);
+    }
     for (var i = 0; i < 10; i++) {
       var yy = ((t * (100 + speed) + i * 120) % (H * 0.4)) + H * 0.62;
       game.draw.rect(W * 0.1, yy, W * 0.8, 8, C.rail, 0.5);
@@ -72,12 +78,20 @@
       var y = H * 0.78 - (rel / 900) * (H * 0.36);
       var warn = rel < 260 && rel > 0;
       var flashOn = warn && Math.floor(game.time.elapsed * 9) % 2 === 0;
-      game.draw.sprite(CRATE_SPRITE, { '#': flashOn ? C.bad : C.crate }, W * 0.5, y, 26, { anchor: 'center' });
+      game.draw.sprite(CRATE_SPRITE, { k: '#483145', g: flashOn ? C.bad : C.crate, h: '#e6b98b' }, W * 0.5, y, 11 + (900 - rel) / 150, { anchor: 'center' });
     }
     var bounce = Math.sin(game.time.elapsed * 16) * 4;
-    game.draw.sprite(CART_SPRITE, { '#': C.cart }, W * 0.5, H * 0.80 + bounce, 30, { anchor: 'center' });
-    game.draw.circle(W * 0.22, H * 0.82, 62, C.handleL, lastSide === 0 ? 0.9 : 0.4);
-    game.draw.circle(W * 0.78, H * 0.82, 62, C.handleR, lastSide === 1 ? 0.9 : 0.4);
+    game.draw.sprite(CART_SPRITE, { k: '#272637', h: '#f0c08b', g: C.cart, d: '#8d6d66' }, W * 0.5, H * 0.80 + bounce, 15, { anchor: 'center' });
+    for (var side = 0; side < 2; side++) {
+      var x = W * (side === 0 ? 0.22 : 0.78), y0 = H * 0.82;
+      var next = lastSide !== side;
+      game.draw.line(W / 2, H * 0.8 + 37, x, y0, '#8d6d66', 14);
+      game.draw.circle(x, y0, 62, side === 0 ? C.handleL : C.handleR, next ? 0.95 : 0.35);
+      if (next) {
+        game.draw.line(x - 22, y0 - 10, x, y0 + 16, '#fff0c9', 8);
+        game.draw.line(x, y0 + 16, x + 22, y0 - 10, '#fff0c9', 8);
+      }
+    }
   }
 
   function pushHandle(side) {
@@ -85,7 +99,7 @@
       speed = Math.min(420, speed + TAP_BOOST);
       lastSide = side;
       game.feedback.good(side === 0 ? W * 0.22 : W * 0.78, H * 0.82, { text: 'GOOD', color: C.good, count: 4 });
-      game.audio.play('se_tap', 0.25);
+      game.audio.tone(side === 0 ? 295 : 382, 0.09, { wave: 'triangle', volume: 0.15, slide: 85 });
     } else {
       speed = Math.max(0, speed - 30);
       game.feedback.bad(side === 0 ? W * 0.22 : W * 0.78, H * 0.82, { text: 'MISS' });

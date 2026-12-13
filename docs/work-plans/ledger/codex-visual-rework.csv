@@ -52,3 +52,7 @@ race/I-3DS-0002-paddle-mash-sprint.js,needs_review,漕ぎ手と競争相手の�
 race/J-N644-0009-slope-swerve-run.js,needs_review,奥行きのある斜面と滑走者と岩を描き直し・近づく岩に印と接近音を追加,Chromiumで左右への滑走と岩を表示,30Hzブラウザでノーダメージの18秒滑走でクリア・放置で失敗,unverified
 race/J-N6434-0027-timberline-lever-handcar.js,needs_review,木製トロッコの板を描き足し・レバーの押せる状態を矢印と線で区別・押下音を変化,Chromiumでレバーが戻る実演を確認,30Hzブラウザで17回すべて適切なタイミングで押して100m到達・放置で失敗,unverified
 race/J-Switch-0003-trike-beat-pedal.js,needs_review,乗り手と三輪車を配色で描き分け・最適な押下タイミングの矢印と効果音を追加,Chromiumでペダルと拍の輪を表示,30Hzブラウザで18回すべて最適なタイミングで押して90m到達・放置で失敗,unverified
+race/J-N6424-0009-neon-loop-dash.js,needs_review,ゲートと機体を描き直し・空いたレーンと通過判定を一致させ・移動方向で音を変化,Chromiumで障害と通過レーンを表示,30Hzブラウザで無傷で完走・放置で衝突,unverified
+race/J-N644-0028-mineline-handcart-push.js,needs_review,坑道とトロッコと木箱を描き直し・次に押す取っ手を矢印と左右の音で区別,Chromiumで手押しの実演を表示,30Hzブラウザで左右交互に押して完走・放置で失敗,unverified
+race/J-3DSDSDSTOP10-0011-festival-stilt-stride.js,needs_review,屋台を描き直し・次の足場の表示を常時点灯に変更・足音を調整,Chromiumで左右交互に足を出す実演を表示,30Hzブラウザで転ばず40歩・放置で失敗,unverified
+race/J-3DSDSDSTOP10-0016-paper-doll-screen-dash.js,needs_review,障子の穴が人形に合うと縁の色が変わるよう変更・短いドラッグとタップの重複判定を修正・通過音を追加,Chromiumで障子と形のゲージを表示,30Hzブラウザで障子12枚を無傷で通過・放置で失敗,unverified
