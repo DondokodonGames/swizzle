@@ -93,3 +93,6 @@ race/J-GC4-0011-stilt-festival-sprint.js,needs_review,観客の服と提灯を�
 race/D-20092012-0074-slope-courier-balance.js,needs_review,乗り手と路面の段差を描き直し・重心が傾いたときに戻す側を表示・バランスを崩すと修正が必要になるよう調整,Chromiumで重心ゲージと操作する側を確認,30Hzブラウザで10回の重心補正で完走・放置で失敗,unverified
 race/D-20092012-0020-drift-relay.js,needs_review,機体の操縦席と噴射を描き足し・重心を戻す側の矢印を表示・正しい側を押した音を追加,Chromiumで機体の傾きと左右の補正操作を確認,30Hzブラウザでカーブ4つをすべて通過・放置で失敗,unverified
 race/GH-DS-0014-tree-launch.js,needs_review,車体とランプの支柱とスタートラインを描き直し・緑の点灯時だけ押す合図を表示・スタート音を調整,Chromiumでオレンジ点灯から緑への切り替えを確認,30Hzブラウザで緑の初フレームで反応・早押しは失格・放置は有効記録なし,unverified
+race/GH-PS2-0039-street-escape-run.js,needs_review,街の灯りを描き足し・ジャンプとスライディングの移動を描画・押す方向と効果音を区別,Chromiumで上下のスワイプに合わせた動きを確認,30Hzブラウザで無傷で完走・放置で失敗,unverified
+race/GH-PS2-0052-buggy-landing.js,needs_review,車体を描き直し・着地できる針の色を表示・表示された安全帯と着地判定を一致させ着地音を調整,Chromiumで緑帯と針の一致を確認,30Hzブラウザで3回すべて着地・放置と連打は0回,unverified
+race/K-DS-0059v2-sled-dog-start-dash.js,needs_review,犬のハーネスを色で描き分け・長押しと指を離せる時間を操作面に表示,Chromiumで蓄力と離す合図を確認,30Hzブラウザで5回すべて発進しクリア・放置で失敗,unverified

@@ -444,7 +444,7 @@ var STYLE = { bg: ['#93a9c2', '#dfe7ee'], main: ['#f2f4f6', '#8796ab', '#4a5568'
       if (white && i === 0) { pal = { d: '#ffffff', w: '#ffffff', e: '#ffffff', k: '#ffffff' }; sc = 9 * (1.25 + (0.45 - failFx.t)); }
       game.draw.circle(dogs[i] + ox, GROUND_Y + 34, 46, DEEP, 0.18);
       game.draw.sprite(art, pal, dogs[i] + ox, GROUND_Y - 4 + bob + crouch * 6, sc, { anchor: 'center' });
-      game.draw.rect(dogs[i] + ox - 10, GROUND_Y - 6 + crouch * 6, 20, 6, RED);
+      game.draw.rect(dogs[i] + ox - 10, GROUND_Y - 6 + crouch * 6, 20, 6, ['#dd8368', '#87b8b4', '#e8bc72'][i]);
     }
     game.draw.sprite(MUSHER, MUSHER_PAL, 160 + ox, GROUND_Y - 8, 10, { anchor: 'center' });
     for (var p = 0; p < puffs.length; p++) game.draw.circle(puffs[p].x + (running2 ? 0 : ox), puffs[p].y, 10, SNOW, clamp(puffs[p].life * 1.6, 0, 1));
@@ -496,6 +496,11 @@ var STYLE = { bg: ['#93a9c2', '#dfe7ee'], main: ['#f2f4f6', '#8796ab', '#4a5568'
     triEdge(50, 1470, 1030, 1470, 1030, 1890, ROCK);
     game.draw.line(50, 1470, 50, 1890, ROCK, 2); game.draw.line(50, 1890, 1030, 1890, ROCK, 2);
     var ch = chargeBeats();
+    var heat = curHeat();
+    if (running && !over && heat && !heat.res) {
+      var inWindow = lit && ch >= MIN_CHARGE && Math.abs(songT - heat.g * SPB) <= GOOD_W;
+      label(inWindow ? '指をはなす' : '長押しでためる', W / 2, 1849, 37, inWindow ? GRN : SNOW, 'center');
+    }
     var squash = holding ? 0.8 : 1;
     game.draw.sprite(PAW, { p: lit ? SNOW : ROCK }, W / 2, 1630 + (holding ? 10 : 0), 24 * squash, { anchor: 'center' });
     var gx = 120, gw = 840, gy = 1770, gh = 44;

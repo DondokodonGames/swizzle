@@ -48,6 +48,13 @@
       var dy = (i * 71) % (GROUND_Y * 0.8);
       game.draw.circle(dx, dy, 2, C.white, 0.25);
     }
+    for (var lamp = 0; lamp < 9; lamp++) {
+      var lx = ((lamp * 147 - scrollX * 0.72) % (W + 130) + W + 130) % (W + 130) - 65;
+      var ly = GROUND_Y - 320 - (lamp % 3) * 91;
+      game.draw.rect(lx - 30, ly, 61, 137, '#332940', 0.72);
+      game.draw.rect(lx - 23, ly + 17, 47, 15, '#dab491', 0.63);
+      game.draw.line(lx - 30, ly + 82, lx + 31, ly + 82, '#79648b', 4);
+    }
     // カラーセロハンの帯(単色差し色)
     game.draw.rect(0, GROUND_Y * 0.30, W, 14, C.band, 0.5);
     game.draw.rect(0, GROUND_Y * 0.55, W, 6, C.band, 0.3);
@@ -100,7 +107,7 @@
   function doAction(kind) {
     if (done || ready > 0 || finished) return;
     action = kind; actionT = 0.42;
-    game.audio.play(kind === 'jump' ? 'se_jump' : 'se_tap', 0.35);
+    game.audio.tone(kind === 'jump' ? 420 : 235, 0.12, { wave: 'triangle', volume: 0.17, slide: kind === 'jump' ? 165 : -80 });
     // その瞬間、判定窓内の直近の障害物を解決
     var near = null, bd = 1e9;
     for (var i = 0; i < obstacles.length; i++) {
@@ -231,7 +238,9 @@
     drawChaser();
     for (var o2 = 0; o2 < obstacles.length; o2++) drawObstacle(obstacles[o2]);
     var frame2 = action === 'jump' && actionT > 0 ? JUMP_S : (action === 'duck' && actionT > 0 ? SLIDE_S : (Math.floor(game.time.elapsed * 10) % 2 ? RUN_A : RUN_B));
-    if (!finished) drawRunner(GROUND_Y - 40, frame2, false);
+    var jumpOffset = action === 'jump' && actionT > 0 ? Math.sin(Math.PI * actionT / 0.42) * 154 : 0;
+    var slideOffset = action === 'duck' && actionT > 0 ? 29 : 0;
+    if (!finished) drawRunner(GROUND_Y - 40 - jumpOffset + slideOffset, frame2, false);
 
     game.draw.rect(60, 50, W - 120, 20, C.dim, 0.6);
     game.draw.rect(60, 50, (W - 120) * (gap / 100), 20, gap < 30 ? C.bad : C.white);
@@ -243,6 +252,11 @@
 
   function drawObstacle(o) {
     var warn = o.x - RUN_X < 220 && o.x - RUN_X > 0 && Math.floor(game.time.elapsed * 12) % 2 === 0;
+    if (!o.resolved && o.x - RUN_X > 0 && o.x - RUN_X < 130) {
+      var y = GROUND_Y - 215, sign = o.type === 'jump' ? -1 : 1;
+      game.draw.line(o.x - 22, y - sign * 21, o.x, y, '#f4d28c', 8);
+      game.draw.line(o.x, y, o.x + 22, y - sign * 21, '#f4d28c', 8);
+    }
     if (o.type === 'jump') {
       game.draw.rect(o.x - 34, GROUND_Y - 46, 68, 46, warn ? C.white : C.dim);
       game.draw.rect(o.x - 34, GROUND_Y - 46, 68, 8, C.band, 0.6);
