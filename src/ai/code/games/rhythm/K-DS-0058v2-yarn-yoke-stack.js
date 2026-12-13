@@ -272,7 +272,7 @@ var STYLE = { bg: ['#9bbc0f', '#8bac0f'], main: ['#0f380f', '#306230', '#8bac0f'
     game.fx.burst(x, y, { color: w === 'PERFECT' ? K0 : K1, count: 8, speed: 200 });
     var notes = [523, 587, 659, 698, 784, 880, 988, 1047];
     sfx(notes[st.length % notes.length] * (b.side ? 1.5 : 1), 0.07, { wave: 'square', volume: 0.06 });
-    checkTilt();
+    checkTilt(b);
     var total = stacks[0].length + stacks[1].length;
     if (!demoMode && total === 10 && !ms10) {
       ms10 = true; game.audio.play('se_milestone', 0.5);
@@ -308,7 +308,7 @@ var STYLE = { bg: ['#9bbc0f', '#8bac0f'], main: ['#0f380f', '#306230', '#8bac0f'
     if (!demoMode && !over && misses >= MISS_MAX) finish(false);
   }
 
-  function checkTilt() {
+  function checkTilt(caught) {
     var d = Math.abs(diff());
     var was = warned;
     warned = d >= TILT_MAX - 1;
@@ -316,7 +316,13 @@ var STYLE = { bg: ['#9bbc0f', '#8bac0f'], main: ['#0f380f', '#306230', '#8bac0f'
       sfx(190, 0.2, { wave: 'sawtooth', volume: 0.05, slide: -40 });
       if (!demoMode) game.fx.shake(5, 0.25);
     }
-    if (!demoMode && !over && d >= TILT_MAX) finish(false);
+    if (demoMode || over || d < TILT_MAX) return;
+    var lighter = diff() > 0 ? 1 : 0;
+    var canBalance = caught && caught.pair && balls.some(function(ball) {
+      return ball.t === caught.t && ball.side === lighter && !ball.res &&
+        Math.abs(songT - ball.t) <= GOOD_W;
+    });
+    if (!canBalance) finish(false);
   }
 
   function dropMissed() {
@@ -520,11 +526,16 @@ var STYLE = { bg: ['#9bbc0f', '#8bac0f'], main: ['#0f380f', '#306230', '#8bac0f'
     game.draw.rect(0, 1440, W, 6, K0);
     for (var s = 0; s < 2; s++) {
       var x0 = s * 540 + 24, cx = s * 540 + 270, cy = 1680;
-      var lit = padT[s] > 0;
+      var near = running && !over && hitStop <= 0 && balls.find(function(b) {
+        return b.side === s && !b.res && Math.abs(songT - b.t) <= GOOD_W;
+      });
+      var lit = padT[s] > 0 || !!near;
       if (lit) game.draw.rect(x0, 1468, 492, 420, K3);
       box(x0, 1468, 492, 420, lit ? K0 : K1, lit ? 8 : 5);
       game.draw.rect(cx - 90, cy + 34, 180, 16, K0);
       game.draw.rect(cx - 70, cy + 50, 140, 8, K1);
+      label(s === 0 ? '左の皿' : '右の皿', cx, cy + 144, 39, K0);
+      if (near) label(near.pair ? '両側で受ける' : 'いま受ける', cx, cy - 147, 38, K0);
       game.draw.sprite(MINI_BALL, { k: K0, w: K2 }, cx, cy, 12, { anchor: 'center', alpha: 0.6 });
       var next = null;
       for (var i = 0; i < balls.length; i++) if (balls[i].side === s && !balls[i].res && balls[i].t > songT - GOOD_W) { next = balls[i]; break; }
