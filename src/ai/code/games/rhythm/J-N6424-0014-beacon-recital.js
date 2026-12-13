@@ -42,7 +42,9 @@
     game.draw.text(str, x, y, { size: sz, color: color, bold: true, align: align || 'center' });
   }
 
-  var TOWER = ['.##.', '####', '.##.', '####'];
+  var TOWER = ['...pp...', '..pppp..', '..pggp..', '..pppp..', '...ww...', '...ww...', '..wwww..', '..wwww..', '..pppp..'];
+  var MARKS = ['▲', '◆', '●', '■'];
+  var RHYTHM_TOL = 0.17;
 
   function bg() {
     game.draw.gradient(0, H, [[0, C.bg], [1, C.bg2]]);
@@ -51,12 +53,13 @@
   }
 
   var seq, curLen, phase, phaseT, showIdx, inputPtr, lit, done, endWait, finished, ready, hitStop, shake;
+  var timeLeft, inputClock;
 
   function initGame() {
     seq = [Math.floor(game.random(0, 4))];
     curLen = 1; phase = 'pause'; phaseT = 0.5; showIdx = 0; inputPtr = 0; lit = -1;
     done = false; endWait = 0; finished = false;
-    ready = 0.8; hitStop = 0; shake = 0;
+    ready = 0.8; hitStop = 0; shake = 0; timeLeft = MAX_TIME; inputClock = 0;
   }
 
   function finish() {
@@ -79,7 +82,12 @@
 
   function tapTotem(i, x, y) {
     if (phase !== 'input' || finished) return;
+    if (inputPtr > 0 && Math.abs(inputClock) > RHYTHM_TOL) {
+      fail(x, y);
+      return;
+    }
     if (seq[inputPtr] === i) {
+      inputClock = BEAT;
       lit = i;
       game.audio.tone(TNOTE[i], 0.18, { wave: 'square', volume: 0.12 });
       game.feedback.good(x, y, { color: TCOL[i], size: 16 });
@@ -126,21 +134,27 @@
           game.audio.tone(TNOTE[lit], 0.2, { wave: 'triangle', volume: 0.14 });
           showIdx++; phaseT = BEAT;
         } else {
-          lit = -1; phase = 'input'; phaseT = 999; inputPtr = 0;
+          lit = -1; phase = 'input'; inputClock = 0; inputPtr = 0;
         }
       }
+    } else if (phase === 'input' && inputPtr > 0) {
+      inputClock -= dt;
+      if (inputClock < -RHYTHM_TOL) fail(W * 0.5, H * 0.79);
     }
   }
 
   function drawTowers() {
     for (var i = 0; i < POS.length; i++) {
       var p = POS[i];
-      var on = lit === i;
+      var on = lit === i && (phase === 'show' ? phaseT > 0.11 : inputClock > BEAT - 0.18);
       var bob = Math.sin(game.time.elapsed * 2 + i) * 4;
-      if (on) game.draw.circle(p.x, p.y, 92, TCOL[i], 0.35);
-      game.draw.circle(p.x, p.y, 78, on ? TCOL[i] : C.dim, 1);
-      game.draw.circle(p.x, p.y, 78, C.ring, on ? 0.9 : 0.3);
-      game.draw.sprite(TOWER, { '#': on ? '#ffffff' : TCOL[i] }, p.x, p.y + bob, 12, { anchor: 'center' });
+      if (on) {
+        game.draw.circle(p.x, p.y, 125, TCOL[i], 0.26);
+        game.draw.line(p.x, p.y - 35, p.x + (i < 2 ? 185 : -185), p.y - 102, TCOL[i], 15);
+      }
+      game.draw.circle(p.x, p.y, 91, on ? TCOL[i] : C.dim, 0.95);
+      game.draw.sprite(TOWER, { p: '#35314e', g: on ? '#fff8ad' : TCOL[i], w: '#eee3cf' }, p.x, p.y + bob, 17, { anchor: 'center' });
+      txt(MARKS[i], p.x, p.y + 114, 45, TCOL[i]);
     }
   }
 
@@ -150,7 +164,7 @@
     var cyc = demo.t % 7.5;
     if (cyc < dt || demo.t <= dt) initGame();
     stepSeq(dt);
-    if (phase === 'input' && inputPtr < curLen) {
+    if (phase === 'input' && inputPtr < curLen && !finished && (inputPtr === 0 || inputClock <= 0.035)) {
       var target = seq[inputPtr];
       demo.gx = POS[target].x; demo.gy = POS[target].y; demo.press = true;
       tapTotem(target, POS[target].x, POS[target].y);
@@ -196,8 +210,9 @@
       ready -= dt;
       if (ready <= 0) game.audio.play('se_tap');
     } else if (!finished) {
+      timeLeft -= dt;
       stepSeq(dt);
-      if (!finished && game.time.elapsed >= MAX_TIME) fail(W * 0.5, H * 0.5);
+      if (!finished && timeLeft <= 0) fail(W * 0.5, H * 0.5);
     }
     if (shake > 0) shake -= dt;
 
@@ -206,7 +221,16 @@
     txt((phase === 'input' ? inputPtr : curLen - 1) + ' / ' + curLen, W / 2, H * 0.06, 26, C.ink);
     var barW = W - 120;
     game.draw.rect(60, 150, barW, 16, C.dim, 1);
-    game.draw.rect(60, 150, barW * Math.max(0, 1 - game.time.elapsed / MAX_TIME), 16, C.gold);
+    game.draw.rect(60, 150, barW * Math.max(0, timeLeft / MAX_TIME), 16, C.gold);
+    if (ready <= 0 && !finished) {
+      txt(phase === 'input' ? '同じ順番と拍でタップ' : '光る順番を覚える', W / 2, H * 0.84, 51, C.ink);
+      if (phase === 'input' && inputPtr > 0) {
+        var pulse = Math.max(0, Math.min(1, inputClock / BEAT));
+        game.draw.rect(W * 0.23, H * 0.88, W * 0.54, 13, C.dim);
+        game.draw.rect(W * 0.23, H * 0.88, W * 0.54 * (1 - pulse), 13, C.gold);
+        if (Math.abs(inputClock) <= RHYTHM_TOL) game.draw.circle(W / 2, H * 0.92, 20, C.gold);
+      }
+    }
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.5, 54, C.gold);
   });
 

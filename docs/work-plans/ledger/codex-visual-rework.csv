@@ -143,3 +143,6 @@ rhythm/I-Wii-0025-twin-bell-strike.js,needs_review,鐘楼と鐘を描き直し�
 rhythm/I-Wii-0025v2-drum-school-baton-split.js,needs_review,左右の楽器名とロールの残り時間を明示・指を早く離した場合と時間切れの成功判定を修正,Chromiumで指揮役と演奏面を確認,30Hzブラウザで左長押し中に右を叩く入力を含め33打すべてPERFECT,unverified
 rhythm/J-3DSDSDSTOP10-0007-gorge-plank-beat.js,needs_review,遠い山と崖と板の質感を描き足し・案内太鼓と足元の受付を連動,Chromiumで橋の揺れとタイミングの輪を確認,30Hzブラウザで18拍全PERFECTで対岸に到達・放置と連打は転落,unverified
 rhythm/J-GC4-0003-archive-page-clap.js,needs_review,書物の装丁を描き足し・開く拍にだけ通過口と操作を表示,Chromiumで本の開閉と通過口を確認,30Hzブラウザで開いた12冊を通り全PERFECT・放置と連打は失敗,unverified
+rhythm/J-GC4-0052-lilypad-beat-hop.js,needs_review,池の岸と葉脈を描き足し・葉の点灯条件を入力受付に合わせる,Chromiumで蓮池と予告の輪を確認,30Hzブラウザで20拍すべて正しい葉へ跳び全PERFECT・放置と連打は失敗,unverified
+rhythm/J-N6424-0014-beacon-recital.js,needs_review,灯台と光線を描画・連続で同じ灯台が点灯する場合も区別・入力の間隔と開始時の制限時間を修正,Chromiumで灯台4種と返答の進行表示を確認,30Hzブラウザで点灯順を読み取り5段階計15回を規定の拍でクリア,unverified
+rhythm/J-N6424-0028-windup-courier-dash.js,needs_review,町並みとゼンマイ付き人形を描画・拍の入力を一回に制限し拍の外では後退,Chromiumで人形と残り距離と光る合図を確認,30Hzブラウザで11回の拍入力でゴール・放置と連打は距離0で失敗,unverified
