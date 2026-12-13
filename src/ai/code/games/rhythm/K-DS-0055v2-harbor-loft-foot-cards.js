@@ -131,8 +131,8 @@ var STYLE = { bg: ['#f4efe6', '#ebe2d4'], main: ['#2b3a55', '#ef6f6c', '#56c1b7'
   function isCallBar(t) { return t >= 0 && Math.floor(t / BAR) % 2 === 0; }
   function cardAt(x, y) {
     for (var i = 0; i < 6; i++) {
-      var cx = CARD_X[i % 3], cy = CARD_Y[Math.floor(i / 3)];
-      if (Math.abs(x - cx) < CARD_W / 2 && Math.abs(y - cy) < CARD_H / 2) return i;
+      var pos = cardPos(i);
+      if (Math.abs(x - pos.x) < CARD_W / 2 && Math.abs(y - pos.y) < CARD_H / 2) return i;
     }
     return -1;
   }
@@ -390,6 +390,7 @@ var STYLE = { bg: ['#f4efe6', '#ebe2d4'], main: ['#2b3a55', '#ef6f6c', '#56c1b7'
     var r = roundAt(Math.max(0, clock));
     var R = rounds[r];
     var call = isCallBar(clock);
+    var dueNow = !over ? dueStep() : null;
     var inBar = clock >= 0 ? ((clock % BAR) + BAR) % BAR : -1;
     // 誰の小節か: 左端にお手本(赤)/返し(緑)の丸
     game.draw.circle(110, DOT_Y, 44, call || clock < 0 ? C.coral : C.teal);
@@ -403,7 +404,8 @@ var STYLE = { bg: ['#f4efe6', '#ebe2d4'], main: ['#2b3a55', '#ef6f6c', '#56c1b7'
       var shown = stp && stp.s.called;
       var col = C.gray;
       if (shown) col = stp.s.judge === 'P' ? C.gold : (stp.s.judge === 'G' ? C.teal : (stp.s.judge === 'M' ? C.coral : C.white));
-      game.draw.circle(x, DOT_Y, now ? 70 : 62, now ? C.navy : C.grayD);
+      var cue = dueNow && stp && dueNow.s === stp.s;
+      game.draw.circle(x, DOT_Y, cue ? 78 : now ? 70 : 62, cue ? C.gold : now ? C.navy : C.grayD);
       game.draw.circle(x, DOT_Y, now ? 62 : 56, col);
       if (shown) drawFoot(stp.s.side, 0, x, DOT_Y, 7, stp.s.judge === 'M' ? FOOT_WHITE : FOOT_PAL);
       // 返しの小節: 出す拍の0.5秒前から縮む輪で予告
@@ -422,6 +424,10 @@ var STYLE = { bg: ['#f4efe6', '#ebe2d4'], main: ['#2b3a55', '#ef6f6c', '#56c1b7'
 
   function drawCards(t) {
     game.draw.rect(0, CARD_Y[0] - CARD_H / 2 - 40, W, H, C.wall);
+    if (!over) {
+      var hint = held < 0 ? '先に1枚選ぶ' : dueStep() ? 'いま2枚目を出す' : '拍の頭で同じ足の札を出す';
+      label(hint, W / 2, DOT_Y + 114, 36, C.white);
+    }
     for (var i = 0; i < 6; i++) {
       var c = hand[i];
       if (!c) continue;
@@ -432,7 +438,7 @@ var STYLE = { bg: ['#f4efe6', '#ebe2d4'], main: ['#2b3a55', '#ef6f6c', '#56c1b7'
       if (c.bad > 0) { w += 24; h += 24; }
       if (held === i) rrect(p.x - w / 2 - 10, p.y - h / 2 - 10, w + 20, h + 20, 34, C.gold);
       rrect(p.x - w / 2, p.y - h / 2, w, h, 26, white ? C.white : (c.bad > 0 ? C.coral : CARD_COLS[c.col]));
-      drawFoot(c.side, c.orient, p.x, p.y, c.orient % 2 ? 11 : 11, c.bad > 0 && !white ? FOOT_WHITE : FOOT_PAL);
+      drawFoot(c.side, c.orient, p.x, p.y, 11, c.bad > 0 && !white ? FOOT_WHITE : FOOT_PAL);
     }
   }
 
