@@ -34,3 +34,5 @@ fish/I-GBA-0002-dock-catch.js,needs_review,桟橋と釣り人と魚を描き直�
 fish/I-GBA-0002v2-orchard-arc-basket.js,needs_review,樹冠と人物とかごとリンゴを描き直し・実際の着地点を表示・中心で受けた音を区別,Chromiumで着地点からかごを動かす実演を確認,30Hzブラウザで10個すべてをかごの中央で受けてクリア・放置で失敗,unverified
 fish/I-GBA-0062-reel-exact-wind.js,needs_review,桟橋と魚とリールを描き直し・巻き直しと待機を別の表示に変更・8回目で失敗するよう判定順を修正,Chromiumで巻き取りと7回で手を止める実演を確認,30Hzブラウザで7回後に待ってクリア・直後の追加タップで失敗,unverified
 fish/J-GC4-0001-reef-ring-ascent.js,needs_review,海中の岩壁と潜水士を描き直し・輪の通過幅を表示・隣の輪への移動距離と通過音を調整,Chromiumで左右に蹴って輪へ向かう実演を確認,30Hzブラウザで輪8つを通って浮上しクリア・放置で失敗,unverified
+fish/I-3DS-0008v2-yacht-hull-slime-chase.js,needs_review,船の舷窓と港の波を描き直し・スライムの判定範囲と残り回数を表示・こそげる音を変化,Chromiumで動くスライムを狙う実演を確認,30Hzブラウザで3段階を傷なしでクリア・放置で失敗,unverified
+fish/J-N641vs3-0007-deep-glow-roundup.js,needs_review,海底と潜水士と発光生物を描き直し・残りタップ数の表示・命中と捕獲の音を区別,Chromiumで追いかけて複数回押す実演を確認,30Hzブラウザで4匹捕獲・放置で失敗,unverified

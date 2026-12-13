@@ -198,7 +198,10 @@
     if (dl < 8) { dx = b.x < 540 ? 1 : -1; dy = 0; dl = 1; }
     b.mode = 'dash'; b.dashT = 0.35; b.vx = dx / dl * 900; b.vy = dy / dl * 900;
     game.fx.burst(b.x, b.y, { color: C.slime, count: 10, speed: 320 });
-    if (!demo) { hits++; score += 100; }
+    if (!demo) {
+      hits++; score += 100;
+      game.audio.tone(310 + (b.max - b.hp) * 65, 0.13, { wave: 'triangle', slide: 155, volume: 0.20 });
+    }
     if (b.hp <= 0) {
       clean(b.x, b.y, 220);
       blobs.splice(blobs.indexOf(b), 1);
@@ -277,6 +280,10 @@
     game.draw.gradient(0, H, [[0, '#4aa8e0'], [0.25, C.sky], [0.42, '#c8ecf8'], [0.43, C.yard], [1, '#8a9498']]);
     // 港の海とマスト
     game.draw.rect(0, 760, W, 70, '#3a90c8');
+    for (var i = 0; i < 13; i++) {
+      var x = (i * 151 + t * 24) % W;
+      game.draw.line(x, 776 + i % 4 * 13, x + 56, 776 + i % 4 * 13, 'rgba(215,244,238,0.44)', 4);
+    }
     for (var m = 0; m < 6; m++) {
       var mx = 60 + m * 190, sway = Math.sin(t * 1.2 + m) * 6;
       game.draw.line(mx, 790, mx + sway, 420, C.ink, 5);
@@ -302,6 +309,12 @@
       game.draw.rect(x2, by2 - 46, 8, 46, C.paintD);
     }
     game.draw.rect(60, HULL_TOP + 20, 980, 14, '#d8d8cc');
+    for (var glass = 0; glass < 5; glass++) {
+      var xw = 176 + glass * 168;
+      game.draw.circle(xw, HULL_TOP + 63, 24, '#557784');
+      game.draw.circle(xw - 4, HULL_TOP + 59, 16, '#98b9bb');
+      game.draw.line(xw - 16, HULL_TOP + 57, xw - 1, HULL_TOP + 48, '#d0ddd0', 4);
+    }
     // 竜骨と舵
     var kb = bottomY(545);
     game.draw.rect(494, kb - 30, 102, 270, C.ink);
@@ -369,13 +382,17 @@
       if (b.mode === 'puff') r *= 1 + Math.sin(b.t * 40) * 0.08 + b.t * 0.3;
       var sq = b.mode === 'dash' ? 0.82 : 1 + Math.sin(t * 6 + i) * 0.05;
       // 狙う物: 白縁の明滅
-      game.draw.circle(b.x, b.y, r * sq + 14, '#ffffff', 0.35 + 0.3 * Math.sin(t * 8));
+      game.draw.circle(b.x, b.y, radius(b) + 34, '#d9e9c2', 0.22);
+      game.draw.circle(b.x, b.y, r * sq + 14, '#ffffff', 0.33 + 0.17 * Math.sin(t * 8));
       toon(b.x, b.y, r * sq, hl ? '#ffffff' : C.slime, hl ? '#e0ffe0' : C.slimeD);
       game.draw.circle(b.x - r * 0.6, b.y + r * 0.6, r * 0.32, C.slimeD);
       game.draw.circle(b.x + r * 0.7, b.y + r * 0.5, r * 0.26, C.slimeD);
       var face = b.flash > 0 || b.mode === 'dash' ? FACE_HIT : (Math.floor(t * 2.5 + i) % 6 === 0 ? FACE_B : FACE_A);
       game.draw.sprite(face, { w: '#ffffff', k: C.ink }, b.x, b.y - r * 0.1, Math.max(5, r / 7), { anchor: 'center' });
       if (b.mode === 'puff') game.draw.circle(b.x, b.y, r + 20, C.bad, 0.25 + 0.2 * Math.sin(t * 30));
+      var healthY = b.y - r - 24;
+      game.draw.line(b.x - 37, healthY, b.x + 37, healthY, '#263b48', 9);
+      game.draw.line(b.x - 37, healthY, b.x - 37 + 74 * b.hp / b.max, healthY, '#e1f0c2', 5);
     }
   }
 
