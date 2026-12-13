@@ -40,3 +40,7 @@ fish/D-20132016-0055-pier-leap-shootdown.js,needs_review,夜の桟橋と魚を�
 fish/I-Switch2-0014-twin-hand-angler.js,needs_review,釣り人と小舟と道具を描き直し・捕獲の瞬間を表示・4匹目後に巻き取りを続けられるよう調整,Chromiumで左右の操作を表示,30Hzブラウザで12回の巻き取りと4匹捕獲でクリア・放置で失敗,unverified
 fish/J-3DSDSDSTOP10-0033-bridge-hoop-net.js,needs_review,橋と岸を描き直し・魚の軌道と網の落下をもとに操作の合図を表示・捕獲音を調整,Chromiumで網を落とす実演を確認,30Hzブラウザで6匹をミスなしで捕獲・放置で失敗,unverified
 fish/J-N6434-0008-tidepool-dart-catch.js,needs_review,潮だまりと植生を描き直し・クラゲと網の範囲を表示・魚の種類で効果音を区別,Chromiumで魚とクラゲを表示,30Hzブラウザで8匹を連続捕獲しクリア・放置で失敗,unverified
+fish/D-20172021-0059-tank-shoal-slice.js,needs_review,4種の魚を形と模様で区別・なぞった方向と列の一致を判定・該当した魚だけを入れ替え・捕獲音を調整,Chromiumで水槽とスワイプの実演を表示,30Hzブラウザで3組を捕獲しクリア・放置で失敗,unverified
+fish/I-Wii-0015-hook-set-pull.js,needs_review,葦のある岸と竿と浮きを描き直し・浮きの反応と引く合図を表示・掛けた魚の数に応じた音,Chromiumで竿を下に引く実演を確認,30Hzブラウザで5回すべて引き合わせに成功・放置で失敗,unverified
+fish/J-Switch-0040-canal-balloon-pinch.js,needs_review,水路の縁と水風船を描き直し・指を置く位置を表示・金色の風船を取る音を区別,Chromiumで指を2本置いて捕る実演を確認,30Hzブラウザで金2個を含む8点分を取りクリア・放置で失敗,unverified
+fish/J-Switch-0054-cloudsea-haul-beat.js,needs_review,空中の船と綱を描き直し・結び目を押せる時間を判定位置に表示・拍に合った強さで効果音を区別,Chromiumで綱の動きと拍の合図を確認,30Hzブラウザで綱を14回引き綱を取られずクリア・放置で失敗,unverified

@@ -130,7 +130,7 @@
       if (isDemo) { game.fx.burst(HIT_X, LANE_Y, { color: C.cyan, count: 8, speed: 200 }); return; }
       hauls++; combo++; if (perf) perfects++;
       game.feedback.good(HIT_X, LANE_Y - 90, { text: perf ? 'PERFECT' : 'GOOD', color: h.n.gold ? C.gold : C.cyan, count: perf ? 14 : 8 });
-      game.audio.play(h.n.gold ? 'se_coin' : 'se_tap', 0.35);
+      game.audio.tone(h.n.gold ? 740 : perf ? 580 : 410, 0.13, { wave: 'triangle', volume: 0.18, slide: 80 });
       if (combo > 0 && combo % 4 === 0) game.fx.popup('x' + combo, fp.x, fp.y - 120, { color: C.amber, size: 48 });
       if (!milestone && dist >= 0.65) {
         milestone = true;
@@ -241,6 +241,12 @@
     var tight = taut > 0.5;
     var sag = tight ? 0 : 60;
     var mx = (hx + fp.x) / 2 + (tight ? 0 : 30), my = (hy + fp.y) / 2 + sag;
+    game.draw.line(hx - 205, hy - 18, hx + 178, hy - 18, '#e4bd88', 16);
+    game.draw.line(hx - 167, hy + 9, hx + 140, hy + 9, '#885d70', 39);
+    game.draw.line(hx - 127, hy + 37, hx + 97, hy + 37, '#5f4b68', 23);
+    game.draw.line(hx - 133, hy + 3, hx - 85, hy + 86, '#f1ccb1', 5);
+    game.draw.line(hx + 96, hy + 3, hx + 40, hy + 86, '#f1ccb1', 5);
+    game.draw.line(hx - 88, hy + 86, hx + 40, hy + 86, '#a77b8e', 12);
     var ropeCol = focus === 'rope' && Math.floor(t * 14) % 2 === 0 ? C.bad : (tight ? C.white : C.grey);
     game.draw.line(hx, hy, mx, my, ropeCol, tight ? 6 : 4);
     game.draw.line(mx, my, fp.x - 40, fp.y, ropeCol, tight ? 6 : 4);
@@ -267,6 +273,14 @@
     game.draw.circle(HIT_X, LANE_Y, 58 * ringPulse, C.white, 0.18);
     game.draw.circle(HIT_X, LANE_Y, 46, C.ink);
     game.draw.circle(HIT_X, LANE_Y, 40, C.dim, 0.9);
+    var close = nearest('haul');
+    if (close.n && close.d <= WIN_GOOD) {
+      var rim = close.d <= WIN_PERF ? C.white : C.cyan;
+      game.draw.line(HIT_X, LANE_Y - 49, HIT_X + 49, LANE_Y, rim, 6);
+      game.draw.line(HIT_X + 49, LANE_Y, HIT_X, LANE_Y + 49, rim, 6);
+      game.draw.line(HIT_X, LANE_Y + 49, HIT_X - 49, LANE_Y, rim, 6);
+      game.draw.line(HIT_X - 49, LANE_Y, HIT_X, LANE_Y - 49, rim, 6);
+    }
     if (pressT > 0) game.draw.circle(HIT_X, LANE_Y, 64, C.cyan, 0.4);
     for (var i = 0; i < notes.length; i++) {
       var n = notes[i];

@@ -109,7 +109,7 @@
     caught += pts; if (best.gold) golds++;
     score += best.gold ? 400 : 150;
     flying.push({ x: best.x, y: best.y, sx: best.x, sy: best.y, t: 0, col: best.gold ? C.gold : best.col, r: best.r });
-    game.audio.play('se_coin', 0.45);
+    game.audio.tone(best.gold ? 720 : 430, 0.13, { wave: 'sine', volume: 0.20, slide: 240 });
     game.feedback.good(best.x, best.y - 70, { text: best.gold ? 'NICE' : 'GOOD', color: best.gold ? C.gold : C.good });
     if (!halfShown && caught >= NEEDED / 2) {
       halfShown = true;
@@ -219,6 +219,11 @@
       var sx = CH_L + 40 + (s * 131) % (CH_R - CH_L - 120);
       game.draw.rect(sx, sy, 70, 6, C.foam, 0.5);
     }
+    for (var stone = 0; stone < 15; stone++) {
+      var sy2 = TOP_Y + 16 + stone * (WEIR_Y - TOP_Y - 28) / 15;
+      game.draw.line(CH_L - 42, sy2, CH_L - 5, sy2, '#526953', 7);
+      game.draw.line(CH_R + 5, sy2, CH_R + 41, sy2, '#526953', 7);
+    }
     // 堰(吸い込み口)
     game.draw.rect(CH_L, WEIR_Y, CH_R - CH_L, 40, C.waterD, 1);
     for (var g = CH_L + 20; g < CH_R; g += 50) game.draw.rect(g, WEIR_Y, 14, 60, C.grate, 1);
@@ -241,7 +246,14 @@
     game.draw.circle(it.x, it.y + bob, it.r * sq, col, 1);
     game.draw.circle(it.x - it.r * 0.1, it.y + bob + it.r * 0.1, it.r * 0.8, '#ffffff', 0.12);
     game.draw.circle(it.x - it.r * 0.35, it.y + bob - it.r * 0.35, it.r * 0.24, '#ffffff', 0.85);
-    game.draw.rect(it.x - 8, it.y + bob + it.r - 6, 16, 14, col, 1);
+    game.draw.line(it.x - 8, it.y + bob + it.r - 4, it.x + 9, it.y + bob + it.r + 13, col, 14);
+    game.draw.line(it.x + 9, it.y + bob + it.r + 13, it.x - 8, it.y + bob + it.r + 38, '#edd3a1', 4);
+    for (var side = -1; side <= 1; side += 2) {
+      var tip = it.x + side * (it.r + 11);
+      var edge = it.x + side * (it.r + 33);
+      game.draw.line(edge, it.y + bob - 16, tip, it.y + bob, C.white, 5);
+      game.draw.line(tip, it.y + bob, edge, it.y + bob + 16, C.white, 5);
+    }
     if (it.gold) {
       game.draw.circle(it.x, it.y + bob, it.r + 10, C.white, 0.3 + 0.2 * Math.sin(t * 10));
     }

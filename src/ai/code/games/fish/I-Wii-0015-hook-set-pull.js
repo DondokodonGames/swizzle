@@ -43,6 +43,12 @@
   function bg() {
     game.draw.gradient(0, H * 0.5, [[0, C.bg], [1, C.bg2]]);
     game.draw.gradient(H * 0.5, H, [[0, C.waterDark], [1, C.water]]);
+    for (var reed = 0; reed < 15; reed++) {
+      var edge = reed < 8 ? 42 + reed * 42 : W - (reed - 7) * 49;
+      var top = H * 0.5 - 74 - (reed * 43) % 160;
+      game.draw.line(edge, H * 0.5 + 15, edge + 24, top, '#677d51', 7);
+      game.draw.line(edge + 24, top + 27, edge + 24, top, '#c28e62', 12);
+    }
     for (var i = 0; i < 6; i++) game.draw.line(0, H * 0.5 + i * 40, W, H * 0.5 + i * 40 - 10, '#ffffff18', 3);
   }
 
@@ -63,7 +69,17 @@
     game.draw.line(HX, gripY, HX + 260, H * 0.5 - (gripY - HY) * 0.6, C.rod, 8);
     // 浮き
     var floatY = biteActive ? H * 0.5 + 30 : H * 0.5 - 4 + Math.sin(game.time.elapsed * 3) * 4;
-    game.draw.circle(HX + 260, floatY, 14, biteActive ? C.bite : C.white);
+    var floatX = HX + 260;
+    game.draw.line(floatX, H * 0.5 - (gripY - HY) * 0.6, floatX, floatY, '#bac5a5', 2);
+    game.draw.circle(floatX, floatY, 25, '#213948');
+    game.draw.circle(floatX - 3, floatY - 4, 20, biteActive ? C.bite : C.white);
+    game.draw.rect(floatX - 16, floatY + 2, 32, 9, '#a84f42');
+    if (biteActive && biteT >= GOOD_MIN && biteT <= GOOD_MAX) {
+      game.draw.circle(floatX, floatY, 63, '#f5d88d', 0.26);
+      game.draw.line(HX - 38, gripY + 69, HX, gripY + 106, '#f5d88d', 8);
+      game.draw.line(HX, gripY + 106, HX + 38, gripY + 69, '#f5d88d', 8);
+    }
+    game.draw.line(HX - 28, gripY + 18, HX + 29, gripY - 20, '#b58b58', 27);
   }
 
   function resolveMiss(reason) {
@@ -78,7 +94,7 @@
     caught++;
     game.feedback.good(HX, gripY, { text: 'HOOKED', color: C.good });
     game.fx.burst(HX, gripY, { color: C.gold, count: 18, speed: 360 });
-    game.audio.play('se_good', 0.4);
+    game.audio.tone(420 + caught * 84, 0.18, { wave: 'triangle', volume: 0.22, slide: 96 });
     if (caught === 3) game.fx.popup('あと2匹!', HX, gripY - 200, { color: C.gold, size: 34 });
     hitStop = 0.12;
     thrown++;
