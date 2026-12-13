@@ -176,3 +176,6 @@ rhythm/K-DS-0013v3-playhouse-geza-two-hand.js,needs_review,鉦と太鼓の受付
 rhythm/K-DS-0014v2-canopy-gibbon-whoop.js,needs_review,聞く番と鳴く番を明示・声の長さに合わせて離す操作を表示,Chromiumで上下の場面と鳴く操作を確認,4ラウンド18声全PERFECT・無操作と連打は失敗,unverified
 rhythm/K-DS-0015-pile-stake-pound.js,needs_review,作業者と現場と掛矢を描画・下降の開始を入力受付に同期・木の打音を追加,Chromiumで掛矢の動きと受付の合図を確認,8本とも無失敗で打ち込み・無操作と連打は失敗,unverified
 rhythm/K-DS-0015v3-vineyard-post-waltz-drive.js,needs_review,杭打ちの構えと放す拍を画面内に表示,Chromiumで葡萄棚の持続操作と打点を確認,太い杭2本を含む9本全PERFECT・無操作と連打は失敗,unverified
+rhythm/K-DS-0016-echo-disc-scratch.js,needs_review,DJとスピーカーを描画・残り時間と操作を表示・短いぶれと離したタップを往復から除外・スクラッチ音を追加,Chromiumで照明とレコードの合図を確認,同じ指を押したまま往復して6回クリア・無操作とタップ連打は失敗,unverified
+rhythm/K-DS-0016v2-potter-wheel-waltz.js,needs_review,縁を回す指示と泥しょうで印が隠れる区間の説明を表示,Chromiumで指の回転とろくろの印を確認,8小節24拍全PERFECT・無操作とタップ連打は失敗,unverified
+rhythm/K-DS-0016v3-abbey-board-damper.js,needs_review,木槌の指す列を踏む指示と離す拍の数え方を表示,Chromiumで押さえ板と消灯を確認,消灯2回を含む全4回で押す・離すの8判定PERFECT・無操作と連打は失敗,unverified

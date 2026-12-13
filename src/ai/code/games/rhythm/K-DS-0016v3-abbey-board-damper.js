@@ -380,6 +380,10 @@ var STYLE = { bg: ['#9bbc0f', '#8bac0f'], main: ['#306230', '#0f380f', '#8bac0f'
     drawBoards(t);
     drawDark();
     drawPedals(t);
+    if (state === S.PLAYING && !over && r < ROUNDS.length) {
+      var text = rs.phase === 'hold' ? '灯りの数だけ拍を数えて離す' : '木槌が向いた板の真下を押す';
+      label(text, W / 2, 1858, 47, L3);
+    }
   }
 
   function drawHud() {

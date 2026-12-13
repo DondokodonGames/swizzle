@@ -469,6 +469,10 @@ var STYLE = { bg: ['#22160f', '#3e2a1f', '#5c4030'], main: ['#c9825a', '#e8c49a'
     drawRoom(t);
     drawWheel(t);
     drawCount();
+    if (state === S.PLAYING && !over) {
+      var dark = songT >= SLIP_BAR * BAR_LEN;
+      label(dark ? '隠れた印は三拍子を数える' : '縁を押したまま時計回りに回す', W / 2, H - 51, 47, C.clayHi);
+    }
   }
 
   // ---- ATTRACT: 実ロジックで 1小節1周(拍どおり)→3小節目に急いで印を早く通す(MISS)→合わせ直し→5小節目から泥しょう ----
