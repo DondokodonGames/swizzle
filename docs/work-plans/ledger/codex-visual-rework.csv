@@ -166,3 +166,5 @@ rhythm/K-DS-0007v3-dawn-coop-rooster-crow.js,needs_review,鶏舎に柵を描き�
 rhythm/K-DS-0008v2-red-soil-till-bot.js,needs_review,機体の金具と鍬の打音を追加・稼働中と排熱中を明示,Chromiumで左右の鍬と受付を確認,30Hzブラウザで休む小節を飛ばして15打全PERFECT・放置と連打で失敗,unverified
 rhythm/K-DS-0010v3-ice-shelf-penguin-cue.js,needs_review,氷山の稜線を描き足し・見張りの本物の合図に操作面を連動,Chromiumで氷棚と飛び込みの合図を確認,30Hzブラウザで本物の合図6回すべてPERFECT・放置と連打で失敗,unverified
 rhythm/K-DS-0011-street-strum-sync.js,needs_review,街角と奏者と弦楽器を描画・上下の矢印とコード音を追加・同じ拍への再入力の判定を修正,Chromiumで奏者と上下の合図を確認,30Hzブラウザで10回の上下スワイプ全成功・放置と連打で失敗,unverified
+rhythm/K-DS-0011v2-hayloft-fiddle-swing-bow.js,needs_review,フィドルの胴を描き足し・跳ねた裏拍と休止を操作指示に反映,Chromiumで弓と返しを確認,30Hzブラウザで休止4拍を守り46打すべてPERFECTでクリア,unverified
+rhythm/K-DS-0011v3-canal-gondola-waltz-pluck.js,needs_review,弦に糸巻きと上弦下弦の表示を追加・受付と点灯を同期,Chromiumで運河と弦の点灯を確認,30Hzブラウザで暗がり6拍を含む33打すべてPERFECTでクリア,unverified
