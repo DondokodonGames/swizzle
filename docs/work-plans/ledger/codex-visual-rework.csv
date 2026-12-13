@@ -134,3 +134,6 @@ rhythm/I-Switch2-0007v2-clocktower-rope-pull-beat.js,needs_review,鐘に鋳肌�
 rhythm/I-Switch2-0007v3-harvest-drum-call-return.js,needs_review,長老と自分の番を切り替えて表示・太鼓の面と縁だけを受け付け・休符が多すぎる譜面を防止,Chromiumで長老と手元の太鼓を確認,30Hzブラウザで16打全PERFECTと休符を確認・放置と連打で失敗,unverified
 rhythm/I-Switch2-0009v2-campfire-echo-dance.js,needs_review,たいまつに連動する手番の指示と足元のジェスチャー図を追加,Chromiumでリーダーと参加者と火のそばのマットを確認,30Hzブラウザでスワイプと手拍子を16動作行い全10往復をクリア・放置で失敗,unverified
 rhythm/I-Wii-0005-umbrella-juggle-wait.js,needs_review,街角と傘と曲芸師を描き直し・弾く音と跳ね返るデモを追加・落ちる間隔と短い受付で早押しと見送りを区別,Chromiumで街角と傘と玉を確認,30Hzブラウザで光る合図に合わせ6回成功・早押しと放置で失敗,unverified
+rhythm/I-Wii-0010v2-paddy-treadle-wheel.js,needs_review,踏める印が来た時だけ矢印を点灯・水車が田へ水を送る演出を追加,Chromiumで矢印と踏み板と水路を確認,30Hzブラウザで20打すべてPERFECTで水量40を達成・放置と連打は失敗,unverified
+rhythm/I-Wii-0011-festival-bell-swing.js,needs_review,夜市とコウモリを描き直し・灯りの目標枠と入力方向を明示・鐘の余韻を追加,Chromiumで夜市と窓に入る光を確認,30Hzブラウザで受付に合わせた上スワイプ5回で成功・放置とタップ連打は失敗,unverified
+rhythm/I-Wii-0017-gong-strike-timing.js,needs_review,楽屋と枠付きゴングを描画・塗りつぶしを輪に変更して重なりを可視化・下スワイプと打音で反応,Chromiumでゴングと動く輪を確認,30Hzブラウザで下スワイプを8回合わせ成功・放置とタップ連打は失敗,unverified

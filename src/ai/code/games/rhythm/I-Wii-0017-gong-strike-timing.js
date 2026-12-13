@@ -1,7 +1,7 @@
 // I-Wii-0017-gong-strike-timing.js
 // ゴングストライクタイミング — 打ち手を振り上げ、輪が的に重なった瞬間だけ下へ振り下ろして鳴らす
 // 操作: 縮んでくる輪が中央の的にちょうど重なった瞬間に、打ち手を下へスワイプして叩く
-// 終わり: 8回の合図のうち規定回数を的の窓内で打てれば成功。窓を外して打つ/打たずに逃すと即失敗
+// 終わり: 8回すべてを的の窓内で打てれば成功。窓を外して打つ/打たずに逃すと即失敗
 // @mechanic: timing_window
 // @theme: festival_gong_bench
 // 世界観: 祭り囃子の楽屋裏。太鼓打ちの弟子が師匠の合図の輪に合わせ、ゴングを的確な瞬間に打ち鳴らす稽古をする
@@ -23,7 +23,6 @@
   var GAME_TITLE = 'GONG STRIKE';
   var CX = W * 0.5, CY = H * 0.44;
   var TOTAL = 8;
-  var NEED_HITS = 6;
   var RING_START = 260, RING_TARGET = 100, RING_TOL = 22;
 
   var S = { ATTRACT: 0, PLAYING: 1, RESULT: 2 };
@@ -42,6 +41,13 @@
   function bg() {
     game.draw.gradient(0, H, [[0, C.bg], [1, C.bg2]]);
     game.draw.circle(CX, CY, 340, C.tentDark, 0.3);
+    for (var fold = 0; fold < 8; fold++) {
+      var x = fold * 154;
+      game.draw.rect(x, 280, 86, 1030, '#822c52', 0.37);
+      game.draw.rect(x + 80, 280, 25, 1030, C.tentDark, 0.5);
+    }
+    game.draw.rect(0, 1310, W, 610, '#3e2833');
+    for (var plank = 0; plank < 7; plank++) game.draw.line(0, 1330 + plank * 91, W, 1330 + plank * 91, '#65424a', 5);
     game.draw.sprite(DRUMMER, { '#': C.ink }, W * 0.22, H * 0.5, 18, { anchor: 'center', alpha: 0.5 });
   }
 
@@ -57,15 +63,31 @@
     initRound();
   }
 
-  function drawGong(color) {
-    game.draw.circle(CX, CY, RING_TARGET + 20, C.gongDark);
-    game.draw.circle(CX, CY, RING_TARGET, color);
-    game.draw.circle(CX, CY, ringR, 'transparent', 0);
-    game.draw.circle(CX, CY, ringR + 4, C.ring, 0.9);
+  function ring(radius, color, width) {
+    for (var i = 0; i < 40; i++) {
+      var a = i * Math.PI / 20, b = (i + 1) * Math.PI / 20;
+      game.draw.line(CX + Math.cos(a) * radius, CY + Math.sin(a) * radius,
+        CX + Math.cos(b) * radius, CY + Math.sin(b) * radius, color, width);
+    }
+  }
+
+  function drawGong(color, showCue) {
+    game.draw.line(185, CY + 465, 185, CY - 310, '#64414b', 33);
+    game.draw.line(895, CY + 465, 895, CY - 310, '#64414b', 33);
+    game.draw.line(178, CY - 310, 902, CY - 310, '#8c5355', 42);
+    game.draw.line(CX - 100, CY - 310, CX - 100, CY - 218, C.ink, 13);
+    game.draw.line(CX + 100, CY - 310, CX + 100, CY - 218, C.ink, 13);
+    game.draw.circle(CX, CY, 238, C.gongDark);
+    game.draw.circle(CX, CY, 219, color);
+    ring(199, '#f1bf67', 7);
+    ring(RING_TARGET, C.ink, 10);
+    if (showCue) ring(Math.max(32, ringR), Math.abs(ringR - RING_TARGET) <= RING_TOL ? '#fff6b4' : '#ffa575', 13);
+    game.draw.line(730, CY + 535, 861, CY + 302 - strikeFlash * 500, '#d7a970', 27);
+    game.draw.circle(861, CY + 302 - strikeFlash * 500, 40, '#ae5368');
   }
 
   function strike() {
-    if (resolved || done || ready > 0 || finished) return;
+    if (resolved || done || hitStop > 0 || ready > 0 || finished) return;
     resolved = true;
     var diff = Math.abs(ringR - RING_TARGET);
     if (diff <= RING_TOL) {
@@ -73,7 +95,8 @@
       strikeFlash = 0.15;
       game.feedback.good(CX, CY, { text: 'HIT', color: C.good });
       game.fx.burst(CX, CY, { color: C.gold, count: 16, speed: 340 });
-      game.audio.play('se_good', 0.4);
+      game.audio.tone('C3', 0.53, { wave: 'sine', volume: 0.29 });
+      game.audio.tone(419, 0.38, { wave: 'triangle', volume: 0.13 });
       if (hits === Math.ceil(TOTAL / 2)) game.fx.popup('HALFWAY!', CX, CY - 220, { color: C.gold, size: 34 });
       hitStop = 0.1;
       nextRoundOrEnd();
@@ -89,9 +112,10 @@
   function nextRoundOrEnd() {
     round++;
     if (round >= TOTAL) {
-      ok = hits >= NEED_HITS; finished = true; finish(); return;
+      ok = true; finished = true; finish(); return;
     }
     initRound();
+    strikeFlash = 0.15;
   }
 
   game.onSwipe(function(dir) {
@@ -101,7 +125,6 @@
   game.onTap(function(x, y) {
     if (state === S.ATTRACT) { game.audio.play('se_coin'); state = S.PLAYING; initGame(); return; }
     if (state === S.RESULT) { state = S.ATTRACT; initGame(); demo.t = 0; return; }
-    if (state === S.PLAYING) strike();
   });
 
   function finish() {
@@ -135,7 +158,7 @@
       if (round === undefined) initGame();
       bg();
       stepDemo(dt);
-      drawGong(C.gong);
+      drawGong(C.gong, true);
       game.draw.hand(demo.gx, demo.gy, { press: demo.press, scale: 15 });
       txt(GAME_TITLE, W / 2, H * 0.08, 42, C.white);
       txt('BEST ' + (game.best > 0 ? game.best : '-'), W / 2, H * 0.12, 24, C.gold);
@@ -152,7 +175,7 @@
       drawGong(ok ? C.good : C.bad);
       txt(ok ? 'CLEAR' : 'GAME OVER', W / 2, H * 0.08, 46, ok ? C.good : C.bad);
       txt(hits + ' / ' + TOTAL, W / 2, H * 0.13, 30, C.gold);
-      if (!ok) txt('あと' + Math.max(0, NEED_HITS - hits) + '打!', W / 2, H * 0.17, 24, C.white);
+      if (!ok) txt('あと' + Math.max(0, TOTAL - hits) + '打!', W / 2, H * 0.17, 24, C.white);
       if (Math.floor(game.time.elapsed * 2) % 2 === 0) txt('TAP TO CONTINUE', W / 2, H * 0.92, 26, C.white);
       return;
     }
@@ -186,7 +209,10 @@
     if (shake > 0) shake -= dt;
 
     bg();
-    if (!finished) drawGong(strikeFlash > 0 ? C.white : C.gong);
+    drawGong(strikeFlash > 0 ? C.white : C.gong, !finished);
+    if (!finished && ready <= 0) {
+      txt('輪が重なったら下へスワイプ', CX, H * 0.86, 51, C.white);
+    }
 
     txt(hits + ' / ' + TOTAL, W / 2, H * 0.06, 32, C.white);
     game.draw.rect(60, 150, W - 120, 16, '#00000030', 1);
