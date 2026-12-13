@@ -1,19 +1,19 @@
 // K-DS-0043-rope-bridge-footfall.js
 // 吊り橋足運び — 板が軋む音の合図に合わせ、決まった左右の順で踏み鳴らして渡る
-// 操作: 光る足跡マーカーが左右交互に出るので、対応する左右のゾーンを合図の瞬間にタップする
+// 操作: 左足と右足の表示が交互に光る。対応する側を合図の瞬間にタップする
 // 終わり: 規定歩数(10歩)を正しい順とタイミングで渡り切れば成功。3回外せば失敗
 // @mechanic: alternate_tap
 // @theme: rope_bridge_footfall
 // 世界観: 山峡に架かる吊り橋。飛脚が、軋む板の音の合図に合わせて決まった左足・右足の順で踏み鳴らし、渡り切る
 // 残るもの: 正誤(渡り切り/落下)+ 踏めた歩数と最大連続数
-// スタイル: 70s VECTOR
+// スタイル: PIXEL GORGE
 // @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;
   var H = game.canvas.height;
 
-  // 70s VECTOR: 黒背景に細く鋭いライン、限られた原色、塗りは少なめ
+  // PIXEL GORGE: 峡谷の稜線と踏むたびに揺れる板
   var C = {
     bg: '#0a0a12', ropeMain: '#e8a838', ropeDim: '#5a4418', plank: '#c8905a',
     valley: '#1a2438', good: '#4dffa0', bad: '#ff5050', gold: '#ffd400', white: '#f0f0f8', ink: '#050508',
@@ -30,7 +30,7 @@
   var ok = false;
 
   var step, miss, done, endWait, finished;
-  var ready, hitStop, shake;
+  var ready, hitStop;
   var beatT, beatDur, beatPhase, side; // side: -1 left, 1 right (expected next foot)
   var courierProg;
 
@@ -39,17 +39,41 @@
     game.draw.text(str, x, y, { size: sz, color: color, bold: true, align: align || 'center' });
   }
 
-  var COURIER = ['..##..', '.####.', '..##..', '.####.', '#.##.#'];
+  var COURIER = [
+    '...hhh.....', '..hhhhh....', '..ssss.....', '...sss.....',
+    '..nrrrn....', '.nnrrrnn...', '.snnnnns...', '..nnnnn....',
+    '..nn.nn....', '..nn..nn...', '.ww....ww..'
+  ];
+  var PAL = { h: '#ba543e', s: '#ffd0a0', r: '#da7b49', n: '#343a59', w: '#ffe0a3' };
+  var OPEN = 0.32, CLOSE = 0.68;
+  var footFlash = 0;
+
+  function deckY(x) {
+    var sag = Math.sin(x / W * Math.PI);
+    return BRIDGE_Y + 78 * sag + Math.sin(footFlash * 52 + x * 0.01) * footFlash * 44 * sag;
+  }
 
   function bg() {
-    game.draw.gradient(0, H, [[0, '#141420'], [1, C.bg]]);
-    game.draw.rect(0, H * 0.72, W, H * 0.28, C.valley, 0.5);
-    for (var i = 0; i < 12; i++) {
-      var x = W * (i / 11);
-      game.draw.line(x, BRIDGE_Y - 40, x, BRIDGE_Y + 40, C.ropeDim, 2);
+    game.draw.gradient(0, H, [[0, '#152336'], [0.49, '#526d7b'], [1, '#111c34']]);
+    for (var layer = 0; layer < 3; layer++) {
+      for (var x = 0; x < W; x += 18) {
+        var height = Math.abs(Math.sin(x / (217 - layer * 47) + layer)) * (215 + layer * 42);
+        var ridge = 630 + layer * 225 - height;
+        game.draw.rect(x, ridge, 18, H - ridge, ['#425970', '#30445d', '#21425b'][layer]);
+      }
     }
-    game.draw.line(0, BRIDGE_Y - 40, W, BRIDGE_Y - 40, C.ropeMain, 4);
-    game.draw.line(0, BRIDGE_Y + 40, W, BRIDGE_Y + 40, C.ropeMain, 4);
+    for (var stripe = 0; stripe < 8; stripe++) {
+      var y = H * 0.69 + stripe * 59;
+      game.draw.line(0, y, W, y + 54, '#64909c', 3, 0.45);
+    }
+    for (var plank = 0; plank < 24; plank++) {
+      var left = plank * W / 24, right = (plank + 1) * W / 24;
+      var d0 = deckY(left), d1 = deckY(right);
+      game.draw.line(left, d0, right, d1, '#563d41', 34);
+      game.draw.line(left + 3, d0 - 8, right - 3, d1 - 8, C.plank, 16);
+      game.draw.line(left, d0 - 119, right, d1 - 119, C.ropeMain, 7);
+      if (plank % 2 === 0) game.draw.line(left, d0 - 119, left, d0, C.ropeDim, 7);
+    }
   }
 
   function nextBeatDur() {
@@ -58,7 +82,7 @@
 
   function initGame() {
     step = 0; miss = 0; done = false; endWait = 0; finished = false;
-    ready = 0.8; hitStop = 0; shake = 0;
+    ready = 0.8; hitStop = 0; footFlash = 0;
     beatT = 0; beatDur = nextBeatDur(); beatPhase = 0; side = -1;
     courierProg = 0;
   }
@@ -68,7 +92,7 @@
   function stomp(inputSide) {
     if (ready > 0 || done || hitStop > 0 || finished) return;
     game.audio.play('se_tap', 0.05);
-    var inWindow = beatPhase > 0.32 && beatPhase < 0.68;
+    var inWindow = beatPhase > OPEN && beatPhase < CLOSE;
     var correctSide = inputSide === side;
     var zx = zoneX(side);
     if (inWindow && correctSide) {
@@ -76,17 +100,17 @@
       hitStop = 0.08;
       game.feedback.good(zx, BRIDGE_Y, { text: 'GOOD', color: C.good });
       game.fx.burst(zx, BRIDGE_Y, { color: C.gold, count: 12, speed: 260 });
-      game.audio.play('se_good', 0.32);
+      footFlash = 0.26;
+      game.audio.tone(inputSide < 0 ? 182 : 230, 0.12, { wave: 'triangle', slide: -90, volume: 0.2 });
       if (step === Math.ceil(TOTAL / 2)) game.fx.popup('HALFWAY!', CX, BRIDGE_Y - 220, { color: C.gold, size: 40 });
-      side = -side; beatT = 0; beatDur = nextBeatDur();
+      side = -side; beatT = 0; beatPhase = 0; beatDur = nextBeatDur();
       if (step >= TOTAL) { ok = true; finished = true; finish(); }
     } else {
       miss++;
       hitStop = 0.28;
       game.feedback.bad(zx, BRIDGE_Y, { text: 'MISS' });
-      shake = 0.24;
       game.audio.play('se_bad', 0.4);
-      side = -side; beatT = 0; beatDur = nextBeatDur();
+      side = -side; beatT = 0; beatPhase = 0; beatDur = nextBeatDur();
       if (miss >= MAX_MISS) { ok = false; finished = true; finish(); }
     }
   }
@@ -106,20 +130,26 @@
   }
 
   function drawZones(activeSide, phase) {
+    if (!activeSide) return;
+    var canStep = phase > OPEN && phase < CLOSE && hitStop <= 0;
+    var y = H * 0.76;
     for (var s = -1; s <= 1; s += 2) {
-      var x = zoneX(s);
-      var active = s === activeSide;
-      var glow = active && phase > 0.32 && phase < 0.68 && Math.floor(game.time.elapsed * 12) % 2 === 0;
-      game.draw.circle(x, BRIDGE_Y, 90, active ? (glow ? C.gold : '#ffd40044') : '#ffffff10');
-      game.draw.circle(x, BRIDGE_Y, 90, '#00000000');
+      var x = zoneX(s), active = s === activeSide;
+      game.draw.rect(x - 137, y - 85, 274, 170, active ? '#453749' : '#172638');
+      game.draw.rect(x - 137, y + 76, 274, 9, active ? C.gold : '#496778');
+      var col = active && canStep ? C.gold : C.white;
+      txt(s < 0 ? '左足' : '右足', x, y, 52, col);
+      if (active) txt(canStep ? 'いま踏む' : '次の足', x, y + 53, 32, col);
     }
+    txt('光った側をタップ', CX, H * 0.865, 42, C.white);
   }
 
   function drawCourier(x) {
-    game.draw.sprite(COURIER, { '#': C.white }, x, BRIDGE_Y - 100, 20, { anchor: 'center' });
+    var lift = Math.max(0, footFlash * 94);
+    game.draw.sprite(COURIER, PAL, x, deckY(x) - 153 - lift, 24, { anchor: 'center' });
   }
 
-  var demo = { t: 0, gx: zoneX(-1), gy: BRIDGE_Y, press: false, bt: 0, bd: 0.75, s: -1, prog: 0 };
+  var demo = { t: 0, gx: zoneX(-1), gy: H * 0.76, press: false, bt: 0, bd: 0.75, s: -1, prog: 0 };
   function stepDemo(dt) {
     demo.t += dt;
     var cyc = demo.t % 4.4;
@@ -128,7 +158,7 @@
     var p = demo.bt / demo.bd;
     beatPhase = Math.min(1, p);
     side = demo.s;
-    if (p > 0.32 && p < 0.68 && !demo.struck) {
+    if (p > OPEN && p < CLOSE && !demo.struck) {
       demo.struck = true;
       demo.gx = zoneX(demo.s); demo.press = true;
       demo.prog += 1 / TOTAL;
@@ -139,11 +169,12 @@
   }
 
   game.onUpdate(function(dt) {
+    footFlash = Math.max(0, footFlash - dt);
     var courierX = W * 0.15 + (W * 0.7) * Math.min(1, courierProg || 0);
 
     if (state === S.ATTRACT) {
-      bg();
       stepDemo(dt);
+      bg();
       drawZones(side, beatPhase);
       drawCourier(courierX);
       game.draw.hand(demo.gx, demo.gy, { press: demo.press, scale: 22 });
@@ -180,19 +211,21 @@
       ready -= dt;
       if (ready <= 0) game.audio.play('se_tap');
     } else if (!finished) {
+      var prev = beatPhase;
       beatT += dt;
       beatPhase = Math.min(1, beatT / beatDur);
+      if (prev <= OPEN && beatPhase > OPEN) {
+        game.audio.tone(side < 0 ? 380 : 490, 0.075, { wave: 'triangle', slide: -150, volume: 0.11 });
+      }
       if (beatPhase >= 1) {
         miss++;
         hitStop = 0.28;
         game.feedback.bad(zoneX(side), BRIDGE_Y, { text: 'MISS' });
-        shake = 0.24;
         game.audio.play('se_bad', 0.4);
-        side = -side; beatT = 0; beatDur = nextBeatDur();
+        side = -side; beatT = 0; beatPhase = 0; beatDur = nextBeatDur();
         if (miss >= MAX_MISS) { ok = false; finished = true; finish(); }
       }
     }
-    if (shake > 0) shake -= dt;
 
     bg();
     drawZones(finished ? 0 : side, beatPhase);
@@ -208,7 +241,6 @@
   });
 
   game.onStart(function() {
-    game.audio.melody([['E3', 0.3], ['G3', 0.3], ['B3', 0.3], ['E4', 0.6]], { tempo: 140, wave: 'square', volume: 0.06, loop: true });
     state = S.ATTRACT;
     initGame();
   });

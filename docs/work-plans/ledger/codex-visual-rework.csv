@@ -209,3 +209,4 @@ rhythm/K-DS-0039v2-winter-hall-rope-cheer.js,needs_review,同時入力の表示�
 rhythm/K-DS-0039v3-ship-wedding-clap-medley.js,needs_review,提灯と操作表示の同期を見直して再点検。花の提灯と下の輪を手拍子の判定に対応させ次の拍子の予告と打音を調整,Chromiumで甲板と提灯の表示を撮影,3種類の拍子で25回全PERFECTと倍率8・休符での入力と連打と無操作で失敗,unverified
 rhythm/K-DS-0042-relay-tower-gong.js,needs_review,山並みと中継塔と鐘突き番を描き直し遠い鐘の合図と着弾位置を同期・打鐘で次の塔が点灯,Chromiumで山あいと鐘の操作を撮影,8打連続でクリア・無操作と連打で失敗,unverified
 rhythm/K-DS-0042v3-plateau-relay-orb-flick.js,needs_review,中継所の受信皿と距離目盛りを対応させて1拍目の離す合図を追加・別の指でドラッグが途切れる問題を修正,Chromiumで高原と受信皿と操作盤を撮影,10個全PERFECTで中央に着地・別の指を加えても10個成功・短いドラッグと無操作で失敗,unverified
+rhythm/K-DS-0043-rope-bridge-footfall.js,needs_review,峡谷と板の吊り橋と飛脚を描き直し左右の足音と点灯を判定に同期・踏むたび橋が揺れる,Chromiumで峡谷と左右の操作表示を撮影,交互の10歩をミスなくクリア・逆側と連打と無操作で失敗,unverified
