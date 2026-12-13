@@ -164,3 +164,5 @@ rhythm/K-DS-0007-chorus-relay-hold.js,needs_review,合唱団を描き直し・�
 rhythm/K-DS-0007v2-ferry-boat-song-relay.js,needs_review,渡し舟の航跡を追加・聞く番と歌う番を表示・低音と高音をラベルで区別,Chromiumで舟と二種の歌唱台を確認,30Hzブラウザで4節の18音全PERFECT・放置と連打で失敗,unverified
 rhythm/K-DS-0007v3-dawn-coop-rooster-crow.js,needs_review,鶏舎に柵を描き足し・裏拍で離す指示と鳴き声の倍音を追加,Chromiumで鶏と息ゲージを確認,30Hzブラウザで息を溜めて裏拍に離し6回全PERFECT,unverified
 rhythm/K-DS-0008v2-red-soil-till-bot.js,needs_review,機体の金具と鍬の打音を追加・稼働中と排熱中を明示,Chromiumで左右の鍬と受付を確認,30Hzブラウザで休む小節を飛ばして15打全PERFECT・放置と連打で失敗,unverified
+rhythm/K-DS-0010v3-ice-shelf-penguin-cue.js,needs_review,氷山の稜線を描き足し・見張りの本物の合図に操作面を連動,Chromiumで氷棚と飛び込みの合図を確認,30Hzブラウザで本物の合図6回すべてPERFECT・放置と連打で失敗,unverified
+rhythm/K-DS-0011-street-strum-sync.js,needs_review,街角と奏者と弦楽器を描画・上下の矢印とコード音を追加・同じ拍への再入力の判定を修正,Chromiumで奏者と上下の合図を確認,30Hzブラウザで10回の上下スワイプ全成功・放置と連打で失敗,unverified
