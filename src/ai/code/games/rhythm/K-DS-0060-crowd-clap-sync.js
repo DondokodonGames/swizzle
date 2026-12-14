@@ -75,7 +75,7 @@
       shake = 0.24;
       game.audio.play('se_bad', 0.4);
       if (miss >= MAX_MISS) { ok = false; finished = true; finish(); }
-      else { beatT = 0; }
+      else { beatT = 0; beatPhase = 0; }
       return;
     }
     if (inWindow) {
@@ -85,14 +85,14 @@
       game.fx.burst(CX, ROW_Y, { color: C.gold, count: 10, speed: 240 });
       game.audio.play('se_good', 0.28);
       if (claps === Math.ceil(TOTAL / 2)) game.fx.popup('HALFWAY!', CX, ROW_Y - 220, { color: C.gold, size: 40 });
-      beatT = 0;
+      beatT = 0; beatPhase = 0;
     } else {
       miss++;
       hitStop = 0.24;
       game.feedback.bad(CX, ROW_Y, { text: 'MISS' });
       shake = 0.2;
       game.audio.play('se_bad', 0.4);
-      beatT = 0;
+      beatT = 0; beatPhase = 0;
       if (miss >= MAX_MISS) { ok = false; finished = true; finish(); }
     }
   }
@@ -115,13 +115,14 @@
     var raised = isStopRound();
     game.draw.circle(CX, ROW_Y - 40, 56, raised ? C.bad : C.white, 0.85);
     game.draw.sprite(FAN, { '#': C.ink }, CX, ROW_Y - 40, 22, { anchor: 'center' });
-    if (raised) txt('STOP', CX, ROW_Y - 130, 30, C.white);
+    if (raised) txt('止め！', CX, ROW_Y - 130, 50, C.white);
   }
 
   function drawHandsMeter(phase, stop) {
-    var blink = phase > 0.3 && phase < 0.7 && Math.floor(game.time.elapsed * 12) % 2 === 0;
+    var blink = !done && hitStop <= 0 && phase > 0.3 && phase < 0.7;
     var col = stop ? C.bad : (blink ? C.gold : '#ffffff44');
     game.draw.circle(CX, ROW_Y + 220, 70, col);
+    if (!done) txt(stop ? '手を止める' : blink ? 'いま手拍子' : '光ったらタップ', CX, ROW_Y + 350, 42, C.white);
   }
 
   var demo = { t: 0, gx: CX, gy: ROW_Y + 220, press: false, bt: 0, bd: 0.62, n: 0 };
@@ -197,7 +198,7 @@
           game.feedback.bad(CX, ROW_Y, { text: 'MISS' });
           shake = 0.2;
           game.audio.play('se_bad', 0.4);
-          beatT = 0;
+          beatT = 0; beatPhase = 0;
           if (miss >= MAX_MISS) { ok = false; finished = true; finish(); }
         }
       }
