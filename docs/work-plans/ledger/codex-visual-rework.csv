@@ -244,3 +244,4 @@ rhythm/K-GBA-0007v2-windmill-sail-duck.js,needs_review,麻袋と風車の帆に�
 rhythm/K-GBA-0008-echo-delay-dance.js,needs_review,遠近のあるダンスフロアと踊り手と番号付きのマスを描画・相方の足運びと拍音を同期・開始時刻と12拍判定を修正,Chromiumで描画確認・約12秒の単一モードで単体5800円基準未達と暫定判断・1プレイ100円は未検証,通常開始とタイトルで7.5秒待機後の両方で12拍クリア・誤入力と無操作と連打で失敗,unverified
 rhythm/K-GBA-0008v3-shadow-puppet-trail.js,needs_review,幕に布のひだと舞台の縁を描画・人形のドラッグ操作と赤待ち金進入を明示・師匠の移動後も有効な入力枠を表示,Chromiumで舞台と人形の描画を確認・16秒の単一演目のため単体5800円基準未達と暫定判断・1プレイ100円は未検証,22回全PERFECTで成功・早入りと無操作と連打で失敗,unverified
 rhythm/K-GBA-0009-realtime-step-trace.js,needs_review,提灯・櫓・太鼓と下駄の足跡を描画し楕円の案内を判定軌道と一致・開始猶予と離脱時の判定を統一,Chromiumで夜祭りの描画を確認・9秒の単一コースで単体5800円基準未達と暫定判断・100円での実プレイヤー評価なし,足型を一周なぞって100%クリア・無操作と中央押し続けと連打で失敗,unverified
+rhythm/K-GBA-0009v2-paddy-ridge-seedling-walk.js,needs_review,水田に遠近のある苗列を描画・子の掴み方と光る足型の判定を表示・踏み遅れ後の畦判定起点を更新,Chromiumで描画確認・単一コースのため単体5800円基準は未達と暫定判断・1回100円は実プレイヤー未評価,36歩全PERFECTで苗束4つを届けて成功・早踏みと無操作と連打で失敗,unverified
