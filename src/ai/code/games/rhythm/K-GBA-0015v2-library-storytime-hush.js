@@ -299,6 +299,12 @@
   function drawTop(t) {
     panel(40, 250, W - 80, 630, C.paper);
     // 本棚(左右)
+    for (var shelf = 0; shelf < 2; shelf++) {
+      var sx = shelf ? 669 : 64;
+      game.draw.rect(sx, 365, 345, 376, C.wood2, 0.75);
+      game.draw.rect(sx + 14, 376, 317, 350, C.ink, 0.22);
+      game.draw.rect(sx, 365, 345, 13, C.wood2);
+    }
     for (var r = 0; r < 2; r++) {
       game.draw.rect(76, 572 + r * 150, 324, 16, C.wood2);
       game.draw.rect(682, 572 + r * 150, 322, 16, C.wood2);
@@ -342,7 +348,18 @@
     var frame = askT > 0 ? TELLER_ASK : (pageT > 0 ? TELLER_PAGE : TELLER);
     var bob = hitStop > 0 ? 0 : Math.sin(t * 2.2) * 4;
     game.draw.sprite(frame, TPAL, TELLX, TELLY + bob, 14, { anchor: 'center' });
-    if (pageT > 0) game.draw.rect(TELLX - 10, TELLY - 20 - pageT * 120, 96, 60, C.white, 0.9);
+    var bookY = TELLY + 33 + bob;
+    rrect(TELLX - 82, bookY - 27, 164, 72, 12, C.wood2);
+    game.draw.rect(TELLX - 73, bookY - 22, 146, 58, C.white);
+    game.draw.line(TELLX, bookY - 22, TELLX, bookY + 36, C.dim, 4);
+    for (var row = 0; row < 3; row++) {
+      game.draw.line(TELLX - 62, bookY - 12 + row * 13, TELLX - 10, bookY - 12 + row * 13, C.dim, 3);
+      game.draw.line(TELLX + 10, bookY - 12 + row * 13, TELLX + 62, bookY - 12 + row * 13, C.dim, 3);
+    }
+    if (pageT > 0) {
+      game.draw.rect(TELLX, bookY - 20 - pageT * 120, 69, 57, C.white, 0.9);
+      game.draw.line(TELLX, bookY - 20 - pageT * 120, TELLX + 69, bookY - 20 - pageT * 120, C.dim, 3);
+    }
     // 吹き出し: 予告は「…」、合図で「?」
     var warnNow = false;
     for (var q = 0; q < cues.length; q++) if (cues[q].warned && !cues[q].fired && !cues[q].res) warnNow = true;
@@ -511,7 +528,13 @@
 
     drawScene(t);
     drawHud();
-    if (readyT > 0) label(readyT > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.475, 104, C.ink);
+    if (!over) {
+      var releaseNow = running && hitStop <= 0 && cues.some(function(cue) {
+        return !cue.res && Math.abs(songT - cue.beat * SPB) <= GOOD_W;
+      });
+      var instruction = !held ? '膝を押さえる' : releaseNow ? '離して、すぐ押し直す' : '金の小ランプまで押し続ける';
+      label(instruction, W / 2, H * 0.48, 42, releaseNow && held ? C.blue : C.ink);
+    }
     if (over && won) label('FINISH', W / 2, H * 0.475, 100, C.pink);
   });
 
