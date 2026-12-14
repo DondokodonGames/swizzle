@@ -281,3 +281,4 @@ rhythm/K-X-0001-drum-center-rim-call.js,needs_review,太鼓台と太鼓の革と
 rhythm/K-X-0001v2-harbor-taiko-lantern-pick.js,needs_review,港の船に航跡と遠景のマストを描画・左右の打面と大きい提灯を打つ有効時間を表示,Chromiumで描画確認・約17秒の単一モードで単体5800円は未達と暫定判断・100円は実プレイヤー未評価,入れ替わりを含む全20回PERFECT・小さい提灯と無操作と連打では失敗,unverified
 rhythm/K-X-0001v3-estuary-ferry-drum-call.js,needs_review,河口に葦と舟の船板を描画・円相の四角と丸を舟縁と太鼓の入力表示に対応,Chromiumで描画確認・約19秒の単一モードで単体5800円は未達と暫定判断・100円は実プレイヤー未評価,舟縁26打と太鼓16打全PERFECTで16人乗船・無操作と連打では失敗,unverified
 rhythm/K-X-0002-drum-steady-pulse.js,needs_review,回転する歯車と稽古役を描画・面を覆わない光輪・中央と縁を文字で表示し発光と判定を同期,Chromiumで描画確認・約9秒の単一モードで単体5800円は未達と暫定判断・100円は実プレイヤー未評価,正しい面と時刻で8打クリア・早い誤打と無操作と連打では失敗,unverified
+rhythm/K-X-0002v2-mill-loft-pestle-drop.js,needs_review,粉ひき小屋の柱と漏斗に陰影を描画・丸い杵と二股を明示・落とす拍と粉袋の見送りを表示,Chromiumで描画確認・約16秒の単一モードで単体5800円は未達と暫定判断・100円は実プレイヤー未評価,搗き10回全PERFECTと粉袋2回見送り・杵違いと無操作と連打では失敗,unverified
