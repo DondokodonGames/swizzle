@@ -38,11 +38,22 @@
     game.draw.text(str, x, y, { size: sz, color: color, bold: true, align: align || 'center' });
   }
 
-  var DRUM_SPRITE = ['.####.', '######', '######', '.####.'];
+  var DRUM_SPRITE = ['..FFFFFF..', '.FHHHHHHF.', 'FHHHHHHHHF', 'FFFFFFFFFF', '.WLWLWLWW.', '.WWLWLWLW.', '..WWWWWW..', '...L..L...', '..LL..LL..'];
 
   function bg() {
     game.draw.gradient(0, H, [[0, C.sky1], [0.5, C.sky2], [1, C.valley]]);
-    game.draw.rect(0, H * 0.42, W, 8, C.mist, 0.3);
+    game.draw.circle(W * 0.23, H * 0.23, 55, '#e4d2b7');
+    for (var ridge = 0; ridge < 7; ridge++) {
+      game.draw.circle(ridge * 192 - 80, H * (0.56 + (ridge % 2) * 0.06), 222 + (ridge % 3) * 47, ridge % 2 ? '#18213d' : '#27355a');
+    }
+    for (var fog = 0; fog < 7; fog++) {
+      var drift = (game.time.elapsed * (95 + fog * 21) + fog * 237) % (W + 410) - 410;
+      game.draw.rect(drift, H * 0.38 + fog * 77, 410, 42 + fog * 6, C.mist, 0.42);
+    }
+    game.draw.rect(DRUM_X - 225, DRUM_Y + 164, 450, 22, C.drumFar);
+    for (var plank = -4; plank <= 4; plank++) {
+      game.draw.line(DRUM_X + plank * 42, DRUM_Y + 171, DRUM_X + plank * 44, DRUM_Y + 244, C.drumFar, 8);
+    }
     for (var i = 0; i < 5; i++) game.draw.rect(0, H * 0.3 + i * 26, W, 2, '#ffffff05');
   }
 
@@ -50,7 +61,7 @@
   function makePhrase(n) {
     var gaps = [];
     var base = Math.max(0.42, 0.62 - phrase * 0.05);
-    for (var i = 0; i < n; i++) gaps.push(base);
+    for (var i = 0; i < n; i++) gaps.push(base + (phrase > 0 && i % 3 === 1 ? 0.22 : 0));
     return gaps;
   }
 
@@ -94,8 +105,8 @@
   game.onTap(function(x, y) {
     if (state === S.ATTRACT) { game.audio.play('se_coin'); state = S.PLAYING; initGame(); return; }
     if (state === S.RESULT) { state = S.ATTRACT; initGame(); demo.t = 0; return; }
-    if (state === S.PLAYING) onDrumTap();
   });
+  game.onPress(onDrumTap);
 
   function finish() {
     if (done) return;
@@ -110,7 +121,7 @@
       callT -= dt;
       if (callT <= 0) {
         pulseR = 60;
-        game.audio.play('se_tap', 0.35);
+        game.audio.tone('C3', 0.16, { wave: 'triangle', volume: 0.16 });
         callIdx++;
         if (callIdx > phraseBeats.length) { phase = 'echo'; echoWinT = 0; }
         else callT = phraseBeats[callIdx - 1] || 0.5;
@@ -132,10 +143,12 @@
   }
 
   function drawDrum() {
-    game.draw.circle(DRUM_X, DRUM_Y, 170, C.drumFar, 0.5);
-    if (pulseR > 0) game.draw.circle(DRUM_X, DRUM_Y, 140 + (60 - pulseR), C.hit, Math.max(0, pulseR / 60) * 0.5);
-    game.draw.sprite(DRUM_SPRITE, { '#': C.drumNear }, DRUM_X, DRUM_Y, 26, { anchor: 'center' });
-    if (pulseR > 0) pulseR = Math.max(0, pulseR - 240 * (1 / 60));
+    var calling = state === S.ATTRACT ? demo.dPhase === 'call' : phase === 'call';
+    var farX = W * 0.74, farY = H * 0.31;
+    if (pulseR > 0) game.draw.circle(calling ? farX : DRUM_X, calling ? farY : DRUM_Y, (calling ? 56 : 140) + (60 - pulseR), C.hit, pulseR / 120);
+    var drumPal = { F: '#442534', H: '#f5dcb3', W: C.drumNear, L: C.drumFar };
+    game.draw.sprite(DRUM_SPRITE, drumPal, farX, farY, 12, { anchor: 'center', alpha: calling ? 1 : 0.6 });
+    game.draw.sprite(DRUM_SPRITE, drumPal, DRUM_X, DRUM_Y, 30, { anchor: 'center' });
   }
 
   var demo = { t: 0, gx: DRUM_X, gy: DRUM_Y + 220, press: false, dPhase: 'call', dGaps: [0.55, 0.55, 0.55], dCallIdx: 0, dEchoIdx: 0, dT: 0.5 };
@@ -173,7 +186,7 @@
       bg();
       stepDemo(dt);
       drawDrum();
-      game.draw.hand(demo.gx, demo.gy, { press: demo.press, scale: 15 });
+      game.draw.hand(demo.gx, demo.press ? DRUM_Y : demo.gy, { press: demo.press, scale: 15 });
       txt(GAME_TITLE, W / 2, H * 0.08, 44, C.white);
       txt('BEST ' + (game.best > 0 ? game.best : '-'), W / 2, H * 0.12, 24, C.gold);
       if (Math.floor(game.time.elapsed * 1.8) % 2 === 0) {
@@ -220,7 +233,7 @@
     if (phase === 'echo' && !finished) {
       game.draw.circle(W * 0.5, H * 0.78, 14, C.hit, 0.8 + 0.2 * Math.sin(game.time.elapsed * 12));
     }
-    if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.5, 58, C.gold);
+    if (!done) txt(phase === 'echo' ? '同じ間隔でタップ' : '対岸の間隔を覚える', W / 2, H * 0.73, 44, C.gold);
   });
 
   game.onStart(function() {
