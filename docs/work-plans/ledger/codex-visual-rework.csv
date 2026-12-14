@@ -231,3 +231,4 @@ rhythm/K-DS-0058v3-storehouse-temari-drop.js,needs_review,左右中央の穴と�
 rhythm/K-DS-0060-crowd-clap-sync.js,needs_review,手拍子の点灯を入力判定に同期し最後の止めを文字で区別・打った直後の拍表示をリセット,Chromiumで指揮者と操作表示を撮影,11打と最後の休止でクリア・最後の指示中に3回打つと失敗・無操作でも失敗,unverified
 rhythm/K-DS-0060v2-chapel-choir-clap-hush.js,needs_review,礼拝堂の手元に手拍子と静止を表示し休止中のこだまを聞き分ける進行を明確化,Chromiumで礼拝堂と手元の表示を撮影,16拍全PERFECT・静止5回と復帰5回・静止中に叩くと敗北・連打と無操作で敗北,unverified
 rhythm/K-DS-0061-broadcast-relay-cue.js,needs_review,放送卓と技師を描き直し本物の灯が外枠に達した時だけ切り替え可能にし鐘の音を追加,Chromiumで放送卓と信号灯を撮影,6回切替で成功・正しい灯の早押しと偽の灯で3ミス終了・無操作で時間切れ,unverified
+rhythm/K-DS-0061v2-night-station-chime-rope.js,needs_review,曲間に引く合図と通常区間の離す合図を表示し消灯回は拍を数える・綱を持つ指を固定,Chromiumで夜の駅と放送卓を撮影,全4曲間8判定PERFECT・別の指を足しても成功・早離しと連打と無操作で失敗,unverified

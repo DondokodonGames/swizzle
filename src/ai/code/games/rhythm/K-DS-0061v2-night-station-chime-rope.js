@@ -237,17 +237,18 @@ var STYLE = { bg: ['#070b1e', '#141d44', '#2b2c5c'], main: ['#ffb45a', '#5fd4ff'
   }
 
   // ---- 入力 ----
-  game.onPress(function(x, y) {
+  var ropeFinger;
+  game.onPress(function(x, y, id) {
     armed = true;
-    if (state !== S.PLAYING || over || readyT > 0) return;
+    if (state !== S.PLAYING || over || readyT > 0 || pulling) return;
     pressAction();
+    if (pulling) ropeFinger = id;
     if (pulling) game.fx.burst(ROPE_X, HANDLE_Y + 70, { color: C.rope, count: 5, speed: 140 });
   });
-  game.onRelease(function(x, y) {
-    if (state !== S.PLAYING) { pulling = false; return; }
-    var was = pulling;
+  game.onRelease(function(x, y, id) {
+    if (state !== S.PLAYING || !pulling || id !== ropeFinger) return;
     releaseAction();
-    if (was && !over) game.audio.tone(260, 0.05, { wave: 'triangle', volume: 0.04 });
+    if (!over) game.audio.tone(260, 0.05, { wave: 'triangle', volume: 0.04 });
   });
   game.onTap(function(x, y) {
     armed = true;
@@ -385,11 +386,19 @@ var STYLE = { bg: ['#070b1e', '#141d44', '#2b2c5c'], main: ['#ffb45a', '#5fd4ff'
     var lit = lampT > 0 && running ? lampPos : -1;
     feelLamps(150, y - 20, cur, lit, 34, 1);
     // つなぎの間: 次の曲の頭(離す拍)を緑の輪で示す
-    if (seg.kind === 'hold') {
+    var h = holds[hIdx];
+    if (seg.kind === 'hold' && h && h.ticks) {
       var gx = 150 + seg.meter * 102;
       game.draw.circle(gx, y - 20, 40, C.mint, 0.3 + 0.2 * Math.sin(t * 10));
       game.draw.circle(gx, y - 20, 26, C.ink);
       game.draw.circle(gx, y - 20, 18, C.mint, 0.8);
+    }
+    if (running && !over && h && (h.state === 'pending' || h.state === 'holding')) {
+      var pullNow = h.state === 'pending' && Math.abs(songT - h.press) <= GOOD_W && hitStop <= 0;
+      var releaseNow = h.state === 'holding' && h.ticks && Math.abs(songT - h.release) <= GOOD_W;
+      var cue = pullNow ? 'いま綱を引く' : releaseNow ? 'いま離す' :
+        h.state === 'holding' ? (h.ticks ? '拍を数えて押し続ける' : '灯が消えたら心の中で数える') : '曲の切れ目まで待つ';
+      label(cue, W / 2, H - 120, 40, pullNow || releaseNow ? C.mint : C.pale);
     }
     if (annT > 0 && annNext) {
       var bl = Math.floor(t * 8) % 2 === 0 ? 1 : 0.35;
