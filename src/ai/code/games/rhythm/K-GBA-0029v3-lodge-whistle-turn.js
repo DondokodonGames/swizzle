@@ -366,8 +366,14 @@
         game.draw.line(wx + 18 + r * 28, ry, wx + 10 + r * 28, ry + 14, C.rain, 3);
       }
       game.draw.rect(wx + 86, 258, 8, 112, '#ffffff');
+      game.draw.rect(wx, 310, 180, 5, '#ffffff');
+      game.draw.rect(wx - 12, 368, 204, 13, C.wood);
+      game.draw.line(wx + 15, 293, wx + 50, 268, '#ffffff', 3, 0.6);
     }
     game.draw.rect(0, 398, W, 6, C.wood, 0.6);
+    for (var beam = 0; beam < 4; beam++) {
+      game.draw.rect(70 + beam * 300, 230, 19, 168, C.wood, 0.65);
+    }
     // 板張りの床(奥ほど板が細い)
     var yy = 404, gap = 22;
     while (yy < H * 0.73) { game.draw.line(0, yy, W, yy, C.plank, 2); yy += gap; gap *= 1.09; }
@@ -475,6 +481,12 @@
     if (next && clock >= 0 && next.t - clock < SPB && ph !== 2) {
       var q = Math.max(0, (next.t - clock) / SPB);
       arc(PAD_X, PAD_Y, PAD_R + 6 + q * 90, C.me, 7, 1);
+    }
+    if (state === S.PLAYING && !over) {
+      var onBeat = next && Math.abs(next.t - clock) <= GOOD_W;
+      var instruction = ph === 2 ? '光った矢印を押す！' : onBeat ? '真ん中で足踏み！' :
+        ph === 1 ? '笛が鳴るまで方向は待つ' : '裏拍で真ん中を押す';
+      label(instruction, W / 2, H * 0.963, 38, ph === 2 || onBeat ? C.hot : '#46342b');
     }
     for (var d = 0; d < 4; d++) {
       var px = PAD_X + DX[d] * AOX, py = PAD_Y + DY[d] * AOY;
