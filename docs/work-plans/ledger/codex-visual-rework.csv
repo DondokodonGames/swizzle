@@ -234,3 +234,4 @@ rhythm/K-DS-0061-broadcast-relay-cue.js,needs_review,放送卓と技師を描き
 rhythm/K-DS-0061v2-night-station-chime-rope.js,needs_review,曲間に引く合図と通常区間の離す合図を表示し消灯回は拍を数える・綱を持つ指を固定,Chromiumで夜の駅と放送卓を撮影,全4曲間8判定PERFECT・別の指を足しても成功・早離しと連打と無操作で失敗,unverified
 rhythm/K-DS-0061v3-projection-booth-reel-count.js,needs_review,クランクの操作範囲と回す指を固定・中心横断の誤カウントを防ぎ離す判定を表示,Chromiumで映写室とクランクを撮影,4巻全PERFECT・数違いと早離しと無操作で失敗,unverified
 rhythm/K-DS-0062-pulse-arrow-step.js,needs_review,光の床とダンサーを描き直し方向記号を見直して最後の4分の1でのみ方向と拍を判定・成功音を方向別に変更,Chromiumで光の床とプレイを撮影,8回成功・正しい向きでも早すぎるスワイプと逆方向と無操作で敗北,unverified
+rhythm/K-DS-0062v2-underground-mall-glow-route.js,needs_review,曲がる列の足元を判定に合わせて点灯し移動中の指を固定,Chromiumで地下通路と曲がる列を撮影,ドラッグとタップで各26回全PERFECT・早すぎる操作と無操作で失敗,unverified
