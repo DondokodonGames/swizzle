@@ -327,6 +327,13 @@
     game.draw.rect(800, 300, 170, 220, C.fog, 0.18);
     edge([[800, 300], [970, 300], [970, 520], [800, 520]], C.woodD, 8);
     game.draw.line(885, 300, 885, 520, C.woodD, 6);
+    game.draw.rect(102, 688, 162, 15, C.woodD);
+    for (var book = 0; book < 4; book++) {
+      var bookX = 109 + book * 35;
+      var height = 64 + (book % 3) * 13;
+      game.draw.rect(bookX, 688 - height, 28, height, book % 2 ? C.hillD : C.rail);
+      game.draw.rect(bookX + 3, 699 - height, 22, 6, C.chalk);
+    }
     // 床(板目は消失点へ)
     face([[90, 880], [990, 880], [1080, 980], [0, 980]], C.floorA, null, 5);
     game.draw.rect(0, 980, W, H - 980, C.floorA);
@@ -465,6 +472,9 @@
       var lit = myKeyT > 0 && myKey === k;
       var bad = flashT > 0 && failKey === k;
       face(q, bad ? C.white : (lit ? C.yel : (live ? C.key : C.keyD)), C.ink, 4);
+      var center = keyCenter(k);
+      game.draw.circle(center.x, center.y - 13, 7, C.woodD);
+      game.draw.line(center.x - 16, center.y + 13, center.x + 14, center.y + 11, C.chalk, 3, 0.38);
       face([[q[3][0], q[3][1]], [q[2][0], q[2][1]], [q[2][0], q[2][1] + 14], [q[3][0], q[3][1] + 14]], C.keyD, null, 2);
     }
     if (rd) {
@@ -505,6 +515,10 @@
     drawRuler();
     drawRep();
     drawXylo();
+    if (state === S.PLAYING && !over) {
+      var stage = where();
+      label(stage.resp ? '同じ回数を拍に合わせて打つ' : '先生が打つ回数を数える', W / 2, H * 0.961, 37, C.chalk);
+    }
   }
 
   function drawResult(showTap) {
