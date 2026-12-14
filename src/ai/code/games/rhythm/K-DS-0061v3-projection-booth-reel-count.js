@@ -174,7 +174,7 @@ var STYLE = { bg: ['#140c26', '#33194a', '#5e2848'], main: ['#ffd23f', '#3ec7ff'
       rd.state = 'miss'; rd.pick = counter; missFx(); return 'miss';
     }
     rd.pick = counter;
-    if (counter !== rd.n) { rd.state = 'miss'; missFx(); return 'miss'; }
+    if (off > GOOD_W || counter !== rd.n) { rd.state = 'miss'; missFx(); return 'miss'; }
     rd.state = 'ok'; corrects++; cheerT = 0.8;
     var bonus = rd.n * 20 + rIdx * 50;
     if (Math.abs(off) <= PERFECT_W) {
@@ -212,24 +212,28 @@ var STYLE = { bg: ['#140c26', '#33194a', '#5e2848'], main: ['#ffd23f', '#3ec7ff'
 
   // ---- 入力 ----
   function angAt(x, y) { return Math.atan2(y - CRANK_Y, x - CRANK_X); }
-  game.onPress(function(x, y) {
+  var crankFinger;
+  game.onPress(function(x, y, id) {
     armed = true;
-    if (state !== S.PLAYING || over || readyT > 0) return;
+    if (state !== S.PLAYING || over || readyT > 0 || holding || hitStop > 0) return;
+    var radius = Math.hypot(x - CRANK_X, y - CRANK_Y);
+    if (radius < 50 || radius > CRANK_R + 64) return;
+    crankFinger = id;
     holding = true; lastAng = angAt(x, y);
     game.fx.burst(x, y, { color: C.steelHi, count: 4, speed: 120 });
   });
-  game.onMove(function(x, y) {
-    if (state !== S.PLAYING || !holding || over) return;
-    if (Math.hypot(x - CRANK_X, y - CRANK_Y) < 50) return;
+  game.onMove(function(x, y, id) {
+    if (state !== S.PLAYING || !holding || id !== crankFinger || over) return;
+    if (Math.hypot(x - CRANK_X, y - CRANK_Y) < 50) { lastAng = null; return; }
     var a = angAt(x, y);
-    var d = a - lastAng;
+    var d = lastAng === null ? 0 : a - lastAng;
     while (d > Math.PI) d -= Math.PI * 2;
     while (d < -Math.PI) d += Math.PI * 2;
     lastAng = a;
     if (turn(d) !== 0) game.fx.burst(CRANK_X + Math.cos(crankAng) * CRANK_R, CRANK_Y + Math.sin(crankAng) * CRANK_R, { color: C.beam, count: 3, speed: 100 });
   });
-  game.onRelease(function(x, y) {
-    if (state !== S.PLAYING) { holding = false; return; }
+  game.onRelease(function(x, y, id) {
+    if (state !== S.PLAYING || !holding || crankFinger !== id) return;
     var r = releaseAction();
     if (r === 'none') game.audio.tone(420, 0.03, { wave: 'triangle', volume: 0.03 });
   });
@@ -386,7 +390,12 @@ var STYLE = { bg: ['#140c26', '#33194a', '#5e2848'], main: ['#ffd23f', '#3ec7ff'
     // 円盤
     var stop = flashT > 0;
     var R = CRANK_R * (stop ? 1 + (flashT / HIT_STOP) * 0.15 : 1);
-    if (tele) game.draw.circle(CRANK_X, CRANK_Y, R + 30 + Math.sin(t * 24) * 6, C.beam, 0.35);
+    var cue = tele && running && !over && Math.abs(songT - rd.cut) <= GOOD_W;
+    if (tele) game.draw.circle(CRANK_X, CRANK_Y, R + 30 + Math.sin(t * 24) * 6, cue ? C.cool : C.beam, cue ? 0.65 : 0.35);
+    if (running && !over) {
+      label(cue ? 'いま離す' : tele ? '切れ目まで待つ' : 'クランクを回して拍を数える',
+        W / 2, H - 62, 38, cue ? C.cool : C.white);
+    }
     game.draw.circle(CRANK_X, CRANK_Y, R + 10, stop && Math.floor(t * 20) % 2 === 0 ? C.white : C.ink);
     game.draw.circle(CRANK_X, CRANK_Y, R, C.steel);
     game.draw.circle(CRANK_X - 30, CRANK_Y - 34, R * 0.6, C.steel2, 0.5);
