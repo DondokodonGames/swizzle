@@ -236,3 +236,4 @@ rhythm/K-DS-0061v3-projection-booth-reel-count.js,needs_review,クランクの�
 rhythm/K-DS-0062-pulse-arrow-step.js,needs_review,光の床とダンサーを描き直し方向記号を見直して最後の4分の1でのみ方向と拍を判定・成功音を方向別に変更,Chromiumで光の床とプレイを撮影,8回成功・正しい向きでも早すぎるスワイプと逆方向と無操作で敗北,unverified
 rhythm/K-DS-0062v2-underground-mall-glow-route.js,needs_review,曲がる列の足元を判定に合わせて点灯し移動中の指を固定,Chromiumで地下通路と曲がる列を撮影,ドラッグとタップで各26回全PERFECT・早すぎる操作と無操作で失敗,unverified
 rhythm/K-GBA-0001v2-cloud-sling-return.js,needs_review,打点の輪と離す合図を判定に同期し引く方向を案内・操作中の指を固定して指を離す座標を反映,Chromiumで観測所と操作欄を撮影,17個全PERFECT・左右逆への発射と無操作で失敗,unverified
+rhythm/K-GBA-0002v3-shearing-shed-tuft-spot.js,needs_review,刈り残しの描画線にタップ判定を合わせ輪の点灯を判定と同期,Chromiumで毛刈り小屋と刈り跡を撮影,13本すべてPERFECT・違う毛と無操作で3ミス終了,unverified
