@@ -292,6 +292,9 @@
     dotRing(W * 0.83, H * 0.2, 70, WHITE, 24, 10);
     dotRing(W * 0.83, H * 0.2, 44, WHITE, 16, 10);
     game.draw.rect(W * 0.83 - 14, H * 0.2 - 14, 28, 28, WHITE);
+    for (var hill = 0; hill < 7; hill++) {
+      game.draw.circle(hill * 188 - 25, BAND_FIELD + 28, 96 + (hill % 3) * 28, GRN, 0.23);
+    }
     // 遠くの丘(点線)
     for (var x = 0; x < W; x += 24) {
       var hy = BAND_FIELD - 30 - Math.sin(x * 0.006 + 1) * 40;
@@ -304,7 +307,11 @@
       var off = (row * 37) % step;
       for (var fx = off; fx < W; fx += step) {
         var sway = Math.sin(el * 1.6 + fx * 0.02 + row) * (2 + row) - bob * (row / 7);
-        game.draw.rect(fx + sway, ry, s, s, YEL);
+        if (row >= 3) {
+          game.draw.line(fx + sway, ry + s, fx, ry + s * 3, GRN, 3);
+          game.draw.circle(fx + sway, ry, s * 0.66, YEL);
+          game.draw.circle(fx + sway, ry, s * 0.25, WHITE);
+        } else game.draw.rect(fx + sway, ry, s, s, YEL);
         if (row > 3) game.draw.rect(fx + sway + s, ry - s, s, s, YEL);
       }
     }
@@ -316,9 +323,10 @@
       game.draw.rect(cx + 6 + sw, FLOWER_Y + 110, 45, 10, YEL);
       for (var p = 0; p < 9; p++) {
         var a = p / 9 * Math.PI * 2;
-        game.draw.rect(cx + sw + Math.cos(a) * 34 - 9, FLOWER_Y + 14 + Math.sin(a) * 18 - 9, 18, 18, YEL);
+        game.draw.circle(cx + sw + Math.cos(a) * 34, FLOWER_Y + 14 + Math.sin(a) * 20, 16, YEL);
       }
-      game.draw.rect(cx + sw - 12, FLOWER_Y + 2, 24, 24, YEL);
+      game.draw.circle(cx + sw, FLOWER_Y + 14, 17, WHITE);
+      game.draw.circle(cx + sw, FLOWER_Y + 14, 7, INK);
     }
     // 草地(親指ゾーン)
     for (var gx = 0; gx < W; gx += 36) {
@@ -496,7 +504,14 @@
     drawKid(run);
     drawHud(run);
     scan();
-    if (state === S.PLAYING && readyT > 0) txt(readyT > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.45, 120, WHITE);
+    if (state === S.PLAYING && !over && halt <= 0) {
+      var target = current(run);
+      if (target) {
+        var canSwing = readyT <= 0 && Math.abs(run.songT - target.tRest) <= GOODW;
+        game.draw.rect(0, H * 0.915, W, 85, INK, 0.8);
+        txt(canSwing ? '花の列をタップ！' : '蝶が花にとまるまで待つ', W / 2, H * 0.948, 42, canSwing ? YEL : WHITE);
+      }
+    }
     if (over || state === S.RESULT) drawResult();
   });
 
