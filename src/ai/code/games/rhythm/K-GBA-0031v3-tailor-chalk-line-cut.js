@@ -393,6 +393,12 @@
     game.draw.sprite(SPOOL, { w: C.wood, t: C.gold }, 890, 640, 16, { anchor: 'center' });
     game.draw.rect(0, 712, W, 40, C.wood);
     game.draw.rect(0, 752, W, 12, C.blk, 0.6);
+    for (var grain = 0; grain < 9; grain++) {
+      var gx = 48 + grain * 123;
+      game.draw.line(gx, 728 + grain % 3 * 5, gx + 82, 733 + grain % 3 * 5, C.blk, 2, 0.33);
+    }
+    game.draw.rect(32, 682, 240, 20, C.gold);
+    for (var tick = 0; tick < 12; tick++) game.draw.rect(40 + tick * 19, 682, 3, tick % 3 === 0 ? 15 : 9, C.blk);
   }
 
   function drawLane() {
@@ -469,6 +475,9 @@
     // 合印
     game.draw.rect(CX - 20, CY - 20, 40, 40, C.blk);
     game.draw.rect(CX - 12, CY - 12, 24, 24, c.syn ? C.red : C.cream);
+    if (state === S.PLAYING && !R.over && R.stop <= 0 && Math.abs(R.bp - c.b) * SPB <= WIN_G) {
+      ring8(CX, CY, NOTCH_R + 13, C.cream, 11);
+    }
   }
 
   function drawCutting() {
@@ -543,6 +552,7 @@
     drawBeatCells();
     drawDecor();
     drawLane();
+    if (state === S.PLAYING && !R.over) txt('輪が閉じる拍に、矢印へ一筆で切る', W / 2, H * 0.957, 38, C.cream);
   }
 
   function drawHud() {
