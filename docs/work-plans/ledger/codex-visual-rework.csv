@@ -283,3 +283,4 @@ rhythm/K-X-0001v3-estuary-ferry-drum-call.js,needs_review,河口に葦と舟の�
 rhythm/K-X-0002-drum-steady-pulse.js,needs_review,回転する歯車と稽古役を描画・面を覆わない光輪・中央と縁を文字で表示し発光と判定を同期,Chromiumで描画確認・約9秒の単一モードで単体5800円は未達と暫定判断・100円は実プレイヤー未評価,正しい面と時刻で8打クリア・早い誤打と無操作と連打では失敗,unverified
 rhythm/K-X-0002v2-mill-loft-pestle-drop.js,needs_review,粉ひき小屋の柱と漏斗に陰影を描画・丸い杵と二股を明示・落とす拍と粉袋の見送りを表示,Chromiumで描画確認・約16秒の単一モードで単体5800円は未達と暫定判断・100円は実プレイヤー未評価,搗き10回全PERFECTと粉袋2回見送り・杵違いと無操作と連打では失敗,unverified
 rhythm/K-X-0002v3-woodcutter-stump-relay.js,needs_review,作業場の丸太と切り株の樹皮を描画・小鳥は中央で葉は縁と表示し入力受付時に合図,Chromiumで描画確認・約18秒の単一モードで単体5800円は未達と暫定判断・100円は実プレイヤー未評価,中央9回と縁9回全PERFECT・面違いと無操作と連打で失敗,unverified
+rhythm/K-X-0003-drum-density-rush.js,needs_review,機関室の配管と排熱口を描画・中央と縁と入力時期を表示・拍の精度で判定し音色を分ける,Chromiumで描画確認・約10秒の単一モードで単体5800円は未達・100円は実プレイヤー未評価,正しいタイミングで12打成功・面違いと無操作と連打で失敗,unverified

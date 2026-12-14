@@ -42,6 +42,16 @@
     for (var i = 0; i < 5; i++) {
       game.draw.rect(0, H * 0.08 + i * 30, W, 2, '#ff5a1a' + (intensity > 0.5 ? '18' : '08'));
     }
+    for (var pipe = 0; pipe < 4; pipe++) {
+      var x = pipe < 2 ? 70 + pipe * 90 : W - 70 - (pipe - 2) * 90;
+      game.draw.rect(x - 31, H * 0.2, 62, H * 0.6, '#3d2833');
+      game.draw.rect(x - 18, H * 0.2, 12, H * 0.6, '#987068');
+      for (var joint = 0; joint < 5; joint++) game.draw.rect(x - 36, H * 0.24 + joint * 250, 72, 15, '#694450');
+    }
+    for (var vent = 0; vent < 7; vent++) {
+      game.draw.rect(DX - 185 + vent * 58, H * 0.71, 28, 67, '#291923');
+      game.draw.rect(DX - 180 + vent * 58, H * 0.73, 18, 24, C.spark, 0.28 + intensity * 0.65);
+    }
     // 常時アニメ(ATTRACTが静止して見えないようにする明滅)
     var pulse = 0.5 + 0.5 * Math.sin(game.time.elapsed * 2.3);
     game.draw.rect(0, 0, W, H, C.spark, 0.02 + 0.04 * pulse);
@@ -64,18 +74,34 @@
     ready = 0.8; hitStop = 0; shake = 0; milestoneShown = false; hitFlash = null; flashT = 0;
   }
 
+  function inWindow(p) { return p >= 0.72 && p <= 1.15; }
+
+  function drawBeatCue(kind, progress) {
+    var tint = kind === 'center' ? C.gold : '#83dbff';
+    var width = 380, x = DX - width / 2, y = H * 0.69;
+    game.draw.rect(x, y, width, 14, C.drumRim);
+    game.draw.rect(x, y, Math.min(1, progress / 1.15) * width, 14, tint);
+    labelBeat(kind, inWindow(progress), tint);
+  }
+
+  function labelBeat(kind, live, tint) {
+    txt((live ? '今：' : '次：') + (kind === 'center' ? '中央' : '縁'), DX, H * 0.65, 49, tint);
+  }
+
   function tryHit(x, y) {
     if (ready > 0 || done || finished || hitStop > 0) return;
     var d = Math.hypot(x - DX, y - DY);
     var zone = d <= R_IN ? 'center' : (d <= R_OUT ? 'rim' : null);
     if (!zone) { game.audio.play('se_tap', 0.06); return; }
     var p = beatT / interval;
-    var win = p >= 0.4 && p <= 1.15;
+    var win = inWindow(p);
     hitFlash = zone; flashT = 0.12;
     if (win && zone === expected) {
       streak++;
       hitStop = 0.05;
-      game.feedback.good(DX, DY, { text: streak % 4 === 0 ? 'PERFECT' : 'GOOD', color: streak % 4 === 0 ? C.gold : C.good });
+      var perfect = Math.abs(1 - p) <= 0.09;
+      game.feedback.good(DX, DY, { text: perfect ? 'PERFECT' : 'GOOD', color: perfect ? C.gold : C.good });
+      game.audio.tone(zone === 'center' ? 122 : 588, 0.1, { wave: 'triangle', volume: 0.15 });
       game.audio.play(streak % 4 === 0 ? 'se_milestone' : 'se_good', 0.3);
       interval = Math.max(0.4, interval - 0.008);
       if (!milestoneShown && streak >= Math.ceil(TOTAL / 2)) {
@@ -113,11 +139,11 @@
   function stepDemo(dt) {
     demo.t += dt;
     var cyc = demo.t % 3.6;
-    if (cyc < dt || demo.t <= dt) { demo.lit = 'center'; demo.bt = 0; demo.iv = 0.62; demo.streak = 0; }
+    if (cyc < dt || demo.t <= dt) { demo.lit = 'center'; demo.bt = 0; demo.iv = 0.62; demo.streak = 0; demo.did = false; }
     demo.bt += dt;
     var p = demo.bt / demo.iv;
-    demo.press = p >= 0.35 && p <= 0.55;
-    if (p >= 0.55 && !demo.did) {
+    demo.press = p >= 0.72 && p < 1;
+    if (p >= 0.85 && !demo.did) {
       demo.did = true;
       game.feedback.good(DX, DY, { text: 'GOOD', color: C.good });
       game.audio.play('se_good', 0.18);
@@ -133,6 +159,7 @@
       stepDemo(dt);
       bg(1);
       drawDrum(demo.press ? demo.lit : null);
+      drawBeatCue(demo.lit, demo.bt / demo.iv);
       game.draw.hand(demo.gx, demo.gy, { press: demo.press, scale: 22 });
       txt(GAME_TITLE, W / 2, H * 0.08, 44, C.white);
       txt('BEST ' + (game.best > 0 ? game.best : '-'), W / 2, H * 0.12, 24, C.gold);
@@ -168,7 +195,7 @@
       if (ready <= 0) game.audio.play('se_tap');
     } else if (!finished) {
       beatT += dt;
-      if (beatT / interval >= 1.3) {
+      if (beatT / interval > 1.15) {
         hitStop = 0.26;
         shake = 0.22;
         game.feedback.bad(DX, DY, { text: 'MISS' });
@@ -181,6 +208,7 @@
 
     bg(streak / TOTAL);
     drawDrum(flashT > 0 ? hitFlash : null);
+    if (!done) drawBeatCue(expected, beatT / interval);
 
     txt(streak + ' / ' + TOTAL, W / 2, H * 0.06, 32, C.white);
     game.draw.rect(60, 150, W - 120, 16, C.ink, 0.5);
