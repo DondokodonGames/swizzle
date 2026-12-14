@@ -24,6 +24,7 @@
   var GAME_TITLE = 'CENTER RIM';
   var TOTAL = 8;
   var MISS_LIMIT = 3;
+  var HIT_WINDOW = 0.14;
   var DX = W * 0.5, DY = H * 0.62;
   var R_IN = 110, R_OUT = 190;
 
@@ -43,6 +44,16 @@
     for (var i = 0; i < 3; i++) {
       game.draw.sprite(LANTERN_SPRITE, { '#': C.lantern }, W * (0.15 + i * 0.35), H * 0.15, 14, { anchor: 'center' });
     }
+    game.draw.rect(84, H * 0.27, W - 168, 25, '#622f28');
+    for (var post = 0; post < 2; post++) {
+      var x = post ? W - 130 : 84;
+      game.draw.rect(x, H * 0.27, 46, H * 0.56, '#622f28');
+      game.draw.rect(x + 8, H * 0.27, 10, H * 0.56, '#a55b38');
+    }
+    for (var board = 0; board < 9; board++) {
+      var xx = board * 135;
+      game.draw.line(xx, H * 0.74, xx + (xx - DX) * 0.3, H, '#614639', 5);
+    }
     // 常時アニメ(ATTRACTが静止して見えないようにする明滅)
     var pulse = 0.5 + 0.5 * Math.sin(game.time.elapsed * 1.7);
     game.draw.rect(0, 0, W, H, C.lantern, 0.015 + 0.03 * pulse);
@@ -53,7 +64,14 @@
     game.draw.circle(DX, DY, R_OUT, hitFlash === 'rim' ? C.white : C.drumRimDark);
     game.draw.circle(DX, DY, R_OUT - 18, C.drumRim);
     game.draw.circle(DX, DY, R_IN + 6, C.drumBody);
-    game.draw.circle(DX, DY, R_IN, hitFlash === 'center' ? C.white : C.drumCenter);
+    game.draw.circle(DX, DY, R_IN, hitFlash === 'center' ? C.white : '#dfb996');
+    game.draw.circle(DX, DY, R_IN - 18, '#efd29e', 0.62);
+    for (var nail = 0; nail < 14; nail++) {
+      var angle = nail * Math.PI / 7;
+      game.draw.circle(DX + 169 * Math.cos(angle), DY + 169 * Math.sin(angle), 6, C.drumRimDark);
+    }
+    txt('面', DX, DY + 13, 42, C.drumCenter);
+    txt('縁', DX, DY + 153, 31, C.drumCenter);
   }
 
   var round, note, cleared, misses, done, endWait, finished;
@@ -78,17 +96,17 @@
   }
 
   function tryHit(x, y) {
-    if (!note || note.resolved || ready > 0 || done || finished) return;
+    if (!note || note.resolved || ready > 0 || hitStop > 0 || done || finished) return;
     var zone = judgeZone(x, y);
     if (!zone) { game.audio.play('se_tap', 0.08); return; }
     note.resolved = true;
-    var correct = zone === note.zone;
+    var correct = zone === note.zone && Math.abs(note.t - note.dur) <= HIT_WINDOW;
     hitFlash = zone; flashT = 0.15;
     hitStop = correct ? 0.08 : 0.28;
     if (correct) {
       cleared++;
       game.feedback.good(DX, DY, { text: zone === 'center' ? 'DON' : 'KA', color: C.good });
-      game.audio.play('se_good', 0.4);
+      game.audio.tone(zone === 'center' ? 128 : 780, 0.13, { wave: 'triangle', volume: 0.2 });
       if (!milestoneShown && cleared >= Math.ceil(TOTAL / 2)) {
         milestoneShown = true;
         game.fx.popup(cleared + ' / ' + TOTAL, DX, H * 0.28, { color: C.gold, size: 38 });
@@ -138,7 +156,7 @@
     if (!note) note = newNote();
     note.t += dt;
     var p = note.t / note.dur;
-    if (p > 0.65 && !note.resolved) {
+    if (p >= 1 && !note.resolved) {
       note.resolved = true;
       hitFlash = note.zone; flashT = 0.15;
       game.feedback.good(DX, DY, { text: note.zone === 'center' ? 'DON' : 'KA', color: C.good });
@@ -146,7 +164,7 @@
       demo.gy = note.zone === 'center' ? DY : DY - 160;
       demo.press = true;
     }
-    if (p >= 1) { demo.press = false; demo.gy = H * 0.9; }
+    if (p >= 1.2) { demo.press = false; demo.gy = H * 0.9; }
   }
 
   game.onUpdate(function(dt) {
@@ -192,7 +210,7 @@
       if (ready <= 0) game.audio.play('se_tap');
     } else if (!finished) {
       note.t += dt;
-      if (note.t / note.dur >= 1 && !note.resolved) {
+      if (note.t > note.dur + HIT_WINDOW && !note.resolved) {
         note.resolved = true;
         hitStop = 0.28;
         shake = 0.2;
@@ -208,7 +226,12 @@
 
     bg();
     drawDrum(flashT > 0 ? hitFlash : null);
-    if (!finished) drawNote(note);
+    if (!finished) {
+      var live = ready <= 0 && hitStop <= 0 && Math.abs(note.t - note.dur) <= HIT_WINDOW;
+      game.draw.circle(DX, DY, 39, live ? C.good : C.drumCenter, 0.72);
+      drawNote(note);
+      txt('音符が的に来たら、面か縁を叩く', DX, H * 0.84, 42, C.white);
+    }
 
     txt(cleared + ' / ' + TOTAL, W / 2, H * 0.06, 32, C.white);
     game.draw.rect(60, 150, W - 120, 16, C.ink, 0.5);
