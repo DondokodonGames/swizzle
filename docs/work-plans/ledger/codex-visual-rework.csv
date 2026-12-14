@@ -268,3 +268,4 @@ rhythm/K-GBA-0024v2-aquarium-signal-trace.js,needs_review,水槽に水面から�
 rhythm/K-GBA-0025-valley-drum-relay.js,needs_review,谷の霧とふたつの太鼓を描画・見本と返しの光を分けて見本に低い音色を採用・後半に長い間隔を追加,Chromiumで描画確認・約20秒で3フレーズの単一モードのため単体5800円は未達と暫定判断・100円は実プレイヤー未評価,12打で全3フレーズ成功・早押しと無操作と連打では失敗,unverified
 rhythm/K-GBA-0025v2-breakwater-bell-echo.js,needs_review,遠くの岬と防波堤の波しぶきを描画・沖の見本と浜の返しを表示・霧のラウンドでは船の灯りと鐘へ誘導,Chromiumで描画確認・約22秒の4ラウンド単一モードで単体5800円は未達と暫定判断・100円は実プレイヤー未評価,全4ラウンド18打PERFECT・余計な一打と無操作と連打では失敗,unverified
 rhythm/K-GBA-0025v3-schoolroom-xylo-waltz.js,needs_review,教室に本棚と本を描画・木琴の各鍵に留め具と木部の反射を描き・先生の回数を数える番と打ち返す番を表示,Chromiumで描画確認・約20秒の単一モードで単体5800円基準は未達と暫定判断・100円は実プレイヤー未評価,全6ラウンド22打PERFECTで成功・二度打ちと無操作と連打では失敗,unverified
+rhythm/K-GBA-0027-bell-beat-pick.js,needs_review,鐘堂の梁・格子・鐘を描画・3つの鐘を別々の音程にして対象音を拍と同期・押し始めで判定し演出中の重複入力を防止,Chromiumで描画確認・約9秒の単一モードで単体5800円は未達と暫定判断・100円は実プレイヤー未評価,正しい拍6回で成功・早押しと無操作と連打では失敗,unverified

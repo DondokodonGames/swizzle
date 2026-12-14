@@ -39,11 +39,28 @@
     game.draw.text(str, x, y, { size: sz, color: color, bold: true, align: align || 'center' });
   }
 
-  var BELL_SPRITE = ['.##.', '####', '####', '.##.'];
+  var BELL_SPRITE = [
+    '.....KK.....', '....KKKK....', '...KHHMMK...', '...KHHMMK...',
+    '...KHHMMK...', '..KHHMMMMK..', '.KHHMMMMMMK.', 'KKKKKKKKKKKK', '....KMMK....',
+  ];
+  var BELL_PERIODS = [0.42, 0.58, 0.5];
+  var BELL_NOTES = ['C5', 'G5', 'D6'];
+
+  function bellTone(index, volume) {
+    game.audio.tone(BELL_NOTES[index], 0.17, { wave: 'sine', volume: volume });
+  }
 
   function bg() {
     game.draw.gradient(0, H, [[0, C.bg1], [1, C.bg2]]);
-    for (var i = 0; i < 6; i++) game.draw.rect(0, i * (H / 6), W, 2, '#ffffff06');
+    for (var slat = 0; slat < 10; slat++) {
+      game.draw.rect(slat * 111, H * 0.27, 18, H * 0.32, C.hallA);
+    }
+    game.draw.rect(70, H * 0.26, W - 140, 39, '#653d43');
+    game.draw.rect(70, H * 0.26, W - 140, 6, '#ba6a55');
+    for (var side = 0; side < 2; side++) {
+      game.draw.rect(side ? W - 110 : 70, H * 0.27, 40, H * 0.4, '#653d43');
+    }
+    for (var i = 0; i < 3; i++) game.draw.line(BELLS_X[i], H * 0.28, BELLS_X[i], BELL_Y - 66, '#caa379', 7);
   }
 
   function newTargetIdx() { return Math.floor(game.random(0, 3)); }
@@ -56,9 +73,10 @@
   }
 
   function resolveTap() {
-    if (ready > 0 || done || finished || tgtResolved) return;
+    if (ready > 0 || hitStop > 0 || done || finished || tgtResolved) return;
     var diff = Math.abs(tgtDur - tgtT);
     if (diff <= TOL) {
+      if (tgtT < tgtDur) bellTone(target, 0.2);
       tgtResolved = true;
       cleared++;
       game.feedback.good(BELLS_X[target], BELL_Y, { text: 'HIT', color: C.good });
@@ -93,8 +111,8 @@
   game.onTap(function(x, y) {
     if (state === S.ATTRACT) { game.audio.play('se_coin'); state = S.PLAYING; initGame(); return; }
     if (state === S.RESULT) { state = S.ATTRACT; initGame(); demo.t = 0; return; }
-    if (state === S.PLAYING) resolveTap();
   });
+  game.onPress(function() { if (state === S.PLAYING) resolveTap(); });
 
   function finish() {
     if (done) return;
@@ -105,11 +123,10 @@
   }
 
   function stepBells(dt) {
-    var periods = [0.42, 0.58, 0.5];
     for (var i = 0; i < 3; i++) {
       if (i === target) continue;
       decoyT[i] += dt;
-      if (decoyT[i] >= periods[i]) { decoyT[i] = 0; game.audio.play('se_tap', 0.05); }
+      if (decoyT[i] >= BELL_PERIODS[i]) { decoyT[i] = 0; bellTone(i, 0.055); }
     }
   }
 
@@ -126,11 +143,11 @@
         }
         game.draw.circle(BELLS_X[i], BELL_Y - 90, 10, C.bellT);
       } else {
-        var pd = decoyT[i] / [0.42, 0.58, 0.5][i];
+        var pd = decoyT[i] / BELL_PERIODS[i];
         pulse = pd;
       }
-      var scale = 20 + pulse * 6;
-      game.draw.sprite(BELL_SPRITE, { '#': isTarget ? C.bellA : C.bellB }, BELLS_X[i], BELL_Y, scale, { anchor: 'center' });
+      var scale = 13 + pulse * 2;
+      game.draw.sprite(BELL_SPRITE, { K: C.ink, H: isTarget ? '#ffee9c' : '#c5d5df', M: isTarget ? '#c99349' : '#677f98' }, BELLS_X[i], BELL_Y, scale, { anchor: 'center' });
     }
   }
 
@@ -141,8 +158,7 @@
     if (cyc < dt || demo.t <= dt) { decoyT = [0, 0, 0]; demo.dT = 0; demo.dTarget = Math.floor(game.random(0, 3)); target = demo.dTarget; demo.press = false; }
     demo.dT += dt;
     tgtT = demo.dT; tgtDur = demo.dDur; target = demo.dTarget;
-    var periods = [0.42, 0.58, 0.5];
-    for (var i = 0; i < 3; i++) { if (i !== target) { decoyT[i] += dt; if (decoyT[i] >= periods[i]) decoyT[i] = 0; } }
+    for (var i = 0; i < 3; i++) { if (i !== target) { decoyT[i] += dt; if (decoyT[i] >= BELL_PERIODS[i]) decoyT[i] = 0; } }
     if (demo.dT >= demo.dDur - 0.05 && demo.dT < demo.dDur + 0.1) {
       demo.gx = BELLS_X[demo.dTarget]; demo.press = true;
       game.feedback.good(BELLS_X[demo.dTarget], BELL_Y, { text: 'HIT', color: C.good });
@@ -189,7 +205,9 @@
       ready -= dt;
       if (ready <= 0) game.audio.play('se_tap');
     } else if (!finished) {
+      var before = tgtT;
       tgtT += dt;
+      if (before < tgtDur && tgtT >= tgtDur) bellTone(target, 0.2);
       stepBells(dt);
       if (tgtT > tgtDur + TOL && !tgtResolved) {
         tgtResolved = true;
@@ -207,7 +225,7 @@
     for (var i = 0; i < MAX_MISS; i++) {
       game.draw.circle(W - 100 - i * 46, 200, 12, i < missed ? C.bad : C.ink, i < missed ? 1 : 0.4);
     }
-    if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.68, 58, C.gold);
+    if (!done) txt('印のある鐘が鳴る拍でタップ', W / 2, H * 0.68, 43, C.gold);
   });
 
   game.onStart(function() {
