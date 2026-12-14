@@ -261,3 +261,4 @@ rhythm/K-GBA-0018-triple-drum-focus.js,needs_review,祠と月と山並みおよ�
 rhythm/K-GBA-0018v2-pot-stall-sway-match.js,needs_review,屋台の布の縫い目と柱を描画・揺れる鍋の表示位置に直接タップ判定を合わせ・三拍子への切替を表示,Chromiumで描画確認・約17秒の単一モードで単体5800円は未達と暫定判断・100円は実プレイヤー未評価,鍋と台の両入力で全5回PERFECT・違う鍋と無操作と連打で失敗,unverified
 rhythm/K-GBA-0018v3-greenhouse-gutter-drip-count.js,needs_review,温室のガラスと鉢の棚を描画・数える対象と回答操作を表示・数字の点灯を有効入力時間に同期,Chromiumで描画確認・約17秒の3ラウンド単一モードで単体5800円は未達と暫定判断・100円は実プレイヤー未評価,全3ラウンドPERFECT・誤答と無操作と連打で失敗,unverified
 rhythm/K-GBA-0021v3-luthier-string-hold.js,needs_review,工房に板壁と弦の糸巻きを描画・弦を押さえる合図と離す合図を表示・無音では拍を数える案内を追加,Chromiumで描画確認・約18秒の単一モードで単体5800円は未達と暫定判断・100円は実プレイヤー未評価,全7本PERFECT・無音区間2本成功・早離しと無操作と連打では失敗,unverified
+rhythm/K-GBA-0022v2-theater-pit-flat-brush.js,needs_review,舞台袖の幕と上部の幕板を描画・板を払う左右と有効時間を操作面に表示,Chromiumで描画確認・約19秒の単一コースで単体5800円は未達と暫定判断・100円は実プレイヤー未評価,20枚全PERFECTで成功・早押しと無操作と連打では失敗,unverified
