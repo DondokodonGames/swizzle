@@ -323,6 +323,16 @@
         game.draw.rect(TANK.x + 40 + bx * 96, snap(py), 8, 8, C.cyan, 0.35);
       }
     }
+    for (var beam = 0; beam < 6; beam++) {
+      var lightX = TANK.x + 90 + beam * 146;
+      game.draw.line(lightX, TANK.y + 18, lightX - 60, TANK.y + 306, C.cyan, 13, 0.14);
+    }
+    for (var rock = 0; rock < 8; rock++) {
+      var rx = TANK.x + 55 + rock * 116;
+      var ry = TANK.y + TANK.h - 65;
+      game.draw.circle(rx, ry, 22 + rock % 3 * 7, C.navy);
+      game.draw.line(rx - 10, ry - 10, rx + 12, ry - 16, C.blue, 5);
+    }
     // 砂と海藻
     for (var sx = 0; sx < 15; sx++) game.draw.rect(TANK.x + sx * 64, TANK.y + TANK.h - 64, 64, 64, sx % 2 ? C.sand : '#c8a858');
     var wf = Math.floor(t * 3) % 2;
@@ -447,6 +457,10 @@
     drawFlash();
     drawBeatLamps();
     drawKeepers();
+    if (state === S.PLAYING && !over) {
+      var copying = fs.some(function(figure) { return figure.phase === 'resp'; });
+      label(copying ? '指を離さず、拍ごとに節目へ' : '光の見本を見て、始点に指を置く', W / 2, H * 0.95, 36, C.white);
+    }
     scanlines();
   }
 
