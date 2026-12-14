@@ -268,6 +268,18 @@
     // 雲(細線)
     for (var c = 0; c < 3; c++) { var cx = ((c * 360 + t * 30) % (W + 200)) - 100; game.draw.line(cx, 330 + c * 40, cx + 160, 330 + c * 40, C.white, 2); }
     // 軒と提灯(拍を見せる)
+    for (var roof = 0; roof < 5; roof++) {
+      var inset = 84 - roof * 13;
+      game.draw.rect(inset, 540 + roof * 21, W - inset * 2, 23, roof % 2 ? '#44232f' : '#63303d');
+      for (var tile = inset + 18; tile < W - inset; tile += 58) {
+        game.draw.line(tile, 541 + roof * 21, tile - 7, 562 + roof * 21, '#27152b', 3);
+      }
+    }
+    for (var post = 0; post < 2; post++) {
+      var px = post ? W - 116 : 88;
+      game.draw.rect(px, 668, 28, 477, '#59343d');
+      game.draw.line(px + 4, 672, px + 4, 1140, '#a85a55', 4);
+    }
     game.draw.rect(28, 640, W - 56, 30, C.red);
     game.draw.line(28, 670, W - 28, 670, C.yellow, 2);
     var grid = running ? gridOf(Math.min(BARS.length - 1, Math.floor(beatN / 4))) : (partB ? 8 : 4);
@@ -282,6 +294,7 @@
     }
     // のれん
     for (var n = 0; n < 3; n++) game.draw.rect(590 + n * 110, 760, 100, 130, partB ? C.magenta : C.blue);
+    label('峠の茶屋', 750, 826, 44, C.white);
     // 縁台と傘
     game.draw.rect(140, 1040, 360, 26, C.red);
     game.draw.rect(160, 1066, 16, 70, C.red); game.draw.rect(464, 1066, 16, 70, C.red);
@@ -328,12 +341,18 @@
 
   function drawPad() {
     var t = game.time.elapsed;
-    frame(16, 1440, W - 32, H - 1456, C.white);
+    var bar = BARS[Math.min(BARS.length - 1, Math.floor(beatN / 4))];
+    var responding = running && !over && bar.kind === 'resp';
+    frame(16, 1440, W - 32, H - 1456, responding ? C.yellow : C.white);
     var shut = padT > 0;
     var gapX = shut ? 46 : 110 + Math.sin(t * 3) * 6;
     game.draw.sprite(HAND, { s: C.white }, W / 2 - gapX, H * 0.86, 22, { anchor: 'center' });
     game.draw.sprite(HAND, { s: C.white }, W / 2 + gapX, H * 0.86, 22, { anchor: 'center', flipX: true });
     if (shut) game.draw.circle(W / 2, H * 0.86, 120, C.yellow, 0.3);
+    if (!over) {
+      var prompt = responding ? '拍に合わせて同じ回数タップ' : bar.kind === 'switch' ? 'ここから拍が細かくなる' : '旅人の手拍子を数える';
+      label(prompt, W / 2, H * 0.955, 36, responding ? C.yellow : C.white);
+    }
   }
 
   function drawHud() {
