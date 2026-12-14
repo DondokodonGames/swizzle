@@ -239,3 +239,4 @@ rhythm/K-GBA-0001v2-cloud-sling-return.js,needs_review,打点の輪と離す合�
 rhythm/K-GBA-0002v3-shearing-shed-tuft-spot.js,needs_review,刈り残しの描画線にタップ判定を合わせ輪の点灯を判定と同期,Chromiumで毛刈り小屋と刈り跡を撮影,13本すべてPERFECT・違う毛と無操作で3ミス終了,unverified
 rhythm/K-GBA-0004v3-laundry-yard-wind-swat.js,needs_review,上下の払いを判定に合わせて表示・払い始めた指を固定,Chromiumで干し場と上下の操作欄を撮影,15個全PERFECT・逆向きと早すぎる入力と無操作で失敗,unverified
 rhythm/K-GBA-0006-festival-mochi-break.js,needs_review,提灯と臼と餅を描き直し左右の役割と打つ判定を明示・開始待ちが拍に混ざる問題を修正,Chromiumで祭り会場と両手操作を撮影,開始直後とタイトルで7.5秒待機後の両方で5回成功・左を離すと失敗・右のみと無操作でも失敗,unverified
+rhythm/K-GBA-0006v2-cobble-plaza-tile-break.js,needs_review,太鼓に合わせる判定枠と休拍の案内を追加,Chromiumで石畳と進行を撮影・短い3段の手応えは確認したが単体5800円の基準は未達と暫定判断・1プレイ100円は未検証,18枚を全PERFECTでクリア・二重入力を続ける場合と無操作では失敗,unverified
