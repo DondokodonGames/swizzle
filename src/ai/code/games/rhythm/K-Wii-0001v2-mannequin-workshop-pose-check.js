@@ -290,6 +290,16 @@ var STYLE = { bg: ['#24573f', '#10301f'], main: ['#c8935a', '#f3ead8', '#7a4e2a'
       game.draw.line(0, gy, W, gy + Math.sin(g) * 10, C.woodD, 2);
     }
     game.draw.rect(0, H * 0.68, W, 10, '#f0c890', 0.6);
+    for (var side = 0; side < 2; side++) {
+      var rack = side ? W - 178 : 57;
+      game.draw.rect(rack, 402, 121, 15, C.woodD);
+      for (var spool = 0; spool < 3; spool++) {
+        var xx = rack + 9 + spool * 36;
+        game.draw.rect(xx, 372, 23, 29, spool % 2 ? C.ngD : C.okD);
+        game.draw.rect(xx - 4, 369, 31, 6, C.wood);
+        game.draw.rect(xx - 4, 397, 31, 6, C.wood);
+      }
+    }
     // 天井のスポットライト(拍で明るむ)
     game.draw.circle(MX, MY - 120, 260, '#fff6d0', 0.05 + 0.05 * beatFlash);
     game.draw.circle(AX, MY - 120, 260, '#fff6d0', 0.05 + 0.05 * beatFlash);
@@ -397,14 +407,22 @@ var STYLE = { bg: ['#24573f', '#10301f'], main: ['#c8935a', '#f3ead8', '#7a4e2a'
     // 返しの拍が近づくと、両ボタンの周りの輪が縮んで拍の頭で閉じる(予告)
     if (running && cur < ANS.length) {
       var T = ANS[cur].b * SPB, u = (T - songT) / SPB;
-      if (u >= 0 && u <= 1) {
-        var rr = BTN_R + 14 + 110 * u;
+      if (u >= -GOOD_W / SPB && u <= 1) {
+        var rr = BTN_R + 14 + 110 * Math.max(0, u);
         game.draw.circle(OX, BTN_Y, rr, C.gold, 0.18 + 0.3 * (1 - u));
         game.draw.circle(XX, BTN_Y, rr, C.gold, 0.18 + 0.3 * (1 - u));
       }
     }
     glossBtn(OX, BTN_Y, BTN_R, C.ok, C.okD, 1, pressT[0] > 0);
     glossBtn(XX, BTN_Y, BTN_R, C.ng, C.ngD, 2, pressT[1] > 0);
+    if (state === S.PLAYING && !over) {
+      var due = running && cur < ANS.length && Math.abs(songT - ANS[cur].b * SPB) <= GOOD_W;
+      label('同じ', OX, BTN_Y + BTN_R + 48, 38, C.ink);
+      label('違う', XX, BTN_Y + BTN_R + 48, 38, C.ink);
+      var stage = roundNow();
+      var response = stage >= 0 && nowBeat() >= respBeat(stage, 0);
+      label(due ? '今、○か×を押す' : response ? '右の人形と型紙を見比べる' : '左の人形のポーズを見る', W / 2, H * 0.964, 37, C.ink);
+    }
     // ボタンの間に見習い本人
     var stamping = pressT[0] > 0 || pressT[1] > 0;
     var nod = running ? Math.round(beatFlash * 2) * 6 : Math.round(Math.sin(t * 3) * 6);

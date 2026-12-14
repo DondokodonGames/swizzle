@@ -276,3 +276,4 @@ rhythm/K-GBA-0029v3-lodge-whistle-turn.js,needs_review,山小屋の窓と梁を�
 rhythm/K-GBA-0031v2-kitchen-pass-hand-signal.js,needs_review,銅鍋の立体感を追加・左右中央の窓口と待機を表示・入力判定と同じ合図から窓口を強調,Chromiumで描画確認・約17秒の単一モードで単体5800円は未達と暫定判断・100円は実プレイヤー未評価,14回PERFECTと待機2回で成功・別窓口と無操作と連打では失敗,unverified
 rhythm/K-GBA-0031v3-tailor-chalk-line-cut.js,needs_review,裁断台に木目と物差しを追加・矢印へ切る操作を表示・有効な拍に合印を強調,Chromiumで描画確認・約17秒の単一モードで単体5800円は未達と暫定判断・100円は実プレイヤー未評価,13回全PERFECTうち食い4回・逆方向と無操作と連打で失敗,unverified
 rhythm/K-Wii-0001-echo-pose-recall.js,needs_review,鏡と床板と衣装を描き直し・矢印と見本から入力に切り替わる音を追加・連続する同じポーズを区別・クリア時のステージ数修正,Chromiumで描画確認・約8秒の単一モードで単体5800円は未達と暫定判断・100円は実プレイヤー未評価,9スワイプで全3ステージ成功・逆方向と時間切れと連打では失敗,unverified
+rhythm/K-Wii-0001v2-mannequin-workshop-pose-check.js,needs_review,仕立て工房の棚と糸巻きを描画・見本と照合の段階を表示・同じと違うのボタンの輪を入力時間と同期,Chromiumで描画確認・約17秒の単一モードで単体5800円は未達と暫定判断・100円は実プレイヤー未評価,全9問PERFECTうち相違4問・誤答と無操作と連打では失敗,unverified
