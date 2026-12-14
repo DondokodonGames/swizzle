@@ -271,6 +271,15 @@
     orect(sx, 780, 220, 50, C.white, 5);
     orect(sx + 40, 740, 90, 40, C.coral, 5);
     for (var g = 0; g < 3; g++) game.draw.sprite(GULL, { w: C.white }, ((g * 330 + t * (40 + g * 12)) % 1200) - 60, 400 + g * 60 + Math.sin(t * 3 + g) * 12, 8, { anchor: 'center' });
+    for (var wake = 0; wake < 7; wake++) {
+      var wx = sx - wake * 28;
+      game.draw.line(wx, 820 + wake * 6, wx + 60 + wake * 8, 820 + wake * 6, C.white, 3, 0.52 - wake * 0.06);
+    }
+    for (var mast = 0; mast < 4; mast++) {
+      var mx = 105 + mast * 255;
+      game.draw.line(mx, 465, mx, 670, '#24507a', 4, 0.5);
+      game.draw.line(mx - 20, 505, mx + 20, 505, '#24507a', 3, 0.5);
+    }
     // 窓枠
     game.draw.rect(0, 236, W, 24, C.wood);
     game.draw.rect(0, 880, W, 26, C.wood);
@@ -398,7 +407,13 @@
   }
 
   function drawPads() {
+    var canStrike = running && !over && pairs.some(function (pair) {
+      return !pair.res && Math.abs(songT - pair.t) <= GOOD_W;
+    });
     var pads = [['L', padL], ['R', padR]];
+    if (state === S.PLAYING && !over) {
+      txt(canStrike ? '今、大きい提灯の側を打つ' : '大きい提灯が皮の高さに来るまで待つ', W / 2, 1503, 37, canStrike ? C.yellow : C.white);
+    }
     for (var i = 0; i < 2; i++) {
       var x = sideX(pads[i][0]), on = pads[i][1] > 0;
       var r = 150 + (on ? 14 : beatPulse * 8);
@@ -406,6 +421,7 @@
       game.draw.circle(x, 1680, r, on ? C.yellow : C.white, on ? 1 : 0.85);
       ellipse(x, 1680, 52, 84, C.ink);
       ellipse(x, 1680, 42, 72, on ? C.orange : C.head);
+      txt(i === 0 ? '左の皮' : '右の皮', x, 1810, 37, C.white);
     }
   }
 

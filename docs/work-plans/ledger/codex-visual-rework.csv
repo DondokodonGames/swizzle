@@ -278,3 +278,4 @@ rhythm/K-GBA-0031v3-tailor-chalk-line-cut.js,needs_review,裁断台に木目と�
 rhythm/K-Wii-0001-echo-pose-recall.js,needs_review,鏡と床板と衣装を描き直し・矢印と見本から入力に切り替わる音を追加・連続する同じポーズを区別・クリア時のステージ数修正,Chromiumで描画確認・約8秒の単一モードで単体5800円は未達と暫定判断・100円は実プレイヤー未評価,9スワイプで全3ステージ成功・逆方向と時間切れと連打では失敗,unverified
 rhythm/K-Wii-0001v2-mannequin-workshop-pose-check.js,needs_review,仕立て工房の棚と糸巻きを描画・見本と照合の段階を表示・同じと違うのボタンの輪を入力時間と同期,Chromiumで描画確認・約17秒の単一モードで単体5800円は未達と暫定判断・100円は実プレイヤー未評価,全9問PERFECTうち相違4問・誤答と無操作と連打では失敗,unverified
 rhythm/K-X-0001-drum-center-rim-call.js,needs_review,太鼓台と太鼓の革と鋲を描画・面と縁の音を分ける・音符到達前後だけ受け付け開始直後の連打を防止,Chromiumで描画確認・約11秒の単一モードで単体5800円は未達と暫定判断・100円は実プレイヤー未評価,正しい場所と時刻で8打クリア・違う場所と無操作と連打では失敗,unverified
+rhythm/K-X-0001v2-harbor-taiko-lantern-pick.js,needs_review,港の船に航跡と遠景のマストを描画・左右の打面と大きい提灯を打つ有効時間を表示,Chromiumで描画確認・約17秒の単一モードで単体5800円は未達と暫定判断・100円は実プレイヤー未評価,入れ替わりを含む全20回PERFECT・小さい提灯と無操作と連打では失敗,unverified
