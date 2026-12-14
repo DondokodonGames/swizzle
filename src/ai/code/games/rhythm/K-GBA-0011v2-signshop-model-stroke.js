@@ -242,7 +242,7 @@
   game.onMove(function(x, y) {
     if (state !== S.PLAYING || !brush.down) return;
     brush.x = x; brush.y = y;
-    if (game.time.elapsed - lastScratch > 0.09) { lastScratch = game.time.elapsed; game.audio.tone(2400, 0.015, { wave: 'triangle', volume: 0.01 }); }
+    if (ss.some(function(stroke) { return stroke.phase === 'trace' && stroke.started; }) && game.time.elapsed - lastScratch > 0.09) { lastScratch = game.time.elapsed; game.audio.tone(2400, 0.015, { wave: 'triangle', volume: 0.01 }); }
   });
   game.onRelease(function(x, y) {
     if (state !== S.PLAYING) return;
@@ -296,6 +296,11 @@
   function drawWorkshop() {
     var t = game.time.elapsed;
     game.draw.gradient(0, H, [[0, C.deep], [0.45, C.wall], [1, C.wall2]]);
+    for (var beam = 0; beam < 3; beam++) {
+      var wallX = 40 + beam * 492;
+      game.draw.rect(wallX, 230, 24, 1130, C.deep, 0.58);
+      game.draw.line(wallX + 22, 230, wallX + 22, 1360, C.wood, 3);
+    }
     // 吊りランプ(ブルーム)
     var lx = W * 0.2, ly = 330 + Math.sin(t * 1.3) * 6;
     game.draw.line(lx, 230, lx, ly - 30, C.dusk, 3);
@@ -316,6 +321,11 @@
     game.draw.rect(x0 - 16, y0 - 16, bw + 32, bh + 32, C.ink, 0.55);
     for (var p = 0; p < 8; p++) game.draw.rect(x0, y0 + p * 80, bw, 80, p % 2 ? C.plank : C.plank2);
     for (var g = 0; g < 8; g++) game.draw.line(x0, y0 + g * 80 + 40, x0 + bw, y0 + g * 80 + 36 + Math.sin(g * 1.7) * 8, '#4a382680', 2);
+    game.draw.rect(x0, y0, bw, 13, C.wood);
+    game.draw.rect(x0, y0 + bh - 13, bw, 13, C.deep);
+    for (var peg = 0; peg < 4; peg++) {
+      game.draw.circle(peg % 2 ? x0 + bw - 25 : x0 + 25, peg < 2 ? y0 + 26 : y0 + bh - 26, 8, C.ink);
+    }
     game.draw.circle(W * 0.2, y0 + 40, 90, C.glow, 0.05);
     // 床
     game.draw.rect(0, H * 0.7, W, H * 0.3, C.deep, 0.55);
@@ -330,7 +340,7 @@
     // 手本の線(拍と同じ速さで伸びる)
     if (s.phase !== 'pre' && s.phase !== 'wait') {
       var guide = Math.max(0, Math.min(n, (songT - p.start * SPB) / SPB));
-      drawPath(pts, guide, C.guideLine, 40, C.red, 0.0);
+      drawPath(pts, guide, C.guideLine, 40, C.guideLine, a * 0.7);
       if (s.phase === 'trace') { var gh = pointAt(pts, guide); bloom(gh.x, gh.y, 15, C.red, 0.85 * a); }
     }
     // 節目(拍の位置)
@@ -345,6 +355,7 @@
       var pulse = 1 - (into % 1);
       var flash = into >= BAR - 1 && Math.floor(t * 12) % 2 === 0;
       bloom(pts[0][0], pts[0][1], 24 + pulse * 18, flash ? C.glow : C.red, 0.85);
+      label('始点', pts[0][0], pts[0][1] - 60, 34, C.pale);
       game.draw.circle(pts[n][0], pts[n][1], 22, C.pale, 0.25);
     }
     // 自分の筆跡
@@ -406,6 +417,10 @@
   function drawScene() {
     drawWorkshop();
     drawStrokes();
+    if (!over) {
+      var tracing = ss.some(function(stroke) { return stroke.phase === 'trace'; });
+      label(tracing ? '手本の光と同じ速さでなぞる' : '始点に指を置いて、拍を待つ', W / 2, H * 0.63, 38, C.pale);
+    }
     drawBlot();
     drawCrew();
     drawBeatLamps();

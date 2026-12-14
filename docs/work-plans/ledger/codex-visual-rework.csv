@@ -246,3 +246,4 @@ rhythm/K-GBA-0008v3-shadow-puppet-trail.js,needs_review,幕に布のひだと舞
 rhythm/K-GBA-0009-realtime-step-trace.js,needs_review,提灯・櫓・太鼓と下駄の足跡を描画し楕円の案内を判定軌道と一致・開始猶予と離脱時の判定を統一,Chromiumで夜祭りの描画を確認・9秒の単一コースで単体5800円基準未達と暫定判断・100円での実プレイヤー評価なし,足型を一周なぞって100%クリア・無操作と中央押し続けと連打で失敗,unverified
 rhythm/K-GBA-0009v2-paddy-ridge-seedling-walk.js,needs_review,水田に遠近のある苗列を描画・子の掴み方と光る足型の判定を表示・踏み遅れ後の畦判定起点を更新,Chromiumで描画確認・単一コースのため単体5800円基準は未達と暫定判断・1回100円は実プレイヤー未評価,36歩全PERFECTで苗束4つを届けて成功・早踏みと無操作と連打で失敗,unverified
 rhythm/K-GBA-0009v3-night-rink-blade-echo.js,needs_review,雪の土手・月・柵・氷の傷を描画し見本と返しを表示・左右パッドの点灯を有効時間に同期,Chromiumで描画確認・約20秒で4ラウンドの単一モードなので単体5800円は未達と暫定判断・100円は実プレイヤー未評価,16ステップ全PERFECTで4ラウンドクリア・逆足と無操作と連打は失敗,unverified
+rhythm/K-GBA-0011v2-signshop-model-stroke.js,needs_review,工房の梁と看板の木枠を描画・始点と手本を強調・筆が動く音は描き始めから鳴らす,Chromiumで描画確認・約16秒で4本の単一課題なので単体5800円基準は未達と暫定判断・100円は実プレイヤー未評価,4本の18節目を全PERFECTでクリア・途中で指を離す場合と無操作と連打で失敗,unverified
