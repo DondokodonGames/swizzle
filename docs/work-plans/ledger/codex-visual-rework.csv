@@ -253,3 +253,4 @@ rhythm/K-GBA-0012v2-cave-drip-stone-pair.js,needs_review,洞窟の鍾乳石と�
 rhythm/K-GBA-0012v3-pass-teahouse-clap-count.js,needs_review,茶屋に瓦と柱とのれん文字を描画・手拍子を数える番と返す番および8分への切替を表示,Chromiumで描画確認・約21秒で4ラウンドの単一モードなので単体5800円は未達と暫定判断・100円は実プレイヤー未評価,4ラウンド16打全PERFECTで成功・二度打ちと無操作と連打では失敗,unverified
 rhythm/K-GBA-0013v2-flower-field-hush-net.js,needs_review,丘と遠近のある花畑を描き直し・蝶を待つ状態と網を振れる時間を表示,Chromiumで描画確認・約17秒で5匹の単一モードなので単体5800円は未達と暫定判断・100円は実プレイヤー未評価,5匹すべてPERFECTで捕獲・別の列と無操作と連打では失敗,unverified
 rhythm/K-GBA-0015v2-library-storytime-hush.js,needs_review,棚と開いた絵本とめくる頁を描画し押すと離す案内を裏拍の判定に同期,Chromiumで描画確認・約17秒の単一モードなので単体5800円は未達と暫定判断・100円は実プレイヤー未評価,9回全PERFECTでクリア・合図外の指離しと無操作と連打は失敗,unverified
+rhythm/K-GBA-0016-waltz-wand-cast.js,needs_review,塔の窓と魔術師と魔法陣を描画・三拍の表示と1拍目の音を同期・押し始めで判定し満点連打を防止,Chromiumで描画確認・約12秒の単一課題なので単体5800円は未達と暫定判断・100円は実プレイヤー未評価,強拍6回で成功・無操作と弱拍を混ぜた入力と連打で失敗,unverified
