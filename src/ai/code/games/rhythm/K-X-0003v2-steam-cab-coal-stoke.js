@@ -152,7 +152,7 @@ var STYLE = { bg: ['#1e2430', '#3a4252'], main: ['#d8a640', '#ff7a2a', '#efe6cf'
       fireGlow = 1;
       say(perfect ? 'PERFECT' : 'GOOD');
       sfx(perfect ? 1175 : 880, 0.04, { wave: 'triangle', volume: 0.07 });
-      sfx(90, 0.06, { wave: 'sawtooth', volume: 0.05 });
+      sfx(112, 0.12, { wave: 'sawtooth', volume: 0.05, slide: -60 });
       if (!demoMode && perfect && combo % 8 === 0) game.feedback.good(DMX, DMY, { text: null, color: FIRE, count: 8, volume: 0.12 });
       else game.fx.burst(DMX, DMY, { color: FIRE, count: perfect ? 6 : 3, speed: 200 });
       if (!demoMode && combo >= 16 && !comboMile) {
@@ -364,9 +364,20 @@ var STYLE = { bg: ['#1e2430', '#3a4252'], main: ['#d8a640', '#ff7a2a', '#efe6cf'
     edges(door, '#11151d', 6);
     var glow = Math.min(1, 0.35 + fireGlow * 0.6 + beatPulse * 0.2);
     var mouth = [[DMX - 110, DMY - 60], [DMX + 110, DMY - 60], [DMX + 130, DMY + 60], [DMX - 130, DMY + 60]];
-    poly(mouth, '#5a1a08');
-    poly([[DMX - 100, DMY + 56], [DMX - 40, DMY - 30 - glow * 40], [DMX + 10, DMY + 56]], FIRE, glow);
-    poly([[DMX - 20, DMY + 56], [DMX + 40, DMY - 40 - glow * 30], [DMX + 110, DMY + 56]], YEL, glow * 0.9);
+    poly(mouth, '#24120d');
+    for (var row = 0; row < 3; row++) {
+      for (var brick = 0; brick < 5; brick++) {
+        var brickX = DMX - 92 + brick * 39 + (row % 2) * 9;
+        game.draw.rect(brickX, DMY - 48 + row * 25, 31, 19, '#a64c29', 0.24 + glow * 0.35);
+      }
+    }
+    for (var grate = 0; grate < 7; grate++) {
+      var grateX = DMX - 99 + grate * 33;
+      game.draw.line(grateX - 7, DMY + 57, grateX, DMY + 25, '#6e4536', 6);
+      var flame = 17 + glow * 44 + Math.sin(game.time.elapsed * 18 + grate * 1.8) * 12;
+      poly([[grateX - 19, DMY + 48], [grateX + 5, DMY + 48 - flame], [grateX + 18, DMY + 48]], FIRE, glow);
+      poly([[grateX - 7, DMY + 48], [grateX + 4, DMY + 48 - flame * 0.62], [grateX + 9, DMY + 48]], YEL, glow);
+    }
     if (stopT > 0 && stopKind === 'stall') poly(mouth, '#ffffff', 0.6);
   }
 
@@ -390,8 +401,16 @@ var STYLE = { bg: ['#1e2430', '#3a4252'], main: ['#d8a640', '#ff7a2a', '#efe6cf'
         game.draw.sprite(LUMP, PAL, SPX - 30, SPY - 10 + k * 160, 9, { anchor: 'center', alpha: 1 - k });
       }
     }
-    // スコップの先の目印(8分の頭で光る)
-    game.draw.circle(SPX, SPY + 50, 40, YEL, 0.15 + beatPulse * 0.35);
+    if (!running || over) return;
+    var inWindow = notes.some(function (note) { return !note.res && Math.abs(note.t - songT) <= note.win; });
+    var needsCoal = P < 0.6;
+    var canStoke = stopT <= 0 && needsCoal && inWindow;
+    var cueColor = canStoke ? YEL : CREAM;
+    var cue = stopT > 0 ? '復旧中' : !needsCoal ? '圧力が下がるまで待つ' : inWindow ? '今だ！ 投炭' : '石炭が印に来たらタップ';
+    game.draw.circle(SPX, SPY, 53, canStoke ? YEL : BRASS, canStoke ? 0.78 : 0.25);
+    game.draw.circle(SPX, SPY, 41, '#1d222a', 0.82);
+    if (!demoMode) txt(cue, W / 2, 1840, 46, cueColor);
+
   }
 
   function drawFireman() {
