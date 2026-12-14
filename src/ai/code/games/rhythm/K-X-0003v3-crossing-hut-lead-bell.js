@@ -163,7 +163,7 @@ var STYLE = { bg: ['#f4b26a', '#7a5a8c'], main: ['#5f8f4a', '#d97a2a', '#ffd84a'
 
   // ---- 鐘を打つ(揺れている間=クールダウン中は打てない) ----
   function ring() {
-    if (!running || over) return 'none';
+    if (!running || over || (!demoMode && misses >= MAX_MISS)) return 'none';
     if (songT < lockUntil) {
       clankT = 0.3;
       sfx(320, 0.06, { wave: 'square', volume: 0.08 });
@@ -173,8 +173,8 @@ var STYLE = { bg: ['#f4b26a', '#7a5a8c'], main: ['#5f8f4a', '#d97a2a', '#ffd84a'
       return 'clank';
     }
     ringT = 0.35;
-    sfx(1568, 0.3, { wave: 'triangle', volume: 0.11 });
-    sfx(2093, 0.18, { wave: 'sine', volume: 0.06 });
+    sfx(1047, 0.42, { wave: 'triangle', volume: 0.1 });
+    sfx(2794, 0.13, { wave: 'sine', volume: 0.05 });
     var k = Math.round(songT / SPB), off = songT - k * SPB;
     lockUntil = (k + 1) * SPB - GOOD_W;
     if (songT < firstT - SPB) return 'free';
@@ -218,12 +218,14 @@ var STYLE = { bg: ['#f4b26a', '#7a5a8c'], main: ['#5f8f4a', '#d97a2a', '#ffd84a'
         if (!demoMode && misses >= MAX_MISS) finish(false);
       }
     }
-    if (over) return;
+    if (over || (!demoMode && misses >= MAX_MISS)) return;
     for (var i = 0; i < cars.length; i++) {
       var c = cars[i];
       if (c.res || songT <= c.t + NEAR_W) continue;
-      if (c.lead) addMiss(c, 'pass');
-      else if (c.head) {
+      if (c.lead) {
+        addMiss(c, 'pass');
+        if (!demoMode && misses >= MAX_MISS) break;
+      } else if (c.head) {
         c.res = 'nice'; nices++; score += 40;
         say('NICE');
         sfx(1319, 0.06, { wave: 'triangle', volume: 0.06 });
@@ -278,6 +280,11 @@ var STYLE = { bg: ['#f4b26a', '#7a5a8c'], main: ['#5f8f4a', '#d97a2a', '#ffd84a'
     // 踏切の道と白線
     game.draw.rect(0, CRY - 34, W, 80, '#7a7380');
     game.draw.rect(0, CRY - 34, W, 6, '#a39cab');
+    for (var board = 0; board < 8; board++) {
+      game.draw.rect(CRX - 144 + board * 36, CRY - 28, 33, 67, board % 2 ? '#80644f' : '#9c7c60');
+    }
+    game.draw.rect(CRX - 121, CRY - 33, 9, 78, '#d4c7b5');
+    game.draw.rect(CRX + 116, CRY - 33, 9, 78, '#d4c7b5');
     game.draw.rect(CRX - 150, CRY - 6, 300, 12, WHITE, 0.9);
     // 踏切の警報灯(拍の頭で左右交互)
     var leftOn = running && headN >= 0 && headN % 2 === 0, rightOn = running && headN >= 0 && headN % 2 === 1;
@@ -332,12 +339,21 @@ var STYLE = { bg: ['#f4b26a', '#7a5a8c'], main: ['#5f8f4a', '#d97a2a', '#ffd84a'
     var bx = BELL_X + swing, by = BELL_Y;
     var ready = cool <= 0;
     game.draw.line(BELL_X, 1440, bx, by - 110, INK, 10);
-    game.draw.circle(bx, by + 20, 130, INK, 0.25);
-    game.draw.circle(bx, by - 10, 110, ready ? LAMP : '#b88a2a');
-    game.draw.circle(bx, by - 10, 90, ready ? '#ffe680' : '#c99a3a');
-    game.draw.rect(bx - 130, by + 60, 260, 40, ready ? LAMP : '#b88a2a');
-    game.draw.circle(bx, by + 110, 24, INK);
-    if (ready) game.draw.circle(bx, by - 10, 120 + beatPulse * 10, WHITE, 0.15 + beatPulse * 0.2);
+    game.draw.circle(bx, by + 37, 133, INK, 0.24);
+    game.draw.circle(bx, by - 33, 73, '#856133');
+    for (var band = 0; band < 12; band++) {
+      var radius = 68 + Math.pow(band / 11, 2) * 57;
+      var y = by - 35 + band * 9;
+      game.draw.rect(bx - radius, y, radius * 2, 10, '#946031');
+      game.draw.rect(bx - radius * 0.64, y, radius * 1.03, 10, ready ? '#efba61' : '#bd8e43');
+      game.draw.rect(bx - radius * 0.53, y, radius * 0.25, 10, '#ffe4a3');
+    }
+    game.draw.rect(bx - 131, by + 68, 262, 20, '#ffd17e');
+    game.draw.rect(bx - 117, by + 87, 234, 15, '#563720');
+    game.draw.circle(bx, by + 106, 23, INK);
+    if (ringT > 0 && clankT <= 0) {
+      game.draw.circle(bx, by + 20, 147 + (0.35 - ringT) * 155, LAMP, ringT * 0.55);
+    }
     if (clankT > 0) game.draw.circle(bx, by - 10, 120, RED, 0.35);
     if (stopT > 0 && !stopCar) {
       // ヒットストップ: ガチャついた・空振りの鐘を白く光らせて大きく見せる
@@ -369,12 +385,18 @@ var STYLE = { bg: ['#f4b26a', '#7a5a8c'], main: ['#5f8f4a', '#d97a2a', '#ffd84a'
       var mx = W - 60 - m * 50;
       game.draw.circle(mx, 128, 17, m < MAX_MISS - misses ? LAMP : RED);
     }
-    if (combo >= 3) txt(combo + ' COMBO', W / 2, 190, 32, LAMP);
+    txt('先頭車が白線を踏んだらタップ', W / 2, 177, 42, WHITE);
+    if (combo >= 3) txt(combo + ' COMBO', W / 2, 69, 32, LAMP);
   }
 
   function drawScene() {
     drawLand();
     drawCars();
+    var lead = leadAt[Math.round(songT / SPB)];
+    if (running && !over && lead && !lead.res && Math.abs(songT - lead.t) <= GOOD_W) {
+      game.draw.rect(CRX - 181, CRY - 8, 58, 16, LAMP);
+      game.draw.rect(CRX + 123, CRY - 8, 58, 16, LAMP);
+    }
     drawPorch();
     if (judgeT > 0) txt(judgeW, CRX, CRY - 420, judgeW === 'MISS' ? 76 : 62, judgeW === 'MISS' ? RED : (judgeW === 'NICE' ? WHITE : LAMP));
   }
