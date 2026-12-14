@@ -261,6 +261,13 @@
 
   function drawStage(r) {
     game.draw.gradient(0, H, [[0, C.bg0], [0.4, C.bg1], [1, C.bg0]]);
+    game.draw.rect(CUR.x0, CUR.y0, CUR.x1 - CUR.x0, CUR.y1 - CUR.y0, '#16152a');
+    for (var fold = 0; fold < 9; fold++) {
+      var offset = fold * 13;
+      game.draw.rect(offset, CUR.y0 - 18, 13, CUR.y1 - CUR.y0 + 36, fold % 2 ? '#371728' : '#4e2340');
+      game.draw.rect(W - offset - 13, CUR.y0 - 18, 13, CUR.y1 - CUR.y0 + 36, fold % 2 ? '#371728' : '#4e2340');
+    }
+    game.draw.rect(CUR.x0, CUR.y1, CUR.x1 - CUR.x0, 18, '#5a3547');
     // 幕(枠 + 布のひだ)
     for (var f = 1; f < 12; f++) {
       var fx = CUR.x0 + (CUR.x1 - CUR.x0) * f / 12 + Math.sin(game.time.elapsed * 0.8 + f) * 4;
@@ -292,25 +299,30 @@
         var age = r.t - h.tHit;
         if (age >= 0 && age < SPB) vcircle(h.x, h.y, ZONE_R + age * 80, h.res === 'P' ? C.amber : C.good, 3, 18);
       }
+      if (!h.done && r.t >= h.tHit && r.t <= h.tHit + GOOD_W) {
+        vring(h.x, h.y, ZONE_R, C.amber, 5);
+        txt('今！', h.x, h.y + ZONE_R + 30, 32, C.amber);
+      }
       if (h.res === 'M' && h.hitT > 0) { vring(h.x, h.y, ZONE_R * 1.3, C.white, 6); vring(h.x, h.y, ZONE_IN, C.danger, 4); }
     }
     if (!g) return;
     var k = Math.max(0, Math.min(1, (r.t - g.tOn) / SPB));
-    var open = r.t >= g.tHit - GOOD_W;
+    var open = !g.done && r.t >= g.tHit - GOOD_W;
     // 灯から光点への光線
     vline(W / 2, CUR.y0 + 20, g.x, g.y - 70, C.cyan, 2);
     // 師匠の影(光点)
     game.draw.sprite(r.frame % 2 === 0 ? MAS_A : MAS_B, MAS_PAL, g.x, g.y - 6, 13, { anchor: 'center', alpha: 0.35 });
     game.draw.sprite(r.frame % 2 === 0 ? MAS_A : MAS_B, MAS_PAL, g.x, g.y - 6, 11, { anchor: 'center' });
     // 入ってはいけない内円(赤いトゲ) → 裏拍が近づくと開いて琥珀の入口に変わる
-    if (!open) {
+    if (!open && !g.done) {
       vcircle(g.x, g.y, ZONE_IN, C.danger, 3, 16, t);
       for (var s = 0; s < 8; s++) {
         var a = s / 8 * Math.PI * 2 + t;
         game.draw.line(g.x + Math.cos(a) * ZONE_IN, g.y + Math.sin(a) * ZONE_IN, g.x + Math.cos(a) * (ZONE_IN + 18), g.y + Math.sin(a) * (ZONE_IN + 18), C.danger, 3);
       }
-    } else {
+    } else if (open) {
       vring(g.x, g.y, ZONE_R, C.amber, 4);
+      txt('今！', g.x, g.y + ZONE_R + 30, 32, C.amber);
     }
     // 次の裏拍へ縮むリング(閉じた瞬間 = 光点が離れて入る拍)
     vcircle(g.x, g.y, ZONE_R + (1 - k) * 150, k > 0.7 ? C.amber : C.white, 3, 24);
@@ -338,6 +350,8 @@
     }
     // 親指ゾーンのドラッグ面(角括弧)
     var y0 = H * 0.81, y1 = H * 0.95, x0 = 110, x1 = W - 110;
+    txt('ドラッグで人形を動かす', W / 2, H * 0.86, 38, C.amber);
+    txt('赤は待つ・金の輪が出たら入る', W / 2, H * 0.91, 30, C.white);
     vline(x0, y0, x0 + 60, y0, C.dim, 3); vline(x0, y0, x0, y0 + 60, C.dim, 3);
     vline(x1, y0, x1 - 60, y0, C.dim, 3); vline(x1, y0, x1, y0 + 60, C.dim, 3);
     vline(x0, y1, x0 + 60, y1, C.dim, 3); vline(x0, y1, x0, y1 - 60, C.dim, 3);

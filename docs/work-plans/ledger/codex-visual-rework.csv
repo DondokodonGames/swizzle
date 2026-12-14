@@ -242,3 +242,4 @@ rhythm/K-GBA-0006-festival-mochi-break.js,needs_review,提灯と臼と餅を描�
 rhythm/K-GBA-0006v2-cobble-plaza-tile-break.js,needs_review,太鼓に合わせる判定枠と休拍の案内を追加,Chromiumで石畳と進行を撮影・短い3段の手応えは確認したが単体5800円の基準は未達と暫定判断・1プレイ100円は未検証,18枚を全PERFECTでクリア・二重入力を続ける場合と無操作では失敗,unverified
 rhythm/K-GBA-0007v2-windmill-sail-duck.js,needs_review,麻袋と風車の帆に対応する操作を表示し判定中だけ対応ボタンを強調,Chromiumで風車小屋と操作表示を描画・23秒の単一コースで単体5800円基準未達と暫定判断・1プレイ100円は未検証,正しい操作で29回全PERFECT・逆操作と無操作と連打で失敗,unverified
 rhythm/K-GBA-0008-echo-delay-dance.js,needs_review,遠近のあるダンスフロアと踊り手と番号付きのマスを描画・相方の足運びと拍音を同期・開始時刻と12拍判定を修正,Chromiumで描画確認・約12秒の単一モードで単体5800円基準未達と暫定判断・1プレイ100円は未検証,通常開始とタイトルで7.5秒待機後の両方で12拍クリア・誤入力と無操作と連打で失敗,unverified
+rhythm/K-GBA-0008v3-shadow-puppet-trail.js,needs_review,幕に布のひだと舞台の縁を描画・人形のドラッグ操作と赤待ち金進入を明示・師匠の移動後も有効な入力枠を表示,Chromiumで舞台と人形の描画を確認・16秒の単一演目のため単体5800円基準未達と暫定判断・1プレイ100円は未検証,22回全PERFECTで成功・早入りと無操作と連打で失敗,unverified
