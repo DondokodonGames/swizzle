@@ -1,6 +1,6 @@
 // K-GBA-0009v3-night-rink-blade-echo.js
 // 夜のリンク 刃あと返し — 先輩が一小節で氷に刻んだ左右の刃あとの順と拍を覚え、次の小節で同じ拍に滑り返す
-// 操作: 先輩の小節(上の列)は見て聞くだけで入力は効かない。自分の小節(下の列)になったら、覚えた順に左足=画面左半分/右足=画面右半分を、刻まれたのと同じ拍(8分)でタップ。足違い・拍ずれ・余計な一歩はMISS
+// 操作: 先輩の小節(上の列)では刃あとを覚え、足元のパッドが光ったら返しの準備。自分の小節(下の列)になったら、覚えた順に左足=画面左半分/右足=画面右半分を、刻まれたのと同じ拍(8分)でタップ。足違い・拍ずれ・余計な一歩はMISS
 // 終わり: 4ラウンド(お手本1小節→返し1小節 x4)を返し切ればCLEAR(PERFECT/GOOD/コンボ+きれいに返したラウンド+残り命)。MISS3回でGAME OVER
 // @mechanic: memory_sequence
 // @theme: night_rink_blade_echo
@@ -314,10 +314,23 @@
       var lit = (b % 2 === 0) === (lastBeat % 2 === 0);
       game.draw.circle(bx, byy + 14, 12 + (lit ? beatPulse * 6 : 0), lit ? (down ? C.pink : C.ice) : C.mid);
     }
+    game.draw.circle(W - 155, 325, 63, C.frost, 0.25);
+    game.draw.circle(W - 155, 325, 41, C.ice);
+    for (var bank = 0; bank < 6; bank++) {
+      game.draw.circle(bank * 220, 513, 108, C.frost, 0.5);
+    }
     // リンク(板塀+氷)
     roundRect(30, 520, W - 60, 1000, 60, C.mid);
     roundRect(54, 544, W - 108, 952, 48, C.ice);
     for (var k = 0; k < 6; k++) game.draw.rect(120 + k * 150, 600 + (k * 137) % 820, 180, 6, C.frost, 0.35);
+    for (var rail = 0; rail < 10; rail++) {
+      game.draw.rect(86 + rail * 100, 528, 6, 38, C.deep);
+    }
+    for (var groove = 0; groove < 10; groove++) {
+      var gx = 92 + (groove * 143) % 760;
+      var gy = 1190 + (groove * 27) % 265;
+      game.draw.line(gx, gy, gx + 125, gy - 22, C.frost, 3, 0.43);
+    }
     game.draw.rect(54, 880, W - 108, 10, C.frost, 0.6);
     game.draw.circle(W / 2, 885, 70, C.frost, 0.25);
   }
@@ -370,7 +383,7 @@
   function drawPads() {
     var ph = phase();
     var t = game.time.elapsed;
-    var handoff = ph.bar >= 0 && !ph.resp && ph.inBar >= 3 * SPB && ph.bar < 7;
+    var handoff = ph.bar >= 0 && !ph.resp && ph.inBar >= BAR - GOOD_W && ph.bar < 7;
     var live = ph.resp || handoff;
     var blink = handoff && Math.floor(t * 10) % 2 === 0;
     for (var f = 0; f < 2; f++) {
@@ -378,7 +391,8 @@
       var shakeX = lockShake > 0 ? Math.sin(t * 80) * 8 : 0;
       roundRect(x0 + shakeX, PAD_Y - 150, 460, 300, 40, live ? (blink ? C.pale : C.pink) : C.deep);
       roundRect(x0 + 14 + shakeX, PAD_Y - 136, 432, 272, 30, padFlash[f] > 0 ? C.ice : C.navy);
-      game.draw.sprite(BOOT, { '#': live ? C.pink : C.mid, w: C.ice }, cx + shakeX, PAD_Y + (padFlash[f] > 0 ? 10 : 0), 18, { anchor: 'center', flipX: f === 0 });
+      label(f ? '右足' : '左足', cx + shakeX, PAD_Y + 103, 38, live ? C.pale : C.frost);
+      game.draw.sprite(BOOT, { '#': live ? C.pink : C.mid, w: C.ice }, cx + shakeX, PAD_Y - 23 + (padFlash[f] > 0 ? 10 : 0), 18, { anchor: 'center', flipX: f === 0 });
     }
   }
 
@@ -409,6 +423,10 @@
     drawMarks();
     drawSkaters();
     drawPads();
+    if (!over) {
+      label(ph.resp ? '覚えた順に、同じ拍でタップ' : '先輩の左右と拍を覚える',
+        W / 2, H * 0.737, 39, C.deep);
+    }
   }
 
   function drawResult(showTap) {
