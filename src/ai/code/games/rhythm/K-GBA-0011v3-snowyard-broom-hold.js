@@ -155,8 +155,8 @@
     padPress = true;
     if (rs.phase !== 'wait') return 'none';
     var off = songT - cueTime();
-    if (off < -GOOD_W) { missAt(X0, LINE_Y, 'early'); return 'miss'; }
     var w = judge(off);
+    if (w === 'MISS') { missAt(X0, LINE_Y, off < 0 ? 'early' : 'late'); return 'miss'; }
     rs.phase = 'hold'; rs.pressAt = songT;
     award(w, X0, LINE_Y - 120);
     return 'ok';
@@ -243,6 +243,15 @@
     for (var i = 0; i < 7; i++) game.draw.circle(W * 0.14 + i * 95, H * 0.205, 70, C.blueL, 0.55);
     game.draw.rect(W * 0.25, H * 0.25, 70, H * 0.08, '#c7d2e3');
     game.draw.rect(W * 0.52, H * 0.25, 70, H * 0.08, '#c7d2e3');
+    game.draw.rect(W * 0.14, H * 0.221, W * 0.58, 19, C.shade);
+    for (var tile = 0; tile < 12; tile++) {
+      var roofX = W * 0.15 + tile * 53;
+      game.draw.line(roofX, H * 0.204, roofX - 12, H * 0.222, C.blueD, 3);
+    }
+    game.draw.rect(W * 0.367, H * 0.253, 110, H * 0.082, C.shade);
+    for (var slat = 0; slat < 4; slat++) {
+      game.draw.rect(W * 0.374 + slat * 25, H * 0.254, 6, H * 0.08, C.wood);
+    }
     // 雪の庭面
     game.draw.rect(0, H * 0.34, W, H * 0.42, C.snow);
     for (var k = 0; k < 6; k++) game.draw.circle(80 + k * 190, H * 0.345, 90, C.snow);
@@ -288,6 +297,9 @@
       game.draw.rect(X0, LINE_Y - 22, len, 44, C.stone);
       game.draw.circle(X0, LINE_Y, 22, C.stone);
       game.draw.circle(X0 + len, LINE_Y, 22, C.stone);
+      for (var seam = 28; seam < len; seam += 40) {
+        game.draw.line(X0 + seam, LINE_Y - 17, X0 + seam + 8, LINE_Y + 17, C.shade, 2, 0.5);
+      }
     }
     game.draw.circle(X0, LINE_Y, 14, C.blueL, 0.8);
     // 小僧と竹ぼうき(線の先)
@@ -328,11 +340,16 @@
   function drawPad() {
     var x = W / 2, y = H * 0.865;
     var p = padPress || (rs && rs.phase === 'hold' && !rs.frozen);
-    var cueSoon = running && rs && rs.phase === 'wait' && songT > cueTime() - SPB;
+    var cueSoon = running && !over && rs && rs.phase === 'wait' && Math.abs(songT - cueTime()) <= GOOD_W;
     softShadow(x, y + 150, 360);
     game.draw.circle(x, y + (p ? 10 : 0), p ? 140 : 152, p ? C.blueD : C.blue);
     game.draw.circle(x - 40, y - 40 + (p ? 10 : 0), 40, '#ffffff', 0.25);
-    if (cueSoon && Math.floor(game.time.elapsed * 12) % 2 === 0) game.draw.circle(x, y, 176, C.gold, 0.35);
+    var release = running && !over && rs.phase === 'hold' && !silent && Math.abs(songT - relTime()) <= GOOD_W;
+    if (cueSoon || release) game.draw.circle(x, y, 176, C.gold, 0.35);
+    if (!over && rs.phase !== 'done') {
+      var command = cueSoon ? '押す' : release ? '離す' : p ? (silent ? '拍を数える' : '押し続ける') : '木魚を待つ';
+      label(command, x, y + 15, 40, '#ffffff');
+    }
   }
 
   function drawScene(dt) {

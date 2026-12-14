@@ -247,3 +247,4 @@ rhythm/K-GBA-0009-realtime-step-trace.js,needs_review,提灯・櫓・太鼓と�
 rhythm/K-GBA-0009v2-paddy-ridge-seedling-walk.js,needs_review,水田に遠近のある苗列を描画・子の掴み方と光る足型の判定を表示・踏み遅れ後の畦判定起点を更新,Chromiumで描画確認・単一コースのため単体5800円基準は未達と暫定判断・1回100円は実プレイヤー未評価,36歩全PERFECTで苗束4つを届けて成功・早踏みと無操作と連打で失敗,unverified
 rhythm/K-GBA-0009v3-night-rink-blade-echo.js,needs_review,雪の土手・月・柵・氷の傷を描画し見本と返しを表示・左右パッドの点灯を有効時間に同期,Chromiumで描画確認・約20秒で4ラウンドの単一モードなので単体5800円は未達と暫定判断・100円は実プレイヤー未評価,16ステップ全PERFECTで4ラウンドクリア・逆足と無操作と連打は失敗,unverified
 rhythm/K-GBA-0011v2-signshop-model-stroke.js,needs_review,工房の梁と看板の木枠を描画・始点と手本を強調・筆が動く音は描き始めから鳴らす,Chromiumで描画確認・約16秒で4本の単一課題なので単体5800円基準は未達と暫定判断・100円は実プレイヤー未評価,4本の18節目を全PERFECTでクリア・途中で指を離す場合と無操作と連打で失敗,unverified
+rhythm/K-GBA-0011v3-snowyard-broom-hold.js,needs_review,寺の瓦と戸と掃いた石畳を描画・押すと離す合図を判定に同期・無音区間は拍数を数える案内・押し遅れの誤判定を修正,Chromiumで描画確認・約17秒で4回の単一モードのため単体5800円は未達と暫定判断・100円は実プレイヤー未評価,4回の押しと離し全8判定PERFECT・早離しと無操作と連打は失敗,unverified
