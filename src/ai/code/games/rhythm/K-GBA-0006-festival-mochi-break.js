@@ -32,7 +32,7 @@
   var ok = false;
 
   var broken, done, endWait, finished, ready, hitStop, shake, beatIdx, beatStart, resolvedThis;
-  var holdingLeft, leftTouchId, graceT, started;
+  var holdingLeft, leftTouchId, startTime, started, cuePlayed;
 
   function txt(str, x, y, sz, color, align) {
     game.draw.text(str, x + 2, y + 3, { size: sz, color: C.ink, bold: true, align: align || 'center' });
@@ -43,7 +43,15 @@
     game.draw.gradient(0, H, [[0, C.bg2], [1, C.bg]]);
     game.draw.rect(0, H * 0.62, W, H * 0.38, C.matDark);
     game.draw.rect(0, H * 0.62, W, 10, C.mat);
-    game.draw.line(W * 0.5, H * 0.20, W * 0.5, H * 0.62, C.matDark, 6);
+    for (var i = 0; i < 7; i++) {
+      var x = 112 + i * 142;
+      game.draw.line(x, 282, x, 362, '#8f5145', 5);
+      game.draw.circle(x, 397, 46, '#d29d5d');
+      game.draw.rect(x - 31, 380, 62, 36, '#f7c774');
+    }
+    for (var row = 0; row < 7; row++) {
+      game.draw.line(0, H * 0.65 + row * 100, W, H * 0.65 + row * 100, C.mat, 4);
+    }
   }
 
   function beatTime(i) { return GRACE + 0.6 + i * BEAT; }
@@ -51,12 +59,12 @@
   function initGame() {
     broken = 0; done = false; endWait = 0; finished = false;
     ready = 0.8; hitStop = 0; shake = 0; beatIdx = 0; beatStart = beatTime(0); resolvedThis = false;
-    holdingLeft = false; leftTouchId = null; graceT = GRACE; started = false;
+    holdingLeft = false; leftTouchId = null; startTime = game.time.elapsed; cuePlayed = false; started = false;
   }
 
   function failNow(x, y, reason) {
     hitStop = 0.32;
-    game.feedback.bad(x, y, { text: reason === 'drop' ? 'MISS' : 'MISS' });
+    game.feedback.bad(x, y, { text: reason === 'drop' ? '離した' : '拍がずれた' });
     shake = 0.3;
     game.audio.play('se_bad', 0.4);
     ok = false; finished = true; finish();
@@ -71,14 +79,14 @@
     if (broken === Math.ceil(TOTAL / 2)) game.fx.popup('HALFWAY!', W / 2, ZY - 220, { color: C.gold, size: 40 });
     if (broken >= TOTAL) { ok = true; finished = true; finish(); return; }
     beatIdx++;
-    beatStart = beatTime(beatIdx);
+    beatStart = beatTime(beatIdx); cuePlayed = false;
     resolvedThis = false;
   }
 
   function tryStrike(x, y) {
-    if (ready > 0 || done || finished || resolvedThis) return;
+    if (ready > 0 || hitStop > 0 || done || finished || resolvedThis) return;
     if (!holdingLeft) { failNow(x, y, 'drop'); return; }
-    var t = game.time.elapsed - beatStart;
+    var t = game.time.elapsed - startTime - beatStart;
     resolvedThis = true;
     if (Math.abs(t) <= WIN) successBreak();
     else failNow(x, y, 'timing');
@@ -89,6 +97,7 @@
     if (state === S.RESULT) return;
     if (state !== S.PLAYING) return;
     if (x < W * 0.5) {
+      if (holdingLeft) return;
       leftTouchId = id; holdingLeft = true; started = true;
       game.fx.popup('HOLD', LX, ZY - 120, { color: C.left, size: 26 });
       game.audio.play('se_tap', 0.2);
@@ -118,21 +127,23 @@
     endWait = 1.3;
   }
 
-  var TARGET_FACE = ['.####.', '#.##.#', '######', '.####.'];
   function drawScene() {
     game.draw.circle(LX, ZY, ZR, C.left, holdingLeft ? 0.35 : 0.18);
     game.draw.circle(RX, ZY, ZR, C.right, 0.18);
     var soon = false;
     if (!finished && !done && ready <= 0) {
-      var t = beatStart - game.time.elapsed;
-      soon = t < 0.6 && t > 0 && Math.floor(game.time.elapsed * 10) % 2 === 0;
+      var t = beatStart - (game.time.elapsed - startTime);
+      soon = holdingLeft && hitStop <= 0 && Math.abs(t) <= WIN;
     }
     if (soon) game.draw.circle(RX, ZY, ZR * 0.6, C.gold, 0.5);
     var wobble = broken * 6;
-    game.draw.rect(W * 0.5 - 90 - wobble * 0.2, ZY - 90, 180, 180, C.targetDark);
-    game.draw.sprite(TARGET_FACE, { '#': C.target }, W * 0.5 - wobble * 0.2, ZY, 22, { anchor: 'center' });
-    txt('L', LX, ZY + 16, 46, C.ink);
-    txt('R', RX, ZY + 16, 46, C.ink);
+    var center = W * 0.5 - wobble * 0.2;
+    game.draw.rect(center - 105, ZY + 175, 210, 107, C.targetDark);
+    game.draw.circle(center, ZY + 168, 105, '#ad7454');
+    game.draw.circle(center, ZY + 108, 84, '#f8dfc1');
+    game.draw.circle(center - 19, ZY + 87, 48, '#fff4df');
+    txt(holdingLeft ? '支えています' : '左を押さえる', LX, ZY - 150, 40, C.ink);
+    txt(soon ? 'いま叩く' : '右をタップ', RX, ZY - 150, 40, C.ink);
   }
 
   var demo = { t: 0, lx: LX, ly: ZY, rx: RX, ry: ZY, lpress: false, rpress: false, idx: 0, start: GRACE + 0.6 };
@@ -199,7 +210,11 @@
       if (started && !holdingLeft) {
         failNow(LX, ZY, 'drop');
       } else {
-        var t = game.time.elapsed - beatStart;
+        var t = game.time.elapsed - startTime - beatStart;
+        if (!cuePlayed && t >= -WIN) {
+          cuePlayed = true;
+          game.audio.tone(174, 0.19, { wave: 'triangle', slide: -74, volume: 0.19 });
+        }
         if (t > WIN && !resolvedThis) { resolvedThis = true; failNow(RX, ZY, 'timing'); }
       }
     }
