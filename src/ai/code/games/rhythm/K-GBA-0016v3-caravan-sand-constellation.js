@@ -268,6 +268,15 @@
     game.draw.rect(0, 236, W, 10, C.gold, 0.7);
     game.draw.rect(40, 236, 26, 560, '#3a1a10');
     game.draw.rect(W - 66, 236, 26, 560, '#3a1a10');
+    // 天幕の入口から見える夜の砂丘
+    game.draw.rect(368, 371, 344, 119, '#23213f');
+    game.draw.circle(642, 397, 18, '#fbdfa0');
+    for (var dune = 0; dune < 5; dune++) {
+      var dx = 403 + dune * 66;
+      game.draw.circle(dx, 486, 35 + dune % 2 * 12, dune % 2 ? '#775163' : '#58425d');
+    }
+    game.draw.line(333, 480, 431, 365, C.gold, 5);
+    game.draw.line(747, 480, 649, 365, C.gold, 5);
     // 砂の菱形の床(横ストリップで塗る)
     for (var y = 450; y < 1050; y += 6) {
       var hw = 600 * (1 - Math.abs(y + 3 - 750) / 300);
@@ -278,6 +287,10 @@
       var a = isoPt(k, 0), b = isoPt(k, 8), c = isoPt(0, k), d = isoPt(8, k);
       game.draw.line(a.x, a.y, b.x, b.y, C.sandLine, 2);
       game.draw.line(c.x, c.y, d.x, d.y, C.sandLine, 2);
+    }
+    for (var fleck = 0; fleck < 28; fleck++) {
+      var grain = isoPt((fleck * 17 % 70) / 10, (fleck * 31 % 70) / 10);
+      game.draw.line(grain.x, grain.y, grain.x + 19, grain.y + 3, C.sandLine, 3, 0.4);
     }
     // 吊りランタン(この小節の拍の数だけ並ぶ)
     var bar = running ? barOf(Math.min(beatN, TOTAL_BEATS - 1)) : 1;
@@ -348,6 +361,7 @@
         var an = s / 16 * Math.PI * 2;
         game.draw.circle(B.x + Math.cos(an) * rr, B.y + Math.sin(an) * rr * 0.5, 5, ac, 0.9);
       }
+      if (Math.abs(left) <= GOOD_W) label('今', B.x, B.y - 60, 34, C.pale);
       if (relaxed) game.draw.circle(B.x, B.y, 50, C.red, 0.25 + 0.15 * Math.sin(t * 10));
     }
     // 始点の脈(助走中)
@@ -410,6 +424,11 @@
     drawStars(t);
     drawPen(t);
     drawCrew(t);
+    if (state === S.PLAYING && !over) {
+      var prompt = warnT > 0 ? '次の小節で拍子が変わる' : !pen && cur === 1 ? '左端の星に指を置く' :
+        relaxed ? '次の星へ直接向かう' : '指を離さず、輪が閉じる拍に次の星へ';
+      label(prompt, W / 2, H * 0.933, 37, C.pale);
+    }
     if (switchFx > 0) game.draw.rect(0, 236, W, 12, C.pale, switchFx);
   }
 
