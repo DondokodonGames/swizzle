@@ -352,7 +352,15 @@
 
   function drawSky() {
     game.draw.gradient(0, H, [[0, C.bg1], [0.6, C.bg0], [1, '#000000']]);
+    game.draw.circle(170, 330, 76, C.snow, 0.08);
+    game.draw.circle(170, 330, 59, C.snow, 0.12);
     vring(170, 330, 62, C.snow, 2, 20);
+    for (var ridge = 0; ridge < 7; ridge++) {
+      var rx = ridge * 220 - 160;
+      var ry = 605 - (ridge % 3) * 69;
+      vline(rx, 690, rx + 155, ry, C.far, 3);
+      vline(rx + 155, ry, rx + 305, 685, C.far, 3);
+    }
     vline(150, 300, 190, 360, C.dim, 2);
     for (var s = 0; s < 14; s++) {
       var sx = (s * 263 + 90) % W, sy = 260 + (s * 97) % 300;
@@ -379,6 +387,7 @@
       var x2 = ((j * 380 + 120 - scroll) % span + span) % span - 200;
       tree(x2, 340 + (j % 2) * 60, C.near, 3, j + 1);
     }
+    game.draw.gradient(GROUND_Y, GROUND_Y + 260, [[0, '#183041'], [1, C.bg0]]);
     // 雪原の地面(流れる線)
     vline(0, GROUND_Y, W, GROUND_Y, C.snow, 2);
     for (var g = 0; g < 7; g++) {
@@ -504,10 +513,18 @@
 
   function drawPad() {
     var on = holding && state === S.PLAYING;
-    var col = padFlash > 0 ? C.white : (on ? C.amber : C.near);
+    var rd = rounds[cur];
+    var resumeNow = rd && !rd.resume && Math.abs(clock - rd.R * SPB) <= GOOD_W;
+    var freezeNow = rd && on && clock >= rd.X * SPB;
+    var col = freezeNow ? C.red : (padFlash > 0 || resumeNow ? C.white : on ? C.amber : C.near);
     vrect(80, PAD_Y, W - 160, PAD_H, col, 3);
     vrect(100, PAD_Y + 20, W - 200, PAD_H - 40, col + '', 1.5);
     sprite(HOOF, { '#': on ? C.amber : C.cyan }, 540, PAD_Y + PAD_H / 2, 22, false);
+    if (state === S.PLAYING && !over) {
+      var prompt = freezeNow ? '止まる！ 指を離す' : on ? '枝が折れるまで押し続ける' :
+        resumeNow ? '今、押す！' : '群れが歩き出すまで待つ';
+      label(prompt, W / 2, PAD_Y + PAD_H - 33, 35, col);
+    }
     // 歩き出しの裏拍へ近づく輪
     var cr = rounds[cur];
     if (cr && !cr.resume && !over) {
