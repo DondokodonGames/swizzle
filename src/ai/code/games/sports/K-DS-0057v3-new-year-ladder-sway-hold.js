@@ -7,6 +7,7 @@
 // 世界観: 新年の朝の広場で披露される梯子乗りの演目。法被の若者が梯子の根元で左右の支え棒を握り、跳ねるお囃子に乗って揺れる梯子を拍ごとに押し返し、てっぺんで技を決める演者の重心を保ち続ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・PERFECT/GOOD/MISS数・張り出し技を支えた数・最大連続・最後の揺れの小ささ
 // スタイル: 8bit PC MONITOR
+// @art-direction: fabric
 var STYLE = { bg: ['#000055', '#0000aa'], main: ['#ffffff', '#55ffff', '#ff5555'], accent: ['#ffff55', '#55ff55'] };
 
 (function(game) {

@@ -7,6 +7,7 @@
 // 世界観: 山間の中継基地を管理する信号オペレーター。散らばる中継塔を、決められた順番で光の線につないで信号網を完成させる
 // 残るもの: 正誤(CLEAR/GAME OVER) + つないだ塔の数
 // スタイル: 80s ISO
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;

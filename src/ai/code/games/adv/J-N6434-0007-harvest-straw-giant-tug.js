@@ -7,6 +7,7 @@
 // 世界観: 刈り入れの終わった夕暮れの畑で、祭りの夜に動き出した藁の大人形と村の若い農夫が一本の大綱を引き合い、大人形が藁束の足をもつれさせてよろける一瞬に溜めた力を叩きつけて畦の溝へ引き倒す
 // 残るもの: 正誤(CLEAR/GAME OVER) + 決まった大引きの回数と最大チャージ
 // スタイル: 90s BIG SPRITE
+// @art-direction: foliage
 
 (function (game) {
   var W = game.canvas.width;

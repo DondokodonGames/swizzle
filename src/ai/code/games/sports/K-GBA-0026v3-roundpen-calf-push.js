@@ -7,6 +7,7 @@
 // 世界観: 牧場の丸い囲いの中で、若い牧童が次々に押し寄せる子牛の突っ込む向きを読んで受け止め、一歩ずつ押し返して奥の門から外の放牧地へ出していく
 // 残るもの: 正誤(CLEAR/GAME OVER/TIME UP) + スコア・PERFECT/GOOD/MISS数・出した頭数・最大連続
 // スタイル: 2000s BILLBOARD 3D
+// @art-direction: wood
 
 (function(game) {
   var STYLE = { bg: ['#7cc4f0', '#e6f2e0'], main: ['#8a5a32', '#5fa84a', '#c79a62'], accent: ['#ffc83a', '#ff5a4a'] };

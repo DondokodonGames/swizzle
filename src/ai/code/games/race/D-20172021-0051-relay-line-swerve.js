@@ -7,6 +7,7 @@
 // 世界観: 自動巡航するレースカーの操縦士が、迫るカーブでハンドルを正しい方向へ払い続け、道中のブーストを拾いながら対抗車との順位を競う
 // 残るもの: 正誤(CLEAR/GAME OVER) + 曲がり切った数
 // スタイル: HYPERCASUAL 3D
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;
@@ -38,7 +39,7 @@
     game.draw.text(str, x, y, { size: sz, color: color, bold: true, align: align || 'center' });
   }
 
-  var CAR_SPR = ['.#.', '###', '#.#'];
+  var CAR_SPR = ['..kkkk..','.k####k.','kw####wk','kgssssgk','kgssssgk','kg####gk','k######k','.krrrrk.','..kkkk..'];
 
   function bg() {
     game.draw.gradient(0, H, [[0, C.bg1], [1, C.bg2]]);
@@ -46,17 +47,28 @@
     game.draw.rect(0, 0, W, H, '#ffffff', pulse);
     var roadW = W * 0.62;
     game.draw.rect(W * 0.5 - roadW / 2 + carOffset * 60, H * 0.20, roadW, H * 0.62, C.road, 1);
+    for (var shoulder = 0; shoulder < 11; shoulder++) {
+      var yy = H * 0.21 + ((shoulder * 114 + game.time.elapsed * 270) % (H * 0.59));
+      var center = W / 2 + carOffset * 60;
+      var strip = shoulder % 2 ? '#f5d7a1' : '#bb6258';
+      game.draw.rect(center - roadW / 2 - 21, yy, 21, 39, strip);
+      game.draw.rect(center + roadW / 2, yy, 21, 39, strip);
+    }
     for (var i = 0; i < 10; i++) {
       var y = H * 0.22 + ((i * 60 + game.time.elapsed * 240) % (H * 0.58));
       game.draw.rect(W * 0.5 - 6 + carOffset * 60, y, 12, 30, C.roadEdge, 0.7);
     }
   }
 
+  function carPalette(body) {
+    return { '#': body, k: '#272837', w: '#f2ddb1', r: '#eb7364', s: '#80a6aa', g: '#44566b' };
+  }
+
   function drawCar() {
     game.draw.circle(CAR.x + carOffset * 60, CAR.y + 30, 50, '#000', 0.15);
-    game.draw.sprite(CAR_SPR, { '#': C.car }, CAR.x + carOffset * 60, CAR.y, 32, { anchor: 'center' });
-    game.draw.sprite(CAR_SPR, { '#': C.rival }, W * 0.30, H * 0.30, 18, { anchor: 'center', alpha: 0.85 });
-    game.draw.sprite(CAR_SPR, { '#': C.rival }, W * 0.70, H * 0.34, 18, { anchor: 'center', alpha: 0.85 });
+    game.draw.sprite(CAR_SPR, carPalette(C.car), CAR.x + carOffset * 60, CAR.y, 15, { anchor: 'center' });
+    game.draw.sprite(CAR_SPR, carPalette(C.rival), W * 0.30, H * 0.30, 9, { anchor: 'center', alpha: 0.85 });
+    game.draw.sprite(CAR_SPR, carPalette(C.rival), W * 0.70, H * 0.34, 9, { anchor: 'center', alpha: 0.85 });
   }
 
   function drawSlot() {
@@ -68,8 +80,12 @@
       var y = H * 0.30 + t * (H * 0.32);
       var blink = Math.floor(game.time.elapsed * 6) % 2 === 0;
       game.draw.circle(arrowX, y, 46, blink ? C.gold : C.roadEdge, 0.9);
-      var ax = s.dir === 'left' ? arrowX + 18 : arrowX - 18;
-      game.draw.line(ax, y, s.dir === 'left' ? arrowX - 24 : arrowX + 24, y, C.ink, 10);
+      var direction = s.dir === 'left' ? -1 : 1;
+      var tip = arrowX + direction * 24;
+      var base = arrowX + direction * 3;
+      game.draw.line(arrowX - direction * 21, y, tip, y, C.ink, 8);
+      game.draw.line(base, y - 20, tip, y, C.ink, 8);
+      game.draw.line(base, y + 20, tip, y, C.ink, 8);
     } else {
       var y2 = H * 0.30 + t * (H * 0.32);
       var pulse2 = 1 + 0.15 * Math.sin(game.time.elapsed * 10);
@@ -103,7 +119,7 @@
       carOffset = s.dir === 'left' ? -1 : 1;
       game.feedback.good(CAR.x + carOffset * 60, CAR.y, { text: 'GOOD', color: C.good });
       game.fx.burst(CAR.x + carOffset * 60, CAR.y, { color: C.gold, count: 14, speed: 300 });
-      game.audio.play('se_good', 0.3);
+      game.audio.tone(s.dir === 'left' ? 390 : 520, 0.12, { wave: 'triangle', volume: 0.17, slide: 130 });
       hitStop = 0.08;
       if (!halfCalled && hits >= Math.ceil(CURVE_NEEDED / 2)) { halfCalled = true; game.fx.popup('NICE', CAR.x, CAR.y - 260, { color: C.gold, size: 32 }); game.audio.play('se_milestone', 0.3); }
       if (hits >= CURVE_NEEDED && !finished) { ok = true; finished = true; finish(); }

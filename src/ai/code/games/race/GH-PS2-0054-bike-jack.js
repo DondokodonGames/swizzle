@@ -7,6 +7,7 @@
 // 世界観: 斜め見下ろしの道路。相手のバイクが横に並ぶ一瞬だけ飛び移れる。ずれれば道に落ちる
 // 残るもの: 正誤(CLEAR/GAME OVER) + ずれの大きさ
 // スタイル: 80s ISO
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;   // 1080
@@ -44,15 +45,22 @@
     for (var j = -6; j <= 6; j++) game.draw.line(CX + j * 60, H * 0.16, CX + j * 260, H * 0.80, C.grid, 2);
   }
 
-  var BIKE_SPRITE = ['.##.', '####', '.#.#'];
+  var BIKE_SPRITE = ['...kk...','..khhk..','.kkssk..','kkbbbk..','kbbbkk..','.kbkkk..','..kwwk..','...kk...'];
 
   function drawBikes() {
     var y = H * 0.42;
     game.draw.circle(CX, y + 40, 60, '#000000', 0.3);
-    game.draw.sprite(BIKE_SPRITE, { '#': C.bike1 }, CX, y, 22, { anchor: 'center' });
+    game.draw.sprite(BIKE_SPRITE, { k: '#343248', h: '#e9bb86', s: '#d5bfab', b: C.bike1, w: '#828ca9' },
+      CX, y + 68, 14, { anchor: 'center' });
     var x2 = CX + offset;
     game.draw.circle(x2, y + 40, 60, '#000000', 0.3);
-    game.draw.sprite(BIKE_SPRITE, { '#': C.bike2 }, x2, y, 22, { anchor: 'center' });
+    game.draw.sprite(BIKE_SPRITE, { k: '#343248', h: '#d18569', s: '#e9c8ad', b: C.bike2, w: '#828ca9' },
+      x2, y - 65, 14, { anchor: 'center' });
+    var inRange = Math.abs(offset) < 30;
+    var rim = inRange ? '#d5ed88' : '#b17f87';
+    game.draw.line(CX, y + 2, x2, y + 2, rim, 6);
+    game.draw.line(CX - 30, y + 19, CX + 30, y + 19, rim, 8);
+    if (inRange && !done) txt('いま押す', CX, y + 221, 47, rim);
   }
 
   function initGame() {
@@ -66,7 +74,7 @@
     hitStop = 0.1;
     diffM = Math.round(Math.abs(offset) * 0.02 * 10) / 10;
     ok = Math.abs(offset) < 30;
-    if (ok) { game.feedback.good(CX, H * 0.42, { text: 'JACK!', color: C.good }); game.fx.burst(CX, H * 0.42, { color: C.gold, count: 16, speed: 380 }); game.audio.play('se_success', 0.5); }
+    if (ok) { game.feedback.good(CX, H * 0.42, { text: 'JACK!', color: C.good }); game.fx.burst(CX, H * 0.42, { color: C.gold, count: 16, speed: 380 }); game.audio.tone(480, 0.18, { wave: 'triangle', volume: 0.17, slide: 220 }); }
     else { game.feedback.bad(CX + offset, H * 0.42, { text: diffM + 'm' }); shake = 0.15; game.audio.play('se_failure', 0.4); }
     finish();
   }
@@ -125,7 +133,7 @@
     // ── PLAYING ──
     if (done) {
       endWait -= dt;
-      if (endWait <= 0) { state = S.RESULT; if (ok) game.end.success({ diff: diffM }); else game.end.failure({ diff: diffM }); }
+      if (endWait <= 0) { state = S.RESULT; if (ok) game.end.success(Math.max(0, Math.round(100 - diffM * 100)), { diff: diffM }); else game.end.failure({ diff: diffM }); }
     } else if (hitStop > 0) {
       hitStop -= dt;
     } else if (ready > 0) {

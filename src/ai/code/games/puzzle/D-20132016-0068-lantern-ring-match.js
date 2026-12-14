@@ -7,6 +7,7 @@
 // 世界観: 夜市の広場中央でゆっくり回り続ける提灯の輪。灯守りの子が、同じ柄の提灯どうしを結び付けて輪全体を灯す
 // 残るもの: 正誤(CLEAR/GAME OVER) + つないだ組数
 // スタイル: 2000s HANDHELD PASTEL
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

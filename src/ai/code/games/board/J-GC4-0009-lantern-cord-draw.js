@@ -7,6 +7,7 @@
 // 世界観: 夏祭りの宵、川沿いの灯籠番たちが、合図の蛍が自分の提灯にとまった瞬間に誰より早く紐を引いて灯りをともす早灯しの勝負に見習いが挑む
 // 残るもの: 正誤(CLEAR/GAME OVER) + 勝ち数・最速反応(秒)のスコア
 // スタイル: 70s MONO
+// @art-direction: light
 
 (function (game) {
   var W = game.canvas.width;

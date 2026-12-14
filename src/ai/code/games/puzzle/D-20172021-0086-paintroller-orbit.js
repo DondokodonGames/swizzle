@@ -7,6 +7,7 @@
 // 世界観: 工房の床塗り職人見習いが、転がる塗装ボールを指先で誘導し、制限時間内に作業床の全マスを一色に塗り上げる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 塗り終えたマス数
 // スタイル: 90s 16bit
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;

@@ -7,6 +7,7 @@
 // 世界観: 春の谷の上空で、気球乗りの見習いが綿毛の気球の下に吊るしたかごを振り子のように振り回し、風に漂う花蜜の実を集めて、とげだらけの綿毛玉をよけながら谷の菓子屋に届ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 集めた実の数・金の実の数・こぼした数
 // スタイル: 2000s HANDHELD PASTEL
+// @art-direction: foliage
 
 (function (game) {
   var W = game.canvas.width;

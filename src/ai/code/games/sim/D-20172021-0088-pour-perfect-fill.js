@@ -7,6 +7,7 @@
 // 世界観: 屋台の飲み物スタンドを任された見習い店員が、注文の杯を次々受け、狙いの線ちょうどまで水位を止めて完璧な一杯を出し続ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + ぴったり注げた杯数
 // スタイル: HYPERCASUAL 3D
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;

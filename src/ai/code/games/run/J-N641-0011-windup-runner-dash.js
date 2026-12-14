@@ -1,12 +1,13 @@
 // J-N641-0011-windup-runner-dash.js
 // ぜんまいランナー・ダッシュ — ぜんまい仕掛けの走者をぎりぎりまで巻き上げてから放ち、規定距離を走らせてタイムを競う
 // 操作: 画面を長押ししてぜんまいを巻き上げ、ゲージが黄金帯に入ったところで指を離して走者を放つ
-// 終わり: 放った走者が規定距離まで到達すれば成功。巻きすぎてゼンマイが壊れる/距離不足なら失敗
+// 終わり: 放った走者が規定距離まで到達すれば成功。巻きすぎてゼンマイが壊れる/距離不足なら失敗。開始から26秒で時間切れ
 // @mechanic: hold_charge
 // @theme: windup_runner_dash
 // 世界観: 機械仕掛け工房の見習い職人が、ぜんまい仕掛けの走者を絶妙な力加減で巻き上げて放ち、規定距離を走らせてタイムを競う
 // 残るもの: 正誤(CLEAR/GAME OVER) + 到達距離とタイム
 // スタイル: SKEUOMORPH
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;
@@ -63,7 +64,11 @@
     game.draw.rect(gx - gw / 2 + Math.min(1, c) * gw - 4, gy - 8, 8, gh + 16, C.white);
   }
 
+  var ROUND_DEADLINE = 26;
+  var roundTimeLeft;
+
   function initGame() {
+    roundTimeLeft = ROUND_DEADLINE;
     phase = 'charge';
     charge = 0; chargeDir = 1; runDist = 0; runSpeed = 0; runClock = 0; halfCalled = false; broke = false;
     done = false; endWait = 0; finished = false;
@@ -151,6 +156,10 @@
       return;
     }
 
+    if (!done) {
+      roundTimeLeft = Math.max(0, roundTimeLeft - dt);
+      if (roundTimeLeft === 0) { ok = false; finish(); }
+    }
     if (done) {
       endWait -= dt;
       if (endWait <= 0) {
@@ -209,6 +218,8 @@
     var pct = Math.min(1, runDist / TARGET_DIST);
     game.draw.rect(60, 150, barW, 16, '#2a1a0a', 1);
     game.draw.rect(60, 150, barW * pct, 16, C.gold);
+    game.draw.rect(52, 16, W - 104, 9, '#182032', 0.6);
+    game.draw.rect(52, 16, (W - 104) * roundTimeLeft / ROUND_DEADLINE, 9, roundTimeLeft <= 5 ? '#f57377' : '#cde9e8');
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.5, 54, C.gold);
   });
 

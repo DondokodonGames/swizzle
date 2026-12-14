@@ -7,6 +7,7 @@
 // 世界観: 荒野調査ロボットが、腕に取り付けた指向コンパスの針だけを頼りに、似た形の砂山群から正しい1つを次々に掘り当てていく
 // 残るもの: 正誤(CLEAR/GAME OVER) + 掘り当てた数
 // スタイル: 8bit HANDHELD
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

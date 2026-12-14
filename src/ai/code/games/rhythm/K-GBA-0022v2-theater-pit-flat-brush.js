@@ -7,6 +7,7 @@
 // 世界観: 紙吹雪の舞う劇場の奈落で、裏方が上の吊り元から食い気味の拍で落ちてくる書き割りの板を、小道具箱の寸前まで引きつけて長い払い棒で払いのける
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・PERFECT/GOOD/MISS数・一番ぎりぎりで払えた差(秒)・最大コンボ
 // スタイル: 70s MONO
+// @art-direction: ice
 
 (function(game) {
   var W = game.canvas.width;
@@ -257,6 +258,13 @@
   function drawBg() {
     var e = game.time.elapsed;
     game.draw.gradient(0, H, [[0, C.bg1], [0.5, C.bg0], [1, C.bg1]]);
+    for (var fold = 0; fold < 8; fold++) {
+      var margin = fold * 12;
+      var col = fold % 2 ? '#542838' : '#352132';
+      game.draw.rect(margin, LOFT_Y - 48, 13, H * 0.75 - LOFT_Y + 48, col);
+      game.draw.rect(W - margin - 13, LOFT_Y - 48, 13, H * 0.75 - LOFT_Y + 48, col);
+    }
+    game.draw.rect(0, LOFT_Y - 40, W, 18, '#633d52');
     // 吊り元のバトンと滑車
     for (var x = 40; x < W; x += 32) game.draw.rect(x, LOFT_Y - 10, 18, 8, bandCol(LOFT_Y));
     for (var l = 0; l < 2; l++) {
@@ -354,17 +362,23 @@
   function drawPads() {
     for (var l = 0; l < 2; l++) {
       var x = LANES[l], y = H * 0.865, on = R.padFlash[l] > 0;
-      var soon = false;
+      var soon = false, active = false;
       for (var i = 0; i < R.flats.length; i++) {
         var f = R.flats[i];
-        if (f.lane === l && f.st === 'fall' && f.T * SPB - R.songT < SPB * 0.6) soon = true;
+        if (f.lane !== l || (f.st !== 'fall' && f.st !== 'hang')) continue;
+        var offset = R.songT - f.T * SPB;
+        if (offset > -SPB * 0.6 && offset <= WIN_GL) soon = true;
+        if (offset >= -WIN_GE && offset <= WIN_GL) active = true;
       }
-      var col = on ? C.white : C.cyan;
+      var col = on || active ? C.white : C.cyan;
       game.draw.rect(x - 190, y - 90, 380, 10, col, soon ? 1 : 0.5);
       game.draw.rect(x - 190, y + 80, 380, 10, col, soon ? 1 : 0.5);
       game.draw.rect(x - 190, y - 90, 10, 180, col, soon ? 1 : 0.5);
       game.draw.rect(x + 180, y - 90, 10, 180, col, soon ? 1 : 0.5);
       if (on) game.draw.rect(x - 180, y - 80, 360, 160, C.cyan, 0.25);
+      if (state === S.PLAYING && !R.over) {
+        txt(active ? '今、払う！' : l === 0 ? '左の板を払う' : '右の板を払う', x, y + 145, 34, col);
+      }
       // 払う向きの印(外向きの3本線)
       var dir = l === 0 ? -1 : 1;
       for (var s = 0; s < 3; s++) game.draw.rect(x + dir * (s * 40 - 20) - 12, y - 30 + s * 10, 24, 60 - s * 20, col, 0.8);

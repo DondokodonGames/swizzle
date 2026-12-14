@@ -7,6 +7,7 @@
 // 世界観: 霧の高原にそびえる岩山の頂、平たい岩棚を縄張りにする若いヤギが、崖をよじ登って次々に突っ込んでくる大角の群れを、間合いに入った一瞬の頭突きで押し返して崖下の草地へ転がし、頂を守り抜く
 // 残るもの: 正誤(CLEAR/GAME OVER) + 押し返した頭数・芯で当てた(PERFECT)数・空振り数
 // スタイル: 8bit HANDHELD
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

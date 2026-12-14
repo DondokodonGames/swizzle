@@ -7,6 +7,7 @@
 // 世界観: 夕暮れの物見やぐらで、自転車発電係が昇降台に据えた発電自転車を漕ぎ続け、踊り場ごとに灯油の荷を積み増しながら、日没前に頂上の見張り灯まで台を上げる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 昇った高さ・踏んだ回数・最高回転・スコア
 // スタイル: NEO-RETRO
+// @art-direction: light
 
 (function (game) {
   var STYLE = { bg: ['#24173a', '#5a3a6e', '#b06a8a'], main: ['#f4b48a', '#fbe8c8'], accent: ['#ff5a1e'] };

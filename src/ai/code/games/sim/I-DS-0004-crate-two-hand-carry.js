@@ -7,6 +7,7 @@
 // 世界観: 波止場の倉庫。積み降ろし係が木箱の両端を両手でつまみ上げ、次々と荷台の枠まで運び込む
 // 残るもの: 正誤(CLEAR/GAME OVER) + 運び終えた個数
 // スタイル: 2010s FLAT MOBILE
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;

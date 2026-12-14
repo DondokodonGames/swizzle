@@ -1,12 +1,13 @@
 // I-Switch-0004-chasm-hook-swing.js
 // チャズムフック — 遠い足場へ指を引いて放ち、フックを引っ掛けて体を引き寄せる
 // 操作: 画面を狙う方向に指で引いてから離す(パチンコ動作)。フックが足場に届けば自動で引き寄せられる
-// 終わり: 規定回数(3回)すべて足場へ届かせれば成功。届かず谷へ落ちれば失敗
+// 終わり: 規定回数(3回)すべて足場へ届かせれば成功。届かず谷へ落ちれば失敗。開始から26秒で時間切れ
 // @mechanic: slingshot
 // @theme: canyon_ledge_hookline
 // 世界観: 切り立った峡谷を渡る旅人。腕を伸ばして遠い足場にフックを引っ掛け、体を引き寄せながら渡っていく
 // 残るもの: 正誤(CLEAR/GAME OVER) + 渡り切った足場数
 // スタイル: TOON SHADE
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;
@@ -54,7 +55,11 @@
     drift = 30 + r * 14;
   }
 
+  var ROUND_DEADLINE = 26;
+  var roundTimeLeft;
+
   function initGame() {
+    roundTimeLeft = ROUND_DEADLINE;
     crossed = 0; done = false; endWait = 0; finished = false;
     ready = 0.8; hitStop = 0; shake = 0;
     round = 0; aiming = false; hook = null; swinging = false;
@@ -203,6 +208,10 @@
       return;
     }
 
+    if (!done) {
+      roundTimeLeft = Math.max(0, roundTimeLeft - dt);
+      if (roundTimeLeft === 0) { ok = false; finish(); }
+    }
     if (done) {
       endWait -= dt;
       if (endWait <= 0) {
@@ -235,6 +244,8 @@
     txt(crossed + ' / ' + TOTAL, W / 2, H * 0.06, 30, C.ink);
     game.draw.rect(60, 150, W - 120, 16, C.ink, 0.5);
     game.draw.rect(60, 150, (W - 120) * (crossed / TOTAL), 16, C.gold);
+    game.draw.rect(52, 16, W - 104, 9, '#182032', 0.6);
+    game.draw.rect(52, 16, (W - 104) * roundTimeLeft / ROUND_DEADLINE, 9, roundTimeLeft <= 5 ? '#f57377' : '#cde9e8');
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.30, 56, C.gold);
   });
 

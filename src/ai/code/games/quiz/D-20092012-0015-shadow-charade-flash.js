@@ -7,6 +7,7 @@
 // 世界観: 幕の下りたステージ裏。演者が布の上に浮かぶお題の輪郭を指でなぞって完成させ、客席のシルエットに一瞬で伝える一発芸
 // 残るもの: 正誤(CLEAR/GAME OVER) + なぞりきった輪郭の割合
 // スタイル: 1BIT INK
+// @art-direction: fabric
 
 (function(game) {
   var W = game.canvas.width;

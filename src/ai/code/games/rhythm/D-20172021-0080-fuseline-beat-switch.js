@@ -7,6 +7,7 @@
 // 世界観: 配電盤点検ロボットが、拍に合わせてタップして電流ラインの通る軌道を上下に切り替え、迫る断線ヒューズを避けながら奥の端子まで送電する
 // 残るもの: 正誤(CLEAR/GAME OVER) + 避け切った拍数
 // スタイル: NEO-RETRO
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;
@@ -50,6 +51,11 @@
   function drawRails() {
     for (var r = 0; r < 2; r++) {
       game.draw.rect(W * 0.10, RAIL_Y[r] - 6, W * 0.80, 12, C.rail, 0.9);
+      for (var lug = 0; lug < 10; lug++) {
+        var x = W * 0.12 + lug * 90;
+        game.draw.line(x, RAIL_Y[r] - 22, x, RAIL_Y[r] + 22, '#5f6275', 8);
+        game.draw.circle(x, RAIL_Y[r], 7, '#afa491', 0.7);
+      }
     }
   }
 
@@ -61,6 +67,12 @@
     else { col = judged && !judgeOk ? C.fuse : C.fuseWarn; alpha = 0.3; }
     game.draw.rect(FUSE_X - 30, RAIL_Y[fuseLane] - 34, 60, 68, col, alpha);
     game.draw.rect(FUSE_X - 30, RAIL_Y[fuseLane] - 34, 60, 8, C.white, 0.25);
+    var y = RAIL_Y[fuseLane];
+    game.draw.line(FUSE_X - 16, y - 16, FUSE_X + 16, y + 16, C.white, 6, alpha);
+    game.draw.line(FUSE_X + 16, y - 16, FUSE_X - 16, y + 16, C.white, 6, alpha);
+    if (!judged && phase >= TELE_T && phase < JUDGE_T && curLane === fuseLane) {
+      txt('タップで切り替え', W / 2, H * 0.83, 40, C.gold);
+    }
   }
 
   function drawLine() {
@@ -85,7 +97,7 @@
   function toggle() {
     if (state !== S.PLAYING || ready > 0 || finished) return;
     curLane = curLane === 0 ? 1 : 0;
-    game.audio.play('se_tap', 0.15);
+    game.audio.tone(curLane === 0 ? 490 : 330, 0.1, { wave: 'triangle', volume: 0.14, slide: 100 });
     game.fx.burst(LINE_X, RAIL_Y[curLane], { color: C.current, count: 6, speed: 160 });
   }
 

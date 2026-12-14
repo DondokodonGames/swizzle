@@ -7,6 +7,7 @@
 // 世界観: 素潜り漁師の見習いが息の続く間に海底のがれきの山から本物の遺物だけを探し当て、まがい物の破片に惑わされず引き上げる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 回収した遺物数
 // スタイル: 90s PRE-RENDER
+// @art-direction: water
 
 (function(game) {
   var W = game.canvas.width;
@@ -34,9 +35,9 @@
     game.draw.text(str, x, y, { size: sz, color: color, bold: true, align: align || 'center' });
   }
 
-  var DIVER_SPRITE = ['.##.', '####', '.##.', '#..#'];
-  var RELIC_SPRITE = ['.##.', '####', '.##.'];
-  var JUNK_SPRITE = ['#.#.', '.##.', '#.#.'];
+  var DIVER_SPRITE = ['...kkkk....','..kggggk...','..kgwwgk...','...kkkkaaa.','...kaaaaaak','...kkkkaak.','..kggkkgk..','..kkk.kkk..'];
+  var RELIC_SPRITE = ['...wwww...','..wggggw..','..wggggw..','.wgyyyygw.','kwgyyyygwk','kggggggggk','.kggggggk.','..kkkkkk..'];
+  var JUNK_SPRITE = ['.....kk...','...kkddkk.','..kddgdgdk','.kdddggddk','kddggdddk.','kkkkkkkk..'];
 
   function bg() {
     game.draw.gradient(0, H, [[0, C.deep], [1, C.deep2]]);
@@ -44,9 +45,14 @@
     for (var i = 0; i < 4; i++) {
       var xx = W * (0.15 + i * 0.24);
       var sway = Math.sin(t * 1.1 + i) * 20;
-      game.draw.rect(xx + sway, H * 0.60, 14, 200, C.kelp, 0.5);
+      for (var leaf = 0; leaf < 6; leaf++) {
+        var yy = H * 0.79 - leaf * 52;
+        var lx = xx + sway * leaf / 6;
+        game.draw.line(lx, yy, lx + (leaf % 2 ? 67 : -67), yy - 44, C.kelp, 17, 0.75);
+        game.draw.line(lx, yy, xx + sway * (leaf + 1) / 6, yy - 52, '#287b69', 10);
+      }
     }
-    game.draw.sprite(DIVER_SPRITE, { '#': C.diver }, W * 0.16, H * 0.18 + Math.sin(t * 1.6) * 6, 20, { anchor: 'center' });
+    game.draw.sprite(DIVER_SPRITE, { k: '#18384d', g: '#9cd5cc', w: '#fff1be', a: C.diver }, W * 0.16, H * 0.18 + Math.sin(t * 1.6) * 6, 20, { anchor: 'center' });
   }
 
   var cluster, air, collected, clueClock, halfCalled;
@@ -84,8 +90,9 @@
       var flashOn = it.real && Math.floor(game.time.elapsed * 6) % 2 === 0;
       if (it.real) game.draw.circle(it.x, it.y + bob, 46, C.relicGlow, flashOn ? 0.5 : 0.25);
       var sprite = it.real ? RELIC_SPRITE : JUNK_SPRITE;
-      var col = it.real ? C.relic : C.junk;
-      game.draw.sprite(sprite, { '#': col }, it.x, it.y + bob, 24, { anchor: 'center' });
+      var pal = it.real ? { k: '#635044', w: C.relicGlow, g: C.relic, y: '#ba7857' } :
+        { k: C.junkDark, d: C.junk, g: '#75998e' };
+      game.draw.sprite(sprite, pal, it.x, it.y + bob, 13, { anchor: 'center' });
     }
   }
 
@@ -98,7 +105,7 @@
         if (it.real) {
           collected++;
           game.feedback.good(it.x, it.y, { text: 'GOOD', color: C.good });
-          game.audio.play('se_coin', 0.35);
+          game.audio.tone(410 + collected * 110, 0.22, { wave: 'triangle', volume: 0.2, slide: 140 });
           if (collected === Math.ceil(TARGET / 2)) game.fx.popup('NICE', it.x, it.y - 80, { color: C.gold, size: 32 });
           if (collected >= TARGET) {
             finished = true; ok = true;

@@ -7,6 +7,7 @@
 // 世界観: 工場地下の通風ダクトを飛ぶ紙飛行機型の配達ドローン。回転ファンの隙間だけを縫って荷物を届ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 生存した秒数
 // スタイル: 90s 16bit
+// @art-direction: metal
 (function(game) {
   var W = game.canvas.width;
   var H = game.canvas.height;

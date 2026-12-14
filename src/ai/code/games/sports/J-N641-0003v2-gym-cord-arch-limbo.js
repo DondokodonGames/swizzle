@@ -7,6 +7,7 @@
 // 世界観: 放課後の体育館で、新体操部の一年生が先輩二人の張るゴム紐の下を、一段ずつ低くされるたびに反り身ですれすれの高さでくぐり抜ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + すれすれ得点・PERFECT数・最小すき間(mm)
 // スタイル: 8bit PC MONITOR
+// @art-direction: wood
 var STYLE = { bg: ['#000000', '#0000aa'], main: ['#00ffff', '#ffffff', '#ffff00'], accent: ['#ff0000', '#ff00ff'] };
 
 (function (game) {

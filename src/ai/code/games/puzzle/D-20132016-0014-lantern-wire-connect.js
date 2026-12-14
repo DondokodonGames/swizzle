@@ -7,6 +7,7 @@
 // 世界観: 夜空に浮かぶ提灯祭り。散らばった同色の提灯を線でつなぎ、灯りを空へ送り出す
 // 残るもの: 正誤(CLEAR/GAME OVER) + つないだペア数
 // スタイル: 1BIT INK
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

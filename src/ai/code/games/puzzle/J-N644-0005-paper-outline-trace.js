@@ -7,6 +7,7 @@
 // 世界観: 紙工房の型抜き職人見習いが、渡されたお手本の輪郭紙を刃物代わりの指でなぞり、寸分違わぬ形に切り出そうとする
 // 残るもの: 正誤(CLEAR/GAME OVER) + なぞれた一致率
 // スタイル: 1BIT INK
+// @art-direction: fabric
 
 (function(game) {
   var W = game.canvas.width;

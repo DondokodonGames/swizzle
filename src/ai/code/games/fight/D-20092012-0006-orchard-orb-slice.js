@@ -7,6 +7,7 @@
 // 世界観: 夜の果樹園に住む番人。宙に舞い上がる果実を次々斬り落とすが、混じる爆弾だけは絶対に斬ってはいけない
 // 残るもの: 正誤(CLEAR/GAME OVER) + 斬った果実数
 // スタイル: TOON SHADE
+// @art-direction: foliage
 
 (function(game) {
   var W = game.canvas.width;

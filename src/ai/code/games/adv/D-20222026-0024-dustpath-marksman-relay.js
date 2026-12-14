@@ -7,6 +7,7 @@
 // 世界観: 砂漠遺跡を渡り歩く斥候コンビが、狙撃手と偵察を切り替えながら遠方に現れる敵だけを見極めて撃ち抜く
 // 残るもの: 正誤(CLEAR/GAME OVER) + 撃破した数
 // スタイル: MODE7 PSEUDO
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

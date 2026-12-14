@@ -7,6 +7,7 @@
 // 世界観: 古い名画座の映写室で、映写技師の助手が、試写のスクリーンに一瞬ずつ映っては消える影の中から鳥の影が出た回数を数え、帳面に正の字で書き留めて老技師に判をもらう
 // 残るもの: 正誤(CLEAR/GAME OVER) + ぴったり当てた巻数・記帳の速さのスコア
 // スタイル: 70s MONO
+// @art-direction: fabric
 
 (function(game) {
   var W = game.canvas.width;

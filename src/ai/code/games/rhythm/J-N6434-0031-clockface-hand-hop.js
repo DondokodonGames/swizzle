@@ -7,6 +7,7 @@
 // 世界観: 時計塔の点検係のぜんまいネズミが、止まりかけた大時計の文字盤の上で、拍を刻んで寄ってくる針へ次々と跳び移り、落ちずに見回りをやり遂げる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 跳び移った回数・PERFECT数
 // スタイル: 2000s BILLBOARD 3D
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;
@@ -218,10 +219,17 @@
     game.draw.circle(CX, CY, R + 26, C.rim);
     game.draw.circle(CX, CY, R, C.face);
     game.draw.circle(CX, CY, R * 0.62, '#eadbb4');
+    for (var tick = 0; tick < 60; tick++) {
+      var theta = tick * Math.PI / 30;
+      var minor = tick % 5 !== 0;
+      game.draw.line(tipX(theta, R - 10), tipY(theta, R - 10),
+        tipX(theta, R - (minor ? 21 : 29)), tipY(theta, R - (minor ? 21 : 29)), '#766249', minor ? 3 : 6);
+    }
     for (var h = 0; h < 12; h++) {
       var a = h * Math.PI / 6;
       var lit = (hops > 0 && h < hops);
       game.draw.circle(tipX(a, R - 36), tipY(a, R - 36), h % 3 === 0 ? 16 : 10, lit ? C.gold : C.ink);
+      if (h % 3 === 0) game.draw.text(h === 0 ? '12' : String(h), tipX(a, R - 80), tipY(a, R - 80), { size: 38, color: C.ink, font: 'serif' });
     }
     // 落ちていく古い針
     for (var i = 0; i < drops.length; i++) drawHandBeam(drops[i].a, '#8a6a44', 22, Math.max(0, drops[i].alpha));
@@ -267,10 +275,11 @@
     game.draw.rect(px - 250, py - 20, 500, 18, C.rim);
     game.draw.line(px, py, bx, by, C.ink, 10);
     var ht = upcomingHop();
-    var hot = ht >= 0 && Math.abs(ht - clk) < 0.12;
+    var hot = ht >= 0 && Math.abs(ht - clk) <= GOOD_WIN;
     game.draw.circle(bx, by, 52, hot ? C.gold : C.rim);
     game.draw.circle(bx, by, 34, hot ? '#ffffff' : C.face);
-    game.draw.rect(60, H * 0.87, W - 120, 8, C.rim, 0.6);
+    game.draw.rect(60, H * 0.89, W - 120, 8, hot ? C.gold : C.rim, 0.9);
+    if (state === S.PLAYING && !finished && ready <= 0) txt(hot ? '今、隣の針へ跳ぶ！' : '針が隣に来るのを待つ', W / 2, H * 0.94, 49, C.face);
   }
 
   function drawHud() {

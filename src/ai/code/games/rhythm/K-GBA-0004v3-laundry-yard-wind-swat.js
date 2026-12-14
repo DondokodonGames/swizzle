@@ -7,6 +7,7 @@
 // 世界観: 風の強い洗濯屋の干し場で、店番の少年がうちわを手に、飛んでくる洗濯物は足元のかごへ、木の実は軒下の木箱へと拍に合わせて払い分ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・PERFECT/GOOD/MISS数・最大コンボ
 // スタイル: 90s HANDHELD COLOR
+// @art-direction: fabric
 
 (function (game) {
   var W = game.canvas.width;
@@ -283,6 +284,10 @@
   }
 
   function drawPad(r) {
+    var cue = r.next < r.count && Math.abs(r.t - tHit(r, r.next)) <= GOOD_WIN;
+    var hard = cue && targetOf(r, r.next).hard;
+    txt(cue ? (hard ? 'いま上へ払う' : 'いま下へ払う') : '木の実は上へ · 布は下へ',
+      PAD_X, PAD_TOP - 72, 38, cue ? '#ffeab0' : CLOTH);
     // 親指ゾーンの払い板: 上端に木の実、下端に洗濯物。拍ごとに溝が光る
     game.draw.rect(PAD_X - 210, PAD_TOP - 40, 420, PAD_BOT - PAD_TOP + 80, WOOD);
     game.draw.rect(PAD_X - 200, PAD_TOP - 30, 400, PAD_BOT - PAD_TOP + 60, '#c79a68');
@@ -381,14 +386,14 @@
     if (state === S.RESULT) { game.audio.play('se_tap', 0.3); state = S.ATTRACT; initGame(); demo.t = 0; resetDemo(); return; }
   });
 
-  game.onPress(function (x, y) {
-    if (!canPlay()) return;
-    sw = { x0: x, y0: y, fired: false };
+  game.onPress(function (x, y, id) {
+    if (!canPlay() || sw) return;
+    sw = { id: id, x0: x, y0: y, fired: false };
     game.audio.tone(330, 0.02, { wave: 'triangle', volume: 0.03 });
   });
 
-  game.onMove(function (x, y) {
-    if (!sw || sw.fired || !canPlay()) return;
+  game.onMove(function (x, y, id) {
+    if (!sw || sw.id !== id || sw.fired || !canPlay()) return;
     var dx = x - sw.x0, dy = y - sw.y0;
     if (Math.abs(dy) >= SWIPE_PX && Math.abs(dy) >= Math.abs(dx)) {
       sw.fired = true;
@@ -400,8 +405,9 @@
     }
   });
 
-  game.onRelease(function (x, y) {
-    if (!sw || !canPlay()) { sw = null; return; }
+  game.onRelease(function (x, y, id) {
+    if (!sw || sw.id !== id) return;
+    if (!canPlay()) { sw = null; return; }
     if (!sw.fired) {
       var dx = x - sw.x0, dy = y - sw.y0;
       if (Math.abs(dy) >= 30 && Math.abs(dy) >= Math.abs(dx)) doSwipe(dy < 0 ? 'up' : 'down');

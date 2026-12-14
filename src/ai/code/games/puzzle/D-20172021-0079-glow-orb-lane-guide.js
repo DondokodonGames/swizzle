@@ -7,6 +7,7 @@
 // 世界観: 洞窟探検隊の転がる灯り玉が、奥へ流れる足場の上で拍ごとに切り替わる正しいレーンへドラッグで導かれ続け、闇の奥へ進む
 // 残るもの: 正誤(CLEAR/GAME OVER) + 渡り切ったレーン数
 // スタイル: MODE7 PSEUDO
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

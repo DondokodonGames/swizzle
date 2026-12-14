@@ -7,6 +7,7 @@
 // 世界観: 夜間観測所の見習いが、望遠鏡モニターに浮かぶ二つの発光体を指でなぞって結び、軌道図を完成させていく
 // 残るもの: 正誤(CLEAR/GAME OVER) + 結線数
 // スタイル: 70s VECTOR
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

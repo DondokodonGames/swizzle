@@ -7,6 +7,7 @@
 // 世界観: 秋の大樫の木で、子リスが梢から降ってくるどんぐりの真下を避けながら左右の枝を蹴り分けて、てっぺんの巣まで登る
 // 残るもの: 正誤(CLEAR/GAME OVER) + 登った段数と残り時間
 // スタイル: MODERN AD-GAME
+// @art-direction: wood
 
 (function(game) {
   var STYLE = { bg: ['#ffb347', '#ff7a3d', '#7a2e8a'], main: ['#6b3a1e', '#2a1408'], accent: ['#ffe14d', '#27d9a0'] };

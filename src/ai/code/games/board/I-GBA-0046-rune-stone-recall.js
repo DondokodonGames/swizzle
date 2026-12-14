@@ -7,6 +7,7 @@
 // 世界観: 森の奥の封印された祠。台座に並ぶ5つの石版が一瞬だけ光り、見習い巫女がその順を記憶してなぞり封印を解く
 // 残るもの: 正誤(CLEAR/GAME OVER) + なぞれた個数
 // スタイル: 90s 16bit
+// @art-direction: foliage
 
 (function(game) {
   var W = game.canvas.width;

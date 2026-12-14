@@ -7,6 +7,7 @@
 // 世界観: 詰まった仕分けラインの管理人が、色分けされた荷物を対応する出口方向へ次々払い、渋滞を解消する
 // 残るもの: 正誤(CLEAR/GAME OVER) + 払った個数
 // スタイル: 80s NEON
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

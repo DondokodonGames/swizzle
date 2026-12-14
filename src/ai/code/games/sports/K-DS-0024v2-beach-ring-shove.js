@@ -7,6 +7,7 @@
 // 世界観: 夕方の浜辺。漁師の子どもたちが砂に描いた円の中で押し合い遊びをし、相手のかかとが砂に取られる食い込んだ拍だけを見切って一歩ずつ円の外へ押し出す
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・押し出した最大歩数・PERFECT/GOOD/MISS数・溜め押し数・最大連続
 // スタイル: 70s MONO
+// @art-direction: stone
 var STYLE = { bg: ['#05060a', '#0d0f18'], main: ['#f4f4f4', '#6ff0ff', '#ffb347'], accent: ['#ff5fb0', '#9dff6a'] };
 
 (function(game) {

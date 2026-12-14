@@ -7,6 +7,7 @@
 // 世界観: 陸上競技場のトラックを疾走する選手。次々現れるハードルの直前、踏み切りの窓が開いた瞬間だけジャンプできる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 跳び越えた本数
 // スタイル: 90s 16bit
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;

@@ -7,6 +7,7 @@
 // 世界観: 夕暮れの丘の風車小屋の足元。食い気味の拍で頭の高さまで回り込む羽根と、拍に乗って跳ねてくる麻袋を、粉屋の見習いが伏せて跳んでよけ続ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + SCORE(PERFECT/GOOD/MISS数・最大コンボ)
 // スタイル: 90s LOW POLY
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;
@@ -204,18 +205,24 @@
     if (p) game.feedback.bad(p.x, p.y, { text: 'MISS', volume: r.demo ? 0.3 : 0.9 });
   }
 
+  function nearestHazard(r) {
+    var best = null, distance = Infinity;
+    for (var i = 0; i < r.haz.length; i++) {
+      var h = r.haz[i];
+      if (h.done || h.early) continue;
+      var nextDistance = Math.abs(r.t - h.t);
+      if (nextDistance < distance) { best = h; distance = nextDistance; }
+    }
+    return best;
+  }
+
   function pressDir(r, dir) {
     if (r.over || r.stopT > 0) return;
     r.pad[dir === 'up' ? 0 : 1] = 0.15;
     if (r.stunT > 0 || r.cool > 0) return;
     r.pose = dir; r.poseT = dir === 'up' ? JUMP_T : DUCK_T;
-    var best = null, bd = 99;
-    for (var i = 0; i < r.haz.length; i++) {
-      var h = r.haz[i];
-      if (h.done || h.early) continue;
-      var d = r.t - h.t;
-      if (Math.abs(d) < Math.abs(bd)) { bd = d; best = h; }
-    }
+    var best = nearestHazard(r);
+    var bd = best ? r.t - best.t : Infinity;
     if (!best || Math.abs(bd) > CATCH_W) { r.cool = 0.1; return; }
     var need = best.type === 'L' ? 'up' : 'down';
     if (dir !== need || bd < -GOOD_W) {
@@ -440,16 +447,17 @@
     game.draw.line(HX, y - 54, HX, y + 54, r.beatFlash > 0.5 ? C.gold : C.white, 4 + r.beatFlash * 6);
   }
 
-  function drawPad(p, lit, dir) {
+  function drawPad(p, lit, dir, ready) {
     var y = PAD_Y, h = PAD_H;
     quad({ x: p.x, y: y }, { x: p.x + p.w, y: y }, { x: p.x + p.w - 18, y: y + h - 34 }, { x: p.x + 18, y: y + h - 34 }, lit ? C.padLit : C.padA);
     game.draw.rect(p.x + 18, y + h - 34, p.w - 36, 34, C.padB);
-    outline([{ x: p.x, y: y }, { x: p.x + p.w, y: y }, { x: p.x + p.w - 18, y: y + h - 34 }, { x: p.x + 18, y: y + h - 34 }], lit ? C.gold : '#8a7aa8', 4);
+    outline([{ x: p.x, y: y }, { x: p.x + p.w, y: y }, { x: p.x + p.w - 18, y: y + h - 34 }, { x: p.x + 18, y: y + h - 34 }], ready ? C.white : lit ? C.gold : '#8a7aa8', ready ? 10 : 4);
     var cx = p.cx, cy = y + h * 0.34;
     var col = lit ? C.white : C.gold;
     if (dir === 'up') tri(cx - 80, cy + 34, cx + 80, cy + 34, cx, cy - 50, col);
     else tri(cx - 80, cy - 40, cx + 80, cy - 40, cx, cy + 44, col);
-    game.draw.sprite(dir === 'up' ? HERO_JUMP : HERO_DUCK, HERO_PAL, cx, y + h * 0.7, 6, { anchor: 'center' });
+    game.draw.sprite(dir === 'up' ? HERO_JUMP : HERO_DUCK, HERO_PAL, cx, y + h * 0.68, 6, { anchor: 'center' });
+    txt(dir === 'up' ? '袋をジャンプ' : '帆の下にかがむ', cx, y + h - 17, 30, ready ? C.white : C.cloth, 'center');
   }
 
   function drawScene(r, result) {
@@ -459,8 +467,10 @@
     drawSails(r);
     if (!result) drawSacks(r);
     drawRuler(r);
-    drawPad(PAD_UP, r.pad[0] > 0, 'up');
-    drawPad(PAD_DN, r.pad[1] > 0, 'down');
+    var target = result || r.stopT > 0 || r.stunT > 0 || r.cool > 0 ? null : nearestHazard(r);
+    var ready = target && Math.abs(r.t - target.t) <= GOOD_W;
+    drawPad(PAD_UP, r.pad[0] > 0, 'up', ready && target.type === 'L');
+    drawPad(PAD_DN, r.pad[1] > 0, 'down', ready && target.type === 'H');
   }
 
   function drawHud(r) {

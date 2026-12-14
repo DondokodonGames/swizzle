@@ -7,6 +7,7 @@
 // 世界観: 屋根伝いに荷物を届ける配達人が、夕暮れの屋上を自動で走り続け、迫る障害物をタップ一つで跳躍/突進して切り抜ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + クリアした障害物数
 // スタイル: 90s 16bit
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

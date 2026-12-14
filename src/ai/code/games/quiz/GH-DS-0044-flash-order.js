@@ -7,6 +7,7 @@
 // 世界観: 木目のパネルに4つの光沢ボタン。光った順を覚えて、同じ順に押し返す
 // 残るもの: 正誤(CLEAR/GAME OVER) + 何個目で外したか
 // スタイル: SKEUOMORPH
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;   // 1080
@@ -57,7 +58,10 @@
     }
   }
 
+  var PLAY_LIMIT = 18, playTimeLeft;
+
   function initGame() {
+    playTimeLeft = PLAY_LIMIT;
     seq = [];
     for (var i = 0; i < SEQ_LEN; i++) seq.push(Math.floor(Math.random() * 4));
     showIdx = 0; showT = 0.6; inputIdx = 0; phase = 'show'; correctN = 0;
@@ -149,11 +153,19 @@
     }
 
     // ── PLAYING ──
+    if (!done) {
+      playTimeLeft = Math.max(0, playTimeLeft - dt);
+      if (playTimeLeft === 0) {
+        ok = false; finished = true;
+        finish();
+      }
+    }
+
     if (done) {
       endWait -= dt;
       if (endWait <= 0) {
         state = S.RESULT;
-        if (ok) game.end.success({ correct: correctN });
+        if (ok) game.end.success(correctN, { correct: correctN });
         else game.end.failure({ correct: correctN });
       }
     } else if (hitStop > 0) {
@@ -172,6 +184,7 @@
 
     txt(phase === 'show' ? '見て覚える' : (inputIdx + ' / ' + SEQ_LEN), W / 2, H * 0.10, 34, C.white);
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.24, 60, C.gold);
+    if (!done && playTimeLeft <= 5) txt(String(Math.ceil(playTimeLeft)), W - 94, H * 0.17, 43, C.white);
   });
 
   game.onStart(function() {

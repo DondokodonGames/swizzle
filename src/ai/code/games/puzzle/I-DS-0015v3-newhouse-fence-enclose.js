@@ -7,6 +7,7 @@
 // 世界観: 新築の家の庭で、塗装職人が板塀に打った釘を角から角へ養生の線で結んで区画を囲い、囲った分だけ順に塗り分けていく
 // 残るもの: 正誤(CLEAR/GAME OVER) + 塗った区画数・張った線の本数・外れ線の数
 // スタイル: 8bit PC MONITOR
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;

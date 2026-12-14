@@ -7,6 +7,7 @@
 // 世界観: 夕暮れの公園の貸しボート池で、ボート番の若者が、くるくる回って逃げ回るアヒル型ボートの中に黄色い貸し出し中の舟が何艘いるかを数え、桟橋の札に記していく
 // 残るもの: 正誤(CLEAR/GAME OVER) + 言い当てた回数・答えの速さ・スコア
 // スタイル: 70s VECTOR
+// @art-direction: water
 
 (function(game) {
   var W = game.canvas.width;

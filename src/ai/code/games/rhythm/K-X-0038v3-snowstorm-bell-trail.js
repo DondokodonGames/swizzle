@@ -7,6 +7,7 @@
 // 世界観: 雪嵐の夜の山で、ヘッドランプの山岳ガイドが、1歩先を行く救助犬の首の鈴が拍ごとに鳴る方へ、山頂を渦巻いて登る細い道をはみ出さずに辿り、風に鈴がかき消される間も同じ歩みを保って頂上の山小屋に着く
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・辿れた足あとの数・PERFECT/GOOD/MISS数・吹雪の中で合わせた数・最大連続
 // スタイル: TOON SHADE
+// @art-direction: stone
 var STYLE = { bg: ['#0a1230', '#1c2a58'], main: ['#e8f0ff', '#8aa0d0', '#d83a3a'], accent: ['#ffd23a', '#ff6a3a'] };
 
 (function (game) {

@@ -7,6 +7,7 @@
 // 世界観: 見習い錬金術師が作業台の9マスに並んだ秘薬オーブを同じ段位同士でドラッグ合体させ、規定時間内に最上位の秘薬を完成させる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 到達した最高段位
 // スタイル: SKEUOMORPH
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;

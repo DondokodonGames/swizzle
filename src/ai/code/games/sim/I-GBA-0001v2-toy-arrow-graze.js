@@ -7,6 +7,7 @@
 // 世界観: 玩具工場の試験室で、テスト係の木製人形が発射台から飛んでくる吸盤付きの玩具の矢を、追尾が切れる瞬間まで引きつけてかわし安全基準の数値を稼ぐ
 // 残るもの: 正誤(CLEAR/GAME OVER) + 引きつけ得点とPERFECT数
 // スタイル: 2000s BILLBOARD 3D
+// @art-direction: metal
 
 (function (game) {
   var W = game.canvas.width, H = game.canvas.height;

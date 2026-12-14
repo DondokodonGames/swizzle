@@ -7,6 +7,7 @@
 // 世界観: 商店街の何でも打ち返し屋台。飛来物の硬さを瞬時に見極め、強打か軽打かを選んで打ち返す腕比べ
 // 残るもの: 正誤(CLEAR/GAME OVER) + 正しく打ち返せた数
 // スタイル: 2000s ARCADE POP
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;

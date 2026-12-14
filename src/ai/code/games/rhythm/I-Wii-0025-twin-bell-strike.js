@@ -7,6 +7,7 @@
 // 世界観: 山あいの鐘楼で、鐘打ち役が両手のばちで左右の鐘を同時に打つ。合図とずれると音が乱れ失格になる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 成功打数
 // スタイル: 1BIT INK
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;
@@ -34,7 +35,7 @@
   var rightBell = { x: W * 0.73, y: H * 0.32 };
 
   var phase, phaseT, telegraphDur, activeDur, roundIdx, hits, misses, roundResolved;
-  var leftDown, rightDown, leftDownT, rightDownT, flashL, flashR, flashGood;
+  var leftDown, rightDown, leftDownT, rightDownT, leftId, rightId, flashL, flashR, flashGood;
   var done, endWait, finished, ready, hitStop, shake;
 
   function txt(str, x, y, sz, color, align) {
@@ -42,11 +43,22 @@
     game.draw.text(str, x, y, { size: sz, color: color, bold: true, align: align || 'center' });
   }
 
-  var BELL_A = ['..###..', '.#####.', '#######', '###o###'];
-  var BELL_B = ['.###...', '.#####.', '#######', '.##o###'];
+  var BELL_ART = [
+    '.....oo.....', '.....oo.....', '....obbo....', '...obggbo...',
+    '...obggbo...', '..obgggboo..', '..obggggbo..','..obggggbo..',
+    '.obgggggboo.', 'oobbbbbbbboo', 'oooooooooooo','.....dd.....', '.....dd.....'
+  ];
+  var BELL_PALETTE = { o: '#382a23', b: '#946749', g: '#d4a66a', d: '#573832' };
 
   function scene() {
     game.draw.gradient(0, H, [[0, C.bg], [1, C.bg2]]);
+    game.draw.rect(68, 280, 47, 1100, '#514836');
+    game.draw.rect(W - 115, 280, 47, 1100, '#514836');
+    game.draw.rect(52, 255, W - 104, 52, '#513c31');
+    for (var slat = 0; slat < 9; slat++) {
+      var x = 120 + slat * 98;
+      game.draw.line(x, 295, x, 1160, '#baad8d', 7);
+    }
     for (var i = 0; i < 5; i++) {
       var my = H * (0.52 + i * 0.03);
       game.draw.rect(0, my, W, 4, C.ink, 0.06);
@@ -56,12 +68,13 @@
 
   function bell(b, swing, glow, flash) {
     game.draw.line(b.x, H * 0.10, b.x, b.y - 60, C.rope, 6);
-    var frame = swing ? BELL_B : BELL_A;
+
     if (flash > 0) {
       game.draw.circle(b.x, b.y, 96 + flash * 30, C.gold, 0.35 * flash);
     }
     if (glow > 0) game.draw.circle(b.x, b.y, 90, C.accent, 0.18 * glow);
-    game.draw.sprite(frame, { '#': C.ink, 'o': C.gold }, b.x, b.y, 14, { anchor: 'center' });
+    var shift = flash > 0 ? Math.sin(game.time.elapsed * 34) * flash * 16 : 0;
+    game.draw.sprite(BELL_ART, BELL_PALETTE, b.x + shift, b.y, 21, { anchor: 'center', flipX: swing });
   }
 
   function pad(p, pulse, down, flashColor) {
@@ -69,7 +82,6 @@
     game.draw.circle(p.x, p.y, PAD_R, down ? C.gold : C.paper, down ? 0.9 : 0.7);
     if (pulse > 0) game.draw.circle(p.x, p.y, PAD_R * (0.7 + pulse * 0.5), C.accent, 0.30 * pulse);
     if (flashColor) game.draw.circle(p.x, p.y, PAD_R + 20, flashColor, 0.4);
-    game.draw.circle(p.x, p.y, PAD_R, 'transparent', 0);
     game.draw.line(p.x - PAD_R * 0.5, p.y, p.x + PAD_R * 0.5, p.y, C.ink, 4);
     game.draw.line(p.x, p.y - PAD_R * 0.5, p.x, p.y + PAD_R * 0.5, C.ink, 4);
   }
@@ -100,7 +112,8 @@
       game.feedback.good((leftPad.x + rightPad.x) / 2, leftPad.y, { text: 'GOOD', color: C.good });
       game.fx.burst(leftBell.x, leftBell.y, { color: C.gold, count: 10, speed: 260 });
       game.fx.burst(rightBell.x, rightBell.y, { color: C.gold, count: 10, speed: 260 });
-      game.audio.play('se_good', 0.35);
+      game.audio.tone('D5', 0.38, { wave: 'sine', volume: 0.22 });
+      game.audio.tone('A5', 0.44, { wave: 'triangle', volume: 0.14 });
       if (hits === 3) game.fx.popup('NICE', W / 2, H * 0.20, { color: C.gold, size: 40 }), game.audio.play('se_milestone', 0.4);
     } else {
       misses++;
@@ -113,26 +126,30 @@
 
   function tryResolve() {
     if (roundResolved || phase !== 'active') return;
-    if (leftDown && rightDown) {
+    if (leftDown && rightDown && leftId !== rightId) {
       var gap = Math.abs(leftDownT - rightDownT);
       resolveRound(gap <= SIMUL_TOL);
     }
   }
 
-  function press(x, y) {
+  function press(x, y, id) {
     if (state !== S.PLAYING || done || ready > 0 || finished || phase !== 'active' || roundResolved) return;
     game.audio.play('se_tap', 0.12);
     var dl = Math.hypot(x - leftPad.x, y - leftPad.y);
     var dr = Math.hypot(x - rightPad.x, y - rightPad.y);
-    if (dl <= PAD_R && !leftDown) { leftDown = true; leftDownT = game.time.elapsed; tryResolve(); }
-    else if (dr <= PAD_R && !rightDown) { rightDown = true; rightDownT = game.time.elapsed; tryResolve(); }
+    if (dl <= PAD_R && !leftDown) { leftDown = true; leftId = id; leftDownT = game.time.elapsed; tryResolve(); }
+    else if (dr <= PAD_R && !rightDown) { rightDown = true; rightId = id; rightDownT = game.time.elapsed; tryResolve(); }
   }
 
   game.onTap(function(x, y) {
     if (state === S.ATTRACT) { game.audio.play('se_coin'); state = S.PLAYING; initGame(); return; }
     if (state === S.RESULT) { state = S.ATTRACT; initGame(); demo.t = 0; return; }
   });
-  game.onPress(function(x, y, id) { press(x, y); });
+  game.onPress(press);
+  game.onRelease(function(x, y, id) {
+    if (id === leftId) leftDown = false;
+    if (id === rightId) rightDown = false;
+  });
 
   function finish() {
     if (done) return;
@@ -251,8 +268,15 @@
     var sw2 = Math.floor(game.time.elapsed * 3) % 2 === 0;
     bell(leftBell, sw2, phase === 'telegraph' ? (1 - phaseT / telegraphDur) : 0, flashL || flashGood);
     bell(rightBell, !sw2, phase === 'telegraph' ? (1 - phaseT / telegraphDur) : 0, flashR || flashGood);
-    pad(leftPad, phase === 'telegraph' ? (1 - phaseT / telegraphDur) : 0, leftDown, flashL > 0 ? C.bad : (flashGood > 0 ? C.gold : null));
-    pad(rightPad, phase === 'telegraph' ? (1 - phaseT / telegraphDur) : 0, rightDown, flashR > 0 ? C.bad : (flashGood > 0 ? C.gold : null));
+    var active = phase === 'active' && !roundResolved && !finished;
+    if (active) {
+      game.draw.line(leftPad.x, leftPad.y - 181, rightPad.x, rightPad.y - 181, '#983d2d', 13);
+      txt('今、左右を同時に', W / 2, H * 0.60, 62, '#983d2d');
+    } else if (!finished && ready <= 0) {
+      txt('左右の合図を待つ', W / 2, H * 0.60, 49, C.ink);
+    }
+    pad(leftPad, phase === 'telegraph' ? (1 - phaseT / telegraphDur) : active ? 1 : 0, leftDown, flashL > 0 ? C.bad : (flashGood > 0 ? C.gold : null));
+    pad(rightPad, phase === 'telegraph' ? (1 - phaseT / telegraphDur) : active ? 1 : 0, rightDown, flashR > 0 ? C.bad : (flashGood > 0 ? C.gold : null));
 
     game.draw.rect(60, 40, W - 120, 18, C.ink, 0.15);
     game.draw.rect(60, 40, (W - 120) * (roundIdx / ROUNDS), 18, C.gold);

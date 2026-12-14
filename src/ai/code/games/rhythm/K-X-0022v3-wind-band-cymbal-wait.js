@@ -7,6 +7,7 @@
 // 世界観: 大ホールの舞台に並んだ大きな吹奏楽団の最後列で、シンバル奏者が仲間の音が鳴り続ける間は構えたまま待ち、全員の音が抜けた静けさの中で自分の出番の一打だけを数えて打ち鳴らす
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・決めた出番の数・PERFECT/GOOD/MISS数・我慢できた独奏の数・最大連続
 // スタイル: 90s BIG SPRITE
+// @art-direction: fabric
 var STYLE = { bg: ['#1c1430', '#6a2a3a'], main: ['#e8b84a', '#2a3a7a', '#c86a3a'], accent: ['#ffffff', '#e23a4a'] };
 
 (function (game) {

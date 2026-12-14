@@ -7,6 +7,7 @@
 // 世界観: 夜の広場に置かれた光る円盤の演台。合図灯が灯るたび、演者が円盤をこすって共鳴音を響かせ観衆を沸かせる
 // 残るもの: 正誤(CLEAR/GAME OVER) + こすり切った回数
 // スタイル: 80s NEON
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;
@@ -34,14 +35,24 @@
     game.draw.text(str, x, y, { size: sz, color: color, bold: true, align: align || 'center' });
   }
 
-  var PERFORMER = ['..##..', '.####.', '..##..', '.####.'];
+  var PERFORMER = ['...hhhh...', '..hhhhhh..', '..fefeff..', '...fmmf...', '..jjjjjj..', '.jjwjjwjj.', '.jjwjjwjj.', '...jjjj...', '..pp..pp..'];
+  var DJ_PAL = {h:'#493050', f:'#dd9b73', e:'#37233e', m:'#944f6b', j:'#4f9aab', w:'#b8e1df', p:'#3a2a52'};
+  var scratchFinger = null;
+  var STROKE_DISTANCE = 44;
 
   function bg() {
     game.draw.gradient(0, H, [[0, C.bg2], [1, C.bg]]);
     for (var i = 0; i < 6; i++) {
       game.draw.circle(CX, CY, R + 60 + i * 30, C.ring, 0.03);
     }
-    game.draw.sprite(PERFORMER, { '#': C.discEdge }, CX, H * 0.16, 22, { anchor: 'center' });
+    for (var side = 0; side < 2; side++) {
+      var sx = side === 0 ? 139 : W - 139;
+      game.draw.rect(sx - 62, H * 0.19, 124, 262, '#302443');
+      game.draw.circle(sx, H * 0.239, 34, '#705780');
+      game.draw.circle(sx, H * 0.289, 44, '#705780');
+      game.draw.circle(sx, H * 0.289, 19, '#aa6d9d');
+    }
+    game.draw.sprite(PERFORMER, DJ_PAL, CX, H * 0.227, 26, { anchor: 'center' });
   }
 
   var cued, active, rubCount, lastX, lastDir, dirFlips, cueT, cueDur, cleared, misses, spin;
@@ -52,6 +63,7 @@
     cueT = 0; cueDur = 1.7; spin = 0;
     done = false; endWait = 0; finished = false;
     ready = 0.8; hitStop = 0; shake = 0; milestoneShown = false;
+    scratchFinger = null;
     scheduleNextCue();
   }
 
@@ -68,17 +80,18 @@
   function onRub(x, y) {
     if (ready > 0 || done || finished || hitStop > 0 || !active) return;
     var d = Math.hypot(x - CX, y - CY);
-    if (d > R + 80) return;
-    game.audio.play('se_tap', 0.03);
-    if (lastX !== null) {
-      var dir = x - lastX;
-      if (Math.abs(dir) > 6) {
-        var nd = dir > 0 ? 1 : -1;
-        if (nd !== lastDir && lastDir !== 0) { dirFlips++; spin += 0.35; }
-        lastDir = nd;
+    if (d > R + 80) { lastX = null; lastDir = 0; return; }
+    if (lastX === null) lastX = x;
+    var delta = x - lastX;
+    if (delta * lastDir > 0 || Math.abs(delta) >= STROKE_DISTANCE) {
+      var direction = delta > 0 ? 1 : -1;
+      if (lastDir && direction !== lastDir) {
+        dirFlips++; spin += 0.35;
+        game.audio.tone(155 + rubCount * 42, 0.075, { wave: 'sawtooth', volume: 0.08, slide: -60 });
       }
+      lastDir = direction;
+      lastX = x;
     }
-    lastX = x;
     if (dirFlips >= rubCount * 2 + 2) {
       rubCount++;
       game.fx.burst(x, y, { color: C.ring, count: 8, speed: 220 });
@@ -102,8 +115,18 @@
     if (state === S.ATTRACT) { game.audio.play('se_coin'); state = S.PLAYING; initGame(); return; }
     if (state === S.RESULT) { state = S.ATTRACT; initGame(); demo.t = 0; return; }
   });
-  game.onPress(function(x, y) { if (state === S.PLAYING) onRub(x, y); });
-  game.onMove(function(x, y) { if (state === S.PLAYING) onRub(x, y); });
+  game.onPress(function(x, y, id) {
+    if (state !== S.PLAYING || scratchFinger !== null || Math.hypot(x - CX, y - CY) > R + 80) return;
+    scratchFinger = id;
+    onRub(x, y);
+  });
+  game.onMove(function(x, y, id) {
+    if (state === S.PLAYING && scratchFinger === id) onRub(x, y);
+  });
+  game.onRelease(function(x, y, id) {
+    if (scratchFinger !== id) return;
+    scratchFinger = null; lastX = null; lastDir = 0;
+  });
 
   function missCue() {
     misses++;
@@ -211,6 +234,10 @@
 
     var telegraph = !active && nextCueWait < 0.4;
     drawScene(spin, active, rubCount / NEED_RUB);
+    if (!done && ready <= 0) {
+      txt(active ? '押したまま左右にこする' : '盤が光るまで待つ', CX, H * 0.86, 52, C.white);
+      if (active) game.draw.rect(200, H * 0.90, (W - 400) * Math.max(0, cueT / cueDur), 11, C.gold);
+    }
     if (telegraph && Math.floor(game.time.elapsed * 12) % 2 === 0) {
       game.draw.circle(CX, CY, R + 20, C.gold, 0.25);
     }

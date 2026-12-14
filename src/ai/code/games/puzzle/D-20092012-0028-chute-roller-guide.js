@@ -7,6 +7,7 @@
 // 世界観: 縦に曲がりくねる木製シュート。転がり落ちる小さな玉ころ生き物を、壁にぶつけないよう指でそっと寄り添わせて底のゴール鉢まで送り届ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 到達した進行度%
 // スタイル: 8bit HANDHELD
+// @art-direction: wood
 (function(game) {
   var W = game.canvas.width;
   var H = game.canvas.height;

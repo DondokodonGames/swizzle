@@ -7,6 +7,7 @@
 // 世界観: 和菓子屋の仕込み台で、菓子職人が行き来する土台の上に小豆餡・白餡・抹茶・桜・栗の層を1枚ずつ落とし、5段の棹物をずれなく重ねて仕上げる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 重ねた段数・平均ズレpx・PERFECT数
 // スタイル: 90s LOW POLY
+// @art-direction: stone
 
 (function (game) {
   var W = game.canvas.width;

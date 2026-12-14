@@ -7,6 +7,7 @@
 // 世界観: 古い両替商の帳場で、見習い番頭が木のベルトに流れてくる銅貨・銀貨・金貨を、先輩たちの手に取られる前に拾い、注文札どおりぴったりの額を升に揃えて納める
 // 残るもの: 正誤(CLEAR/GAME OVER) + 納めた注文数・一発ぴったり数のスコア
 // スタイル: SKEUOMORPH
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

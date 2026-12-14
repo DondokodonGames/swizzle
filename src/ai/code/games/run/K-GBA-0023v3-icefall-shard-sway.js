@@ -7,6 +7,7 @@
 // 世界観: 凍った滝の氷壁で、氷壁登攀者が跳ねるリズムで一段ずつ登りながら、上から剥がれ落ちる氷片を体を振ってよける
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・PERFECT/GOOD数・被弾数・最大コンボ・登った段数
 // スタイル: MODERN AD-GAME
+// @art-direction: ice
 
 (function(game) {
   var W = game.canvas.width;

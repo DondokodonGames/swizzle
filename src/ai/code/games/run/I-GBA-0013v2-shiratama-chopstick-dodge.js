@@ -7,6 +7,7 @@
 // 世界観: 夜の厨房で、つまみ食いされそうな小さな白玉団子が、まな板に落ちる影で狙いを知らせて迫る菜箸の真下を転がって避け続け、夜明けまで逃げ切る
 // 残るもの: 正誤(CLEAR/GAME OVER) + 生き延びた秒数・かすり回数・スコア
 // スタイル: HYPERCASUAL 3D
+// @art-direction: light
 
 (function (game) {
   var W = game.canvas.width;

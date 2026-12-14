@@ -7,6 +7,7 @@
 // 世界観: 霧の港の信号所で、見習い信号手が沖の灯台から届く点滅模様を読み取り、岸の信号盤の違うチップだけを一筆でなぞり返して船に同じ合図を返す
 // 残るもの: 正誤(CLEAR/GAME OVER) + 合わせた盤の数・一筆で決めた数
 // スタイル: 8bit PC MONITOR
+// @art-direction: water
 
 (function (game) {
   var W = game.canvas.width;

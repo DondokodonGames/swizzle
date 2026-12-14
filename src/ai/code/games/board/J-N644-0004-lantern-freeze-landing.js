@@ -7,6 +7,7 @@
 // 世界観: 夜市の軽業師が、揺れるランタンの灯りが消えた一瞬だけを見極めて、縮んでいく次の足場へ飛び乗り続ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 飛び乗れた回数
 // スタイル: TOON SHADE
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

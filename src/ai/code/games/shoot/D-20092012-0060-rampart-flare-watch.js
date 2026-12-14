@@ -7,6 +7,7 @@
 // 世界観: 国境の砦の物見台に立つ番兵。夜襲をかけてくる襲撃者たちが両側の稜線から旗塔へ迫る。落とせなければ旗が奪われる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 撃退数
 // スタイル: 80s NEON
+// @art-direction: fabric
 
 (function(game) {
   var W = game.canvas.width;

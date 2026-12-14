@@ -7,6 +7,7 @@
 // 世界観: 3席の喫茶店。各席の注文アイコンは常に見える。品が出るたびに、合う席へすぐ運ぶ
 // 残るもの: 正誤(CLEAR/GAME OVER) + 配れた数
 // スタイル: VOXEL BLOCK
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;   // 1080

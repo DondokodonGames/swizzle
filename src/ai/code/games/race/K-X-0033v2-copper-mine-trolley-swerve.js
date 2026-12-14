@@ -7,6 +7,7 @@
 // 世界観: 夜明け前の銅山の地下深くを走る複線の坑道で、鉱石トロッコの運転手が、食い込んだ拍ごとに左右へ移る信号灯を追って光った側の線路へ車体を寄せ、積み出し場まで鉱石を運び出す
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・乗り換えた数・PERFECT/GOOD/MISS数(早すぎ/遅れ)・最大連続
 // スタイル: 90s PRE-RENDER
+// @art-direction: stone
 var STYLE = { bg: ['#07090d', '#231d1b'], main: ['#7d6650', '#a7b0b8', '#46e08a'], accent: ['#ffc85a', '#eef3f6'] };
 
 (function (game) {
@@ -350,6 +351,16 @@ var STYLE = { bg: ['#07090d', '#231d1b'], main: ['#7d6650', '#a7b0b8', '#46e08a'
         game.draw.rect(x + (i % 2 ? 90 : -90) + Math.cos(a) * r * (i % 2 ? 1 : -1), y + 60 - Math.sin(a) * r, 6, 6, i % 3 ? C.lamp : C.white);
       }
     }
+    var next = cues[cueIdx];
+    if (running && !over && next && !next.res && zone !== next.side) {
+      var t = next.t - songT;
+      if (t >= 0.05 && t <= 0.19) {
+        var bx = VPX + next.side * LANE, by = NEAR_Y + 132;
+        game.draw.line(bx - next.side * 31, by, bx + next.side * 31, by, '#ffe19d', 9);
+        game.draw.line(bx + next.side * 31, by, bx + next.side * 8, by - 21, '#ffe19d', 9);
+        game.draw.line(bx + next.side * 31, by, bx + next.side * 8, by + 21, '#ffe19d', 9);
+      }
+    }
     if (judgeT > 0) txt(judgeW, x, y - 260, 62, judgeC);
   }
 
@@ -423,7 +434,7 @@ var STYLE = { bg: ['#07090d', '#231d1b'], main: ['#7d6650', '#a7b0b8', '#46e08a'
   game.onMove(function (x, y) {
     if (state !== S.PLAYING || over || readyT > 0) return;
     var nx = Math.max(-REACH, Math.min(REACH, x - VPX));
-    if ((nx < -ZONE) !== (targetX < -ZONE) || (nx > ZONE) !== (targetX > ZONE)) game.audio.tone('A5', 0.02, { wave: 'triangle', volume: 0.03 });
+    if ((nx < -ZONE) !== (targetX < -ZONE) || (nx > ZONE) !== (targetX > ZONE)) game.audio.tone(nx < 0 ? 360 : 510, 0.06, { wave: 'triangle', volume: 0.10, slide: 60 });
     targetX = nx;
   });
   game.onRelease(function () {

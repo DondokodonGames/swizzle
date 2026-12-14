@@ -7,6 +7,7 @@
 // 世界観: 小さな玉座の間。次々届く陳情カードを、掲げられた法の印に沿うか否かで即座に左右へ裁き、国を治め続ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 裁いた枚数
 // スタイル: 2010s FLAT MOBILE
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;

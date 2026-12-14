@@ -7,6 +7,7 @@
 // 世界観: 荒いドット絵で描かれた一枚岩の断崖。左右の手がかりへ交互に手を伸ばして頂上を目指す小さな登山者
 // 残るもの: 正誤(CLEAR/GAME OVER) + 登った歩数
 // スタイル: 8bit HANDHELD
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

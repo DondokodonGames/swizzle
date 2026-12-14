@@ -7,6 +7,7 @@
 // 世界観: 荒野にぽつんと立つ小さな拠点。四方から押し寄せる群れを、見張り番が届く前に片っ端から撃ち落とす
 // 残るもの: 正誤(CLEAR/GAME OVER) + 撃破できた数
 // スタイル: 90s BIG SPRITE
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

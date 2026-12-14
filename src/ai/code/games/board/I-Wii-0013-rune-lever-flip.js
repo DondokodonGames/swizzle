@@ -7,6 +7,7 @@
 // 世界観: 地下金庫の番人モグラ。回転レバーの環が満ちた合図の瞬間だけひねって壁の刻印を裏返し、宝物庫を解錠する
 // 残るもの: 正誤(CLEAR/GAME OVER) + ひねれた回数
 // スタイル: 8bit PC MONITOR
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;

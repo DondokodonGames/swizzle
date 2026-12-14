@@ -7,6 +7,7 @@
 // 世界観: 霧の朝のクリケット場で、出番を待つ控えの打者が練習投手の三拍子の投球に合わせ、弾んだ球が打点の円に重なる三拍目の一球だけを待ち構えて打ち、外れた球は見送る
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・得点(6/4)・PERFECT/GOOD/MISS数・見送った数
 // スタイル: 1BIT INK
+// @art-direction: wood
 var STYLE = { bg: ['#f2efe6', '#e6e2d6'], main: ['#151515', '#151515', '#f2efe6'], accent: ['#151515', '#f2efe6'] };
 
 (function(game) {

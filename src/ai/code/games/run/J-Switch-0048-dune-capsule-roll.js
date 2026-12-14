@@ -7,6 +7,7 @@
 // 世界観: 赤い砂の惑星に着陸しそこねた新人の地質調査員が、丸い着陸カプセルに閉じこもったまま長い砂丘の斜面を転がり下り、砂嵐が来る前にふもとの観測基地へ滑り込む
 // 残るもの: 正誤(CLEAR/GAME OVER) + 到着秒・ぶつかった数・踏んだ加速尾根の数
 // スタイル: MODE7 PSEUDO
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

@@ -7,6 +7,7 @@
 // 世界観: 夜の宝物庫を守るロボット衛兵。浮遊する宝珠が光と羽虫で気を引くが、微動だにせず見張り抜く
 // 残るもの: 正誤(CLEAR/GAME OVER) + 見張り抜けた秒数
 // スタイル: 1BIT INK
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;

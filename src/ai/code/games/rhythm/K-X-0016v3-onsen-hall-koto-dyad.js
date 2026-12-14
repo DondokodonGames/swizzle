@@ -7,6 +7,7 @@
 // 世界観: 山あいの温泉宿の広間で、湯上がりの客の前に座った若い琴の弾き手が、向かいの師匠が跳ねる拍で弾いた手本のうち二本同時に鳴った和音だけを聞き分け、次の小節で二本の弦を同時に押さえて返す
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・返せた和音の数・見送れた単音の数・PERFECT/GOOD/MISS数・最大連続
 // スタイル: 70s MONO
+// @art-direction: wood
 var STYLE = { bg: ['#000000', '#0c0c0c'], main: ['#ffffff', '#ffb000', '#30d8ff'], accent: ['#ff3a6a', '#9a9a9a'] };
 
 (function (game) {

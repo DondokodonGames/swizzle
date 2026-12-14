@@ -7,6 +7,7 @@
 // 世界観: 秋祭りの神社の境内で、若い打ち手が向かいの長老と交互に一打ずつ太鼓を返し合い、だんだん速まる掛け合いを途切れさせずにつないでいく(相手は演出付きの長老AI)
 // 残るもの: 正誤(CLEAR/GAME OVER) + 返した打数・PERFECT数・守れた休み・最大連続・スコア
 // スタイル: MODERN AD-GAME
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;
@@ -53,9 +54,14 @@
   function makePattern(n, demo) {
     if (demo) return [0, 1, 0, 1];
     var p = [];
+    var rests = 0;
     for (var i = 0; i < n; i++) {
       var r = Math.random(), v = r < 0.38 ? 1 : 0;
-      if (i >= 4 && r > 0.8 && p[i - 1] !== 2) v = 2;
+      var restDue = i === 8 && rests === 0;
+      if (i >= 4 && rests < 3 && (r > 0.8 || restDue) && p[i - 1] !== 2) {
+        v = 2;
+        rests++;
+      }
       p.push(v);
     }
     return p;
@@ -212,7 +218,7 @@
   function zoneOf(x, y) {
     var d = Math.hypot(x - MY_X, y - MY_Y);
     if (d < MY_R) return 0;
-    if (y > 1000) return 1;
+    if (d <= MY_RIM + 24) return 1;
     return -1;
   }
 
@@ -258,6 +264,7 @@
     // 長老の太鼓
     var on = elHitT > 0 && elHit !== 2;
     if (turnSide() === 1) game.draw.circle(EL_X, EL_Y, EL_R + 70 + Math.sin(t * 10) * 6, BLU, 0.35);
+    if (turnSide() === 1) out('長老の一打を見る', W / 2, 1010, 50, WHITE);
     var cut = stopT > 0 && stopKind === 'cut', cutF = cut && Math.floor(t * 16) % 2 === 0, cb = cut ? 1.25 : 1;
     game.draw.circle(EL_X, EL_Y, (EL_R + 30) * cb, INK);
     game.draw.circle(EL_X, EL_Y, (EL_R + 22) * cb, cutF ? WHITE : RIM);
@@ -302,9 +309,11 @@
     // 最初の往復だけお手本の光
     if (guide === 0 && Math.floor(t * 8) % 2 === 0) game.draw.circle(MY_X, MY_Y, MY_R - 20, YEL, 0.4);
     if (guide === 1 && Math.floor(t * 8) % 2 === 0) { game.draw.rect(MY_X - MY_RIM - 40, MY_Y - 60, 70, 120, BLU, 0.6); game.draw.rect(MY_X + MY_RIM - 30, MY_Y - 60, 70, 120, BLU, 0.6); }
-    // 縁のタップ域(左右)
-    game.draw.rect(0, 1180, 60, 420, BLU, 0.25);
-    game.draw.rect(W - 60, 1180, 60, 420, BLU, 0.25);
+    if (guide >= 0 || turnSide() === 2) {
+      out('ドン', MY_X, MY_Y + 16, 56, INK);
+      out('カッ', MY_X + (MY_R + MY_RIM) / 2, MY_Y + 14, 34, WHITE);
+      if (turnSide() === 2) out('次の拍で同じ音を返す', W / 2, 1010, 50, YEL);
+    }
     // 自分(背中)と撥
     var sw = myHitT > 0 ? 40 : 0;
     game.draw.line(180, 1820, MY_X - 120, MY_Y + 120 - sw, '#d8a060', 18);
@@ -325,7 +334,10 @@
   // 番の表示: いま打つ側の太鼓の後ろが光る
   function turnSide() {
     if (fin || songT <= 0 || lastIdx < 0 || !beats[lastIdx]) return 0;
-    return beats[lastIdx].kind === 'elder' ? 2 : 1;
+    var beat = beats[lastIdx];
+    var shown = songT - beat.t > beat.spb / 2 ? beats[lastIdx + 1] : beat;
+    if (!shown || shown.kind === 'count') return 0;
+    return shown.kind === 'elder' ? 1 : 2;
   }
 
   function drawScene(t) {

@@ -7,6 +7,7 @@
 // 世界観: 広場で芸を見せる大道芸人。左右の手にそれぞれ独立したリズムで松明が落ちてくる。両手とも落とさず回し続けるのが腕の見せ所
 // 残るもの: 正誤(CLEAR/GAME OVER) + 合計キャッチ数
 // スタイル: 90s BIG SPRITE
+// @art-direction: wood
 (function(game) {
   var W = game.canvas.width;
   var H = game.canvas.height;

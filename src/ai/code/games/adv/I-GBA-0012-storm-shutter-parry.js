@@ -7,6 +7,7 @@
 // 世界観: 嵐の夜、岬の灯台守が窓に迫る高波を鎧戸で防ぐ。波が窓に届く寸前の短い間だけ鎧戸が閉められる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 防いだ波の数
 // スタイル: 1BIT INK
+// @art-direction: water
 
 (function(game) {
   var W = game.canvas.width;   // 1080

@@ -7,6 +7,7 @@
 // 世界観: 干潮の岩だまりに住む小さな毛玉生き物。背中についた砂汚れを指でこすり落として機嫌を直してやる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 磨けた割合%
 // スタイル: 2000s HANDHELD PASTEL
+// @art-direction: stone
 (function(game) {
   var W = game.canvas.width;
   var H = game.canvas.height;

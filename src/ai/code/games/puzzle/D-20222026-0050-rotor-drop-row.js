@@ -7,6 +7,7 @@
 // 世界観: 稼働中の資材シューターを操作する管制員が、回転する落下ブロックを狙いの向きで受け止め、行を一気に揃える
 // 残るもの: 正誤(CLEAR/GAME OVER) + 揃えた回数
 // スタイル: 90s 16bit
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

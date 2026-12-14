@@ -1,12 +1,13 @@
 // K-DS-0049v2-snow-park-sled-echo.js
 // 雪の公園のそり跡なぞり — 父が1小節かけて拍ごとに曲がりながら滑り下りたそりの跡を、次の小節で同じ拍の速さでなぞって滑り下りる
 // 操作: 画面のどこでも指を左右に動かすと、子どものそりが同じだけ左右へ動く(下へは拍の速さで自動で進む)。父の小節では父のそりが拍の頭ごとに旗の所で曲がって跡を残し、曲がるたびに位置で高さの違う口笛が鳴る(見るだけ)。次の小節の頭で子どものそりが跡の始まりから滑り出すので、各旗(拍の頭)にぴったり着くよう跡をなぞる。拍の頭の瞬間に旗からどれだけ先走ったか・遅れたかでPERFECT/GOOD/MISS。跡から大きく外れるとそりが赤く光って警告し、さらに外れると転んでその小節は終わり(MISS1回)。下の目盛りに4本の旗の位置が出ている
-// 終わり: 前奏1小節+(父の小節→自分の小節)×3組(120BPM・28拍・14秒・旗12本)を終えてMISS 3回以内ならCLEAR(判定点+連続ボーナス+跡まるごと成功ボーナス)。MISS 4回でGAME OVER。組ごとに曲がる幅が大きく、速くなる
+// 終わり: 前奏1小節+(父の小節→自分の小節)×3組(120BPM・28拍・14秒・旗12本)を終えてMISS 3回以内で1本以上を最後の旗まで滑ればCLEAR(判定点+連続ボーナス+跡まるごと成功ボーナス)。MISS 4回でGAME OVER。組ごとに曲がる幅が大きく、速くなる
 // @mechanic: trace
 // @theme: snow_park_sled_echo
 // 世界観: 雪の公園の斜面で、そりに乗った子どもが、先に滑った父のそりの跡を同じ拍でなぞって滑り下り、曲がり方を覚えていく
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・PERFECT/GOOD/MISS数・通した旗の数・最大コンボ・跡の一致率
 // スタイル: 2000s ARCADE POP
+// @art-direction: ice
 var STYLE = { bg: ['#8fd8ff', '#fff0fa'], main: ['#ff3c8c', '#1e8cff', '#ffd200'], accent: ['#ffffff', '#3cdc5a'] };
 
 (function(game) {
@@ -175,7 +176,8 @@ var STYLE = { bg: ['#8fd8ff', '#fff0fa'], main: ['#ff3c8c', '#1e8cff', '#ffd200'
     steerCheck();
     if (songT >= endT + 0.15) {
       running = false;
-      if (!demoMode && !over) finish(misses < MISS_MAX);
+      var completedSlope = runs.some(function(r) { return !r.crashed && !!r.res[4]; });
+      if (!demoMode && !over) finish(misses < MISS_MAX && completedSlope);
     }
   }
 
@@ -330,20 +332,21 @@ var STYLE = { bg: ['#8fd8ff', '#fff0fa'], main: ['#ff3c8c', '#1e8cff', '#ffd200'
   }
 
   // ---- 入力: どこでも左右に動かす(1:1で相対移動) ----
-  game.onPress(function(x, y) {
-    if (state !== S.PLAYING || over || y < 230) return;
-    drag = { lx: x };
+  game.onPress(function(x, y, id) {
+    if (state !== S.PLAYING || over || drag || y < 230) return;
+    drag = { id: id, lx: x };
     game.audio.tone(child.run ? 880 : 520, 0.02, { wave: 'square', volume: 0.02 });
   });
-  game.onMove(function(x, y) {
-    if (!drag || state !== S.PLAYING || over) return;
+  game.onMove(function(x, y, id) {
+    if (!drag || drag.id !== id || state !== S.PLAYING || over) return;
     var dx = x - drag.lx;
     drag.lx = x;
     moveSled(dx);
     if (Math.abs(dx) > 18 && beepT <= 0 && child.run && !child.hot) { game.audio.tone(300 + Math.random() * 80, 0.02, { wave: 'triangle', volume: 0.015 }); beepT = 0.08; }
   });
-  game.onRelease(function(x, y) {
-    if (drag && state === S.PLAYING && !over) game.audio.tone(440, 0.02, { wave: 'triangle', volume: 0.015 });
+  game.onRelease(function(x, y, id) {
+    if (!drag || drag.id !== id) return;
+    if (state === S.PLAYING && !over) game.audio.tone(440, 0.02, { wave: 'triangle', volume: 0.015 });
     drag = null;
   });
   game.onTap(function(x, y) {
@@ -487,10 +490,18 @@ var STYLE = { bg: ['#8fd8ff', '#fff0fa'], main: ['#ff3c8c', '#1e8cff', '#ffd200'
     game.draw.rect(90, 1636, 900, 6, WHT);
     var show = null;
     for (var i = 0; i < runs.length; i++) { var ph = runPhase(runs[i]); if (ph && ph.u >= -0.5 && ph.u < 8.2) { show = runs[i]; break; } }
-    if (show) {
+    if (show && !over) {
+      var tracing = child.run === show && !show.crashed;
+      var next = tracing ? Math.min(4, Math.floor(clamp(runU(show), 0, 3.99)) + 1) : -1;
+      var hint = tracing ? '指を左右に動かして跡をなぞる' : 'お手本のそりと旗を見る';
+      label(hint, W / 2, 1780, 40, tracing ? BLU : INK);
       for (var k = 1; k <= 4; k++) {
         var mx = show.pts[k];
-        var due = child.run === show && !show.res[k];
+        var due = k === next;
+        if (due) {
+          var progress = clamp(runU(show) - (k - 1), 0, 1);
+          game.draw.circle(mx, 1643, 28 + (1 - progress) * 35, BLU, 0.22);
+        }
         game.draw.rect(mx - 4, 1600, 8, 86, due ? PNK : '#9aa4b8');
         label(String(k), mx, 1574, 34, due ? PNK : BLU);
       }

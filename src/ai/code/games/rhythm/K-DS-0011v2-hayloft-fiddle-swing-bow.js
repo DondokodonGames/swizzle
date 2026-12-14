@@ -7,6 +7,7 @@
 // 世界観: 秋の収穫祭の干し草小屋で、村のフィドル弾きが跳ねる拍に合わせて弦を弓で上下にこすり続け、返しがそろうほど響く音で踊りの輪を盛り上げる
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・響きの%・PERFECT/GOOD/MISS数・最大コンボ
 // スタイル: 70s VECTOR
+// @art-direction: foliage
 
 (function(game) {
   var STYLE = { bg: ['#020308', '#0b0a1c'], main: ['#ffb347', '#7ff6ff', '#e8f4ff'], accent: ['#ff4f9a', '#ffe46b'] };
@@ -354,11 +355,23 @@
       var px = TRACK_X + pos * CELL;
       vl(px, TRACK_Y - 56, px, TRACK_Y + 56, C.white, 3);
     }
+    if (state === S.PLAYING && running && !over) {
+      var k = Math.round(songT / SPB);
+      var off = songT - k * SPB;
+      var upK = Math.round(songT / SPB - SWING);
+      var upOff = songT - (upK + SWING) * SPB;
+      var cue = isStop(beatN) ? '弓を止める' : Math.abs(off) <= GOOD_W && !isStop(k) && !used[k * 2] ? '↓ 下へ引く' : Math.abs(upOff) <= GOOD_W && !isStop(upK) && !used[upK * 2 + 1] ? '↑ 上へ返す' : '押したまま拍に合わせる';
+      label(cue, W / 2, TRACK_Y + 188, 48, isStop(beatN) ? C.pink : C.white);
+    }
     if (judgeT > 0) label(judgeW, W / 2, TRACK_Y + 112, 58, judgeW === 'MISS' ? C.pink : (judgeW === 'PERFECT' ? C.gold : C.cyan));
   }
 
   function drawFiddle() {
     // 横に寝かせたフィドル(胴は8の字の輪郭)
+    game.draw.circle(470, 1640, 99, '#3f2135', 0.7);
+    game.draw.circle(700, 1640, 87, '#3f2135', 0.7);
+    vl(454, 1606, 486, 1672, '#da9067', 3);
+    vl(684, 1608, 708, 1670, '#da9067', 3);
     vcirc(470, 1640, 150, 120, C.amber, 3, 16);
     vcirc(700, 1640, 120, 100, C.amber, 3, 14);
     vl(600, 1590, 600, 1690, C.amber, 2);

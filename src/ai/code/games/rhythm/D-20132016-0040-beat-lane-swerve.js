@@ -7,6 +7,7 @@
 // 世界観: 渓谷を貫く一本橋のレール。自動で転がるゴムまりが、拍に合わせて崩れる足場を指示方向へスワイプしてよけ続ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + よけた拍数
 // スタイル: NEO-RETRO
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;
@@ -61,11 +62,11 @@
     var h = pickHazard(lane); hazardLane = h.lane; hazardDir = h.dir;
   }
 
-  var BALL_SPRITE = ['.##.', '####', '####', '.##.'];
+  var BALL_SPRITE = ['..kkkk..','.kgwwgk.','kwggggdk','kggdgddk','kgdgdddk','.kddddk.','..kkkk..'];
   function drawBall() {
     var bob = Math.sin(game.time.elapsed * 6) * 6;
     game.draw.circle(laneX, BALL_Y + bob, 26, C.ballDark, 0.5);
-    game.draw.sprite(BALL_SPRITE, { '#': C.ball }, laneX, BALL_Y + bob - 6, 12, { anchor: 'center' });
+    game.draw.sprite(BALL_SPRITE, { k: '#493d59', g: C.ball, d: '#6c737f', w: '#f7e6ba' }, laneX, BALL_Y + bob - 6, 10, { anchor: 'center' });
     game.draw.circle(laneX - 8, BALL_Y + bob - 12, 7, C.white, 0.6);
   }
 
@@ -73,6 +74,11 @@
     if (t < 0) return;
     var p = Math.min(1, t / BEAT);
     var y = H * 0.18 + p * (BALL_Y - H * 0.18);
+    var open = p >= 0.66 && p < 1;
+    if (open) {
+      var lx = LANE_X[hazardLane + hazardDir];
+      game.draw.line(lx - 45, BALL_Y + 86, lx + 45, BALL_Y + 86, '#ebeba3', 9);
+    }
     var blink = p > 0.45 && Math.floor(game.time.elapsed * 9) % 2 === 0;
     game.draw.rect(LANE_X[hazardLane] - 90, y - 30, 180, 60, blink ? C.bad : C.gold, blink ? 0.8 : 0.5);
     var ax = hazardDir;
@@ -82,7 +88,7 @@
   }
 
   function resolveSwipe(dir) {
-    if (resolved || ready > 0 || done || finished) return;
+    if (resolved || ready > 0 || done || finished || hitStop > 0 || beatT < BEAT * 0.66) return;
     resolved = true;
     var correctDir = hazardDir;
     var want = correctDir < 0 ? 'left' : 'right';
@@ -91,10 +97,10 @@
       passed++;
       hitStop = 0.06;
       game.feedback.good(laneX, BALL_Y, { text: 'NICE', color: C.good });
-      game.audio.play('se_good', 0.3);
+      game.audio.tone(correctDir < 0 ? 418 : 535, 0.12, { wave: 'triangle', volume: 0.16, slide: 110 });
       if (passed === 4) game.fx.popup('あと' + (TOTAL - passed) + '!', W * 0.5, H * 0.3, { color: C.gold, size: 36 });
       if (passed >= TOTAL) { ok = true; finished = true; finish(); return; }
-      var h = pickHazard(lane); hazardLane = h.lane; hazardDir = h.dir; beatT = 0; telegraphed = false;
+      var h = pickHazard(lane); hazardLane = h.lane; hazardDir = h.dir; beatT = 0; resolved = false; telegraphed = false;
     } else {
       ok = false; finished = true;
       hitStop = 0.35;

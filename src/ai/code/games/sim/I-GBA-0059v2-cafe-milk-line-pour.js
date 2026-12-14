@@ -7,6 +7,7 @@
 // 世界観: 喫茶店のカウンターで、見習いバリスタがピッチャーのミルクをひと押しずつ注ぎ、カップに引かれた線ぴったりで止めてお客へ出す
 // 残るもの: 正誤(CLEAR/GAME OVER) + ぴったり出せた杯数・注いだ回数・スコア
 // スタイル: HYPERCASUAL 3D
+// @art-direction: wood
 
 (function (game) {
   var STYLE = { bg: ['#fbf7f1', '#efe6da', '#e2d6c6'], main: ['#ff7a6a', '#3ab0a8', '#ffc84a'], accent: ['#c8935e', '#fff4e2'] };

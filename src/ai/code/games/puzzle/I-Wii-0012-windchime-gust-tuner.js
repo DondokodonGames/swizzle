@@ -7,6 +7,7 @@
 // 世界観: 屋根の上の風鈴調律士キャラクター。葉の揺れで予告された側から風が来た瞬間、その方向へ払って澄んだ音を鳴らす
 // 残るもの: 正誤(CLEAR/GAME OVER) + 鳴らせた回数、連続成功の最高コンボ
 // スタイル: NEO-RETRO
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

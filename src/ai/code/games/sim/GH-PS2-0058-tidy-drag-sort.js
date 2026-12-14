@@ -7,6 +7,7 @@
 // 世界観: 真っ白な子ども部屋。おもちゃが大きさ順に並んだ棚の丸い置き場に、落ちてきたおもちゃを大きさ合わせで片付ける。トゲトゲのゴミだけは棚ではなくゴミ箱へ
 // 残るもの: 正誤(CLEAR/GAME OVER) + 片付けた個数 + ゴミ処理数
 // スタイル: HYPERCASUAL 3D
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;   // 1080

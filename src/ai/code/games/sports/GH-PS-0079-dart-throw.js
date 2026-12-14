@@ -7,6 +7,7 @@
 // 世界観: 揺れる力のゲージ。帯の中で離せば中心に刺さる。ずれるほど点は落ちる
 // 残るもの: 3投の合計(SCORE) + BEST
 // スタイル: 2000s BILLBOARD 3D
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;   // 1080
@@ -56,8 +57,11 @@
     }
   }
 
+  var PLAY_LIMIT = 22, playTimeLeft;
+
   function initGame() {
-    throwIdx = 0; results = []; charging = false; power = 0; done = false; endWait = 0;
+    playTimeLeft = PLAY_LIMIT;
+    throwIdx = 0; finalScore = 0; results = []; charging = false; power = 0; done = false; endWait = 0;
     ready = 0.8; hitStop = 0; shake = 0;
   }
 
@@ -142,6 +146,14 @@
     }
 
     // ── PLAYING ──
+    if (!done) {
+      playTimeLeft = Math.max(0, playTimeLeft - dt);
+      if (playTimeLeft === 0) {
+        charging = false;
+        finish();
+      }
+    }
+
     if (done) {
       endWait -= dt;
       if (endWait <= 0) { state = S.RESULT; game.end.record(finalScore, { label: 'SCORE ' + finalScore }); }
@@ -164,6 +176,7 @@
     txt(throwIdx + ' / ' + THROWS, W / 2, H * 0.62, 34, C.white);
 
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.55, 60, C.gold);
+    if (!done && playTimeLeft <= 5) txt(String(Math.ceil(playTimeLeft)), W - 94, H * 0.17, 43, C.white);
   });
 
   game.onStart(function() {

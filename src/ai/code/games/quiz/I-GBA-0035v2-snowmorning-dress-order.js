@@ -7,6 +7,7 @@
 // 世界観: 雪国の朝の玄関先で、母親が玄関の札に一瞬映った支度の手順を覚え、登園前の3人の子どもに肌着・セーター・コートと小物を同じ順で手早く着せていく
 // 残るもの: 正誤(CLEAR/GAME OVER) + 着せ終えた人数・着せた枚数・間違い回数・スコア
 // スタイル: 2000s HANDHELD PASTEL
+// @art-direction: ice
 
 (function (game) {
   var W = game.canvas.width;

@@ -7,6 +7,7 @@
 // 世界観: 雪山の夜間照明のジャンプ台の脇で、報道カメラマンが拍に乗って次々に飛び出す選手の宙の頂点を狙い、段ごとに速まる進行の中で頂点ぎりぎりの一枚を撮る
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・撮れた枚数・PERFECT/GOOD/MISS数・頂点との最小差(cm)
 // スタイル: 90s PRE-RENDER
+// @art-direction: light
 
 (function(game) {
   var STYLE = { bg: ['#0c1424', '#2a3a52'], main: ['#8a9ab0', '#d8e2ee', '#3a4658'], accent: ['#ffb040', '#e85a4a'] };

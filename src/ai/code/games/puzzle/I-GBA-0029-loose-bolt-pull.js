@@ -7,6 +7,7 @@
 // 世界観: 蒸気ボイラー室の壁一面のボルト。整備ロボットが、緩んで震える1本だけを毎ラウンド見抜いて引き抜く
 // 残るもの: 正誤(CLEAR/GAME OVER) + 引き抜けたラウンド数
 // スタイル: 8bit PC MONITOR
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;

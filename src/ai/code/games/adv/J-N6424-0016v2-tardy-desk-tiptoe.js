@@ -7,6 +7,7 @@
 // 世界観: 冬の朝の中学校の教室で、遅刻した生徒が、黒板に向かって板書する先生の背中が振り向く寸前まで後ろの扉から忍び足で通路を進み、空いた自分の席へたどり着く
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア(止まった近さの合計・最接近の秒差・PERFECT数)
 // スタイル: 90s 16bit
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;

@@ -7,6 +7,7 @@
 // 世界観: 夕方の香辛料市場の露店で、口ひげの香辛料商が、客が匙で次々と落とす香辛料の重みに合わせて三拍子で真鍮の分銅を置き、天秤を水平に保ちながら量り売りを続ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・量り終えた小節数・PERFECT/GOOD/MISS数・傾きを戻した回数・水平で終えた小節数・最大コンボ
 // スタイル: SKEUOMORPH
+// @art-direction: water
 var STYLE = { bg: ['#2a170d', '#5a3420', '#8a5632'], main: ['#d9a441', '#b8442a', '#2f6a3a'], accent: ['#fff1c8', '#e8562e'] };
 
 (function (game) {

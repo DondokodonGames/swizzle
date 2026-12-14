@@ -7,6 +7,7 @@
 // 世界観: 地下書庫の整理係が、崩れて順番の狂った記録カードの束を指で引き抜き、正しい番号順のスロットへ並べ直す
 // 残るもの: 正誤(CLEAR/GAME OVER) + 正しく並べたカード数
 // スタイル: SKEUOMORPH
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;

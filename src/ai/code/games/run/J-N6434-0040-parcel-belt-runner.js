@@ -7,6 +7,7 @@
 // 世界観: 夜の配送センターで、試作の配達ロボが試験用ランニングベルトの上を走り続け、仕分けシュートから飛んでくる荷物を跳んだり伏せたりしてかわす耐久テストに挑む
 // 残るもの: 正誤(CLEAR/GAME OVER) + 走った距離・連続回避数
 // スタイル: 8bit HOME
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

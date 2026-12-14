@@ -7,6 +7,7 @@
 // 世界観: 山あいの朝市へ向かう野菜売りの子が、荷車を押して勢いをつけては飛び乗り、カーブの急さを見て速さを加減しながら4つの坂道を駆け下り、開店の鐘に間に合わせる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 到着タイム・PERFECT数・横転数
 // スタイル: HYPERCASUAL 3D
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;
@@ -183,7 +184,7 @@
     holdT += dt;
     var prev = gauge;
     gauge = Math.min(1, Math.pow(holdT / 1.3, 1.3));
-    if (prev < band()[0] && gauge >= band()[0]) game.audio.tone('C5', 0.05, { wave: 'sine', volume: 0.05 });
+    if (prev < band()[0] && gauge >= band()[0]) game.audio.tone('C5', 0.14, { wave: 'triangle', volume: 0.16, slide: 150 });
     if (prev < 1 && gauge >= 1) game.audio.play('se_powerup', 0.3);
   }
 
@@ -236,6 +237,10 @@
     var big = flashCart > 0 ? 1.25 : 1;
     game.draw.sprite(CART, CART_PAL, x, y - 20, 22 * big, { anchor: 'center', flipY: !!(roll && roll.tip > 0 && Math.floor(t * 8) % 2) });
     if (flashCart > 0 && Math.floor(t * 14) % 2 === 0) game.draw.circle(x, y - 20, 140, C.white, 0.5);
+    if (riding && !roll.tip) for (var dust = 0; dust < 8; dust++) {
+      var dx = (dust * 47 + t * 155) % 170;
+      game.draw.circle(x - dx, y + 21 + dust % 3 * 8, 4 + dust % 4, '#c4a47e', 0.6 - dx / 400);
+    }
     if (riding) { kidX = x - 20; kidY = y - 150; }
     else { kidX = x - 150 - (holding ? gauge * 20 : 0); kidY = y - 12; }
     var fr = KID[holding ? Math.floor(t * (6 + gauge * 14)) % 2 : Math.floor(t * 2) % 2];
@@ -253,6 +258,11 @@
     var col = gauge > b[1] ? C.bad : (gauge >= b[0] ? C.band : C.cart);
     game.draw.rect(gx, gy + 14, gw * gauge, gh - 28, col);
     game.draw.rect(gx + gw * gauge - 5, gy - 16, 10, gh + 32, C.ink);
+    if (phase === 'top') {
+      var inBand = gauge >= b[0] && gauge <= b[1];
+      var prompt = holding && inBand ? '指をはなす' : '長押しで押す';
+      txt(prompt, W / 2, gy + gh + 69, 40, holding && inBand ? C.band : C.ink, 'center');
+    }
   }
 
   function drawHud() {

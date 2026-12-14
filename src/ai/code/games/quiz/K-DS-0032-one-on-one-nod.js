@@ -7,6 +7,7 @@
 // 世界観: 独自デザインの聞き手が、対座する相手の話に相槌を打つ一対一の対話。話の切れ目でだけ頷くのが礼儀
 // 残るもの: 正誤(CLEAR/GAME OVER) + 呼吸を合わせられた回数
 // スタイル: 1BIT INK
+// @art-direction: fabric
 
 (function(game) {
   var W = game.canvas.width;

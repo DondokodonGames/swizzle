@@ -7,6 +7,7 @@
 // 世界観: 小型の反射訓練ブース。次々光る合図の形を覚えたそばから、同じ合図が新顔と混ざって現れ、都度正しい方向へ即座に反応する
 // 残るもの: 正誤(CLEAR/GAME OVER) + 即応できた回数
 // スタイル: 90s HANDHELD COLOR
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;
@@ -36,6 +37,8 @@
   var CUE_DIAMOND = ['..#..', '.#.#.', '#...#', '.#.#.', '..#..'];
   var CUE_SPRITE = { circle: CUE_CIRCLE, triangle: CUE_TRIANGLE, square: CUE_SQUARE, diamond: CUE_DIAMOND };
 
+  var ZONE_SHAPE = { up: 'circle', right: 'triangle', down: 'square', left: 'diamond' };
+  var ZONE_RADIUS = 110;
   var ZONE_POS = {
     up: { x: CX, y: H * 0.24 },
     down: { x: CX, y: H * 0.60 },
@@ -51,6 +54,9 @@
     game.draw.gradient(0, H, [[0, C.bg], [1, C.bg2]]);
     game.draw.rect(CX - 320, H * 0.18, 640, H * 0.48, C.screenEdge, 1);
     game.draw.rect(CX - 300, H * 0.19, 600, H * 0.46, C.screen, 1);
+    game.draw.rect(65, H * 0.71, W - 130, H * 0.20, '#9aa9ad');
+    game.draw.line(65, H * 0.71, W - 65, H * 0.71, '#657985', 12);
+    for (var seam = 0; seam < 5; seam++) game.draw.line(140 + seam * 193, H * 0.72, 140 + seam * 193, H * 0.9, '#aab8bc', 4);
     // 常時アニメ(ATTRACTが静止して見えないようにする明滅)
     var pulse = 0.5 + 0.5 * Math.sin(game.time.elapsed * 2.1);
     game.draw.rect(0, 0, W, H, C.cue, 0.015 + 0.03 * pulse);
@@ -109,7 +115,12 @@
       var d = Math.hypot(x - ZONE_POS[k].x, y - ZONE_POS[k].y);
       if (d < bd) { bd = d; best = k; }
     }
-    if (best) respond(best);
+    if (!best || bd > ZONE_RADIUS || done || ready > 0 || hitStop > 0) return;
+    if (roundPhase === RP.go) respond(best);
+    else if (roundPhase === RP.wait) {
+      game.feedback.bad(x, y, { text: 'EARLY!' });
+      ok = false; finished = true; finish();
+    }
   });
 
   function finish() {
@@ -124,8 +135,10 @@
     for (var k in ZONE_POS) {
       var p = ZONE_POS[k];
       var lit = flashDir === k;
-      game.draw.circle(p.x, p.y, 78, lit ? C.gold : '#00000015', lit ? 0.9 : 1);
-      game.draw.circle(p.x, p.y, 60, lit ? C.good : C.cue, lit ? 1 : 0.35);
+      game.draw.circle(p.x, p.y + 9, ZONE_RADIUS, '#7e8d92');
+      game.draw.circle(p.x, p.y, ZONE_RADIUS - 5, lit ? C.gold : '#4b6170');
+      game.draw.circle(p.x, p.y, ZONE_RADIUS - 20, lit ? C.good : '#dbe5e7');
+      game.draw.sprite(CUE_SPRITE[ZONE_SHAPE[k]], { '#': '#253c53' }, p.x, p.y, 13, { anchor: 'center' });
     }
   }
 
@@ -197,8 +210,8 @@
     } else if (!finished) {
       phaseT -= dt;
       if (roundPhase === RP.wait && phaseT <= 0) {
-        roundPhase = RP.go; phaseT = 0.62;
-        game.audio.play('se_tap', 0.12);
+        roundPhase = RP.go; phaseT = curDur;
+        game.audio.tone('E6', 0.09, { wave: 'triangle', volume: 0.15 });
       } else if (roundPhase === RP.go && phaseT <= 0) {
         roundPhase = RP.resolved;
         finished = true; ok = false; hitStop = 0.32;
@@ -211,7 +224,11 @@
     if (shake > 0) shake -= dt;
 
     bg();
-    drawZones(roundPhase === RP.go ? SHAPE_DIR[curShape] : null);
+    drawZones(null);
+    if (!finished && ready <= 0) {
+      txt(roundPhase === RP.go ? '同じ形をタップ' : '中央に形が出るまで待つ', CX, H * 0.81, 54, '#293745');
+      if (roundPhase === RP.go) game.draw.rect(CX - 180, H * 0.86, 360 * phaseT / curDur, 13, '#5749a2');
+    }
     drawCue(roundPhase !== RP.wait ? curShape : null, roundPhase === RP.go);
 
     txt(cleared + ' / ' + ROUNDS, W / 2, H * 0.06, 30, C.white);

@@ -7,6 +7,7 @@
 // 世界観: 露店の的当て師見習いが、転がり続ける立方体ブロックを絶妙なタイミングで止め、狙った目の数字を出し切る
 // 残るもの: 正誤(CLEAR/GAME OVER) + 的中回数
 // スタイル: HYPERCASUAL 3D
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;
@@ -59,7 +60,10 @@
   function newTarget() { return 1 + Math.floor(Math.random() * 6); }
   function faceAt(t) { return 1 + Math.floor(t * SPIN_SPEED) % 6; }
 
+  var PLAY_LIMIT = 18, playTimeLeft;
+
   function initGame() {
+    playTimeLeft = PLAY_LIMIT;
     round = 0; hits = 0; spinT = 0; targetFace = newTarget(); hitAnim = 0; roundLock = false;
     curFace = faceAt(0);
     done = false; endWait = 0; finished = false;
@@ -148,6 +152,14 @@
       return;
     }
 
+    if (!done) {
+      playTimeLeft = Math.max(0, playTimeLeft - dt);
+      if (playTimeLeft === 0) {
+        ok = false; finished = true;
+        finish();
+      }
+    }
+
     if (done) {
       endWait -= dt;
       if (endWait <= 0) {
@@ -198,6 +210,7 @@
     game.draw.rect(60, 150, barW, 16, '#d8d8e8', 1);
     game.draw.rect(60, 150, barW * pct, 16, C.gold);
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.72, 54, C.gold);
+    if (!done && playTimeLeft <= 5) txt(String(Math.ceil(playTimeLeft)), W - 94, H * 0.17, 43, C.ink);
   });
 
   game.onStart(function() {

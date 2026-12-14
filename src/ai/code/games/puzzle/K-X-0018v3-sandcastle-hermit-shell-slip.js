@@ -7,6 +7,7 @@
 // 世界観: 波打ち際に作られた大きな砂の城の回廊で、巻貝を背負ったヤドカリの子が、奥の塔の貝殻の部屋を目指し、食い込んだ拍ごとに迫る砂壁の斜めの抜け穴に背中の殻の向きを合わせてすり抜けていく
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・抜けた壁の数・PERFECT/GOOD/MISS数・最大連続
 // スタイル: 8bit HOME
+// @art-direction: stone
 var STYLE = { bg: ['#0058f8', '#3cbcfc'], main: ['#f8b800', '#ac7c00', '#f87858'], accent: ['#fcfcfc', '#00a800'] };
 
 (function(game) {

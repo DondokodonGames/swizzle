@@ -7,6 +7,7 @@
 // 世界観: 港のコンテナヤードの夜間荷役で、クレーン操縦士が走るトロリーの下で揺れるコンテナを真上に来た瞬間に下ろし、船の甲板に積み上げていく
 // 残るもの: 正誤(CLEAR/GAME OVER) + 積んだ個数・PERFECT数・最大連続PERFECT
 // スタイル: 80s NEON
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

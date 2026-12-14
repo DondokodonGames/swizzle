@@ -7,6 +7,7 @@
 // 世界観: 山の温泉旅館の源泉小屋で、湯守りの老人が壁一面の配管に並んだ蛇口を見張り、湯気の吹き方が速まってきた1本を見抜いて噴き出す前に締めていく
 // 残るもの: 正誤(CLEAR/GAME OVER) + 締めた本数・PERFECT数(早く見抜けた数)・しくじり回数・スコア
 // スタイル: 90s 16bit
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

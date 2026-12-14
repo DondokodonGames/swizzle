@@ -7,6 +7,7 @@
 // 世界観: 小舟がひしめく旧い港。水先案内人が一隻の曳船を、係留船の間を縫う狭い水路に沿って干潮までに桟橋へ導く
 // 残るもの: 正誤(CLEAR/GAME OVER) + 到達した進行度%
 // スタイル: SKEUOMORPH
+// @art-direction: water
 
 (function(game) {
   var W = game.canvas.width;

@@ -7,6 +7,7 @@
 // 世界観: 木箱の上のミニアイスレーン。リス顔の遊び人がどんぐりコマを弾いて的の輪を狙う卓上遊戯
 // 残るもの: 正誤(CLEAR/GAME OVER) + 輪に止められた回数
 // スタイル: 80s ISO
+// @art-direction: ice
 
 (function(game) {
   var W = game.canvas.width;

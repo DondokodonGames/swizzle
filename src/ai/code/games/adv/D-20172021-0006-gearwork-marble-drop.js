@@ -7,6 +7,7 @@
 // 世界観: 巨大な歯車仕掛けの塔の内部を落ちてゆく一粒の真鍮球。回転する歯車輪の隙間をブースト噴射でくぐり抜けながら、足元から迫り上がる蒸気を振り切って塔底を目指す
 // 残るもの: 正誤(CLEAR/GAME OVER) + 通り抜けた歯車輪の数
 // スタイル: 90s LOW POLY
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

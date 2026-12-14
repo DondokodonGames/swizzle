@@ -7,6 +7,7 @@
 // 世界観: 飛行貨物庫の点検士が、蜂の巣状に並ぶハッチ群からひび割れの兆した1枚だけを瞬時に見極め、落下前に封鎖栓を打ち込み続ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 封じたハッチ数
 // スタイル: 8bit PC MONITOR
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

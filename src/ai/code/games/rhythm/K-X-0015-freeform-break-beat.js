@@ -7,6 +7,7 @@
 // 世界観: 路上のサイファーの輪の中心。決まった振り付けの型をあえて崩し、自分だけの間で決めポーズをちょうどの数だけ刻んで魅せるダンサー
 // 残るもの: 正誤(CLEAR/GAME OVER) + 決めきれたラウンド数
 // スタイル: MODERN AD-GAME
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

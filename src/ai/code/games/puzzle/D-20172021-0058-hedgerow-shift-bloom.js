@@ -7,6 +7,7 @@
 // 世界観: 郊外の庭を任された見習い庭師が、花壇の列や段をまるごとスワイプでずらして同じ花を3つ並べ、集まった資材で庭を仕上げる
 // 残るもの: 正誤(CLEAR/GAME OVER) + そろえた回数
 // スタイル: HYPERCASUAL 3D
+// @art-direction: foliage
 
 (function(game) {
   var W = game.canvas.width;

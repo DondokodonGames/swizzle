@@ -7,6 +7,7 @@
 // 世界観: 空き地の手作りペダルカート整備士見習いが、左右ペダルを交互に踏み込みコースをどこまで走れるかに挑む
 // 残るもの: 正誤(CLEAR/GAME OVER) + 進んだ距離
 // スタイル: 90s 16bit
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;
@@ -32,8 +33,8 @@
     game.draw.text(str, x, y, { size: sz, color: color, bold: true, align: align || 'center' });
   }
 
-  var CART_A = ['..##..', '.####.', '##..##', '.#..#.'];
-  var CART_B = ['..##..', '.####.', '##..##', '#....#'];
+  var CART_A = ['...kkkk...','..khhhhk..','..kswssk..','...kssk...','.kbccccbk.','kbbbbbbbbk','kcbbbbbcck','.kk..kkkk.'];
+  var CART_B = ['...kkkk...','..khhhhk..','..kswssk..','...kssk...','.kbccccbk.','kbbbbbbbbk','kccbbbbcbk','.kkkk..kk.'];
 
   var speed, dist, lastPedal, timeLeft, roadScroll, halfCalled;
   var done, endWait, finished, ready, hitStop, shake;
@@ -47,6 +48,11 @@
       var ty = H * 0.45 + ((i * 220 - roadScroll) % 1100 + 1100) % 1100;
       game.draw.rect(W * 0.05, ty, W * 0.12, 40, C.grassDark, 0.5);
       game.draw.rect(W * 0.83, ty, W * 0.12, 40, C.grassDark, 0.5);
+      var claim = i % 2 === 0 ? W * 0.10 : W * 0.90;
+      for (var leaf = -1; leaf <= 1; leaf++) {
+        game.draw.line(claim, ty + 18, claim + leaf * 28, ty - 22, '#547f62', 6);
+        game.draw.circle(claim + leaf * 28, ty - 21, 9, '#eed0a2', 0.82);
+      }
     }
     game.draw.rect(W * 0.18, H * 0.45, W * 0.64, H * 0.55, C.road);
     for (var j = -1; j < 8; j++) {
@@ -57,7 +63,16 @@
 
   function drawCart(frameA) {
     var bob = Math.sin(game.time.elapsed * 10) * 4;
-    game.draw.sprite(frameA ? CART_A : CART_B, { '#': C.cart }, W / 2, H * 0.78 + bob, 22, { anchor: 'center' });
+    game.draw.sprite(frameA ? CART_A : CART_B,
+      { k: '#384454', h: '#e8ad63', s: '#eab39c', w: '#f5eac5', b: C.cart, c: '#6b9aaa' },
+      W / 2, H * 0.78 + bob, 18, { anchor: 'center' });
+    if (state !== S.RESULT) for (var side = -1; side <= 1; side += 2) {
+      var x = W * (side < 0 ? 0.2 : 0.8), y = H * 0.83;
+      var lit = lastPedal !== side;
+      game.draw.circle(x, y, 86, lit ? '#efd894' : '#7c8d89', lit ? 0.72 : 0.42);
+      game.draw.line(x - 33, y - 17, x, y + 17, C.ink, 9);
+      game.draw.line(x, y + 17, x + 33, y - 17, C.ink, 9);
+    }
   }
 
   function initGame() {
@@ -76,7 +91,7 @@
     lastPedal = side;
     speed = Math.min(320, speed + 55);
     game.feedback.good(side < 0 ? W * 0.2 : W * 0.8, H * 0.8, { text: 'GOOD', color: C.good, size: 22 });
-    game.audio.play('se_jump', 0.15);
+    game.audio.tone(side < 0 ? 330 : 475, 0.09, { wave: 'triangle', volume: 0.15, slide: 95 });
   }
 
   game.onTap(function(x, y) {

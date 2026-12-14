@@ -7,6 +7,7 @@
 // 世界観: 大道芸の一座。放り上げたリングが山なりに戻ってくる一瞬を捉え、次の演目へ送り継ぐ曲芸師
 // 残るもの: 正誤(CLEAR/GAME OVER) + 送り継いだ回数
 // スタイル: 80s NEON
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

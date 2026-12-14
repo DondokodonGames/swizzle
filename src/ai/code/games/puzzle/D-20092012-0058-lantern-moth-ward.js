@@ -7,6 +7,7 @@
 // 世界観: 灯りの連なる夜市の路地。行灯の間を影蛾が飛び回り、光紋を変えながら居座る。灯り番は行灯をなぞって同じ光紋を3つ以上つなげ、その光を影蛾に浴びせて祓う
 // 残るもの: 正誤(CLEAR/GAME OVER) + 祓えた回数
 // スタイル: 90s 16bit
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

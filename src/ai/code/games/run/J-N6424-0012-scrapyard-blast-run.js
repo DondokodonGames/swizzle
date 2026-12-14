@@ -7,6 +7,7 @@
 // 世界観: 解体現場の遠隔操作オペレーターが、次々に立つ起爆警告標識の輪から解体ボットを指でドラッグして安全域へ逃がし続ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 生存時間
 // スタイル: MODERN AD-GAME
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

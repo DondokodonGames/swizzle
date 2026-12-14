@@ -7,6 +7,7 @@
 // 世界観: 秋の栗林で、栗拾いの男の子が軍手にびっしり刺さった栗のいがを、トゲを折らないよう二本指で挟んで刺さった向きのまま抜き取っていく(後半は手がふるえて揺れ、帯も細くなる)
 // 残るもの: 正誤(CLEAR/GAME OVER) + 抜いた数・折った数・ぶれの少なさのスコア
 // スタイル: 90s BIG SPRITE
+// @art-direction: foliage
 
 (function(game) {
   var W = game.canvas.width;

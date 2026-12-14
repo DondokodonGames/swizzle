@@ -7,6 +7,7 @@
 // 世界観: 晴れた湖に浮かぶ貸しボートの上で、釣り好きの少年が岸から流れるワルツの三拍子に合わせ、食いついた一拍目から竿を立て続けて決められた拍数ぴったりで魚を引き上げる
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・釣った数・PERFECT/GOOD/MISS数
 // スタイル: 2000s ARCADE POP
+// @art-direction: water
 var STYLE = { bg: ['#fff6fb', '#bfe8ff'], main: ['#ff4fa3', '#2fa8ff', '#ffd400'], accent: ['#ffffff', '#4bd66b'] };
 
 (function(game) {
@@ -61,7 +62,7 @@ var STYLE = { bg: ['#fff6fb', '#bfe8ff'], main: ['#ff4fa3', '#2fa8ff', '#ffd400'
   var soundOn = false; // 最初の入力までは音を積まない
 
   var demoMode, catches, totalBeats, running, songT, beatN, nextBar, readyT;
-  var held, touchN, active, hitStop, flashT, flashKind, flashCatch, beatFlash, splashT, landT, pillarT, reelT;
+  var held, finger, active, hitStop, flashT, flashKind, flashCatch, beatFlash, splashT, landT, pillarT, reelT;
   var score, landed, perfects, goods, misses, streak, maxStreak, over, won, outroT, prevBest, milestone;
 
   function initGame(isDemo) {
@@ -74,7 +75,7 @@ var STYLE = { bg: ['#fff6fb', '#bfe8ff'], main: ['#ff4fa3', '#2fa8ff', '#ffd400'
     totalBeats = isDemo ? DEMO_BEATS : BAR * BARS;
     running = false; songT = 0; beatN = -1; nextBar = 0;
     readyT = isDemo ? 0 : 0.8;
-    held = false; touchN = 0; active = null;
+    held = false; finger = null; active = null;
     hitStop = 0; flashT = 0; flashKind = ''; flashCatch = null; beatFlash = 0; splashT = 0; landT = 0; pillarT = 0; reelT = 0;
     score = 0; landed = 0; perfects = 0; goods = 0; misses = 0; streak = 0; maxStreak = 0;
     over = false; won = false; outroT = 0; prevBest = game.best; milestone = false;
@@ -208,16 +209,16 @@ var STYLE = { bg: ['#fff6fb', '#bfe8ff'], main: ['#ff4fa3', '#2fa8ff', '#ffd400'
   game.onPress(function(x, y, id) {
     soundOn = true;
     if (state !== S.PLAYING || over) return;
-    touchN++;
     if (held) return;
+    finger = id;
     held = true;
     var r = pressRod();
     game.audio.tone(r === 'ok' ? 660 : 392, 0.05, { wave: 'triangle', volume: 0.08 });
   });
   game.onRelease(function(x, y, id) {
-    if (state !== S.PLAYING) return;
-    touchN = Math.max(0, touchN - 1);
-    if (touchN > 0 || !held) return;
+    if (state !== S.PLAYING || id !== finger) return;
+    finger = null;
+    if (!held) return;
     held = false;
     if (over) return;
     var r = releaseRod();
@@ -285,7 +286,13 @@ var STYLE = { bg: ['#fff6fb', '#bfe8ff'], main: ['#ff4fa3', '#2fa8ff', '#ffd400'
       var cx = ((t * 30 + cl * 400) % (W + 300)) - 150, cy = 330 + cl * 70;
       game.draw.circle(cx, cy, 50, C.white); game.draw.circle(cx + 50, cy - 20, 60, C.white); game.draw.circle(cx + 110, cy, 46, C.white);
     }
-    for (var h = 0; h < 8; h++) game.draw.circle(h * 160 + 40, LAKE_Y + 30, 110, C.green);
+    for (var h = 0; h < 12; h++) {
+      var bx = h * 95 - 9;
+      var by = LAKE_Y - 13 - h % 3 * 18;
+      game.draw.circle(bx, by, 58 + h % 3 * 10, '#4fae83');
+      game.draw.circle(bx + 20, by - 18, 32, '#79c698');
+      game.draw.line(bx - 32, by + 35, bx + 41, by + 30, '#348478', 8);
+    }
     game.draw.rect(0, LAKE_Y, W, 40, '#2fa84e');
     // 星のきらめき
     for (var s = 0; s < 10; s++) {
@@ -417,7 +424,9 @@ var STYLE = { bg: ['#fff6fb', '#bfe8ff'], main: ['#ff4fa3', '#2fa8ff', '#ffd400'
 
   function drawButton(t) {
     var c = nextCatch();
-    var live = running && c && !c.pressed && c.warned;
+    var live = running && c && !held && !c.pressed && Math.abs(songT - c.bite * SPB) <= GOOD_W;
+    var release = running && held && active && !active.dark && !active.res &&
+      Math.abs(songT - (active.bite + active.n) * SPB) <= GOOD_W;
     var pr = held ? 14 : 0;
     var rb = [C.red, C.orange, C.yellow, C.green, C.blue, C.purple];
     for (var i = 0; i < rb.length; i++) game.draw.circle(BTN_X, BTN_Y, 200 - i * 6 - pr, rb[i], live ? 1 : 0.5);
@@ -426,7 +435,13 @@ var STYLE = { bg: ['#fff6fb', '#bfe8ff'], main: ['#ff4fa3', '#2fa8ff', '#ffd400'
     // 竿の握りのアイコン
     game.draw.rect(BTN_X - 16, BTN_Y - 90 + pr, 32, 150, C.white);
     game.draw.circle(BTN_X + 40, BTN_Y + 20, 26, C.white);
-    if (live && Math.floor(t * 8) % 2 === 0) game.draw.circle(BTN_X, BTN_Y, 220, C.yellow, 0.3);
+    if (live || release) {
+      var col = release ? C.green : C.yellow;
+      game.draw.circle(BTN_X, BTN_Y, 220, col, 0.25);
+      var dy = release ? -1 : 1;
+      game.draw.line(BTN_X - 58, BTN_Y - 214 - 48 * dy, BTN_X, BTN_Y - 214, col, 12);
+      game.draw.line(BTN_X, BTN_Y - 214, BTN_X + 58, BTN_Y - 214 - 48 * dy, col, 12);
+    }
   }
 
   function drawHud() {

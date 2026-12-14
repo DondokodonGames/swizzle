@@ -7,6 +7,7 @@
 // 世界観: 忘れられた遺跡の回廊。天井の仕掛けから次々と石槍が落ちてくる中、探索者が体をかわしながら奥へ進もうとする
 // 残るもの: 正誤(CLEAR/GAME OVER) + かわした本数
 // スタイル: MODE7 PSEUDO
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

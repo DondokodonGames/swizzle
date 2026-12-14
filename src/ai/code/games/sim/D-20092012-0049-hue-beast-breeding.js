@@ -7,6 +7,7 @@
 // 世界観: 色違いの子を集めるのどかな配合牧場。台の上の3匹から正しい2匹をつなぎ、望みの色の子を生ませる係員の仕事
 // 残るもの: 正誤(CLEAR/GAME OVER) + 連続で正解できた配合回数
 // スタイル: 2000s HANDHELD PASTEL
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

@@ -7,6 +7,7 @@
 // 世界観: 日暮れの山村で、電気工が電柱の碍子どうしを電線で結び、枝を張り出した杉をよけながら変電箱から谷あいの家まで1軒ずつ灯りを届けていく
 // 残るもの: 正誤(CLEAR/GAME OVER・TIME UP) + 灯した家の数・張った電線の本数・枝すれすれで張った数・火花の数・スコア
 // スタイル: 70s VECTOR
+// @art-direction: light
 
 (function (game) {
   var STYLE = { bg: ['#02070a', '#071a1e'], main: ['#3cff8c', '#38e8ff'], accent: ['#ffc23a', '#ff4848'] };

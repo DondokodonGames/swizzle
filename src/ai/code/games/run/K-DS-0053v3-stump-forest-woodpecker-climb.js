@@ -7,6 +7,7 @@
 // 世界観: 巨木の切り株が並ぶ夜の森に一本だけ残った大木で、キツツキの若鳥が拍の型の変わる森の音に合わせて幹に足場の穴を打ち込み、一段ずつ梢の月明かりまで登っていく
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・登った高さ・PERFECT/GOOD/MISS数・最大連続
 // スタイル: 80s NEON
+// @art-direction: foliage
 var STYLE = { bg: ['#05051a', '#140a3a'], main: ['#00f0ff', '#ff2bd6', '#ffe600'], accent: ['#39ff88', '#ffffff'] };
 
 (function(game) {

@@ -7,6 +7,7 @@
 // 世界観: 錬成士見習いが盤に並べた使い魔たちを見渡し、同じ姿同士を線でつないで上位の姿へと練り上げていく
 // 残るもの: 正誤(CLEAR/GAME OVER) + 融合させた数
 // スタイル: NEO-RETRO
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

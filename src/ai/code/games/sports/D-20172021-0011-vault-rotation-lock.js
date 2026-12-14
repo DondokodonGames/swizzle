@@ -7,6 +7,7 @@
 // 世界観: 体操競技の跳馬選手が助走から跳び上がり、指定された回転数ぴったりで着地を決めにいく
 // 残るもの: 正誤(CLEAR/GAME OVER) + 決めた回転数
 // スタイル: TOON SHADE
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;

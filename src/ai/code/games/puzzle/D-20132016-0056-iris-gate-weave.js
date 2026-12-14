@@ -7,6 +7,7 @@
 // 世界観: 無人深宇宙探査機が、次々と現れる回転式の虹彩ゲートの奥へ進入する。隙間は絶えず回転して位置を変え、縁に触れれば探査機は弾かれる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 通過したゲート数
 // スタイル: 70s VECTOR
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

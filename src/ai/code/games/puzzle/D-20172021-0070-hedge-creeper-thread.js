@@ -7,6 +7,7 @@
 // 世界観: 温室の蔓性植物が、指に導かれるまま伸びていく蔓を両側から迫る生垣の隙間へ通し、隣の鉢からのびる蔓に触れないよう終点まで伸ばし続ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 伸ばせた区間数
 // スタイル: 1BIT INK
+// @art-direction: foliage
 
 (function(game) {
   var W = game.canvas.width;

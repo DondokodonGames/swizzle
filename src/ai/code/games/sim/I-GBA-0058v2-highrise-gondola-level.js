@@ -7,6 +7,7 @@
 // 世界観: 高層ビルの外壁で、窓拭きゴンドラに乗った清掃員が左右のロープを両手で操り、ビル風に煽られる床を水平に保ったまま汚れた窓を一枚ずつ拭き上げる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 拭いた窓の枚数・水平を保てた時間・スコア
 // スタイル: 90s LOW POLY
+// @art-direction: water
 
 (function (game) {
   var STYLE = { bg: ['#5a7fa8', '#9ab8d0', '#d4e0e6'], main: ['#7d8c9a', '#c8b496', '#3a4a5c'], accent: ['#e85a2a', '#ffd84a'] };

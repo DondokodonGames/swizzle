@@ -8,6 +8,7 @@
 //        後方では本物の火花が迫ってきており、なぞる速さで逃げ切る必要がある
 // 残るもの: 正誤(CLEAR/GAME OVER) + 到達した進行度%
 // スタイル: 70s VECTOR
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

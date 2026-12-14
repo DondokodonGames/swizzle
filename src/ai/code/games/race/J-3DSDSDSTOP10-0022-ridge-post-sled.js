@@ -7,6 +7,7 @@
 // 世界観: 雪の尾根を越える郵便そりの配達人が、杖の一突きの強さを加減しながら急カーブを曲がり切り、日暮れ前に峠の山小屋へ手紙を届ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 到着タイムとカーブのPERFECT数
 // スタイル: 90s LOW POLY
+// @art-direction: ice
 
 (function (game) {
   var W = game.canvas.width;
@@ -111,7 +112,7 @@
       // telegraph: カーブ到達0.7秒前に警告音
       if (!warned[i] && dz > 0 && dz / Math.max(1, v) < 0.75) {
         warned[i] = true;
-        if (!silent) game.audio.tone('A5', 0.12, { wave: 'square', volume: 0.12 });
+        if (!silent) game.audio.tone('A5', 0.14, { wave: 'triangle', volume: 0.17, slide: -140 });
       }
       if (curveState[i] === 0 && pos >= c.at) {
         if (v > c.safe) {
@@ -220,6 +221,11 @@
     var fr = spinT > 0 ? (Math.floor(t * 12) % 2 ? COURIER_SPIN : COURIER_A) : pushT > 0 ? COURIER_PUSH : (Math.floor(t * 4) % 2 ? COURIER_A : COURIER_B);
     var sway = Math.sin(t * 2.2) * 10 + (spinT > 0 ? Math.sin(t * 30) * 30 : 0);
     game.draw.rect(W / 2 - 90 + sway, H * 0.78 + 50, 180, 14, '#8b98b2', 0.5);
+    for (var flurry = 0; flurry < 12; flurry++) {
+      var fx = W / 2 + sway + (flurry * 47 % 172) - 86;
+      var fy = H * 0.79 + (flurry * 19 + t * v * 7) % 112;
+      game.draw.circle(fx, fy, 3 + flurry % 4, '#edf4e4', Math.min(0.65, v / 85));
+    }
     game.draw.sprite(fr, PAL_COURIER, W / 2 + sway, H * 0.75 + Math.sin(t * 5) * 4, 20, { anchor: 'center' });
     // 速度線
     var n = Math.floor(v / 8);
@@ -234,6 +240,15 @@
     // 上下フリックの溝(矢羽根の記号)
     var t = game.time.elapsed;
     var ay = H * 0.92 + Math.sin(t * 3) * 8;
+    for (var i = 0; i < CURVES.length; i++) {
+      var curve = CURVES[i], ahead = curve.at - pos;
+      if (ahead <= 0 || ahead > 45) continue;
+      if (v > curve.safe * 0.95) {
+        game.draw.line(W * 0.78, H * 0.89, W * 0.98, H * 0.89, '#d77665', 7);
+        label('下へはじく', W / 2, H * 0.925, 42, COL.flag);
+      }
+      break;
+    }
     game.draw.line(W * 0.12, ay + 20, W * 0.12, ay - 40, COL.good, 10);
     game.draw.line(W * 0.12, ay - 40, W * 0.12 - 22, ay - 16, COL.good, 10);
     game.draw.line(W * 0.12, ay - 40, W * 0.12 + 22, ay - 16, COL.good, 10);

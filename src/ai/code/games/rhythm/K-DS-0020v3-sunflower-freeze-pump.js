@@ -7,6 +7,7 @@
 // 世界観: 夏の農園のひまわり畑の真ん中の広場で、夏祭りに来た少女が、やぐらのスピーカーから流れる曲の拍に合わせて拳を突き上げ、曲が途切れた瞬間はこちらを向くひまわりたちに見られながらぴたりと止まる遊びをする
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・PERFECT/GOOD/MISS数・止まり切った拍数
 // スタイル: 90s HANDHELD COLOR
+// @art-direction: foliage
 var STYLE = { bg: ['#cfcb9c', '#aeb47e', '#e6dfb2'], main: ['#5d6c3b', '#d6a93e', '#7b5030'], accent: ['#bf5a4a', '#3e4b6a'] };
 
 (function(game) {
@@ -139,7 +140,7 @@ var STYLE = { bg: ['#cfcb9c', '#aeb47e', '#e6dfb2'], main: ['#5d6c3b', '#d6a93e'
 
   function missAt(why, nb) {
     misses++;
-    hitStop = 0.45; flashT = 0.45;
+    hitStop = 0.18; flashT = 0.45;
     if (why === 'moved') caughtT = 0.6;
     game.feedback.bad(GX, GY - 260, { text: 'MISS', shake: demoMode ? 4 : 12 });
     if (!demoMode && misses >= MISS_MAX) finish(false);
@@ -337,6 +338,10 @@ var STYLE = { bg: ['#cfcb9c', '#aeb47e', '#e6dfb2'], main: ['#5d6c3b', '#d6a93e'
     var p = pumpT > 0;
     game.draw.circle(x, y + 12, 150, C.dark, 0.3);
     game.draw.circle(x, y + (p ? 8 : 0), p ? 136 : 146, silent ? C.grey : C.red);
+    if (state === S.PLAYING && running) {
+      label(silent ? '音が戻るまで触らない' : '音の拍に合わせてタップ', W / 2, H * 0.782, 49, C.pale);
+      if (silent) game.draw.line(x - 64, y + 159, x + 64, y + 159, C.pale, 9);
+    }
     if (silent) {
       // 見られている: 目のしるし
       game.draw.circle(x, y, 60, C.white);

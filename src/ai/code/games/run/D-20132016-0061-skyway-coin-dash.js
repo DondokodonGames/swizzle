@@ -7,6 +7,7 @@
 // 世界観: 高架の配達ロボが自動走行するスカイウェイを駆け抜け、道中のクレートを跳び越えながら浮かぶコインを拾いゲートを目指す
 // 残るもの: 正誤(CLEAR/GAME OVER) + 集めたコイン数
 // スタイル: 2000s ARCADE POP
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

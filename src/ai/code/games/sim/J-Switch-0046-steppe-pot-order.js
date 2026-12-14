@@ -7,6 +7,7 @@
 // 世界観: 冬至の祭りを迎えた草原の天幕村で、料理番の見習いが、長老が掲げる絵札の順番どおりに具材を大鍋へ入れ、客が待つ三つの鍋料理を日暮れまでに順に仕上げる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 仕上げた鍋の数・入れた具材の数・入れ違いの数
 // スタイル: 90s 16bit
+// @art-direction: foliage
 
 (function(game) {
   var W = game.canvas.width;

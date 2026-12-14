@@ -7,6 +7,7 @@
 // 世界観: 住宅街を回る便利屋見習いが、指先を頼りに路地を歩き回り、萎れた鉢植えを見つけては小さな灯り虫の仲間を引き連れて次々と花を咲かせ、日暮れ前に用事を終わらせる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 咲かせた鉢の数
 // スタイル: NEO-RETRO
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

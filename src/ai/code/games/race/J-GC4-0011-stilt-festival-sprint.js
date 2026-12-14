@@ -7,6 +7,7 @@
 // 世界観: 山村の竹馬祭りの最終直線、見習いの竹馬乗りが左右の竹馬を交互に踏み込んで加速し、同着寸前の写真判定で並走の影に鼻先ひとつ勝つ
 // 残るもの: 正誤(CLEAR/GAME OVER) + 写真判定の差(秒)・最高速・よろけ回数のスコア
 // スタイル: 90s BIG SPRITE
+// @art-direction: foliage
 
 (function (game) {
   var W = game.canvas.width;
@@ -112,7 +113,7 @@
     stepAnim = foot;
     v = Math.min(MAX_V, v + (fever ? 1.25 : 1.0));
     topV = Math.max(topV, v);
-    if (!demo) game.audio.tone(foot < 0 ? 'C5' : 'G5', 0.05, { wave: 'square', volume: 0.06 });
+    if (!demo) game.audio.tone(foot < 0 ? 322 : 435, 0.1, { wave: 'triangle', volume: 0.14, slide: -65 });
     game.fx.burst(RUN_X + foot * 90, GROUND_Y, { color: '#e8c89a', count: 3, speed: 150 });
     if (streak === 12 && !fever) {
       fever = true;
@@ -201,7 +202,11 @@
       var cx = ((c * 100 - d * 30) % 1200 + 1200) % 1200 - 60;
       var bob = Math.abs(Math.sin(tt * 6 + c)) * 14;
       game.draw.circle(cx, GROUND_Y - 150 - bob, 30, '#2a2140', 0.9);
-      game.draw.rect(cx - 36, GROUND_Y - 124 - bob, 72, 90, '#2a2140', 0.9);
+      game.draw.rect(cx - 36, GROUND_Y - 124 - bob, 72, 90, c % 2 ? '#754358' : '#4a5674', 0.88);
+      if (c % 3 === 0) {
+        game.draw.line(cx + 19, GROUND_Y - 100 - bob, cx + 41, GROUND_Y - 176 - bob, '#d0a078', 6);
+        game.draw.circle(cx + 41, GROUND_Y - 176 - bob, 25, '#dea482', 0.7);
+      }
     }
     // 地面(スピード線)
     game.draw.rect(0, GROUND_Y, W, H - GROUND_Y, '#c9a26b');
@@ -267,6 +272,10 @@
       // 足あとの印
       game.draw.rect(bx - 26, H * 0.87 - 50, 52, 80, STYLE.main[2], 0.7);
       game.draw.circle(bx, H * 0.87 - 60, 26, STYLE.main[2], 0.7);
+      if (hot) {
+        game.draw.line(bx - 25, H * 0.77 - 22, bx, H * 0.77, '#ffd196', 8);
+        game.draw.line(bx, H * 0.77, bx + 25, H * 0.77 - 22, '#ffd196', 8);
+      }
     }
   }
 

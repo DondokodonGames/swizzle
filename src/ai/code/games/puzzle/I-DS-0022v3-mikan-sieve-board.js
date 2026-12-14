@@ -7,6 +7,7 @@
 // 世界観: 冬の山あいの選果小屋で、みかん農家のおじさんがベルトを流れるみかんから選別板の穴にちょうど合う玉を選び、等級ごとの箱へ通していく(2個ごとに板が替わり穴の大きさが変わる)
 // 残るもの: 正誤(CLEAR/GAME OVER) + 通した個数・ぴったり数・残り秒のスコア
 // スタイル: 90s HANDHELD COLOR
+// @art-direction: ice
 
 (function(game) {
   var W = game.canvas.width;

@@ -7,6 +7,7 @@
 // 世界観: 港の荷揚げ祭りで新入りの荷揚げ人が、桟橋の白線をはさんで向こう岸の一団と綱を引き、魚の詰まった網袋を1つずつ自分の荷車側へ連打でたぐり寄せる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 引き込んだ袋の数と連打数
 // スタイル: 8bit HOME
+// @art-direction: water
 
 (function (game) {
   var W = game.canvas.width;

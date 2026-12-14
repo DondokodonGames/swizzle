@@ -7,6 +7,7 @@
 // 世界観: 木工見習いが、組み上がった木箱の留めねじを一本ずつ指で回し緩め、板を一枚ずつ解体していく
 // 残るもの: 正誤(CLEAR/GAME OVER) + 緩めたねじ本数
 // スタイル: 80s ISO
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;

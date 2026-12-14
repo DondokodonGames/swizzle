@@ -7,6 +7,7 @@
 // 世界観: 深夜の直線。回転計の針だけを見る。緑帯を過ぎれば針が赤に張り付いて伸びない
 // 残るもの: タイム(秒)と5回の判定。SCORE は速いほど高い(15.00s からの差)
 // スタイル: 2000s BILLBOARD 3D
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;   // 1080
@@ -32,16 +33,16 @@
   var ready, hitStop, shake, flashT, revLimit;
 
   var CAR = [
-    '....RRRR....',
-    '...RWWWWR...',
-    '..RRWWWWRR..',
-    '.RRRRRRRRRR.',
-    'RRRRRRRRRRRR',
-    'RRRRRRRRRRRR',
-    '.KK.RRRR.KK.',
+    '....KKKK....',
+    '...KWWWWK...',
+    '..KRWWWWRK..',
+    '.KRRRRRRRRK.',
+    'KRLLRRRRLLRK',
+    'KRRRDDDDRRRK',
+    '.KKDDWWDDKK.',
     '.KK......KK.',
   ];
-  var CAR_COL = { R: C.car, W: C.win, K: '#111' };
+  var CAR_COL = { R: C.car, W: C.win, K: '#252731', L: '#ef946c', D: '#6e6472' };
 
   function txt(str, x, y, sz, color, align) {
     game.draw.text(str, x + 3, y + 4, { size: sz, color: C.ink, bold: true, align: align || 'center' });
@@ -124,7 +125,7 @@
       judge('MISS'); penalty += 0.5;                // 遅い: 既にリミッターで伸びていない
     }
     gear++; rpm = 0.45;
-    game.audio.play('se_break', 0.35);
+    game.audio.tone(225 + gear * 72, 0.12, { wave: 'triangle', volume: 0.16, slide: -92 });
     if (gear > SHIFTS) game.fx.popup(String(gear) + ' / ' + String(SHIFTS + 1), W / 2, H * 0.22, { color: C.gold, size: 60 });
   }
 
@@ -137,7 +138,12 @@
     game.draw.rect(x + w * GREEN_HI, y, w * (1 - GREEN_HI), h, C.red, 0.85);
     var nx = x + w * Math.min(1, rpm);
     game.draw.rect(nx - 5, y - 16, 10, h + 32, revLimit > 0 && Math.floor(game.time.elapsed * 20) % 2 === 0 ? C.red : C.white);
-    txt(String(gear), x + w + 40, y + 22, 44, C.gold, 'left');
+    if (launched && gear <= SHIFTS && rpm >= GREEN_LO && rpm <= GREEN_HI) {
+      var gx = x + w * (GREEN_LO + GREEN_HI) / 2;
+      game.draw.line(gx - 27, y + h + 31, gx, y + h + 10, '#dff5a4', 8);
+      game.draw.line(gx, y + h + 10, gx + 27, y + h + 31, '#dff5a4', 8);
+    }
+    txt(gear + '速', W / 2, y + h + 76, 36, C.gold, 'center');
   }
 
   function drawCar() {
@@ -145,6 +151,11 @@
     var jitter = launched ? (Math.random() * 2 - 1) * Math.min(6, speed * 0.04) : 0;
     var cx = W / 2 + jitter, cy = H * 0.86;
     game.draw.circle(cx, cy + 10, 150, C.shadow, 0.45);
+    for (var streak = 0; streak < Math.min(7, Math.floor(speed / 14)); streak++) {
+      var sx = cx + (streak % 2 ? -1 : 1) * (140 + streak * 24);
+      var sy = cy - 55 + (dist * 6 + streak * 37) % 180;
+      game.draw.line(sx, sy, sx + (streak % 2 ? -23 : 23), sy + 61, '#e2c5ac', 5, 0.52);
+    }
     game.draw.sprite(CAR, CAR_COL, cx, cy, 22, { anchor: 'center' });
   }
 

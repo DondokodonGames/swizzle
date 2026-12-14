@@ -7,6 +7,7 @@
 // 世界観: 夕暮れのビル屋上コートで、ブリキの見習いロボが古参のキーパーロボにPK勝負を挑み、構えの傾きを読んで空いた側へ溜めた一蹴りを決める
 // 残るもの: 正誤(CLEAR/GAME OVER) + ゴール数・ぴったり溜め(PERFECT)数・使った球数
 // スタイル: MODERN AD-GAME
+// @art-direction: metal
 
 (function (game) {
   var W = game.canvas.width;

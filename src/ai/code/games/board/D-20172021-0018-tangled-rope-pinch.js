@@ -7,6 +7,7 @@
 // 世界観: 荷造り係が複雑に絡まったロープの前に立ち、光る結び目の両端を順番に2本指でつまんで一つずつ丁寧にほどいていく
 // 残るもの: 正誤(CLEAR/GAME OVER) + ほどいた結び目数
 // スタイル: 90s HANDHELD COLOR
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

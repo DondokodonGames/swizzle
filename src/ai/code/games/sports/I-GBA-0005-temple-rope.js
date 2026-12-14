@@ -7,6 +7,7 @@
 // 世界観: 山あいの神社の境内。奉納の大縄跳びを一人で演じる舞い手が、回り続ける縄を跳び越え続ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 跳び越えた回数
 // スタイル: 70s VECTOR
+// @art-direction: fabric
 
 (function(game) {
   var W = game.canvas.width;

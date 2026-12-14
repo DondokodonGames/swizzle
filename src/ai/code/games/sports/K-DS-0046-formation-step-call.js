@@ -7,6 +7,7 @@
 // 世界観: 広場での隊列訓練。号令係の合図に合わせ、周囲の隊員と足並みを揃えて左右交互に足を踏み出す一員
 // 残るもの: 正誤(CLEAR/GAME OVER) + 揃えて踏めた歩数
 // スタイル: 8bit HANDHELD
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;

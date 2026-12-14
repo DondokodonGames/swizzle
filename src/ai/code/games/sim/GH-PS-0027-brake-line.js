@@ -7,6 +7,7 @@
 // 世界観: 夜の無人駅。カメラは固定、電車だけが奥から迫る。握った瞬間から減速が始まり、離せばその速度のまま進み続ける
 // 残るもの: 停止線とのズレ(±m、ラベル) と 精度点(SCORE)
 // スタイル: 90s PRE-RENDER
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;   // 1080

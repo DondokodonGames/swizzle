@@ -7,6 +7,7 @@
 // 世界観: 山・海・空をまとめて担当する救助指令所。届いた要請アイコンを見て、登山隊・潜水隊・飛行隊のうち正しい1隊をその場で選んで出動させる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 正しく出動させた回数
 // スタイル: 1BIT INK
+// @art-direction: water
 (function(game) {
   var W = game.canvas.width;
   var H = game.canvas.height;

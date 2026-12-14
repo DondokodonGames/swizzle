@@ -1,12 +1,13 @@
 // GH-PS2-0104-stroke-trace-write.js
 // ストロークトレース — 光る手本の線を一画ずつなぞって呪符を完成させる
 // 操作: 光る手本の線から指を離さず、はみ出さないようになぞる。1画終えたら次の画へ自動で進む
-// 終わり: 3画すべてなぞり終えれば成功。手本の線からはみ出せば失敗
+// 終わり: 3画すべてなぞり終えれば成功。手本の線からはみ出せば失敗。開始から26秒で時間切れ
 // @mechanic: trace
 // @theme: apprentice_seal_room
 // 世界観: 薄暗い道場の奥、見習い術者が机に置かれた呪符を仕上げる。手本の光る線をなぞるほど呪符の紋様が完成に近づくが、線を外れると墨が滲んで最初からになる
 // 残るもの: 正誤(CLEAR/GAME OVER) + なぞり終えた画数
 // スタイル: 8bit HANDHELD
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;   // 1080
@@ -90,7 +91,11 @@
     game.draw.circle(pts[0].x, pts[0].y, 16, col);
   }
 
+  var ROUND_DEADLINE = 26;
+  var roundTimeLeft;
+
   function initGame() {
+    roundTimeLeft = ROUND_DEADLINE;
     strokeIdx = 0; progress = 0; doneStrokes = 0;
     cursorX = STROKES[0][0].x; cursorY = STROKES[0][0].y;
     done = false; endWait = 0; finished = false; drawing = false;
@@ -225,6 +230,10 @@
       return;
     }
 
+    if (!done) {
+      roundTimeLeft = Math.max(0, roundTimeLeft - dt);
+      if (roundTimeLeft === 0) { ok = false; finish(); }
+    }
     if (done) {
       endWait -= dt;
       if (endWait <= 0) {
@@ -245,6 +254,8 @@
     if (!finished) game.draw.circle(cursorX, cursorY, 12, C.d3);
 
     txt(doneStrokes + ' / ' + STROKES.length, W / 2, H * 0.06, 30, C.d3, 'center');
+    game.draw.rect(52, 16, W - 104, 9, '#182032', 0.6);
+    game.draw.rect(52, 16, (W - 104) * roundTimeLeft / ROUND_DEADLINE, 9, roundTimeLeft <= 5 ? '#f57377' : '#cde9e8');
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.50, 54, C.d3, 'center');
   });
 

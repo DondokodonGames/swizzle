@@ -7,6 +7,7 @@
 // 世界観: 鍾乳洞の奥で、ヘルメットに灯りをつけた探検隊の少女が、洞の精霊が滴で鳴らした拍と同じ響きを持つ石を二つ探し出し、次の小節で打ち合わせて鳴らし返す
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・PERFECT/GOOD/MISS数・そろえた対の数
 // スタイル: 8bit HOME
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;
@@ -51,7 +52,7 @@
   var state = S.ATTRACT;
 
   var demoMode, running, beatN, beatT, songT, readyT, hitStop, flashT, flashX, flashY;
-  var r, rs, stones, spiritT, girlT, tileOff;
+  var r, rs, stones, spiritT, girlT;
   var score, perfects, goods, misses, pairs, over, won, outroT, prevBest, milestone;
 
   function shuffle(a) {
@@ -84,7 +85,7 @@
     running = false; beatN = 0; beatT = 0; songT = 0;
     readyT = isDemo ? 0 : 0.8;
     hitStop = 0; flashT = 0; flashX = 0; flashY = 0;
-    spiritT = 0; girlT = 0; tileOff = tileOff || 0;
+    spiritT = 0; girlT = 0;
     score = 0; perfects = 0; goods = 0; misses = 0; pairs = 0;
     over = false; won = false; outroT = 0; prevBest = game.best; milestone = false;
     buildRound(0);
@@ -241,21 +242,22 @@
   ];
   var GPAL = { y: C.amber, l: C.white, h: '#7c3c00', s: '#fcbcb0', k: C.black, o: C.red, b: '#7c3c00' };
 
-  function drawCave(dt) {
-    // タイル反復の岩壁(下へゆっくり1方向スクロール)
-    tileOff = (tileOff + dt * 24) % 64;
-    game.draw.gradient(0, H, [[0, C.cave2], [1, C.black]]);
-    for (var ty = -1; ty < 31; ty++) {
-      for (var tx = 0; tx < 17; tx++) {
-        var y = ty * 64 + tileOff;
-        if ((tx + ty) % 2 === 0) game.draw.rect(tx * 64, y, 64, 64, C.cave, 0.4);
-        if ((tx * 7 + ty * 3) % 5 === 0) game.draw.rect(tx * 64 + 16, y + 24, 16, 16, C.black, 0.6);
+  function drawCave() {
+    game.draw.gradient(0, H, [[0, C.cave2], [0.56, C.cave], [1, C.black]]);
+    for (var i = 0; i < 13; i++) {
+      var sx = i * 89 + 20;
+      var tip = 340 + (i * 113) % 160;
+      for (var band = 0; band < 6; band++) {
+        var width = 110 - band * 17;
+        var y = 226 + (tip - 226) * band / 6;
+        game.draw.rect(sx - width / 2, y, width, (tip - 226) / 6 + 2, C.grey, 0.5);
       }
+      game.draw.line(sx - 10, 250, sx, tip - 12, C.water, 4, 0.28);
     }
-    // 鍾乳石(上から段々に細くなる矩形)
-    for (var i = 0; i < 6; i++) {
-      var sx = 60 + i * 190;
-      for (var s = 0; s < 5; s++) game.draw.rect(sx + s * 8, 230 + s * 40, 64 - s * 16, 40, C.grey);
+    for (var facet = 0; facet < 12; facet++) {
+      var fy = 730 + facet * 95;
+      var fx = facet % 2 ? 38 : W - 38;
+      game.draw.line(fx, fy, fx + (facet % 2 ? 72 : -72), fy - 52, C.grey, 9, 0.35);
     }
     // 精霊の泉と精霊
     var t = game.time.elapsed;
@@ -297,6 +299,8 @@
     game.draw.rect(W / 2 - 220, CALL_Y - 56, 440, 124, C.black, 0.85);
     game.draw.rect(40, 780, W - 80, 540, C.black, 0.7);
     game.draw.rect(W / 2 - 250, ANS_Y - 66, 500, 132, C.black, 0.85);
+    if (!over) label(rel < 4 ? 'しずくと同じ２拍の石を探す' : '同じ拍で、別々の石を１回ずつ打つ',
+      W / 2, H * 0.386, 38, C.white);
     // お手本の型(精霊の滴)
     drawCells(W / 2, CALL_Y, 70, 22, PATS[rs.call], callUpto, C.white, C.cave2);
     if (running && rel >= 0 && rel < 4) game.draw.rect(W / 2 - 173 + rel * 92, CALL_Y + 46, 70, 10, C.amber);
@@ -306,9 +310,9 @@
       var x = W / 2 - w / 2 + k * (cs + gap);
       var hit = PATS[rs.call][k];
       var cur = running && rel - 4 === k;
-      var soon = running && hit && !rs.answered[k] && !rs.failed && songT > ansHead(k) - SPB * 0.5 && songT < ansHead(k);
+      var soon = running && hit && !rs.answered[k] && !rs.failed && Math.abs(songT - ansHead(k)) <= GOOD_W;
       game.draw.rect(x, ANS_Y - cs / 2, cs, cs, cur ? C.grey : C.cave2);
-      if (hit && rel >= 3) game.draw.rect(x + 8, ANS_Y - cs / 2 + 8, cs - 16, cs - 16, rs.answered[k] ? C.amber : (soon && Math.floor(game.time.elapsed * 14) % 2 === 0 ? C.white : C.dim));
+      if (hit && rel >= 3) game.draw.rect(x + 8, ANS_Y - cs / 2 + 8, cs - 16, cs - 16, rs.answered[k] ? C.amber : (soon ? C.white : C.dim));
       if (rs.failed && rs.failCell === k) game.draw.rect(x + 20, ANS_Y - 10, cs - 40, 20, C.red);
     }
   }
@@ -328,8 +332,8 @@
     game.draw.circle(flashX, flashY, 60 + (1 - k) * 140, C.white, 0.7 * k);
   }
 
-  function drawScene(dt) {
-    drawCave(dt);
+  function drawScene() {
+    drawCave();
     drawRows();
     drawStones();
     drawGirl();
@@ -388,7 +392,7 @@
 
     if (state === S.ATTRACT) {
       stepDemo(dt);
-      drawScene(dt);
+      drawScene();
       game.draw.hand(demo.hx, demo.hy, { press: demo.press, scale: 15 });
       game.draw.rect(0, 0, W, 230, C.black);
       label(GAME_TITLE, W / 2, 112, 80 + Math.sin(t * 3) * 3, C.water);
@@ -399,7 +403,7 @@
     }
 
     if (state === S.RESULT) {
-      drawScene(dt);
+      drawScene();
       game.draw.rect(0, H * 0.27, W, H * 0.3, C.black, 0.9);
       label(won ? 'CLEAR' : 'GAME OVER', W / 2, H * 0.33, 100, won ? C.water : C.red);
       label('SCORE ' + score, W / 2, H * 0.39, 56, C.white);
@@ -427,7 +431,7 @@
       stepPlay(dt);
     }
 
-    drawScene(dt);
+    drawScene();
     drawHud();
     if (readyT > 0) label(readyT > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.5, 110, C.amber);
     if (over && won) label('FINISH', W / 2, H * 0.5, 100, C.amber);

@@ -7,6 +7,7 @@
 // 世界観: 雲の上にそびえる古い観測塔。バネ脚の探検者が崩れゆく足場を一段ずつ跳び渡り、てっぺんの鐘を目指す
 // 残るもの: 正誤(CLEAR/GAME OVER) + 到達した段数
 // スタイル: 90s 16bit
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

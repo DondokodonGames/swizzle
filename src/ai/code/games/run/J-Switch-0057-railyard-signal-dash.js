@@ -7,6 +7,7 @@
 // 世界観: 夜明け前の貨物操車場で、見習い信号手のイタチが、始発の貨物列車が出る前に構内の車止め・腕木・横切る貨車をかわして駆け抜け、いちばん端の信号小屋へ出発の旗を届ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 越えた障害数・PERFECT数・到着タイム
 // スタイル: 8bit HANDHELD
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;

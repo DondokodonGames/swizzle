@@ -7,6 +7,7 @@
 // 世界観: 古いアパートの地下物置で、管理人が配管の継ぎ目を伝って場所を変える水漏れを追いかけ、先回りして押さえ込んでは次の漏れへ走る
 // 残るもの: 正誤(CLEAR/GAME OVER) + 押さえた漏れの数と先回り(PERFECT)回数
 // スタイル: 8bit HOME
+// @art-direction: water
 
 (function(game) {
   var W = game.canvas.width;

@@ -7,6 +7,7 @@
 // 世界観: 密林の奥の古い遺跡の中庭で、村の子が蔓で編んだ鞠を引き絞って放ち、アーチ門の前を気まぐれに行き来する苔むした石の門番の隙を突いて門をくぐらせる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 決めた本数・角の輪に通した数のスコア
 // スタイル: 90s BIG SPRITE
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

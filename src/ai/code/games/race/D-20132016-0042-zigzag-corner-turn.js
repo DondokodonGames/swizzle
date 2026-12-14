@@ -7,6 +7,7 @@
 // 世界観: 谷底に敷かれた折り紙細工のような帯状コース。転がる小球が角ごとにタップの合図で正しく折れ、奥の宮まで進む
 // 残るもの: 正誤(CLEAR/GAME OVER) + 曲がりきった角数
 // スタイル: MODE7 PSEUDO
+// @art-direction: fabric
 
 (function(game) {
   var W = game.canvas.width;
@@ -44,7 +45,7 @@
     return pts;
   }
 
-  var passed, done, endWait, finished;
+  var passed, earlyTaps, done, endWait, finished;
   var ready, hitStop, shake;
   var progress, cornerIdx, resolvedCorner, seedN;
 
@@ -75,7 +76,7 @@
   }
 
   function initGame() {
-    passed = 0; done = false; endWait = 0; finished = false;
+    passed = 0; earlyTaps = 0; done = false; endWait = 0; finished = false;
     ready = 0.8; hitStop = 0; shake = 0;
     seedN = 5;
     PTS = buildPath(TOTAL, seedN);
@@ -133,22 +134,28 @@
       var lenHere = lenAtIdx(c.idx - 1);
       var dist = lenHere - progress;
       var near = dist < 380 && dist > -140;
-      var warn = near && Math.floor(game.time.elapsed * 8) % 2 === 0;
-      game.draw.circle(s.x, s.y, 30 * s.scale + (warn ? 14 : 0), warn ? C.bad : C.gold, near ? 0.9 : 0.4);
+      var canTurn = i === cornerIdx && Math.abs(dist) < 130;
+      var rim = canTurn ? '#c9ef96' : '#a9836b';
+      game.draw.circle(s.x, s.y, 30 * s.scale + (canTurn ? 18 : 0), rim, near ? 0.92 : 0.45);
+      if (canTurn) {
+        game.draw.line(s.x - 23, s.y - 64, s.x, s.y - 41, rim, 7);
+        game.draw.line(s.x, s.y - 41, s.x + 23, s.y - 64, rim, 7);
+      }
     }
   }
 
-  var BALL_SPRITE = ['.##.', '####', '####', '.##.'];
+  var BALL_SPRITE = ['..kkkk..','.kwhhhk.','kwhwghgk','khhghhgk','kgghgddk','.kdddgk.','..kkkk..'];
   function drawBall() {
     var bob = Math.sin(game.time.elapsed * 8) * 3;
     game.draw.circle(W * 0.5, H * 0.86 + bob, 44, C.ballDark, 0.5);
-    game.draw.sprite(BALL_SPRITE, { '#': C.ball }, W * 0.5, H * 0.86 + bob, 15, { anchor: 'center' });
+    game.draw.sprite(BALL_SPRITE, { k: C.ballDark, g: C.ball, h: '#9dbcc1', w: '#f2e4b6', d: '#526a90' },
+      W * 0.5, H * 0.86 + bob, 13, { anchor: 'center', flipX: Math.floor(progress / 46) % 2 > 0 });
   }
 
   var FORWARD_SPEED = 420;
 
   function tryTurn() {
-    if (ready > 0 || done || finished) return;
+    if (ready > 0 || done || finished || hitStop > 0) return;
     var c = corners[cornerIdx];
     if (!c) return;
     var lenHere = lenAtIdx(c.idx - 1);
@@ -161,10 +168,18 @@
       var pp = pointAt(lenHere);
       var sp = proj(pp.x, pp.y);
       game.feedback.good(sp.x, sp.y, { text: 'TURN', color: C.good });
-      game.audio.play('se_good', 0.3);
+      game.audio.tone(360 + passed * 70, 0.13, { wave: 'triangle', volume: 0.16, slide: 150 });
       if (passed === 3) game.fx.popup('HALFWAY!', W * 0.5, H * 0.3, { color: C.gold, size: 38 });
       if (passed >= TOTAL) { ok = true; finished = true; finish(); return; }
       cornerIdx++;
+    } else {
+      earlyTaps++;
+      game.feedback.bad(W / 2, H * 0.78, { text: 'TOO EARLY', color: C.bad });
+      game.audio.tone(170, 0.14, { wave: 'triangle', volume: 0.17, slide: -55 });
+      if (earlyTaps >= 3) {
+        ok = false; finished = true; hitStop = 0.25;
+        finish();
+      }
     }
   }
 
@@ -271,6 +286,9 @@
     txt(passed + ' / ' + TOTAL, W / 2, H * 0.06, 32, C.white);
     game.draw.rect(60, 150, W - 120, 16, C.ink, 0.4);
     game.draw.rect(60, 150, (W - 120) * (passed / TOTAL), 16, C.gold);
+    for (var miss = 0; miss < 3; miss++) {
+      game.draw.circle(W / 2 - 53 + miss * 53, 198, 11, miss < earlyTaps ? C.bad : C.gold);
+    }
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.5, 58, C.gold);
   });
 

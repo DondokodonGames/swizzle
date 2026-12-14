@@ -1,12 +1,13 @@
 // GH-PS-0091-spin-plate.js
 // スピンプレート — 回転する床の上で、傾きに逆らって指で支え続ける。落ちたら終わり
 // 操作: 指で押さえて左右にドラッグし、傾いた方向と逆に重心を戻し続ける
-// 終わり: もった秒数が残る
+// 終わり: もった秒数が残る。開始から26秒で時間切れ
 // @mechanic: balance
 // @theme: spin_deck
 // 世界観: 回る円盤の上。円盤の傾き(スポークの回転)が周期的に変わり、傾いた側へ重心が流される。指を離すと支えられない
 // 残るもの: もった秒数(SCORE) + BEST
 // スタイル: MODE7 PSEUDO
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;   // 1080
@@ -137,8 +138,12 @@
     playerShadow(offsetX);
   }
 
+  var ROUND_DEADLINE = 26;
+  var roundTimeLeft = ROUND_DEADLINE;
+
   game.onUpdate(function(dt) {
     if (state === S.ATTRACT) {
+      roundTimeLeft = ROUND_DEADLINE;
       if (offsetX === undefined) initGame();
       skyBg();
       stepDemo(dt);
@@ -169,6 +174,10 @@
     }
 
     // ── PLAYING ──
+    if (state === S.PLAYING && !done) {
+      roundTimeLeft = Math.max(0, roundTimeLeft - dt);
+      if (roundTimeLeft === 0) { finish(); }
+    }
     if (done) {
       endWait -= dt;
       if (endWait <= 0) { state = S.RESULT; game.end.record(finalScore, { label: finalScore.toFixed(1) + 's' }); }
@@ -206,6 +215,10 @@
     game.draw.rect(60, 40, (W - 120) * Math.max(0, Math.min(1, bal)), 20, Math.abs(offsetX) > 0.7 ? C.bad : C.good);
 
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.66, 84, C.gold);
+    if (state === S.PLAYING) {
+      game.draw.rect(52, 16, W - 104, 9, '#182032', 0.6);
+      game.draw.rect(52, 16, (W - 104) * roundTimeLeft / ROUND_DEADLINE, 9, roundTimeLeft <= 5 ? '#f57377' : '#cde9e8');
+    }
   });
 
   game.onStart(function() {

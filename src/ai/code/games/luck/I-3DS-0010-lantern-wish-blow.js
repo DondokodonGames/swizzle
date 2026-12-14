@@ -1,12 +1,13 @@
 // I-3DS-0010-lantern-wish-blow.js
 // ウィッシュブリーズ — 夜祭りの提灯守りが息を溜め願い札をちょうど良い強さで空へ吹き上げる
 // 操作: 画面を長押しして息ゲージを溜め、狙いの帯に入ったら指を離して吹く。弱すぎ・溜めすぎは失敗
-// 終わり: 規定回数(2回)、帯の中で離せば成功。帯を外す・溜めすぎて燃えれば失敗
+// 終わり: 規定回数(2回)、帯の中で離せば成功。帯を外す・溜めすぎて燃えれば失敗。開始から26秒で時間切れ
 // @mechanic: hold_charge
 // @theme: lantern_wish_blow
 // 世界観: 夜祭りの提灯守りが、灯芯の願い札に息を吹きかけて空へ舞い上げる。溜めすぎれば札が燃え尽きる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 成功させた回数
 // スタイル: 2000s HANDHELD PASTEL
+// @art-direction: light
 (function(game) {
   var W = game.canvas.width;
   var H = game.canvas.height;
@@ -58,7 +59,11 @@
     game.draw.sprite(GUARDIAN, { '#': C.gold }, CX, H * 0.72, 24, { anchor: 'center' });
   }
 
+  var ROUND_DEADLINE = 26;
+  var roundTimeLeft;
+
   function initGame() {
+    roundTimeLeft = ROUND_DEADLINE;
     won = 0; done = false; endWait = 0; finished = false;
     ready = 0.8; hitStop = 0; shake = 0;
     charge = 0; holding = false; overWarned = false; burst = 0;
@@ -162,6 +167,10 @@
       return;
     }
 
+    if (!done) {
+      roundTimeLeft = Math.max(0, roundTimeLeft - dt);
+      if (roundTimeLeft === 0) { ok = false; finish(); }
+    }
     if (done) {
       endWait -= dt;
       if (endWait <= 0) {
@@ -205,6 +214,8 @@
     game.draw.rect(CX - 140, H * 0.58, Math.min(280, charge * 280), 24, holding ? C.gold : C.lanternDark, 0.95);
 
     txt(won + ' / ' + TOTAL, W / 2, H * 0.06, 32, C.white);
+    game.draw.rect(52, 16, W - 104, 9, '#182032', 0.6);
+    game.draw.rect(52, 16, (W - 104) * roundTimeLeft / ROUND_DEADLINE, 9, roundTimeLeft <= 5 ? '#f57377' : '#cde9e8');
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.30, 58, C.gold);
   });
 

@@ -7,6 +7,7 @@
 // 世界観: 真夏の河川敷の芝の土手で開かれた段ボールそり競走、麦わら帽の子が、横から体当たりしてくる相手そりの突進を見切って押し返し、コースに踏みとどまって土手の下のゴール旗まで滑り降りる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 押し返した数・平均反応時間・ミス数
 // スタイル: MODERN AD-GAME
+// @art-direction: water
 
 (function(game) {
   var W = game.canvas.width;
@@ -210,6 +211,9 @@
     for (var r = 0; r < 10; r++) {
       var ry = ((r * 220 - scroll * 0.6) % 2200 + 2200) % 2200 - 100;
       game.draw.rect(W * 0.92, ry, 40, 8, C.white, 0.6);
+      var bx = W * 0.9;
+      game.draw.line(bx, ry + 22, bx - 12, ry - 22, '#688951', 6);
+      game.draw.line(bx + 4, ry + 22, bx + 13, ry - 19, '#8aaa60', 6);
     }
     game.draw.rect(0, 0, W * 0.1, H, '#d9c08a');
     game.draw.line(W * 0.1, 0, W * 0.1, H, C.ink, 8);
@@ -240,6 +244,8 @@
       var k = e.t / WINDOW;
       game.draw.circle(e.x, e.y, 120 + k * 30, C.bad, 0.55 + 0.3 * Math.sin(t * 40));
       game.draw.line(e.x - e.side * 90, e.y - 20, ME_X + e.side * 90, ME_Y - 20, C.bad, 10);
+      game.draw.line(ME_X - 32, ME_Y + 123, ME_X, ME_Y + 93, '#ffdd9a', 9);
+      game.draw.line(ME_X, ME_Y + 93, ME_X + 32, ME_Y + 123, '#ffdd9a', 9);
     }
     var pal = palFor(e.color); pal.h = e.color;
     var spin = e.phase === 'shoved' ? Math.sin(e.fly * 40) * 20 : 0;
@@ -370,7 +376,7 @@
     } else if (!finished) {
       timeLeft -= dt;
       var ev = stepEnc(dt);
-      if (ev === 'signal') game.audio.tone('A5', 0.12, { wave: 'square', volume: 0.07, slide: 300 });
+      if (ev === 'signal') game.audio.tone('A5', 0.13, { wave: 'triangle', volume: 0.17, slide: 280 });
       else if (ev === 'contact') { wob = 0.5; miss(ME_X + enc.side * 60, ME_Y, 'MISS'); }
       else if (ev === 'gone') nextEnc(true);
       if (!finished && timeLeft <= 0) {

@@ -7,6 +7,7 @@
 // 世界観: 田植え祭りの畦道で、囃子方の笛吹きが早乙女たちの植える拍に合わせて田植え唄の音を吹き継ぎ、途切れず続けるほど囃子が盛り上がっていく
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア(倍率込みの点数・最大連続・PERFECT数)
 // スタイル: MODE7 PSEUDO
+// @art-direction: foliage
 
 (function(game) {
   var W = game.canvas.width;
@@ -149,6 +150,12 @@
       var mx = m * 260 - 40, mh = 70 + (m % 2) * 40;
       for (var r = 0; r < mh; r += 6) game.draw.rect(mx + 130 * (1 - r / mh), HORIZON - mh + r, 260 * (r / mh), 6, '#8a9a7a');
     }
+    for (var pennant = 0; pennant < 12; pennant++) {
+      var px = pennant * 99;
+      var py = HORIZON - 50 + Math.sin(pennant * 0.24) * 35;
+      game.draw.line(px, py, px + 100, HORIZON - 50 + Math.sin((pennant + 1) * 0.24) * 35, C.ridge, 4);
+      game.draw.line(px + 26, py, px + 33, py + 22, pennant % 2 ? C.gold : C.red, 14);
+    }
     // 床: 奥ほど圧縮したストリップ。拍で流れる
     var scroll = (songT > 0 ? songT : t) * 2.2;
     for (var y = HORIZON; y < H; y += 6) {
@@ -168,6 +175,8 @@
     game.draw.circle(W / 2, HIT_Y, pr + 10, C.ink, 0.5);
     game.draw.circle(W / 2, HIT_Y, pr, C.white, 0.35 + beatPulse * 0.4);
     game.draw.circle(W / 2, HIT_Y, pr - 16, C.mud);
+    var open = notes.some(function(note) { return !note.judged && Math.abs(note.t - songT) <= GOOD_W; });
+    if (open) game.draw.line(W / 2 - 64, HIT_Y + 92, W / 2 + 64, HIT_Y + 92, C.gold, 12);
   }
 
   function drawNotes() {
@@ -216,6 +225,7 @@
   }
 
   function hud() {
+    shout('苗が印に重なったらタップ', W / 2, H * 0.943, 43, C.white);
     shout(String(score), W / 2, 76, 64, C.white);
     shout(hits + ' / ' + NEEDED, W - 150, 76, 40, C.white);
     // 目標の旗までのゲージ

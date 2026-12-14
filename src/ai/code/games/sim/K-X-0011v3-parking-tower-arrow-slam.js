@@ -7,6 +7,7 @@
 // 世界観: 街なかの循環式立体駐車場の管理室で、制帽の係員が、窓の向こうの駐車塔を降りてくる車の台の行き先の矢印灯が床の線に重なる一瞬に出庫ボタンを叩き、停電で真っ暗になっても拍を数えて車を送り出す
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・送り出した台数・PERFECT/GOOD/MISS数・最大コンボ
 // スタイル: VOXEL BLOCK
+// @art-direction: metal
 var STYLE = { bg: ['#2a3040', '#4a5468'], main: ['#c8c8d0', '#7a8a9a', '#e0a040'], accent: ['#60e0a0', '#ff5a4a'] };
 
 (function(game) {

@@ -7,6 +7,7 @@
 // 世界観: 干潟の発掘職人が、潮に沈みゆく砂山を次々こすり払い、飲み込まれる前に埋もれた遺物を掘り出す
 // 残るもの: 正誤(CLEAR/GAME OVER) + 掘り出した遺物数
 // スタイル: 2000s ARCADE POP
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

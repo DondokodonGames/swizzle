@@ -7,6 +7,7 @@
 // 世界観: 早朝の畑。鍬を一定のリズムで振り下ろし続け、区画ごとに示された回数ぴったりで手を止めて次の畝へ進む農作業
 // 残るもの: 正誤(CLEAR/GAME OVER) + ちょうど止められた区画数
 // スタイル: 70s MONO
+// @art-direction: foliage
 
 (function(game) {
   var W = game.canvas.width;

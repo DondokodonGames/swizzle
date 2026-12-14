@@ -7,6 +7,7 @@
 // 世界観: 雪解けの高原の放牧地で、角の生えかけた若い雄羊が群れの仲間と頭を合わせて押し合い、羊飼いの鈴の拍に乗せて蹄を踏み込み、相手を奥の柵際まで下がらせる力比べ遊び
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・押し込んだ歩数・PERFECT/GOOD/MISS数・最大コンボ
 // スタイル: 8bit HOME
+// @art-direction: ice
 var STYLE = { bg: ['#3cb43c', '#2c902c'], main: ['#fcfcfc', '#3c3c3c', '#e4a45c'], accent: ['#e04040', '#fcd840'] };
 
 (function(game) {
@@ -94,9 +95,8 @@ var STYLE = { bg: ['#3cb43c', '#2c902c'], main: ['#fcfcfc', '#3c3c3c', '#e4a45c'
   function slotX(k) { return 110 + k * 123; }
 
   // ---- 蹄の踏み込み(押した瞬間で判定) ----
-  function slip(j, ad) {
+  function slip(ad) {
     pos -= 1; nM++; combo = 0; meHurt = 0.25;
-    if (slotHit[j] === 0) slotHit[j] = -1;
     if (ad !== undefined) nearText = 'あと' + Math.max(0.01, ad - GOOD_W).toFixed(2) + '秒!';
     game.feedback.bad(540, CONTACT_Y + 120, { text: 'MISS', shake: demoMode ? 3 : 6, volume: demoMode ? 0 : 0.35 });
   }
@@ -104,9 +104,9 @@ var STYLE = { bg: ['#3cb43c', '#2c902c'], main: ['#fcfcfc', '#3c3c3c', '#e4a45c'
     if (over) return 'over';
     if (clock < barStart[0] - GOOD_W * 2) { tone(220, 0.05, { wave: 'triangle', volume: 0.1 }); return 'air'; }
     var j = nearestSlot(clock), ad = Math.abs(clock - slotT[j]);
-    tone(140, 0.04, { wave: 'square', volume: 0.1 });
-    if (ad > GOOD_W) { slip(j, ad); return 'miss'; }
-    if (slotHit[j] !== 0) { slip(j); return 'miss'; }
+    tone(185, 0.075, { wave: 'triangle', volume: 0.13, slide: -95 });
+    if (ad > GOOD_W) { slip(ad); return 'miss'; }
+    if (slotHit[j] !== 0) { slip(); return 'miss'; }
     var perfect = ad <= PERFECT_W, b = Math.floor(j / 8), clash = j % 8 === 0;
     slotHit[j] = perfect ? 2 : 1;
     if (perfect) nP++; else nG++;
@@ -134,8 +134,7 @@ var STYLE = { bg: ['#3cb43c', '#2c902c'], main: ['#fcfcfc', '#3c3c3c', '#e4a45c'
       pos -= RIVAL[b];
       if (slotHit[j] <= 0) {
         nM++; combo = 0; meHurt = 0.35; clashT = 0.3;
-        if (slotHit[j] === 0) slotHit[j] = -1;
-        game.feedback.bad(540, CONTACT_Y + 60, { text: 'MISS', shake: demoMode ? 4 : 10, volume: demoMode ? 0 : 0.45 });
+            game.feedback.bad(540, CONTACT_Y + 60, { text: 'MISS', shake: demoMode ? 4 : 10, volume: demoMode ? 0 : 0.45 });
         sfx('se_break', 0.35);
       }
       nextClash++;
@@ -334,19 +333,21 @@ var STYLE = { bg: ['#3cb43c', '#2c902c'], main: ['#fcfcfc', '#3c3c3c', '#e4a45c'
   function drawStrip(t) {
     var b = Math.max(0, barOf(clock));
     if (clock < barStart[0]) b = 0;
+    var nearest = nearestSlot(clock);
+    var canStomp = !over && slotHit[nearest] === 0 && Math.abs(clock - slotT[nearest]) <= GOOD_W;
+    if (canStomp) b = Math.floor(nearest / 8);
     var base = b * 8;
     game.draw.rect(40, STRIP_Y - 90, W - 80, 180, C.black, 0.55);
     game.draw.rect(40, STRIP_Y - 90, W - 80, 8, C.gold);
     for (var k = 0; k < 8; k++) {
       var j = base + k, x = slotX(k), r = k === 0 ? 52 : 34;
       var st = slotHit[j];
-      var near = Math.abs(clock - slotT[j]) < 0.09;
-      var col = st === 2 ? C.gold : (st === 1 ? C.snow : (st === -1 ? C.red : (k === 0 ? C.horn : '#5c5c5c')));
+      var near = canStomp && j === nearest;
+      var col = near || st === 2 ? C.gold : st === 1 ? C.snow : k === 0 ? C.horn : '#5c5c5c';
       game.draw.circle(x, STRIP_Y, r + (near ? 10 : 0), col);
       // 蹄の形
       game.draw.rect(x - r * 0.45, STRIP_Y - r * 0.5, r * 0.35, r, C.black, 0.6);
       game.draw.rect(x + r * 0.1, STRIP_Y - r * 0.5, r * 0.35, r, C.black, 0.6);
-      if (st === -1) { game.draw.line(x - 24, STRIP_Y - 24, x + 24, STRIP_Y + 24, C.snow, 8); game.draw.line(x + 24, STRIP_Y - 24, x - 24, STRIP_Y + 24, C.snow, 8); }
     }
     // 流れる光(今の位置)
     if (clock >= barStart[0] - LEAD_SPB * 2 && b < BPMS.length) {
@@ -355,6 +356,10 @@ var STYLE = { bg: ['#3cb43c', '#2c902c'], main: ['#fcfcfc', '#3c3c3c', '#e4a45c'
       var cx = slotX(0) + u * (slotX(8) - slotX(0));
       if (clock < barStart[0]) cx = slotX(0) - (barStart[0] - clock) / (LEAD_SPB * 2) * 200;
       game.draw.rect(cx - 6, STRIP_Y - 76, 12, 152, C.gold);
+    }
+    if (!over) {
+      var tip = canStomp ? (nearest % 8 === 0 ? 'いま立ち合う' : 'いま踏み込む') : '光る蹄に合わせてタップ';
+      label(tip, W / 2, STRIP_Y + 146, 42, canStomp ? C.gold : C.snow);
     }
     // この小節の速さ
     game.draw.sprite(BELL_A, BELL_PAL, 960, STRIP_Y - 128, 8, { anchor: 'center' });

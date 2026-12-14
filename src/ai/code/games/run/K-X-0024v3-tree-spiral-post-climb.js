@@ -7,6 +7,7 @@
 // 世界観: 森の大樹の幹に巻きついた螺旋階段で、緑の帽子の森の郵便屋が、道しるべのホタルが光らせた段の順に拍に乗って一段ずつ踏み登り、梢の家の郵便受けへ手紙を届ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・登った段数・PERFECT/GOOD/MISS数・最大連続
 // スタイル: MODERN AD-GAME
+// @art-direction: foliage
 var STYLE = { bg: ['#4fd2ff', '#c6ff8a'], main: ['#3d7bff', '#ffcc00', '#ff4d6d', '#2ed47a'], accent: ['#ffffff', '#1a1036'] };
 
 (function (game) {

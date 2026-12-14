@@ -7,6 +7,7 @@
 // 世界観: 夕暮れの屋根の上、配達人が屋根から屋根へ駆け抜け、隙間を飛び越えながら決められた距離を届け先まで走る
 // 残るもの: 正誤(CLEAR/TIME UP) + 到達した距離%
 // スタイル: 90s BIG SPRITE
+// @art-direction: stone
 (function(game) {
   var W = game.canvas.width;
   var H = game.canvas.height;

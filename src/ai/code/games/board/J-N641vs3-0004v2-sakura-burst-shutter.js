@@ -7,6 +7,7 @@
 // 世界観: 春の桜並木の遊歩道で、写真部の部員がカメラを構えたまま、舞い落ちる花びらに混じって花ごと落ちてくる桜の数を数え、その数だけ連写して部員仲間の予想と勝負する
 // 残るもの: 正誤(CLEAR/GAME OVER) + 連写した枚数と正解・部員より近かった人数のスコア
 // スタイル: 2010s FLAT MOBILE
+// @art-direction: foliage
 
 (function(game) {
   var W = game.canvas.width;

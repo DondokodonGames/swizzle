@@ -7,6 +7,7 @@
 // 世界観: 鏡張りの練習舞台。お手本のシルエットが見せた一連の身振りを、見習いが同じ向きへ体を振って再現する
 // 残るもの: 正誤(CLEAR/GAME OVER) + 何手まで再現できたか(通算)
 // スタイル: 2010s FLAT MOBILE
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;
@@ -28,18 +29,14 @@
   var ok = false;
 
   var DIRS = ['up', 'down', 'left', 'right'];
-  var ARROW_UP = ['...#...', '..###..', '.#####.', '...#...', '...#...'];
-  var ARROW_DOWN = ['...#...', '...#...', '.#####.', '..###..', '...#...'];
-  var ARROW_LEFT = ['....#..', '...##..', '.#####.', '...##..', '....#..'];
-  var ARROW_RIGHT = ['..#....', '..##...', '.#####.', '..##...', '..#....'];
-  var ARROW_SPRITE = { up: ARROW_UP, down: ARROW_DOWN, left: ARROW_LEFT, right: ARROW_RIGHT };
-
-  var POSE_UP = ['..#..', '.###.', '..#..', '.#.#.', '.#.#.'];
-  var POSE_DOWN = ['.#.#.', '.#.#.', '..#..', '.###.', '..#..'];
-  var POSE_LEFT = ['..#..', '####.', '.###.', '..#.#', '..#..'];
-  var POSE_RIGHT = ['..#..', '.####', '.###.', '#.#..', '..#..'];
-  var POSE_SPRITE = { up: POSE_UP, down: POSE_DOWN, left: POSE_LEFT, right: POSE_RIGHT };
-  var POSE_IDLE = ['..#..', '.###.', '..#..', '.#.#.', '..#..'];
+  var ARROWS = { up: '↑', down: '↓', left: '←', right: '→' };
+  var POSE_SPRITE = {
+    up: ['A.......A', '.A.HHH.A.', '..AHSH..', '...BBB...', '...BBB...', '...BBB...', '..L...L..', '.LL...LL.'],
+    down: ['.........', '...HHH...', '...HSH...', '...BBB...', '..ABBA...', '.A.BBB.A.', '..LL.LL..', '.LL...LL.'],
+    left: ['.........', '...HHH...', '...HSH...', 'AAABBB...', '...BBBAA.', '...BBB...', '..LL..L..', '.LL...LL.'],
+    right: ['.........', '...HHH...', '...HSH...', '...BBBAAA', '.AABBB...', '...BBB...', '..L..LL..', '.LL...LL.'],
+  };
+  var POSE_IDLE = ['.........', '...HHH...', '...HSH...', '..ABBA...', '..ABBA...', '...BBB...', '..L...L..', '.LL...LL.'];
 
   function txt(str, x, y, sz, color, align) {
     game.draw.text(str, x, y, { size: sz, color: color, bold: true, align: align || 'center' });
@@ -50,6 +47,16 @@
     game.draw.rect(CX - 340, H * 0.22, 680, H * 0.42, C.mirror, 1);
     game.draw.rect(CX - 340, H * 0.22, 680, 10, C.mirrorEdge, 1);
     game.draw.rect(CX - 340, H * 0.22 + H * 0.42 - 10, 680, 10, C.mirrorEdge, 1);
+    for (var pane = 1; pane <= 2; pane++) {
+      var x = CX - 340 + pane * 680 / 3;
+      game.draw.rect(x, H * 0.22 + 10, 4, H * 0.42 - 20, C.mirrorEdge, 0.65);
+      game.draw.line(x - 165, H * 0.39, x - 29, H * 0.25, C.mirrorEdge, 15, 0.23);
+    }
+    for (var board = 0; board < 10; board++) {
+      var xx = board * 120;
+      game.draw.line(xx, H * 0.64, xx + (xx - CX) * 0.35, H, '#ba9bb0', 3, 0.32);
+    }
+    game.draw.rect(CX - 390, H * 0.575, 780, 14, '#a77587');
     // 常時アニメ(ATTRACTが静止して見えないようにする明滅)
     var pulse = 0.5 + 0.5 * Math.sin(game.time.elapsed * 1.6);
     game.draw.rect(0, 0, W, H, C.silBase, 0.02 + 0.04 * pulse);
@@ -122,8 +129,9 @@
   function drawStage(litDir) {
     bg();
     var sprite = litDir ? POSE_SPRITE[litDir] : POSE_IDLE;
-    game.draw.sprite(sprite, { '#': litDir ? C.silLit : C.silBase }, CX, CY, 46, { anchor: 'center' });
-    if (litDir) game.draw.sprite(ARROW_SPRITE[litDir], { '#': C.gold }, CX, H * 0.22 - 40, 12, { anchor: 'center' });
+    game.draw.sprite(sprite, { H: '#39284f', S: '#f6c69d', A: '#f6c69d', B: litDir ? '#c65378' : '#6d54ad', L: '#332a50' },
+      CX, CY, 52, { anchor: 'center' });
+    if (litDir) txt(ARROWS[litDir], CX, H * 0.195, 76, C.white);
   }
 
   var demo = { t: 0, gx: CX, gy: H * 0.9, press: false, seq: ['up', 'left', 'down', 'right'], phase: 'show', idx: 0, t2: 0 };
@@ -179,7 +187,7 @@
       endWait -= dt;
       if (endWait <= 0) {
         state = S.RESULT;
-        if (ok) game.end.success(totalCorrect, { totalCorrect: totalCorrect, stage: stageIdx + 1 });
+        if (ok) game.end.success(totalCorrect, { totalCorrect: totalCorrect, stage: stageIdx });
         else game.end.failure({ totalCorrect: totalCorrect, stage: stageIdx + 1 });
       }
     } else if (hitStop > 0) {
@@ -192,7 +200,7 @@
       if (showT <= 0) {
         showIdx++; showT = 0.55;
         if (showIdx < seq.length) game.audio.tone(440, 0.1, { wave: 'triangle', volume: 0.14 });
-        if (showIdx >= seq.length) phase = 'input';
+        if (showIdx >= seq.length) { phase = 'input'; game.audio.tone('G5', 0.12, { wave: 'triangle', volume: 0.09 }); }
       }
     } else if (phase === 'input') {
       inputT += dt;
@@ -207,13 +215,13 @@
     }
     if (shake > 0) shake -= dt;
 
-    drawStage(phase === 'show' && showIdx < seq.length ? seq[showIdx] : null);
+    drawStage(phase === 'show' && showT > 0.115 && showIdx < seq.length ? seq[showIdx] : null);
 
     var stageTotal = STAGE_LENS[0] + STAGE_LENS[1] + STAGE_LENS[2];
     txt(totalCorrect + ' / ' + stageTotal, W / 2, H * 0.06, 32, C.white);
     game.draw.rect(70, 130, W - 140, 16, C.mirrorEdge, 0.5);
     game.draw.rect(70, 130, (W - 140) * (totalCorrect / stageTotal), 16, C.gold);
-    if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.72, 54, C.silBase);
+    if (!done) txt(phase === 'input' ? '覚えた順にスワイプ' : '矢印とポーズの順番を覚える', CX, H * 0.76, 46, C.white);
   });
 
   game.onStart(function() {

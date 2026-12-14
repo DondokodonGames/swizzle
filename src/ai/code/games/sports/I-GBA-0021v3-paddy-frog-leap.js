@@ -7,6 +7,7 @@
 // 世界観: 田植え前の水を張った田んぼで、子ガエルが後ろ脚に力を溜め、流れで少しずつ漂う蓮の葉へ一枚ずつ跳び移って向こうの畦を目指す
 // 残るもの: 正誤(CLEAR/GAME OVER) + 渡った葉の数・PERFECT着地数・落水回数
 // スタイル: 90s HANDHELD COLOR
+// @art-direction: foliage
 var STYLE = { bg: ['#9fb8a0', '#6f9a86', '#46705f'], main: ['#6a8c3a', '#3d5a2a'], accent: ['#e0c060', '#c85a4a'] };
 
 (function (game) {

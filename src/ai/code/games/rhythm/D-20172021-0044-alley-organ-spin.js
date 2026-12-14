@@ -7,6 +7,7 @@
 // 世界観: 路地裏に流れ着いた旅の奏者が、手回しオルガンの円盤を相棒に、ネオンの灯る夜道でビートの合図が来るたび円盤を回し切って一曲を紡ぐ
 // 残るもの: 正誤(CLEAR/GAME OVER) + 回し切った回数
 // スタイル: 80s NEON
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;
@@ -65,8 +66,15 @@
       game.draw.circle(nx, ny, 14, lit ? C.notch : C.notchOff);
     }
     var winPct = beatTimer / NOTE_INTERVAL;
+    for (var tick = 0; tick < 12; tick++) {
+      var angle = tick / 12 * Math.PI * 2 - Math.PI / 2;
+      var dx = Math.cos(angle), dy = Math.sin(angle);
+      game.draw.line(DIAL.x + dx * (DIAL.r - 35), DIAL.y + dy * (DIAL.r - 35),
+        DIAL.x + dx * (DIAL.r - 13), DIAL.y + dy * (DIAL.r - 13), tick / 12 < winPct ? '#e5cca2' : '#665c74', 7);
+    }
+    txt('ふちを回す', DIAL.x, DIAL.y + DIAL.r + 132, 43, C.notch);
     game.draw.circle(DIAL.x, DIAL.y, DIAL.r + 20, C.dialRim, 0.15 + 0.25 * (1 - winPct));
-    var fillPct = Math.min(1, spinAccum / REQUIRED_ROT);
+    var fillPct = Math.min(1, Math.abs(spinAccum) / REQUIRED_ROT);
     game.draw.circle(DIAL.x, DIAL.y, 70, C.dialRimDim, 0.6);
     game.draw.circle(DIAL.x, DIAL.y, 70 * fillPct, fillPct >= 1 ? C.good : C.notch, 0.9);
     if (flashT > 0) {
@@ -86,12 +94,12 @@
 
   function resolveBeat() {
     beatIdx++;
-    if (spinAccum >= REQUIRED_ROT) {
+    if (Math.abs(spinAccum) >= REQUIRED_ROT) {
       hits++;
       flashT = 0.2; flashGood = true;
       game.feedback.good(DIAL.x, DIAL.y - DIAL.r - 40, { text: 'GOOD', color: C.good });
       game.fx.burst(DIAL.x, DIAL.y, { color: C.notch, count: 18, speed: 340 });
-      game.audio.play('se_good', 0.3);
+      game.audio.tone(294 + hits * 40, 0.17, { wave: 'triangle', volume: 0.16, slide: 70 });
       hitStop = 0.1;
       if (!halfCalled && hits >= Math.ceil(NEEDED / 2)) { halfCalled = true; game.fx.popup('NICE', DIAL.x, DIAL.y - DIAL.r - 90, { color: C.gold, size: 32 }); game.audio.play('se_milestone', 0.3); }
       if (hits >= NEEDED && !finished) { ok = true; finished = true; finish(); }
@@ -105,17 +113,23 @@
     beatTimer = NOTE_INTERVAL;
   }
 
+  function onRim(x, y) {
+    var r = Math.hypot(x - DIAL.x, y - DIAL.y);
+    return r >= DIAL.r * 0.70 && r <= DIAL.r * 1.3;
+  }
+
   function pressAt(x, y) {
     isPressing = true;
-    prevAngle = angleAt(x, y);
+    prevAngle = onRim(x, y) ? angleAt(x, y) : null;
   }
   function moveAt(x, y) {
     if (!isPressing) return;
+    if (!onRim(x, y)) { prevAngle = null; return; }
     var a = angleAt(x, y);
-    var d = a - prevAngle;
+    var d = prevAngle === null ? 0 : a - prevAngle;
     while (d > Math.PI) d -= Math.PI * 2;
     while (d < -Math.PI) d += Math.PI * 2;
-    spinAccum += Math.abs(d);
+    spinAccum += d;
     totalRotVisual += d;
     prevAngle = a;
   }

@@ -7,6 +7,7 @@
 // 世界観: 引っ越しの朝、家の前に横付けしたトラックの荷台で、作業員が滑車で吊った段ボールを拍ごとに落とし、崩さず荷台の縁まで積み上げては次のトラックを送り出す
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・PERFECT/GOOD/MISS数・最大コンボ・満杯にした荷台の台数
 // スタイル: VOXEL BLOCK
+// @art-direction: wood
 
 (function(game) {
   var STYLE = { bg: ['#bfe6ff', '#fff2d6', '#cbb89a'], main: ['#ecc88e', '#c99a5a', '#94692f'], accent: ['#ffcf3a', '#36b3a8'] };

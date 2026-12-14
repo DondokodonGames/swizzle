@@ -7,6 +7,7 @@
 // 世界観: 夜市の鉄工職人見習いが、四方から迫りくる練習用の的人形を次々とハンマーで弾き飛ばし、自分の作業台に誰も踏み込ませずに守り抜く
 // 残るもの: 正誤(CLEAR/GAME OVER) + 弾き飛ばした数
 // スタイル: 80s NEON
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;

@@ -7,6 +7,7 @@
 // 世界観: 締切のある世界一周の配達人。中継地ごとに一瞬だけ示される方角を頼りに、正しい出口ゲートへ飛び込み続ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 正しく選べた区間数
 // スタイル: 2000s HANDHELD PASTEL
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;   // 1080

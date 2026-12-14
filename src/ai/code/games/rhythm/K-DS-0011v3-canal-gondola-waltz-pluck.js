@@ -7,6 +7,7 @@
 // 世界観: 夕暮れの運河をゆくゴンドラの上で、舟歌の伴奏者が小さな弦楽器の上の弦と下の弦を三拍子の拍ごとに交互に弾き、アーチの暗がりでも曲を止めずに弾き続ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・PERFECT/GOOD/MISS数・最大コンボ・暗がりで弾けた拍数
 // スタイル: VOXEL BLOCK
+// @art-direction: water
 
 (function(game) {
   var STYLE = { bg: ['#ffcf8a', '#f2906a', '#5a4a78'], main: ['#e9d7b8', '#c4a982', '#8d7556'], accent: ['#ffc23d', '#3fb6c8'] };
@@ -214,6 +215,7 @@
   // ---- 入力 ----
   game.onPress(function(x, y) {
     if (state !== S.PLAYING || over || readyT > 0) return;
+    if (y < PAD_U - 24) return;
     var s = y < (PAD_U + PAD_L + PAD_H) / 2 ? 0 : 1;
     var res = pluckAction(s);
     if (res === 'none' || res === 'late') game.audio.tone(s === 0 ? 880 : 440, 0.04, { wave: 'triangle', volume: 0.03 });
@@ -250,9 +252,14 @@
   function drawCanal() {
     var t = game.time.elapsed, d = dist();
     var dark = running && isDark(beatN);
-    game.draw.gradient(0, H, [[0, C.sky], [0.2, C.dusk], [0.45, C.night], [1, C.night]]);
+    var hasCanalArt = game.draw.hasImage && game.draw.hasImage('scene');
+    if (hasCanalArt) {
+      game.draw.image('scene', 0, 0, W, H);
+    } else {
+      game.draw.gradient(0, H, [[0, C.sky], [0.2, C.dusk], [0.45, C.night], [1, C.night]]);
+    }
     // 水面(縦にのびる運河)と流れるひし形の波
-    game.draw.rect(250, 420, 580, 1060, '#3a6f8c');
+    game.draw.rect(250, 420, 580, 1060, '#3a6f8c', hasCanalArt ? 0.45 : 1);
     for (var r = 0; r < 14; r++) {
       var wy = 420 + ((r * 97 + d * 1.0) % 1060);
       var wx = 300 + hash(r) * 480;
@@ -314,7 +321,7 @@
   function drawPads(dark) {
     var down = state === S.ATTRACT ? demo.press : -1;
     var nb = Math.round(songT / SPB);
-    var want = running && !dark && nb >= JUDGE_FROM ? expected(nb) : -1;
+    var want = running && !dark && nb >= JUDGE_FROM && nb < endBeats && !hit[nb] && judge(songT - nb * SPB) !== 'MISS' ? expected(nb) : -1;
     game.draw.rect(0, PAD_U - 50, W, H - PAD_U + 50, C.night);
     for (var s = 0; s < 2; s++) {
       var y = padY(s), pressed = down === s || padFlash[s] > 0;
@@ -325,6 +332,9 @@
       game.draw.rect(90, top, W - 180, 60, f[0]);
       game.draw.rect(90, top + 60, W - 180, 10, f[1]);
       game.draw.line(110, top + 30, W - 110, top + 30, C.white, s === 0 ? 4 : 7);
+      game.draw.circle(124, top + 30, 12, f[2]);
+      game.draw.circle(W - 124, top + 30, 12, f[2]);
+      label(s === 0 ? '上の弦' : '下の弦', W / 2, top + 104, 38, C.white);
       if (want === s) {
         var p = 0.5 + 0.5 * Math.sin(game.time.elapsed * 14);
         game.draw.rect(80, top - 10, W - 160, 6, C.white, 0.5 + p * 0.5);

@@ -7,6 +7,7 @@
 // 世界観: 夜の裏路地を行く配達人が、見回り番の掲げるランタンが背を向ける合図の一瞬だけを狙ってダッシュを刻み、路地の先の出口まで駆け抜ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 到達歩数
 // スタイル: 80s ISO
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

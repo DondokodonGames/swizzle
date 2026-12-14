@@ -7,6 +7,7 @@
 // 世界観: 影に沈んだ廃墟を進む小さな影法師。徘徊する見張りの目に照らされる瞬間だけ息を潜め、見つからずに奥へ進む
 // 残るもの: 正誤(CLEAR/GAME OVER) + やり過ごした回数
 // スタイル: 70s MONO
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

@@ -7,6 +7,7 @@
 // 世界観: 嵐明けの帆船の甲板で、見習い水夫が、甲板長の回す係留索の輪を足元に来る一瞬だけ跳び越え、だんだん速くなる回転に最後まで足を取られずに耐える
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・PERFECT/GOOD/MISS数・到達した段・最長連続PERFECT
 // スタイル: 70s MONO
+// @art-direction: wood
 
 (function(game) {
   var STYLE = { bg: ['#0b0d10', '#1a1e22'], main: ['#f2f2ea', '#9aa0a0', '#4a5050'], accent: ['#ffb000', '#35d6ff'] };

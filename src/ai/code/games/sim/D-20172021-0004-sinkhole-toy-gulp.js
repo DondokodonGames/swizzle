@@ -7,6 +7,7 @@
 // 世界観: 玩具の街のジオラマに突然開いた小さな黒い穴。指で優しく誘導しながら小物だけを飲み込み、まだ飲み込めない大きな玩具は避けて少しずつ広がっていく
 // 残るもの: 正誤(CLEAR/GAME OVER) + 飲み込んだ玩具の数
 // スタイル: VOXEL BLOCK
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;

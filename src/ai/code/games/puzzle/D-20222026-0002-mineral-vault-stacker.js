@@ -7,6 +7,7 @@
 // 世界観: 地下金庫の管理人が狭い縦穴から落ちてくる鉱石を3本の柱へ振り分け、同じ大きさ同士を積み重ねて合体させながら溢れさせずに育てる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 到達した最高段位
 // スタイル: HD POST 3D
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;

@@ -7,6 +7,7 @@
 // 世界観: 港の船具屋の店先で、手入れ係が売り物の舵輪に並ぶ真鍮の飾り鋲を一つずつ指先で円を描いて磨き上げ、窓から吹き込む潮しぶきをかわす
 // 残るもの: 正誤(CLEAR/GAME OVER) + 磨いた鋲の数・最大連続・残り秒のスコア
 // スタイル: 90s PRE-RENDER
+// @art-direction: water
 
 (function(game) {
   var W = game.canvas.width;

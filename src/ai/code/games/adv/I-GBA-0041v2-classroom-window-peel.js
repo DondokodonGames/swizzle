@@ -7,6 +7,7 @@
 // 世界観: 夏休み明けの教室で、日直が窓ガラスに貼られたままの紙飾りを、剥がれかけの向きへ一気に払ってきれいに剥がしていく
 // 残るもの: 正誤(CLEAR/GAME OVER) + 剥がした枚数・破った回数・残り秒のスコア
 // スタイル: 2010s FLAT MOBILE
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;

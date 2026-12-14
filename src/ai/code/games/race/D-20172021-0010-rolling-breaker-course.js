@@ -7,6 +7,7 @@
 // 世界観: 崩落しかけた坑道を転がり抜ける採掘ドローンが、砕ける鉱石には体当たりし、支柱だけは避けながら出口を目指す
 // 残るもの: 正誤(CLEAR/GAME OVER) + 砕いた鉱石数
 // スタイル: 80s NEON
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;
@@ -36,9 +37,9 @@
     game.draw.text(str, x, y, { size: sz, color: color, bold: true, align: align || 'center' });
   }
 
-  var BALL_SPR = ['.##.', '####', '####', '.##.'];
-  var ORE_SPR = ['.##.', '####', '.##.'];
-  var PILLAR_SPR = ['####', '####', '####'];
+  var BALL_SPR = ['..kkkk..','.kgwggk.','kgwgddgk','kgdggdgk','kggddgdk','.kddddk.','..kkkk..'];
+  var ORE_SPR = ['...w...','..wgw..','.wgsgw.','wgswsgw','.wsgsw.','..wsw..','...w...'];
+  var PILLAR_SPR = ['..kkkk..','.kggddk.','kkggddkk','kggkdddk','kggddkdk','kggddddk','kkkkkkkk'];
 
   function bg(dist) {
     var pulse = 0.04 + 0.04 * Math.sin(game.time.elapsed * 1.3);
@@ -86,15 +87,22 @@
         if (l === g.oreLane && !g.resolved) {
           var glow = 0.5 + 0.3 * Math.sin(game.time.elapsed * 6);
           game.draw.circle(LANES[l], y, 46, C.oreGlow, glow * 0.4);
-          game.draw.sprite(ORE_SPR, { '#': C.ore }, LANES[l], y, 20, { anchor: 'center' });
+          game.draw.sprite(ORE_SPR, { g: C.ore, w: '#fff0c3', s: '#a26c56' }, LANES[l], y, 13, { anchor: 'center' });
+          if (y > H * 0.42) {
+            game.draw.line(LANES[l] - 21, y - 62, LANES[l], y - 43, C.oreGlow, 6);
+            game.draw.line(LANES[l], y - 43, LANES[l] + 21, y - 62, C.oreGlow, 6);
+          }
         } else if (g.pillarLanes.indexOf(l) >= 0) {
-          game.draw.sprite(PILLAR_SPR, { '#': C.pillar }, LANES[l], y, 20, { anchor: 'center' });
+          game.draw.sprite(PILLAR_SPR, { k: '#283347', g: C.pillar, d: '#6d6d82' }, LANES[l], y, 14, { anchor: 'center' });
+          game.draw.line(LANES[l] - 23, y - 28, LANES[l] + 23, y + 18, '#e18882', 7);
+          game.draw.line(LANES[l] + 23, y - 28, LANES[l] - 23, y + 18, '#e18882', 7);
         }
       }
     }
     ballX = LANES[ballLane];
     var by = H * 0.86;
-    game.draw.sprite(BALL_SPR, { '#': C.ball }, ballX, by, 24, { anchor: 'center' });
+    game.draw.sprite(BALL_SPR, { k: '#31374f', g: C.ball, w: '#f6f0bf', d: '#6b829b' },
+      ballX, by, 15, { anchor: 'center', flipX: Math.floor(dist * 8) % 2 > 0 });
     game.draw.circle(ballX, by + 40, 30, C.ballDark, 0.4);
   }
 
@@ -111,7 +119,7 @@
       broken++;
       game.feedback.good(LANES[ballLane], H * 0.7, { text: 'BREAK', color: C.good });
       game.fx.burst(LANES[ballLane], H * 0.7, { color: C.gold, count: 14, speed: 300 });
-      game.audio.play('se_break', 0.4);
+      game.audio.tone(280 + broken * 35, 0.16, { wave: 'triangle', volume: 0.17, slide: 155 });
       if (!halfCalled && broken >= Math.ceil(GATE_COUNT / 2)) {
         halfCalled = true;
         game.fx.popup('NICE', LANES[ballLane], H * 0.5, { color: C.gold, size: 32 });

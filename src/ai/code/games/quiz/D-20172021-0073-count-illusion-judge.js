@@ -7,6 +7,7 @@
 // 世界観: 検品場の検査官見習いが、間隔をわざと広げて多く見せかけたカプセルの列に惑わされず、本当に個数が一番多い列を2問連続で見抜く
 // 残るもの: 正誤(CLEAR/GAME OVER) + 正解した問題数
 // スタイル: NEO-RETRO
+// @art-direction: fabric
 
 (function(game) {
   var W = game.canvas.width;

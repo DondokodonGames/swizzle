@@ -7,6 +7,7 @@
 // 世界観: 夜の桟橋。浮きは何度か小さく揺れてから、本当の当たりで一気に沈む。揺れに反応すると早すぎて逃げる
 // 残るもの: 3投ぶんの結果(釣れた大きさ cm、または逃した/切れたの理由)。合計サイズがSCORE
 // スタイル: PIXEL HD
+// @art-direction: water
 
 (function(game) {
   var W = game.canvas.width;   // 1080
@@ -29,8 +30,11 @@
   var cast, phase, phaseT, bites, biteIdx, results, done, endWait, floatY, floatBase;
   var ready, hitStop, shake, ripple;
 
-  var FISH_SPRITE = ['..###.', '.#####', '######', '.#####', '..###.'];
-  var FISH_PAL = { '#': C.fish };
+  var FISH_SPRITE = [
+    '....gg.........', '...gyyygg......', '..gylyyyygg..g.', '.gyyyyyllyygga.',
+    'gydwyyyyyyygaag', '.gyyyyyyaaggaa.', '..gaaaaagg..g..', '....gggg.......'
+  ];
+  var FISH_PAL = { g: '#30494d', y: '#c7d768', l: '#fcf2a1', d: '#3c424e', w: '#e1edd1', a: '#759660' };
 
   function txt(str, x, y, sz, color, align) {
     game.draw.text(str, x + 3, y + 4, { size: sz, color: C.ink, bold: true, align: align || 'center' });
@@ -59,7 +63,15 @@
       var st = STARS[s];
       game.draw.circle(st.x, st.y, st.r, '#ffffff', 0.4 + 0.3 * Math.sin(game.time.elapsed * 2 + s));
     }
-    game.draw.circle(W * 0.20, H * 0.14, 70, '#f4e9b0', 0.85);
+    game.draw.circle(W * 0.19, H * 0.20, 65, '#f4e9b0', 0.88);
+    for (var j = 0; j < 17; j++) {
+      var towerX = j * 66;
+      var height = 16 + (j * 13) % 46;
+      game.draw.rect(towerX, H * 0.335 - height, 46, height, '#1a2743');
+      if (j % 3 === 1) game.draw.rect(towerX + 21, H * 0.335 - height + 8, 6, 10, '#c79a68');
+      game.draw.line(W * 0.19 - 40 + (j % 4) * 15, H * 0.355 + j * 25,
+        W * 0.19 + 35 + (j % 3) * 11, H * 0.355 + j * 25, 'rgba(242,223,156,0.24)', 4);
+    }
     // 波紋(常時ゆらぎ)
     for (var i = 0; i < 4; i++) {
       var t = (game.time.elapsed * 0.3 + i * 0.25) % 1;
@@ -105,7 +117,7 @@
     if (kind === 'catch') {
       game.feedback.good(FLOAT_X, floatBase, { text: size + 'cm', color: C.gold });
       game.fx.burst(FLOAT_X, floatBase, { color: C.gold, count: 14, speed: 360 });
-      game.audio.play('se_success', 0.5);
+      game.audio.tone(420 + size * 9, 0.18, { wave: 'triangle', slide: 180, volume: 0.23 });
     } else {
       game.feedback.bad(FLOAT_X, floatBase, { text: kind === 'early' ? '早い' : kind === 'late' ? '遅い' : 'MISS' });
       shake = 0.2;
@@ -123,7 +135,7 @@
     if (phase === 'feint') {
       settle('early');
     } else if (phase === 'bite') {
-      var size = 15 + Math.round(Math.random() * 25 + Math.max(0, 8 - phaseT * 30));
+      var size = 15 + Math.round(Math.random() * 25 + Math.max(0, 8 - (0.9 - phaseT) * 30));
       settle('catch', size);
     }
   }
@@ -137,18 +149,24 @@
     endWait = 1.4;
   }
 
+  game.onPress(function() {
+    if (state === S.PLAYING && !done && ready <= 0 && hitStop <= 0) tapNow();
+  });
+
   game.onTap(function() {
-    if (state === S.ATTRACT) { game.audio.play('se_coin'); state = S.PLAYING; initGame(); return; }
+    if (state === S.ATTRACT) { game.audio.play('se_coin'); game.audio.bgm('bgm_tense', 0.12); state = S.PLAYING; initGame(); return; }
     if (state === S.RESULT) { state = S.ATTRACT; initGame(); return; }
-    if (done || ready > 0 || hitStop > 0) return;
-    tapNow();
   });
 
   function drawFloat(y, deep) {
     game.draw.line(FLOAT_X, H * 0.80, FLOAT_X, y, C.line, 2);
-    game.draw.circle(FLOAT_X, y + 4, 6, '#000000', 0.3);
-    game.draw.rect(FLOAT_X - 10, y - (deep ? 8 : 24), 20, deep ? 16 : 32, C.float1);
-    game.draw.rect(FLOAT_X - 10, y - (deep ? 8 : 24), 20, 8, C.float2);
+    if (deep) {
+      game.draw.line(FLOAT_X - 79, FLOAT_BASE_Y + 15, FLOAT_X - 31, FLOAT_BASE_Y + 10, '#d5f2e3', 6);
+      game.draw.line(FLOAT_X + 31, FLOAT_BASE_Y + 10, FLOAT_X + 79, FLOAT_BASE_Y + 15, '#d5f2e3', 6);
+    }
+    game.draw.circle(FLOAT_X, y, 29, '#0c253b');
+    game.draw.circle(FLOAT_X, y, 23, deep ? '#d86352' : '#ef9a83');
+    game.draw.circle(FLOAT_X, y - 8, 11, '#fff1d7', deep ? 0.45 : 0.94);
   }
 
   // ── ATTRACT ゴースト実演: 小さな揺れでは動かず、本当の沈みで手が落ちる ──
@@ -159,10 +177,11 @@
     var deep = cyc > 2.0 && cyc < 2.5;
     var feintY = FLOAT_BASE_Y - Math.sin(demo.t * 8) * 6;
     var y = deep ? FLOAT_BASE_Y + 22 * Math.min(1, (cyc - 2.0) * 4) : feintY;
-    demo.gy += ((deep ? H * 0.56 : H * 0.65) - demo.gy) * Math.min(1, dt * 5);
-    demo.press = cyc > 2.0 && cyc < 2.2;
-    if (cyc > 2.0 && cyc < 2.03) { game.feedback.good(FLOAT_X, FLOAT_BASE_Y, { text: '32cm', color: C.gold }); game.fx.burst(FLOAT_X, FLOAT_BASE_Y, { color: C.gold, count: 10, speed: 300 }); }
-    drawFloat(y, deep);
+    demo.gy += ((deep ? y : FLOAT_BASE_Y + 104) - demo.gy) * Math.min(1, dt * 16);
+    demo.press = cyc > 2.13 && cyc < 2.44;
+    if (demo.press) {
+      game.draw.sprite(FISH_SPRITE, FISH_PAL, FLOAT_X, FLOAT_BASE_Y - 74, 12, { anchor: 'center' });
+    } else drawFloat(y, deep);
   }
 
   game.onUpdate(function(dt) {
@@ -173,12 +192,7 @@
       game.draw.hand(demo.gx, demo.gy, { press: demo.press, scale: 16 });
       txt(GAME_TITLE, W / 2, H * 0.10, 68, C.white);
       txt('BEST ' + String(game.best) + 'cm', W / 2, H * 0.15, 36, C.gold);
-      if (Math.floor(game.time.elapsed * 1.8) % 2 === 0) {
-        txt('► 100円 投入 ◄', W / 2, H * 0.90, 54, C.gold);
-        txt('TAP TO START', W / 2, H * 0.95, 42, C.white);
-      } else {
-        txt('INSERT COIN', W / 2, H * 0.95, 36, C.white);
-      }
+      txt('TAP TO START', W / 2, H * 0.93, 36, C.white);
       scanlines();
       return;
     }
@@ -217,7 +231,9 @@
     } else {
       phaseT -= dt;
       if (phase === 'wait2' && phaseT <= 0) newCast();
-      if (phase === 'wait' && phaseT <= 0) { phase = biteIdx < bites ? 'feint' : 'bite'; phaseT = phase === 'feint' ? 0.35 : 0.9; }
+      if (phase === 'wait' && phaseT <= 0) { phase = biteIdx < bites ? 'feint' : 'bite'; phaseT = phase === 'feint' ? 0.35 : 0.9;
+        if (phase === 'bite') game.audio.tone(610, 0.11, { wave: 'sine', slide: -295, volume: 0.25 });
+      }
       else if (phase === 'feint' && phaseT <= 0) { biteIdx++; phase = 'wait'; phaseT = 0.4 + Math.random() * 0.3; }
       else if (phase === 'bite' && phaseT <= 0) { settle('late'); }
     }
@@ -239,7 +255,6 @@
   });
 
   game.onStart(function() {
-    game.audio.bgm('bgm_tense', 0.12);
     state = S.ATTRACT;
     initGame();
   });

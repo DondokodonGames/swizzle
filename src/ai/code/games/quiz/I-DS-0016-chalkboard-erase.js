@@ -6,6 +6,7 @@
 // @theme: afterschool_chalkboard_erase
 // 世界観: 放課後の教室、フクロウの用務員が下校ベルまでに黒板いっぱいの落書きを消し去る
 // スタイル: 8bit PC MONITOR
+// @art-direction: wood
 // 残るもの: 正誤(CLEAR/GAME OVER) + 消せた落書きの割合%
 
 (function(game) {

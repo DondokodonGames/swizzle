@@ -7,6 +7,7 @@
 // 世界観: 年末の町内の餅つき大会で、紅白幕の前に並んだ3つの臼へ蒸したての米が次々と入り、つき手がひとりで臼を渡り歩いて熱いうちに連打でつき上げていく
 // 残るもの: 正誤(CLEAR/GAME OVER) + つき上げた数・冷ました数・得点
 // スタイル: 8bit HOME
+// @art-direction: fabric
 
 (function(game) {
   var W = game.canvas.width;

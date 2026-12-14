@@ -7,6 +7,7 @@
 // 世界観: 大道芸の曲芸師が、次々放り上げる手毬の落下軌道を読み、構えた受け皿でタイミングよく受け止める見世物
 // 残るもの: 正誤(大喝采/演目中断)+ 受け止めた個数
 // スタイル: SKEUOMORPH
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;

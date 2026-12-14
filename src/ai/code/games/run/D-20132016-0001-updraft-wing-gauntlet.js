@@ -7,6 +7,7 @@
 // 世界観: 渓谷を吹き抜ける上昇気流に乗る小さな滑空生物。タップの羽ばたきだけで高度を保ち、迫る岩の隙間を次々くぐり抜ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 抜けた隙間数
 // スタイル: 8bit HANDHELD
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

@@ -7,6 +7,7 @@
 // 世界観: 鉱石鑑定士見習いが、窯入れ前の原石板に走る色脈を一目で見極め、太い脈だけを叩き割って規定数の原石を採取する
 // 残るもの: 正誤(CLEAR/GAME OVER) + 割った脈の数
 // スタイル: SKEUOMORPH
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

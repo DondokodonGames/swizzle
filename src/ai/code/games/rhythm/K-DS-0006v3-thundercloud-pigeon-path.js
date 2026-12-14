@@ -7,6 +7,7 @@
 // 世界観: 雷雲の立ちこめる高空で、手紙を運ぶ伝書鳩の先導役が、羽ばたきの拍ごとに雲の隙間の細い通り道を一区画ずつ縫って群れを導き、山の上の鳩舎まで手紙を届ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・PERFECT/GOOD/MISS数・届けた手紙の数・最大コンボ
 // スタイル: 8bit PC MONITOR
+// @art-direction: fabric
 var STYLE = { bg: ['#000008', '#000044'], main: ['#ffffff', '#00ffff', '#2040ff'], accent: ['#ffff00', '#ff00ff'] };
 
 (function (game) {
@@ -384,7 +385,10 @@ var STYLE = { bg: ['#000008', '#000044'], main: ['#ffffff', '#00ffff', '#2040ff'
     var col = ENTRY[e - 1] >= SWITCH_BEAT ? C.magenta : C.yellow;
     var g = u * 60;
     frame(x - g, y - g, CS + g * 2, CS + g * 2, col);
-    if (Math.abs(songT - T) < 0.08) game.draw.rect(x, y, CS, CS, col, 0.35);
+    if (Math.abs(songT - T) <= GOOD_W) {
+      game.draw.rect(x, y, CS, CS, col, 0.35);
+      game.draw.line(x + CS * 0.23, y + CS * 0.83, x + CS * 0.77, y + CS * 0.83, C.white, 6);
+    }
     // 早く着いたときの境目(拍の頭まで待つ)
     if (grabbed && !lost) {
       var fc = cellAt(finger.x, finger.y);
@@ -418,6 +422,10 @@ var STYLE = { bg: ['#000008', '#000044'], main: ['#ffffff', '#00ffff', '#2040ff'
     if (hitStop > 0) game.draw.circle(x, y, 70, C.white, 0.5 * hitStop / HIT_STOP);
     var face = pos < LAST ? cellCenter(pos + 1).x < x : false;
     game.draw.sprite(flap ? PIG_A : PIG_B, hitStop > 0 ? PPAL_HIT : PPAL, x, y, 8 * big, { anchor: 'center', flipX: face });
+    if (state === S.PLAYING && running && !over) {
+      var rest = isRestBeat(beatN) && beatT < SPB * 0.55;
+      label(!grabbed ? '先頭の鳩を押さえる' : rest ? '休みの拍はその場で待つ' : '指を離さず次の枠へ', W / 2, 1810, 46, C.white);
+    }
     if (state === S.PLAYING && !grabbed && running && !over) {
       game.draw.circle(x, y, 60 + Math.sin(t * 8) * 8, C.cyan, 0.15);
     }

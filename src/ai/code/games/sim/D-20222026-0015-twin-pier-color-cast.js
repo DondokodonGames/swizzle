@@ -7,6 +7,7 @@
 // 世界観: 二つの桟橋を同時に受け持つ港湾係員が、両手でそれぞれの乗客の色を見極め、正しい渡し船ゲートへ送り込む
 // 残るもの: 正誤(CLEAR/GAME OVER) + 送り出した人数
 // スタイル: 90s PRE-RENDER
+// @art-direction: water
 
 (function(game) {
   var W = game.canvas.width;

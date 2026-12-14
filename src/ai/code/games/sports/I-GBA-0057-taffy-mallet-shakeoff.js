@@ -7,6 +7,7 @@
 // 世界観: 縁日の水飴屋台。練りすぎて木槌にべったり絡みついた水飴を、閉店の鐘が鳴る前に叩き落とす
 // 残るもの: 正誤(CLEAR/GAME OVER) + 振り落とした量
 // スタイル: 2000s ARCADE POP
+// @art-direction: water
 
 (function(game) {
   var W = game.canvas.width;

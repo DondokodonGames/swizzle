@@ -7,6 +7,7 @@
 // 世界観: 前哨基地を守る斥候部隊長が、瓦礫に隠れながら散開した部隊を見渡し、敵への視界が通り射程内にいる一体だけを瞬時に見抜いて出撃を命じる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 選んだマス
 // スタイル: 8bit PC MONITOR
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

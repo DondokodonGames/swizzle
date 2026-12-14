@@ -7,6 +7,7 @@
 // 世界観: 海沿いの崖の上のパターゴルフ場で、休日の会社員が坂のある芝の上で玉を弾き、池をよけながら4つのカップに順に沈めていく
 // 残るもの: 正誤(CLEAR/GAME OVER) + 入れたホール数・合計打数・ホールインワン数・スコア
 // スタイル: 2000s HANDHELD PASTEL
+// @art-direction: water
 
 (function(game) {
   var STYLE = { bg: ['#fdf6ff', '#cfeeff', '#bfe8c8'], main: ['#7ccf8a', '#7ab8ff', '#ff9ab8'], accent: ['#ffffff', '#ffd86a'] };

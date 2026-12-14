@@ -7,6 +7,7 @@
 // 世界観: 夕立前の玄武岩の崖で、蜜採りの少女がロープ一本でよじ登りながら、上の棚から転がり落ちる岩を左右にかわし、頂上の岩棚にある野生の蜂の巣へたどり着く
 // 残るもの: 正誤(CLEAR/GAME OVER) + 到達高度%・かすり回数・金の手がかり数
 // スタイル: 8bit HOME
+// @art-direction: stone
 
 (function (game) {
   var W = game.canvas.width;

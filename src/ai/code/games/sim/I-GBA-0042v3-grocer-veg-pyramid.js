@@ -7,6 +7,7 @@
 // 世界観: 商店街の八百屋の店先で、店主が入荷のたびにござへ転がり込むかぼちゃと玉ねぎとすだちを大きい順に盛り台へ積み上げ、崩さずに一つの山にまとめて店頭に出す
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア(盛った個数と残り時間ボーナス)
 // スタイル: PIXEL HD
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;

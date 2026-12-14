@@ -7,6 +7,7 @@
 // 世界観: 雪国の町の夜、雪下ろしを頼まれた若者がスコップを担いで町家の屋根から屋根へ、軒先ぎりぎりで踏み切って跳び移りながら、通りの先に湯気を上げる湯屋の屋根まで駆けていく
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・PERFECT数・最大連続・落ちた回数
 // スタイル: 90s PRE-RENDER
+// @art-direction: ice
 
 (function(game) {
   var W = game.canvas.width;

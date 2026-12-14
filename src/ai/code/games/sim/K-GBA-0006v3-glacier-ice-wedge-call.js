@@ -7,6 +7,7 @@
 // 世界観: 氷河の上の氷切り場で、二人組の氷切り職人が交互の番で楔を打ち、相方の打った型を同じ拍で打ち返して割れ目を広げ、大きな氷塊を切り出す
 // 残るもの: 正誤(CLEAR/GAME OVER) + 返せた打数・PERFECT数・最大コンボ・スコア
 // スタイル: 8bit PC MONITOR
+// @art-direction: ice
 (function (game) {
   var W = game.canvas.width;
   var H = game.canvas.height;

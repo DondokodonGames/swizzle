@@ -7,6 +7,7 @@
 // 世界観: 土俵際で向かい合う二人の力士(自分とAIの相手)。仕切り線で見つめ合い、視線が外れた合図の瞬間にだけ立ち合う
 // 残るもの: 正誤(CLEAR/GAME OVER) + 立ち合い成功回数
 // スタイル: VOXEL BLOCK
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

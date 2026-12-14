@@ -1,12 +1,13 @@
 // GH-PS2-0017-bomb-toss.js
 // ボムトス — 導火線が短い爆弾を、消える前に相手側へ投げ返す(2人)
 // 操作: 自分側(左/右)が光ったら、消える前に自分側をタップ
-// 終わり: 勝敗(どちらが失敗したか) + 続いたラリー数
+// 終わり: 勝敗(どちらが失敗したか) + 続いたラリー数。開始から26秒で時間切れ
 // @mechanic: duel_2p
 // @theme: bomb_yard
 // 世界観: 中央の壁を挟んだ2人。導火線付きの爆弾を投げ合う。自分側で消えたら負け。ラリーごとに導火線は短くなる
 // 残るもの: P1/P2 どちらが勝ったか(ラベル) + 続いたラリー数(SCORE)
 // スタイル: 90s HANDHELD COLOR
+// @art-direction: fabric
 
 (function(game) {
   var W = game.canvas.width;   // 1080
@@ -126,8 +127,12 @@
     game.draw.circle(W / 2, activeSide === 'P1' ? H * 0.30 : H * 0.70, 60 * Math.max(0.15, fuseFrac), C.fuse, 0.6);
   }
 
+  var ROUND_DEADLINE = 26;
+  var roundTimeLeft = ROUND_DEADLINE;
+
   game.onUpdate(function(dt) {
     if (state === S.ATTRACT) {
+      roundTimeLeft = ROUND_DEADLINE;
       if (side === undefined) newRound();
       stepDemo(dt);
       game.draw.hand(demoL.x, demoL.y, { press: demoL.press, scale: 15 });
@@ -148,8 +153,8 @@
       courtBg();
       game.draw.sprite(BOMB_SPRITE, BOMB_PAL, W / 2, H * 0.5, 18, { anchor: 'center' });
       var loser = winner === 'P1' ? 'P2' : 'P1';
-      txt(winner + ' WIN', W / 2, H * 0.40, 74, winner === 'P1' ? C.p1 : C.p2);
-      txt(loser + ' LOSE', W / 2, H * 0.445, 30, C.bad);
+      txt(winner === 'TIME UP' ? winner : winner + ' WIN', W / 2, H * 0.40, 74, winner === 'P1' ? C.p1 : C.p2);
+      if (winner !== 'TIME UP') txt(loser + ' LOSE', W / 2, H * 0.445, 30, C.bad);
       txt('RALLY ' + rally, W / 2, H * 0.48, 44, C.ink);
       var best = Math.max(game.best, rally);
       txt('BEST RALLY ' + best, W / 2, H * 0.56, 34, C.gold);
@@ -159,9 +164,13 @@
     }
 
     // ── PLAYING ──
+    if (state === S.PLAYING && !done) {
+      roundTimeLeft = Math.max(0, roundTimeLeft - dt);
+      if (roundTimeLeft === 0) { winner = 'TIME UP'; finish(); }
+    }
     if (done) {
       endWait -= dt;
-      if (endWait <= 0) { state = S.RESULT; game.end.record(rally, { label: winner + ' WIN' }); }
+      if (endWait <= 0) { state = S.RESULT; game.end.record(rally, { label: winner === 'TIME UP' ? winner : winner + ' WIN' }); }
     } else if (hitStop > 0) {
       hitStop -= dt;
     } else if (ready > 0) {
@@ -192,6 +201,10 @@
     txt('P2', W * 0.5, H * 0.925, 40, side === 'P2' ? C.p2 : C.ink, 'center');
 
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.5, 84, C.gold);
+    if (state === S.PLAYING) {
+      game.draw.rect(52, 16, W - 104, 9, '#182032', 0.6);
+      game.draw.rect(52, 16, (W - 104) * roundTimeLeft / ROUND_DEADLINE, 9, roundTimeLeft <= 5 ? '#f57377' : '#cde9e8');
+    }
   });
 
   game.onStart(function() {

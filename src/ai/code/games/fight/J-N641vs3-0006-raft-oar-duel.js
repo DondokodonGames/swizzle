@@ -7,6 +7,7 @@
 // 世界観: 川下りの筏乗りが、狭い筏の上で向かい合う相手を丸太のオールで押し合い、先に相手を水へ落とした者が勝ち残る
 // 残るもの: 正誤(CLEAR/GAME OVER) + 押し切ったゲージの割合
 // スタイル: 90s BIG SPRITE
+// @art-direction: water
 
 (function(game) {
   var W = game.canvas.width;

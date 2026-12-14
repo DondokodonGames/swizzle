@@ -1,12 +1,13 @@
 // D-20132016-0036-reflex-cue-drill.js
 // 反応キュードリル — 出た合図の型どおりに素早くこなし、5連続成功を目指す
 // 操作: 中央に出た合図(指マーク/砂時計/矢印)に合わせてタップ/ホールド/スワイプする
-// 終わり: 5回連続で正しく反応すれば成功。誤反応か遅れが1回でもあれば失敗
+// 終わり: 5回連続で正しく反応すれば成功。誤反応か遅れが1回でもあれば失敗。開始から26秒で時間切れ
 // @mechanic: judge
 // @theme: dojo_cue_trial
 // 世界観: 山寺の道場。師範が次々に出す型の合図(タップ/ホールド/スワイプ)へ即座に応じ、免許皆伝を目指す修行僧
 // 残るもの: 正誤(CLEAR/GAME OVER) + 連続成功数
 // スタイル: 2010s FLAT MOBILE
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;
@@ -152,8 +153,12 @@
     }
   }
 
+  var ROUND_DEADLINE = 26;
+  var roundTimeLeft = ROUND_DEADLINE;
+
   game.onUpdate(function(dt) {
     if (state === S.ATTRACT) {
+      roundTimeLeft = ROUND_DEADLINE;
       if (cue === undefined) initGame();
       bg();
       stepDemo(dt);
@@ -177,6 +182,10 @@
       return;
     }
 
+    if (state === S.PLAYING && !done) {
+      roundTimeLeft = Math.max(0, roundTimeLeft - dt);
+      if (roundTimeLeft === 0) { ok = false; finished = true; finish(); }
+    }
     if (done) {
       endWait -= dt;
       if (endWait <= 0) {
@@ -204,6 +213,10 @@
     game.draw.rect(60, 150, W - 120, 16, C.ink, 0.15);
     game.draw.rect(60, 150, (W - 120) * (streak / TOTAL), 16, C.gold);
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.5, 58, C.gold);
+    if (state === S.PLAYING) {
+      game.draw.rect(52, 16, W - 104, 9, '#182032', 0.6);
+      game.draw.rect(52, 16, (W - 104) * roundTimeLeft / ROUND_DEADLINE, 9, roundTimeLeft <= 5 ? '#f57377' : '#cde9e8');
+    }
   });
 
   game.onStart(function() {

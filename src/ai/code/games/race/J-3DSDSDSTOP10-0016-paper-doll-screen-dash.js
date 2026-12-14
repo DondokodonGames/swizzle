@@ -7,6 +7,7 @@
 // 世界観: 夕暮れの長い寺の回廊を、命を吹き込まれた紙の人形が駆け抜け、次々に迫る障子の切り抜き穴に合わせて体を細く高く・低く広く伸ばし、破らずに奥の間まで一番乗りを目指す
 // 残るもの: 正誤(CLEAR/GAME OVER) + 通り抜けた枚数・ぴったり(PERFECT)数・ゴールタイム
 // スタイル: 2000s BILLBOARD 3D
+// @art-direction: fabric
 
 (function (game) {
   var W = game.canvas.width;
@@ -50,7 +51,7 @@
       ratio: 1, walls: [], spawnT: 0.4, spawned: 0, passed: 0, perfect: 0, strikes: 0,
       speed: 1, run: 0, lastTarget: 1, clock: 0, torn: 0,
       timeLeft: TIME_LIMIT, ready: 0.8, hitStop: 0, hl: null,
-      finished: false, done: false, ok: false, endWait: 0, dragY: null, mile: false,
+      finished: false, done: false, ok: false, endWait: 0, dragY: null, dragged: false, mile: false,
     };
   }
 
@@ -85,6 +86,7 @@
       wl.fit = true;
       var snug = Math.abs(Math.log(q.ratio / wl.target)) < 0.12;
       if (snug) q.perfect++;
+      game.audio.tone(snug ? 700 : 440, 0.14, { wave: 'triangle', volume: 0.15, slide: 130 });
       game.feedback.good(cx, cy - d.h / 2 - 40, { text: snug ? 'PERFECT' : 'GOOD', color: snug ? GOLD : BLUEI, count: 12 });
       if (q.passed === NEEDED / 2 && !q.mile) {
         q.mile = true;
@@ -187,7 +189,14 @@
     game.draw.line(left + ww, top, left + ww, bot, DARK, fr);
     // 穴の縁(近づくほど明るく点滅して予告)
     var near = wl.p > 0.6 && !wl.done && Math.floor(game.time.elapsed * 10) % 2 === 0;
-    var edge = near ? GOLD : SEAL;
+    var d = dollSize(q.ratio);
+    var fits = d.w <= wl.hw && d.h <= wl.hh;
+    var edge = fits ? '#a6cc98' : near ? GOLD : SEAL;
+    if (!wl.done && wl.p > 0.55) {
+      var tick = 19 * sc;
+      game.draw.line(VPX - tick, ht - 3 * tick, VPX, ht - 2 * tick, edge, fr);
+      game.draw.line(VPX, ht - 2 * tick, VPX + tick, ht - 3 * tick, edge, fr);
+    }
     game.draw.line(hl, ht, hl + hw, ht, edge, fr);
     game.draw.line(hl, ht, hl, bot, edge, fr);
     game.draw.line(hl + hw, ht, hl + hw, bot, edge, fr);
@@ -296,18 +305,21 @@
     }
     if (state === S.RESULT) { state = S.ATTRACT; initGame(); demo.t = 0; return; }
     if (q.ready > 0 || q.done) { game.audio.play('se_tap', 0.1); return; }
+    if (q.dragged) return;
     // タップは一段ずつ: 上半分=縦長へ、下半分=横長へ
     setRatio(q.ratio * (y < H * 0.5 ? 1.45 : 1 / 1.45));
     game.audio.tone(y < H * 0.5 ? 'A5' : 'D5', 0.05, { wave: 'triangle', volume: 0.05 });
   });
   game.onPress(function (x, y) {
     if (state !== S.PLAYING) return;
-    q.dragY = y;
+    q.dragY = y; q.dragged = false;
     game.audio.play('se_tap', 0.12);
   });
   game.onMove(function (x, y) {
-    if (state !== S.PLAYING || q.dragY === null || q.finished) return;
+    if (state !== S.PLAYING || q.dragY === null || q.ready > 0 || q.finished) return;
     var dy = y - q.dragY;
+    if (!q.dragged && Math.abs(dy) < 8) return;
+    q.dragged = true;
     q.dragY = y;
     var before = q.ratio;
     setRatio(q.ratio * Math.exp(-dy * 0.006));

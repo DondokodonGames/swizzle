@@ -7,6 +7,7 @@
 // 世界観: 深海探査船のクレーン操縦士が、沈没船の周りを漂う財宝だけを見極めて鉤爪を撃ち込み回収する
 // 残るもの: 正誤(CLEAR/GAME OVER) + 回収した財宝数
 // スタイル: 90s LOW POLY
+// @art-direction: water
 
 (function(game) {
   var W = game.canvas.width;

@@ -7,6 +7,7 @@
 // 世界観: 森の奥の木こり小屋の前で、木こりが森の仲間から飛んでくる小鳥と葉の輪を見分け、裏拍ごとに切り株の中央か縁を木槌で叩き分けて合図を返す
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・返せた合図の数(中央/縁)・PERFECT/GOOD/MISS数・最大連続
 // スタイル: 2000s HANDHELD PASTEL
+// @art-direction: foliage
 var STYLE = { bg: ['#fdf3e7', '#e3f1ec'], main: ['#9cd5b4', '#f7c3a1', '#c8b5e6'], accent: ['#8a6450', '#ffffff'] };
 
 (function (game) {
@@ -307,6 +308,13 @@ var STYLE = { bg: ['#fdf3e7', '#e3f1ec'], main: ['#9cd5b4', '#f7c3a1', '#c8b5e6'
     // 小屋の軒先(左上)
     game.draw.rect(16, BOT_START + 6, 260, 30, BARK);
     game.draw.rect(36, BOT_START + 36, 220, 60, '#c79b7c');
+    for (var log = 0; log < 5; log++) {
+      var lx = W - 75 - (log % 3) * 54;
+      var ly = BOT_START + 104 - Math.floor(log / 3) * 36;
+      game.draw.circle(lx, ly, 31, BARK);
+      game.draw.circle(lx, ly, 25, '#e7c3a3');
+      game.draw.circle(lx, ly, 12, PEACH);
+    }
     // 切り株(上から)
     var flashC = mallet && mallet.face === 'c', flashR = mallet && mallet.face === 'r';
     game.draw.circle(CX, CY + 14, R_OUT + 18, INK, 0.14);
@@ -314,6 +322,8 @@ var STYLE = { bg: ['#fdf3e7', '#e3f1ec'], main: ['#9cd5b4', '#f7c3a1', '#c8b5e6'
     game.draw.circle(CX, CY, R_OUT, flashR ? '#c7ead5' : MOSS);
     for (var b = 0; b < 18; b++) {
       var ba = b / 18 * Math.PI * 2 + 0.2;
+      game.draw.line(CX + Math.cos(ba) * (R_OUT - 20), CY + Math.sin(ba) * (R_OUT - 20),
+        CX + Math.cos(ba + 0.04) * (R_OUT - 4), CY + Math.sin(ba + 0.04) * (R_OUT - 4), BARK, 6);
       game.draw.circle(CX + Math.cos(ba) * (R_OUT - 40), CY + Math.sin(ba) * (R_OUT - 40), 16, flashR ? WHITE : MINT);
     }
     game.draw.circle(CX, CY, R_IN + 22, '#e7c3a3');
@@ -380,6 +390,10 @@ var STYLE = { bg: ['#fdf3e7', '#e3f1ec'], main: ['#9cd5b4', '#f7c3a1', '#c8b5e6'
     drawHinge();
     drawBottomScreen();
     drawSignals();
+    if (state === S.PLAYING && !over) {
+      var canHit = running && sigs.some(function (signal) { return !signal.res && Math.abs(songT - signal.t) <= GOOD_W; });
+      txt(canHit ? '今、降りた場所を叩く！' : '小鳥は中央、葉の輪は縁', W / 2, H * 0.954, 42, canHit ? LAV : INK);
+    }
     if (judgeT > 0) txt(judgeW, judgeX, judgeY, judgeW === 'MISS' ? 72 : 62, judgeW === 'MISS' ? CORAL : LAV);
   }
 

@@ -7,6 +7,7 @@
 // 世界観: 古い礼拝堂のステンドグラス修復職人が、からくり仕掛けで回り続ける円窓の輪を一つずつ指で回し止め、ばらばらになった花の絵を一枚にそろえ直す
 // 残るもの: 正誤(CLEAR/GAME OVER) + そろえた輪の数・ぴったり固定(PERFECT)数
 // スタイル: 90s PRE-RENDER
+// @art-direction: foliage
 
 (function(game) {
   var W = game.canvas.width;

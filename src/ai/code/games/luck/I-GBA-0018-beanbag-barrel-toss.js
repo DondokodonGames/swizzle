@@ -7,6 +7,7 @@
 // 世界観: 縁日の射的ならぬ投げ入れ屋台。転がる的樽の中にビーンバッグを投げ込む一発勝負の屋台芸
 // 残るもの: 正誤(CLEAR/GAME OVER) + 命中精度%
 // スタイル: 2000s ARCADE POP
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;
@@ -49,7 +50,10 @@
     game.draw.circle(barrelX, H * 0.42, 30, C.ink, 0.5);
   }
 
+  var PLAY_LIMIT = 15, playTimeLeft;
+
   function initGame() {
+    playTimeLeft = PLAY_LIMIT;
     barrelX = W * 0.5; barrelDir = 1;
     dragging = false; dragX = LX; dragY = LY;
     bag = null; done = false; endWait = 0; finished = false; accuracy = 0;
@@ -172,6 +176,14 @@
       return;
     }
 
+    if (!done) {
+      playTimeLeft = Math.max(0, playTimeLeft - dt);
+      if (playTimeLeft === 0) {
+        ok = false; finished = true; dragging = false;
+        finish();
+      }
+    }
+
     if (done) {
       endWait -= dt;
       if (endWait <= 0) {
@@ -215,6 +227,7 @@
     game.draw.sprite(VENDOR, { '#': C.gold }, LX, LY, 22, { anchor: 'center' });
 
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.5, 58, C.gold);
+    if (!done && playTimeLeft <= 5) txt(String(Math.ceil(playTimeLeft)), W - 94, H * 0.17, 43, C.white);
   });
 
   game.onStart(function() {

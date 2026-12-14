@@ -7,6 +7,7 @@
 // 世界観: 古びた監視モニター室。画面に映る通路の分岐から本物の隘路(チョークポイント)を見抜き、そこに防衛陣を置いて侵入者の列を止める管制官
 // 残るもの: 正誤(CLEAR/GAME OVER) + 迎撃できた数
 // スタイル: 8bit PC MONITOR
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

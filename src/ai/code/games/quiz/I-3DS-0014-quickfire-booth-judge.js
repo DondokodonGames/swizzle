@@ -7,6 +7,7 @@
 // 世界観: 縁日の的当てブース、案内係が次々飛んでくる的の形を見極め、同じ形のゾーンへ瞬時に投げ分ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 振り分けた回数
 // スタイル: TOON SHADE
+// @art-direction: fabric
 (function(game) {
   var W = game.canvas.width;
   var H = game.canvas.height;

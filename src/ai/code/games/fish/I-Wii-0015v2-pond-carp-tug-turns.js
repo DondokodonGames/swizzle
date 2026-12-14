@@ -7,6 +7,7 @@
 // 世界観: 山あいの釣り堀で、釣り好きの老人が掛けた大鯉と、鯉が引けば耐え、鯉が疲れれば巻き返す交互の引き合いを続けて網まで寄せる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 寄せた距離・巻き返した回数・ぎりぎりで離せた回数(PERFECT)・スコア
 // スタイル: 90s BIG SPRITE
+// @art-direction: water
 
 (function(game) {
   var W = game.canvas.width;
@@ -77,7 +78,7 @@
     } else if (p === 'me') {
       reeledTurn = 0;
       game.audio.tone('E6', 0.06, { wave: 'square', volume: 0.08 });
-      game.audio.tone('B5', 0.06, { wave: 'square', volume: 0.06 });
+      game.audio.tone('B5', 0.1, { wave: 'triangle', volume: 0.09, slide: 105 });
     }
   }
 
@@ -209,7 +210,14 @@
     game.draw.rect(0, H * 0.7 + 40, W, 14, C.woodDk);
     game.draw.rect(0, H * 0.7 + 54, W, H * 0.3, '#4a3a2a');
     for (var p = 0; p < 8; p++) game.draw.rect(40 + p * 140, H * 0.7 + 54, 18, H * 0.3, C.woodDk);
-    game.draw.circle(W * 0.62, H * 0.66, 70, C.cream, 0.25);
+    var nx = W * 0.62, ny = H * 0.66;
+    game.draw.circle(nx, ny, 74, C.cream, 0.48);
+    game.draw.circle(nx, ny, 66, C.waterDk, 0.85);
+    for (var mesh = -2; mesh <= 2; mesh++) {
+      var span = 61 - Math.abs(mesh) * 10;
+      game.draw.line(nx - span, ny + mesh * 22, nx + span, ny + mesh * 22, C.cream, 2, 0.65);
+      game.draw.line(nx + mesh * 22, ny - span, nx + mesh * 22, ny + span, C.cream, 2, 0.65);
+    }
     game.draw.line(W * 0.62 + 50, H * 0.66 + 50, W * 0.62 + 160, H * 0.7 + 30, C.woodDk, 12);
   }
 
@@ -269,6 +277,9 @@
     if (phase === 'me' && mode !== S.RESULT) {
       var r = Math.max(0, 1 - phaseT / win);
       game.draw.rect(cx - 140, cy + 160, 280 * r, 18, C.moss);
+      out('長押し', cx, cy - 181, 38, C.cream);
+    } else if ((phase === 'tele' || phase === 'pull') && mode !== S.RESULT) {
+      out('指をはなす', cx, cy - 181, 38, C.cream);
     }
   }
 

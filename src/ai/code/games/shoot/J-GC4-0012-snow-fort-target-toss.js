@@ -7,6 +7,7 @@
 // 世界観: 雪の広場の的当て大会、見習いの子が自分の雪壁の後ろで得点板を木のふたで守りながら、向かいの雪壁の上を滑る的板に雪玉を当てて点を奪う
 // 残るもの: 正誤(CLEAR/GAME OVER) + 的に当てた数・防いだ雪玉数のスコア
 // スタイル: HYPERCASUAL 3D
+// @art-direction: ice
 
 (function (game) {
   var W = game.canvas.width;

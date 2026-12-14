@@ -7,6 +7,7 @@
 // 世界観: 市場の路地で鍔迫り合う商人剣士の一度きりの果たし合い。手持ちの資金の枠にぴったり収まる札だけが斬れる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 残った自分の体力
 // スタイル: SKEUOMORPH
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

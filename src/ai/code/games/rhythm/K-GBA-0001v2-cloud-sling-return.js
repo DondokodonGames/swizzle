@@ -7,6 +7,7 @@
 // 世界観: 雲海の上の気象観測所。ゴム仕掛けの腕を持つ整備ロボットが、拍に乗って漂い寄る綿雲の塊を空へ押し返す
 // 残るもの: 正誤(CLEAR/GAME OVER) + 判定スコア(PERFECT/GOOD/MISS数・最大コンボ)
 // スタイル: 90s LOW POLY
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;
@@ -196,9 +197,9 @@
     return { power: power, lane: lane, valid: valid, dx: dx, dy: dy, len: len };
   }
 
-  function beginPull(x, y) {
-    if (!R || R.over || R.ready > 0 || R.stop > 0) return false;
-    R.pull = { x0: x, y0: y, x: x, y: y };
+  function beginPull(x, y, id) {
+    if (!R || R.over || R.ready > 0 || R.stop > 0 || R.pull) return false;
+    R.pull = { id: id, x0: x, y0: y, x: x, y: y };
     R.lastStep = 0;
     return true;
   }
@@ -424,11 +425,17 @@
         // 迫る輪: 着く拍で打点の輪と重なる
         var ar = 104 + Math.max(0, dtA) / (LEAD * SPB) * 220;
         edgePoly(ringPts(LANES[i], STRIKE_Y, ar, 8, 0.7), C.gold, 4);
-        if (dtA < SPB && Math.floor(game.time.elapsed * 10) % 2 === 0) col = C.bad;
+        if (Math.abs(dtA) <= WIN_G) col = C.gold;
       }
       if (R.pull) {
         var info = pullInfo(R.pull);
-        if (info.lane === i) col = info.valid ? C.good : C.bad;
+        if (info.lane === i) {
+          if (!info.valid) col = C.bad;
+          else if (soon && R.stop <= 0 && Math.abs(soon.beat * SPB - R.songT) <= WIN_G) {
+            col = C.good;
+            txt('いま離す', LANES[i], STRIKE_Y + 124, 38, C.good);
+          }
+        }
       }
       edgePoly(ringPts(LANES[i], STRIKE_Y, base, 8, 0.7), col, 6);
     }
@@ -469,6 +476,9 @@
 
   function drawPad() {
     var glow = 0.5 + 0.5 * Math.sin(game.time.elapsed * 5);
+    if (!R.over) {
+      txt(R.pull ? '雲が輪に着いたら離す' : '下に引く · 斜めで方向を調整', PAD_X, PAD_Y + 155, 39, C.white);
+    }
     edgePoly(ringPts(PAD_X, PAD_Y, 120 + glow * 10, 8, 0.6), C.white, 4);
   }
 
@@ -536,17 +546,18 @@
     if (state === S.ATTRACT) { game.audio.play('se_coin'); state = S.PLAYING; initGame(); return; }
     if (state === S.RESULT) { state = S.ATTRACT; initGame(); demo.t = 0; return; }
   });
-  game.onPress(function(x, y) {
+  game.onPress(function(x, y, id) {
     if (state !== S.PLAYING) return;
-    if (beginPull(x, y)) game.audio.tone(330, 0.05, { wave: 'square', volume: 0.06 });
+    if (beginPull(x, y, id)) game.audio.tone(330, 0.05, { wave: 'square', volume: 0.06 });
   });
-  game.onMove(function(x, y) {
-    if (state !== S.PLAYING || !R || !R.pull) return;
+  game.onMove(function(x, y, id) {
+    if (state !== S.PLAYING || !R || !R.pull || R.pull.id !== id) return;
     var step = movePull(x, y);
     if (step > 0) game.audio.tone(220 + step * 110, 0.04, { wave: 'triangle', volume: 0.06 });
   });
-  game.onRelease(function() {
-    if (state !== S.PLAYING || !R || !R.pull) return;
+  game.onRelease(function(x, y, id) {
+    if (state !== S.PLAYING || !R || !R.pull || R.pull.id !== id) return;
+    movePull(x, y);
     var res = releasePull();
     if (res === 'whiff') {
       game.audio.play('se_jump', 0.35);

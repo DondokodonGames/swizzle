@@ -7,6 +7,7 @@
 // 世界観: 冬の町家の屋根の上で、煙突掃除人が屋根沿いの煙道に詰まった煤の塊をブラシで下から突き、棚をかわす角度と勢いで反対側の出口の外まで押し出す
 // 残るもの: 正誤(CLEAR/GAME OVER) + 押し出した本数・突いた回数・一発で抜けた数
 // スタイル: 2000s BILLBOARD 3D
+// @art-direction: ice
 
 (function (game) {
   var W = game.canvas.width;

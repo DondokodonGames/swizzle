@@ -7,6 +7,7 @@
 // 世界観: 南の環礁の潮祭りの夜、灯籠運びの少年が、うねりに合わせて浮き沈みする大海亀の甲羅を拍どおりに跳び渡り、沖の小島の祭壇へ灯を届ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 跳んだ回数とPERFECTの数のスコア
 // スタイル: 90s LOW POLY
+// @art-direction: light
 var STYLE = { bg: ['#1a2a4a', '#3f6f8f'], main: ['#2f8f9f', '#1f5f7a', '#7fc8c0'], accent: ['#ffcf5a', '#ff6a4a'] };
 
 (function(game) {
@@ -151,6 +152,8 @@ var STYLE = { bg: ['#1a2a4a', '#3f6f8f'], main: ['#2f8f9f', '#1f5f7a', '#7fc8c0'
   function drawBg(pulse) {
     game.draw.gradient(0, SEA_Y, [[0, C.sky1], [0.8, C.sky2], [1, C.fog]]);
     game.draw.rect(0, 0, W, H, C.fog, pulse);
+    game.draw.circle(W * 0.77, H * 0.19, 118, '#d5e2d1', 0.17);
+    game.draw.circle(W * 0.77, H * 0.19, 78, '#f6e7ba');
     // 低ポリの遠い島影(面ベタ + 輪郭線)
     for (var m = 0; m < 3; m++) {
       var mx = ((m * 420 - camX * 0.2) % (W + 400) + W + 400) % (W + 400) - 200;
@@ -201,6 +204,10 @@ var STYLE = { bg: ['#1a2a4a', '#3f6f8f'], main: ['#2f8f9f', '#1f5f7a', '#7fc8c0'
       if (i === cur + 1 && rise > 0.7) game.draw.circle(x, y - 10, 150, C.white, 0.15);
       game.draw.sprite(HEAD, { k: C.skin }, x + 120, y + 6, 14, { anchor: 'center', alpha: alpha });
       game.draw.sprite(TURTLE, { s: C.shell, S: C.shellD, k: C.skin }, x, y, 18, { anchor: 'center', alpha: alpha });
+      if (rise > 0.7) {
+        game.draw.line(x - 78, y - 22, x - 40, y - 44, '#c2a76a', 5);
+        game.draw.line(x + 55, y - 20, x + 23, y - 40, '#c2a76a', 5);
+      }
       game.draw.rect(x - 150, SEA_Y + 50, 300, 16, C.sea, 0.7);
     }
     // ゴールの小島
@@ -235,7 +242,9 @@ var STYLE = { bg: ['#1a2a4a', '#3f6f8f'], main: ['#2f8f9f', '#1f5f7a', '#7fc8c0'
     var k = Math.max(0, Math.min(1, nb.dt / BEAT));
     var col = nb.kind === 'R' ? C.red : C.gold;
     game.draw.circle(cx, cy, 120, C.ink, 0.35);
-    game.draw.circle(cx, cy, 100, active ? C.seaL : C.seaD, 0.9);
+    var open = active && nb.b >= 2 && nb.kind === 'J' && Math.abs(nb.dt) <= WIN && tappedBeat !== nb.b;
+    game.draw.circle(cx, cy, 100, open ? '#d2d69b' : active ? C.seaL : C.seaD, 0.9);
+    if (active && nb.b >= 2) txt(nb.kind === 'R' ? '泡が出たら待つ' : open ? '今、甲羅へ跳ぶ' : '甲羅が浮く拍を待つ', cx, H * 0.94, 50, C.white);
     if (active && nb.b >= 2) game.draw.circle(cx, cy, 100 + k * 120, col, 0.25);
     if (nb.kind === 'R' && nb.b >= 2) {
       game.draw.line(cx - 50, cy - 50, cx + 50, cy + 50, C.red, 16);

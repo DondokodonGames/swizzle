@@ -7,6 +7,7 @@
 // 世界観: 南の島の湖で、カヌー漕ぎの少女が左右交互にパドルを入れて進み、漕ぐ側で舳先を振って蓮の葉と葦の茂みと流木をかわし、対岸の桟橋を目指す
 // 残るもの: 正誤(CLEAR/GAME OVER) + 進んだ距離(m)・残り時間・きれいに漕げた回数
 // スタイル: 90s 16bit
+// @art-direction: water
 
 (function(game) {
   var W = game.canvas.width;

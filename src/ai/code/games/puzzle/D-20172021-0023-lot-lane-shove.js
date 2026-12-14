@@ -7,6 +7,7 @@
 // 世界観: 深夜の立体駐車場で出口をふさぐ車列にはまった運転手が、前の車を連打で押しのけながら自分の愛車を出口まで進める
 // 残るもの: 正誤(CLEAR/GAME OVER) + 押しのけた台数
 // スタイル: MODERN AD-GAME
+// @art-direction: foliage
 
 (function(game) {
   var W = game.canvas.width;

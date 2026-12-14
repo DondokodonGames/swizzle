@@ -7,6 +7,7 @@
 // 世界観: 演奏用制御盤の操作員。音符に合わせてボタンを押す区間と、溝に沿ってつまみを指でなぞり回す曲線区間が交互に現れる一連の演奏を成立させる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 通過できた区間数
 // スタイル: SKEUOMORPH
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

@@ -7,6 +7,7 @@
 // 世界観: 深海探査に出た潜水灯の担い手が、自動で放たれる光弾に守られながらも、四方から群がる発光ウツボの体当たりを紙一重で避け続け、漂う発光プランクトンで一時的な守りを得る
 // 残るもの: 正誤(CLEAR/GAME OVER) + 生存できた秒数
 // スタイル: 90s LOW POLY
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

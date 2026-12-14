@@ -7,6 +7,7 @@
 // 世界観: 地底の巨大歯車パイプオルガンを操る整備演奏士。9本のパイプが同時に音符を落とし、判定窓の中で正しいパイプを押さえて鳴らす
 // 残るもの: 正誤(CLEAR/GAME OVER) + 弾けた音符数とコンボ最大値
 // スタイル: PIXEL HD
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;   // 1080

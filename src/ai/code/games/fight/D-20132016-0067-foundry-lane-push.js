@@ -1,12 +1,13 @@
 // D-20132016-0067-foundry-lane-push.js
 // フォウンドリー・レーン・プッシュ — 蒸気機甲兵団を一気に押し出し、敵の炉門を破る一撃
 // 操作: 画面を長押しして機甲兵団の推進力を充填し、最良の力が乗った瞬間に指を離す
-// 終わり: 推進力が適正帯で解放できれば炉門を破壊して成功。弱すぎ/溜めすぎは失敗
+// 終わり: 推進力が適正帯で解放できれば炉門を破壊して成功。弱すぎ/溜めすぎは失敗。開始から26秒で時間切れ
 // @mechanic: hold_charge
 // @theme: foundry_lane_push
 // 世界観: 蒸気仕掛けの鋳造戦線。技師である主役は自陣の機甲兵団に号令をかけ、限界まで力を溜めてから一気に敵の炉門へ突進させる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 解放した推進力(%)
 // スタイル: 90s BIG SPRITE
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;
@@ -43,7 +44,11 @@
   var charge, holding, holdStart, released, finished, done, endWait, hitStop, shake, ready;
   var enteredSweet, resultFrac, grade;
 
+  var ROUND_DEADLINE = 26;
+  var roundTimeLeft;
+
   function initGame() {
+    roundTimeLeft = ROUND_DEADLINE;
     charge = 0; holding = false; holdStart = 0; released = false; finished = false;
     done = false; endWait = 0; hitStop = 0; shake = 0; ready = 0.8;
     enteredSweet = false; resultFrac = 0; grade = '';
@@ -193,6 +198,10 @@
       return;
     }
 
+    if (!done) {
+      roundTimeLeft = Math.max(0, roundTimeLeft - dt);
+      if (roundTimeLeft === 0) { ok = false; finish(); }
+    }
     if (done) {
       endWait -= dt;
       if (endWait <= 0) {
@@ -226,6 +235,8 @@
     drawUnit(W * 0.3, LANE_Y, holding ? Math.sin(game.time.elapsed * 18) * 3 : 0, Math.floor(game.time.elapsed * (holding ? 8 : 3)));
     if (!finished) drawGauge(charge);
     txt(Math.round(Math.min(1, charge) * 100) + ' / ' + 100, W / 2, H * 0.06, 32, C.white);
+    game.draw.rect(52, 16, W - 104, 9, '#182032', 0.6);
+    game.draw.rect(52, 16, (W - 104) * roundTimeLeft / ROUND_DEADLINE, 9, roundTimeLeft <= 5 ? '#f57377' : '#cde9e8');
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.42, 58, C.gold);
   });
 

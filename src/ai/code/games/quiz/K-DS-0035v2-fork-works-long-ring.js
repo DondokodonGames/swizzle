@@ -7,6 +7,7 @@
 // 世界観: 音叉工場の検品室で、見習いの検品係が槌で同時に打たれる二本の音叉の響きを見比べ、拍に乗って長く鳴った良品だけを箱へ選り分けていく
 // 残るもの: 正誤(CLEAR/GAME OVER) + 判定スコア(PERFECT/GOOD/MISS数・選び取った良品の本数・最大コンボ)
 // スタイル: 70s VECTOR
+// @art-direction: metal
 
 (function(game) {
   var STYLE = { bg: ['#010406', '#06101a'], main: ['#5cff9d', '#7fd4ff', '#f0f6ff'], accent: ['#ff6a5a', '#ffd84a'] };

@@ -7,6 +7,7 @@
 // 世界観: 屋上温室のロボット庭師。降ってくる彗星の種鞘を、割れる前に光る帯の高さでスパッと切って発芽させる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 切れた個数
 // スタイル: 8bit HANDHELD
+// @art-direction: foliage
 
 (function(game) {
   var W = game.canvas.width;

@@ -7,6 +7,7 @@
 // 世界観: 稽古場の問答。師が不定の間を置いて問いを投げ、弟子(プレイヤー)は合図が出た瞬間だけ間を置かずに答え返す
 // 残るもの: 正誤(CLEAR/GAME OVER) + 答えられた回数とSCORE
 // スタイル: 1BIT INK
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

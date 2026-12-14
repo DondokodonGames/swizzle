@@ -1,12 +1,13 @@
 // I-GBA-0020-chameleon-tongue-reach.js
 // カメレオンタングリーチ — 枝の上から蛍めがけ、押し続けて舌をまっすぐ伸ばす
 // 操作: 画面を長押しして舌を伸ばし続け、蛍に届く手前で離して届かせる
-// 終わり: 蛍に舌が届けば成功。離すのが早すぎて届かない/伸ばしすぎて枝が折れれば失敗
+// 終わり: 蛍に舌が届けば成功。離すのが早すぎて届かない/伸ばしすぎて枝が折れれば失敗。開始から26秒で時間切れ
 // @mechanic: hold_charge
 // @theme: chameleon_firefly_branch
 // 世界観: 夜の枝先にとまったカメレオンが、舌を伸ばし続けて遠くの蛍を捕まえようとする一瞬の狩り
 // 残るもの: 正誤(CLEAR/GAME OVER) + 伸ばした距離%
 // スタイル: TOON SHADE
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;
@@ -44,7 +45,11 @@
     game.draw.rect(0, MY - 4, W * 0.5, 22, C.branch);
   }
 
+  var ROUND_DEADLINE = 26;
+  var roundTimeLeft;
+
   function initGame() {
+    roundTimeLeft = ROUND_DEADLINE;
     holding = false; len = 0; dist01 = 0; done = false; endWait = 0; finished = false;
     fireflyX = W * 0.78; fireflyY = MY + Math.sin(game.time.elapsed) * 0;
     ready = 0.8; hitStop = 0; shake = 0; milestoneShown = false;
@@ -160,6 +165,10 @@
       return;
     }
 
+    if (!done) {
+      roundTimeLeft = Math.max(0, roundTimeLeft - dt);
+      if (roundTimeLeft === 0) { ok = false; finish(); }
+    }
     if (done) {
       endWait -= dt;
       if (endWait <= 0) {
@@ -198,6 +207,8 @@
     txt(Math.round(Math.min(1, len / targetDist()) * 100) + '%', W / 2, H * 0.06, 32, C.white);
     game.draw.rect(60, 150, W - 120, 16, C.ink, 0.4);
     game.draw.rect(60, 150, (W - 120) * Math.min(1, len / targetDist()), 16, C.gold);
+    game.draw.rect(52, 16, W - 104, 9, '#182032', 0.6);
+    game.draw.rect(52, 16, (W - 104) * roundTimeLeft / ROUND_DEADLINE, 9, roundTimeLeft <= 5 ? '#f57377' : '#cde9e8');
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.5, 58, C.gold);
   });
 

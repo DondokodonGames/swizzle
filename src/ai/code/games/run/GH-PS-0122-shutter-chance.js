@@ -7,6 +7,7 @@
 // 世界観: スタジオでの撮影。被写体は何度か構えかけて止まる(偽物)。本当に両手を広げて決めた瞬間だけシャッターチャンス
 // 残るもの: 撮れた枚数(SCORE) + 挑戦回数
 // スタイル: 2000s HANDHELD PASTEL
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;   // 1080

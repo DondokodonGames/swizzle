@@ -7,6 +7,7 @@
 // 世界観: 岬の気象観測所で見習い観測員のウミネコが、風車計から次々届く観測札の中から最大風速を見抜き、嵐の前に警報塔の旗を正しく掲げる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 正解数と平均判断時間
 // スタイル: 8bit PC MONITOR
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;

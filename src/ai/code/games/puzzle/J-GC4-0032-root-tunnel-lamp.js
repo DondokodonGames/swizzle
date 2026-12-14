@@ -7,6 +7,7 @@
 // 世界観: 大樹の根が張りめぐる地下で、ヘルメットランプのモグラの配達屋が、灯りの届く数歩先だけを頼りに曲がりくねった土のトンネルを進み、光る茸を目印に地上の泉まで荷を運ぶ
 // 残るもの: 正誤(CLEAR/GAME OVER) + 抜けた部屋の数・拾った光る茸・ぶつかった回数
 // スタイル: PIXEL HD
+// @art-direction: light
 
 (function (game) {
   var W = game.canvas.width;

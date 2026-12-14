@@ -7,6 +7,7 @@
 // 世界観: 前線の技師が振れる砲身部品を的確に積み上げ、数字を伸ばして一基の巨砲へ仕立て上げる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 積んだ段数
 // スタイル: 8bit PC MONITOR
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;

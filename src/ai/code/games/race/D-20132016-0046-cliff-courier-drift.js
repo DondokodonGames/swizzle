@@ -7,6 +7,7 @@
 // 世界観: 締切間際の夜間配送。崖沿いのヘアピン路を弾丸バンで駆け下り、荷物を時間内に届ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 走破率%とかわした落石数
 // スタイル: MODE7 PSEUDO
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;
@@ -39,7 +40,11 @@
     game.draw.text(str, x, y, { size: sz, color: color, bold: true, align: align || 'center' });
   }
 
-  var VAN_SPRITE = ['.####.', '######', '#.##.#'];
+  var VAN_SPRITE = ['..kkkkkk..','.kwwwwwwk.','kwsssssswk','kwsssssswk','k########k','kg######gk','kr######rk','.kkkkkkkk.'];
+
+  function vanPalette(body) {
+    return { '#': body, k: '#2b263e', w: '#f2d7a4', s: '#6f9ba9', g: '#8f7b83', r: '#f17254' };
+  }
 
   function roadCenter(prog) {
     // 曲率が時間とともに増していく(プレッシャー: 加速するカーブ)
@@ -74,10 +79,17 @@
       var shade = s % 2 === 0 ? C.roadA : C.roadB;
       game.draw.rect(0, y1, W, rowH + 1, C.off);
       game.draw.rect(cx - half, y1, half * 2, rowH + 1, shade);
+      var rim = s % 4 < 2 ? '#d9b18a' : '#905e66';
+      game.draw.rect(cx - half, y1, 12 - f * 7, rowH + 1, rim);
+      game.draw.rect(cx + half - (12 - f * 7), y1, 12 - f * 7, rowH + 1, rim);
       if (s % 3 === 0) {
         game.draw.rect(cx - half * 0.06, y1, half * 0.045, rowH + 1, C.line, 0.85);
       }
     }
+    var center = W / 2 + roadCenter(prog), halfWidth = roadWidth(prog);
+    var sideColor = offTimer > 0 ? C.bad : '#f0c98e';
+    game.draw.line(center - halfWidth, VAN_Y - 35, center - halfWidth, VAN_Y + 42, sideColor, 7);
+    game.draw.line(center + halfWidth, VAN_Y - 35, center + halfWidth, VAN_Y + 42, sideColor, 7);
   }
 
   function drawHazard(hz, prog) {
@@ -88,6 +100,11 @@
     var cx = W * 0.5 + roadCenter(hz.prog) * (1 - f * 0.55) + hz.offset * (1 - f * 0.5);
     var r = 34 * (1 - f * 0.55) + 6;
     var warn = hz.prog - prog < 0.13 && hz.prog - prog > -0.02;
+    if (warn) {
+      var predicted = W / 2 + roadCenter(hz.prog) + hz.offset;
+      game.draw.line(predicted - 28, VAN_Y + 60, predicted + 28, VAN_Y + 108, C.bad, 7);
+      game.draw.line(predicted + 28, VAN_Y + 60, predicted - 28, VAN_Y + 108, C.bad, 7);
+    }
     if (warn) {
       var blink = Math.floor(game.time.elapsed * 9) % 2 === 0;
       if (blink) game.draw.circle(cx, y, r + 14, C.bad, 0.35);
@@ -137,6 +154,7 @@
     var center = roadCenter(prog);
     var localX = vanX - center;
     if (Math.abs(localX) > half) {
+      if (offTimer === 0) game.audio.tone(175, 0.22, { wave: 'triangle', volume: 0.17, slide: -45 });
       offTimer += dt;
       if (offTimer > 0.35) { crash(W * 0.5 + vanX, VAN_Y); return; }
     } else {
@@ -182,7 +200,7 @@
       bg(progress(), el);
       for (var i = 0; i < hazards.length; i++) drawHazard(hazards[i], progress());
       var bob = Math.sin(el * 2.2) * 4;
-      game.draw.sprite(VAN_SPRITE, { '#': C.van, '.': null }, W * 0.5 + vanX, VAN_Y + bob, 22, { anchor: 'center' });
+      game.draw.sprite(VAN_SPRITE, vanPalette(C.van), W * 0.5 + vanX, VAN_Y + bob, 22, { anchor: 'center' });
       game.draw.hand(W * 0.5 + demo.dx, VAN_Y + 180 + bob, { press: true, scale: 15 });
       txt(GAME_TITLE, W / 2, H * 0.08, 46, C.white);
       txt('BEST ' + (game.best > 0 ? Math.round(game.best) + '%' : '-'), W / 2, H * 0.12, 24, C.gold);
@@ -194,7 +212,7 @@
     if (state === S.RESULT) {
       bg(1, el);
       var bob2 = Math.sin(el * 2.2) * 4;
-      game.draw.sprite(VAN_SPRITE, { '#': ok ? C.good : C.bad, '.': null }, W * 0.5, VAN_Y + bob2, 22, { anchor: 'center' });
+      game.draw.sprite(VAN_SPRITE, vanPalette(ok ? C.good : C.bad), W * 0.5, VAN_Y + bob2, 22, { anchor: 'center' });
       txt(ok ? 'CLEAR' : 'GAME OVER', W / 2, H * 0.08, 50, ok ? C.good : C.bad);
       txt(Math.round(progress() * 100) + ' / 100', W / 2, H * 0.13, 32, C.gold);
       if (!ok) txt('あと少し!', W / 2, H * 0.18, 26, C.white);
@@ -226,7 +244,7 @@
     if (!finished || hitStop > 0) {
       var flash = hitStop > 0 && Math.floor(hitStop * 30) % 2 === 0;
       var bob3 = Math.sin(el * 2.6) * 5;
-      game.draw.sprite(VAN_SPRITE, { '#': flash ? C.white : C.van, '.': null }, W * 0.5 + vanX, VAN_Y + bob3, flash ? 26 : 22, { anchor: 'center' });
+      game.draw.sprite(VAN_SPRITE, vanPalette(flash ? C.white : C.van), W * 0.5 + vanX, VAN_Y + bob3, flash ? 26 : 22, { anchor: 'center' });
     }
 
     txt(Math.round(progress() * 100) + ' / 100', W / 2, H * 0.06, 30, C.white);

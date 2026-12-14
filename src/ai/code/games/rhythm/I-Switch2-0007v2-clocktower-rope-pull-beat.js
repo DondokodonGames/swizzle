@@ -7,6 +7,7 @@
 // 世界観: 石畳の港町の時計塔で、見習いの鐘撞き少年が正午の時鐘を、塔の拍に合わせて鐘綱を引き下ろし、町いちばんの澄んだ音で鳴らしきる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 澄み度%・PERFECT数・最大コンボ・スコア
 // スタイル: 2010s FLAT MOBILE
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;
@@ -167,7 +168,7 @@
   // ---- 入力 ----
   game.onPress(function(x, y) {
     if (mode !== S.PLAYING || fin || readyT > 0) return;
-    if (y < 230) { game.audio.play('se_tap', 0.08); return; }
+    if (Math.abs(x - ROPE_X) > 128 || Math.abs(y - GRIP_Y) > 128) return;
     grab = { y0: y, fired: false };
     game.audio.tone('E4', 0.02, { wave: 'square', volume: 0.04 });
   });
@@ -243,10 +244,14 @@
     var a = bellAng;
     var ox = Math.sin(a) * 40;
     game.draw.rect(cx - 8, 420, 16, 40, SLATE);
-    // 鐘(フラットな台形)
+    // 鐘の鋳肌と縁に光を描く
     for (var i = 0; i < 8; i++) {
       var w = 60 + i * 12;
-      game.draw.rect(cx + ox * (i / 8) - w, cy - 60 + i * 18, w * 2, 18, SUN);
+      var x = cx + ox * (i / 8) - w;
+      var y = cy - 60 + i * 18;
+      game.draw.rect(x, y, w * 2, 18, SUN);
+      game.draw.rect(x + w * 0.24, y, w * 0.26, 18, '#ffeaa9', 0.68);
+      game.draw.rect(x + w * 1.66, y, w * 0.34, 18, '#875738', 0.44);
     }
     rrect(cx + ox - 170, cy + 84, 340, 26, 13, '#d8962e');
     game.draw.circle(cx + ox * 1.6, cy + 110, 18, INK);
@@ -268,7 +273,8 @@
     var beatPh = (songT % SPB) / SPB;
     var pulse = mode === S.PLAYING && readyT <= 0 && !fin ? 1 - beatPh : 0.3;
     game.draw.circle(ROPE_X, GRIP_Y, 70 + pulse * 14, WHITE, 0.35 + pulse * 0.3);
-    game.draw.circle(ROPE_X, GRIP_Y, 54, '#f7f2ea');
+    var open = notes.some(function(note) { return !note.done && Math.abs(note.t - songT) <= GOODW; });
+    game.draw.circle(ROPE_X, GRIP_Y, 54, open ? SUN : '#f7f2ea');
     game.draw.circle(ROPE_X, GRIP_Y, 40, ROPEC);
     // 降りてくる結び目(サリー)
     for (var i = 0; i < notes.length; i++) {
@@ -282,6 +288,12 @@
       var sz = n.done ? 46 * (1 + (n.res === 'MISS' ? 0.5 : 0.3) * (1 - n.fx / 0.4)) : 40;
       rrect(ROPE_X - sz * 0.7, y - sz, sz * 1.4, sz * 2, sz * 0.5, col, n.done ? Math.max(0, n.fx / 0.35) : 1);
       if (!n.done) { game.draw.rect(ROPE_X - sz * 0.7, y - 8, sz * 1.4, 16, WHITE); game.draw.rect(ROPE_X - sz * 0.7, y - sz + 10, sz * 1.4, 10, WHITE); }
+    }
+    if (!fin && readyT <= 0 && mode === S.PLAYING) {
+      game.draw.line(ROPE_X, GRIP_Y + 72, ROPE_X, GRIP_Y + 120, WHITE, 10);
+      game.draw.line(ROPE_X, GRIP_Y + 120, ROPE_X - 20, GRIP_Y + 100, WHITE, 10);
+      game.draw.line(ROPE_X, GRIP_Y + 120, ROPE_X + 20, GRIP_Y + 100, WHITE, 10);
+      out('結び目が来たら輪を下へ引く', W / 2, H * 0.91, 45, WHITE);
     }
     // 少年
     var fr = (fin && !cleared) || sadT > 0 ? BOY_SAD : pullT > 0 ? BOY_PULL : BOY_A;

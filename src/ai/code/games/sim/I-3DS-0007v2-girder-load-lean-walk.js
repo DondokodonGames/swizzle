@@ -7,6 +7,7 @@
 // 世界観: 建設中の高層ビルの鉄骨の上で、とび職の見習いが柱ごとにクレーンから資材を肩に受け取り、偏る重みと継ぎ板の段差に重心を戻しながら細い梁を向こうの柱まで渡る
 // 残るもの: 正誤(CLEAR/GAME OVER) + 渡ったスパン数・落ちた回数・得点
 // スタイル: 90s LOW POLY
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;

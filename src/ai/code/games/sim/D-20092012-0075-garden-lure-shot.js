@@ -7,6 +7,7 @@
 // 世界観: 小さな裏庭を舞台にした野生動物カメラマン。訪れる生き物ごとに好物を見抜いて呼び寄せ、決定的な一枚を撮る
 // 残るもの: 正誤(CLEAR/GAME OVER) + 撮影成功数
 // スタイル: 2000s HANDHELD PASTEL
+// @art-direction: fabric
 
 (function(game) {
   var W = game.canvas.width;

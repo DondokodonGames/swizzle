@@ -7,6 +7,7 @@
 // 世界観: 昼下がりの日時計の庭で、石像の陰に潜むトカゲたちが、影の針が金の印に届く拍の一瞬だけ顔を出して日を浴び、雲が日差しを遮った間も拍を数えて出番を待つ
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・PERFECT/GOOD/MISS数・最大コンボ・雲の間に顔を出せた回数
 // スタイル: 8bit HOME
+// @art-direction: foliage
 
 (function(game) {
   var STYLE = { bg: ['#3cbcfc', '#a4e4fc', '#00a800'], main: ['#00a800', '#bcbcbc', '#f8b800'], accent: ['#f83800', '#000000'] };
@@ -361,6 +362,15 @@
     drawStatues();
     if (cover > 0) game.draw.rect(0, 440, W, 1080, '#002858', 0.32 * cover);
     drawLamps(cover);
+    if (state === S.PLAYING && running && !over) {
+      var b = Math.round(songT / SPB);
+      var cue = cover < 0.5 && !isBreak(b) && cueIndex(b) >= 0 && !judged[b] && Math.abs(songT - b * SPB) <= GOOD_W;
+      if (cue) {
+        var stone = statuePos(statueOfBeat(b));
+        game.draw.line(stone.x - 42, stone.y + 109, stone.x + 42, stone.y + 109, C.gold, 10);
+      }
+      label(isBreak(b) ? '雲の間は拍を数える' : '影が金の印を指したら石像を押す', W / 2, H - 55, 46, C.white);
+    }
     for (var i = 0; i < rings.length; i++) {
       var r = rings[i], d = snap(48 - r.t * 120);
       game.draw.rect(r.x - d, r.y - d, 16, 16, C.white); game.draw.rect(r.x + d - 16, r.y - d, 16, 16, C.white);

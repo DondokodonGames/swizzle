@@ -7,6 +7,7 @@
 // 世界観: 目抜き通りの屋台商人が、値切り交渉の鈴が鳴った瞬間にだけ握手を交わして契約を成立させ、閉店までに規定件数をまとめる
 // 残るもの: 正誤(CLEAR/GAME OVER) + まとめた契約数
 // スタイル: MODERN AD-GAME
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;

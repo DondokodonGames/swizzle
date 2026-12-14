@@ -7,6 +7,7 @@
 // 世界観: 気圧調整トンネルを走る膨張生物が、通るたびに体内の空気を抜いて一段小さくなり、次第に狭まる壁の隙間へ滑り込んでいく
 // 残るもの: 正誤(CLEAR/GAME OVER) + くぐり抜けた隙間数
 // スタイル: 90s HANDHELD COLOR
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

@@ -7,6 +7,7 @@
 // 世界観: 地下回廊に迷い込んだ小さな冒険者が、指の導きに付いてきながら行く手の弱い影を体当たりで蹴散らし、光る罠床を避けて奥の出口を目指す
 // 残るもの: 正誤(CLEAR/GAME OVER) + 倒した雑魚数
 // スタイル: 90s BIG SPRITE
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

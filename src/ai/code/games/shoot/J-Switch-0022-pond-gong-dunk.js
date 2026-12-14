@@ -7,6 +7,7 @@
 // 世界観: 田んぼのため池の夏祭り、見習いの石投げ番が、振り子で揺れる板鐘の芯を一投で射抜いて留め金を外し、池の上の止まり木に座るブリキのからくりガエルを次々と水へ落とす
 // 残るもの: 正誤(CLEAR/GAME OVER) + 落とした数・PERFECT数・外し数
 // スタイル: 8bit HANDHELD
+// @art-direction: water
 
 (function(game) {
   var W = game.canvas.width;

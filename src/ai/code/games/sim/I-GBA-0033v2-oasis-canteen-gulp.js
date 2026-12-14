@@ -7,6 +7,7 @@
 // 世界観: 砂漠のオアシスで、喉の渇いたらくだ使いが隊商の休憩の間に、残りの違う水筒を一本ずつ日にかざして量を見極め、こぼさず一滴も残さず飲み干す
 // 残るもの: 正誤(CLEAR/GAME OVER) + 飲み干した本数・PERFECT数・最小誤差(秒)・スコア
 // スタイル: MODE7 PSEUDO
+// @art-direction: stone
 
 (function (game) {
   var W = game.canvas.width;

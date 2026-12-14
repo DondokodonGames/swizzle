@@ -7,6 +7,7 @@
 // 世界観: 縁日の射的屋台。柵の後ろから順番にひょっこり顔を出す的を、出ている一瞬だけ狙って撃ち抜く
 // 残るもの: 正誤(CLEAR/GAME OVER) + 撃ち抜いた数
 // スタイル: PIXEL HD
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;

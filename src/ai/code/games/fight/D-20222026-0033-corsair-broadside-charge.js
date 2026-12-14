@@ -7,6 +7,7 @@
 // 世界観: 波間の孤島に建つ他家の砦を狙う海賊船の砲手が、演出だけで描かれる敵の門の開きを見切り、舷側砲を一度だけ込めて放つ
 // 残るもの: 正誤(CLEAR/GAME OVER) + 込めた量
 // スタイル: SKEUOMORPH
+// @art-direction: water
 
 (function(game) {
   var W = game.canvas.width;

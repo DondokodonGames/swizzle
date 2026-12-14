@@ -7,6 +7,7 @@
 // 世界観: 雪の降る冬の酒蔵で、樽職人の若者が樽を押さえる相棒の掛け声に合わせ、仕込み樽の箍を上から一本ずつ木槌で叩き締める。一本ごとに掛け声が速くなる
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・締めた箍の数・PERFECT数・最大コンボ
 // スタイル: 90s HANDHELD COLOR
+// @art-direction: ice
 
 (function(game) {
   var STYLE = { bg: ['#cdc6a6', '#9c9678'], main: ['#a86a3c', '#4a4a3c', '#ece4c8'], accent: ['#c4604e', '#e2b04a'] };
@@ -246,7 +247,9 @@
     // 奥に並ぶ大樽
     for (var k = 0; k < 2; k++) {
       var kx = 690 + k * 230;
-      game.draw.rect(kx - 90, 330, 180, 210, C.dwood, 0.5);
+      game.draw.circle(kx, 352, 78, C.dwood, 0.55);
+      game.draw.rect(kx - 86, 345, 172, 195, C.dwood, 0.55);
+      for (var stave = -2; stave <= 2; stave++) game.draw.line(kx + stave * 29, 346, kx + stave * 31, 535, C.wood, 4, 0.5);
       game.draw.rect(kx - 90, 370, 180, 14, C.iron, 0.5);
       game.draw.rect(kx - 90, 480, 180, 14, C.iron, 0.5);
     }
@@ -265,7 +268,9 @@
     }
     game.draw.rect(BX - 250, BTOP - 24, 500, 30, C.dwood);
     game.draw.rect(BX - 250, BTOP - 24, 500, 8, C.lwood);
+    var beat = nearestBeat(clock);
     var sNow = stageNow();
+    var canStrike = beat >= LEAD && Math.abs(clock - beatT[beat]) <= GOOD_W && !struck[beat];
     for (var s = 0; s < 4; s++) {
       var hy = hoopDrawY(s), u2 = (hy - BTOP) / hgt, hw = 520 + 90 * Math.sin(u2 * Math.PI);
       var active = !over && !closed[s] && s === sNow && clock >= beatT[LEAD] - 0.6;
@@ -279,6 +284,10 @@
       if (next && blink) game.draw.rect(BX - hw / 2 - 20, hy - 60, hw + 40, 120, C.light, 0.25);
       game.draw.rect(BX - hw / 2 - 6, hy - th / 2, hw + 12, th, col);
       game.draw.rect(BX - hw / 2 - 6, hy - th / 2, hw + 12, 6, white ? '#ffffff' : C.gray);
+      if (active && canStrike && depth[s] < NEED) {
+        game.draw.rect(BX - hw / 2, hy - th / 2, hw, 5, C.gold);
+        label('今', BX, hy - 32, 40, C.gold);
+      }
       if (depth[s] >= NEED) for (var r = 0; r < 5; r++) game.draw.rect(BX - hw / 2 + 40 + r * (hw - 80) / 4 - 6, hy - 6, 12, 12, C.gold);
       // 目盛り: あと何打で締まるか
       for (var n = 0; n < NEED; n++) game.draw.rect(BX + hw / 2 + 24, HOOP_Y[s] + 30 - n * 16, 26, 10, n < depth[s] ? C.gold : C.gray, active ? 1 : 0.5);
@@ -286,7 +295,9 @@
   }
 
   function drawPeople() {
+    var beat = nearestBeat(clock);
     var sNow = stageNow();
+    var canStrike = beat >= LEAD && Math.abs(clock - beatT[beat]) <= GOOD_W && !struck[beat];
     var bIdx = nearestBeat(clock);
     var announce = !over && clock >= 0 && sNow < 3 && (bIdx - LEAD) % SB >= SB - 2 && bIdx >= LEAD;
     var pArt = announce ? PART_UP : (beatPulse > 0.5 ? PART_B : PART_A);
@@ -312,7 +323,9 @@
   // 床の段メーター(4段のテンポ)
   function drawTempo() {
     var y = Math.round(H * 0.84);
+    var beat = nearestBeat(clock);
     var sNow = stageNow();
+    var canStrike = beat >= LEAD && Math.abs(clock - beatT[beat]) <= GOOD_W && !struck[beat];
     for (var s = 0; s < 4; s++) {
       var x = 150 + s * 260, on = s === sNow && clock >= 0, done = closed[s];
       box(x - 105, y - 60, 210, 120, on ? C.gold : (done ? C.iron : C.gray), on ? C.dwood : C.ink);
@@ -342,6 +355,7 @@
     drawBrewery(dt);
     drawBarrel();
     drawPeople();
+    if (state === S.PLAYING && !over) label('掛け声に合わせて光る輪を叩く', W / 2, H * 0.95, 40, C.gold);
     drawTempo();
   }
 

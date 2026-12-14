@@ -7,6 +7,7 @@
 // 世界観: 管制室のオペレーターが手持ちのブロック片を6x6の信号盤に配置し、縦横を隙間なく埋めてラインを消灯させ続ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 消したライン数
 // スタイル: 80s ISO
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;

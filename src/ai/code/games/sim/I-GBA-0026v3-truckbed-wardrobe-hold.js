@@ -7,6 +7,7 @@
 // 世界観: 引っ越しトラックの荷台で運送屋の新人が、カーブのたびに傾く箪笥を片手で押さえ、もう片手で後ろへ滑る段ボールを押し戻して目的地まで荷を守る
 // 残るもの: 正誤(CLEAR/GAME OVER) + 押し戻した箱の数と落とした数
 // スタイル: TOON SHADE
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;

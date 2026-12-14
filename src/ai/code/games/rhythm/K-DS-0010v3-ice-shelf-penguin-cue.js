@@ -7,6 +7,7 @@
 // 世界観: 南極の氷棚の縁に並ぶペンギンの群れ。仲間が拍を刻むように鳴き交わす中、見張り役の食い込む合図の声だけを聞き分けて、群れの一羽が真っ先に海へ飛び込む
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・一番乗りの回数・最速の反応秒・PERFECT/GOOD/MISS数
 // スタイル: NEO-RETRO
+// @art-direction: ice
 
 (function(game) {
   var STYLE = { bg: ['#10142c', '#1e2c5c'], main: ['#a9d8ea', '#eef6ff', '#5a74a8'], accent: ['#ff7b2e', '#264a8c'] };
@@ -292,6 +293,11 @@
     game.draw.rect(60, ICE_Y - 260, 180, 120, C.mid);
     game.draw.rect(96, ICE_Y - 300, 96, 48, C.mid);
     game.draw.rect(780, ICE_Y - 230, 240, 96, C.mid);
+    for (var ridge = 0; ridge < 7; ridge++) {
+      var rx = 38 + ridge * 177, ry = ICE_Y - 170 - (ridge % 3) * 36;
+      game.draw.line(rx, ry, rx + 42, ry - 83, C.mid, 10);
+      game.draw.line(rx + 42, ry - 83, rx + 109, ry, C.ice, 8);
+    }
     // 氷棚の上面(奥行き)と前面
     game.draw.rect(0, ICE_Y - 150, W, 150, C.ice);
     for (var g = 0; g < 9; g++) game.draw.rect(g * 120 + (g % 2) * 36, ICE_Y - 120 + (g % 3) * 36, 48, 12, C.snow);
@@ -388,6 +394,12 @@
     var y = PAD_Y + 60 + (down ? 12 : 0);
     game.draw.rect(120, y, W - 240, 260, down ? C.snow : C.ice);
     game.draw.rect(132, y + 12, W - 264, 236, down ? C.ice : C.mid);
+    var cue = activeSignal();
+    var open = state === S.PLAYING && cue && songT >= cue.t && me.mode === 'stand';
+    if (state === S.PLAYING && running) {
+      label(open ? '今、飛び込む！' : '見張りの本物の合図を待つ', W / 2, y + 232, 46, open ? C.hot : C.snow);
+      if (open) game.draw.line(W / 2 - 100, y + 20, W / 2 + 100, y + 20, C.hot, 9);
+    }
     // 下向きの矢印(ドット)
     var ax = W / 2;
     game.draw.rect(ax - 24, y + 50, 48, 96, me.mode === 'stand' ? C.snow : C.night);

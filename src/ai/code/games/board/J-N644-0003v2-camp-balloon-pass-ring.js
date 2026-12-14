@@ -7,6 +7,7 @@
 // 世界観: 大学の新歓合宿の大部屋で、サークルの新入生が先輩たちと輪になり、膨らみ続ける風船を割れる寸前まで抱えてから隣へ回す
 // 残るもの: 正誤(CLEAR/GAME OVER) + 張り具合得点・PERFECT数・最も攻めた張り(%)
 // スタイル: 80s ISO
+// @art-direction: water
 var STYLE = { bg: ['#2a2238', '#4a3a52'], main: ['#c8b46a', '#8a9a48', '#e8d8a8'], accent: ['#ff5a7a', '#4ad8ff'] };
 
 (function (game) {

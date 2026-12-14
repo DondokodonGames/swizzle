@@ -7,6 +7,7 @@
 // 世界観: 荒野を渡る隊商の鍛冶番が、野営のわずかな間だけ槌を振るい、次の出発までに資源を鍛え上げる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 鍛えた量
 // スタイル: 90s LOW POLY
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;

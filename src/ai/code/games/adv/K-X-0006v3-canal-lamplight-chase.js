@@ -7,6 +7,7 @@
 // 世界観: 雪の降る冬の夜の運河沿いで、長い点灯棒を持った点灯係が、街灯から街灯へ跳び移って逃げる小さな光を岸から岸へ追いかけ、光の尾に触れて一本ずつ街灯を灯していく
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・灯した街灯の数・PERFECT/GOOD/MISS数・最大連続・到達テンポ
 // スタイル: 70s VECTOR
+// @art-direction: light
 var STYLE = { bg: ['#03050c', '#08122a'], main: ['#5ff6ff', '#e8ffff', '#ffc24a'], accent: ['#ff5a6a', '#7aa0ff'] };
 
 (function (game) {
@@ -19,6 +20,7 @@ var STYLE = { bg: ['#03050c', '#08122a'], main: ['#5ff6ff', '#e8ffff', '#ffc24a'
     red: STYLE.accent[0], blue: STYLE.accent[1], dim: '#2a5a66', dark: '#0a1020', gray: '#6a7480'
   };
 
+  var DIR_NAMES = { up: '上', down: '下', left: '左', right: '右' };
   var TITLE = 'LAMPLIGHT RUN';
   // テンポの段: [BPM, 拍数, 段] 段-1 = 前奏(時計台の鐘)
   var SCHED = [[92, 4, -1], [92, 8, 0], [108, 8, 1], [124, 8, 2], [140, 8, 3]];
@@ -217,7 +219,9 @@ var STYLE = { bg: ['#03050c', '#08122a'], main: ['#5ff6ff', '#e8ffff', '#ffc24a'
     if (!demoMode) game.feedback.good(p.x, p.y - LANT, { text: perfect ? 'PERFECT' : 'GOOD', color: perfect ? C.amber : C.cyan, count: perfect ? 12 : 7 });
     else game.fx.burst(p.x, p.y - LANT, { color: C.amber, count: 10, speed: 300 });
     say(perfect ? 'PERFECT' : 'GOOD', perfect ? C.amber : C.cyan);
-    sfx(523 * Math.pow(2, Math.min(12, combo) / 12), 0.12, { wave: 'triangle', volume: 0.07 });
+    var chime = 523 * Math.pow(2, Math.min(12, combo) / 12);
+    sfx(chime, 0.15, { wave: 'triangle', volume: 0.07 });
+    if (perfect) sfx(chime * 2, 0.075, { wave: 'sine', volume: 0.033 });
     if (!demoMode && combo > 0 && combo % 8 === 0) game.fx.popup('x' + combo, W / 2, MSG_Y + 120, { color: C.cyan, size: 70 });
   }
 
@@ -302,6 +306,18 @@ var STYLE = { bg: ['#03050c', '#08122a'], main: ['#5ff6ff', '#e8ffff', '#ffc24a'
       game.draw.line(hx, hy + 60, hx, hy, C.blue + '66', 2); game.draw.line(hx, hy, hx + 70, hy - 40, C.blue + '66', 2);
       game.draw.line(hx + 70, hy - 40, hx + 140, hy, C.blue + '66', 2); game.draw.line(hx + 140, hy, hx + 140, hy + 60, C.blue + '66', 2);
     }
+    game.draw.rect(CANAL_L, 420, CANAL_R - CANAL_L, H * 0.76 - 420, '#122c48', 0.62);
+    var paving = ((camRow * ROW_H) % 82 + 82) % 82;
+    for (var slab = 0; slab < 12; slab++) {
+      var pavingY = 451 + slab * 82 + paving;
+      if (pavingY > H * 0.76 - 36) break;
+      for (var bank = 0; bank < 2; bank++) {
+        var pavingX = bank ? CANAL_R + 12 : 37;
+        game.draw.rect(pavingX, pavingY, 365, 31, '#14243b', 0.8);
+        game.draw.line(pavingX, pavingY + 2, pavingX + 361, pavingY + 2, '#6b869e', 3, 0.5);
+        game.draw.line(pavingX + 98 + slab % 2 * 44, pavingY + 4, pavingX + 98 + slab % 2 * 44, pavingY + 30, '#294259', 4);
+      }
+    }
     // 運河の岸(拍で少し明るく)
     var edge = beatPulse > 0.5 ? C.white : C.cyan;
     gline(CANAL_L, 230, CANAL_L, H * 0.76, edge, 3);
@@ -327,7 +343,17 @@ var STYLE = { bg: ['#03050c', '#08122a'], main: ['#5ff6ff', '#e8ffff', '#ffc24a'
     // 街灯(灯ったもの / 消えたまま / まだ)
     var r0 = Math.floor(camRow) - 2, r1 = Math.floor(camRow) + 4;
     for (var r = r0; r <= r1; r++) {
-      for (var s = 0; s < 2; s++) drawLamp(s, r, lamps[s + '_' + r]);
+      for (var s = 0; s < 2; s++) {
+        var status = lamps[s + '_' + r];
+        var point = lampXY(s, r);
+        if (status === 'lit' && point.y > 370 && point.y < H * 0.75) {
+          for (var ripple = 0; ripple < 4; ripple++) {
+            var rx = (s ? CANAL_R - 34 : CANAL_L + 34) + Math.sin(t * 3 + ripple) * 9;
+            game.draw.line(rx - 19, point.y + ripple * 13, rx + 19, point.y + ripple * 13, C.amber, 3, 0.38 - ripple * 0.07);
+          }
+        }
+        drawLamp(s, r, status);
+      }
     }
     // 雪
     for (var k = 0; k < flakes.length; k++) {
@@ -373,7 +399,8 @@ var STYLE = { bg: ['#03050c', '#08122a'], main: ['#5ff6ff', '#e8ffff', '#ffc24a'
     if (!running && !demoMode) return;
     var t = game.time.elapsed;
     var i = Math.max(3, beatN);
-    var at = i + 1 < nBeats ? path[i + 1] : null;
+    var pending = pendingTarget();
+    var at = pending >= 0 ? path[pending] : null;
     if (beatN < 3) at = path[3];
     if (over && won) {
       var p0 = lampXY(path[nBeats - 1].s, path[nBeats - 1].r);
@@ -384,7 +411,7 @@ var STYLE = { bg: ['#03050c', '#08122a'], main: ['#5ff6ff', '#e8ffff', '#ffc24a'
     if (!at) return;
     var to = lampXY(at.s, at.r);
     var x = to.x, y = to.y - LANT;
-    if (hopT > 0 && i >= 3) {
+    if (hopT > 0 && i >= 3 && pending === i + 1) {
       var fromP = path[i];
       var fp = lampXY(fromP.s, fromP.r);
       var k = 1 - hopT / 0.14;
@@ -400,9 +427,9 @@ var STYLE = { bg: ['#03050c', '#08122a'], main: ['#5ff6ff', '#e8ffff', '#ffc24a'
       gline(x + Math.cos(a) * 30, y + Math.sin(a) * 30, x + Math.cos(a) * 46, y + Math.sin(a) * 46, C.amber, 2);
     }
     // 拍の頭で閉じる輪(的の予告)
-    var k2 = pendingTarget();
-    if (k2 >= 0 && beatN >= 3 && path[k2] === at && hopT <= 0) {
-      var rr = 50 + 110 * (1 - curBeatFrac());
+    if (pending >= 0 && beatN >= 3) {
+      var until = beatT[pending] + FLICK_LAG - songT;
+      var rr = 50 + 110 * Math.max(0, Math.min(1, until / (60 / beatBpm[pending])));
       ring(to.x, to.y - LANT, rr, C.white + 'cc', 3, 22);
     }
   }
@@ -435,6 +462,10 @@ var STYLE = { bg: ['#03050c', '#08122a'], main: ['#5ff6ff', '#e8ffff', '#ffc24a'
     gline(40, H * 0.76, W - 40, H * 0.76, C.cyan, 2);
     var k = pendingTarget();
     var want = k >= 4 && (beatN >= 3 || demoMode) ? dirOf(path[k - 1], path[k]) : '';
+    if (state === S.PLAYING && !over) {
+      var prompt = !want ? '灯りを追ってフリック' : Math.abs(songT - FLICK_LAG - beatT[k]) <= GOOD_W ? '今！ ' + DIR_NAMES[want] + 'へ' : '輪が縮んだら ' + DIR_NAMES[want] + 'へ';
+      txt(prompt, COMP_X, H * 0.785, 44, C.white);
+    }
     var dirs = [['up', 0, -1], ['down', 0, 1], ['left', -1, 0], ['right', 1, 0]];
     for (var d = 0; d < 4; d++) {
       var dd = dirs[d], on = dd[0] === want;

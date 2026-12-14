@@ -7,6 +7,7 @@
 // 世界観: 取調室。3人が同じ質問(天気)に答える。晴れと言うなら乾いているはず、雨と言うなら濡れているはず。1人だけ違う
 // 残るもの: 正誤(CLEAR/GAME OVER) + 見抜くまでの秒数
 // スタイル: 1BIT INK
+// @art-direction: water
 
 (function(game) {
   var W = game.canvas.width;   // 1080

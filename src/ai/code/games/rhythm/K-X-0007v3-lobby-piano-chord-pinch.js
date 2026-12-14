@@ -7,6 +7,7 @@
 // 世界観: 午後のホテルのロビーで、蝶ネクタイのピアノ弾きが、ピアノの蓋から二つずつ跳んでくる音の玉を受けて、表拍ごとに二本指で二つの鍵を同時に押さえて和音を鳴らし、待合の客をくつろがせる
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・鳴らした和音の数・PERFECT/GOOD/MISS数・最大連続
 // スタイル: HYPERCASUAL 3D
+// @art-direction: light
 var STYLE = { bg: ['#fbf8f2', '#ece3d4'], main: ['#ff7a6a', '#3a3a48', '#fffaf0'], accent: ['#4ac0b0', '#ffc04a'] };
 
 (function (game) {

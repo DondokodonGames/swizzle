@@ -7,6 +7,7 @@
 // 世界観: からくり博覧会の大歯車の上で、ぜんまい仕掛けのブリキの軽業人形が、逆回転も混ざる歯車に運ばれながら一歩ずつ頂上へ踏み戻り、閉幕まで落ちずに立ち続ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 踏んだ歩数・つまずき数・拾ったネジ数
 // スタイル: 70s VECTOR
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;

@@ -7,6 +7,7 @@
 // 世界観: 陸上競技場のスタートライン。号砲ランプが消えた瞬間にどれだけ速く飛び出せるかを対抗ランナーと競う
 // 残るもの: 正誤(CLEAR/GAME OVER) + 反応タイム(ms)
 // スタイル: 90s HANDHELD COLOR
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;   // 1080

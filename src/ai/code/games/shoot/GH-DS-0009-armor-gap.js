@@ -7,6 +7,7 @@
 // 世界観: 見下ろし斜め視点の道。装甲車が正面から迫り、装甲板が周期的に開閉する。開いた瞬間だけ弱点が見える
 // 残るもの: 命中/外した数(SCORE=命中×100) + 撃破した両数
 // スタイル: 80s ISO
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;   // 1080

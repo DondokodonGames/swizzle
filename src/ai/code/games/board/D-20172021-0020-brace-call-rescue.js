@@ -7,6 +7,7 @@
 // 世界観: 坑道崩落の救助隊員が、瓦礫に挟まれた作業ロボットを支える支柱群を一瞥し、抜いても崩れない支柱だけを瞬時に選んで撤去する
 // 残るもの: 正誤(CLEAR/GAME OVER) + 見極めた支柱数
 // スタイル: 90s BIG SPRITE
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;

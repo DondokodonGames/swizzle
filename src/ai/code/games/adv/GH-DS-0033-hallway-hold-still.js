@@ -7,6 +7,7 @@
 // 世界観: 無人の警備区画。天井の監視灯が周期的に振り返る。灯が赤い間は空気すら動かせない、逸れた隙にだけ進める
 // 残るもの: 正誤(CLEAR/GAME OVER) + 到達した進行度%
 // スタイル: HD POST 3D
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;   // 1080

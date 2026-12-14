@@ -7,6 +7,7 @@
 // 世界観: 積まれたブロックに玉をぶつけて崩す。板の端で当てるほど玉は鋭く跳ね返る。落とせば終わり
 // 残るもの: 正誤(CLEAR/GAME OVER) + 崩した数
 // スタイル: PIXEL HD
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;   // 1080

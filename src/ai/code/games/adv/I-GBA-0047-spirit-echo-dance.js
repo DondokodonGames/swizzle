@@ -7,6 +7,7 @@
 // 世界観: 月明かりの森の空き地。森の精霊が一度だけ舞った光の軌跡が消えていく前に、見習いがそれを指でなぞって真似る
 // 残るもの: 正誤(CLEAR/GAME OVER) + 到達した進行度%
 // スタイル: TOON SHADE
+// @art-direction: foliage
 
 (function(game) {
   var W = game.canvas.width;

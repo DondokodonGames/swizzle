@@ -7,6 +7,7 @@
 // 世界観: 月夜の浜辺で、向かい合った二羽の鶴の片方となって、相手の鶴が足を上げてじらす間は我慢し、翼を開いた次の三拍子の拍でだけ足を踏み出して求愛の踊りを合わせる
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・そろった歩数・PERFECT/GOOD/MISS数・我慢できたおじぎの数
 // スタイル: 70s MONO
+// @art-direction: metal
 var STYLE = { bg: ['#000000', '#0c0c0c'], main: ['#ffffff', '#9a9a9a', '#4a4a4a'], accent: ['#ffcc40', '#40c8ff'] };
 
 (function(game) {

@@ -7,6 +7,7 @@
 // 世界観: 鐘楼を任された見習いの鐘突き師が、両手の綱を同時に引いて対の大鐘を打ち鳴らし、降ってくる二重の音符に息を合わせて楽曲を完成させる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 合わせた和音数
 // スタイル: SKEUOMORPH
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;
@@ -22,7 +23,7 @@
   var GAME_TITLE = 'TWIN BELL';
   var NOTE_COUNT = 6;
   var NOTE_INTERVAL = 1.15;
-  var APPROACH = 1.0;
+  var APPROACH = 1.0, CHORD_WINDOW = 0.13;
   var TIME_LIMIT = NOTE_COUNT * NOTE_INTERVAL + 1.3;
   var NEEDED = 4;
   var BELL_L = { x: W * 0.30, y: H * 0.80, r: 130 };
@@ -69,10 +70,14 @@
       game.draw.line(BELL_R.x, SPAWN_Y - 20, BELL_R.x, BELL_R.y, C.feltDark, 6);
       game.draw.circle(BELL_L.x, y, 26, C.gold);
       game.draw.circle(BELL_R.x, y, 26, C.gold);
+      if (Math.abs(n.t - APPROACH) <= CHORD_WINDOW) {
+        game.draw.line(BELL_L.x, BELL_L.y + BELL_L.r + 32, BELL_R.x, BELL_R.y + BELL_R.r + 32, '#f9dd9c', 8);
+        txt('左右を同時に押す', W / 2, BELL_L.y + BELL_L.r + 115, 42, C.gold);
+      }
     }
   }
 
-  var notes, noteIdx, combo, hits, roundClock, halfCalled, lastHitL, lastHitR, hitFlashT;
+  var notes, noteIdx, combo, hits, roundClock, halfCalled, lastHitL, lastHitR, hitFlashT, pressL, pressR;
   var done, endWait, finished, ready, hitStop, shake;
 
   function buildNotes() {
@@ -94,7 +99,8 @@
       game.feedback.good(W * 0.5, H * 0.6, { text: combo >= 3 ? 'PERFECT' : 'GOOD', color: C.good });
       game.fx.burst(BELL_L.x, BELL_L.y, { color: C.gold, count: 12, speed: 300 });
       game.fx.burst(BELL_R.x, BELL_R.y, { color: C.gold, count: 12, speed: 300 });
-      game.audio.play('se_good', 0.3);
+      game.audio.tone(412, 0.20, { wave: 'sine', volume: 0.12 });
+      game.audio.tone(617, 0.20, { wave: 'sine', volume: 0.10 });
       hitStop = 0.1;
       if (!halfCalled && hits >= Math.ceil(NEEDED / 2)) { halfCalled = true; game.fx.popup('NICE', W * 0.5, H * 0.35, { color: C.gold, size: 32 }); game.audio.play('se_milestone', 0.3); }
       if (hits >= NEEDED && !finished) { ok = true; finished = true; finish(); }
@@ -110,7 +116,7 @@
 
   function initGame() {
     buildNotes(); noteIdx = 0; combo = 0; hits = 0; roundClock = 0; halfCalled = false;
-    lastHitL = null; lastHitR = null; hitFlashT = 0;
+    lastHitL = null; lastHitR = null; hitFlashT = 0; pressL = -Infinity; pressR = -Infinity;
     done = false; endWait = 0; finished = false; ready = 0.8; hitStop = 0; shake = 0;
   }
 
@@ -119,7 +125,9 @@
     if (state === S.RESULT) { state = S.ATTRACT; initGame(); demo.t = 0; return; }
   });
   game.onPress(function(x, y, id) {
-    if (state !== S.PLAYING || ready > 0) return;
+    if (state !== S.PLAYING || ready > 0 || hitStop > 0 || finished) return;
+    if (Math.hypot(x - BELL_L.x, y - BELL_L.y) <= BELL_L.r * 1.15) pressL = roundClock;
+    if (Math.hypot(x - BELL_R.x, y - BELL_R.y) <= BELL_R.r * 1.15) pressR = roundClock;
     game.audio.play('se_tap', 0.05);
   });
 
@@ -200,7 +208,14 @@
         var n = notes[i];
         if (n.resolved) continue;
         n.t += dt;
-        if (n.t >= APPROACH) resolveNote(n, game.touches || []);
+        var at = roundClock + APPROACH - n.t;
+        var pair = Math.abs(pressL - at) <= CHORD_WINDOW && Math.abs(pressR - at) <= CHORD_WINDOW &&
+          Math.abs(pressL - pressR) <= CHORD_WINDOW;
+        if (pair) {
+          resolveNote(n, [BELL_L, BELL_R]);
+          pressL = -Infinity; pressR = -Infinity;
+        } else if (n.t > APPROACH + CHORD_WINDOW) resolveNote(n, []);
+        if (finished) break;
       }
       if (roundClock >= TIME_LIMIT && !finished) {
         ok = hits >= NEEDED;

@@ -7,6 +7,7 @@
 // 世界観: 崩落坑道の案内人が、通路をふさぐ岩塊を叩き砕いて道を作り、囚われた探検者を安全地帯まで一本の経路で導く
 // 残るもの: 正誤(CLEAR/GAME OVER) + 通過した区間数
 // スタイル: NEO-RETRO
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

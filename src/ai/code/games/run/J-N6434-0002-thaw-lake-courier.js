@@ -7,6 +7,7 @@
 // 世界観: 春先の凍った湖で郵便配達人が、ひび割れて流れ出した氷盤を1枚ずつ跳び移り、対岸の灯台小屋へ郵便袋を届けきる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 渡った段数と拾った小包の数
 // スタイル: 90s HANDHELD COLOR
+// @art-direction: water
 
 (function (game) {
   var W = game.canvas.width;

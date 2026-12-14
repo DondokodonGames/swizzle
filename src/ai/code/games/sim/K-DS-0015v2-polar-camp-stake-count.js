@@ -7,6 +7,7 @@
 // 世界観: 吹雪の雪原の野営地で、極地探検隊員が相棒の立てたテントの杭を、目盛りの数ぴったりだけ掛矢で打ち込んで張り綱を締める
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・ぴったり打てた杭の本数・PERFECT/GOOD/MISS数・最大連続
 // スタイル: MODERN AD-GAME
+// @art-direction: ice
 var STYLE = { bg: ['#1f6fff', '#8fd8ff', '#eaf8ff'], main: ['#ff5a1f', '#ffd400', '#1a1a2e'], accent: ['#00d26a', '#ff2d6f'] };
 
 (function(game) {

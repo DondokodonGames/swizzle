@@ -1,12 +1,13 @@
 // D-20092012-0002-frozen-ally-breakout.js
 // フローズンレスキュー — 放り投げた温石を弧を描いて飛ばし、氷塊の奥の仲間を割って助け出す
 // 操作: 石を下に引いて放物線の角度と強さを決め、離して発射。石は氷塊に当たって割る
-// 終わり: 3投以内に仲間を覆う氷塊をすべて割れば成功。3投使い切って割れなければ失敗
+// 終わり: 3投以内に仲間を覆う氷塊をすべて割れば成功。3投使い切るか26秒以内に割れなければ失敗
 // @mechanic: trajectory
 // @theme: frozen_ally_rescue
 // 世界観: 吹雪の岩棚に閉じ込められた仲間。投げた温石の弧を読みながら、氷塊を順に割って助け出す
 // 残るもの: 正誤(CLEAR/GAME OVER) + 割った氷塊数
 // スタイル: 90s 16bit
+// @art-direction: ice
 
 (function(game) {
   var W = game.canvas.width;
@@ -27,6 +28,7 @@
 
   var GAME_TITLE = 'FROZEN RESCUE';
   var THROWS_TOTAL = 3;
+  var TIME_LIMIT = 26;
   var GROUND_Y = H * 0.82;
   var ANCHOR = { x: W * 0.24, y: H * 0.70 };
   var GRAVITY = 1650;
@@ -43,10 +45,18 @@
   }
 
   var ALLY_F = [
-    ['.##.', '####', '.##.', '#..#'],
-    ['.##.', '####', '.##.', '.##.'],
+    ['...KKK....','..KHHHK...','..KHHHK...','..KFFPK...',
+     '.KKSSSKK..','KCCSSCCCK.','KCCRCCCK..','.KCCCCK...',
+     '..KBKBK...','.KKK.KKK..'],
+    ['...KKK....','..KHHHKK..','..KHHHK...','..KFFPK...',
+     '..KSSSK..K','.KCSSCCKKF','KCCRCCCKK.','.KCCCCK...',
+     '..KBKBK...','.KKK.KKK..'],
   ];
-  var STONE_SPR = ['.#.', '###', '.#.'];
+  var ALLY_PAL = { K: C.ink, H: '#ed674e', F: '#f5cfac', P: '#433037',
+    S: '#f4cf75', C: '#559c8a', R: '#b5e6b6', B: '#45516a' };
+  var STONE_SPR = ['...OO...', '..OYYO..', '.OYYHYO.', '.OHHYYO.',
+    'OYYOYYSO', 'OSYYYYSO', '.OSSSSO.', '..OOOO..'];
+  var STONE_PAL = { O: '#60293e', S: '#aa403e', Y: C.stone, H: '#ffe6a2' };
 
   function buildBlocks() {
     // 仲間の前に立ちはだかる氷塊を3枚、縦に配置(手前→奥)
@@ -58,11 +68,11 @@
   }
 
   var throwIdx, blocks, broken, stone, pull, phase, settleT;
-  var done, endWait, finished, ready, hitStop, shake, milestoneShown;
+  var done, endWait, finished, ready, hitStop, shake, milestoneShown, timeLeft;
 
   function initGame() {
     throwIdx = 0; broken = 0; done = false; endWait = 0; finished = false;
-    ready = 0.8; hitStop = 0; shake = 0; milestoneShown = false;
+    ready = 0.8; hitStop = 0; shake = 0; milestoneShown = false; timeLeft = TIME_LIMIT;
     blocks = buildBlocks(); stone = null; pull = null; phase = 'aim'; settleT = 0;
   }
 
@@ -141,7 +151,7 @@
     movePull(x, y);
   });
   game.onRelease(function(x, y) {
-    if (state !== S.PLAYING || phase !== 'aim' || !pull) return;
+    if (state !== S.PLAYING || done || phase !== 'aim' || !pull) return;
     game.feedback.good(ANCHOR.x, ANCHOR.y, { text: '', sound: 'se_jump', count: 6, color: C.stone });
     releasePull();
   });
@@ -179,20 +189,49 @@
   }
 
   function bg() {
-    game.draw.gradient(0, H, [[0, C.skyTop], [1, C.skyBot]]);
-    game.draw.rect(0, GROUND_Y, W, H - GROUND_Y, C.snow);
-    for (var i = 0; i < 5; i++) game.draw.circle(W * (0.1 + i * 0.2), H * 0.15 + (i % 2) * 40, 3, '#ffffff88');
+    if (game.draw.hasImage && game.draw.hasImage('scene')) {
+      game.draw.image('scene', 0, 0, W, H);
+    } else {
+      game.draw.gradient(0, H, [[0, C.skyTop], [1, C.skyBot]]);
+      // Irregular ridgelines stay behind the arc and the rescue target.
+      for (var layer = 0; layer < 2; layer++) {
+        for (var x = 0; x < W; x += 8) {
+          var height = 96 + Math.abs(Math.sin(x * 0.0038 + layer * 1.6)) * 299
+            + Math.abs(Math.sin(x * 0.009 + layer)) * 84;
+          var top = GROUND_Y - height - (layer ? 0 : 283);
+          game.draw.rect(x, top, 8, GROUND_Y - top, layer ? '#29445d' : '#233954');
+          game.draw.rect(x, top, 8, layer ? 8 : 15, layer ? '#6390a5' : '#385775');
+        }
+      }
+      game.draw.rect(0, GROUND_Y, W, H - GROUND_Y, '#b7ccd2');
+      game.draw.rect(0, GROUND_Y - 10, W, 20, '#ebf2e9');
+    }
+    game.draw.line(0, GROUND_Y, W, GROUND_Y, '#cce6f0', 5);
+    for (var i = 0; i < 36; i++) {
+      var speed = 36 + i % 5 * 19;
+      var drift = (i * 197 + game.time.elapsed * speed) % (W + 80) - 40;
+      var y = H * 0.18 + ((i * 143 + game.time.elapsed * (17 + i % 7)) % (H * 0.68));
+      game.draw.line(drift, y, drift + 10 + i % 7, y + 2, '#a2c6db', 2);
+    }
+    for (var j = 0; j < 21; j++) {
+      game.draw.line(j * 77 % W, GROUND_Y + 26 + (j * 43) % 270,
+        j * 77 % W + 32, GROUND_Y + 30 + (j * 43) % 270, '#94b0bc', 3);
+    }
   }
 
   function drawScene() {
     var f = Math.floor(game.time.elapsed * 5) % 2;
-    game.draw.sprite(ALLY_F[f], { '#': C.ally }, ALLY.x, ALLY.y, 16, { anchor: 'center' });
+    game.draw.sprite(ALLY_F[f], ALLY_PAL, ALLY.x, ALLY.y, 11, { anchor: 'center' });
     for (var i = 0; i < blocks.length; i++) {
       var b = blocks[i];
       if (b.hp <= 0) continue;
-      game.draw.rect(b.x - b.w / 2, b.y - b.h / 2, b.w, b.h, C.ice, 0.85);
-      game.draw.rect(b.x - b.w / 2, b.y - b.h / 2, b.w, 8, C.snow, 0.6);
-      game.draw.line(b.x - b.w / 3, b.y - b.h / 3, b.x + b.w / 4, b.y + b.h / 4, C.iceDark, 3);
+      var left = b.x - b.w / 2, top = b.y - b.h / 2;
+      game.draw.rect(left, top, b.w, b.h, '#416980', 0.98);
+      game.draw.rect(left + 4, top + 4, b.w - 8, b.h - 9, C.ice, 0.86);
+      game.draw.rect(left + 4, top + 4, b.w - 8, 8, '#e6f5fb', 0.8);
+      game.draw.rect(left + b.w - 18, top + 12, 14, b.h - 17, C.iceDark, 0.61);
+      game.draw.line(left + 8, top + b.h * 0.34, left + b.w * 0.54, top + b.h * 0.14, '#d9f8ff', 5);
+      game.draw.line(left + 15, top + b.h * 0.54, left + b.w * 0.43, top + b.h * 0.41, '#d9f8ff', 3);
     }
   }
 
@@ -203,7 +242,7 @@
       game.draw.line(ANCHOR.x, ANCHOR.y, pull.x, pull.y, C.gold, 6);
       bx = ANCHOR.x; by = ANCHOR.y;
     }
-    game.draw.sprite(STONE_SPR, { '#': C.stone }, bx, by, 9, { anchor: 'center' });
+    game.draw.sprite(STONE_SPR, STONE_PAL, bx, by, 6, { anchor: 'center' });
   }
 
   game.onUpdate(function(dt) {
@@ -233,6 +272,10 @@
       return;
     }
 
+    if (!done) {
+      timeLeft = Math.max(0, timeLeft - dt);
+      if (timeLeft === 0) { pull = null; ok = false; finished = true; finish(); }
+    }
     if (done) {
       endWait -= dt;
       if (endWait <= 0) {
@@ -255,6 +298,8 @@
     drawScene();
     if (!finished || phase !== 'settle') drawStoneAndAim();
 
+    game.draw.rect(60, H * 0.135, W - 120, 14, C.ink, 0.86);
+    game.draw.rect(60, H * 0.135, (W - 120) * timeLeft / TIME_LIMIT, 14, timeLeft <= 5 ? C.bad : C.ice);
     txt('THROW ' + Math.min(throwIdx + 1, THROWS_TOTAL) + ' / ' + THROWS_TOTAL, W / 2, H * 0.06, 28, C.white);
     txt(broken + ' / ' + blocks.length, W / 2, H * 0.10, 26, C.gold);
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.42, 58, C.gold);

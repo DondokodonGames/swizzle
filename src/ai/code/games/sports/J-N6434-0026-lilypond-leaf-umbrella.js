@@ -7,6 +7,7 @@
 // 世界観: 蓮池の上を渡る凧船から、カエルの配達見習いが葉っぱの傘で飛び降り、傘を開いている時間だけ風に流されて、浮き葉の的の中心へ降り立つ
 // 残るもの: 正誤(CLEAR/GAME OVER) + 3回の着地精度の合計点
 // スタイル: PIXEL HD
+// @art-direction: water
 
 (function(game) {
   var W = game.canvas.width;

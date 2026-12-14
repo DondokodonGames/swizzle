@@ -7,6 +7,7 @@
 // 世界観: 縁日の広場でキツネの大道絵師が、閉店の鐘が鳴るまでにチョークの輪を塗りきる一発芸
 // 残るもの: 正誤(CLEAR/GAME OVER) + 塗れた面積%
 // スタイル: 2000s ARCADE POP
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;

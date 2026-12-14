@@ -7,6 +7,7 @@
 // 世界観: 暗い砂丘のコース。段差を跳ぶたび、機体が空中で回転する。針がまん中(水平)に来た瞬間だけ着地を合わせられる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 着地成功数
 // スタイル: 90s PRE-RENDER
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;   // 1080
@@ -37,7 +38,7 @@
   }
 
   var CX = W / 2, DIAL_Y = H * 0.36, DIAL_R = 160;
-  var BUGGY_SPRITE = ['.##.', '####', '#..#'];
+  var BUGGY_SPRITE = ['...kkk...','..kwwsk..','.krsssr.k','kgbbbbggk','kkkbbkkkk','.kk...kk.'];
 
   function duneBg() {
     game.draw.gradient(0, H, [[0, C.sky1], [0.5, C.sky2], [1, '#050403']]);
@@ -47,6 +48,11 @@
   }
 
   function normAngle() { return ((angle % 1) + 1) % 1; } // 0..1 = 0..360deg
+
+  function canLand() {
+    var delta = (normAngle() + 0.5) % 1 - 0.5;
+    return Math.abs(delta) < SAFE_HALF;
+  }
 
   function drawDial() {
     game.draw.circle(CX, DIAL_Y, DIAL_R, C.ink, 0.5);
@@ -60,9 +66,10 @@
     }
     var na = normAngle();
     var nx = CX + Math.cos((na - 0.25) * Math.PI * 2) * DIAL_R, ny = DIAL_Y + Math.sin((na - 0.25) * Math.PI * 2) * DIAL_R;
-    game.draw.line(CX, DIAL_Y, nx, ny, C.white, 8);
+    game.draw.line(CX, DIAL_Y, nx, ny, canLand() && !resolved ? '#d7f3a3' : C.white, 8);
     game.draw.circle(CX, DIAL_Y, 20, C.gold);
-    game.draw.sprite(BUGGY_SPRITE, { '#': C.buggy }, CX, DIAL_Y, 18, { anchor: 'center' });
+    game.draw.sprite(BUGGY_SPRITE, { k: '#2e283c', g: '#558d97', b: C.buggy, w: '#f0d2a1', s: '#96b9b9', r: '#8c6575' },
+      CX, DIAL_Y, 16, { anchor: 'center' });
   }
 
   function newJump() {
@@ -78,15 +85,13 @@
   function tapNow() {
     if (done || ready > 0 || hitStop > 0 || resolved) return;
     hitStop = 0.06;
-    var na = normAngle();
-    var d = na - (-0.25 + 1) % 1; d = ((d + 1.5) % 1) - 0.5;
-    var ok2 = Math.abs(d) < SAFE_HALF;
+    var ok2 = canLand();
     resolved = true;
     if (ok2) {
       landed++;
       game.feedback.good(CX, DIAL_Y, { text: 'CLEAN', color: C.good });
       game.fx.burst(CX, DIAL_Y, { color: C.gold, count: 14, speed: 340 });
-      game.audio.play('se_success', 0.4);
+      game.audio.tone(455 + landed * 55, 0.16, { wave: 'triangle', volume: 0.16, slide: 90 });
     } else {
       game.feedback.bad(CX, DIAL_Y, { text: 'CRASH' });
       shake = 0.15;
@@ -116,10 +121,8 @@
     var cyc = demo.t % 1.4;
     demo.angle = (cyc * SPIN_SPEED) % 1;
     angle = demo.angle;
-    var na = normAngle();
-    var d = ((na - (-0.25 + 1) % 1 + 1.5) % 1) - 0.5;
-    demo.press = Math.abs(d) < SAFE_HALF && cyc > 0.2;
-    if (demo.press && Math.abs(d) < SAFE_HALF * 0.6) { game.feedback.good(CX, DIAL_Y, { text: 'CLEAN', color: C.good }); game.fx.burst(CX, DIAL_Y, { color: C.gold, count: 10, speed: 300 }); }
+    demo.press = canLand() && cyc > 0.2;
+    if (demo.press && Math.abs((normAngle() + 0.5) % 1 - 0.5) < SAFE_HALF * 0.6) { game.feedback.good(CX, DIAL_Y, { text: 'CLEAN', color: C.good }); game.fx.burst(CX, DIAL_Y, { color: C.gold, count: 10, speed: 300 }); }
   }
 
   game.onUpdate(function(dt) {

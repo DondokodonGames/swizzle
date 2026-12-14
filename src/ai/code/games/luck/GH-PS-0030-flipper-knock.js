@@ -7,6 +7,7 @@
 // 世界観: 小さな盤の中、3つの的が高さ違いで並ぶ。ためた分だけ玉が高く飛ぶ。的の高さぴったりで離せば倒せる
 // 残るもの: 倒した数(SCORE) + 挑戦した的の数
 // スタイル: 2010s FLAT MOBILE
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;   // 1080
@@ -53,7 +54,10 @@
     charging = false; power = 0; ballY = LAUNCH_Y; flying = false; resolved = false;
   }
 
+  var PLAY_LIMIT = 22, playTimeLeft;
+
   function initGame() {
+    playTimeLeft = PLAY_LIMIT;
     shotIdx = 0; knocked = 0;
     for (var i = 0; i < TARGETS.length; i++) TARGETS[i].down = false;
     done = false; endWait = 0;
@@ -158,6 +162,14 @@
     }
 
     // ── PLAYING ──
+    if (!done) {
+      playTimeLeft = Math.max(0, playTimeLeft - dt);
+      if (playTimeLeft === 0) {
+        charging = false; flying = false;
+        finish();
+      }
+    }
+
     if (done) {
       endWait -= dt;
       if (endWait <= 0) { state = S.RESULT; game.end.record(finalScore, { label: knocked + '/' + TARGETS.length }); }
@@ -183,6 +195,7 @@
     txt(shotIdx + ' / ' + TARGETS.length, W / 2, H * 0.75, 34, C.ink);
 
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.60, 60, C.gold);
+    if (!done && playTimeLeft <= 5) txt(String(Math.ceil(playTimeLeft)), W - 94, H * 0.17, 43, C.ink);
   });
 
   game.onStart(function() {

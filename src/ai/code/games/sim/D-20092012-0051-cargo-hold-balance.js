@@ -7,6 +7,7 @@
 // 世界観: 新しい航路を開く輸送機の積み込み場。次々積まれる荷で傾く機体を、係員が左右の重心操作で水平に保ち続ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 無事に積み終えた荷の個数
 // スタイル: 90s LOW POLY
+// @art-direction: water
 
 (function(game) {
   var W = game.canvas.width;

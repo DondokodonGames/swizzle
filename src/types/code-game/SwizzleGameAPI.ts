@@ -102,6 +102,8 @@ export interface SwizzleGameAPI {
 
   draw: {
     clear(color?: string): void;
+    /** True when the image is ready to draw. */
+    hasImage(id: string): boolean;
     image(id: string, x: number, y: number, w: number, h: number, rotation?: number): void;
     rect(x: number, y: number, w: number, h: number, color: string, alpha?: number): void;
     circle(x: number, y: number, r: number, color: string, alpha?: number): void;

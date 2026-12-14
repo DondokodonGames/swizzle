@@ -7,6 +7,7 @@
 // 世界観: 冬の終わりの石の防波堤の突端で、見張り番の子ペンギンが、左右の水路から同時に押し寄せる二つの波の高さを見比べて低いほうの杭へ跳び移り、満ち潮が引くまで足場に残る
 // 残るもの: 正誤(CLEAR/GAME OVER) + しのいだ波の数・即決(PERFECT)数・ミス数
 // スタイル: 1BIT INK
+// @art-direction: water
 
 (function(game) {
   var W = game.canvas.width;

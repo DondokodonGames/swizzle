@@ -7,6 +7,7 @@
 // 世界観: 短時間の局地戦闘区画に単独で投入された特殊部隊員が、出現する敵ドローンを狙い撃ちしながら散らばる補給ケースを回収し、時間内に規定戦果を挙げる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 稼いだ戦果
 // スタイル: MODE7 PSEUDO
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;

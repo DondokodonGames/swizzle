@@ -7,6 +7,7 @@
 // 世界観: 濃霧の入江への上陸作戦。交差するサーチライトの死角に合わせ、輸送艇から兵員ボートを落として防衛拠点の物見台を制圧する上陸指揮官
 // 残るもの: 正誤(CLEAR/GAME OVER) + 上陸させた隻数
 // スタイル: HD POST 3D
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;

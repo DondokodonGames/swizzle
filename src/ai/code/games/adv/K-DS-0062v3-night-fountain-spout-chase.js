@@ -7,6 +7,7 @@
 // 世界観: 夏の夜の噴水広場で、長靴をはいた子どもが、裏拍で次々に口を移して噴き上がる床噴水を追いかけ、噴き上がった口を拍の頭で踏んではしぶきを浴びてはしゃぐ
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・PERFECT/GOOD/MISS数・最大コンボ・大跳びの成功数
 // スタイル: NEO-RETRO
+// @art-direction: water
 var STYLE = { bg: ['#0c0c22', '#1d1f45'], main: ['#2c2f5c', '#6c70b0', '#9ff3ff'], accent: ['#ff3d6e', '#ffd86b'] };
 
 (function (game) {

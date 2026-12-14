@@ -7,6 +7,7 @@
 // 世界観: 岩塩を掘る古い坑道の奥で、ヘルメットの坑夫がランタンの灯を細い坑道からはみ出さないよう拍の速さで運び、暗い切羽で待つ仲間に明かりを届ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・届いた木枠の数・PERFECT/GOOD/MISS数・最大連続・残りの灯
 // スタイル: 90s 16bit
+// @art-direction: stone
 var STYLE = { bg: ['#140c1c', '#2a1838'], main: ['#a86a32', '#8a6a78', '#ffd05a'], accent: ['#ff9a2a', '#5ab4ff'] };
 
 (function (game) {

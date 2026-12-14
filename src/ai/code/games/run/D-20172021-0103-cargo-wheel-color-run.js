@@ -7,6 +7,7 @@
 // 世界観: 山道を行く荷馬車の御者が、荷台の色付きドラムを回して関所ごとの指定色を真上に揃え、積み荷を崩さず峠の関所を通り抜ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 保った積み荷の数
 // スタイル: MODE7 PSEUDO
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

@@ -7,6 +7,7 @@
 // 世界観: 雪深い冬の夜の囲炉裏端で、綿入れを着た老人が炉縁に並べた栗を指で弾いて灰の上を転がし、火を避けながら光った窪みに落として焼き栗を仕込んでいく
 // 残るもの: 正誤(CLEAR/GAME OVER・TIME UP) + 仕込んだ栗の数・ぴったりの数・はぜさせた数・スコア
 // スタイル: PIXEL HD
+// @art-direction: ice
 
 (function (game) {
   var STYLE = { bg: ['#1a1210', '#3a2418', '#5a3a26'], main: ['#b8aaa0', '#8a7e76', '#d8ccc0'], accent: ['#ff8a2a', '#ffd25a', '#c8402a'] };

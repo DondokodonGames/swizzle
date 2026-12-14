@@ -7,6 +7,7 @@
 // 世界観: 雪解けの急流で、客を乗せたゴムボートの船頭が、奥から迫る岩の脇をわざとぎりぎりにすり抜けて客を沸かせながら下流の淵まで下る
 // 残るもの: 正誤(CLEAR/GAME OVER) + 歓声スコア・PERFECT数・最大連続・残った空気室
 // スタイル: MODE7 PSEUDO
+// @art-direction: ice
 
 (function(game) {
   var W = game.canvas.width;

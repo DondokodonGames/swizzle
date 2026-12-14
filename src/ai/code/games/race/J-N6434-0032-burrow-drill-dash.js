@@ -7,6 +7,7 @@
 // 世界観: 地底温泉組合の見習い運転士が、手回しドリルの掘削車で硬い岩盤の割れ目を縫い、制限時間内に源泉の湯脈まで一番乗りで掘り抜く
 // 残るもの: 正誤(CLEAR/GAME OVER) + 掘った深さ・拾った鉱石数
 // スタイル: 70s MONO
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;
@@ -69,7 +70,7 @@
     digVel = Math.min(760, digVel + IMPULSE);
     spin += 1;
     dust.push({ x: drillX + game.random(-40, 40), y: DRILL_Y + TIP, vx: game.random(-160, 160), vy: game.random(-260, -80), life: 0.5 });
-    if (state === S.PLAYING) game.audio.tone(strokes % 2 ? 'C3' : 'G2', 0.05, { wave: 'sawtooth', volume: 0.05 });
+    if (state === S.PLAYING) game.audio.tone(112 + digVel * 0.14, 0.06, { wave: 'triangle', volume: 0.12, slide: -36 });
   }
 
   function rubInput(x, y) {
@@ -151,6 +152,9 @@
       if (wd < 0) { game.draw.rect(0, y, W, 48, '#3b4a66', 0.5); continue; }
       var band = BANDS[Math.floor(wd / 900) % BANDS.length];
       game.draw.rect(0, y, W, 48, band, 0.12 + 0.05 * ((Math.floor(wd / 48) % 2)));
+      var seamX = (Math.floor(wd / 48) * 173) % W;
+      game.draw.line(seamX, y + 5, seamX + 42, y + 24, C.grey, 3, 0.38);
+      game.draw.line(seamX + 42, y + 24, seamX + 65, y + 47, C.grey, 3, 0.38);
       for (var k = 0; k < 6; k++) {
         var dx = ((k * 197 + Math.floor(wd / 48) * 131) % W);
         game.draw.circle(dx, y + 24, 3, C.grey, 0.5);
@@ -205,6 +209,16 @@
     var wob = Math.sin(t * 7) * 3 + (stall > 0 ? Math.sin(t * 60) * 10 : 0);
     var frame = Math.floor(spin) % 2 === 0 ? CART_A : CART_B;
     game.draw.sprite(frame, CART_PAL, drillX + wob, DRILL_Y + Math.cos(t * 5) * 3, 17, { anchor: 'center' });
+    var seam = nextSlab();
+    if (seam && seam.d - (depth + TIP) < 500) {
+      var edge = seam.gw / 2 - HALF_W;
+      var align = Math.abs(drillX - seam.gx) <= edge;
+      var sy = DRILL_Y + TIP;
+      var marker = align ? C.cyan : C.amber;
+      game.draw.line(seam.gx - edge, sy, seam.gx + edge, sy, marker, 5);
+      game.draw.line(seam.gx - edge, sy - 25, seam.gx - edge, sy + 14, marker, 5);
+      game.draw.line(seam.gx + edge, sy - 25, seam.gx + edge, sy + 14, marker, 5);
+    }
     var bitCol = Math.floor(spin + t * digVel * 0.02) % 2 === 0 ? C.amber : C.white;
     game.draw.sprite(BIT, { '#': bitCol }, drillX + wob, DRILL_Y + TIP + 4, 20, { anchor: 'center' });
     for (var i = 0; i < dust.length; i++) game.draw.circle(dust[i].x, dust[i].y, 8, C.amber, Math.max(0, dust[i].life * 2));
@@ -224,7 +238,8 @@
       var on = i / 9 < lit;
       game.draw.rect(120 + i * 100, y0 + 40, 70, h - 80, on ? C.amber : C.dim, on ? 0.8 : 0.3);
     }
-    var ay = Math.sin(t * 10) * 22;
+    txt('上下にこする', W / 2, y0 + h * 0.57, 38, C.white);
+    var ay = Math.sin(t * 10) * 18;
     game.draw.sprite(['..#..', '.###.', '#####'], { '#': C.white }, W / 2, y0 + h * 0.3 + ay, 10, { anchor: 'center', alpha: 0.6 });
     game.draw.sprite(['#####', '.###.', '..#..'], { '#': C.white }, W / 2, y0 + h * 0.72 - ay, 10, { anchor: 'center', alpha: 0.6 });
   }

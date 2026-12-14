@@ -7,6 +7,7 @@
 // 世界観: 見習い魔導士が、ひび割れた石巨人の最後の一戦に挑む。核に残る亀裂の数ぴったりを打ち抜けば砕け散る一撃必殺の間合い
 // 残るもの: 正誤(CLEAR/GAME OVER) + 打った回数と正解の耐久
 // スタイル: MODE7 PSEUDO
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

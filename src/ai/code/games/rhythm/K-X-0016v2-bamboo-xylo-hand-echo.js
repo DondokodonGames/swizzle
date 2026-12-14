@@ -7,6 +7,7 @@
 // 世界観: 竹琴の工房で、弟子が師匠の打った左右の竹の順を覚え、打ち終わった直後に同じ順・同じ拍で自分の竹琴を打ち返して音合わせの稽古をつける
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・返せた打数・PERFECT/GOOD/MISS数・きれいに返したラウンド数・最大連続
 // スタイル: 8bit HANDHELD
+// @art-direction: foliage
 var STYLE = { bg: ['#9bbc0f', '#8bac0f'], main: ['#0f380f', '#306230', '#8bac0f'], accent: ['#9bbc0f', '#306230'] };
 
 (function (game) {

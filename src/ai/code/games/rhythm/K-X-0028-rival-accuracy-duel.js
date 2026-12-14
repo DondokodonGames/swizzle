@@ -7,6 +7,7 @@
 // 世界観: 一台の筐体を上下に分けた対戦演奏台。同じ譜面が上下同時に流れ、上段のライバルと下段の自分、正確に打てた分だけ得点が積み上がる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 自分とライバルの得点
 // スタイル: HD POST 3D
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;

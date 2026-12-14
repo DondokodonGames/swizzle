@@ -7,6 +7,7 @@
 // 世界観: 縁日の福引き所。景品係が呼び込む中、挑戦者が次々渡されるチケットを制限時間内に力強く引き裂いて当たりを確かめる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 開封できた枚数
 // スタイル: 2000s ARCADE POP
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

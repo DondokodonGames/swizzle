@@ -7,6 +7,7 @@
 // 世界観: 荒野の井戸守り。左右のハンドルを交互に押して発光水をくみ上げ、忍び寄る渇きの影が届く前に水位計を満たす
 // 残るもの: 正誤(CLEAR/GAME OVER) + くみ上げた水位%
 // スタイル: 70s MONO
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

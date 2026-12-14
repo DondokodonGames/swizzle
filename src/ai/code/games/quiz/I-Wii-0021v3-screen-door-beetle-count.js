@@ -7,6 +7,7 @@
 // 世界観: 夏の夜、縁側の網戸の前で、虫好きの少女が吊るした灯りを揺らし、寄ってきて網戸にとまるカブトムシだけを数え(ガやクワガタは数えない)、桟の目盛りに灯りを掛けて頭数を記録する
 // 残るもの: 正誤(CLEAR/GAME OVER) + 正しく数えた夜の数・スコア
 // スタイル: TOON SHADE
+// @art-direction: light
 
 (function (game) {
   var W = game.canvas.width;

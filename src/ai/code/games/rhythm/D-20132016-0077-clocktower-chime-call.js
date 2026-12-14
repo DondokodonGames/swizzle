@@ -7,6 +7,7 @@
 // 世界観: 塔の鐘つき見習いが、落ちてくる鐘のタイミングに合わせて綱を引き、正しい拍で鳴らし続ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 良判定で鳴らした鐘の数
 // スタイル: 90s 16bit
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;
@@ -40,12 +41,17 @@
   }
 
   var BELL_SPRITE = ['.###.', '#####', '#####', '#####', '..#..'];
-  var RINGER_SPRITE = ['..##..', '.####.', '..##..', '.####.', '#.##.#'];
+  var RINGER_SPRITE = ['...kkkk...','..khhhhk..','..kswwsk..','...kssk...','.kkbbbbkk.','ksbbbbbbsk','..kbbbbk..','..kk..kk..'];
 
   function bg() {
     game.draw.gradient(0, H, [[0, C.sky1], [0.6, C.sky2], [1, C.tower]]);
     for (var i = 0; i < 5; i++) {
-      game.draw.rect(W * 0.1 + i * W * 0.2, H * 0.1, 10, H * 0.55, C.towerDark, 0.4);
+      var sx = W * 0.1 + i * W * 0.2;
+      game.draw.rect(sx, H * 0.1, 10, H * 0.55, C.towerDark, 0.4);
+      for (var course = 1; course <= 5; course++) {
+        var yy = 260 + course * 156 + i % 2 * 29;
+        game.draw.line(sx + 9, yy, sx + 94, yy, '#755b63', 4, 0.5);
+      }
     }
     var pulse = 0.03 + 0.03 * Math.sin(game.time.elapsed * 1.3);
     game.draw.rect(0, 0, W, H, '#ffffff', pulse);
@@ -83,7 +89,7 @@
     if (pxDist < 60) {
       n.resolved = true; n.judged = 'good'; hits++; comboJudged++;
       game.feedback.good(LANE_X, HIT_Y, { text: comboJudged >= 3 ? 'PERFECT' : 'GOOD', color: C.good });
-      game.audio.play('se_good', 0.4);
+      game.audio.tone(360 + hits * 36, 0.23, { wave: 'sine', volume: 0.18, slide: -34 });
       hitStop = 0.05;
       if (hits === Math.ceil(TOTAL / 2)) { game.fx.popup('COMBO', LANE_X, HIT_Y - 200, { color: C.gold, size: 40 }); game.audio.play('se_milestone', 0.35); }
     } else if (pxDist < 130) {
@@ -114,13 +120,18 @@
 
   function drawScene(list, ringerLean) {
     bg();
-    game.draw.sprite(RINGER_SPRITE, { '#': C.bell }, W * 0.5, H * 0.82 + Math.sin(game.time.elapsed * 1.4) * 6, 24, { anchor: 'center', flipX: ringerLean < 0 });
+    game.draw.sprite(RINGER_SPRITE, { k: '#493344', h: '#e0ae69', s: '#dcab91', w: '#f6dfb0', b: '#709392' },
+      W * 0.5, H * 0.82 + Math.sin(game.time.elapsed * 1.4) * 6, 17, { anchor: 'center', flipX: ringerLean < 0 });
     for (var i = 0; i < list.length; i++) {
       var n = list[i];
       if (n.resolved && n.judged !== '') continue;
       var y = noteY(n);
       var col = n.judged === 'good' ? C.good : n.judged === 'bad' ? C.bad : C.bell;
       game.draw.sprite(BELL_SPRITE, { '#': col }, LANE_X, y, 22, { anchor: 'center' });
+      if (!n.resolved && Math.abs(y - HIT_Y) < 60) {
+        game.draw.line(LANE_X - 116, HIT_Y + 28, LANE_X - 65, HIT_Y + 28, '#fff1b5', 7);
+        game.draw.line(LANE_X + 65, HIT_Y + 28, LANE_X + 116, HIT_Y + 28, '#fff1b5', 7);
+      }
     }
   }
 

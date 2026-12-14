@@ -7,6 +7,7 @@
 // 世界観: 風船をいくつも結んだ手作りカートを走らせる少年が、飛来する棘の枝や石を避け続け風船を守り抜きゴールを目指す
 // 残るもの: 正誤(CLEAR/GAME OVER) + 守り切った風船数
 // スタイル: 80s ISO
+// @art-direction: water
 
 (function(game) {
   var W = game.canvas.width;
@@ -36,8 +37,8 @@
     game.draw.text(str, x, y, { size: sz, color: color, bold: true, align: align || 'center' });
   }
 
-  var CART_SPR = ['.##.', '####', '####', '.##.'];
-  var HAZ_SPR = ['#.#', '###', '#.#'];
+  var CART_SPR = ['...kkkk...','..khhhhk..','..kswssk..','.kksssskk.','k########k','k#g#g#g#gk','.k######k.','..kkkkkk..'];
+  var HAZ_SPR = ['.....k....','..k..bh...','..hb.h..k.','...bhb.h..','..kbbhb...','....bhb...','...h.bb...','..k..k....'];
 
   var lane, hazards, balloonsLeft, runClock, halfCalled, spawnTimer;
   var done, endWait, finished, ready, hitStop, shake;
@@ -46,6 +47,11 @@
     var pulse = 0.03 + 0.03 * Math.sin(game.time.elapsed * 1.3);
     game.draw.gradient(0, H, [[0, C.bg], [1, C.bg2]]);
     game.draw.rect(0, 0, W, H, '#ffffff', pulse * 0.2);
+    for (var cloud = 0; cloud < 17; cloud++) {
+      var xx = (cloud * 229 + 43) % W;
+      var yy = (cloud * 149 + game.time.elapsed * 78) % H;
+      for (var puff = 0; puff < 3; puff++) game.draw.circle(xx + puff * 33, yy + puff % 2 * 12, 23 + puff * 4, '#fff3df', 0.16);
+    }
     for (var i = 0; i < LANES; i++) {
       game.draw.rect(LANE_X[i] - 90, H * 0.2, 180, H * 0.62, C.lane, 0.5);
       game.draw.rect(LANE_X[i] - 92, H * 0.2, 4, H * 0.62, C.laneEdge, 0.6);
@@ -58,20 +64,28 @@
     var colors = [C.balloon1, C.balloon2, C.balloon3];
     for (var b = 0; b < bcount; b++) {
       var by = CART_Y - 110 - b * 55 + Math.sin(game.time.elapsed * 3 + b) * 6;
-      game.draw.circle(x + (b - 1) * 30, by, 26, colors[b % 3]);
+      var bx = x + (b - 1) * 30;
+      game.draw.circle(bx + 3, by + 4, 29, '#584161', 0.65);
+      game.draw.circle(bx, by, 26, colors[b % 3]);
+      game.draw.circle(bx - 8, by - 8, 7, '#fff4d4', 0.85);
       game.draw.line(x + (b - 1) * 30, by + 24, x, CART_Y - 30, colors[b % 3], 3);
     }
-    game.draw.sprite(CART_SPR, { '#': C.cart }, x, CART_Y, 22, { anchor: 'center' });
+    game.draw.sprite(CART_SPR, { '#': C.cart, k: '#43364f', h: '#eac582', s: '#e9b5a2', w: '#fff0d3', g: '#80565b' }, x, CART_Y, 13, { anchor: 'center' });
   }
 
   function drawHazards() {
     for (var i = 0; i < hazards.length; i++) {
       var hz = hazards[i];
-      var alpha = hz.warn > 0 ? (0.3 + 0.4 * Math.sin(game.time.elapsed * 20)) : 1;
+      var hx = LANE_X[hz.lane];
+      var alpha = hz.warn > 0 ? 0.5 + 0.25 * Math.sin(game.time.elapsed * 20) : 1;
+      if (hz.warn > 0 || hz.y < CART_Y - 45) {
+        game.draw.line(hx - 29, CART_Y + 56, hx + 29, CART_Y + 114, C.bad, 8);
+        game.draw.line(hx + 29, CART_Y + 56, hx - 29, CART_Y + 114, C.bad, 8);
+      }
       if (hz.warn > 0) {
         game.draw.rect(LANE_X[hz.lane] - 90, H * 0.24, 180, 40, C.bad, alpha * 0.5);
       } else {
-        game.draw.sprite(HAZ_SPR, { '#': C.hazard }, LANE_X[hz.lane], hz.y, 16, { anchor: 'center' });
+        game.draw.sprite(HAZ_SPR, { k: '#713849', b: C.hazard, h: '#f0b38b' }, hx, hz.y, 16, { anchor: 'center' });
       }
     }
   }
@@ -87,7 +101,7 @@
     var nl = Math.max(0, Math.min(LANES - 1, lane + dir));
     if (nl === lane) { game.audio.play('se_tap', 0.06); return; }
     lane = nl;
-    game.audio.play('se_tap', 0.15);
+    game.audio.tone(dir < 0 ? 370 : 530, 0.10, { wave: 'triangle', volume: 0.14, slide: 88 });
   }
 
   game.onTap(function(x, y) {

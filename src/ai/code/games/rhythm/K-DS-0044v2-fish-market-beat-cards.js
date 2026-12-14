@@ -7,6 +7,7 @@
 // 世界観: 夜明けの魚市場の競り場で、見習いの仲買人が、競り人が鈴で打ち鳴らした拍子と同じ型の拍札を並んだ札の中から二枚探し出し、返しの小節で重ねて高く掲げる
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・そろえた対の数・PERFECT/GOOD/MISS数
 // スタイル: SKEUOMORPH
+// @art-direction: water
 
 (function(game) {
   var STYLE = { bg: ['#7a5232', '#4a3020', '#2e1c10'], main: ['#f4e7c9', '#2e4a3c', '#c99a3e'], accent: ['#d2462e', '#ffffff'] };
@@ -272,21 +273,21 @@
   }
 
   // ---- 入力 ----
-  game.onPress(function(x, y) {
+  game.onPress(function(x, y, id) {
     if (state !== S.PLAYING || over || readyT > 0 || !running) return;
     var idx = cardAt(x, y, -1, 0);
     if (idx < 0) { game.audio.tone(160, 0.04, { wave: 'square', volume: 0.04 }); return; }
-    grab(idx, x, y);
+    if (grab(idx, x, y) === 'ok') drag.id = id;
   });
-  game.onMove(function(x, y) {
-    if (state !== S.PLAYING || !drag) return;
+  game.onMove(function(x, y, id) {
+    if (state !== S.PLAYING || !drag || drag.id !== id) return;
     drag.fx = x; drag.fy = y;
     // 持った札がほかの札の上に来たら紙の擦れる音で知らせる
     var over2 = cardAt(x + drag.ox, y + drag.oy, drag.idx, 30);
     if (over2 !== drag.hover) { drag.hover = over2; if (over2 >= 0) game.audio.tone(520, 0.025, { wave: 'triangle', volume: 0.04 }); }
   });
-  game.onRelease(function(x, y) {
-    if (state !== S.PLAYING || !drag || over) return;
+  game.onRelease(function(x, y, id) {
+    if (state !== S.PLAYING || !drag || drag.id !== id || over) return;
     game.audio.tone(240, 0.04, { wave: 'triangle', volume: 0.06 });
     drop(x, y);
   });
@@ -512,6 +513,14 @@
 
   function drawLamps() {
     var rel = relBeat();
+    var offset = songT - respHead();
+    var canGrab = running && hitStop <= 0 && !rs.failed && !rs.grabbed && Math.abs(offset) <= GOOD_W;
+    var canDrop = running && hitStop <= 0 && !!drag && Math.abs(offset - 2 * SPB) <= GOOD_W;
+    if (running && !rs.done && !rs.failed) {
+      var hint = canGrab ? 'いま同じ型の札をつまむ' : canDrop ? 'いま重ねて離す' :
+        drag ? 'もう一枚へ運び、3拍目で離す' : '黒板と同じ型を二枚探す';
+      label(hint, W / 2, LAMP_Y - 86, 38, canGrab || canDrop ? C.brass : C.white);
+    }
     game.draw.rect(60, LAMP_Y - 70, W - 120, 140, '#000000', 0.25);
     game.draw.rect(60, LAMP_Y - 70, W - 120, 8, C.white, 0.08);
     for (var k = 0; k < 8; k++) {
@@ -522,7 +531,8 @@
       var blink = false;
       if (k === 4 && rs.cue && !rs.grabbed && !rs.failed && rel === 3) blink = Math.floor(game.time.elapsed * 12) % 2 === 0;
       if (k === 6 && drag && rel >= 4 && rel < 6) blink = Math.floor(game.time.elapsed * 12) % 2 === 0;
-      glossBtn(x, LAMP_Y, cur ? 44 : 38, blink ? C.white : col, cur);
+      var cue = (k === 4 && canGrab) || (k === 6 && canDrop);
+      glossBtn(x, LAMP_Y, cur || cue ? 44 : 38, cue ? C.brass : blink ? C.white : col, cur || cue);
       if (k === 4) game.draw.circle(x, LAMP_Y, 12, C.ink, 0.8);
       if (k === 6) { game.draw.rect(x - 18, LAMP_Y - 14, 26, 18, C.ink, 0.8); game.draw.rect(x - 8, LAMP_Y - 4, 26, 18, C.ink, 0.8); }
       if (rs.failed && k >= 4) game.draw.rect(x - 22, LAMP_Y - 5, 44, 10, C.red, 0.8);

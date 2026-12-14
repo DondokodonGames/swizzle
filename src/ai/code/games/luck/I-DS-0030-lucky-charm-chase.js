@@ -7,6 +7,7 @@
 // 世界観: 夜店の福引き屋台。転がり出た縁起玉が逃げ回り、店番の子どもが連続タップで追いつめて捕まえる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 詰めた距離%
 // スタイル: 2000s ARCADE POP
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

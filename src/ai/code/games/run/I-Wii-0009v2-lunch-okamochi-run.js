@@ -7,6 +7,7 @@
 // 世界観: 昼どきのオフィス街で、出前持ちがラーメンの入った岡持ちを抱えて歩道の段差とコーンを跳び越え、スープをこぼさないまま配達先のビルまで走り抜ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア(残ったスープ%・PERFECT跳び数・つまずき数)
 // スタイル: 70s VECTOR
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

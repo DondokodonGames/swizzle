@@ -7,6 +7,7 @@
 // 世界観: 出発間際の開拓キャラバンの資材係が、荷台に積まれた同格の資材クレートをつなぎ合わせて上位の建材へ融合させ、隊列が動く前に規定数を仕上げる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 融合させた上位クレート数
 // スタイル: 2000s ARCADE POP
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;

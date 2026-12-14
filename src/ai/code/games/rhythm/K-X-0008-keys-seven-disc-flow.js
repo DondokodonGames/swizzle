@@ -7,6 +7,7 @@
 // 世界観: 鍵盤と円盤が並ぶ演奏デッキ。片手で7つの鍵盤を渡り歩きながら、もう一方の手で合間に光る円盤を弾いて流れを繋ぐ
 // 残るもの: 正誤(CLEAR/GAME OVER) + こなせた運びの数
 // スタイル: HD POST 3D
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;

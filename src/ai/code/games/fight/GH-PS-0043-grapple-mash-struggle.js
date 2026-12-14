@@ -7,6 +7,7 @@
 // 世界観: 薄暗い酒場の卓、組んだ腕がせめぎ合う。連打を止めると自然に押し戻され、相手の血管が光ると渾身の一押しが来る。決着がつかなければ最後の力比べで決まる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 総タップ数 + 耐えたバースト数
 // スタイル: 80s ISO
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;   // 1080

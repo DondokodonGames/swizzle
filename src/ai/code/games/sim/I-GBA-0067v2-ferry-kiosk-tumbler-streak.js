@@ -7,6 +7,7 @@
 // 世界観: 冬の連絡船の売店で、売り子の娘が、波の揺れで棚から倒れていく起き上がり人形を揺り返しの瞬間に次々と起こし、続けて起こすほど売り場がにぎわう
 // 残るもの: 正誤(CLEAR/GAME OVER) + 立て直した数・最大連続・最高倍率・落とした数・スコア
 // スタイル: MODERN AD-GAME
+// @art-direction: water
 
 (function (game) {
   var STYLE = { bg: ['#1e88e5', '#64c8ff', '#fff4e0'], main: ['#ff3b5c', '#ffd400', '#ffffff'], accent: ['#00d17a', '#ff8a00', '#1a1a2e'] };

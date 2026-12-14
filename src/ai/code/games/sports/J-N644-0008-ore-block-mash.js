@@ -7,6 +7,7 @@
 // 世界観: 坑道の採掘職人が、天井にめり込んだ鉱石ブロックへ向けて拳を連打し、砕けた中から宝石を掘り出し続ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 集めた宝石数
 // スタイル: 8bit HOME
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

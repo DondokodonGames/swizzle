@@ -7,6 +7,7 @@
 // 世界観: 港の造船所で、溶接見習いが船体用の鉄板の途切れた継ぎ目の溝を、はみ出さずに端までたどって一本の溶接線に接いでいく
 // 残るもの: 正誤(CLEAR/GAME OVER) + 溶接した長さ%・残ったゴーグル数
 // スタイル: 90s PRE-RENDER
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;

@@ -7,6 +7,7 @@
 // 世界観: 小さな組立工場のライン。流れてくる部品のネジを、円形ゲージの光点が最良点に来た瞬間だけドライバーで締める係
 // 残るもの: 正誤(CLEAR/GAME OVER) + 正しく締めた個数
 // スタイル: 8bit PC MONITOR
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;

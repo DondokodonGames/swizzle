@@ -7,6 +7,7 @@
 // 世界観: 晩秋のブナ林で、弟子入りしたての見習いキツツキが、師匠の枯れ木を食い荒らす甲虫を一匹ずつつつき出す。くちばしは一度打つと首ごと振り戻るので、戻りきる前にもう一度打とうとしても木を叩けない
 // 残るもの: 正誤(CLEAR/GAME OVER) + つついた数・空振り数・最長連続
 // スタイル: 90s HANDHELD COLOR
+// @art-direction: foliage
 
 (function(game) {
   var W = game.canvas.width;

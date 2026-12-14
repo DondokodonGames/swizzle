@@ -7,6 +7,7 @@
 // 世界観: 古い港町の傾いた鐘楼で、修理屋見習いのリスが崩れかけた屋根から落ちてくる瓦を左右に避けながら壁を駆け上がり、夕刻の鐘に間に合うよう頂上の鐘を打ち直す
 // 残るもの: 正誤(CLEAR/GAME OVER) + 登った段数と拾ったどんぐりの数
 // スタイル: PIXEL HD
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

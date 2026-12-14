@@ -7,6 +7,7 @@
 // 世界観: 川辺の花火大会の記録小屋で、鉢巻の記録係が夜空にぱっと開いた花火の数を見届け(開かずに消えた玉は数えない)、演目ごとに帳面へ「正」の字で書き留める
 // 残るもの: 正誤(CLEAR/GAME OVER) + 正しく記した演目の数・スコア
 // スタイル: 80s NEON
+// @art-direction: light
 
 (function (game) {
   var W = game.canvas.width;

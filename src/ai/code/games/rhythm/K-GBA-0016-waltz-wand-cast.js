@@ -1,12 +1,13 @@
 // K-GBA-0016-waltz-wand-cast.js
 // ワルツ詠唱 — 三拍子の一拍目(強拍)に合わせて杖を振り下ろし、魔法陣を輝かせる
 // 操作: 三拍子のリズムを聞き、一拍目(強拍)のタイミングだけタップして杖を振る
-// 終わり: 規定回数(6回)強拍を正しく捉えれば成功。強拍を2回外せば失敗
+// 終わり: 規定回数(6回)強拍を正しく捉えれば成功。強拍の打ち逃し・弱拍の入力が合計2回で失敗
 // @mechanic: rhythm
 // @theme: apprentice_waltz_spellcast
 // 世界観: 見習い魔術師の塔の一室。三拍子の魔力の鼓動に合わせて杖を振り、一拍目だけで魔法陣を輝かせる詠唱術
 // 残るもの: 正誤(CLEAR/GAME OVER) + 捉えた強拍の回数
 // スタイル: 70s VECTOR
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;
@@ -31,7 +32,13 @@
   var state = S.ATTRACT;
   var ok = false;
 
-  var MAGE = ['.##.', '####', '.##.', '#.#.', '#.#.'];
+  var MAGE = [
+    '.....LL.....', '....LLLL....', '...LLLLLL...', '..LLLGGLLL..',
+    '.LLLLLLLLLL.', '....FFFF....', '....FEEF....', '.....FF.....',
+    '...LLGGLL...', '..LLLGGLLL..', '.LLLLGGLLLL.', '.LLLLGGLLLL.',
+    'LLLLLLLLLLLL', '.EE......EE.',
+  ];
+  var MAGE_PAL = { L: '#663aab', G: '#e7bf72', F: '#f5c99e', E: '#1a1531' };
 
   function txt(str, x, y, sz, color, align) {
     game.draw.text(str, x + 2, y + 3, { size: sz, color: C.ink, bold: true, align: align || 'center' });
@@ -44,26 +51,39 @@
   }
 
   function bg() {
-    game.draw.gradient(0, H, [[0, C.bg], [1, '#0a0a10']]);
+    game.draw.gradient(0, H, [[0, '#121126'], [1, '#221733']]);
+    for (var side = 0; side < 2; side++) {
+      var x = side ? W - 166 : 166;
+      game.draw.circle(x, H * 0.262, 100, '#443753');
+      game.draw.circle(x, H * 0.262, 83, '#151b35');
+      game.draw.rect(x - 83, H * 0.262, 166, 240, '#151b35');
+      game.draw.line(x, H * 0.235, x, H * 0.386, '#443753', 7);
+      game.draw.circle(x - 36, H * 0.242, 19, '#d5ddfa');
+    }
+    for (var row = 0; row < 8; row++) {
+      var y = H * 0.74 + row * 55;
+      game.draw.line(0, y, W, y, '#514161', 4);
+    }
     ring(CX, WY, 340, C.lineDim, 0.5);
     ring(CX, WY, 250, C.lineDim, 0.4);
   }
 
-  var round, roundT, resolved, hits, misses, beatFlash, wandSwing;
+  var round, roundT, resolved, extraCounted, hits, misses, beatFlash, wandSwing;
   var done, endWait, finished;
   var ready, hitStop, shake, flashState;
 
-  function newRound() { roundT = 0; resolved = false; }
+  function newRound() { roundT = 0; resolved = false; extraCounted = false; }
 
   function initGame() {
     round = 0; hits = 0; misses = 0; beatFlash = 0; wandSwing = 0;
     done = false; endWait = 0; finished = false;
     ready = 0.8; hitStop = 0; shake = 0; flashState = 0;
-    newRound();
+    ok = false; newRound();
   }
 
   function resolveTap() {
-    if (state !== S.PLAYING || finished || done || ready > 0 || hitStop > 0 || resolved) return;
+    if (state !== S.PLAYING || finished || done || ready > 0 || hitStop > 0) return;
+    if (resolved && (roundT <= WIN || extraCounted)) return;
     game.audio.play('se_tap', 0.1);
     resolved = true;
     wandSwing = 1;
@@ -75,6 +95,7 @@
       if (hits === 3) game.fx.popup(hits + ' / ' + NEEDED, CX, WY - 220, { color: C.gold, size: 40 });
       if (hits >= NEEDED) { ok = true; finished = true; finish(); return; }
     } else {
+      extraCounted = true;
       misses++; hitStop = 0.2; flashState = -1;
       game.feedback.bad(CX, WY, { text: 'MISS' });
       shake = 0.15;
@@ -86,8 +107,8 @@
   game.onTap(function(x, y) {
     if (state === S.ATTRACT) { game.audio.play('se_coin'); state = S.PLAYING; initGame(); return; }
     if (state === S.RESULT) { state = S.ATTRACT; initGame(); demo.t = 0; return; }
-    resolveTap();
   });
+  game.onPress(resolveTap);
 
   function finish() {
     if (done) return;
@@ -104,7 +125,7 @@
     if (roundT >= BEAT && roundT < BEAT + dt) { beatFlash = 1; game.audio.tone('E4', 0.1, { wave: 'triangle', volume: 0.06 }); }
     if (roundT >= BEAT * 2 && roundT < BEAT * 2 + dt) { beatFlash = 1; game.audio.tone('G4', 0.1, { wave: 'triangle', volume: 0.06 }); }
     if (!resolved && roundT > WIN) {
-      resolved = true; misses++; flashState = -1;
+      resolved = true; extraCounted = true; misses++; flashState = -1;
       game.feedback.bad(CX, WY, { text: 'MISS' });
       shake = 0.12;
       game.audio.play('se_bad', 0.25);
@@ -125,7 +146,13 @@
     var pulse = roundT < 0.15 ? (1 - roundT / 0.15) : 0;
     ring(CX, WY, 170 + pulse * 40, flashState > 0 ? C.good : (flashState < 0 ? C.bad : C.line), 0.7);
     if (flashState !== 0) game.draw.circle(CX, WY, 200, flashState > 0 ? C.good : C.bad, 0.2);
-    game.draw.sprite(MAGE, { '#': C.white }, CX, H * 0.66, 26, { anchor: 'center' });
+    for (var k = 0; k < 12; k++) {
+      var a = k * Math.PI / 6;
+      var b = (k + 4) * Math.PI / 6;
+      game.draw.line(CX + 145 * Math.cos(a), WY + 145 * Math.sin(a),
+        CX + 145 * Math.cos(b), WY + 145 * Math.sin(b), pulse > 0 ? C.gold : C.lineDim, 2);
+    }
+    game.draw.sprite(MAGE, MAGE_PAL, CX, H * 0.66, 26, { anchor: 'center' });
     var tipX = CX + Math.sin(wandSwing * 3) * 60;
     var tipY = WY + 90 - wandSwing * 60;
     game.draw.line(CX, H * 0.66 - 10, tipX, tipY, C.line, 6);
@@ -185,7 +212,7 @@
       hitStop -= dt;
     } else if (ready > 0) {
       ready -= dt;
-      if (ready <= 0) game.audio.play('se_tap');
+      if (ready <= 0) game.audio.tone('C4', 0.14, { wave: 'square', volume: 0.1 });
     } else {
       stepGame(dt);
     }
@@ -201,7 +228,15 @@
     for (var i = 0; i < MISS_LIMIT; i++) {
       game.draw.circle(W - 60 - i * 40, 180, 12, i < misses ? C.bad : C.lineDim);
     }
-    if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.62, 58, C.gold);
+    if (!done) {
+      for (var beat = 0; beat < 3; beat++) {
+        var x = CX + (beat - 1) * 112;
+        var active = ready <= 0 && Math.floor(roundT / BEAT) === beat;
+        game.draw.circle(x, H * 0.83, 37, active ? (beat === 0 ? C.gold : C.line) : C.lineDim);
+        txt(String(beat + 1), x, H * 0.83 + 13, 39, active ? C.ink : C.white);
+      }
+      txt(ready <= 0 && !resolved && roundT <= WIN ? '今、タップ！' : '三拍子の１拍目でタップ', CX, H * 0.9, 42, C.gold);
+    }
   });
 
   game.onStart(function() {

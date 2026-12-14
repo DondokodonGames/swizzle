@@ -7,6 +7,7 @@
 // 世界観: ぜんまい仕掛けの玩具兵隊の行進訓練場。左足パネルと右足パネルを拍に合わせて交互に踏み、隊列の歩調を揃える
 // 残るもの: 正誤(CLEAR/GAME OVER) + 揃えられた歩数
 // スタイル: 8bit HANDHELD
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

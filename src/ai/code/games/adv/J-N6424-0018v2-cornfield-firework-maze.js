@@ -7,6 +7,7 @@
 // 世界観: 秋祭りの夜の村はずれ、背の高いトウモロコシ畑の迷路の肝試しに参加した子どもが、打ち上げ花火の光で一瞬だけ見えた曲がり角の順番を覚え、小さな手提げ灯りだけを頼りに出口で待つ友だちの所まで歩き抜ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 抜けた畑の数・正しく曲がった角の数・行き止まりの回数
 // スタイル: HD POST 3D
+// @art-direction: light
 var STYLE = { bg: ['#1c1820', '#3a3028'], main: ['#8a7a4a', '#6a5a44', '#b8a070'], accent: ['#ffcf7a', '#d86a4a'] };
 
 (function(game) {
@@ -319,21 +320,25 @@ var STYLE = { bg: ['#1c1820', '#3a3028'], main: ['#8a7a4a', '#6a5a44', '#b8a070'
 
   // ── 描画 ─────────────────────────────────────────────
   function drawField(t, L) {
-    game.draw.gradient(0, H, [[0, C.sky], [0.14, C.night], [0.5, C.soil], [1, C.night]]);
-    // 遠景: 村の灯りと山影
-    for (var m = 0; m < 6; m++) game.draw.circle(90 + m * 190, FIELD_T + 10, 120, '#262230');
-    for (var v = 0; v < 7; v++) game.draw.circle(80 + v * 150, FIELD_T - 30 + (v % 2) * 14, 5, C.warm, 0.55 + 0.3 * Math.sin(t * 2 + v));
-    // 畑(トウモロコシの列)
-    game.draw.rect(60, FIELD_T, W - 120, FIELD_B - FIELD_T + 40, C.cornDark);
-    for (var r = 0; r < 18; r++) {
-      var ry = FIELD_T + 20 + r * 64;
-      if (ry > FIELD_B + 20) break;
-      game.draw.rect(60, ry + 30, W - 120, 10, C.ink, 0.25);
-      for (var c = 0; c < 14; c++) {
-        var cx = 90 + c * 70 + (r % 2) * 35;
-        if (cx > W - 80) continue;
-        var sway = Math.sin(t * 1.3 + r * 0.7 + c) * 3;
-        game.draw.sprite(CORN, CORN_PAL, cx + sway, ry, 9, { anchor: 'center' });
+    if (game.draw.hasImage && game.draw.hasImage('scene')) {
+      game.draw.image('scene', 0, 0, W, H);
+    } else {
+      game.draw.gradient(0, H, [[0, C.sky], [0.14, C.night], [0.5, C.soil], [1, C.night]]);
+      // 遠景: 村の灯りと山影
+      for (var m = 0; m < 6; m++) game.draw.circle(90 + m * 190, FIELD_T + 10, 120, '#262230');
+      for (var v = 0; v < 7; v++) game.draw.circle(80 + v * 150, FIELD_T - 30 + (v % 2) * 14, 5, C.warm, 0.55 + 0.3 * Math.sin(t * 2 + v));
+      // 畑(トウモロコシの列)
+      game.draw.rect(60, FIELD_T, W - 120, FIELD_B - FIELD_T + 40, C.cornDark);
+      for (var r = 0; r < 18; r++) {
+        var ry = FIELD_T + 20 + r * 64;
+        if (ry > FIELD_B + 20) break;
+        game.draw.rect(60, ry + 30, W - 120, 10, C.ink, 0.25);
+        for (var c = 0; c < 14; c++) {
+          var cx = 90 + c * 70 + (r % 2) * 35;
+          if (cx > W - 80) continue;
+          var sway = Math.sin(t * 1.3 + r * 0.7 + c) * 3;
+          game.draw.sprite(CORN, CORN_PAL, cx + sway, ry, 9, { anchor: 'center' });
+        }
       }
     }
     // 道(土の粒を重ねた太い道)

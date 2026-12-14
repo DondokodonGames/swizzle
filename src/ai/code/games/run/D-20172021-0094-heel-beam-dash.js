@@ -7,6 +7,7 @@
 // 世界観: 高層建築の足場を任されたモデル見習いが、突風にあおられる細い鉄梁の上をハイヒールのまま重心を保って端まで走り抜ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 走破した距離
 // スタイル: 80s NEON
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;

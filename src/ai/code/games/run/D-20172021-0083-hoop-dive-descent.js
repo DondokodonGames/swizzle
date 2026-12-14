@@ -7,6 +7,7 @@
 // 世界観: 曲芸ショーの飛び込み芸人が、左右へ揺れながら迫るフープの隙間に合わせて指でドラッグされ、下段のプールを目指して潜り抜ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 通り抜けたフープ数
 // スタイル: TOON SHADE
+// @art-direction: water
 
 (function(game) {
   var W = game.canvas.width;

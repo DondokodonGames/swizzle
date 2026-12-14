@@ -7,6 +7,7 @@
 // 世界観: 月夜にだけ現れる光の塔で、足場は月光が固まっては消える幻。からくりフクロウの雛が、足元が崩れる前に実体化した足場へ跳び移り、塔頂の巣へ帰る
 // 残るもの: 正誤(CLEAR/GAME OVER) + 登った段数とPERFECT数
 // スタイル: 80s NEON
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

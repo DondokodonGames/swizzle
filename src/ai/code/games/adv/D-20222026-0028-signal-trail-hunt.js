@@ -7,6 +7,7 @@
 // 世界観: 探知環を頼りに歩く狩人が、環の外周から迫る獣影の気配だけを見切り、得物を一閃させて仕留める
 // 残るもの: 正誤(CLEAR/GAME OVER) + 仕留めた数
 // スタイル: VOXEL BLOCK
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;

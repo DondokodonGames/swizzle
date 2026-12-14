@@ -7,6 +7,7 @@
 // 世界観: 街角の花屋の作業台で、店員がワルツに乗って一拍目ごとに届く切り花を、回る台に載った色ごとのバケツへ次の一拍目までに挿し分けていく
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・PERFECT/GOOD/MISS数・最大コンボ・挿せた花の本数
 // スタイル: HYPERCASUAL 3D
+// @art-direction: foliage
 
 (function(game) {
   var STYLE = { bg: ['#ffffff', '#f1f5f8', '#e3ecf1'], main: ['#ff5d73', '#ffc53d', '#4f8dff'], accent: ['#a46bff', '#2fc59a'] };

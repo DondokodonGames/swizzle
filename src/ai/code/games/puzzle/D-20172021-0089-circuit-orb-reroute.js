@@ -7,6 +7,7 @@
 // 世界観: 地下配電室の修理士見習いが、断線した2つのランプ玉の間に立つ障害ポストへ導線を触れさせぬよう、迂回する導線を引いて結び直す
 // 残るもの: 正誤(CLEAR/GAME OVER) + 結線できた回数
 // スタイル: 1BIT INK
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;

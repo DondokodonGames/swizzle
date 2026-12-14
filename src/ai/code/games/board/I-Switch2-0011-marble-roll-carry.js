@@ -1,12 +1,13 @@
 // I-Switch2-0011-marble-roll-carry.js
 // マーブルロールキャリー — 木箱の傾斜盤にのった玉を指でつまみ、転がすように動かして巣穴へ運ぶ
 // 操作: 玉に指を置いたままドラッグして転がし、縁の穴に落とさず目的の巣穴まで運ぶ
-// 終わり: 目的の巣穴に玉が着けば成功。縁の穴に落ちるか指を離して静止しきれば失敗
+// 終わり: 目的の巣穴に玉が着けば成功。縁の穴に落ちるか指を離して静止しきれば失敗。開始から26秒で時間切れ
 // @mechanic: drag_follow
 // @theme: wooden_maze_board_marble
 // 世界観: 木工職人が彫った傾斜盤ゲーム。指でつまんだ玉を転がし穴だらけの盤上を渡って目的の巣穴まで運ぶ遊び
 // 残るもの: 正誤(CLEAR/GAME OVER) + 到達した進行度%
 // スタイル: 90s LOW POLY
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;
@@ -63,7 +64,11 @@
     game.draw.sprite(MOLE, { '#': C.ink }, GOAL.x, GOAL.y - 90, 16, { anchor: 'center' });
   }
 
+  var ROUND_DEADLINE = 26;
+  var roundTimeLeft;
+
   function initGame() {
+    roundTimeLeft = ROUND_DEADLINE;
     mx = START.x; my = START.y; dragging = false;
     progress = 0; done = false; endWait = 0; finished = false;
     ready = 0.8; hitStop = 0; shake = 0;
@@ -184,6 +189,10 @@
       return;
     }
 
+    if (!done) {
+      roundTimeLeft = Math.max(0, roundTimeLeft - dt);
+      if (roundTimeLeft === 0) { ok = false; finish(); }
+    }
     if (done) {
       endWait -= dt;
       if (endWait <= 0) {
@@ -207,6 +216,8 @@
     }
 
     txt(Math.round(progress * 100) + ' / 100', W / 2, H * 0.06, 30, C.white);
+    game.draw.rect(52, 16, W - 104, 9, '#182032', 0.6);
+    game.draw.rect(52, 16, (W - 104) * roundTimeLeft / ROUND_DEADLINE, 9, roundTimeLeft <= 5 ? '#f57377' : '#cde9e8');
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.55, 54, C.gold);
   });
 

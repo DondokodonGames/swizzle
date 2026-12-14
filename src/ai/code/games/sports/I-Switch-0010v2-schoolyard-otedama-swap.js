@@ -7,6 +7,7 @@
 // 世界観: 小学校の休み時間の校庭で、お手玉名人の少女が、友だちが次々投げ入れる色違いのお手玉を左右の手で交互に受けては投げ上げ、輪になった級友に見せる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 受けた回数・PERFECT数・最大連続・落とした数
 // スタイル: 2000s HANDHELD PASTEL
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

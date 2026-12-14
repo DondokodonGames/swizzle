@@ -1,12 +1,13 @@
 // I-GBA-0008-bellows-blast.js
 // ベローズブラスト — 洞窟の奥、埃で詰まった通気口を大蛇腹のふいごで押し続けて溜め、勢いよく吹き飛ばす
 // 操作: 画面下のふいごを長押しして風圧を溜め、満タンで離すと一気に吹き飛ぶ。離すタイミングで威力が決まる
-// 終わり: 規定量(満タン)まで溜めて詰まり物を吹き飛ばせば成功。溜め切る前に離すと失敗
+// 終わり: 規定量(満タン)まで溜めて詰まり物を吹き飛ばせば成功。溜め切る前に離すと失敗。開始から26秒で時間切れ
 // @mechanic: hold_charge
 // @theme: cave_vent_bellows
 // 世界観: 洞窟探検家が、埃で詰まった通気口の前で大きなふいごを踏み込み、風を溜めて一気に解放する
 // 残るもの: 正誤(CLEAR/GAME OVER) + 溜まった風圧%
 // スタイル: VOXEL BLOCK
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;
@@ -119,8 +120,12 @@
     charge = demo.charge;
   }
 
+  var ROUND_DEADLINE = 26;
+  var roundTimeLeft = ROUND_DEADLINE;
+
   game.onUpdate(function(dt) {
     if (state === S.ATTRACT) {
+      roundTimeLeft = ROUND_DEADLINE;
       bg();
       stepDemo(dt);
       drawBellows(charge);
@@ -147,6 +152,10 @@
       return;
     }
 
+    if (state === S.PLAYING && !done) {
+      roundTimeLeft = Math.max(0, roundTimeLeft - dt);
+      if (roundTimeLeft === 0) { ok = false; finished = true; finish(); }
+    }
     if (done) {
       endWait -= dt;
       if (endWait <= 0) {
@@ -178,6 +187,10 @@
     game.draw.rect(W * 0.25, H * 0.16, W * 0.5, 24, C.ink, 0.4);
     game.draw.rect(W * 0.25, H * 0.16, W * 0.5 * charge, 24, C.gold);
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.5, 56, C.gold);
+    if (state === S.PLAYING) {
+      game.draw.rect(52, 16, W - 104, 9, '#182032', 0.6);
+      game.draw.rect(52, 16, (W - 104) * roundTimeLeft / ROUND_DEADLINE, 9, roundTimeLeft <= 5 ? '#f57377' : '#cde9e8');
+    }
   });
 
   game.onStart(function() {

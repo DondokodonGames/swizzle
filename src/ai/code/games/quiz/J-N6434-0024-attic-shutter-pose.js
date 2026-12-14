@@ -7,6 +7,7 @@
 // 世界観: 時計屋の屋根裏にある写真館で、モデルを務める木のデッサン人形が、からくり写真機の掲げる見本札を一瞬で読み取り、シャッターが下りる前に同じポーズを決める
 // 残るもの: 正誤(CLEAR/GAME OVER) + 撮れた枚数・即決(PERFECT)数・残り秒
 // スタイル: 8bit PC MONITOR
+// @art-direction: fabric
 
 (function(game) {
   var W = game.canvas.width;

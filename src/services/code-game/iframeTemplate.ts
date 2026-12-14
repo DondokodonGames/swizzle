@@ -1,3 +1,5 @@
+import { GAME_ART_DIRECTION_SCRIPT, readGameArtDirection } from './gameArtDirection.js';
+
 export interface IframeAsset {
   id: string;
   dataUrl: string;
@@ -44,6 +46,7 @@ export interface IframeGameContext {
  *   - Best score: game.best (injected via INIT context).
  */
 export function buildIframeHtml(gameCode: string, maxDurationMs: number): string {
+  const artDirection = readGameArtDirection(gameCode);
   // JSON-encode the game code so it can be embedded as a safe JS string literal.
   // This avoids new Function() / eval(), which iOS Safari (WKWebView) blocks inside
   // sandboxed srcdoc iframes even when CSP allows 'unsafe-eval'. We inject a <script>
@@ -70,6 +73,9 @@ export function buildIframeHtml(gameCode: string, maxDurationMs: number): string
 
   const canvas = document.getElementById('c');
   const ctx = canvas.getContext('2d');
+
+  const artDirection = ${JSON.stringify(artDirection)};
+${GAME_ART_DIRECTION_SCRIPT}
 
   // ── Asset caches ──────────────────────────────────────────────────────────
   const imageCache = {};   // id → HTMLImageElement
@@ -581,21 +587,27 @@ export function buildIframeHtml(gameCode: string, maxDurationMs: number): string
     for (const k in palette) pal += k + ':' + palette[k] + ';';
     return art.join('|') + '#' + pal + (flipX ? 'FX' : '') + (flipY ? 'FY' : '');
   }
-  function buildSpriteCanvas(art, palette, flipX, flipY) {
+  function buildSpriteCanvas(art, palette, flipX, flipY, resolution) {
     const h = art.length;
     let w = 0;
     for (let i = 0; i < h; i++) w = Math.max(w, art[i].length);
     const cv = document.createElement('canvas');
-    cv.width = Math.max(1, w);
-    cv.height = Math.max(1, h);
+    cv.width = Math.max(1, w * resolution);
+    cv.height = Math.max(1, h * resolution);
     const c = cv.getContext('2d');
     for (let ry = 0; ry < h; ry++) {
       const row = art[ry];
       for (let rx = 0; rx < row.length; rx++) {
         const ch = row[rx];
         if (ch === '.' || ch === ' ' || !palette[ch]) continue;
-        c.fillStyle = palette[ch];
-        c.fillRect(flipX ? w - 1 - rx : rx, flipY ? h - 1 - ry : ry, 1, 1);
+        const x = (flipX ? w - 1 - rx : rx) * resolution;
+        const y = (flipY ? h - 1 - ry : ry) * resolution;
+        if (artDirection && art !== HAND_POINT && art !== HAND_PRESS && (!artDirection.exactPixels || !artDirection.flat)) {
+          spritePaint(c, art, palette, x, y, rx, ry, w, h, resolution);
+        } else {
+          c.fillStyle = palette[ch];
+          c.fillRect(x, y, resolution, resolution);
+        }
       }
     }
     return cv;
@@ -651,6 +663,7 @@ export function buildIframeHtml(gameCode: string, maxDurationMs: number): string
     }
     // Synthesized preset fallback (fixes silent games with no audio assets)
     const v = volume !== undefined ? volume : 1.0;
+    if (playArtCue(id, volume)) return;
     const preset = SE_PRESETS[id];
     if (preset) { preset(v); return; }
     // Unknown SE id: no asset, no preset. Behaviour unchanged (se_tap fallback
@@ -696,6 +709,10 @@ export function buildIframeHtml(gameCode: string, maxDurationMs: number): string
         }
         ctx.restore();
       },
+      hasImage: function(id) {
+        const img = imageCache[id];
+        return !!(img && img.complete && img.naturalWidth > 0);
+      },
       image: function(id, x, y, w, h, rotation) {
         const img = imageCache[id];
         if (!img || !img.complete) {
@@ -719,6 +736,7 @@ export function buildIframeHtml(gameCode: string, maxDurationMs: number): string
         if (alpha !== undefined) ctx.globalAlpha = alpha;
         ctx.fillStyle = color;
         ctx.fillRect(x, y, w, h);
+        shadeGamePiece(x, y, w, h, color, alpha, false);
         ctx.restore();
       },
       circle: function(x, y, r, color, alpha) {
@@ -728,6 +746,7 @@ export function buildIframeHtml(gameCode: string, maxDurationMs: number): string
         ctx.beginPath();
         ctx.arc(x, y, r, 0, Math.PI * 2);
         ctx.fill();
+        shadeGamePiece(x - r, y - r, r * 2, r * 2, color, alpha, true);
         ctx.restore();
       },
       text: function(str, x, y, opts) {
@@ -759,15 +778,16 @@ export function buildIframeHtml(gameCode: string, maxDurationMs: number): string
         if (!art || !art.length) return;
         const o = opts || {};
         const scale = px || 8;
-        const key = spriteKey(art, palette || {}, !!o.flipX, !!o.flipY);
+        const resolution = artDirection && !artDirection.exactPixels && art !== HAND_POINT && art !== HAND_PRESS ? 3 : 1;
+        const key = spriteKey(art, palette || {}, !!o.flipX, !!o.flipY) + ':' + resolution;
         let cv = spriteCache[key];
         if (!cv) {
-          cv = buildSpriteCanvas(art, palette || {}, !!o.flipX, !!o.flipY);
+          cv = buildSpriteCanvas(art, palette || {}, !!o.flipX, !!o.flipY, resolution);
           spriteCache[key] = cv;
           spriteCacheOrder.push(key);
           if (spriteCacheOrder.length > 64) delete spriteCache[spriteCacheOrder.shift()];
         }
-        const w = cv.width * scale, h = cv.height * scale;
+        const w = cv.width * scale / resolution, h = cv.height * scale / resolution;
         let dx = x, dy = y;
         if (o.anchor === 'center') { dx = x - w / 2; dy = y - h / 2; }
         ctx.save();
@@ -797,6 +817,10 @@ export function buildIframeHtml(gameCode: string, maxDurationMs: number): string
         ctx.save();
         ctx.fillStyle = g;
         ctx.fillRect(0, Math.min(y0, y1), 1080, Math.abs(y1 - y0));
+        if (artDirection && y0 === 0 && y1 >= 1900) {
+          if (!sceneTexture) sceneTexture = createSceneTexture();
+          if (sceneTexture) ctx.drawImage(sceneTexture, 0, 0, 1080, y1);
+        }
         ctx.restore();
       },
       hand: function(x0, y0, opts) {
@@ -833,6 +857,7 @@ export function buildIframeHtml(gameCode: string, maxDurationMs: number): string
         playSound(o.sound || 'se_good', o.volume);
         const px = (x !== undefined) ? x : 540;
         const py = (y !== undefined) ? y : 860;
+        markArtFeedback(true, px, py, o.color || '#00ff9f');
         fxApi.burst(px, py, { color: o.color || '#00ff9f', count: o.count || 12 });
         if (o.text !== null) {
           fxApi.popup((o.text !== undefined) ? o.text : 'GOOD!', px, py - 40, { color: o.color || '#00ff9f', size: o.size || 56 });
@@ -845,6 +870,7 @@ export function buildIframeHtml(gameCode: string, maxDurationMs: number): string
         fxApi.shake((o.shake !== undefined) ? o.shake : 12, 0.25);
         const px = (x !== undefined) ? x : 540;
         const py = (y !== undefined) ? y : 860;
+        markArtFeedback(false, px, py, o.color || '#ff5577');
         if (o.text !== null) {
           fxApi.popup((o.text !== undefined) ? o.text : 'MISS', px, py - 40, { color: o.color || '#ff5577', size: o.size || 56 });
         }
@@ -1025,7 +1051,10 @@ export function buildIframeHtml(gameCode: string, maxDurationMs: number): string
             frameOk = false;
           }
         }
-        if (frameOk) drawFxWorld(delta);
+        if (frameOk) {
+          drawArtFeedback(delta);
+          drawFxWorld(delta);
+        }
         ctx.restore();
         if (!frameOk) return;
         drawFxScreen(delta);

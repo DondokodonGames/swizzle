@@ -7,6 +7,7 @@
 // 世界観: 夏の公園の池で、模型ヨット愛好家が大きなうちわで帆に風を送り、池に流された仲間のヨットを1艘ずつ係留ブイの輪の中へ押し入れて止める
 // 残るもの: 正誤(CLEAR/GAME OVER) + 係留した艘数・ぴたり止め回数・スコア
 // スタイル: 8bit PC MONITOR
+// @art-direction: water
 
 (function (game) {
   var W = game.canvas.width;

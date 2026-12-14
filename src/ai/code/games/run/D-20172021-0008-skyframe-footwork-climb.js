@@ -7,6 +7,7 @@
 // 世界観: 建設中の高層足場を巡回する点検作業員が、左右の踏板を交互に踏みながらカメラごと塔の頂上まで駆け上がる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 踏破したステップ数
 // スタイル: 90s 16bit
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

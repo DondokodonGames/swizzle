@@ -7,6 +7,7 @@
 // 世界観: 両軍がにらみ合う合戦場。敵武将は旗を上げて号令を出す一瞬だけ構えが崩れる。射手はその隙の輪が光った刹那だけ矢を放つ
 // 残るもの: 正誤(CLEAR/GAME OVER) + 命中本数
 // スタイル: PIXEL HD
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

@@ -7,6 +7,7 @@
 // 世界観: 夜の街角で玉乗りパフォーマンスをする大道芸人。曲の拍に合わせてパドルで玉を弾き続け、観客を沸かせる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 弾き続けた拍数
 // スタイル: 80s NEON
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

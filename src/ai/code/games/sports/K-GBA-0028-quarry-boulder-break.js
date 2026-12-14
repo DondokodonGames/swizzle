@@ -7,6 +7,7 @@
 // 世界観: 採石場で相棒と息を合わせて大槌を振る石割り職人。振り上げの頂点でだけ叩く一撃を、テンポが速まる中で外さずに続ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 割れた回数
 // スタイル: 1BIT INK
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

@@ -7,6 +7,7 @@
 // 世界観: 縁日の景品ブース。挑戦者が抽選ドラムを指で勢いよく回し続け、満タンになった瞬間に当たりカプセルが飛び出す
 // 残るもの: 正誤(CLEAR/GAME OVER) + 到達したゲージ%
 // スタイル: 2000s ARCADE POP
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

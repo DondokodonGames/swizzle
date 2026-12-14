@@ -7,6 +7,7 @@
 // 世界観: 夜の紡績工場でほどけて転がり出した巨大な毛糸玉から、糸巻き頭の小人が織機の枠の狭い隙間を次々すり抜けて出口の扉まで逃げ切る
 // 残るもの: 正誤(CLEAR/GAME OVER) + 走った距離・すり抜けた枠数・拾った糸巻きのスコア
 // スタイル: 2000s BILLBOARD 3D
+// @art-direction: fabric
 
 (function (game) {
   var W = game.canvas.width;

@@ -7,6 +7,7 @@
 // 世界観: 夏の地方大会の球場のスタンドで、吹奏楽部の打楽器係が電光掲示板の回の列に合わせて大太鼓で三三七の拍を刻み、拍どおりに叩くほど客席の声援を押し上げて打席の主将に届ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 声援ゲージ%・PERFECT/GOOD/MISS数・最大コンボ
 // スタイル: 70s MONO
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;
@@ -80,6 +81,11 @@
     return { n: best, d: bd };
   }
 
+  function drumSound(combo) {
+    game.audio.tone(87 + Math.min(combo, 12) * 3, 0.21, { wave: 'sine', volume: 0.24, slide: -43 });
+    game.audio.tone(174, 0.045, { wave: 'triangle', volume: 0.08, slide: -62 });
+  }
+
   function hitDrum(demo) {
     drumT = 0.12;
     var r = nearest();
@@ -91,7 +97,7 @@
       if (perfect) perfects++; else goods++;
       score += (perfect ? 100 : 50) + combo * 5;
       mood = 1;
-      game.audio.tone(98 + Math.min(combo, 12) * 4, 0.16, { wave: 'triangle', volume: 0.14, slide: -40 });
+      drumSound(combo);
       game.feedback.good(540, 1480, { text: perfect ? 'PERFECT' : 'GOOD', color: perfect ? C.amber : C.white, size: 54, sound: perfect ? 'se_good' : 'se_tap' });
       if (combo > 0 && combo % 10 === 0) game.fx.popup('x' + combo, 540, 1360, { color: C.amber, size: 60 });
       checkBat();
@@ -206,7 +212,10 @@
           var q = Math.max(0, (n.t - clock) / (SPB * 1.2));
           game.draw.circle(x, y, 30 + q * 50, C.white, 0.25 + (1 - q) * 0.25);
         }
-        if (isCur) game.draw.circle(x, y, 40 + (1 - ph) * 8, C.white, 0.15);
+        if (isCur) {
+          game.draw.circle(x, y, 40 + (1 - ph) * 8, C.white, 0.15);
+          game.draw.line(x - 29, y + 34, x + 29, y + 34, n.rest ? C.gray : C.amber, 6);
+        }
       }
     }
   }
@@ -215,6 +224,15 @@
     var t = game.time.elapsed;
     var beatPh = Math.max(0, 1 - ((clock / SPB) % 1) * 3);
     game.draw.gradient(720, 1400, [[0, '#2a2a2a'], [0.35, '#3a3a3a'], [1, '#202020']]);
+    for (var bank = 0; bank < 5; bank++) {
+      var y = 748 + bank * 44;
+      game.draw.line(18, y, W - 116, y, C.gray, 3, 0.36);
+    }
+    for (var tower = 0; tower < 2; tower++) {
+      var pole = 105 + tower * 755;
+      game.draw.line(pole, 1080, pole, 910, C.gray, 7, 0.66);
+      for (var lamp = -1; lamp <= 1; lamp++) game.draw.circle(pole + lamp * 21, 910, 7, C.white);
+    }
     // スタンドの観客(声援が上がるほど立ち上がる)
     for (var row = 0; row < 4; row++) {
       for (var i = 0; i < 18; i++) {
@@ -255,14 +273,19 @@
     var t = game.time.elapsed;
     var dy = Math.round(H * 0.85);
     var hit = drumT > 0;
-    game.draw.circle(540, dy, 200, C.gray);
+    var cue = nearest();
+    var inWindow = cue.n && cue.d <= GOOD_W;
+    var drumLabel = clock < 4 * SPB && !inWindow ? 'カウント' : inWindow && cue.n.rest ? '休み' : '大太鼓';
+    game.draw.circle(553, dy + 25, 211, '#1a1411');
+    game.draw.circle(540, dy, 200, inWindow && !cue.n.rest ? C.amber : C.gray);
     game.draw.circle(540, dy, 184, hit ? '#ffffff' : C.white);
     game.draw.circle(540, dy, 120, hit ? C.white : '#dcdcdc');
+    label(drumLabel, 540, dy + 20, 49, '#27201a');
     for (var k = 0; k < 12; k++) {
       var a = k / 12 * Math.PI * 2;
       game.draw.circle(540 + Math.cos(a) * 192, dy + Math.sin(a) * 192, 8, C.dark);
     }
-    if (hit) game.draw.circle(540, dy, 220 + (0.12 - drumT) * 400, C.white, 0.3);
+    if (hit) game.draw.circle(540, dy, 220 + (0.12 - drumT) * 400, C.white, 0.18);
     var fr = drumT > 0 ? DRUMMER_B : DRUMMER_A;
     game.draw.sprite(fr, { w: C.white, d: C.black, g: C.gray }, 200, dy - 60 - (mood > 0.5 ? Math.abs(Math.sin(t * 10)) * 14 : 0), 20, { anchor: 'center' });
     // ばち

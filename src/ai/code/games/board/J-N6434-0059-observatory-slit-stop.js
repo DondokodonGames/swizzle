@@ -7,6 +7,7 @@
 // 世界観: 山頂の古い天文台で、夜番の見習いが回転ドームのブレーキ係を務める。流れてくる彗星の方角へ観測窓がちょうど向いた瞬間にドームを止め、写真乾板に一つずつ写し取る
 // 残るもの: 正誤(CLEAR/GAME OVER) + 写した彗星の数・PERFECT数
 // スタイル: 90s LOW POLY
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;

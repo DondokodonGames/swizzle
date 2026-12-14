@@ -7,6 +7,7 @@
 // 世界観: 小さな菓子工房のグレイズ台。レールで流れてくる焼き菓子に、ノズル直下を通る一瞬だけ蜜をかける係の仕事
 // 残るもの: 正誤(CLEAR/GAME OVER) + 蜜がけに成功した個数
 // スタイル: SKEUOMORPH
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;

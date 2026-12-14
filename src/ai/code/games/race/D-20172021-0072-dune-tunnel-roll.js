@@ -7,6 +7,7 @@
 // 世界観: 砂漠の遺構探検隊の相棒球体ロボットが、指の高さにぴったり付いてきながら埋設された岩壁の隙間をくぐり抜け、出口の光まで転がり抜ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + くぐり抜けた岩壁数
 // スタイル: 80s ISO
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;
@@ -38,7 +39,7 @@
     game.draw.text(str, x, y, { size: sz, color: color, bold: true, align: align || 'center' });
   }
 
-  var BOT = ['.##.', '####', '.##.'];
+  var BOT = ['..kkkkkk..','.kgwwgggk.','kggsssgggk','kggskkgggk','kggsssgggk','.kggggggk.','..kkkkkk..'];
 
   function bg() {
     game.draw.gradient(0, H, [[0, C.bg], [1, C.bg2]]);
@@ -55,10 +56,10 @@
     game.draw.circle(W - 40, H * 0.5, 60, C.goalLight, 0.15 + 0.1 * Math.sin(game.time.elapsed * 3));
   }
 
-  var ballY, targetY, vy, walls, spawnX, passed, timeLeft, done, endWait, finished, ready, hitStop, shake, milestoneHalf;
+  var ballY, targetY, walls, spawnX, passed, timeLeft, done, endWait, finished, ready, hitStop, shake, milestoneHalf;
 
   function initGame() {
-    ballY = H * 0.42; targetY = ballY; vy = 0;
+    ballY = H * 0.42; targetY = ballY;
     walls = []; spawnX = W + 120; passed = 0; timeLeft = TIME_LIMIT;
     done = false; endWait = 0; finished = false;
     ready = 0.8; hitStop = 0; shake = 0; milestoneHalf = false;
@@ -79,10 +80,7 @@
   }
 
   function updatePlay(dt) {
-    var dy = targetY - ballY;
-    vy += dy * 6 * dt;
-    vy *= Math.pow(0.5, dt);
-    ballY += vy * dt;
+    ballY += (targetY - ballY) * (1 - Math.exp(-12 * dt));
     ballY = Math.max(BALL_R + 20, Math.min(H * 0.9, ballY));
 
     for (var i = walls.length - 1; i >= 0; i--) {
@@ -95,7 +93,7 @@
         w.passedFlag = true;
         passed++;
         game.feedback.good(BX, ballY, { text: 'GOOD', color: C.good });
-        game.audio.play(passed % 2 === 0 ? 'se_milestone' : 'se_good', 0.3);
+        game.audio.tone(350 + passed * 64, 0.16, { wave: 'sine', volume: 0.16, slide: 150 });
         if (!milestoneHalf && passed >= Math.ceil(TARGET_GATES / 2)) {
           milestoneHalf = true;
           game.fx.popup('NICE', BX, ballY - 180, { color: C.gold, size: 32 });
@@ -111,8 +109,7 @@
 
       var overlapX = Math.abs(w.x - BX) < (WALL_THICK / 2 + BALL_R);
       if (overlapX) {
-        var inGap = Math.abs(ballY - w.gapY) < (GAP_H / 2 - BALL_R * 0.4);
-        if (!inGap) {
+        if (!fitsGap(w)) {
           ok = false; finished = true;
           hitStop = 0.4; shake = 0.3;
           game.feedback.bad(BX, ballY, { text: 'MISS' });
@@ -138,6 +135,10 @@
     }
   }
 
+  function fitsGap(wall) {
+    return Math.abs(ballY - wall.gapY) < GAP_H / 2 - BALL_R * 0.4;
+  }
+
   function drawScene() {
     for (var i = 0; i < walls.length; i++) {
       var w = walls[i];
@@ -146,6 +147,18 @@
       var botY = w.gapY + GAP_H / 2;
       game.draw.rect(w.x - WALL_THICK / 2, 0, WALL_THICK, Math.max(0, topH), col);
       game.draw.rect(w.x - WALL_THICK / 2, botY, WALL_THICK, Math.max(0, H - botY), col);
+      for (var seam = 0; seam < 12; seam++) {
+        var sy = seam * H / 12;
+        if (sy > topH - 37 && sy < botY + 30) continue;
+        var sill = w.x - WALL_THICK * 0.34;
+        game.draw.line(sill, sy, sill + WALL_THICK * 0.7, sy + 23, '#c68d70', 5, 0.66);
+      }
+      if (w.x > BX) {
+        var fit = fitsGap(w);
+        var edge = fit ? '#bce0ac' : '#f2ce83';
+        game.draw.line(w.x - WALL_THICK / 2, topH, w.x + WALL_THICK / 2, topH, edge, 7);
+        game.draw.line(w.x - WALL_THICK / 2, botY, w.x + WALL_THICK / 2, botY, edge, 7);
+      }
       if (w.telegraphed && w.x > 0) {
         game.draw.rect(w.x - WALL_THICK / 2 - 6, 0, 6, Math.max(0, topH), C.rockWarn, 0.4 + 0.3 * Math.sin(game.time.elapsed * 14));
         game.draw.rect(w.x - WALL_THICK / 2 - 6, botY, 6, Math.max(0, H - botY), C.rockWarn, 0.4 + 0.3 * Math.sin(game.time.elapsed * 14));
@@ -154,7 +167,11 @@
     var jx = hitStop > 0 ? game.random(-6, 6) : 0;
     game.draw.circle(BX + jx, ballY + 20, BALL_R * 0.7, '#000000', 0.3);
     game.draw.circle(BX + jx, ballY, BALL_R, hitStop > 0 && finished && !ok ? '#ffffff' : C.goalLight);
-    game.draw.sprite(BOT, { '#': '#0a2a2a' }, BX + jx, ballY, 14, { anchor: 'center' });
+    for (var wake = 1; wake <= 5; wake++) {
+      var dy = Math.sin(game.time.elapsed * 13 + wake) * 18;
+      game.draw.circle(BX - BALL_R - wake * 18, ballY + dy, 8 - wake, '#efd79e', 0.53 - wake * 0.07);
+    }
+    game.draw.sprite(BOT, { k: '#233944', g: '#659f9e', w: '#d7ecd2', s: '#b5df91' }, BX + jx, ballY, 10, { anchor: 'center' });
   }
 
   game.onTap(function(x, y) {
@@ -181,7 +198,7 @@
     var cyc = demo.t % 4.6;
     if (cyc < dt || demo.t <= dt) initGame();
     var nextGap = null;
-    for (var i = 0; i < walls.length; i++) { if (walls[i].x > BX) { nextGap = walls[i]; break; } }
+    for (var i = 0; i < walls.length; i++) { if (walls[i].x + WALL_THICK / 2 >= BX - BALL_R) { nextGap = walls[i]; break; } }
     targetY = nextGap ? nextGap.gapY : ballY;
     demo.gx = BX; demo.gy = targetY; demo.press = true;
     if (!finished) updatePlay(dt);

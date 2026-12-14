@@ -7,6 +7,7 @@
 // 世界観: 老人ホームの夕方の音楽会で、ハンドベル係の少女が、職員の弾く鍵盤に合わせて回る丸い色楽譜に並ぶお年寄りたちの色と形の音符の中から自分のハートの音符だけを見つけ、裏拍で鳴らしてみんなの合奏に加わる
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・鳴らせたハートの数・PERFECT/GOOD/MISS数・最大連続
 // スタイル: NEO-RETRO
+// @art-direction: wood
 var STYLE = { bg: ['#2b1d33', '#4a3352'], main: ['#f3e3c3', '#5fa8a0', '#d9a440'], accent: ['#ff4f6d', '#9a86c4'] };
 
 (function (game) {

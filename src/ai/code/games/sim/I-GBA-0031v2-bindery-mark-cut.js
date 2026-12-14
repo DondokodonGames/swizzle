@@ -7,6 +7,7 @@
 // 世界観: 製本工房の断裁台で、製本職人が押さえ板で留められた紙束の目印線を、押さえ板が上がる前に裁ち包丁の一太刀でまっすぐ裁ち落としていく
 // 残るもの: 正誤(CLEAR/GAME OVER) + 裁った束の数・PERFECT数・最大のずれ量・スコア
 // スタイル: 70s MONO
+// @art-direction: wood
 
 (function (game) {
   var W = game.canvas.width;

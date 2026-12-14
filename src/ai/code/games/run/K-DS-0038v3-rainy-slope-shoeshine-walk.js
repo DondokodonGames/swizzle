@@ -7,6 +7,7 @@
 // 世界観: 雨の夜の港町の石畳の坂道で、傘を差した靴磨きの少年が指を鳴らしながら一歩ずつ上り、段差や水たまりを跳び越えて坂の上の家へ帰る
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・上った歩数・跳び越えた数・PERFECT/GOOD/MISS数・最大コンボ
 // スタイル: VOXEL BLOCK
+// @art-direction: stone
 var STYLE = { bg: ['#080a1c', '#1a2246', '#2a2a50'], main: ['#9a9ab8', '#62627e', '#3c3c58'], accent: ['#e84a5a', '#ffd27a'] };
 
 (function(game) {

@@ -7,6 +7,7 @@
 // 世界観: 祭りの力試し露店。石の台に打ち込まれた儀式の杭を、挑戦者がまっすぐ引き抜いて力を示す
 // 残るもの: 正誤(CLEAR/GAME OVER) + 引き抜いた本数
 // スタイル: 90s BIG SPRITE
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

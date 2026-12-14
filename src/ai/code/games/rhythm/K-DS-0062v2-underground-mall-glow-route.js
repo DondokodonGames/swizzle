@@ -7,6 +7,7 @@
 // 世界観: 閉店後の地下街の長い通路で、荷箱を背負った配達の青年が、床の案内灯が跳ねる拍で灯していく矢印の道を一列ずつ踏み外さずに辿り、通路の奥の届け先の店まで荷物を届ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・PERFECT/GOOD/MISS数・最大コンボ・残りの荷札
 // スタイル: MODE7 PSEUDO
+// @art-direction: light
 var STYLE = { bg: ['#060820', '#2b1658'], main: ['#141a3c', '#222c5a', '#3ee6ff'], accent: ['#ffbe3c', '#ff4a6a'] };
 
 (function (game) {
@@ -270,20 +271,22 @@ var STYLE = { bg: ['#060820', '#2b1658'], main: ['#141a3c', '#222c5a', '#3ee6ff'
     return true;
   }
 
-  game.onPress(function (x, y) {
+  var routeFinger;
+  game.onPress(function (x, y, id) {
     armed = true;
-    if (state !== S.PLAYING || over) return;
+    if (state !== S.PLAYING || over || pressing) return;
+    routeFinger = id;
     pressing = true;
     var moved = fingerAt(x, y);
     game.fx.burst(x, y, { color: moved ? C.amber : C.path, count: 4, speed: 120 });
     game.audio.tone(moved ? 880 : 660, 0.03, { wave: 'square', volume: 0.025 });
   });
-  game.onMove(function (x, y) {
-    if (state !== S.PLAYING || over || !pressing) return;
+  game.onMove(function (x, y, id) {
+    if (state !== S.PLAYING || over || !pressing || id !== routeFinger) return;
     if (fingerAt(x, y)) game.audio.tone(990, 0.02, { wave: 'square', volume: 0.015 });
   });
-  game.onRelease(function (x, y) {
-    if (state !== S.PLAYING) return;
+  game.onRelease(function (x, y, id) {
+    if (state !== S.PLAYING || !pressing || id !== routeFinger) return;
     pressing = false;
     game.fx.burst(x, y, { color: C.gray, count: 3, speed: 60 });
   });
@@ -399,7 +402,9 @@ var STYLE = { bg: ['#060820', '#2b1658'], main: ['#141a3c', '#222c5a', '#3ee6ff'
     if (running && cur < N && isTurn(cur)) {
       var u = clamp(1 - (rowT(cur) - songT) / (SPB * 1.2), 0, 1);
       var tx = laneX(laneOf(cur), STEP_Y);
-      game.draw.rect(tx - LW * 0.45, STEP_Y - 6, LW * 0.9, 12, C.amber, 0.25 + 0.7 * u);
+      var cue = Math.abs(rowT(cur) - songT) <= GOOD_W;
+      game.draw.rect(tx - LW * 0.45, STEP_Y - (cue ? 12 : 6), LW * 0.9, cue ? 24 : 12, C.amber, 0.25 + 0.7 * u);
+      if (cue) label('いま隣の列へ', tx, STEP_Y - 62, 37, C.amber);
       game.draw.circle(tx, STEP_Y, 20 + 50 * (1 - u), C.amber, 0.25 * u);
     }
   }

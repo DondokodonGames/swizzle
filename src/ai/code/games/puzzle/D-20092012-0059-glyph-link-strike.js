@@ -7,6 +7,7 @@
 // 世界観: 地下祭壇に立つ石の門番像と対峙する紋章使い。盤に浮かぶ紋章をつないで力を練り、まとめて解き放って像を打ち崩す
 // 残るもの: 正誤(CLEAR/GAME OVER) + 与えた合計ダメージ
 // スタイル: TOON SHADE
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

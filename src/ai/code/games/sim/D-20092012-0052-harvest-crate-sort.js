@@ -7,6 +7,7 @@
 // 世界観: 収穫期の出荷場。台車で流れてくる作物を一瞬で見極め、大きさに応じた方向へ弾き飛ばして仕分けるベテランの早業
 // 残るもの: 正誤(CLEAR/GAME OVER) + 正しく仕分けられた個数
 // スタイル: 8bit HOME
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;

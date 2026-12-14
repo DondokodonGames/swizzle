@@ -7,6 +7,7 @@
 // 世界観: 見習い鍛冶職人が天井から吊るした資材袋を素早く連打して揺らし、制限時間内に規定数の鉄粒をふるい落として集める
 // 残るもの: 正誤(CLEAR/GAME OVER) + ふるい落とした数
 // スタイル: 2000s HANDHELD PASTEL
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;

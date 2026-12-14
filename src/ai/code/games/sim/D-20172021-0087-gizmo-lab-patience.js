@@ -7,6 +7,7 @@
 // 世界観: おもちゃ研究所の検査員見習いが、試験台の人形に次々と無害なギミック道具を当て、チャージが満ちるまで我慢して待ち、最良のタイミングで作動させて反応を記録していく
 // 残るもの: 正誤(CLEAR/GAME OVER) + 作動させた道具数
 // スタイル: SKEUOMORPH
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;

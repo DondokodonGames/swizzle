@@ -7,6 +7,7 @@
 // 世界観: からくり館に迷い込んだランプ持ちの見習いが、外気と一緒に光が差し込む本物の出口側の扉だけを光の幅で見抜き、びっくり箱の仕掛け扉を避けて広間を5つ抜ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 抜けた広間の数と平均の見極め時間
 // スタイル: 90s PRE-RENDER
+// @art-direction: light
 
 (function (game) {
   var W = game.canvas.width;

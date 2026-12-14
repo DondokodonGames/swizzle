@@ -7,6 +7,7 @@
 // 世界観: 夏祭りの石畳の広場で、提灯職人の子が導火線つきの紙吹雪くす玉を向こうの影法師たちと蹴り合い、はじける瞬間に自分の足元に残らないよう輪の中で蹴り返し続ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 蹴り返した回数・PERFECT数・スコア
 // スタイル: MODE7 PSEUDO
+// @art-direction: light
 
 (function (game) {
   var W = game.canvas.width;

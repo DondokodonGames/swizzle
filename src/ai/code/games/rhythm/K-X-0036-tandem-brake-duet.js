@@ -7,6 +7,7 @@
 // 世界観: 山あいのケーブルカーを操る二人一組の制動手。上下に分かれ、共有する光る制動綱の合図を分担してタップし速度を合わせる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 二人合計のヒット数
 // スタイル: TOON SHADE
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

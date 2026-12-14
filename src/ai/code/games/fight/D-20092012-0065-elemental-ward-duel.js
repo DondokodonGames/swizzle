@@ -7,6 +7,7 @@
 // 世界観: 円形の闘技場。対峙する獣が炎・氷・雷のいずれかを放ってくる。盾持ちの闘士は打ち消す属性を瞬時に選び受け止める
 // 残るもの: 正誤(CLEAR/GAME OVER) + 防いだ回数
 // スタイル: 80s NEON
+// @art-direction: ice
 
 (function(game) {
   var W = game.canvas.width;

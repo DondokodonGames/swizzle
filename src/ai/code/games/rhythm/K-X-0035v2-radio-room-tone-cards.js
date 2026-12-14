@@ -7,6 +7,7 @@
 // 世界観: 古い電信局の夜の通信室で、ヘッドホンをつけた夜番の通信士が、受信機から届く短い音と長い音を拍ごとに聞き分け、点の札か線の札を打ち出して電文の控えを一枚ずつ吊るしていく
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・正しく打った札の数・PERFECT/GOOD/MISS数・最大コンボ・早打ちで打てた数
 // スタイル: 90s 16bit
+// @art-direction: light
 var STYLE = { bg: ['#141a3a', '#2b2f6b'], main: ['#b8743a', '#f2dfb0', '#3c9a70'], accent: ['#e8453c', '#ffd23f'] };
 
 (function(game) {

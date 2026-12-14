@@ -7,6 +7,7 @@
 // 世界観: 古い洋館の広間で、床職人が剥がれた寄せ木の板を象嵌の線が壁から壁まで一本につながる元の並び順に戻していく
 // 残るもの: 正誤(CLEAR/GAME OVER) + 戻した板の枚数・はめ違い数
 // スタイル: 90s HANDHELD COLOR
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;

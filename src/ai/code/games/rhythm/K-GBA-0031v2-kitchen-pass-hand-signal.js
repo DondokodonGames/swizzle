@@ -7,6 +7,7 @@
 // 世界観: 大きな厨房の配膳口で、給仕が給仕長の手の合図を見分け、汁物・主菜・甘味の三つの窓口へ拍に乗って皿を出していく
 // 残るもの: 正誤(CLEAR/GAME OVER) + 判定スコア(PERFECT/GOOD/MISS数・待てた交差合図の数・最大コンボ)
 // スタイル: 90s BIG SPRITE
+// @art-direction: metal
 
 (function(game) {
   var STYLE = { bg: ['#ffe2b0', '#f0a860', '#5a2e1c'], main: ['#26203a', '#fff6e6', '#e2402e'], accent: ['#ffd23f', '#2f9be0'] };
@@ -283,9 +284,7 @@
     return null;
   }
 
-  function pressWindow(w) {
-    if (!R || R.over || R.ready > 0 || R.stop > 0) return 'none';
-    R.flash[w] = 1;
+  function nearestCue() {
     var best = null, bd = 99;
     for (var i = 0; i < R.cues.length; i++) {
       var c = R.cues[i];
@@ -293,6 +292,14 @@
       var d = (R.bp - c.b) * SPB;
       if (Math.abs(d) < Math.abs(bd)) { bd = d; best = c; }
     }
+    return best;
+  }
+
+  function pressWindow(w) {
+    if (!R || R.over || R.ready > 0 || R.stop > 0) return 'none';
+    R.flash[w] = 1;
+    var best = nearestCue();
+    var bd = best ? (R.bp - best.b) * SPB : Infinity;
     if (!best || Math.abs(bd) > WIN_M) return 'stray';
     if (best.k === 3) {
       if (Math.abs(bd) <= WIN_G) { missCue(best, w); return 'miss'; }
@@ -429,7 +436,9 @@
       game.draw.line(pans[i], 480, pans[i] + sw, 540, C.copperD, 6);
       game.draw.circle(pans[i] + sw, 590, 52, C.copperD);
       game.draw.circle(pans[i] + sw, 586, 44, C.copper);
+      game.draw.circle(pans[i] + sw + 3, 587, 30, C.copperD, 0.5);
       game.draw.rect(pans[i] + sw - 30, 570, 22, 10, C.cream, 0.35);
+      game.draw.circle(pans[i] + sw, 548, 5, C.cream);
     }
     // 両脇の鍋から立つ湯気
     for (var s = 0; s < 6; s++) {
@@ -499,6 +508,8 @@
 
   function drawHatches() {
     var e = game.time.elapsed;
+    var cue = nearestCue();
+    var active = cue && !R.over && R.ready <= 0 && R.stop <= 0 && Math.abs(R.bp - cue.b) * SPB <= WIN_G;
     game.draw.rect(0, 1420, W, H - 1420, C.wood);
     game.draw.rect(0, 1400, W, 34, C.steel);
     game.draw.rect(0, 1428, W, 8, C.steelD);
@@ -514,6 +525,12 @@
       game.draw.rect(x - w / 2, y - h / 2, w, h, C.gold, 0.06 + R.flash[i] * 0.35);
       game.draw.rect(x - w / 2 + 12, y + h / 2 - 60, w - 24, 14, C.steelD);
       game.draw.sprite(DISH[i], DISH_PAL, x, y + 10, 16, { anchor: 'center', alpha: 0.85 });
+      txt(i === 0 ? '左' : i === 1 ? '中央' : '右', x, y + 118, 36, active && cue.k === i ? C.gold : C.cream);
+      if (active && cue.k === i) game.draw.rect(x - w / 2, y - h / 2, w, 9, C.gold);
+    }
+    if (state === S.PLAYING && !R.over) {
+      var instruction = active && cue.k === 3 ? '腕を交差した拍は待つ' : '輪が閉じたら、腕が示す窓口を押す';
+      txt(instruction, W / 2, H * 0.957, 38, active && cue.k === 3 ? C.bad : C.cream);
     }
     for (var d = 0; d < R.dishes.length; d++) {
       var ds = R.dishes[d];

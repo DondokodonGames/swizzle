@@ -7,6 +7,7 @@
 // 世界観: 港の荷揚げ場で、クレーン番の見習いが岸壁の荷役から二つずつ投げ上げられる荷袋の大きい方を見極め、拍に合わせて船の甲板へ打ち返す
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・PERFECT/GOOD/MISS数・最大コンボ
 // スタイル: VOXEL BLOCK
+// @art-direction: water
 
 (function (game) {
   var W = game.canvas.width;

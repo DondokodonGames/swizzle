@@ -1,12 +1,13 @@
 // D-20092012-0008-hillside-bounce-toss.js
 // ヒルサイド・バウンストス — 丸い苔玉を丘の斜面へ勢いよく弾き飛ばし、弾みながら遠くの旗まで届ける
 // 操作: 苔玉の上で指を押さえ、丘の下方向へ素早くフリック(はじく)して勢いをつける
-// 終わり: 弾かれた苔玉が旗のラインを越えれば成功。勢い不足で手前に止まれば失敗
+// 終わり: 弾かれた苔玉が旗のラインを越えれば成功。勢い不足で手前に止まれば失敗。開始から26秒で時間切れ
 // @mechanic: flick_launch
 // @theme: hillside_bounce_toss
 // 世界観: 起伏する緑の丘。丸い苔玉を一気にはじき飛ばし、斜面のこぶで弾みをつけながら遠くの旗まで転がす一投勝負
 // 残るもの: 正誤(CLEAR/GAME OVER) + 到達距離%
 // スタイル: HYPERCASUAL 3D
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;
@@ -78,7 +79,11 @@
   var progress, flightT, flightDur, bouncePhase, flickPower, flickOk, done, endWait, finished;
   var ready, hitStop, shake, milestoneDone, ballRestY;
 
+  var ROUND_DEADLINE = 26;
+  var roundTimeLeft;
+
   function initGame() {
+    roundTimeLeft = ROUND_DEADLINE;
     progress = 0; flightT = 0; flightDur = 0; bouncePhase = 0; flickPower = 0; flickOk = false;
     done = false; endWait = 0; finished = false;
     ready = 0.8; hitStop = 0; shake = 0; milestoneDone = false;
@@ -230,6 +235,10 @@
       return;
     }
 
+    if (!done) {
+      roundTimeLeft = Math.max(0, roundTimeLeft - dt);
+      if (roundTimeLeft === 0) { ok = false; finish(); }
+    }
     if (done) {
       endWait -= dt;
       if (endWait <= 0) {
@@ -259,6 +268,8 @@
       var restBob = Math.sin(game.time.elapsed * 3) * 6;
       game.draw.circle(CX, START_Y + restBob, 60, C.accent, 0.18 + 0.06 * Math.sin(game.time.elapsed * 4));
     }
+    game.draw.rect(52, 16, W - 104, 9, '#182032', 0.6);
+    game.draw.rect(52, 16, (W - 104) * roundTimeLeft / ROUND_DEADLINE, 9, roundTimeLeft <= 5 ? '#f57377' : '#cde9e8');
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.5, 58, C.gold);
   });
 

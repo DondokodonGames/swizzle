@@ -7,6 +7,7 @@
 // 世界観: 剣士が単身乗り込んだ遺跡の間。石像の守り手たちが放つ光弾を、剣の一閃で斬り払いながら奥へ進む
 // 残るもの: 正誤(CLEAR/GAME OVER) + 斬り払えた発数
 // スタイル: HD POST 3D
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

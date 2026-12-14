@@ -7,6 +7,7 @@
 // 世界観: 土俵のような円の広場。立ち合いの合図と同時に連打で力を込め、相手を円の外まで押し出す力比べ
 // 残るもの: 正誤(CLEAR/GAME OVER) + 押し切った時点での押し込み度
 // スタイル: 90s BIG SPRITE
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

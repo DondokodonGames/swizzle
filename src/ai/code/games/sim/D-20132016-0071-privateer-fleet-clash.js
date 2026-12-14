@@ -7,6 +7,7 @@
 // 世界観: 嵐の海を行く私掠船団の一度きりの海戦。船長は索具を溜めて機を計り、敵の戦法に勝る戦法を選び抜く
 // 残るもの: 正誤(CLEAR/GAME OVER) + 制した海戦数
 // スタイル: MODE7 PSEUDO
+// @art-direction: water
 
 (function(game) {
   var W = game.canvas.width;

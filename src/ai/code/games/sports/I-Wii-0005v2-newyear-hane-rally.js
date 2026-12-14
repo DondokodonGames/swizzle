@@ -7,6 +7,7 @@
 // 世界観: 正月の路地で、晴れ着の少女が向かいの家の子と羽根つきをし、落ちてくる羽根を続けて打ち返すほど軒先の梅の花が咲きそろっていく
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア(倍率込みの点数・最長連続・最高倍率・PERFECT数)
 // スタイル: 80s ISO
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

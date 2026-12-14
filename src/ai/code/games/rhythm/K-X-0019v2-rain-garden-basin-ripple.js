@@ -7,6 +7,7 @@
 // 世界観: 雨上がりの日本庭園で、黄色い雨合羽の少女が楓の葉先から三拍子で落ちるしずくを待ち、しずくの落ちた手水鉢の水面に指を当て続けて、波紋がふちまで広がりきる拍で指を離して水面の輪を鉢いっぱいに描く
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・描けた輪の数・PERFECT/GOOD/MISS数・最大連続
 // スタイル: 2000s HANDHELD PASTEL
+// @art-direction: water
 var STYLE = { bg: ['#bfe6ff', '#ffd6e8'], main: ['#9ad8c8', '#c8b8f0', '#ffffff'], accent: ['#ff8fb0', '#ffd86a'] };
 
 (function(game) {

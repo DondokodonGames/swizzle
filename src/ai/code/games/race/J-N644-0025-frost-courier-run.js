@@ -7,6 +7,7 @@
 // 世界観: 山小屋の郵便配達人が、そりに飛び乗って凍った山道を滑走し、迫る岩や氷柱を避けながら麓の集配所まで一気に駆け下りる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 滑走距離
 // スタイル: 90s 16bit
+// @art-direction: ice
 
 (function(game) {
   var W = game.canvas.width;
@@ -36,13 +37,19 @@
     game.draw.text(str, x, y, { size: sz, color: color, bold: true, align: align || 'center' });
   }
 
-  var SLED_SPRITE = ['.##.', '####', '.##.', '####'];
-  var ROCK_SPRITE = ['.##.', '####', '####'];
-  var ICICLE_SPRITE = ['###', '.#.', '.#.'];
+  var SLED_SPRITE = ['...kkkk...','..khhhhk..','..kswwsk..','...kssk...','..kbbbbk..','.kcbbbbck.','kcccccccck','kkkkkkkkkk'];
+  var ROCK_SPRITE = ['...kk...','.kkwgkk.','kwggggdk','kggddgdk','.kkkkkk.'];
+  var ICICLE_SPRITE = ['kkkkkkkk','kgwgwgdk','.kgwgdk.','..kwdk..','...wk...','...k....'];
 
   function bg() {
     game.draw.gradient(0, H, [[0, C.sky], [0.4, C.sky2], [1, C.slope]]);
     var t = game.time.elapsed;
+    for (var post = 0; post < 12; post++) {
+      var py = ((t * SCROLL_SPEED + post * 173) % (H + 140)) - 70;
+      var px = post % 2 ? W * 0.12 : W * 0.88;
+      game.draw.line(px, py, px + 18, py - 85, '#597993', 9);
+      game.draw.line(px + 8, py - 39, px + 40, py - 70, '#a2b4bd', 5);
+    }
     for (var i = 0; i < 8; i++) {
       var yy = ((t * SCROLL_SPEED * 0.6 + i * 260) % (H + 200)) - 100;
       game.draw.rect(W * 0.08, yy, 16, 60, C.slopeEdge, 0.6);
@@ -50,17 +57,17 @@
     }
   }
 
-  var laneIdx, laneX, obstacles, lives, dist, spawnClock, done, endWait, finished, ready, hitStop, shake, halfCalled;
+  var laneIdx, laneX, obstacles, lives, dist, spawnClock, spawnCount, done, endWait, finished, ready, hitStop, shake, halfCalled;
 
   function initGame() {
     laneIdx = 1; laneX = LANES[1]; obstacles = []; lives = MAX_LIVES; dist = 0;
-    spawnClock = 0.7; done = false; endWait = 0; finished = false; ready = 0.8; hitStop = 0; shake = 0; halfCalled = false;
+    spawnClock = 0.62; spawnCount = 0; done = false; endWait = 0; finished = false; ready = 0.8; hitStop = 0; shake = 0; halfCalled = false;
   }
 
   function spawnObstacle() {
-    var lane = Math.floor(game.random(0, 3));
+    var lane = spawnCount++ % 2 === 0 ? 1 : game.random(0, 1) < 0.5 ? 0 : 2;
     var kind = Math.random() < 0.5 ? 'rock' : 'icicle';
-    obstacles.push({ lane: lane, y: -80, kind: kind, warned: false, dead: false });
+    obstacles.push({ lane: lane, y: H * 0.34, kind: kind, warned: false, dead: false });
   }
 
   function drawScene() {
@@ -69,17 +76,22 @@
       var o = obstacles[i];
       if (o.dead) continue;
       var x = LANES[o.lane];
-      var warn = o.y < H * 0.30 && !o.passedWarn;
+      var warn = o.y < H * 0.42 && !o.passedWarn;
       if (warn) {
         var flashOn = Math.floor(game.time.elapsed * 9) % 2 === 0;
         game.draw.circle(x, H * 0.24, 26, C.bad, flashOn ? 0.6 : 0.2);
       }
       var sprite = o.kind === 'rock' ? ROCK_SPRITE : ICICLE_SPRITE;
       var col = o.kind === 'rock' ? C.rock : C.icicle;
-      game.draw.sprite(sprite, { '#': col }, x, o.y, 26, { anchor: 'center' });
+      game.draw.sprite(sprite, { k: '#344759', w: '#e4f2e7', g: col, d: '#688097' }, x, o.y, 16, { anchor: 'center' });
+      if (o.y > H * 0.52 && o.y < H * 0.84) {
+        var hitY = H * 0.8 + 94;
+        game.draw.line(x - 29, hitY - 29, x + 29, hitY + 29, C.bad, 7);
+        game.draw.line(x + 29, hitY - 29, x - 29, hitY + 29, C.bad, 7);
+      }
     }
     var tilt = Math.sin(game.time.elapsed * 10) * 3;
-    game.draw.sprite(SLED_SPRITE, { '#': C.sled }, laneX, H * 0.80, 30, { anchor: 'center', flipX: tilt > 0 });
+    game.draw.sprite(SLED_SPRITE, { k: '#354d60', h: '#d99c74', s: '#e6bfaa', w: '#eff7df', b: '#6e96ae', c: C.sled }, laneX, H * 0.80, 15, { anchor: 'center', flipX: tilt > 0 });
   }
 
   function crash(o) {
@@ -92,10 +104,12 @@
   }
 
   function moveTo(x) {
+    var previous = laneIdx;
     if (x < W * 0.42) laneIdx = 0;
     else if (x > W * 0.58) laneIdx = 2;
     else laneIdx = 1;
     laneX = LANES[laneIdx];
+    if (previous !== laneIdx) game.audio.tone(laneIdx > previous ? 520 : 380, 0.09, { wave: 'sine', volume: 0.13, slide: 85 });
   }
 
   game.onTap(function(x, y) {
@@ -127,7 +141,7 @@
       var o = obstacles[i];
       if (o.dead) { obstacles.splice(i, 1); continue; }
       o.y += SCROLL_SPEED * dt;
-      if (!o.warned && o.y > H * 0.30) o.warned = true;
+      if (!o.warned && o.y > H * 0.42) o.warned = true;
       if (o.y > H * 0.72 && o.y < H * 0.88 && o.lane === laneIdx) {
         crash(o);
         if (finished) return;

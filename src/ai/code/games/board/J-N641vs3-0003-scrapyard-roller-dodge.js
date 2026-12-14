@@ -7,6 +7,7 @@
 // 世界観: 廃工場の点検員が、転がり込んでくる金属球を進路表示に合わせて左右へ素早くかわし続け、時間切れまで衝突せずに耐え抜く
 // 残るもの: 正誤(CLEAR/GAME OVER) + かわした数
 // スタイル: HYPERCASUAL 3D
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;

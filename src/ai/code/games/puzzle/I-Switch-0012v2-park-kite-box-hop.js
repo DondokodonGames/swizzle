@@ -7,6 +7,7 @@
 // 世界観: 冬の団地の公園で、木の高い枝に凧を引っかけた少年が、友だちが放ってくれる段ボール箱・古タイヤ・バケツを跳んだ足もとへ次々滑り込ませて積み、その上に乗って凧まで手を届かせる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 積んだ高さ・PERFECT数・はじいた数
 // スタイル: NEO-RETRO
+// @art-direction: foliage
 
 (function(game) {
   var W = game.canvas.width;

@@ -7,6 +7,7 @@
 // 世界観: 雪解けの山里で、屋根葺き職人が茅葺き屋根の傷みを見に、ゆるんで滑り落ちてくる雪の塊の筋をよけながら茅の束を蹴って棟まで登る
 // 残るもの: 正誤(CLEAR/GAME OVER) + 登った段数(高さ)・よけた雪の塊の数・スコア
 // スタイル: VOXEL BLOCK
+// @art-direction: ice
 
 (function(game) {
   var W = game.canvas.width;

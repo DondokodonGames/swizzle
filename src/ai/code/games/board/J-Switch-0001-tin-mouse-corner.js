@@ -7,6 +7,7 @@
 // 世界観: 閉店後のおもちゃ屋、ぜんまいを巻きすぎたブリキのネズミたちが床を走り回る。店番の少女は両手で左右から挟み込み、一匹ずつ棚のおもちゃ箱へ戻していく
 // 残るもの: 正誤(CLEAR/GAME OVER) + 捕まえた数・空振り数・最速の捕獲秒
 // スタイル: 8bit PC MONITOR
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;

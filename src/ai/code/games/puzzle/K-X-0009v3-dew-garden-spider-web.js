@@ -7,6 +7,7 @@
 // 世界観: 朝露の降りた庭先の草むらで、小さな子蜘蛛が日の光を受けて順に光る露を拍に乗って糸で結び、中心から縦糸を張って最後に縁をぐるりとめぐる横糸で巣を仕上げる
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・結べた糸の数・PERFECT/GOOD/MISS数・最大コンボ
 // スタイル: HD POST 3D
+// @art-direction: foliage
 var STYLE = { bg: ['#8c836a', '#2e2c24'], main: ['#c9c1a2', '#7a8a5a', '#9e7a5c'], accent: ['#f2e8ca', '#d9a172'] };
 
 (function (game) {

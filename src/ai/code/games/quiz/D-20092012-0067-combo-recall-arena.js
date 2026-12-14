@@ -7,6 +7,7 @@
 // 世界観: 闘技場の控えで、隊長が次の連携を無言で示す。斬撃・突き・守りの3アイコンが順に光り、戦士はその順を記憶して同じ順にタップし敵へ叩き込む
 // 残るもの: 正誤(CLEAR/GAME OVER) + 再現できた連携数
 // スタイル: 2000s ARCADE POP
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

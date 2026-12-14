@@ -7,6 +7,7 @@
 // 世界観: 夜祭りの裏手で、豆だぬきの軽業師見習いが跳ね板の沈み具合だけで跳ぶ高さを合わせ、高さの違う提灯へ灯し棒を届けて参道を明るくする
 // 残るもの: 正誤(CLEAR/GAME OVER) + 灯した提灯の数と金提灯の数
 // スタイル: 2000s HANDHELD PASTEL
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;
@@ -262,7 +263,7 @@
       state = S.PLAYING; initGame(); demo.t = 0;
       return;
     }
-    if (state === S.RESULT) { state = S.ATTRACT; initGame(); demo.t = 0; return; }
+    if (state === S.RESULT) return;
   });
   game.onPress(function(x, y) {
     if (state !== S.PLAYING) return;
@@ -299,7 +300,6 @@
       if (ok && score > (game.best || 0)) txt('NEW RECORD', W / 2, H * 0.54, 50, C.mint);
       else if (!ok) txt('あと' + (NEEDED - lit) + '個!', W / 2, H * 0.54, 50, C.gold);
       else txt('BEST ' + (game.best || 0), W / 2, H * 0.54, 40, C.white);
-      if (Math.floor(game.time.elapsed * 2) % 2 === 0) txt('TAP TO CONTINUE', W / 2, H * 0.93, 42, C.white);
       if (!ended && resultT > 1.3) {
         ended = true;
         if (ok) game.end.success(score, { lanterns: lit, gold: golds, misses: misses });

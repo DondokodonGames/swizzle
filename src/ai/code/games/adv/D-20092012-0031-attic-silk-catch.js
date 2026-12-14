@@ -7,6 +7,7 @@
 // 世界観: 薄暗い屋根裏の梁の主。四方の隙間から現れる小虫めがけて糸をフリックで撃ち出し、次々と捕らえていく
 // 残るもの: 正誤(CLEAR/GAME OVER) + 捕らえた数
 // スタイル: 1BIT INK
+// @art-direction: fabric
 (function(game) {
   var W = game.canvas.width;
   var H = game.canvas.height;

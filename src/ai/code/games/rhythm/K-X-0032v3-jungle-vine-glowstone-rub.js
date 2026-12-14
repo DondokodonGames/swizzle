@@ -7,6 +7,7 @@
 // 世界観: 夜の熱帯の森の調査隊で、地上の隊員が発光する石を拍に乗ってこすり、樹上の足場で仲間が吊り上げたランタンの高さまで、太いつるに沿って光を登らせて合図を返す
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・ランタンに届いた組の数・PERFECT/GOOD/MISS数・あふれた数・最大連続
 // スタイル: 8bit HANDHELD
+// @art-direction: foliage
 var STYLE = { bg: ['#0f380f', '#1d4a1d'], main: ['#306230', '#8bac0f', '#9bbc0f'], accent: ['#c8dc78', '#082608'] };
 
 (function (game) {

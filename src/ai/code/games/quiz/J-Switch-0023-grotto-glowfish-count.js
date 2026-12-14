@@ -7,6 +7,7 @@
 // 世界観: 鍾乳洞の奥の地底湖で、見習いの洞窟案内人が、天井の割れ目の光で一瞬だけ跳ねるヒカリウオの数を数え、その数を刻んだ石筍へ跳び移りながら、崩れていく足場を渡って出口の灯りへ向かう
 // 残るもの: 正誤(CLEAR/GAME OVER) + 連続正解数・平均回答秒
 // スタイル: 80s NEON
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

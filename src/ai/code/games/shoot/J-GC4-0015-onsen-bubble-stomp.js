@@ -7,6 +7,7 @@
 // 世界観: 湯けむりの温泉街で、広場の石畳から湧き出して転がる湯玉を、下駄番の子が踏んで湯穴へ押し戻し、広場を湯びたしから守る
 // 残るもの: 正誤(CLEAR/GAME OVER) + 踏んだ数・最大コンボのスコア
 // スタイル: 8bit HOME
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

@@ -7,6 +7,7 @@
 // 世界観: 秋の古民家の屋根で、屋根職人が落ち葉で詰まった雨樋の口に手押しふいごを差し込み、連打の風で区画ごとに枯れ葉を押し流して軒先から吹き飛ばす
 // 残るもの: 正誤(CLEAR/GAME OVER) + 吹き飛ばした区画数・総ポンプ回数・最高連打速度
 // スタイル: MODERN AD-GAME
+// @art-direction: water
 
 (function (game) {
   var W = game.canvas.width;

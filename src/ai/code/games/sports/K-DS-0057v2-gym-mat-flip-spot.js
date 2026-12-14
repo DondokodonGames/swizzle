@@ -7,6 +7,7 @@
 // 世界観: 体操競技場の練習場で、補助役のコーチが、ワルツの伴奏に合わせて宙返りを繰り返す選手の弧を読み、降りてくるマットへ先回りして着地の拍で腕を構えて受け止める
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・受け止めた本数・高い宙返りの受け止め数・PERFECT/GOOD/MISS数・最大連続
 // スタイル: 80s ISO
+// @art-direction: wood
 var STYLE = { bg: ['#1c2440', '#3a4a7a'], main: ['#2a62d8', '#f2e6c8', '#c8402a'], accent: ['#ffd23a', '#3ee0a0'] };
 
 (function(game) {

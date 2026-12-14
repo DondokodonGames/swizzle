@@ -7,6 +7,7 @@
 // 世界観: 雪の日の保育園の玄関で、保育士が足の小さい順に並んで待つ園児たちの前へ、山積みの長靴を大きさを見比べながら一足ずつ並べて履かせ、園庭へ送り出す
 // 残るもの: 正誤(CLEAR/GAME OVER) + 履かせた足数・置き間違い・最大連続・スコア
 // スタイル: MODERN AD-GAME
+// @art-direction: ice
 
 (function (game) {
   var W = game.canvas.width;

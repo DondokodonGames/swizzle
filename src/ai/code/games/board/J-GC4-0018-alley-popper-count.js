@@ -7,6 +7,7 @@
 // 世界観: 夏祭りの夜の路地裏かくれんぼで、樽の陰に隠れた子が、回ってくる紙吹雪入りのくす玉の刻みを数え、はじける寸前で次の隠れ場所へ放って紙吹雪まみれを逃れる
 // 残るもの: 正誤(CLEAR/GAME OVER) + さばいた数・ぎりぎりPERFECT数のスコア
 // スタイル: 80s NEON
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

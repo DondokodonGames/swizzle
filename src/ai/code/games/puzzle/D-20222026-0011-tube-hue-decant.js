@@ -7,6 +7,7 @@
 // 世界観: 化学準備室の助手が、混ざって届いた色水の小瓶を、同じ色・同じ口の形をした受け瓶へ一本ずつ注ぎ分ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 注ぎ分けた本数
 // スタイル: NEO-RETRO
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

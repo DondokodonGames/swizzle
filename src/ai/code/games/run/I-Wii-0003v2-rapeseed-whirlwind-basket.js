@@ -7,6 +7,7 @@
 // 世界観: 春の菜の花畑の畦道で、頭に花籠を乗せた花売りの娘が、畑を這うように吹き寄せるつむじ風をよけ、あおられた籠の下へ足を運んで花束を落とさずに町の市へ向かう
 // 残るもの: 正誤(CLEAR/GAME OVER) + 守った花束の数・かすめた回数・スコア
 // スタイル: 8bit HOME
+// @art-direction: foliage
 
 (function(game) {
   var W = game.canvas.width;

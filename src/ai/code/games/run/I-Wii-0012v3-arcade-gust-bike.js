@@ -7,6 +7,7 @@
 // 世界観: 台風一過の商店街のアーケードで、パン屋の娘が配達自転車をこぎ、店と店の間の路地から左右に吹き出す突風の塊をよけて届け先まで進む
 // 残るもの: 正誤(CLEAR/GAME OVER) + 進んだ距離(m)・すれすれでかわした回数・残った荷物・スコア
 // スタイル: TOON SHADE
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;

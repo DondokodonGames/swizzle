@@ -7,6 +7,7 @@
 // 世界観: 落ち葉の舞う秋の公園の野外音楽堂で、譜面番の少女が、町の楽団の演奏中に四方から裏拍で吹き込む落ち葉の束をはたきで来た方へ払い返し、譜面台を守る
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・PERFECT/GOOD/MISS数・最大コンボ
 // スタイル: HD POST 3D
+// @art-direction: foliage
 
 (function(game) {
   var W = game.canvas.width;
@@ -126,9 +127,7 @@
 
   // ── 判定 ──────────────────────────────────────────────
   // 戻り値: 'PERFECT'|'GOOD'|'wrong'|'early'|'whiff'|'none'
-  function doSwipe(dir) {
-    if (!R || R.over || R.ready > 0 || R.stop > 0) return 'none';
-    R.flick = { dir: dir, t: 0.22 };
+  function nearestBundle() {
     var now = R.songT, best = null, bestE = 1e9;
     for (var i = 0; i < R.bs.length; i++) {
       var b = R.bs[i];
@@ -136,6 +135,14 @@
       var e = now - b.T * SPB;
       if (e >= -EARLY_ZONE && e <= WIN_G && Math.abs(e) < Math.abs(bestE)) { best = b; bestE = e; }
     }
+    return best;
+  }
+
+  function doSwipe(dir) {
+    if (!R || R.over || R.ready > 0 || R.stop > 0) return 'none';
+    R.flick = { dir: dir, t: 0.22 };
+    var best = nearestBundle();
+    var bestE = best ? R.songT - best.T * SPB : Infinity;
     if (!best) return 'whiff';
     if (dir !== best.from) { missB(best, 'wrong'); return 'wrong'; }
     if (Math.abs(bestE) <= WIN_P) { hitB(best, 'PERFECT'); return 'PERFECT'; }
@@ -318,7 +325,13 @@
       var hw = 120 + k * 400;
       game.draw.rect(CX - hw, y, hw * 2, 4, k < 0.15 ? C.roofHi : C.roof);
     }
+    for (var seam = -5; seam <= 5; seam++) {
+      game.draw.line(CX + seam * 22, top + 8, CX + seam * 98, bot, C.woodDk, 3, 0.54);
+    }
     game.draw.rect(CX - 530, bot, 1060, 18, C.woodDk);
+    for (var board = -4; board <= 4; board++) {
+      game.draw.line(CX + board * 58, H * 0.635, CX + board * 77, H * 0.643, C.wood, 3);
+    }
     for (var g = 0; g < 9; g++) bloom(CX - 480 + g * 120, bot + 26, 8 + (Math.floor(e * 2 + g) % 3 === 0 ? 2 : 0), C.gold);
   }
 
@@ -388,12 +401,17 @@
     var x = CX, y = H * 0.86;
     var next = null;
     for (var i = 0; i < R.bs.length; i++) if (R.bs[i].st === 'fly') { next = R.bs[i]; break; }
+    var target = nearestBundle();
+    var active = target && Math.abs(R.songT - target.T * SPB) <= WIN_G && R.stop <= 0 && !R.over;
+    if (state === S.PLAYING && !R.over) {
+      txt(active ? '今、葉が来た方へ払う！' : '譜面台の輪に葉が届くまで待つ', W / 2, H * 0.965, 37, active ? C.gold : C.pale);
+    }
     var keys = ['up', 'down', 'left', 'right'];
     for (var k = 0; k < 4; k++) {
       var v = DIRS[keys[k]];
       var lit = next && next.from === keys[k] && next.T * SPB - R.songT < SPB * 0.6;
       var on = R.flick && R.flick.dir === keys[k];
-      var col = on ? C.gold : (lit ? C.pale : C.woodDk);
+      var col = on || (active && target.from === keys[k]) ? C.gold : (lit ? C.pale : C.woodDk);
       for (var s = 0; s < 3; s++) {
         var d = 70 + s * 34, w = 46 - s * 12;
         game.draw.rect(x + v[0] * d - w / 2, y + v[1] * d - w / 2, w, w, col, 0.85);

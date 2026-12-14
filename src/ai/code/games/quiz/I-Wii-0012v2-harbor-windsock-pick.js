@@ -7,6 +7,7 @@
 // 世界観: 漁港の旗揚げ台で、見習い漁師が左右の岸壁に立つ吹き流しの揺れを見比べ、入ってくる漁船に風の強い側を紅白の旗で知らせる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 正しく揚げた回数・平均判断時間・最大連続・スコア
 // スタイル: 90s HANDHELD COLOR
+// @art-direction: water
 
 (function(game) {
   var W = game.canvas.width;

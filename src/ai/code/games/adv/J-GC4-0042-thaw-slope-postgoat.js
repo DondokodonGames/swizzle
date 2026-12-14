@@ -7,6 +7,7 @@
 // 世界観: 春の雪解けの朝、郵便袋を背負ったヤギの配達人が、日差しで崩れた雪庇から転がってくる雪玉を一つずつ跳び越え、昼までに一本道の斜面の上の山小屋へ手紙を届ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + PERFECT数・到着までの残り時間
 // スタイル: 8bit HOME
+// @art-direction: ice
 
 (function(game) {
   var W = game.canvas.width;

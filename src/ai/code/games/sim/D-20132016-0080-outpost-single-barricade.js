@@ -7,6 +7,7 @@
 // 世界観: 開拓地の見張り番が、獣の群れが向かう柵の破れ目を見抜き、手持ちの一枚板を間に合わせて打ち込んで拠点を守る
 // 残るもの: 正誤(CLEAR/GAME OVER) + 設置までの反応の速さ
 // スタイル: PIXEL HD
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;

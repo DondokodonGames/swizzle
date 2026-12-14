@@ -7,6 +7,7 @@
 // 世界観: 代打の一打席。投手はグラブの色でしか癖を見せない。同じ色は同じコース。読めれば振れる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 何球目で決まったか
 // スタイル: MODERN AD-GAME
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;   // 1080

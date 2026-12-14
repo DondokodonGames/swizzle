@@ -7,6 +7,7 @@
 // 世界観: 地下ボイラー室の整備士が、次々弾ける配管の水漏れ箇所を両手の指で同時に押さえ続け、部屋が浸水する前に凌ぎきる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 塞いだ箇所の数
 // スタイル: HYPERCASUAL 3D
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;

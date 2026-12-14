@@ -7,6 +7,7 @@
 // 世界観: 風の強い海辺の民宿の前庭で、女将が風にあおられて開いたまま浜へ転がっていく番傘を追いかけ、海に落ちる前に一本ずつ畳んで傘立てに戻す
 // 残るもの: 正誤(CLEAR/GAME OVER) + 畳んだ本数・海へ飛ばした本数・残り秒のスコア
 // スタイル: 2000s BILLBOARD 3D
+// @art-direction: water
 
 (function(game) {
   var W = game.canvas.width;

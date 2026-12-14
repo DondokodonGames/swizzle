@@ -7,6 +7,7 @@
 // 世界観: 夜明け前の断崖を一人で登る登攀者。一定リズムで足場を蹴り、落石を避けながら頂上灯りを目指す
 // 残るもの: 正誤(CLEAR/GAME OVER) + 到達高度%
 // スタイル: 8bit HOME
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

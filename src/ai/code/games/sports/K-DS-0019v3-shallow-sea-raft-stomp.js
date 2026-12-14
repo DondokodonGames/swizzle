@@ -7,6 +7,7 @@
 // 世界観: 夏休みの遠浅の海で、漂流ごっこをする子が手作りのいかだの上に立ち、左右から寄せる波に合わせて足を踏み鳴らし、傾くいかだを真ん中に保って浜に流れ着くまで踏ん張る
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・PERFECT/GOOD/MISS数・水平を保てた割合・最大コンボ
 // スタイル: 90s LOW POLY
+// @art-direction: water
 
 (function (game) {
   var STYLE = { bg: ['#9fd3e6', '#e3eef0'], main: ['#2f7fb5', '#c98e4e', '#f4f1e6'], accent: ['#ff6a3d', '#ffe14d'] };

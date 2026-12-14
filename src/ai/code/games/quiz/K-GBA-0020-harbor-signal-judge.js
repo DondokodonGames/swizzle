@@ -7,6 +7,7 @@
 // 世界観: 港を見守る灯台の信号室。汽笛・鐘・灯りの3種の合図を瞬時に見分け、対応するレバーを引く見張り番
 // 残るもの: 正誤(CLEAR/GAME OVER) + 正しく応じた回数
 // スタイル: MODERN AD-GAME
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;

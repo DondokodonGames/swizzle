@@ -7,6 +7,7 @@
 // 世界観: 収穫祭の綱引き場、見習い力自慢が対岸の相手チーム(演出のみ)と重い穀物袋を挟んで綱を引き合い、左右交互の手繰りだけで自陣まで手繰り寄せる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 引き寄せた進捗%
 // スタイル: 8bit HANDHELD
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

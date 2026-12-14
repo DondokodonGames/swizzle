@@ -7,6 +7,7 @@
 // 世界観: 港湾倉庫の仕分け係が、流れてくる荷札付きの荷物を色別のコンテナへドラッグで手早く振り分けていく
 // 残るもの: 正誤(CLEAR/GAME OVER) + 仕分けた荷物数
 // スタイル: SKEUOMORPH
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

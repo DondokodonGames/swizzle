@@ -1,12 +1,13 @@
 // GH-PS2-0034-tile-swap.js
 // タイルスワップ — 相手が見ていない隙に牌をすり替える。見られたら終わり
 // 操作: 相手の目が閉じている(見ていない)間にタップしてすり替える。見られている時に押すと即アウト
-// 終わり: 3回すり替えれば成功。見られて押すと失敗。何回目で終わったかが残る
+// 終わり: 3回すり替えれば成功。見られて押すと失敗。何回目で終わったかが残る。開始から26秒で時間切れ
 // @mechanic: timing_window
 // @theme: night_table
 // 世界観: 夜の卓、対面の相手の目だけが光る。長く見て、短く逸らす。逸らす直前にわずかに覗くフェイントもある
 // 残るもの: 成功/失敗 + すり替えた回数
 // スタイル: 70s VECTOR
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;   // 1080
@@ -167,8 +168,12 @@
     game.draw.hand(demo.gx, demo.gy - 60, { press: demo.press, scale: 15 });
   }
 
+  var ROUND_DEADLINE = 26;
+  var roundTimeLeft = ROUND_DEADLINE;
+
   game.onUpdate(function(dt) {
     if (state === S.ATTRACT) {
+      roundTimeLeft = ROUND_DEADLINE;
       if (TILE_ROW.length === 0) initTiles();
       tableBg();
       stepDemo(dt);
@@ -195,6 +200,10 @@
     }
 
     // ── PLAYING ──
+    if (state === S.PLAYING && !done) {
+      roundTimeLeft = Math.max(0, roundTimeLeft - dt);
+      if (roundTimeLeft === 0) { ok = false; finish(); }
+    }
     if (done) {
       endWait -= dt;
       if (endWait <= 0) {
@@ -222,6 +231,10 @@
     if (phase === 'away') game.draw.circle(W / 2, EY, 180, C.line, 0.06 + 0.04 * Math.sin(game.time.elapsed * 10));
 
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.46, 84, C.gold);
+    if (state === S.PLAYING) {
+      game.draw.rect(52, 16, W - 104, 9, '#182032', 0.6);
+      game.draw.rect(52, 16, (W - 104) * roundTimeLeft / ROUND_DEADLINE, 9, roundTimeLeft <= 5 ? '#f57377' : '#cde9e8');
+    }
   });
 
   game.onStart(function() {

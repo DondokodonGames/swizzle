@@ -7,6 +7,7 @@
 // 世界観: 放課後の軽音部の部室で、打楽器担当の生徒が一人、譜面台の楽譜と机の上のメトロノームを頼りに練習台を叩き、拍の頭にぎりぎりまで合わせる精度を磨く居残り練習
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・PERFECT/GOOD/MISS数・平均のずれ(秒)・残り打数
 // スタイル: 80s ISO
+// @art-direction: wood
 var STYLE = { bg: ['#1c1830', '#3a2c4a'], main: ['#c07a40', '#e8b070', '#5aa0c8'], accent: ['#ffd040', '#ff6040'] };
 
 (function(game) {

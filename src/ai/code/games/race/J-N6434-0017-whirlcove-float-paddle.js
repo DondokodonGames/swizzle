@@ -7,6 +7,7 @@
 // 世界観: 入り江の薬草小屋で働く見習い薬師のハリネズミが、潮どきに渦がいくつも巻く水面を浮き輪で横切り、夕方までに対岸の桟橋へ薬草籠を届ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 進んだ距離の割合と同時こぎの回数
 // スタイル: 2000s HANDHELD PASTEL
+// @art-direction: foliage
 
 (function(game) {
   var W = game.canvas.width;
@@ -80,7 +81,7 @@
     pl.vy += -Math.cos(pl.hd) * boost;
     if (live) {
       if (both) game.feedback.good(W / 2, PY - 140, { text: 'NICE', color: C.mint, sound: 'se_jump', count: 8 });
-      else game.audio.tone(side < 0 ? 'E5' : 'G5', 0.06, { wave: 'triangle', volume: 0.07 });
+      else game.audio.tone(side < 0 ? 365 : 515, 0.10, { wave: 'sine', volume: 0.14, slide: -130 });
     }
     return both ? 'both' : 'one';
   }
@@ -168,6 +169,11 @@
       }
       game.draw.circle(p.x, py, CORE_R, C.ink, 0.5);
       game.draw.circle(p.x, py, CORE_R * 0.5, C.ink, 0.7);
+      if (p.warn) {
+        var mark = CORE_R * 0.45;
+        game.draw.line(p.x - mark, py - mark, p.x + mark, py + mark, C.foam, 7);
+        game.draw.line(p.x + mark, py - mark, p.x - mark, py + mark, C.foam, 7);
+      }
     }
     // 鳥
     for (var g = 0; g < 2; g++) {
@@ -190,6 +196,11 @@
     game.draw.circle(px, ppy, 48, C.water2);
     game.draw.sprite(HOG, HOG_PAL, px, ppy - 10, 11, { anchor: 'center', flipX: pl.hd > 0.1 });
     game.draw.circle(px + fx * 120, ppy + fy * 120, 12, C.yellow, 0.8);
+    var wake = Math.min(1, Math.hypot(pl.vx, pl.vy) / 420);
+    for (var ripple = 1; ripple <= 6; ripple++) {
+      var d = 90 + ripple * 16;
+      game.draw.circle(px - fx * d + ripple % 2 * 26, ppy - fy * d, 10 - ripple, C.foam, wake * (0.78 - ripple * 0.08));
+    }
   }
 
   function drawPads() {

@@ -7,6 +7,7 @@
 // 世界観: 開店直後の小さなデリの新人スタッフが、注文カードに並んだ具材の順番どおりにトレイから具材をつまみ、制限時間内にサンドイッチを組み上げる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 正しく積めた具材数
 // スタイル: MODERN AD-GAME
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;

@@ -1,12 +1,13 @@
 // I-GBA-0030-relic-fruit-peel.js
 // レリックフルーツ・ピール — 遺跡で見つけた発光する果実を、渦を描く皮の筋に沿って指でむいていく
 // 操作: 果実表面に浮かぶ渦の筋から指がはみ出さないよう、なぞって皮をむき進める
-// 終わり: 渦の終点(核)までむき切れば成功。筋から外れれば失敗
+// 終わり: 渦の終点(核)までむき切れば成功。筋から外れれば失敗。開始から26秒で時間切れ
 // @mechanic: trace
 // @theme: relic_fruit_peel
 // 世界観: 密林の遺跡で見つかった発光する渦巻き果実。探検家が皮の筋を指でなぞってむき、中の光る核を取り出す
 // 残るもの: 正誤(CLEAR/GAME OVER) + むき終えた進行度%
 // スタイル: PIXEL HD
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;
@@ -172,8 +173,12 @@
     curX = p.x; curY = p.y;
   }
 
+  var ROUND_DEADLINE = 26;
+  var roundTimeLeft = ROUND_DEADLINE;
+
   game.onUpdate(function(dt) {
     if (state === S.ATTRACT) {
+      roundTimeLeft = ROUND_DEADLINE;
       bg();
       stepDemo(dt);
       drawFruit();
@@ -200,6 +205,10 @@
       return;
     }
 
+    if (state === S.PLAYING && !done) {
+      roundTimeLeft = Math.max(0, roundTimeLeft - dt);
+      if (roundTimeLeft === 0) { ok = false; finished = true; finish(); }
+    }
     if (done) {
       endWait -= dt;
       if (endWait <= 0) {
@@ -222,6 +231,10 @@
 
     txt(Math.round((progress / TOTAL_LEN) * 100) + ' / 100', W / 2, H * 0.06, 30, C.white);
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.50, 56, C.gold);
+    if (state === S.PLAYING) {
+      game.draw.rect(52, 16, W - 104, 9, '#182032', 0.6);
+      game.draw.rect(52, 16, (W - 104) * roundTimeLeft / ROUND_DEADLINE, 9, roundTimeLeft <= 5 ? '#f57377' : '#cde9e8');
+    }
   });
 
   game.onStart(function() {

@@ -7,6 +7,7 @@
 // 世界観: 見下ろしのゲレンデ。旗門が交互に迫る。門の間をすり抜ければ次へ、逃せば失格
 // 残るもの: 正誤(CLEAR/GAME OVER) + 通過した数
 // スタイル: 8bit PC MONITOR
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;   // 1080

@@ -7,6 +7,7 @@
 // 世界観: 夜の子ども部屋のおもちゃ箱の中で、ばね仕掛けのびっくり人形たちが鍵穴の灯りが刻む拍を聞きながら潜み、蓋が開く瞬間を狙って誰より先に跳ね出そうと競う
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・PERFECT/GOOD/MISS数・一番乗りの冠の数・最速の反応秒
 // スタイル: 80s NEON
+// @art-direction: light
 var STYLE = { bg: ['#05051a', '#160c46'], main: ['#00f0ff', '#ff2bd6', '#ffe94a'], accent: ['#ffffff', '#7b5cff'] };
 
 (function(game) {
@@ -376,6 +377,11 @@ var STYLE = { bg: ['#05051a', '#160c46'], main: ['#00f0ff', '#ff2bd6', '#ffe94a'
     drawRoom(t);
     drawLid(t);
     drawJacks(t);
+    if (state === S.PLAYING && !over) {
+      var words = lampMode === 'open' ? '今、跳ね出す！' : '蓋が開くまで待つ';
+      label(words, W / 2, H - 74, 47, lampMode === 'open' ? C.cyan : C.white);
+      if (lampMode === 'open') game.draw.line(W / 2 - 78, H - 114, W / 2 + 78, H - 114, C.cyan, 10);
+    }
     scanlines();
   }
 

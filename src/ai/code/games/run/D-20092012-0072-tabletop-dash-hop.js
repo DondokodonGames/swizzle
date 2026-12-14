@@ -7,6 +7,7 @@
 // 世界観: 陽だまりの卓上を走るぜんまい仕掛けの狐。並んだ積み木を次々タップでジャンプして飛び越え、卓の端の小さな旗を目指す
 // 残るもの: 正誤(CLEAR/GAME OVER) + 飛び越えた積み木の数
 // スタイル: HYPERCASUAL 3D
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;

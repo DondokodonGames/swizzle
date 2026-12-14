@@ -7,6 +7,7 @@
 // 世界観: 広場に集まった玩具コレクターたちが伏せ札のおもちゃを見せ合い、同じ種類同士をめくり当てて交換を成立させコレクションを揃える
 // 残るもの: 正誤(CLEAR/GAME OVER) + 成立させた交換数
 // スタイル: TOON SHADE
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;

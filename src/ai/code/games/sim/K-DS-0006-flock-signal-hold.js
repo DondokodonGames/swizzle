@@ -7,6 +7,7 @@
 // 世界観: 渡り鳥の群れを先導する誘導灯係。羽ばたきの周期に合わせて合図灯を送り、隊列の乱れを防ぐ
 // 残るもの: 正誤(CLEAR/GAME OVER) + 正しく送れた合図の回数
 // スタイル: 90s 16bit
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

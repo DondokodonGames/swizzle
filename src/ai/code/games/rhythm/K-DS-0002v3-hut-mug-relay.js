@@ -7,6 +7,7 @@
 // 世界観: 真冬の山小屋の暖炉の前で、登山者たちが輪になって温かいマグを1拍ずつ順に回し、吹雪が窓を叩いて伴奏も灯も消えた間も拍を数えて自分の番だけ受け取る
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・PERFECT/GOOD/MISS数・受け取ったマグの数
 // スタイル: 90s LOW POLY
+// @art-direction: ice
 var STYLE = { bg: ['#1d1820', '#3a2a24', '#5a4232'], main: ['#b8743a', '#e7d3b0', '#4f7396'], accent: ['#ff8a2a', '#ffe08a'] };
 
 (function (game) {
@@ -423,6 +424,8 @@ var STYLE = { bg: ['#1d1820', '#3a2a24', '#5a4232'], main: ['#b8743a', '#e7d3b0'
     game.draw.rect(x - 20 * sc, y - 30 * sc, 40 * sc, 8 * sc, cold ? '#4a3a40' : C.cocoa);
     game.draw.line(x + 22 * sc, y - 18 * sc, x + 36 * sc, y - 6 * sc, C.mugD, 7 * sc);
     game.draw.line(x + 36 * sc, y - 6 * sc, x + 21 * sc, y + 8 * sc, C.mugD, 7 * sc);
+    game.draw.line(x - 12 * sc, y - 16 * sc, x + 11 * sc, y - 16 * sc, C.fire, 3 * sc);
+    game.draw.line(x - 12 * sc, y - 7 * sc, x + 11 * sc, y - 7 * sc, C.glow, 3 * sc);
     if (steam && !cold) game.draw.sprite(STEAM[Math.floor(t * 6) % 2], { '#': C.snow }, x, y - 62 * sc, 7 * sc, { anchor: 'center', alpha: 0.75 });
     if (cold) game.draw.sprite(FLAKE, { '#': C.snow }, x - 30 * sc, y - 44 * sc, 8 * sc, { anchor: 'center' });
   }
@@ -482,6 +485,12 @@ var STYLE = { bg: ['#1d1820', '#3a2a24', '#5a4232'], main: ['#b8743a', '#e7d3b0'
     if (atMe && (got || fog < 0.4)) drawMug(mp.x, mp.y - (got ? 30 : 0), 1.3, coldT > 0, t, !!got);
     if (pressFx > 0) game.draw.circle(540, 1230, 300 - pressFx * 600, C.cream, pressFx * 1.5);
     drawLamps(t, brk);
+    if (state === S.PLAYING && running && !over) {
+      var next = ARR.find(function(beat, index) { return !res[index] && songT <= beat * SPB + GOOD_W; });
+      var accepting = !brk && next !== undefined && !inBreak(next) && Math.abs(songT - next * SPB) <= GOOD_W;
+      if (accepting) game.draw.line(448, 1450, 632, 1450, C.glow, 9);
+      label(brk ? '霧の中では拍を数える' : accepting ? '今、マグを受け取る' : '手元に来る拍を待つ', W / 2, 1870, 45, C.cream);
+    }
   }
 
   function drawHud() {

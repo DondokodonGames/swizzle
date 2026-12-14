@@ -7,6 +7,7 @@
 // 世界観: 湖畔のキャンプ場。ボーイスカウトの少年がゴムの投てき器を構え、張り綱の灯りが刻む拍に合わせて木の実を枝に吊った輪へ通す
 // 残るもの: 正誤(CLEAR/GAME OVER) + 判定スコア(PERFECT/GOOD/MISS数・最大コンボ)
 // スタイル: 90s BIG SPRITE
+// @art-direction: water
 
 (function(game) {
   var STYLE = { bg: ['#2b2350', '#d9784a', '#f2b766'], main: ['#c9b27a', '#3f5a2a', '#7a4a22'], accent: ['#e8402a', '#ffd34a'] };

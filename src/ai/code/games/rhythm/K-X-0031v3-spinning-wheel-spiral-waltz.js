@@ -7,6 +7,7 @@
 // 世界観: 夜なべの機織り小屋で、頭巾の紡ぎ手が大きな糸車の前に座り、三拍子の拍ごとに決まった長さだけ車をぐるりと回して、毛のかたまりを一本の糸につないで糸巻きに巻き取っていく
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・つないだ拍の数・PERFECT/GOOD/MISS数・最大連続・残りの糸
 // スタイル: 90s LOW POLY
+// @art-direction: fabric
 var STYLE = { bg: ['#2a2440', '#5a4648'], main: ['#c8925a', '#e8d8b0', '#6a9ac8'], accent: ['#ff6a4a', '#ffe066'] };
 
 (function (game) {

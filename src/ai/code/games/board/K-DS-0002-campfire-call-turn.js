@@ -7,6 +7,7 @@
 // 世界観: 夜の焚き火を囲む輪。火の粉が仲間の間をぐるりと巡り、自分の番に来た刹那だけ声を上げて受け取る遊び
 // 残るもの: 正誤(CLEAR/GAME OVER) + 成功した巡回数
 // スタイル: 1BIT INK
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

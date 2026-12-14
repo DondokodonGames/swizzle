@@ -7,6 +7,7 @@
 // 世界観: 夜の打ち上げ台に立つ花火師見習い。導火線に火をつけ、暴れる玉は指示された方角へ弾いて打ち上げる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 成功させた玉の数
 // スタイル: 80s NEON
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;
@@ -48,6 +49,10 @@
     game.draw.rect(0, 0, W, H, '#ffffff', pulse);
     game.draw.rect(DECK_X - 260, DECK_Y - 100, 520, 220, C.deck, 0.4);
     game.draw.rect(DECK_X - 260, DECK_Y - 100, 520, 6, C.deckEdge);
+    for (var beam = 0; beam < 6; beam++) {
+      var x = DECK_X - 220 + beam * 88;
+      game.draw.line(x, DECK_Y + 60, x + 42, DECK_Y + 141, '#8b706f', 10);
+    }
   }
 
   function newNote(idx) {
@@ -70,7 +75,7 @@
   function judgeGood(kind) {
     hits++; comboJudged++;
     game.feedback.good(DECK_X, DECK_Y, { text: comboJudged >= 3 ? 'PERFECT' : 'GOOD', color: C.good });
-    game.audio.play(kind === 'tap' ? 'se_good' : 'se_jump', 0.4);
+    game.audio.tone(kind === 'tap' ? 355 : 548, 0.16, { wave: 'triangle', volume: 0.18, slide: kind === 'tap' ? -80 : 280 });
     hitStop = 0.05;
     if (hits === Math.ceil(TOTAL / 2)) { game.fx.popup('COMBO', DECK_X, DECK_Y - 220, { color: C.gold, size: 40 }); game.audio.play('se_milestone', 0.35); }
     if (hits >= TOTAL || (hits + misses) >= TOTAL) {}
@@ -132,11 +137,10 @@
       var bob = Math.sin(game.time.elapsed * 4) * 6;
       var col = n.judged === 'good' ? C.good : n.judged === 'bad' ? C.bad : C.shell;
       if (!n.resolved) {
-        var blinkT = 1 - Math.min(1, n.wait / n.telegraph);
-        if (n.kind === 'flick' && blinkT > 0.3) {
-          var blink = Math.floor(game.time.elapsed * 9) % 2 === 0;
-          if (blink) drawArrow(n.dir, DECK_X, DECK_Y - 130, C.arrow, 1);
-        }
+        if (n.kind === 'flick') drawArrow(n.dir, DECK_X, DECK_Y - 130, C.arrow, 1);
+        else txt('タップで点火', DECK_X, DECK_Y - 141, 39, C.arrow);
+        var fuse = Math.max(0, n.wait / n.telegraph);
+        game.draw.line(DECK_X + 120, DECK_Y + 18, DECK_X + 120 + 100 * fuse, DECK_Y + 18, '#f3c488', 7);
       }
       game.draw.sprite(SHELL_SPRITE, { '#': col }, DECK_X, DECK_Y + bob, 24, { anchor: 'center' });
     }

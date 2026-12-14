@@ -7,6 +7,7 @@
 // 世界観: 山の果樹園で摘み手見習いの子ザルが、大枝から垂れた蔓にぶら下がって振り子の勢いを自分で育て、索道を流れていく果物かごから熟れた実だけをつまみ取る
 // 残るもの: 正誤(CLEAR/GAME OVER) + 摘んだ実の数(上の索道は高得点)
 // スタイル: 2010s FLAT MOBILE
+// @art-direction: foliage
 var STYLE = { bg: ['#bfe6ff', '#eaf7ff'], main: ['#4caf6a', '#8a5a3a', '#ffffff'], accent: ['#ff7a45', '#ffcc33'] };
 
 (function(game) {

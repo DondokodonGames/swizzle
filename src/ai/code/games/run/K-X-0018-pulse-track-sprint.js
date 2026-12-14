@@ -7,6 +7,7 @@
 // 世界観: 曲の鼓動そのものが壁を生み出す光のトンネル。拍ごとに生成されるゲートの空きレーンだけを縫って駆け抜けるランナー
 // 残るもの: 正誤(CLEAR/GAME OVER) + 抜けたゲート数
 // スタイル: VOXEL BLOCK
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

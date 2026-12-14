@@ -7,6 +7,7 @@
 // 世界観: 一歩ごとに巨大化していく渓谷の巨人が、自らの成長で狭まっていく崩落した道をはみ出さずに歩き切り、谷の出口を目指す
 // 残るもの: 正誤(CLEAR/GAME OVER) + 進んだ距離(%)
 // スタイル: 90s 16bit
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

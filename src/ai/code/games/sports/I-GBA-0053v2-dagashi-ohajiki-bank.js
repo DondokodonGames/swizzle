@@ -7,6 +7,7 @@
 // 世界観: 昔ながらの駄菓子屋の奥の間で、店番の少年が木の盤におはじきを弾き、縁のはね返りを読んで積み木の陰の穴へ次々と落とす
 // 残るもの: 正誤(CLEAR/GAME OVER) + 落とした盤の数・はね返り数・弾いた回数・スコア
 // スタイル: 70s MONO
+// @art-direction: wood
 
 (function (game) {
   var W = game.canvas.width, H = game.canvas.height;

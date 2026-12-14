@@ -7,6 +7,7 @@
 // 世界観: 路上に立つ一人の弾き語り。右手は判定ラインに合わせてフレットボタンを押さえ、左手は光る弦をかき鳴らす。両手を同時に操って一曲を弾き切る
 // 残るもの: 正誤(CLEAR/GAME OVER) + 押せた音符数とかき鳴らせた回数
 // スタイル: 90s BIG SPRITE
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

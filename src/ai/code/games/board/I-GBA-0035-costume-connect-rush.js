@@ -7,6 +7,7 @@
 // 世界観: 早着替えショーの舞台裏。進行マスコットが、幕が上がる前に衣装パーツをマネキンの正しい位置へ結び付ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + つなげたパーツ数
 // スタイル: SKEUOMORPH
+// @art-direction: fabric
 
 (function(game) {
   var W = game.canvas.width;
