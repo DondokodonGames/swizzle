@@ -273,3 +273,4 @@ rhythm/K-GBA-0027v2-fog-raft-bell-tally.js,needs_review,霧に溶ける山の稜
 rhythm/K-GBA-0028v2-brewery-hoop-drive.js,needs_review,奥の仕込み樽に丸みと板の継ぎ目を描画・掛け声と同期して有効な箍を表示,Chromiumで描画確認・約16秒の単一モードで単体5800円は未達と暫定判断・100円は実プレイヤー未評価,全4本を締め32打PERFECT・違う箍と無操作と連打では失敗,unverified
 rhythm/K-GBA-0029v2-runway-wand-marshal.js,needs_review,駐機場の区画灯と境界の線を描画・スワイプ方向の案内と有効な拍のリングを表示・処理済みの拍を除外,Chromiumで描画確認・約15秒の単一コースで単体5800円は未達と暫定判断・100円は実プレイヤー未評価,18区画すべてPERFECT・逆方向と無操作と連打では失敗,unverified
 rhythm/K-GBA-0029v3-lodge-whistle-turn.js,needs_review,山小屋の窓と梁を描画・足踏みと笛待ちと方向入力を判定に同期して表示,Chromiumで描画確認・約16秒の単一モードで単体5800円は未達と暫定判断・100円は実プレイヤー未評価,足踏み14回PERFECTと全5勝・逆方向と無操作と連打では失敗,unverified
+rhythm/K-GBA-0031v2-kitchen-pass-hand-signal.js,needs_review,銅鍋の立体感を追加・左右中央の窓口と待機を表示・入力判定と同じ合図から窓口を強調,Chromiumで描画確認・約17秒の単一モードで単体5800円は未達と暫定判断・100円は実プレイヤー未評価,14回PERFECTと待機2回で成功・別窓口と無操作と連打では失敗,unverified
