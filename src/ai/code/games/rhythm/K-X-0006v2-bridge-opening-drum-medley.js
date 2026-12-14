@@ -43,6 +43,7 @@ var STYLE = { bg: ['#6fb6f2', '#e4f3ff'], main: ['#c8323c', '#f4f0e6', '#a89a86'
       PATS[k].perf = PATS[k].good * 0.5;
     }
   })();
+  var PAT_NAMES = { A: '8分', B: '3連', C: 'はね', D: '16分' };
   var PLAN = ['P', 'A', 'P', 'B', 'P', 'C', 'P', 'D'];   // P=前ぶれ(次の拍型を聞かせる) / A〜D=見せ場
   var DEMO_PLAN = ['P', 'A', 'P', 'B'];
   var TIME_LIMIT = 14.5;               // = 8小節。放置でも READY 0.8 + 14.5 + 余韻 1.6 = 16.9秒で終わる
@@ -222,8 +223,8 @@ var STYLE = { bg: ['#6fb6f2', '#e4f3ff'], main: ['#c8323c', '#f4f0e6', '#a89a86'
       score += gain;
       if (perfect) perfects++; else goods++;
       say(perfect ? 'PERFECT' : 'GOOD', perfect ? C.gold : C.good);
-      sfx(perfect ? 240 : 200, 0.06, { wave: 'square', volume: 0.09, slide: -90 });
-      sfx(perfect ? 2637 : 1760, 0.025, { wave: 'square', volume: 0.03 });
+      sfx(stickSide ? 182 : 155, 0.08, { wave: 'triangle', volume: 0.15, slide: -88 });
+      sfx(perfect ? 1320 : 980, 0.035, { wave: 'triangle', volume: 0.045 });
       game.fx.burst(DRUM_X + (stickSide ? 60 : -60), DRUM_Y - 10, { color: perfect ? C.gold : C.white, count: perfect ? 7 : 4, speed: 260 });
       if (!demoMode && mult >= 4 && mult % 4 === 0) game.fx.popup('x' + mult, BALL_X - 220, 420, { color: C.gold, size: 54 });
       if (s.hits === p.quota) {
@@ -364,6 +365,13 @@ var STYLE = { bg: ['#6fb6f2', '#e4f3ff'], main: ['#c8323c', '#f4f0e6', '#a89a86'
     game.draw.rect(0, 636, W, 90, C.stone);
     for (var a = 0; a < 3; a++) {
       var ax = 180 + a * 360;
+      game.draw.circle(ax, 790, 171, C.stoneD);
+      for (var block = 0; block <= 10; block++) {
+        var angle = Math.PI + block * Math.PI / 10;
+        var jointX = ax + Math.cos(angle) * 158;
+        var jointY = 790 + Math.sin(angle) * 158;
+        game.draw.line(jointX, jointY, ax + Math.cos(angle) * 172, 790 + Math.sin(angle) * 172, C.stoneL, 5);
+      }
       game.draw.circle(ax, 790, 150, C.river);
       game.draw.rect(ax - 150, 790, 300, 140, C.river);
       game.draw.rect(ax - 140, 870, 280, 6, '#ffffff', 0.25);
@@ -520,6 +528,11 @@ var STYLE = { bg: ['#6fb6f2', '#e4f3ff'], main: ['#c8323c', '#f4f0e6', '#a89a86'
     game.draw.rect(70, cy0 + 16 + (ch - 32 - (ph - 32)) / 2, W - 140, Math.max(4, ph - 32), C.paper);
     game.draw.rect(70, cy0 + 16, W - 140, 22, blink ? '#ffffff' : p.col);
     if (flip < 0.95) return;
+    if (!demoMode && !over) {
+      var prompt = showing ? PAT_NAMES[key] + '　点に合わせてタップ' : '次は ' + PAT_NAMES[key] + '　手本を聴く';
+      txt(prompt, W / 2, cy0 - 47, 43, C.white);
+      if (si >= 0) txt(Math.min(secs[si].hits, p.quota) + ' / ' + p.quota, BALL_X, BAR_Y - 36, 42, C.gold);
+    }
     for (var bt = 0; bt < 4; bt++) {
       var bx = 92 + bt * 228, bw = 210;
       var on = inBar >= bt && inBar < bt + 1;
@@ -534,6 +547,10 @@ var STYLE = { bg: ['#6fb6f2', '#e4f3ff'], main: ['#c8323c', '#f4f0e6', '#a89a86'
           if (n.st === 1) col = n.perf ? C.gold : C.good;
           else if (n.st === 2) col = '#c8c0b0';
           if (n.st === 1) game.draw.circle(dx, dy, rad + 8, '#ffffff');
+          if (!n.st && Math.abs(songT - n.t) <= p.good) {
+            game.draw.circle(dx, dy, rad + 12, C.ink);
+            col = C.gold;
+          }
         } else if (!showing && bt >= 2 && running) {
           // 拍木が鳴らす瞬間に点が光る
           var ct = (bt + p.offs[o]);
