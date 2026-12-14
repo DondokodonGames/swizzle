@@ -287,3 +287,4 @@ rhythm/K-X-0003-drum-density-rush.js,needs_review,機関室の配管と排熱口
 rhythm/K-X-0003v2-steam-cab-coal-stoke.js,needs_review,火室に耐火煉瓦と火格子を描画・着炭音を調整・圧力と拍に応じた投炭と待機の表示,Chromiumで描画確認・約15秒の単一モードで単体5800円は未達・100円は実プレイヤー未評価,適量の33打が全PERFECTで適正圧100パーセント・過剰投炭で安全弁3回・無操作で息切れ3回,unverified
 rhythm/K-X-0003v3-crossing-hut-lead-bell.js,needs_review,踏切の敷板と真鍮鐘を描画・先頭車の判定位置を点灯・鐘の余韻を変更・連打時も4ミスで終了,Chromiumで描画確認・約15秒の単一モードで単体5800円は未達・100円は実プレイヤー未評価,先頭車17回全PERFECTで成功・後続車への入力と無操作と連打は4ミスで失敗,unverified
 rhythm/K-X-0004-drum-roll-bridge.js,needs_review,渓谷と沈む吊り橋と渡り手を描画・太鼓の打音と残量表示を調整・放置クリアを修正,Chromiumで描画確認・約6秒の単一モードで単体5800円は未達・100円は実プレイヤー未評価,適度な24打と高速連打で3区間クリア・無操作と1打で失敗,unverified
+rhythm/K-X-0004v2-steamer-whistle-cord.js,needs_review,汽笛室の鋼板と真鍮枠と握りを描画・汽笛の音色を調整・引くと戻すの合図を霧の外に表示,Chromiumで描画確認・約15秒の単一モードで単体5800円は未達・100円は実プレイヤー未評価,霧の2本を含む6本を吹き切り12判定全PERFECT・早戻しと無操作と不規則入力で失敗,unverified

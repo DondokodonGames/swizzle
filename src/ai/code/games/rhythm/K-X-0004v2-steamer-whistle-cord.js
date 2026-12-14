@@ -270,8 +270,8 @@ var STYLE = { bg: ['#000000', '#05080a', '#0b1012'], main: ['#f2f2ea', '#ffb63a'
       if (whT <= 0) {
         whT = blowing ? 0.11 : 0.17;
         if (blowing) {
-          tone('A4', 0.14, { wave: 'square', volume: 0.03 * vol() });
-          tone('E5', 0.14, { wave: 'square', volume: 0.02 * vol() });
+          tone(349, 0.16, { wave: 'triangle', volume: 0.06 * vol() });
+          tone(523, 0.13, { wave: 'sine', volume: 0.035 * vol() });
         } else {
           tone(98, 0.1, { wave: 'square', volume: 0.025 * vol() });
         }
@@ -345,7 +345,11 @@ var STYLE = { bg: ['#000000', '#05080a', '#0b1012'], main: ['#f2f2ea', '#ffb63a'
 
   // 汽笛室の中: 壁・伝声管・丸窓・床
   function drawRoom(t) {
-    game.draw.rect(0, ROOF_Y + 14, W, H - ROOF_Y - 14, C.wall);
+    game.draw.gradient(ROOF_Y + 14, H, [[0, '#242623'], [0.6, '#111819'], [1, C.wall]]);
+    for (var seam = ROOF_Y + 140; seam < FLOOR_Y; seam += 226) {
+      game.draw.line(0, seam, W, seam, '#070c0c', 5);
+      game.draw.line(0, seam + 6, W, seam + 6, '#3d4136', 2);
+    }
     for (var sx = 30; sx < W; sx += 270) dotLine(sx, ROOF_Y + 40, sx, FLOOR_Y - 20, 26, 4, C.dim);
     // 伝声管(船橋の鐘が鳴ると震えて光る = 霧の予告)
     var tf = tubeT > 0 ? tubeT : 0;
@@ -357,7 +361,8 @@ var STYLE = { bg: ['#000000', '#05080a', '#0b1012'], main: ['#f2f2ea', '#ffb63a'
       game.draw.circle(TUBE_X, TUBE_Y, 20 + (1 - tf) * 50, C.blue, 0.35 * tf);
     }
     // 丸窓: 川面と浮標
-    game.draw.circle(PX, PY, 92, C.green);
+    game.draw.circle(PX, PY, 99, '#513a23');
+    game.draw.circle(PX, PY, 92, '#ae8954');
     game.draw.circle(PX, PY, 78, C.bg2);
     for (var r = 0; r < 5; r++) {
       for (var c = 0; c < 9; c++) {
@@ -410,6 +415,7 @@ var STYLE = { bg: ['#000000', '#05080a', '#0b1012'], main: ['#f2f2ea', '#ffb63a'
     var bp = running ? songT / SPB : 0;
     var fog = fogLevel(bp);
     var fx0 = DX - DR - 74, fy0 = DY - DR - 74, fw = (DR + 74) * 2;
+    game.draw.rect(fx0 - 9, fy0 - 9, fw + 18, fw + 18, '#725535');
     game.draw.rect(fx0, fy0, fw, fw, C.bg3);
     dotLine(fx0, fy0, fx0 + fw, fy0, 18, 6, C.white, 0.8);
     dotLine(fx0, fy0 + fw, fx0 + fw, fy0 + fw, 18, 6, C.white, 0.8);
@@ -436,6 +442,16 @@ var STYLE = { bg: ['#000000', '#05080a', '#0b1012'], main: ['#f2f2ea', '#ffb63a'
     game.draw.circle(DX, DY, 24, C.white);
     game.draw.circle(DX, DY, 11, C.black);
     // 霧(青のセロハン+漂う粒)
+    var h = holds[hIdx];
+    if (running && h) {
+      var hidden = fog >= 0.5;
+      var cue = hidden ? '霧：拍を数える' : '○ で引く　■ で戻す';
+      var due = h.state === 'holding' ? h.release : h.press;
+      if (!hidden && h.state !== 'failed' && Math.abs(songT - due) <= GOOD_W) {
+        cue = h.state === 'holding' ? '戻す / 離す' : '下へ引く';
+      }
+      label(cue, DX, fy0 + fw + 50, 34, hidden ? C.blue : C.white);
+    }
     if (fog > 0) {
       game.draw.rect(fx0, fy0, fw, fw, C.blue, 0.2 * fog);
       for (var f = 0; f < 46; f++) {
@@ -463,8 +479,9 @@ var STYLE = { bg: ['#000000', '#05080a', '#0b1012'], main: ['#f2f2ea', '#ffb63a'
       game.draw.circle(CORD_X, hy - 20, 110, C.green, 0.12 + 0.1 * Math.sin(t * 22));
     }
     var hw = 74 * sc;
-    game.draw.rect(CORD_X - hw, hy - 34 * sc, hw * 2, 34 * sc, fl ? C.white : C.green);
-    game.draw.rect(CORD_X - hw + 8, hy - 28 * sc, hw * 2 - 16, 8, C.dimG);
+    game.draw.rect(CORD_X - hw, hy - 34 * sc, hw * 2, 34 * sc, fl ? C.white : C.amber);
+    game.draw.rect(CORD_X - hw + 8, hy - 28 * sc, hw * 2 - 16, 8, '#ffe1aa');
+    game.draw.rect(CORD_X - hw + 8, hy - 9 * sc, hw * 2 - 16, 5, '#614823');
     game.draw.rect(CORD_X - 14 * sc, hy - 64 * sc, 28 * sc, 32 * sc, fl ? C.white : C.green);
   }
 
@@ -608,7 +625,7 @@ var STYLE = { bg: ['#000000', '#05080a', '#0b1012'], main: ['#f2f2ea', '#ffb63a'
     drawScene(t);
     drawBands();
     drawHud();
-    if (readyT > 0) label(readyT > 0.35 ? 'READY?' : 'GO!', W / 2, MID_Y + 40, 110, C.amber);
+    if (readyT > 0) label('下へ引いて汽笛を鳴らす', W / 2, MID_Y + 130, 54, C.amber);
     if (over && won) label('FINISH', W / 2, MID_Y + 40, 100, C.amber);
   });
 
