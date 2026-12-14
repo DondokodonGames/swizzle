@@ -266,3 +266,4 @@ rhythm/K-GBA-0022v3-bandstand-leaf-sweep.js,needs_review,野外音楽堂の屋�
 rhythm/K-GBA-0024-festival-routine-copy.js,needs_review,提灯と舞台と踊りの4ポーズを描画・見本の最後が表示されない不具合を修正し連続ポーズを区別・見本と入力の切替を画面と音で表示,Chromiumで描画確認・短い3ラウンドの単一モードで単体5800円は未達と暫定判断・100円は実プレイヤー未評価,12入力で全3ラウンド成功・順番違いと時間切れと連打では失敗,unverified
 rhythm/K-GBA-0024v2-aquarium-signal-trace.js,needs_review,水槽に水面からの光と岩を描画・見本を見る段階と指を離さず型をなぞる段階を表示,Chromiumで描画確認・約16秒の単一モードで単体5800円基準は未達と暫定判断・100円は実プレイヤー未評価,全3型11節目PERFECT・途中で指を離すと失敗・無操作と連打も失敗,unverified
 rhythm/K-GBA-0025-valley-drum-relay.js,needs_review,谷の霧とふたつの太鼓を描画・見本と返しの光を分けて見本に低い音色を採用・後半に長い間隔を追加,Chromiumで描画確認・約20秒で3フレーズの単一モードのため単体5800円は未達と暫定判断・100円は実プレイヤー未評価,12打で全3フレーズ成功・早押しと無操作と連打では失敗,unverified
+rhythm/K-GBA-0025v2-breakwater-bell-echo.js,needs_review,遠くの岬と防波堤の波しぶきを描画・沖の見本と浜の返しを表示・霧のラウンドでは船の灯りと鐘へ誘導,Chromiumで描画確認・約22秒の4ラウンド単一モードで単体5800円は未達と暫定判断・100円は実プレイヤー未評価,全4ラウンド18打PERFECT・余計な一打と無操作と連打では失敗,unverified
