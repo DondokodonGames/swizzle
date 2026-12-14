@@ -290,3 +290,4 @@ rhythm/K-X-0004-drum-roll-bridge.js,needs_review,渓谷と沈む吊り橋と渡�
 rhythm/K-X-0004v2-steamer-whistle-cord.js,needs_review,汽笛室の鋼板と真鍮枠と握りを描画・汽笛の音色を調整・引くと戻すの合図を霧の外に表示,Chromiumで描画確認・約15秒の単一モードで単体5800円は未達・100円は実プレイヤー未評価,霧の2本を含む6本を吹き切り12判定全PERFECT・早戻しと無操作と不規則入力で失敗,unverified
 rhythm/K-X-0004v3-town-hall-stamp-count.js,needs_review,窓口の木目と申請書の印影を描画・数える番と押す番とベルを明示・見本と自分の打音を調整,Chromiumで描画確認・約21秒の単一モードで単体5800円は未達・100円は実プレイヤー未評価,判子18回とベル4回が全PERFECT・早ベルと無操作と連打で失敗,unverified
 rhythm/K-X-0005-drum-crack-break.js,needs_review,灯火の石室と儀式太鼓と割符を描画・打数ごとの亀裂と音程と残り打数を表示・破砕演出中の先行入力を防止,Chromiumで描画確認・短い単一モードで単体5800円は未達・100円は実プレイヤー未評価,盤面への18打で3枚破砕・範囲外入力と無操作で時間切れ,unverified
+sim/K-X-0005v2-antique-pot-seal-rub.js,needs_review,釉薬の明暗とろくろ跡と作業台を描画・布の開始と離す合図を追加・拍に合う摩擦音を調整,Chromiumで描画確認・約14秒の単一モードで単体5800円は未達・100円は実プレイヤー未評価,6つの封を24判定全PERFECTで除去・押すだけと無操作で失敗,unverified
