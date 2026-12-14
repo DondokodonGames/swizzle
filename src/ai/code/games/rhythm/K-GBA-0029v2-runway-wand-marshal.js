@@ -334,6 +334,12 @@
     var gx = ((ox % CELL) + CELL) % CELL, gy = ((oy % CELL) + CELL) % CELL;
     for (var x = gx - CELL / 2; x < W; x += CELL) game.draw.line(x, 240, x, H * 0.66, C.grid, 2);
     for (var y = gy - CELL / 2; y < H * 0.66; y += CELL) if (y > 240) game.draw.line(0, y, W, y, C.grid, 2);
+    for (var bay = 0; bay < 5; bay++) {
+      var pxBay = gx + bay * CELL - CELL / 2;
+      game.draw.line(pxBay + 16, 256, pxBay + 16, 358, '#315365', 4);
+      game.draw.line(pxBay + 16, 358, pxBay + CELL * 0.44, 358, '#315365', 4);
+      game.draw.rect(pxBay + 21, 271, 11, 7, '#9ba9b4', 0.65);
+    }
     // 誘導路: 通った所は暗く、先の2マスだけ灯る(曲がり角が2拍前に見える)
     var n = course.length;
     var from = Math.max(-6, Math.floor(shown) - 6), to = Math.min(n - 1, pos + 1);
@@ -399,9 +405,12 @@
     }
     // 拍の頭に向かって縮む輪(次に払う拍)
     var nb = Math.max(introBeats, Math.ceil((clock - GOOD_W) / SPB));
+    while (nb < totalBeats && beatRes[nb]) nb++;
     if (nb < totalBeats && clock > (nb - 1) * SPB - 0.02 && clock >= 0) {
       var q = Math.max(0, Math.min(1, (nb * SPB - clock) / SPB));
-      ring(HEAD_X, HEAD_Y, 78 + q * 130, warn ? PA : PC, 1.1, 24);
+      var live = Math.abs(nb * SPB - clock) <= GOOD_W;
+      ring(HEAD_X, HEAD_Y, 78 + q * 130, live ? PW : warn ? PA : PC, live ? 2 : 1.1, 24);
+      if (live && state === S.PLAYING) label('今', HEAD_X, HEAD_Y + 111, 36, '#ffffff');
     }
     if (hitFx > 0) ring(HEAD_X, HEAD_Y, 78 + (0.25 - hitFx) * 300, PW, 1.6, 20);
   }
@@ -462,6 +471,7 @@
     drawField();
     drawConvoy();
     drawMarshal();
+    if (state === S.PLAYING && !over) label('拍に合わせて矢印の方向へスワイプ', W / 2, H * 0.949, 39, '#ffffff');
   }
 
   function drawResult(showTap) {
