@@ -24,6 +24,7 @@
   var DX = W * 0.5, DY = H * 0.5;
   var R_IN = 110, R_OUT = 190;
   var TOTAL = 10;
+  var HIT_PHASE = 0.72;
 
   var S = { ATTRACT: 0, PLAYING: 1, RESULT: 2 };
   var state = S.ATTRACT;
@@ -33,24 +34,40 @@
     game.draw.text(str, x, y, { size: sz, color: color, bold: true, align: align || 'center' });
   }
 
-  var LANTERN_SPRITE = ['.##.', '####', '.##.', '.##.'];
+  var FESTIVAL_DRUMMER = ['...hhhhhh...','..hhhhhhhh..','..sssssks...','...ssssss...','..bbbbbbbb..','.bbwwwwwwbb.','ssbbbbbbbbss','..bbbbbbrb..','...dd..dd...','..ddd..ddd..'];
+  var DRUMMER_COLORS = { h: '#f1d99d', s: '#e6a47b', k: '#252138', b: '#425783', w: '#dce5ed', r: '#de6958', d: '#282840' };
 
   function bg(bonusGlow) {
-    game.draw.gradient(0, H, [[0, C.bg1], [1, C.bg2]]);
-    for (var i = 0; i < 4; i++) {
-      game.draw.sprite(LANTERN_SPRITE, { '#': bonusGlow ? C.lanternBonus : C.lantern }, W * (0.14 + i * 0.24), H * 0.14, 12 + (bonusGlow ? 3 : 0), { anchor: 'center' });
+    game.draw.gradient(0, H, [[0, '#17182e'], [0.48, '#6b384d'], [1, '#241d31']]);
+    for (var board = 0; board < 8; board++) {
+      var y = H * 0.65 + board * 63;
+      game.draw.rect(0, y, W, 62, board % 2 ? '#534136' : '#61493f');
+      game.draw.line(0, y + 2, W, y + 2, '#93735a', 3);
     }
-    if (bonusGlow) game.draw.rect(0, 0, W, H, C.gold, 0.08);
-    // 常時アニメ(ATTRACTが静止して見えないようにする明滅)
-    var pulse = 0.5 + 0.5 * Math.sin(game.time.elapsed * 2.0);
-    game.draw.rect(0, 0, W, H, C.white, 0.015 + 0.03 * pulse);
+    for (var i = 0; i < 7; i++) {
+      var x = 76 + i * 154;
+      var ly = H * 0.14 + Math.sin(i * Math.PI / 6) * 66;
+      var nextY = H * 0.14 + Math.sin((i + 1) * Math.PI / 6) * 66;
+      if (i < 6) game.draw.line(x, ly - 50, x + 154, nextY - 50, C.ink, 5);
+      game.draw.circle(x, ly, 80, bonusGlow ? '#ff8254' : '#f3af67', bonusGlow ? 0.29 : 0.13);
+      game.draw.circle(x, ly, 43, bonusGlow ? '#ffac58' : '#db6950');
+      game.draw.rect(x - 28, ly - 42, 56, 8, '#683a30');
+      game.draw.rect(x - 24, ly + 36, 48, 10, '#683a30');
+      for (var rib = -2; rib <= 2; rib++) game.draw.line(x + rib * 14, ly - 29, x + rib * 14, ly + 27, '#733d32', 3, 0.64);
+    }
+    game.draw.sprite(FESTIVAL_DRUMMER, DRUMMER_COLORS, DX - 291, DY + 88, 14, { anchor: 'center' });
   }
 
   function drawDrum(flashZone) {
-    game.draw.circle(DX, DY + 12, R_OUT + 12, '#00000030');
-    game.draw.circle(DX, DY, R_OUT, flashZone === 'rim' ? C.white : C.drumBodyDim);
-    game.draw.circle(DX, DY, R_IN + 6, C.drumBody);
-    game.draw.circle(DX, DY, R_IN, flashZone === 'center' ? C.white : C.drumCenter);
+    game.draw.circle(DX, DY + 17, R_OUT + 19, C.ink, 0.75);
+    game.draw.circle(DX, DY, R_OUT, flashZone === 'rim' ? C.white : '#774036');
+    for (var stud = 0; stud < 16; stud++) {
+      var a = stud * Math.PI / 8;
+      game.draw.circle(DX + Math.cos(a) * 164, DY + Math.sin(a) * 164, 9, '#e6b67a');
+    }
+    game.draw.circle(DX, DY, R_IN + 8, '#eed4a4');
+    game.draw.circle(DX, DY, R_IN, flashZone === 'center' ? C.white : '#b88d69');
+    game.draw.circle(DX - 18, DY - 19, 61, '#ffe0a1', 0.26);
   }
 
   var round, note, score, combo, bestCombo, done, endWait, finished, bonusIdx, bonusWarn;
@@ -71,12 +88,13 @@
   }
 
   function tryHit(x, y) {
-    if (!note || note.resolved || ready > 0 || done || finished) return;
+    if (!note || note.resolved || ready > 0 || hitStop > 0 || done || finished) return;
     var d = Math.hypot(x - DX, y - DY);
     var zone = d <= R_IN ? 'center' : (d <= R_OUT ? 'rim' : null);
     if (!zone) { game.audio.play('se_tap', 0.06); return; }
     note.resolved = true;
-    var correct = zone === note.zone;
+    var onBeat = note.t >= note.dur * HIT_PHASE;
+    var correct = onBeat && zone === note.zone;
     hitFlash = zone; flashT = 0.12;
     hitStop = correct ? 0.06 : 0.2;
     if (correct) {
@@ -84,16 +102,18 @@
       var gain = 100 * combo + (note.bonus ? 200 : 0);
       score += gain;
       game.feedback.good(DX, DY, { text: note.bonus ? 'BONUS x' + combo : 'x' + combo, color: note.bonus ? C.gold : C.good });
-      game.audio.play(note.bonus ? 'se_powerup' : 'se_good', 0.35);
+      game.audio.tone(zone === 'center' ? 112 : 320, 0.08, { wave: 'triangle', volume: 0.17, slide: -75 });
+      if (note.bonus) game.audio.play('se_powerup', 0.25);
       if (combo % 3 === 0) { game.fx.popup('x' + combo, DX, H * 0.18, { color: C.gold, size: 40 }); game.audio.play('se_milestone', 0.3); }
     } else {
       combo = 0;
-      game.feedback.bad(DX, DY, { text: 'MISS' });
+      game.feedback.bad(DX, DY, { text: onBeat ? 'MISS' : '早い' });
       shake = 0.16;
       game.audio.play('se_bad', 0.3);
     }
     round++;
     if (round >= TOTAL) { finished = true; finish(); return; }
+    bonusWarn = 0;
     note = newNote();
   }
 
@@ -115,10 +135,18 @@
   function drawNote(k) {
     if (!k) return;
     var p = Math.min(1, k.t / k.dur);
-    var y = H * 0.18 + (DY - H * 0.18) * p;
-    var col = k.zone === 'center' ? C.gold : C.lanternBonus;
-    game.draw.circle(DX, y, k.zone === 'center' ? 22 : 30, col, p > 0.9 ? 1 : 0.85);
-    if (k.zone === 'rim') game.draw.circle(DX, y, 16, C.bg1, 1);
+    var targetY = DY - R_OUT - 62;
+    var y = H * 0.23 + (targetY - H * 0.23) * Math.min(1, p / HIT_PHASE);
+    var col = k.zone === 'center' ? C.gold : '#ff8d97';
+    game.draw.line(DX - 64, targetY, DX + 64, targetY, C.white, 4, 0.7);
+    game.draw.circle(DX, y, k.zone === 'center' ? 22 : 30, col);
+    if (k.zone === 'rim') game.draw.circle(DX, y, 16, '#452b41');
+    if (!k.resolved && p >= HIT_PHASE) game.draw.circle(DX, DY, k.zone === 'center' ? R_IN : R_OUT, col, 0.52);
+    if (state === S.PLAYING && ready <= 0 && hitStop <= 0) {
+      var part = k.zone === 'center' ? '中央' : '縁';
+      txt(p >= HIT_PHASE ? '今！ ' + part : '線に来たら ' + part, DX, DY + R_OUT + 102, 49, C.white);
+    }
+
   }
 
   var demo = { t: 0, gx: DX, gy: H * 0.9, press: false };
@@ -129,7 +157,7 @@
     if (!note) note = newNote();
     note.t += dt;
     var p = note.t / note.dur;
-    if (p > 0.65 && !note.resolved) {
+    if (p >= HIT_PHASE && !note.resolved) {
       note.resolved = true;
       hitFlash = note.zone; flashT = 0.12;
       combo++;
@@ -151,10 +179,10 @@
       drawNote(note);
       game.draw.hand(demo.gx, demo.gy, { press: demo.press, scale: 22 });
       if (flashT > 0) flashT -= dt;
-      txt(GAME_TITLE, W / 2, H * 0.08, 42, C.ink);
-      txt('BEST ' + (game.best > 0 ? game.best : '-'), W / 2, H * 0.12, 22, C.ink);
+      txt(GAME_TITLE, W / 2, H * 0.08, 42, C.white);
+      txt('BEST ' + (game.best > 0 ? game.best : '-'), W / 2, H * 0.12, 22, C.white);
       if (Math.floor(game.time.elapsed * 1.8) % 2 === 0) {
-        txt('► 100円 投入 ◄', W / 2, H * 0.94, 38, C.ink);
+        txt('► 100円 投入 ◄', W / 2, H * 0.94, 38, C.white);
       } else {
         txt('INSERT COIN', W / 2, H * 0.94, 26, C.white);
       }
@@ -164,12 +192,12 @@
     if (state === S.RESULT) {
       bg(false);
       drawDrum(null);
-      txt('TIME UP', W / 2, H * 0.08, 46, C.ink);
-      txt('SCORE ' + score, W / 2, H * 0.13, 32, C.ink);
-      txt('BEST COMBO x' + bestCombo, W / 2, H * 0.18, 26, C.ink);
+      txt('演奏終了', W / 2, H * 0.08, 46, C.white);
+      txt('SCORE ' + score, W / 2, H * 0.13, 32, C.white);
+      txt('BEST COMBO x' + bestCombo, W / 2, H * 0.18, 26, C.white);
       var best = Math.max(game.best, score);
       if (score > game.best && game.best > 0 && Math.floor(game.time.elapsed * 3) % 2 === 0) txt('NEW RECORD', W / 2, H * 0.23, 30, C.gold);
-      else txt('BEST ' + best, W / 2, H * 0.23, 24, C.ink);
+      else txt('BEST ' + best, W / 2, H * 0.23, 24, C.white);
       if (Math.floor(game.time.elapsed * 2) % 2 === 0) txt('TAP TO CONTINUE', W / 2, H * 0.94, 26, C.white);
       return;
     }
@@ -210,11 +238,11 @@
     drawDrum(flashT > 0 ? hitFlash : null);
     if (!finished) drawNote(note);
 
-    txt('SCORE ' + score, W / 2, H * 0.055, 32, C.ink);
+    txt('SCORE ' + score, W / 2, H * 0.055, 32, C.white);
     var progress = Math.max(0, Math.min(1, round / TOTAL));
     game.draw.rect(60, 130, W - 120, 14, '#00000020', 1);
     game.draw.rect(60, 130, (W - 120) * progress, 14, C.gold);
-    if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.78, 56, C.ink);
+    if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.78, 56, C.white);
   });
 
   game.onStart(function() {
