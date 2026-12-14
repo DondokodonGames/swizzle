@@ -233,3 +233,4 @@ rhythm/K-DS-0060v2-chapel-choir-clap-hush.js,needs_review,礼拝堂の手元に�
 rhythm/K-DS-0061-broadcast-relay-cue.js,needs_review,放送卓と技師を描き直し本物の灯が外枠に達した時だけ切り替え可能にし鐘の音を追加,Chromiumで放送卓と信号灯を撮影,6回切替で成功・正しい灯の早押しと偽の灯で3ミス終了・無操作で時間切れ,unverified
 rhythm/K-DS-0061v2-night-station-chime-rope.js,needs_review,曲間に引く合図と通常区間の離す合図を表示し消灯回は拍を数える・綱を持つ指を固定,Chromiumで夜の駅と放送卓を撮影,全4曲間8判定PERFECT・別の指を足しても成功・早離しと連打と無操作で失敗,unverified
 rhythm/K-DS-0061v3-projection-booth-reel-count.js,needs_review,クランクの操作範囲と回す指を固定・中心横断の誤カウントを防ぎ離す判定を表示,Chromiumで映写室とクランクを撮影,4巻全PERFECT・数違いと早離しと無操作で失敗,unverified
+rhythm/K-DS-0062-pulse-arrow-step.js,needs_review,光の床とダンサーを描き直し方向記号を見直して最後の4分の1でのみ方向と拍を判定・成功音を方向別に変更,Chromiumで光の床とプレイを撮影,8回成功・正しい向きでも早すぎるスワイプと逆方向と無操作で敗北,unverified
