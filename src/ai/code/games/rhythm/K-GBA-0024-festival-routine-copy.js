@@ -40,12 +40,27 @@
     game.draw.text(str, x, y, { size: sz, color: color, bold: true, align: align || 'center' });
   }
 
-  var DANCER = ['..##..', '.####.', '..##..', '#.##.#', '.#..#.'];
+  var POSES = [
+    ['.A...A.', '..HHH..', '..HSH..', 'A.RRR.A', '.ARRRA.', '..RRR..', '..L.L..', '.LL.LL.'],
+    ['...A...', '..A...A', '..HHHA.', '..HSH..', '..RRR..', '.ARRRA.', '..L.L..', '.LL.LL.'],
+    ['.......', '..HHH..', 'A.HSH..', '.ARRR..', '..RRRA.', '..RRR.A', '.L..L..', 'LL..LL.'],
+    ['..A.A..', '..HHH..', '.AHSH.A', '..RRR..', '.ARRRA.', '..RRR..', '.L...L.', 'LL...LL'],
+  ];
 
   function bg() {
     game.draw.gradient(0, H, [[0, C.bg2], [1, C.bg]]);
-    for (var i = 0; i < 6; i++) game.draw.rect(0, i * (H / 6), W, 2, '#ffffff05');
-    game.draw.sprite(DANCER, { '#': C.dancer }, W * 0.5, H * 0.78, 20, { anchor: 'center' });
+    game.draw.rect(0, H * 0.28, W, H * 0.53, '#271c36');
+    for (var board = 0; board < 11; board++) {
+      var x = board * 108;
+      game.draw.line(x, H * 0.67, x + (x - W / 2) * 0.35, H * 0.81, '#66414b', 4);
+    }
+    for (var lamp = 0; lamp < 9; lamp++) {
+      var lx = 65 + lamp * 119;
+      var ly = H * 0.21 + 34 * Math.sin(Math.PI * lamp / 8);
+      game.draw.line(lx, ly - 37, lx, ly - 22, C.gold, 3);
+      game.draw.circle(lx, ly, 28, '#d84b57');
+      game.draw.line(lx - 14, ly, lx + 14, ly, C.gold, 4);
+    }
   }
 
   function makeSeq(len) {
@@ -120,12 +135,21 @@
     if (phase === 'show') {
       showT -= dt;
       if (showT <= 0) {
-        lit = seq[showIdx];
-        game.audio.play('se_tap', 0.3);
-        showIdx++;
-        showT = Math.max(0.28, 0.5 - round * 0.05);
-        if (showIdx >= seq.length) { phase = 'input'; inputIdx = 0; lit = -1; showT = 0; }
+        if (lit >= 0) {
+          lit = -1;
+          showT = 0.13;
+        } else if (showIdx >= seq.length) {
+          phase = 'input';
+          game.audio.tone('G5', 0.12, { wave: 'triangle', volume: 0.09 });
+        } else {
+          lit = seq[showIdx++];
+          game.audio.tone(['C5', 'E5', 'G5', 'B5'][lit], 0.18, { wave: 'triangle', volume: 0.12 });
+          showT = 0.5 - round * 0.05;
+        }
       }
+    } else if (phase === 'input') {
+      showT -= dt;
+      if (showT <= 0) lit = -1;
     } else if (phase === 'gap') {
       showT -= dt;
       if (showT <= 0) startRound();
@@ -135,7 +159,11 @@
   function drawCells() {
     for (var i = 0; i < POS.length; i++) {
       var isLit = lit === i;
-      game.draw.rect(POS[i].x - CELL_R, POS[i].y - CELL_R, CELL_R * 2, CELL_R * 2, isLit ? C.panelLit : C.panel);
+      var p = POS[i];
+      game.draw.circle(p.x, p.y + 12, CELL_R, C.ink, 0.6);
+      game.draw.circle(p.x, p.y, CELL_R, isLit ? C.panelLit : C.panel);
+      game.draw.sprite(POSES[i], { A: '#ffd1a1', H: '#432b43', S: '#ffd1a1', R: isLit ? '#9d3456' : C.dancer, L: '#202038' },
+        p.x, p.y, 20, { anchor: 'center' });
     }
   }
 
@@ -169,7 +197,7 @@
         if (demo.dIdx >= demo.dSeq.length) { demo.dPhase = 'done'; demo.dShow = 0.6; }
       } else if (demo.dShow < 0.25) demo.press = false;
     } else if (demo.dPhase === 'done') {
-      if (demo.dShow <= 0) demo.dPhase = 'show';
+      if (demo.dShow <= 0) { demo.press = false; lit = -1; }
     }
   }
 
@@ -227,7 +255,7 @@
     game.draw.rect(60, 150, (W - 120) * (round / TOTAL_ROUNDS), 16, C.gold);
     game.draw.rect(52, 16, W - 104, 9, '#182032', 0.6);
     game.draw.rect(52, 16, (W - 104) * roundTimeLeft / ROUND_DEADLINE, 9, roundTimeLeft <= 5 ? '#f57377' : '#cde9e8');
-    if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.83, 58, C.gold);
+    if (!done) txt(phase === 'input' ? '同じ順にタップ' : phase === 'gap' ? '次の振り付けを待つ' : '光る踊りの順番を覚える', W / 2, H * 0.76, 44, C.gold);
   });
 
   game.onStart(function() {
