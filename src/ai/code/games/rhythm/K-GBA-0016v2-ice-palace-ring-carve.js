@@ -225,11 +225,14 @@
   }
 
   // ---- 入力 ----
+  function nearRing(x, y) {
+    return Math.abs(Math.hypot(x - CX, y - CY) - RR) < 145;
+  }
+
   game.onPress(function(x, y) {
     armed = true;
     if (state !== S.PLAYING || over) return;
-    var dist = Math.sqrt((x - CX) * (x - CX) + (y - CY) * (y - CY));
-    if (dist > RR - 190 && dist < RR + 190) {
+    if (nearRing(x, y)) {
       penDown(x, y);
       game.audio.tone(523, 0.05, { wave: 'triangle', volume: 0.08 });
       game.fx.burst(x, y, { color: C.white, count: 6, speed: 160 });
@@ -240,6 +243,12 @@
   var lastScrape = 0;
   game.onMove(function(x, y) {
     if (state !== S.PLAYING || !pen || over) return;
+    if (!nearRing(x, y)) {
+      pen = false;
+      wayFx = 0.5;
+      game.audio.tone(147, 0.12, { wave: 'square', volume: 0.06 });
+      return;
+    }
     var res = penMove(x, y);
     if (res === 'ok') game.audio.tone(1760, 0.05, { wave: 'sine', volume: 0.08 });
     else if (game.time.elapsed - lastScrape > 0.08) { lastScrape = game.time.elapsed; game.audio.tone(2600, 0.012, { wave: 'triangle', volume: 0.012 }); }
@@ -284,6 +293,9 @@
       rrect(wx, wy, 150, 220, 75, C.white);
       rrect(wx + 14, wy + 14, 122, 192, 61, '#c7ecff');
       game.draw.rect(wx + 72, wy + 20, 6, 186, C.white);
+      game.draw.line(wx + 20, wy + 110, wx + 130, wy + 110, C.white, 5);
+      game.draw.line(wx + 25, wy + 186, wx + 122, wy + 83, C.white, 3, 0.65);
+      game.draw.rect(wx - 13, wy + 214, 176, 14, C.iceDeep);
     }
     // シャンデリア(丸のアイコン)
     var sw = Math.sin(t * 1.2) * 6;
@@ -332,6 +344,11 @@
       var lx = ringPoint(aa - showDir * 0.02, RR + 82), rx = ringPoint(aa - showDir * 0.02, RR + 118);
       game.draw.line(lx.x, lx.y, c1.x, c1.y, acol, 8);
       game.draw.line(rx.x, rx.y, c1.x, c1.y, acol, 8);
+    }
+    if (running && !over) {
+      var guide = ringPoint(dir * (songT % BAR_LEN) / BAR_LEN * TAU, RR);
+      game.draw.circle(guide.x, guide.y, 27, C.blue, 0.35);
+      game.draw.circle(guide.x, guide.y, 13, C.white);
     }
     // 拍の印: 頂点(一拍目)と、回る向きに1/3・2/3周の小さな印
     for (var k = 0; k < 3; k++) {
@@ -485,7 +502,11 @@
 
     drawScene(t);
     drawHud();
-    if (readyT > 0) label(readyT > 0.35 ? 'READY?' : 'GO!', W / 2, CY + 36, 110, C.pink);
+    if (!over) {
+      var prompt = !pen ? '氷の輪に指を置いてなぞる' : flipWarn > 0 ? '次の頂点で折り返す' :
+        curDir() > 0 ? '時計回りで、１拍目に頂点へ' : '反時計回りで、１拍目に頂点へ';
+      label(prompt, W / 2, H * 0.957, 39, C.navy);
+    }
     if (over && won) label('FINISH', W / 2, CY + 36, 100, C.pink);
   });
 
