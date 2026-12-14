@@ -332,6 +332,17 @@
   function drawBg() {
     var e = game.time.elapsed;
     game.draw.gradient(0, H, [[0, C.wall0], [0.55, C.wall1], [1, C.wall0]]);
+    for (var board = 0; board < 11; board++) {
+      var bx = board * 105;
+      game.draw.line(bx, 240, bx, 1010, C.ink, 3, 0.25);
+    }
+    game.draw.rect(62, 545, 330, 17, '#6c483c');
+    for (var spool = 0; spool < 5; spool++) {
+      var sx = 95 + spool * 64;
+      game.draw.rect(sx - 21, 503, 42, 42, '#775044');
+      game.draw.rect(sx - 16, 510, 32, 25, spool % 2 ? '#bd9668' : '#92bdb3');
+      for (var wrap = 0; wrap < 3; wrap++) game.draw.line(sx - 15, 513 + wrap * 8, sx + 15, 516 + wrap * 8, C.ink, 2, 0.35);
+    }
     // 窓の光と舞うほこり
     game.draw.rect(770, 270, 260, 200, '#6a5a8a');
     game.draw.rect(782, 282, 112, 84, '#9a8ab8');
@@ -396,6 +407,7 @@
           var sz = 30 + R.pulse * 10;
           cubeAt(STR_U[t.s], 0, RUNG_Z0 + Math.min(t.rung, RUNGS - 1) * RUNG_DZ - sz / 2, sz, near ? F.gold : F.teal);
           if (near) game.draw.circle(rp[0], rp[1] - 10, 46, C.gold, 0.25);
+          if (Math.abs(R.songT - t.r * SPB) <= WIN_G) txt('離す', rp[0], rp[1] - 66, 35, C.gold);
         } else {
           cubeAt(STR_U[t.s], 0, RUNG_Z0 - 15, 30, F.dark);
         }
@@ -428,7 +440,8 @@
           var kp = keyPos(k);
           var rr = 70 + Math.max(0, left) / (SPB * 3) * 170;
           var a = (!R.demo && isBreak(t.p)) ? 0.35 : 1;
-          var col = left < SPB * 0.5 ? C.gold : C.white;
+          var col = Math.abs(left) <= WIN_PRESS ? C.gold : C.white;
+          if (Math.abs(left) <= WIN_PRESS) txt('押す', kp[0], kp[1] + 92, 34, C.gold);
           game.draw.line(kp[0] - rr, kp[1], kp[0], kp[1] - rr * 0.5, col, 5);
           game.draw.line(kp[0], kp[1] - rr * 0.5, kp[0] + rr, kp[1], col, 5);
           game.draw.line(kp[0] + rr, kp[1], kp[0], kp[1] + rr * 0.5, col, 5);
@@ -448,6 +461,7 @@
     var brkNow = !R.demo && isBreak(Math.max(0, R.beatIdx)) && R.ready <= 0;
     if (brkNow) {
       game.draw.rect(0, 232, W, H - 232, C.ink, 0.28);
+      if (state === S.PLAYING && !R.over) txt('音が消えたら、自分で拍を数える', W / 2, H * 0.94, 39, C.white);
     }
   }
 
