@@ -36,14 +36,22 @@
     game.draw.text(str, x, y, { size: sz, color: color, bold: true, align: align || 'center' });
   }
 
-  var MONK_A = ['.##.', '####', '.##.', '#..#'];
-  var MONK_B = ['.##.', '####', '.##.', '.##.'];
+  var MONK_A = ['...HHH...', '..HFFH...', '..FFFF...', '.RFRRFR..', '.RRRRRR..', '..RRRR...', '..K..K...'];
+  var MONK_B = ['...HHH...', '..HFFH...', '..FFFF...', '..RRRR...', '.FRRRRF..', '..RRRR...', '..K..K...'];
 
   function bg() {
     game.draw.gradient(0, H, [[0, C.bg], [1, C.bg2]]);
     for (var i = 0; i < 4; i++) {
-      game.draw.circle(W * (0.15 + i * 0.28), H * 0.14, 40, C.gearDark, 0.5);
-      game.draw.circle(W * (0.15 + i * 0.28), H * 0.14, 24, C.gear, 0.5);
+      var x = 132 + (i % 2) * 816, y = H * (i < 2 ? 0.25 : 0.65);
+      var a = game.time.elapsed * (i % 2 ? 0.6 : -0.6);
+      game.draw.circle(x, y, 83, C.gearDark);
+      for (var j = 0; j < 12; j++) {
+        var tooth = a + j * Math.PI / 6;
+        game.draw.line(x + Math.cos(tooth) * 70, y + Math.sin(tooth) * 70,
+          x + Math.cos(tooth) * 99, y + Math.sin(tooth) * 99, C.gear, 18);
+      }
+      game.draw.circle(x, y, 44, C.gear);
+      game.draw.circle(x, y, 18, C.ink);
     }
     // 常時アニメ(ATTRACTが静止して見えないようにする明滅)
     var pulse = 0.5 + 0.5 * Math.sin(game.time.elapsed * 1.5);
@@ -56,7 +64,7 @@
     game.draw.circle(DX, DY, R_IN + 6, C.drumBody);
     game.draw.circle(DX, DY, R_IN, C.drumCenter);
     var frame = Math.floor(game.time.elapsed * 4) % 2 === 0 ? MONK_A : MONK_B;
-    game.draw.sprite(frame, { '#': C.white }, DX, DY - R_OUT - 70, 20, { anchor: 'center' });
+    game.draw.sprite(frame, { H: C.ink, F: '#ead2aa', R: '#775b80', K: C.ink }, DX, DY - R_OUT - 90, 22, { anchor: 'center' });
   }
 
   var round, ringR, zone, resolved, cleared, done, endWait, finished, strikeFlash;
@@ -77,7 +85,7 @@
   }
 
   function strike(x, y) {
-    if (resolved || done || ready > 0 || finished) return;
+    if (resolved || done || ready > 0 || hitStop > 0 || finished) return;
     var d = Math.hypot(x - DX, y - DY);
     var tappedZone = d <= R_IN ? 'center' : (d <= R_OUT ? 'rim' : null);
     resolved = true;
@@ -123,8 +131,13 @@
   function drawRing(flash) {
     var col = zone === 'center' ? C.ringCenter : C.ringRim;
     var closeness = 1 - Math.min(1, Math.abs(ringR - targetR) / 60);
-    game.draw.circle(DX, DY, ringR, flash ? C.white : col, 0.15 + closeness * 0.55);
-    game.draw.circle(DX, DY, ringR + 4, flash ? C.white : col, 0.9);
+    var live = Math.abs(ringR - targetR) <= RING_TOL;
+    for (var step = 0; step < 40; step++) {
+      var a = step * Math.PI / 20, b = (step + 1) * Math.PI / 20;
+      var radius = Math.max(1, ringR);
+      game.draw.line(DX + Math.cos(a) * radius, DY + Math.sin(a) * radius,
+        DX + Math.cos(b) * radius, DY + Math.sin(b) * radius, flash || live ? C.white : col, 4 + 6 * closeness);
+    }
   }
 
   var demo = { t: 0, gx: DX, gy: H * 0.9, press: false };
@@ -188,7 +201,7 @@
     } else if (!finished) {
       if (!resolved) {
         ringR -= RING_SPEED * dt;
-        if (ringR <= targetR - RING_TOL - 40) {
+        if (ringR <= targetR - RING_TOL) {
           resolved = true;
           game.feedback.bad(DX, DY, { text: 'MISS' });
           shake = 0.28; game.audio.play('se_bad', 0.4); hitStop = 0.3;
@@ -206,7 +219,11 @@
     txt(cleared + ' / ' + TOTAL, W / 2, H * 0.06, 32, C.white);
     game.draw.rect(60, 150, W - 120, 16, '#00000030', 1);
     game.draw.rect(60, 150, (W - 120) * (round / TOTAL), 16, C.gold);
-    if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.78, 56, C.gold);
+    if (!done) {
+      var action = zone === 'center' ? '中央' : '縁';
+      txt((ready <= 0 && Math.abs(ringR - targetR) <= RING_TOL ? '今：' : '輪が重なったら：') + action,
+        W / 2, H * 0.73, 48, zone === 'center' ? C.ringCenter : C.ringRim);
+    }
   });
 
   game.onStart(function() {
