@@ -34,8 +34,10 @@
   var state = S.ATTRACT;
   var ok = false;
 
-  var EVENTS = ['note', 'note', 'disc', 'note', 'note', 'disc', 'note', 'disc'];
+  var EVENTS = ['note', 'note', 'disc', 'note', 'note', 'disc', 'note', 'disc', 'note'];
   var MISS_LIMIT = 3;
+  var HIT_PHASE = 0.8;
+  var NOTES = [262, 294, 330, 349, 392, 440, 494];
 
   function txt(str, x, y, sz, color, align) {
     game.draw.text(str, x + 2, y + 3, { size: sz, color: C.ink, bold: true, align: align || 'center' });
@@ -46,8 +48,10 @@
   var ARROW_L = ['....#..', '...##..', '.#####.', '...##..', '....#..'];
   var ARROW_R = ['..#....', '..##...', '.#####.', '..##...', '..#....'];
   var ARROW_SPRITE = { left: ARROW_L, right: ARROW_R };
-  var DJ_A = ['.##.', '####', '.##.', '#..#'];
-  var DJ_B = ['.##.', '####', '.##.', '.##.'];
+  var DJ_A = ['..hhhhhh..','.hpppppph.','.hpppppph.','.hskskssh.','..ssssss..','..bbbbbb..','.bbrwwrbb.','sbbrwwrbbs','..bbbbbb..'];
+  var DJ_B = DJ_A.slice();
+  DJ_B[7] = '.bbrwwrbb.';
+  var DJ_COLORS = { h: '#68c3ca', p: '#34283e', s: '#d7a381', k: '#241e32', b: '#566486', r: '#9e6264', w: '#e0cfa8' };
 
   function laneX(i) { return LANE_W * i + LANE_W / 2; }
 
@@ -56,6 +60,12 @@
     for (var i = 0; i < LANES; i++) {
       game.draw.rect(LANE_W * i, H * 0.24, LANE_W - 4, H * 0.6, i % 2 === 0 ? C.laneA : C.laneB, 0.7);
     }
+    for (var side = 0; side < 2; side++) {
+      var rail = side ? W - 33 : 0;
+      game.draw.rect(rail, H * 0.24, 33, H * 0.63, '#654737');
+      for (var screw = 0; screw < 5; screw++) game.draw.circle(rail + 16, H * 0.27 + screw * 244, 4, '#c4a27a');
+    }
+    game.draw.rect(0, HIT_Y, W, 5, C.white, 0.83);
     // 常時アニメ(ATTRACTが静止して見えないようにする明滅)
     var pulse = 0.5 + 0.5 * Math.sin(game.time.elapsed * 1.6);
     game.draw.rect(0, 0, W, H, C.discRim, 0.015 + 0.03 * pulse);
@@ -64,7 +74,8 @@
   function drawKeys(litLane, flash) {
     for (var i = 0; i < LANES; i++) {
       var lit = litLane === i;
-      game.draw.rect(LANE_W * i + 4, HIT_Y - 6, LANE_W - 10, 50, lit && flash ? C.keyLit : C.key, 1);
+      game.draw.rect(LANE_W * i + 4, HIT_Y - 6, LANE_W - 10, 102, lit && flash ? C.keyLit : '#cbc6d2', 1);
+      game.draw.rect(LANE_W * i + 4, HIT_Y + 82, LANE_W - 10, 14, '#77758a');
       game.draw.rect(LANE_W * i + 4, HIT_Y - 6, LANE_W - 10, 8, LANE_COL[i], 0.9);
     }
   }
@@ -73,7 +84,12 @@
     var ang = spinT * 5;
     game.draw.circle(DISC_X, DISC_Y, DISC_R + 16, '#00000030');
     game.draw.circle(DISC_X, DISC_Y, DISC_R, active ? C.discRim : C.disc);
-    game.draw.circle(DISC_X, DISC_Y, DISC_R - 30, C.discCenter);
+    game.draw.circle(DISC_X, DISC_Y, DISC_R - 8, '#1e2434');
+    for (var groove = 5; groove > 0; groove--) {
+      game.draw.circle(DISC_X, DISC_Y, 32 + groove * 15, groove % 2 ? '#101522' : '#293146');
+    }
+    game.draw.circle(DISC_X, DISC_Y, 39, active ? '#ca7055' : '#8e5960');
+    game.draw.circle(DISC_X, DISC_Y, 7, '#ebd2a4');
     for (var i = 0; i < 6; i++) {
       var a = ang + (i * Math.PI * 2) / 6;
       var x1 = DISC_X + Math.cos(a) * (DISC_R - 40), y1 = DISC_Y + Math.sin(a) * (DISC_R - 40);
@@ -118,20 +134,21 @@
     }
     if (!success && misses >= MISS_LIMIT) { ok = false; finished = true; finish(); return; }
     if (success && cleared >= EVENTS.length) { ok = true; finished = true; finish(); return; }
-    idx++;
+    if (success) idx++;
     newEvent();
   }
 
   function tryPress(lane) {
-    if (ready > 0 || done || finished || ev !== 'note') return;
+    if (ready > 0 || hitStop > 0 || done || finished || ev !== 'note') return;
     flashLane = lane; flashT = 0.12;
-    var correct = lane === evLane;
+    var onBeat = evT >= evDur * HIT_PHASE;
+    var correct = lane === evLane && onBeat;
     hitStop = correct ? 0.06 : 0.22;
     if (correct) {
       game.feedback.good(laneX(lane), HIT_Y, { text: 'NICE', color: C.good });
-      game.audio.play('se_good', 0.32);
+      game.audio.tone(NOTES[lane], 0.16, { wave: 'triangle', volume: 0.16 });
     } else {
-      game.feedback.bad(laneX(lane), HIT_Y, { text: 'MISS' });
+      game.feedback.bad(laneX(lane), HIT_Y, { text: onBeat ? 'MISS' : '早い' });
       shake = 0.16;
       game.audio.play('se_bad', 0.3);
     }
@@ -139,12 +156,12 @@
   }
 
   function trySpin(dir) {
-    if (ready > 0 || done || finished || ev !== 'disc') return;
+    if (ready > 0 || hitStop > 0 || done || finished || ev !== 'disc') return;
     var correct = dir === evDir;
     hitStop = correct ? 0.06 : 0.22;
     if (correct) {
       game.feedback.good(DISC_X, DISC_Y, { text: 'SPIN', color: C.good });
-      game.audio.play('se_good', 0.32);
+      game.audio.tone(dir === 'left' ? 390 : 180, 0.16, { wave: 'sawtooth', volume: 0.08, slide: dir === 'left' ? -180 : 220 });
     } else {
       game.feedback.bad(DISC_X, DISC_Y, { text: 'MISS' });
       shake = 0.16;
@@ -179,13 +196,13 @@
   function drawNote() {
     if (ev !== 'note') return;
     var p = Math.min(1, evT / evDur);
-    var y = NOTE_TOP + (HIT_Y - NOTE_TOP) * p;
+    var y = NOTE_TOP + (HIT_Y - NOTE_TOP) * Math.min(1, p / HIT_PHASE);
     game.draw.sprite(NOTE_SPRITE, { '#': LANE_COL[evLane] }, laneX(evLane), y, 12, { anchor: 'center' });
   }
 
   function drawDJ() {
     var frame = Math.floor(game.time.elapsed * 4) % 2 === 0 ? DJ_A : DJ_B;
-    game.draw.sprite(frame, { '#': C.white }, W * 0.5, H * 0.12, 18, { anchor: 'center' });
+    game.draw.sprite(frame, DJ_COLORS, W * 0.5, H * 0.12, 14, { anchor: 'center' });
   }
 
   var demo = { t: 0, gx: laneX(3), gy: HIT_Y, press: false, evIdx: 0 };
@@ -196,7 +213,7 @@
     evT += dt;
     var dur = ev === 'note' ? evDur : evDur;
     var p = evT / dur;
-    if (p > 0.6 && !demo.resolved) {
+    if (p >= (ev === 'note' ? HIT_PHASE : 0.6) && !demo.resolved) {
       demo.resolved = true;
       if (ev === 'note') {
         game.feedback.good(laneX(evLane), HIT_Y, { text: 'NICE', color: C.good });
@@ -272,9 +289,7 @@
         var py = ev === 'note' ? HIT_Y : DISC_Y;
         game.feedback.bad(px, py, { text: 'MISS' });
         game.audio.play('se_bad', 0.3);
-        misses++;
-        if (misses >= MISS_LIMIT) { ok = false; finished = true; finish(); }
-        else { idx++; newEvent(); }
+        advance(false);
       }
     }
     if (flashT > 0) flashT -= dt;
@@ -292,6 +307,10 @@
     game.draw.rect(60, 78, (W - 120) * (cleared / EVENTS.length), 12, C.gold);
     for (var m = 0; m < MISS_LIMIT; m++) {
       game.draw.circle(W - 60 - m * 28, 110, 8, m < misses ? C.bad : '#ffffff30');
+    }
+    if (!done) {
+      var cue = ev === 'disc' ? (evDir === 'left' ? '左' : '右') + 'へスワイプ' : '音符が線に着いたらタップ';
+      txt(cue, W / 2, H * 0.914, 44, C.white);
     }
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.58, 54, C.gold);
   });

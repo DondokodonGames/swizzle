@@ -298,3 +298,4 @@ adv/K-X-0006v3-canal-lamplight-chase.js,needs_review,雪の岸に敷石と運河
 rhythm/K-X-0007-keys-five-lane-rain.js,needs_review,オルガンの管と奏者と鍵盤を描画・判定線に着くまでの早押しをミス判定・鍵盤ごとに別の音程,Chromiumで描画確認・10音符の単一モードで単体5800円は未達・100円は実プレイヤー未評価,10音符成功・早押しと面違いと無操作は各3ミスで失敗,unverified
 run/K-X-0007v2-key-stair-grain-dodge.js,needs_review,音楽堂の窓を描き込み・危険な鍵を赤と×で表示・回避指示と鍵盤音を調整,Chromiumで描画確認・約19秒の単一モードで単体5800円は未達・100円は実プレイヤー未評価,7段クリアで37粒回避と被弾0・無操作は3回被弾で失敗,unverified
 rhythm/K-X-0007v3-lobby-piano-chord-pinch.js,needs_review,窓枠と床と開いたピアノの蓋を描画・和音受付時に対象の輪を強調・二本指の案内と鍵盤音を調整,Chromiumで描画確認・約14秒の単一モードで単体5800円は未達・100円は実プレイヤー未評価,二本指で和音16回全PERFECT・一本指と無操作は各5ミスで失敗,unverified
+rhythm/K-X-0008-keys-seven-disc-flow.js,needs_review,木枠と盤と奏者を描画・鍵盤と円盤の操作案内と音を変更・6音符3円盤に揃えて失敗イベントを再試行・早押し判定追加,Chromiumで描画確認・9イベントの単一モードで単体5800円は未達・100円は実プレイヤー未評価,9イベント成功・1ミスから回復可能・誤入力と無操作は各3ミスで失敗,unverified
