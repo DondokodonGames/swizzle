@@ -122,7 +122,8 @@ var STYLE = { bg: ['#2b1d33', '#4a3352'], main: ['#f3e3c3', '#5fa8a0', '#d9a440'
   function sfx(f, d, o) { if (!demoMode) game.audio.tone(f, d, o); }
   function bellSound(f, v) {
     sfx(f, 0.38, { wave: 'triangle', volume: v });
-    sfx(f * 2, 0.14, { wave: 'sine', volume: v * 0.35 });
+    sfx(f * 2.01, 0.14, { wave: 'sine', volume: v * 0.35 });
+    sfx(f * 3.13, 0.065, { wave: 'sine', volume: v * 0.13 });
   }
 
   function playBar(b) {
@@ -161,7 +162,7 @@ var STYLE = { bg: ['#2b1d33', '#4a3352'], main: ['#f3e3c3', '#5fa8a0', '#d9a440'
     return { x: CX + Math.cos(th) * SLOT_R[s], y: CY + Math.sin(th) * SLOT_R[s] };
   }
   function slotAt(x, y) {
-    if (Math.abs(x - CX) > 115) return -1;
+    if (Math.abs(x - CX) > 92) return -1;
     var best = -1, bd = 999;
     for (var s = 0; s < 3; s++) {
       var d = Math.abs(y - (CY + SLOT_R[s]));
@@ -282,6 +283,21 @@ var STYLE = { bg: ['#2b1d33', '#4a3352'], main: ['#f3e3c3', '#5fa8a0', '#d9a440'
     for (var gy = 0; gy < 7; gy++) for (var gx = 0; gx < 9; gx++) {
       game.draw.rect(40 + gx * 124 + (gy % 2) * 62, 300 + gy * 124, 16, 16, CREAM, 0.06);
     }
+    // The music room looks out over the home’s courtyard at dusk.
+    for (var bay = 0; bay < 2; bay++) {
+      var wx = bay === 0 ? 45 : W - 220;
+      game.draw.rect(wx, 326, 175, 388, WOOD);
+      game.draw.rect(wx + 8, 334, 159, 365, '#6b5371');
+      game.draw.rect(wx + 8, 555, 159, 144, '#958077');
+      game.draw.circle(wx + 61, 480, 37, '#e6b986', 0.85);
+      for (var pane = 0; pane < 4; pane++) {
+        var bx = wx + 13 + pane * 35, by = 611 - pane % 3 * 31;
+        game.draw.rect(bx, by, 32, 699 - by, '#514751');
+        game.draw.rect(bx + 6, by + 13, 9, 16, MUSTARD, 0.58);
+      }
+      game.draw.rect(wx + 83, 334, 7, 365, '#9d7569');
+      game.draw.rect(wx + 8, 514, 159, 7, '#9d7569');
+    }
     // 床の板目
     for (var p = 0; p < 6; p++) game.draw.rect(0, 1190 + p * 120, W, 6, INK, 0.3);
     // 紙花のガーランド
@@ -315,13 +331,20 @@ var STYLE = { bg: ['#2b1d33', '#4a3352'], main: ['#f3e3c3', '#5fa8a0', '#d9a440'
       game.draw.line(CX + Math.cos(th) * 70, CY + Math.sin(th) * 70, CX + Math.cos(th) * (R - 6), CY + Math.sin(th) * (R - 6), '#d2b88e', 4);
     }
     // 読み取り窓(裏拍で光る)
-    var on = andPulse > 0.25;
+    var index = Math.round(songT / SPB - 0.5);
+    var column = spokes[index];
+    var on = running && column && Math.abs(songT - column.t) <= GOOD_W;
     var wc = on ? CORAL : '#b0907a', y0 = CY + 84, y1 = CY + R + 26;
     game.draw.rect(CX - 86, y0, 172, y1 - y0, on ? CORAL : CREAM, on ? 0.16 : 0.06);
     game.draw.rect(CX - 92, y0, 10, y1 - y0, wc);
     game.draw.rect(CX + 82, y0, 10, y1 - y0, wc);
     game.draw.rect(CX - 92, y0, 34, 10, wc); game.draw.rect(CX + 58, y0, 34, 10, wc);
     game.draw.rect(CX - 92, y1 - 10, 34, 10, wc); game.draw.rect(CX + 58, y1 - 10, 34, 10, wc);
+    for (var slot = 0; slot < 3; slot++) {
+      var sy = CY + SLOT_R[slot];
+      game.draw.rect(CX - 77, sy - 49, 154, 4, wc, 0.56);
+      game.draw.rect(CX - 77, sy + 45, 154, 4, wc, 0.56);
+    }
     // ハブ(拍の頭で光る)
     game.draw.circle(CX, CY, 62, PLUM);
     game.draw.circle(CX, CY, 40 + beatPulse * 12, MUSTARD, 0.6 + beatPulse * 0.4);
@@ -352,9 +375,9 @@ var STYLE = { bg: ['#2b1d33', '#4a3352'], main: ['#f3e3c3', '#5fa8a0', '#d9a440'
         var p = cardPos(k, s);
         var back = sp.flip && tau > FLIP_AT * SPB;
         var pop = sp.flip ? Math.min(1, Math.max(0, (FLIP_AT * SPB - tau) / 0.12)) : 1;
-        if (c.res === 'ok') { game.draw.circle(p.x, p.y, 62, CORAL, 0.35 * a); a *= 0.7; }
+        if (c.res === 'ok') game.draw.circle(p.x, p.y, 62, CORAL, 0.35 * a);
         if (c.res === 'rung') game.draw.circle(p.x, p.y, 58, RING[c.who].col, 0.3 * a);
-        drawCard(c, p.x, p.y, a, back, pop);
+        drawCard(c, p.x, p.y, c.res === 'ok' ? a * 0.7 : a, back, pop);
         // 自分のハートには窓に着くまでの縮む輪
         if (c.who === 'Y' && !c.res && !back && tau >= 0 && tau < SPB) {
           var rr = 50 + 70 * (tau / SPB);
@@ -447,6 +470,10 @@ var STYLE = { bg: ['#2b1d33', '#4a3352'], main: ['#f3e3c3', '#5fa8a0', '#d9a440'
     drawCards();
     drawFolk();
     drawGirl();
+    if (!over) {
+      game.draw.rect(CX - 310, H * 0.923, 620, 50, INK, 0.75);
+      txt('ハートが窓に入ったら押す', CX, H * 0.942, 40, CREAM);
+    }
     if (judgeT > 0) txt(judgeW, CX, 1160, judgeW === 'MISS' ? 72 : 60, judgeW === 'MISS' ? CORAL : (judgeW === 'PERFECT' ? MUSTARD : CREAM));
     scanlines();
   }
@@ -497,8 +524,8 @@ var STYLE = { bg: ['#2b1d33', '#4a3352'], main: ['#f3e3c3', '#5fa8a0', '#d9a440'
       game.draw.sprite(HEART, { H: CORAL }, W / 2 - 300, 92, 6, { anchor: 'center' });
       txt(TITLE, W / 2 + 30, 96 + Math.sin(t * 3) * 5, 88, CORAL);
       txt('HI-SCORE ' + (game.best > 0 ? game.best : 0), W / 2, 150, 34, CREAM);
-      if (Math.floor(t * 2) % 2 === 0) txt('► 100円 投入 ◄', W / 2, H - 50, 46, CORAL);
-      else txt('TAP TO START', W / 2, H - 50, 42, CREAM);
+      if (Math.floor(t * 2) % 2 === 0) txt('► 100円 投入 ◄', W / 2, H - 28, 46, CORAL);
+      else txt('TAP TO START', W / 2, H - 28, 42, CREAM);
       return;
     }
 
@@ -516,7 +543,7 @@ var STYLE = { bg: ['#2b1d33', '#4a3352'], main: ['#f3e3c3', '#5fa8a0', '#d9a440'
       if (won && score > prevBest) txt('NEW RECORD', W / 2, 930, 62, Math.floor(t * 6) % 2 ? CORAL : MUSTARD);
       else txt('BEST ' + Math.max(prevBest, won ? score : 0), W / 2, 930, 46, MUSTARD);
       if (!won) txt('あと' + Math.max(1, mine - found) + '個', W / 2, 1040, 52, CREAM);
-      if (Math.floor(t * 2) % 2 === 0) txt('TAP TO CONTINUE', W / 2, H - 50, 40, CREAM);
+      if (Math.floor(t * 2) % 2 === 0) txt('TAP TO CONTINUE', W / 2, H - 28, 40, CREAM);
       return;
     }
 
