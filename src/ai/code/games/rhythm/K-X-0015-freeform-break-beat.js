@@ -33,12 +33,18 @@
     game.draw.text(str, x, y, { size: sz, color: color, bold: true, align: align || 'center' });
   }
 
-  var DANCER_A = ['..##..', '.####.', '..##..', '.#..#.', '#....#'];
-  var DANCER_B = ['#....#', '.####.', '..##..', '.#..#.', '..##..'];
+  var DANCER_A = ['....hhhh....','...hhhhhh...','...ssksks...','....ssss....','..ssbbbbss..','ss..bwwb..ss','....bbbb....','...dd..dd...','..dd....dd..','.www....www.'];
+  var DANCER_B = ['ss..hhhh....','.sshhhhhh.ss','...ssksksss.','....ssss....','...bbbbb....','..bbwwbb....','...bbbbb....','....ddd.....','....ddddd...','...www.www..'];
+  var DANCER_PAL = { h: '#5c3462', s: '#efb192', k: '#302238', b: '#cf607e', w: '#ffe3b4', d: '#576aa5' };
 
   function bg() {
     game.draw.gradient(0, H, [[0, C.bg], [1, C.bg2]]);
-    game.draw.circle(CX, CY, STAGE_R + 40, C.stageEdge, 0.2);
+    for (var beam = 0; beam < 5; beam++) {
+      var x = 120 + beam * 210;
+      game.draw.line(x, 290, CX + (x - CX) * 0.46, CY + 215, beam % 2 ? '#985892' : '#4d62a9', 19, 0.35);
+      game.draw.circle(x, 290, 24, '#d6a9c3', 0.7);
+    }
+    game.draw.circle(CX, CY, STAGE_R + 40, C.stageEdge, 0.8);
     game.draw.circle(CX, CY, STAGE_R, C.stage, 0.55);
   }
 
@@ -79,11 +85,9 @@
     if (ready > 0 || done || finished || phase !== 'open') return;
     if (Math.hypot(x - CX, y - CY) > STAGE_R + 60) return;
     taps++;
-    game.audio.play('se_tap', 0.2);
+    game.audio.tone(140 + taps * 29, 0.08, { wave: 'triangle', volume: 0.15, slide: -48 });
     game.fx.popup(String(taps), CX + game.random(-60, 60), CY + game.random(-60, 60), { color: C.dancerLit, size: 30 });
-    if (taps === ROUNDS[roundIdx].n) {
-      roundPass();
-    } else if (taps > ROUNDS[roundIdx].n) {
+    if (taps > ROUNDS[roundIdx].n) {
       roundFail('OVER!');
     }
   }
@@ -109,7 +113,8 @@
     } else if (phase === 'open') {
       windowT -= dt;
       if (windowT <= 0) {
-        if (taps < ROUNDS[roundIdx].n) roundFail('あと' + (ROUNDS[roundIdx].n - taps) + '回!');
+        if (taps === ROUNDS[roundIdx].n) roundPass();
+        else roundFail('あと' + (ROUNDS[roundIdx].n - taps) + '回!');
       }
     }
   }
@@ -117,8 +122,8 @@
   function drawStage(cfg) {
     var r = cfg || ROUNDS[roundIdx] || ROUNDS[0];
     var closing = phase === 'open' && windowT < 0.6;
-    var frame = Math.floor(game.time.elapsed * 5) % 2 === 0 ? DANCER_A : DANCER_B;
-    game.draw.sprite(frame, { '#': closing ? C.warn : C.dancer }, CX, CY, 24, { anchor: 'center' });
+    var frame = taps % 2 === 0 ? DANCER_A : DANCER_B;
+    game.draw.sprite(frame, DANCER_PAL, CX, CY, 29, { anchor: 'center' });
     for (var i = 0; i < r.n; i++) {
       var a = (i / r.n) * Math.PI * 2 - Math.PI / 2;
       var px = CX + Math.cos(a) * (STAGE_R + 90);
@@ -205,6 +210,14 @@
     if (!finished) drawStage();
 
     txt('R' + (roundIdx + 1) + '/' + ROUNDS.length + '   ' + taps + ' / ' + (ROUNDS[roundIdx] ? ROUNDS[roundIdx].n : 0), W / 2, H * 0.06, 30, C.white);
+    if (!done && ready <= 0) {
+      var cue = phase !== 'open' ? '合図を待つ' : taps === ROUNDS[roundIdx].n ? 'ぴったり！ そのまま待つ' : 'あと ' + (ROUNDS[roundIdx].n - taps) + ' 回';
+      txt(cue, W / 2, H * 0.75, 55, C.white);
+      if (phase === 'open') {
+        game.draw.rect(220, H * 0.80, W - 440, 16, C.stageEdge);
+        game.draw.rect(220, H * 0.80, (W - 440) * Math.max(0, windowT) / ROUNDS[roundIdx].t, 16, C.gold);
+      }
+    }
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.86, 54, C.gold);
   });
 

@@ -319,3 +319,4 @@ race/K-X-0013v3-rainy-night-tram-lamp-chase.js,needs_review,雨の街の屋根�
 rhythm/K-X-0014-echo-chant-circle.js,needs_review,夜の広場の提灯と石畳と音頭取りと太鼓を描画・手本と返しで同じ打音を使い切り替えを表示と音で通知,Chromiumで描画確認・3ラウンドの単一モードで単体5800円は未達・100円は実プレイヤー未評価,正しい順で3ラウンドクリア・順違いと無操作による時間切れは失敗,unverified
 rhythm/K-X-0014v2-hill-shepherd-horn-canon.js,needs_review,墨絵の斜面に草を描画・角笛の音色と3種の操作案内と自分の拍の合図,Chromiumで描画確認・約22秒の単一モードで単体5800円は未達・100円は実プレイヤー未評価,霧を含め16回全PERFECT・別の笛と無操作は各4ミスで失敗,unverified
 puzzle/K-X-0014v3-nursery-block-chant-tower.js,needs_review,園の窓と壁と積み木の木口を描画・先生と自分の番と無灯火区間の操作案内・積み木の着地音を追加,Chromiumで描画確認・約19秒の単一モードで単体5800円は未達・100円は実プレイヤー未評価,静かな区間の8個を含む15個全PERFECT・種類違いと無操作は各4ミスで失敗,unverified
+rhythm/K-X-0015-freeform-break-beat.js,needs_review,舞台照明とダンサーのポーズを描画・残り打数と制限時間を表示・達成後の余分な入力を判定・タップ音を変更,Chromiumで描画確認・3ラウンドの単一モードで単体5800円は未達・100円は実プレイヤー未評価,3回と5回と6回で全ラウンド成功・余分な入力と無操作で失敗,unverified
