@@ -269,6 +269,10 @@ var STYLE = { bg: ['#8c836a', '#2e2c24'], main: ['#c9c1a2', '#7a8a5a', '#9e7a5c'
       var gx = g * 82 + 20, sway = Math.sin(t * 1.3 + g) * 14;
       var top = 1250 + (g * 73) % 260;
       game.draw.line(gx, H, gx + sway, top, g % 2 ? C.moss : C.mossD, 14);
+      var bend = g % 2 ? 1 : -1;
+      game.draw.line(gx, top + 155, gx + bend * 62 + sway, top + 50, '#5e734c', 18);
+      game.draw.line(gx + bend * 62 + sway, top + 50, gx + bend * 88 + sway, top + 19, '#909570', 7);
+      game.draw.circle(gx + sway, top + 9, 8, C.pale, 0.48 * dim);
     }
     // 縁の露を支える枠糸(草や枝へのびる)
     for (var p = 0; p < 8; p++) {
@@ -310,6 +314,11 @@ var STYLE = { bg: ['#8c836a', '#2e2c24'], main: ['#c9c1a2', '#7a8a5a', '#9e7a5c'
     var nt2 = null;
     if (nt) for (var k = 0; k < targets.length; k++) if (!targets[k].res && targets[k] !== nt) { nt2 = targets[k]; break; }
     var brk = nt && inBreak(nt.b);
+    if (state === S.PLAYING && !over) {
+      var due = nt && running && Math.abs(songT - nt.b * SPB) <= GOOD_W;
+      var cue = brk ? '雲の間は拍を数えて結ぶ' : due ? '今！ 光る露に触れる' : '輪が閉じたら光る露に触れる';
+      txt(cue, W / 2, H - 48, 43, !brk && due ? C.amber : C.pale);
+    }
     // 露
     for (var p = 0; p < 9; p++) {
       var P = PTS[p];

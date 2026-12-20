@@ -303,3 +303,4 @@ rhythm/K-X-0008v2-music-box-cylinder-swing.js,needs_review,工房の木目と箱
 puzzle/K-X-0008v3-locksmith-bench-key-offbeat.js,needs_review,木目と万力の鋼の溝と錠前の鋲を描画・裏拍の入力表示と開錠音を調整,Chromiumで描画確認・約18秒の単一モードで単体5800円は未達・100円は実プレイヤー未評価,鍵18本すべてPERFECT・違う錠前と無操作は各5ミスで失敗,unverified
 rhythm/K-X-0009-nonet-note-catcher.js,needs_review,地底の隔壁と金属管と奏者を描画・白い判定線と鍵盤の点灯と音程を追加・PERFECTをタイミングで判定,Chromiumで描画確認・8音符の単一モードで単体5800円は未達・100円は実プレイヤー未評価,8音符全成功で最大コンボ8・別の鍵と無操作は各3ミスで失敗,unverified
 rhythm/K-X-0009v2-bus-stop-rain-gutter-drop.js,needs_review,停留所のガラスの反射とバスの車輪を描画・光る雨樋に雨粒を落とす合図を追加・成功時の倍音を調整,Chromiumで描画確認・約15秒の単一モードで単体5800円は未達・100円は実プレイヤー未評価,3段階で17音全PERFECT・音符の無い拍と無操作は各5ミスで失敗,unverified
+puzzle/K-X-0009v3-dew-garden-spider-web.js,needs_review,草葉と朝露を描画・輪と露への入力を案内し曇りでは拍数を数える表示,Chromiumで描画確認・約16秒の単一モードで単体5800円は未達・100円は実プレイヤー未評価,糸25本全PERFECT・別の露と無操作は各5ミスで失敗,unverified
