@@ -30,56 +30,99 @@
   var ok = false;
 
   var solved, done, endWait, finished, cue, cueDur, round, flagLean;
-  var ready, hitStop, shake;
+  var ready, hitStop, gesture, trainSide, depart;
 
   function txt(str, x, y, sz, color, align) {
     game.draw.text(str, x + 2, y + 3, { size: sz, color: C.ink, bold: true, align: align || 'center' });
     game.draw.text(str, x, y, { size: sz, color: color, bold: true, align: align || 'center' });
   }
 
-  var DISPATCHER = ['..##..', '.####.', '..##..', '.####.', '#.##.#'];
+  var DISPATCHER = ['..yyyyyy..', '.ykkkkkky.', '..ssssss..', '..ksksks..', '...ssss...', '..jjjjjj..', '.jjjjjjjj.', 'jjjjjjjjjj', '..jjjjjj..', '..kk..kk..'];
 
   function bg() {
-    game.draw.gradient(0, H, [[0, C.bg2], [1, C.bg]]);
-    game.draw.line(LANE_L_X, H * 0.18, LANE_L_X, H * 0.75, C.rail, 26);
-    game.draw.line(LANE_R_X, H * 0.18, LANE_R_X, H * 0.75, C.rail, 26);
+    game.draw.gradient(0, H, [[0, '#2f3963'], [0.60, '#283455'], [1, '#17253d']]);
+    game.draw.rect(0, H * 0.21, W, H * 0.57, '#343d53');
+    for (var lane = 0; lane < 2; lane++) {
+      var x = lane ? LANE_R_X : LANE_L_X;
+      game.draw.rect(x - 105, H * 0.17, 210, H * 0.53, '#292f3f');
+      for (var tie = 0; tie < 13; tie++) {
+        game.draw.rect(x - 86, H * 0.18 + tie * 72, 172, 20, '#6c554c');
+      }
+      for (var rail = -1; rail <= 1; rail += 2) {
+        var rx = x + rail * 60;
+        game.draw.line(rx, H * 0.17, rx, H * 0.66, '#9ca8b6', 12);
+        game.draw.line(rx, H * 0.66, CX + rail * 60, H * 0.84, '#9ca8b6', 12);
+      }
+      game.draw.rect(x - 92, H * 0.16, 184, 74, '#172237');
+      game.draw.rect(x - 84, H * 0.16 + 8, 168, 58, lane ? '#20607f' : '#833c64');
+      txt(lane ? '右' : '左', x, H * 0.16 + 42, 40, C.white);
+    }
+    game.draw.rect(0, H * 0.88, W, H * 0.12, '#152035');
+    game.draw.rect(0, H * 0.88, W, 8, '#f1bf68');
+    for (var tile = 0; tile < 12; tile++) game.draw.rect(tile * 91, H * 0.88 + 10, 8, 47, '#516279');
+  }
+
+  function drawTrain() {
+    var progress = depart > 0 ? 1 - depart / 0.24 : 0;
+    var dest = trainSide < 0 ? LANE_L_X : LANE_R_X;
+    var x = CX + (dest - CX) * progress;
+    var y = H * 0.79 - progress * H * 0.30;
+    var color = trainSide < 0 ? C.laneL : trainSide > 0 ? C.laneR : '#ecd19e';
+    game.draw.rect(x - 59, y - 87, 118, 160, C.ink);
+    game.draw.rect(x - 51, y - 80, 102, 142, color);
+    game.draw.rect(x - 39, y - 59, 78, 45, '#283754');
+    game.draw.rect(x - 34, y - 55, 68, 9, '#a4c1d5');
+    game.draw.rect(x - 47, y + 38, 94, 14, '#354658');
+    game.draw.circle(x - 32, y + 26, 11, C.gold);
+    game.draw.circle(x + 32, y + 26, 11, C.gold);
   }
 
   function newCue(dur) { return { side: Math.random() < 0.5 ? -1 : 1, t: 0, dur: dur, resolved: false, expired: false }; }
 
   function initGame() {
     solved = 0; done = false; endWait = 0; finished = false;
-    ready = 0.8; hitStop = 0; shake = 0; round = 0; cueDur = 1.1; flagLean = 0;
+    ready = 0.8; hitStop = 0; gesture = null; trainSide = 0; depart = 0; round = 0; cueDur = 1.1; flagLean = 0;
     cue = newCue(cueDur);
   }
 
   function resolveSwipe(side) {
-    if (!cue || cue.resolved || ready > 0 || done || finished) return;
+    if (!cue || cue.resolved || ready > 0 || hitStop > 0 || done || finished) return;
     cue.resolved = true;
     var correct = side === cue.side;
     var laneX = cue.side < 0 ? LANE_L_X : LANE_R_X;
     if (correct) {
-      solved++; hitStop = 0.1; flagLean = cue.side * 30;
+      solved++; hitStop = 0.24; depart = 0.24; trainSide = cue.side; flagLean = cue.side * 88;
       game.feedback.good(laneX, CY, { text: 'GOOD', color: C.good });
       game.fx.burst(laneX, CY, { color: C.gold, count: 14, speed: 300 });
-      game.audio.play('se_good', 0.35);
-      if (solved === Math.ceil(TOTAL / 2)) game.fx.popup('HALFWAY!', CX, CY - 200, { color: C.gold, size: 40 });
+      game.audio.tone(cue.side < 0 ? 311 : 415, 0.17, { wave: 'triangle', volume: 0.20 });
       if (solved >= TOTAL) { ok = true; finished = true; finish(); return; }
       round++; cueDur = Math.max(0.6, cueDur - 0.06);
       cue = newCue(cueDur);
     } else {
-      hitStop = 0.35; shake = 0.3;
+      hitStop = 0.35;
       game.feedback.bad(laneX, CY, { text: 'MISS' });
       game.audio.play('se_bad', 0.4);
       ok = false; finished = true; finish();
     }
   }
 
-  game.onSwipe(function(dir) {
-    if (state !== S.PLAYING) return;
-    game.audio.play('se_tap', 0.1);
-    if (dir === 'left') resolveSwipe(-1);
-    else if (dir === 'right') resolveSwipe(1);
+  game.onPress(function(x, y, id) {
+    if (state !== S.PLAYING || ready > 0 || hitStop > 0 || done || gesture) return;
+    gesture = { id: id, x: x, y: y, sent: false };
+  });
+  game.onMove(function(x, y, id) {
+    if (!gesture || gesture.id !== id || gesture.sent) return;
+    var dx = x - gesture.x, dy = y - gesture.y;
+    if (Math.abs(dx) >= 65 && Math.abs(dx) > Math.abs(dy)) {
+      gesture.sent = true;
+      resolveSwipe(dx < 0 ? -1 : 1);
+    }
+  });
+  game.onRelease(function(x, y, id) {
+    if (!gesture || gesture.id !== id) return;
+    var dx = x - gesture.x, dy = y - gesture.y;
+    if (!gesture.sent && Math.abs(dx) >= 65 && Math.abs(dx) > Math.abs(dy)) resolveSwipe(dx < 0 ? -1 : 1);
+    gesture = null;
   });
 
   game.onTap(function(x, y) {
@@ -98,17 +141,28 @@
   function drawCue(c) {
     if (!c) return;
     var laneX = c.side < 0 ? LANE_L_X : LANE_R_X;
-    var p = c.t / c.dur;
-    var glow = p > 0.4 ? (0.5 + 0.3 * Math.sin(game.time.elapsed * 16)) : 0.25;
-    game.draw.line(laneX, H * 0.18, laneX, H * 0.75, C.railLit, 26 * (1 - Math.abs(0.5 - Math.min(1,p*2))*0) );
-    game.draw.circle(laneX, CY, 60, c.side < 0 ? C.laneL : C.laneR, glow);
-    game.draw.circle(laneX, CY, 34, C.white, 0.7);
+    var left = Math.max(0, 1 - c.t / c.dur);
+    game.draw.line(laneX, H * 0.23, laneX, H * 0.65, C.gold, 9);
+    game.draw.circle(laneX, CY, 84, c.side < 0 ? C.laneL : C.laneR, 0.35);
+    game.draw.circle(laneX, CY, 59, C.ink);
+    game.draw.line(laneX - c.side * 34, CY, laneX + c.side * 39, CY, C.gold, 12);
+    game.draw.line(laneX + c.side * 39, CY, laneX + c.side * 11, CY - 25, C.gold, 12);
+    game.draw.line(laneX + c.side * 39, CY, laneX + c.side * 11, CY + 25, C.gold, 12);
+    game.draw.rect(laneX - 82, CY + 104, 164, 14, C.ink);
+    game.draw.rect(laneX - 82, CY + 104, 164 * left, 14, C.gold);
   }
 
   function drawDispatcher(lean) {
-    game.draw.sprite(DISPATCHER, { '#': C.gold }, CX, H * 0.62, 22, { anchor: 'center' });
-    game.draw.line(CX, H * 0.62, CX + lean, H * 0.62 - 90, C.flag, 8);
-    game.draw.circle(CX + lean, H * 0.62 - 90, 20, lean < 0 ? C.laneL : (lean > 0 ? C.laneR : C.flag));
+    var x = CX, y = H * 0.57;
+    game.draw.rect(x - 99, y + 78, 198, 35, '#1b273d');
+    game.draw.rect(x - 94, y + 77, 188, 9, '#d7a45e');
+    game.draw.sprite(DISPATCHER, { y: C.gold, k: C.ink, s: '#dfad7e', j: '#537192' }, x, y, 19, { anchor: 'center' });
+    var flagX = x + lean, flagY = y - 113, side = lean < 0 ? -1 : 1;
+    game.draw.line(x, y + 7, flagX, flagY, C.white, 8);
+    for (var row = 0; row < 6; row++) {
+      var span = 58 - row * 4;
+      game.draw.rect(flagX + (side < 0 ? -span : 0), flagY + row * 8, span, 8, lean < -4 ? C.laneL : lean > 4 ? C.laneR : C.flag);
+    }
   }
 
   var demo = { t: 0, gx: CX, gy: H * 0.86, press: false, c: null };
@@ -122,20 +176,23 @@
     if (p > 0.5 && p < 0.62 && !demo.c.telegraphed) {
       demo.c.telegraphed = true;
       var laneX = demo.c.side < 0 ? LANE_L_X : LANE_R_X;
-      demo.gx = laneX; demo.press = true; flagLean = demo.c.side * 30;
+      demo.gx = laneX; demo.press = true; flagLean = demo.c.side * 88; depart = 0.24; trainSide = demo.c.side;
       game.feedback.good(laneX, CY, { text: 'GOOD', color: C.good });
-      game.audio.play('se_good', 0.2);
     }
     if (p >= 1) { demo.c = null; demo.press = false; demo.gx = CX; flagLean = 0; }
   }
 
   game.onUpdate(function(dt) {
+    depart = Math.max(0, depart - dt);
+    if (depart <= 0) trainSide = 0;
     if (flagLean !== 0 && state === S.PLAYING) flagLean *= 0.9;
 
     if (state === S.ATTRACT) {
       bg();
       stepDemo(dt);
       drawDispatcher(flagLean);
+      drawTrain();
+      txt('光った方へ指を払う', CX, H * 0.91, 39, C.white);
       drawCue(cue);
       game.draw.hand(demo.gx, demo.gy, { press: demo.press, scale: 15 });
       txt(GAME_TITLE, W / 2, H * 0.08, 46, C.white);
@@ -175,17 +232,20 @@
       if (cue.t / cue.dur >= 1 && !cue.resolved) {
         cue.resolved = true;
         var laneX = cue.side < 0 ? LANE_L_X : LANE_R_X;
-        hitStop = 0.35; shake = 0.3;
+        hitStop = 0.35;
         game.feedback.bad(laneX, CY, { text: 'MISS' });
         game.audio.play('se_bad', 0.4);
         ok = false; finished = true; finish();
       }
     }
-    if (shake > 0) shake -= dt;
 
     bg();
     drawDispatcher(flagLean);
-    if (!finished) drawCue(cue);
+    drawTrain();
+    if (!finished && ready <= 0 && hitStop <= 0) {
+      drawCue(cue);
+      txt('光った方へ指を払う', CX, H * 0.92, 39, C.white);
+    }
 
     txt(solved + ' / ' + TOTAL, W / 2, H * 0.06, 32, C.white);
     game.draw.rect(60, 150, W - 120, 16, C.ink, 0.5);
@@ -194,7 +254,6 @@
   });
 
   game.onStart(function() {
-    game.audio.melody([['D4', 0.3], ['F#4', 0.3], ['A4', 0.3], ['D5', 0.3]], { tempo: 150, wave: 'square', volume: 0.05, loop: true });
     state = S.ATTRACT;
     initGame();
   });
