@@ -314,7 +314,8 @@ var STYLE = { bg: ['#e9dcb8', '#c9b48a'], main: ['#6b4a32', '#c8584f', '#5a86b8'
     girlT = 0.45;
     if (demoMode) game.fx.popup(w, c.x, c.y - 120, { color: CANDY_D[c.col], size: 50 });
     else game.feedback.good(c.x, c.y - 120, { text: w, color: CANDY_D[c.col], size: 52, count: 14, volume: 0.15 });
-    sfx(1046 + c.col * 60, 0.12, { wave: 'square', volume: 0.06 });
+    sfx(1046 + c.col * 60, 0.15, { wave: 'triangle', volume: 0.09 });
+    sfx(192, 0.075, { wave: 'sine', volume: 0.075, slide: -88 });
     if (!demoMode && bagged === 4 && !milestone) {
       milestone = true;
       game.audio.play('se_milestone', 0.5);
@@ -390,6 +391,8 @@ var STYLE = { bg: ['#e9dcb8', '#c9b48a'], main: ['#6b4a32', '#c8584f', '#5a86b8'
         var jx = 130 + j * 270;
         game.draw.rect(jx - 55, sy - 130, 110, 130, C.glass, 0.7);
         game.draw.rect(jx - 60, sy - 150, 120, 26, C.wood);
+        game.draw.rect(jx - 47, sy - 113, 8, 92, '#ffffff', 0.48);
+        game.draw.rect(jx - 38, sy - 100, 76, 24, C.paper, 0.7);
         for (var q = 0; q < 3; q++) game.draw.circle(jx - 30 + q * 30, sy - 30 - (q % 2) * 30, 18, CANDY[(j * 3 + q + r) % 7], 0.8);
       }
     }
@@ -423,7 +426,12 @@ var STYLE = { bg: ['#e9dcb8', '#c9b48a'], main: ['#6b4a32', '#c8584f', '#5a86b8'
       var hw2 = 390 * Math.sqrt(k2);
       game.draw.rect(cx - hw2, cy + dy2, hw2 * 2, 6.5, '#ddc48a');
     }
-    for (var l = 0; l < 7; l++) game.draw.rect(cx - 300 + l * 100, cy - 200, 4, 400, '#b8965a', 0.6);
+    for (var row = -200; row <= 200; row += 22) {
+      var half = 384 * Math.sqrt(1 - Math.pow(row / 230, 2));
+      for (var reed = -half; reed < half - 15; reed += 26) {
+        game.draw.line(cx + reed, cy + row, cx + reed + 13, cy + row + 8, '#ae8a53', 3, 0.55);
+      }
+    }
   }
 
   function drawCandy(c, scale, pal) {
@@ -517,6 +525,12 @@ var STYLE = { bg: ['#e9dcb8', '#c9b48a'], main: ['#6b4a32', '#c8584f', '#5a86b8'
     drawGirlAndBag();
     drawCandies();
     drawBeatLamps();
+    if (state === S.PLAYING && !over) {
+      var beat = Math.round(songT / SPB);
+      var canTap = running && isTapBeat(beat) && Math.abs(songT - beat * SPB) <= GOOD_W;
+      var cue = sel ? '次の印でもう片方' : '同じ色を二つ選ぶ';
+      label((canTap ? '今！ ' : '') + cue, W / 2, H - 64, 43, canTap ? C.red : C.ink);
+    }
   }
 
   function drawOverlay() {
