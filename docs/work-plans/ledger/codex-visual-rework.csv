@@ -295,3 +295,4 @@ sports/K-X-0005v3-dig-site-plug-push.js,needs_review,発掘区の地層と台座
 rhythm/K-X-0006-drum-bonus-frenzy.js,needs_review,祭りの提灯と奏者と太鼓を描画・中央と縁に別の打音・音符が判定線に来るまで早打ちを判定,Chromiumで描画確認・10音符の単一モードで単体5800円は未達・100円は実プレイヤー未評価,正しい操作で10連続5900点・面違いと無操作は0点・連打は300点,unverified
 rhythm/K-X-0006v2-bridge-opening-drum-medley.js,needs_review,石橋のアーチに継ぎ目を描画・4つの拍型と予習と本番を表示・有効打点を点灯し規定打数を表示・左右の打音を調整,Chromiumで描画確認・約15秒の単一モードで単体5800円は未達・100円は実プレイヤー未評価,48打全PERFECTでくす玉4つ・二重打ちと無操作と連打で失敗,unverified
 adv/K-X-0006v3-canal-lamplight-chase.js,needs_review,雪の岸に敷石と運河に街灯の反射を描画・光と羅針の対象を同期して方向を表示・点灯音を調整,Chromiumで描画確認・約20秒の単一モードで単体5800円は未達・100円は実プレイヤー未評価,4段階で32回全PERFECT・逆方向と無操作は5ミスで失敗,unverified
+rhythm/K-X-0007-keys-five-lane-rain.js,needs_review,オルガンの管と奏者と鍵盤を描画・判定線に着くまでの早押しをミス判定・鍵盤ごとに別の音程,Chromiumで描画確認・10音符の単一モードで単体5800円は未達・100円は実プレイヤー未評価,10音符成功・早押しと面違いと無操作は各3ミスで失敗,unverified
