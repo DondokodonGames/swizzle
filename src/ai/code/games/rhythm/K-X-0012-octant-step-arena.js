@@ -27,7 +27,7 @@
   var FALL_T = 1.05;
   var WIN_R = 55;
   var TOTAL = 9;
-  var MISS_LIMIT = 2;
+  var MISS_LIMIT = 3;
 
   function angleOf(i) { return (-90 + i * 45) * Math.PI / 180; }
   function padPos(i) { var a = angleOf(i); return { x: CX + R_HIT * Math.cos(a), y: CY + R_HIT * Math.sin(a) }; }
@@ -41,11 +41,18 @@
     game.draw.text(str, x, y, { size: sz, color: color, bold: true, align: align || 'center' });
   }
 
-  var DANCER = ['.##.', '####', '.##.', '#..#'];
+  var DANCER = ['...hhhh....','..hhhhhh...','..hssks....','...ssss....','.s.jjjj.ss.','..jjjjjj...','...jwwj....','...d.dd....','...d..d....','..dd..dd...'];
+  var DANCER_COLORS = { h: '#352641', s: '#eead83', k: '#38232d', j: '#b85c87', w: '#f8df90', d: '#6b719d' };
 
   function bg() {
     game.draw.gradient(0, H, [[0, C.bg], [1, C.bg2]]);
-    game.draw.circle(CX, CY, R_HIT + 60, C.floorEdge, 0.25);
+    for (var beam = 0; beam < 4; beam++) {
+      var x = 120 + beam * 280;
+      game.draw.line(x, 260, CX + (x - CX) * 0.32, CY + 225, beam % 2 ? '#713b72' : '#303b79', 18, 0.48);
+      game.draw.circle(x, 260, 19, '#d4ac96', 0.75);
+    }
+    game.draw.circle(CX, CY, R_HIT + 82, '#120c25');
+    game.draw.circle(CX, CY, R_HIT + 60, C.floorEdge, 0.8);
     game.draw.circle(CX, CY, R_HIT, C.floor, 0.5);
     for (var i = 0; i < N_DIR; i++) {
       var p = padPos(i);
@@ -57,7 +64,10 @@
     for (var i = 0; i < N_DIR; i++) {
       var p = padPos(i);
       var isLit = i === litIdx;
-      game.draw.circle(p.x, p.y, isLit ? 46 : 34, isLit ? (ringOk ? C.real : C.bad) : '#ffffff20');
+      game.draw.circle(p.x, p.y, 65, '#140c25');
+      game.draw.circle(p.x, p.y, 56, isLit ? (ringOk ? C.real : C.bad) : '#594377');
+      game.draw.circle(p.x, p.y, 44, isLit ? (ringOk ? '#85ebff' : '#b26987') : '#30284c');
+      if (isLit) txt(ringOk ? '●' : '×', p.x, p.y + 18, 52, C.ink);
     }
   }
 
@@ -99,7 +109,7 @@
     resolvedN++;
     hitStop = 0.05;
     game.feedback.good(padPos(lane).x, padPos(lane).y, { text: isReal ? 'HIT' : 'READ', color: C.good });
-    game.audio.play('se_good', 0.3);
+    game.audio.tone(isReal ? 540 + lane * 38 : 260, 0.12, { wave: 'triangle', volume: 0.11 });
     if (resolvedN >= nextMilestone && nextMilestone < TOTAL) {
       game.fx.popup(resolvedN + ' / ' + TOTAL, CX, CY - R_HIT - 60, { color: C.gold, size: 32 });
       game.audio.play('se_milestone', 0.35);
@@ -165,8 +175,10 @@
     if (!curEvent) return;
     var a = angleOf(curEvent.lane);
     var x = CX + curEvent.r * Math.cos(a), y = CY + curEvent.r * Math.sin(a);
-    game.draw.circle(x, y, 26, curEvent.fake ? C.fake : C.real);
-    game.draw.circle(x, y, 12, C.white, 0.7);
+    if (curEvent.resolved) return;
+    game.draw.line(x - Math.cos(a) * 74, y - Math.sin(a) * 74, x, y, curEvent.fake ? C.bad : C.real, 13, 0.56);
+    game.draw.circle(x, y, 37, curEvent.fake ? C.bad : C.real);
+    txt(curEvent.fake ? '×' : '●', x, y + 12, 42, C.ink);
   }
 
   var demo = { t: 0, gx: CX, gy: CY + R_HIT, press: false };
@@ -206,9 +218,12 @@
     if (state === S.ATTRACT) {
       bg();
       stepDemo(dt);
-      drawPads(curEvent ? curEvent.lane : -1, curEvent ? !curEvent.fake : true);
+      var active = curEvent && !curEvent.resolved;
+    var inTime = active && Math.abs(curEvent.r - R_HIT) <= WIN_R;
+    drawPads(inTime ? curEvent.lane : -1, active && !curEvent.fake);
+    if (!done) txt(active && curEvent.fake ? '× は見送る' : inTime ? '今！ 光った床を押す' : '● が床に届いたら押す', W / 2, H * 0.78, 49, C.white);
       drawEvent();
-      game.draw.sprite(DANCER, { '#': C.dancer }, CX, CY, 20, { anchor: 'center' });
+      game.draw.sprite(DANCER, DANCER_COLORS, CX, CY, 20, { anchor: 'center' });
       game.draw.hand(demo.gx, demo.gy, { press: demo.press, scale: 22 });
       txt(GAME_TITLE, W / 2, H * 0.08, 40, C.white);
       txt('BEST ' + (game.best > 0 ? game.best : '-'), W / 2, H * 0.12, 22, C.gold);
@@ -223,7 +238,7 @@
     if (state === S.RESULT) {
       bg();
       drawPads(-1, true);
-      game.draw.sprite(DANCER, { '#': C.dancer }, CX, CY, 20, { anchor: 'center' });
+      game.draw.sprite(DANCER, DANCER_COLORS, CX, CY, 20, { anchor: 'center' });
       txt(ok ? 'CLEAR' : 'GAME OVER', W / 2, H * 0.08, 44, ok ? C.good : C.bad);
       txt((resolvedN - misses) + ' / ' + TOTAL, W / 2, H * 0.13, 28, C.gold);
       if (!ok) txt('あと' + (MISS_LIMIT - misses) + '回!', W / 2, H * 0.17, 24, C.white);
@@ -250,9 +265,12 @@
     if (shake > 0) shake -= dt;
 
     bg();
-    drawPads(curEvent ? curEvent.lane : -1, curEvent ? !curEvent.fake : true);
+    var active = curEvent && !curEvent.resolved;
+    var inTime = active && Math.abs(curEvent.r - R_HIT) <= WIN_R;
+    drawPads(inTime ? curEvent.lane : -1, active && !curEvent.fake);
+    if (!done) txt(active && curEvent.fake ? '× は見送る' : inTime ? '今！ 光った床を押す' : '● が床に届いたら押す', W / 2, H * 0.78, 49, C.white);
     if (!finished) drawEvent();
-    game.draw.sprite(DANCER, { '#': (finished && !ok) ? C.bad : C.dancer }, CX, CY, 20, { anchor: 'center' });
+    game.draw.sprite(DANCER, DANCER_COLORS, CX, CY, 20, { anchor: 'center' });
 
     txt((resolvedN - misses) + ' / ' + TOTAL, W / 2, H * 0.06, 30, C.white);
     for (var m = 0; m < MISS_LIMIT; m++) game.draw.circle(W - 50 - m * 32, 190, 9, m < misses ? C.bad : '#ffffff30');
