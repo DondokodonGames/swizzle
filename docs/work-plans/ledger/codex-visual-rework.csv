@@ -106,7 +106,6 @@ race/J-N6434-0053-gutter-puddle-skiff.js,needs_review,次の水たまりを矢�
 race/GH-PS2-0054-bike-jack.js,needs_review,重なっていたバイクを見分けられるように描き直し・並んだ時だけ操作の合図を表示・成功音と記録の数値を整備,Chromiumで2台の位置と受付時間を確認,30Hzブラウザで並びの誤差0.5mで成功・放置と早押しで失敗,unverified
 race/J-N644-0009v2-ash-slope-graze-board.js,needs_review,岩と接触する幅を手前に表示・板の切り返しに灰の飛沫を追加・危険音を調整,Chromiumで接触幅と灰の動きを確認,30Hzブラウザで岩と板の位置を取得し10回すれ違って完走・放置で失敗,unverified
 race/K-X-0033v2-copper-mine-trolley-swerve.js,needs_review,車体が次の線路に届くまでの時間を見込んで切り替え方向を表示・線路移動の音を左右で区別,Chromiumで信号と継ぎ目と横移動の合図を確認,30Hzブラウザで23回すべて乗り換え成功・放置で失敗,unverified
-race/K-X-0013v3-rainy-night-tram-lamp-chase.js,needs_review,次の灯と到達範囲を区別し停留所を記号で表示・停留所到着音を区別,Chromiumで雨の街と灯の残り時間を確認,30Hzブラウザで軌道の内部座標を使い灯32個をすべて最適な時間に通過・放置で失敗,unverified
 rhythm/D-20092012-0017-signal-tower-beat.js,needs_review,信号塔とノーツを描き直し・受付中の目印と精度別の音を追加・早押しと取り逃がし判定を整備しノーツを補充,Chromiumで塔と判定線を確認,30Hzブラウザで全8個を取得・1個取り逃しても挽回可能・放置と連打で失敗,unverified
 rhythm/I-GBA-0014-pendulum-tick.js,needs_review,工房と人物と振り子を描き直し・操作が通る範囲を表示・成功音を段階で調整,Chromiumで振り子と中央の範囲を確認,30Hzブラウザで4回すべて中央で止めてクリア・放置で失敗,unverified
 rhythm/I-GBA-0048-lantern-beat-relay.js,needs_review,橋脚と水辺の蛍を描き直し・受付中の目印を表示・成功音を拍ごとに調整,Chromiumで蛍と輪の重なりを確認,30Hzブラウザで8拍すべて成功・放置と連打で失敗,unverified
@@ -315,7 +314,7 @@ shoot/K-X-0012v2-spaceport-tower-signal-lock.js,needs_review,発着台の誘導�
 rhythm/K-X-0012v3-ice-cave-icicle-echo-cut.js,needs_review,洞窟の氷面と手本と本番の案内を描画・霜に残る切り筋を隠す・氷を切る音を追加,Chromiumで描画確認・約14秒の単一モードで単体5800円は未達・100円は実プレイヤー未評価,9本全PERFECT・向き違いと無操作は各4ミスで失敗,unverified
 rhythm/K-X-0013-tether-gust-hold.js,needs_review,夜空と観測気球と係留台を描画・ロープの先端と離す合図を表示・突風音を調整・5回中3成功の条件に修正,Chromiumで描画確認・単一モードで単体5800円は未達・100円は実プレイヤー未評価,5回全成功と2ミス後の3成功でクリア・早離し3回と無操作の時間切れは失敗,unverified
 sim/K-X-0013v2-spice-stall-scale-waltz.js,needs_review,香辛料の粒と麻袋の見た目を調整・左右の分銅音と有効拍のボタン点灯と誘導表示,Chromiumで描画確認・約17秒の単一モードで単体5800円は未達・100円は実プレイヤー未評価,17杯全PERFECTで9小節水平・反対側と無操作で傾き3に達し失敗,unverified
-race/K-X-0013v3-rainy-night-tram-lamp-chase.js,needs_review,雨の街の屋根の継ぎ目とネオンの反射を描画・押したまま動かす手順と灯りを追う案内・発車操作音を調整,Chromiumで描画確認・約20秒の固定ルートで単体5800円は未達・100円は実プレイヤー未評価,灯32個全PERFECTで停留所4か所と乗客12人・無操作は5ミスで失敗,unverified
+race/K-X-0013v3-rainy-night-tram-lamp-chase.js,needs_review,次の灯と到達範囲を区別・停留所を記号と到着音で通知・雨の街の屋根の継ぎ目とネオンの反射を描画・押したまま動かす手順と灯りを追う案内・発車操作音を調整,Chromiumで描画確認・約20秒の固定ルートで単体5800円は未達・100円は実プレイヤー未評価,灯32個全PERFECTで停留所4か所と乗客12人・無操作は5ミスで失敗,unverified
 rhythm/K-X-0014-echo-chant-circle.js,needs_review,夜の広場の提灯と石畳と音頭取りと太鼓を描画・手本と返しで同じ打音を使い切り替えを表示と音で通知,Chromiumで描画確認・3ラウンドの単一モードで単体5800円は未達・100円は実プレイヤー未評価,正しい順で3ラウンドクリア・順違いと無操作による時間切れは失敗,unverified
 rhythm/K-X-0014v2-hill-shepherd-horn-canon.js,needs_review,墨絵の斜面に草を描画・角笛の音色と3種の操作案内と自分の拍の合図,Chromiumで描画確認・約22秒の単一モードで単体5800円は未達・100円は実プレイヤー未評価,霧を含め16回全PERFECT・別の笛と無操作は各4ミスで失敗,unverified
 puzzle/K-X-0014v3-nursery-block-chant-tower.js,needs_review,園の窓と壁と積み木の木口を描画・先生と自分の番と無灯火区間の操作案内・積み木の着地音を追加,Chromiumで描画確認・約19秒の単一モードで単体5800円は未達・100円は実プレイヤー未評価,静かな区間の8個を含む15個全PERFECT・種類違いと無操作は各4ミスで失敗,unverified
