@@ -313,3 +313,4 @@ sim/K-X-0011v3-parking-tower-arrow-slam.js,needs_review,昇降機のガイドレ
 rhythm/K-X-0012-octant-step-arena.js,needs_review,舞台照明とダンサーと床パネルを描画・本物と偽物を丸と×で識別・判定時の点灯と打音・3ミス終了を仕様に合わせた,Chromiumで描画確認・9合図の単一モードで単体5800円は未達・100円は実プレイヤー未評価,本物6回と偽物3回をすべて正しく処理・誤入力と無操作は各3ミスで失敗,unverified
 shoot/K-X-0012v2-spaceport-tower-signal-lock.js,needs_review,発着台の誘導灯と輪の重なりと偽信号の×印を描画・誘導成功の音と操作案内を追加,Chromiumで描画確認・約16秒の単一モードで単体5800円は未達・100円は実プレイヤー未評価,24隻全PERFECTと偽信号7本見送り・偽信号の入力と無操作で各5ミス,unverified
 rhythm/K-X-0012v3-ice-cave-icicle-echo-cut.js,needs_review,洞窟の氷面と手本と本番の案内を描画・霜に残る切り筋を隠す・氷を切る音を追加,Chromiumで描画確認・約14秒の単一モードで単体5800円は未達・100円は実プレイヤー未評価,9本全PERFECT・向き違いと無操作は各4ミスで失敗,unverified
+rhythm/K-X-0013-tether-gust-hold.js,needs_review,夜空と観測気球と係留台を描画・ロープの先端と離す合図を表示・突風音を調整・5回中3成功の条件に修正,Chromiumで描画確認・単一モードで単体5800円は未達・100円は実プレイヤー未評価,5回全成功と2ミス後の3成功でクリア・早離し3回と無操作の時間切れは失敗,unverified
