@@ -44,7 +44,7 @@
   }
 
   var progress, cursorX, cursorY, done, endWait, finished, playT, halfPopped;
-  var ready, hitStop, shake;
+  var ready, fingerId;
 
   function txt(str, x, y, sz, color, align) {
     game.draw.text(str, x + 2, y + 3, { size: sz, color: C.ink, bold: true, align: align || 'center' });
@@ -55,20 +55,37 @@
 
   function panelBg() {
     game.draw.gradient(0, H, [[0, C.bg2], [1, C.bg]]);
-    for (var r = 0; r < 5; r++) game.draw.rect(0, r * (H / 5), W, 3, '#ffffff90');
-    game.draw.sprite(['..#..', '.###.', '#####'], { '#': C.accent }, W * 0.5, H * 0.92, 10, { anchor: 'center' });
+    game.draw.rect(95, H * 0.13, W - 190, H * 0.74, '#1c3a3a');
+    game.draw.rect(109, H * 0.135, W - 218, H * 0.725, '#356458');
+    for (var r = 0; r < 12; r++) {
+      var y = H * 0.16 + r * 117, x = r % 2 ? 147 : W - 147;
+      game.draw.line(x, y, x, y + 62, '#74917b', 5);
+      game.draw.circle(x, y, 9, '#9bac87');
+    }
+    var active = progress >= TOTAL_LEN - 16;
+    game.draw.rect(W * 0.42, H * 0.855, 240, 130, '#282d44');
+    game.draw.rect(W * 0.42 + 25, H * 0.855 + 28, 190, 62, active ? '#7ee2a0' : '#537268');
+    for (var led = 0; led < 4; led++) {
+      game.draw.circle(W * 0.42 + 46 + led * 44, H * 0.855 + 58, 9, progress / TOTAL_LEN > led / 4 ? C.gold : '#24493c');
+    }
   }
 
-  function curTol() { return progress > TOTAL_LEN * 0.6 ? HALF_TIGHT : HALF_WIDE; }
-
   function drawPath() {
+    var distance = 0;
     for (var j = 1; j < PTS.length; j++) {
-      var tight = (j - 1) / (PTS.length - 1) > 0.6;
-      game.draw.line(PTS[j - 1].x, PTS[j - 1].y, PTS[j].x, PTS[j].y, C.pathEdge, (tight ? HALF_TIGHT : HALF_WIDE) * 2 + 10);
-      game.draw.line(PTS[j - 1].x, PTS[j - 1].y, PTS[j].x, PTS[j].y, C.path, (tight ? HALF_TIGHT : HALF_WIDE) * 2);
+      var a = PTS[j - 1], b = PTS[j];
+      var width = j > 3 ? HALF_TIGHT : HALF_WIDE;
+      game.draw.line(a.x, a.y, b.x, b.y, '#173430', width * 2 + 10);
+      game.draw.line(a.x, a.y, b.x, b.y, '#78a28c', width * 2);
+      game.draw.line(a.x, a.y, b.x, b.y, '#c2b389', 13);
+      var fill = Math.max(0, Math.min(1, (progress - distance) / SEG_LEN[j - 1]));
+      if (fill > 0) game.draw.line(a.x, a.y, a.x + (b.x - a.x) * fill, a.y + (b.y - a.y) * fill, '#f4ed9a', 18);
+      distance += SEG_LEN[j - 1];
     }
+    var end = PTS[PTS.length - 1];
     game.draw.circle(PTS[0].x, PTS[0].y, 40, C.accent);
-    game.draw.circle(PTS[PTS.length - 1].x, PTS[PTS.length - 1].y, 40, C.gold);
+    game.draw.circle(end.x, end.y, 45, '#213d37');
+    game.draw.circle(end.x, end.y, 31, C.gold);
   }
 
   function distToSeg(px, py, ax, ay, bx, by) {
@@ -81,41 +98,44 @@
   }
 
   function evalPoint(px, py) {
-    var best = 1e9, bestLen = 0, acc = 0;
+    var best = 1e9, bestLen = 0, acc = 0, tolerance = HALF_WIDE;
     for (var i = 1; i < PTS.length; i++) {
       var r = distToSeg(px, py, PTS[i - 1].x, PTS[i - 1].y, PTS[i].x, PTS[i].y);
-      if (r.dist < best) { best = r.dist; bestLen = acc + r.t * SEG_LEN[i - 1]; }
+      if (r.dist < best) { best = r.dist; bestLen = acc + r.t * SEG_LEN[i - 1]; tolerance = i > 3 ? HALF_TIGHT : HALF_WIDE; }
       acc += SEG_LEN[i - 1];
     }
-    return { dist: best, len: bestLen };
+    return { dist: best, len: bestLen, tolerance: tolerance };
   }
 
   function initGame() {
     progress = 0; cursorX = PTS[0].x; cursorY = PTS[0].y;
     done = false; endWait = 0; finished = false; playT = 0; halfPopped = false;
-    ready = 0.8; hitStop = 0; shake = 0;
+    ready = 0.8; fingerId = null;
   }
 
   function onDrag(x, y) {
     if (done || ready > 0 || finished) return;
-    var r = evalPoint(x, y);
-    if (r.dist > curTol()) {
-      finished = true; ok = false; hitStop = 0.3; shake = 0.3;
-      game.feedback.bad(x, y, { text: 'MISS' });
-      finish();
-      return;
-    }
-    if (r.len > progress) {
-      progress = r.len;
-      if (!halfPopped && progress / TOTAL_LEN >= 0.5) {
-        halfPopped = true;
-        game.fx.popup('HALF!', x, y - 60, { color: C.gold, size: 36 });
-        game.audio.play('se_milestone', 0.4);
+    var dx = x - cursorX, dy = y - cursorY;
+    var steps = Math.max(1, Math.ceil(Math.hypot(dx, dy) / 15));
+    for (var i = 1; i <= steps; i++) {
+      var px = cursorX + dx * i / steps, py = cursorY + dy * i / steps;
+      var r = evalPoint(px, py);
+      if (r.dist > r.tolerance) {
+        cursorX = px; cursorY = py;
+        finished = true; ok = false;
+        game.feedback.bad(px, py, { text: 'MISS' });
+        finish();
+        return;
       }
+      progress = Math.max(progress, r.len);
+    }
+    if (!halfPopped && progress >= TOTAL_LEN / 2) {
+      halfPopped = true;
+      game.audio.tone(466, 0.16, { wave: 'triangle', volume: 0.20 });
     }
     cursorX = x; cursorY = y;
     if (progress >= TOTAL_LEN - 16) {
-      finished = true; ok = true; hitStop = 0.12;
+      finished = true; ok = true; progress = TOTAL_LEN;
       var fast = playT < 5.5;
       game.feedback.good(x, y, { text: fast ? 'PERFECT' : 'CLEAR', color: fast ? C.gold : C.good });
       game.fx.burst(x, y, { color: C.gold, count: 18, speed: 380 });
@@ -127,11 +147,18 @@
     if (state === S.ATTRACT) { game.audio.play('se_coin'); state = S.PLAYING; initGame(); return; }
     if (state === S.RESULT) { state = S.ATTRACT; initGame(); demo.t = 0; return; }
   });
-  game.onPress(function(x, y) { if (state === S.PLAYING) { game.audio.play('se_tap', 0.05); onDrag(x, y); } });
-  game.onMove(function(x, y) {
-    if (state !== S.PLAYING) return;
-    if (Math.random() < 0.05) game.audio.play('se_tap', 0.02);
+  game.onPress(function(x, y, id) {
+    if (state !== S.PLAYING || done || ready > 0 || fingerId !== null) return;
+    if (Math.hypot(x - cursorX, y - cursorY) > 46) return;
+    fingerId = id;
+    game.audio.tone(280, 0.09, { wave: 'triangle', volume: 0.14 });
     onDrag(x, y);
+  });
+  game.onMove(function(x, y, id) {
+    if (state === S.PLAYING && id === fingerId) onDrag(x, y);
+  });
+  game.onRelease(function(x, y, id) {
+    if (id === fingerId) fingerId = null;
   });
 
   function finish() {
@@ -173,6 +200,7 @@
       drawPath();
       game.draw.sprite(SPARK, { '#': C.accent }, cursorX, cursorY, 8, { anchor: 'center' });
       game.draw.hand(demo.gx, demo.gy, { press: demo.press, scale: 16 });
+      txt('火花を押さえて配線をなぞる', W / 2, H * 0.916, 38, C.ink);
       txt(GAME_TITLE, W / 2, H * 0.08, 46, C.ink);
       txt('BEST ' + (game.best > 0 ? game.best + '%' : '-'), W / 2, H * 0.12, 24, C.accent);
       if (Math.floor(game.time.elapsed * 1.8) % 2 === 0) {
@@ -201,20 +229,17 @@
         var pct = Math.round((progress / TOTAL_LEN) * 100);
         if (ok) game.end.success(pct, { pct: pct }); else game.end.failure({ pct: pct });
       }
-    } else if (hitStop > 0) {
-      hitStop -= dt;
     } else if (ready > 0) {
       ready -= dt;
       if (ready <= 0) game.audio.play('se_tap');
     } else if (!finished) {
       playT += dt;
       if (playT > MAX_TIME) {
-        finished = true; ok = false; hitStop = 0.2; shake = 0.2;
+        finished = true; ok = false;
         game.feedback.bad(cursorX, cursorY, { text: 'MISS' });
         finish();
       }
     }
-    if (shake > 0) shake -= dt;
 
     panelBg();
     drawPath();
@@ -227,7 +252,6 @@
   });
 
   game.onStart(function() {
-    game.audio.melody([['D4', 0.2], ['F#4', 0.2], ['A4', 0.2], ['D5', 0.4]], { tempo: 150, wave: 'triangle', volume: 0.06, loop: true });
     state = S.ATTRACT;
     initGame();
   });
