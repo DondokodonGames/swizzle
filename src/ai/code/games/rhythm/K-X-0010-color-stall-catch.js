@@ -40,16 +40,35 @@
     game.draw.text(str, x, y, { size: sz, color: color, bold: true, align: align || 'center' });
   }
 
-  var DANGO = ['.##.', '####', '.##.'];
-  var TRAY_SPR = ['#....#', '######'];
+  var MARKS = ['●', '◆', '★', '▲', '■'];
+  var COOK = ['...wwwww...','..wwwwwww..','..sskskss..','...sssss...','..bbbbbbb..','.bbwwwwwbb.','ssbwwwwwbss','...wwwww...'];
+  var COOK_COLORS = { w: '#efe3ce', s: '#cb9476', k: '#56352e', b: '#6e526f' };
 
   function bg() {
-    game.draw.gradient(0, H, [[0, C.bg], [1, C.bg2]]);
-    game.draw.rect(0, HIT_Y + 60, W, H - (HIT_Y + 60), C.stallDark, 0.6);
-    game.draw.rect(0, HIT_Y + 50, W, 12, C.stall);
+    game.draw.gradient(0, H, [[0, '#392e4b'], [0.53, '#875968'], [1, '#352638']]);
+    for (var panel = 0; panel < 10; panel++) {
+      var x = panel * W / 10;
+      game.draw.rect(x, 275, W / 10 + 1, 87 + panel % 2 * 14, panel % 2 ? '#f0d6ad' : '#a34b50');
+      game.draw.line(x, 364, x, HIT_Y + 60, '#775059', 2, 0.35);
+    }
+    for (var lamp = 0; lamp < 2; lamp++) {
+      var lx = lamp ? W - 124 : 124;
+      game.draw.circle(lx, 500, 91, '#ffc364', 0.19);
+      game.draw.circle(lx, 500, 48, '#e88a62');
+      game.draw.rect(lx - 35, 456, 70, 10, '#66344b');
+      game.draw.rect(lx - 30, 541, 60, 10, '#66344b');
+      for (var rib = -2; rib <= 2; rib++) game.draw.line(lx + rib * 14, 470, lx + rib * 14, 532, '#a84d54', 3);
+    }
+    game.draw.sprite(COOK, COOK_COLORS, 160, HIT_Y - 163, 18, { anchor: 'center' });
+    game.draw.rect(0, HIT_Y + 44, W, H - HIT_Y - 44, '#9c644c');
+    for (var seam = 0; seam < 5; seam++) game.draw.line(0, HIT_Y + 69 + seam * 62, W, HIT_Y + 69 + seam * 62, '#6e4140', 3);
+    game.draw.line(50, HIT_Y, W - 50, HIT_Y, '#fef1cf', 6);
     for (var i = 0; i < N_TRAY; i++) {
-      var x = trayX(i);
-      game.draw.sprite(TRAY_SPR, { '#': TRAY_COL[i] }, x, HIT_Y + 90, 12, { anchor: 'center' });
+      var tx = trayX(i);
+      game.draw.rect(tx - 90, HIT_Y + 49, 180, 113, '#633d41');
+      game.draw.rect(tx - 83, HIT_Y + 52, 166, 95, TRAY_COL[i]);
+      game.draw.rect(tx - 74, HIT_Y + 62, 148, 73, '#704c54', 0.24);
+      txt(MARKS[i], tx, HIT_Y + 117, 48, '#503344');
     }
   }
 
@@ -94,7 +113,8 @@
       n.resolved = true; caught++;
       hitStop = 0.06;
       game.feedback.good(trayX(tray), HIT_Y, { text: 'GOOD', color: TRAY_COL[tray] });
-      game.audio.play('se_coin', 0.4);
+      game.audio.tone(220 + tray * 53, 0.1, { wave: 'triangle', volume: 0.15, slide: -45 });
+      game.fx.burst(trayX(tray), HIT_Y + 78, { color: TRAY_COL[tray], count: 7, speed: 130 });
       if (caught >= nextMilestone && nextMilestone < TOTAL) {
         game.fx.popup(caught + ' / ' + TOTAL, W / 2, HIT_Y - 260, { color: C.gold, size: 34 });
         game.audio.play('se_milestone', 0.35);
@@ -148,8 +168,10 @@
       var n = order[i];
       if (n.resolved) continue;
       var x = W * 0.5;
-      game.draw.circle(x, n.y, 34, TRAY_COL[n.color]);
-      game.draw.sprite(DANGO, { '#': C.white }, x, n.y, 8, { anchor: 'center' });
+      game.draw.circle(x + 4, n.y + 6, 42, '#4c2d42', 0.78);
+      game.draw.circle(x, n.y, 40, TRAY_COL[n.color]);
+      game.draw.circle(x - 12, n.y - 14, 10, '#ffffff', 0.7);
+      txt(MARKS[n.color], x, n.y + 13, 32, '#503344');
     }
   }
 
@@ -191,8 +213,8 @@
       stepDemo(dt);
       drawOrder();
       game.draw.hand(demo.gx, demo.gy, { press: demo.press, scale: 22 });
-      txt(GAME_TITLE, W / 2, H * 0.08, 42, C.ink);
-      txt('BEST ' + (game.best > 0 ? game.best : '-'), W / 2, H * 0.12, 22, C.ink);
+      txt(GAME_TITLE, W / 2, H * 0.08, 60, C.white);
+      txt('BEST ' + (game.best > 0 ? game.best : '-'), W / 2, H * 0.12, 22, C.white);
       if (Math.floor(game.time.elapsed * 1.8) % 2 === 0) {
         txt('► 100円 投入 ◄', W / 2, H * 0.94, 38, C.gold);
       } else {
@@ -231,7 +253,8 @@
     bg();
     if (!finished) drawOrder();
 
-    txt(caught + ' / ' + TOTAL, W / 2, H * 0.06, 30, C.ink);
+    txt(caught + ' / ' + TOTAL, W / 2, H * 0.06, 42, C.white);
+    if (!done) txt('白線に来たら同じ印の皿を押す', W / 2, H - 66, 43, C.white);
     var barW = W - 120;
     game.draw.rect(60, 150, barW, 14, '#00000020');
     game.draw.rect(60, 150, barW * (caught / TOTAL), 14, C.gold);
