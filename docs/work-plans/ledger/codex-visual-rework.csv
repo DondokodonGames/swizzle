@@ -316,3 +316,4 @@ rhythm/K-X-0012v3-ice-cave-icicle-echo-cut.js,needs_review,洞窟の氷面と手
 rhythm/K-X-0013-tether-gust-hold.js,needs_review,夜空と観測気球と係留台を描画・ロープの先端と離す合図を表示・突風音を調整・5回中3成功の条件に修正,Chromiumで描画確認・単一モードで単体5800円は未達・100円は実プレイヤー未評価,5回全成功と2ミス後の3成功でクリア・早離し3回と無操作の時間切れは失敗,unverified
 sim/K-X-0013v2-spice-stall-scale-waltz.js,needs_review,香辛料の粒と麻袋の見た目を調整・左右の分銅音と有効拍のボタン点灯と誘導表示,Chromiumで描画確認・約17秒の単一モードで単体5800円は未達・100円は実プレイヤー未評価,17杯全PERFECTで9小節水平・反対側と無操作で傾き3に達し失敗,unverified
 race/K-X-0013v3-rainy-night-tram-lamp-chase.js,needs_review,雨の街の屋根の継ぎ目とネオンの反射を描画・押したまま動かす手順と灯りを追う案内・発車操作音を調整,Chromiumで描画確認・約20秒の固定ルートで単体5800円は未達・100円は実プレイヤー未評価,灯32個全PERFECTで停留所4か所と乗客12人・無操作は5ミスで失敗,unverified
+rhythm/K-X-0014-echo-chant-circle.js,needs_review,夜の広場の提灯と石畳と音頭取りと太鼓を描画・手本と返しで同じ打音を使い切り替えを表示と音で通知,Chromiumで描画確認・3ラウンドの単一モードで単体5800円は未達・100円は実プレイヤー未評価,正しい順で3ラウンドクリア・順違いと無操作による時間切れは失敗,unverified

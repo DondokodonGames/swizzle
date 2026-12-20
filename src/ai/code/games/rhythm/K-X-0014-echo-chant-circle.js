@@ -38,21 +38,54 @@
     game.draw.text(str, x, y, { size: sz, color: color, bold: true, align: align || 'center' });
   }
 
-  var LEADER = ['.##.', '####', '.##.', '.##.'];
+  var LEADER = ['...hhhh...','..hhhhhh..','..skskss..','...ssss...','..rrrrrr..','.rrwwwwrr.','sssrrrrsss','..rrrrrr..','...d..d...','..dd..dd..'];
+  var LEADER_PAL = { h: '#384254', s: '#e6aa85', k: '#38252e', r: '#b55857', w: '#ffe4a1', d: '#383143' };
+  var DRUM_HZ = [145, 192, 247, 319];
+
+  function drumTone(index, volume) {
+    game.audio.tone(DRUM_HZ[index], 0.15, { wave: 'triangle', volume: volume, slide: -45 });
+    game.audio.tone(DRUM_HZ[index] * 3, 0.055, { wave: 'sine', volume: volume * 0.24 });
+  }
 
   function bg() {
-    game.draw.gradient(0, H, [[0, C.bg], [1, C.bg2]]);
-    game.draw.circle(W * 0.5, H * 0.52, 360, C.ground, 0.5);
-    game.draw.sprite(LEADER, { '#': C.white }, W * 0.5, H * 0.28, 18, { anchor: 'center' });
+    game.draw.gradient(0, H, [[0, '#1f233d'], [0.57, '#473446'], [1, '#21192e']]);
+    for (var lantern = 0; lantern < 7; lantern++) {
+      var x = 90 + lantern * 150;
+      var y = H * 0.20 + Math.sin(lantern * Math.PI / 6) * 52;
+      game.draw.line(x, H * 0.16, x, y - 18, '#21152a', 4);
+      game.draw.circle(x, y, 65, '#ffa34e', 0.13);
+      game.draw.circle(x, y, 29, '#ca6b55');
+      game.draw.rect(x - 22, y - 30, 44, 8, '#6b3241');
+    }
+    for (var row = 0; row < 9; row++) {
+      var floorY = H * 0.32 + row * 98;
+      game.draw.line(0, floorY, W, floorY, '#95747a', 3, 0.38);
+      for (var slab = 0; slab < 6; slab++) {
+        var slabX = slab * 216 + row % 2 * 108;
+        game.draw.line(slabX, floorY, slabX, floorY + 98, '#95747a', 3, 0.32);
+      }
+    }
+    game.draw.circle(W * 0.5, H * 0.52, 371, '#a27166', 0.28);
+    game.draw.circle(W * 0.5, H * 0.52, 362, '#623e4a', 0.85);
+    var listening = state === S.PLAYING && phase === 'show' && showIdx >= 0 && showIdx < seq.length;
+    var bob = listening ? Math.sin(showT * Math.PI * 2) * 9 : 0;
+    game.draw.sprite(LEADER, LEADER_PAL, W * 0.5, H * 0.40 + bob, 21, { anchor: 'center' });
   }
 
   function drawDrums(litIdx) {
     for (var i = 0; i < 4; i++) {
       var p = DRUM_POS[i];
       var on = litIdx === i;
-      game.draw.circle(p.x, p.y + 8, 76, C.drumEdge, 0.6);
-      game.draw.circle(p.x, p.y, 74, on ? DRUM_COL[i] : C.drumOff);
-      game.draw.circle(p.x, p.y - 16, 26, '#ffffff', on ? 0.45 : 0.15);
+      if (on) game.draw.circle(p.x, p.y, 107, DRUM_COL[i], 0.28);
+      game.draw.circle(p.x, p.y + 18, 90, C.ink, 0.48);
+      game.draw.circle(p.x, p.y, 89, '#724644');
+      game.draw.circle(p.x, p.y, 79, DRUM_COL[i], on ? 1 : 0.61);
+      game.draw.circle(p.x, p.y, 62, on ? DRUM_COL[i] : '#cfab8d');
+      for (var peg = 0; peg < 8; peg++) {
+        var a = peg * Math.PI / 4;
+        game.draw.circle(p.x + Math.cos(a) * 73, p.y + Math.sin(a) * 73, 5, '#fff1c5', 0.8);
+      }
+      txt(String(i + 1), p.x, p.y + 20, 52, C.ink);
     }
   }
 
@@ -90,11 +123,11 @@
       return;
     }
     hitStop = 0.05;
-    game.audio.play('se_tap', 0.2);
+    drumTone(i, 0.16);
     if (i === seq[inputIdx]) {
       inputIdx++;
       game.feedback.good(DRUM_POS[i].x, DRUM_POS[i].y, { text: null, color: DRUM_COL[i] });
-      game.audio.play('se_good', 0.22);
+
       if (inputIdx >= seq.length) {
         roundIdx++;
         if (roundIdx >= ROUND_LEN.length) {
@@ -135,9 +168,13 @@
     showT -= dt;
     if (showT <= 0) {
       showIdx++;
-      if (showIdx >= seq.length) { phase = 'input'; return; }
+      if (showIdx >= seq.length) {
+        phase = 'input';
+        game.audio.tone(880, 0.1, { wave: 'sine', volume: 0.12 });
+        return;
+      }
       showT = 0.5;
-      game.audio.tone(320 + seq[showIdx] * 90, 0.14, { wave: 'triangle', volume: 0.14 });
+      drumTone(seq[showIdx], 0.17);
     }
   }
 
@@ -213,7 +250,8 @@
     bg();
     drawDrums(phase === 'show' && showIdx >= 0 && showIdx < seq.length ? seq[showIdx] : -1);
 
-    txt('R' + (roundIdx + 1) + '  ' + (phase === 'show' ? '聴く' : (inputIdx + '/' + seq.length)), W / 2, H * 0.10, 32, C.white);
+    if (!done) txt(phase === 'show' ? '順番を覚える' : '同じ順で打ち返す　' + inputIdx + ' / ' + seq.length, W / 2, H * 0.78, 51, phase === 'show' ? C.white : C.gold);
+    txt(Math.min(roundIdx + 1, ROUND_LEN.length) + ' / ' + ROUND_LEN.length, W / 2, H * 0.10, 38, C.white);
     game.draw.rect(52, 16, W - 104, 9, '#182032', 0.6);
     game.draw.rect(52, 16, (W - 104) * roundTimeLeft / ROUND_DEADLINE, 9, roundTimeLeft <= 5 ? '#f57377' : '#cde9e8');
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.24, 58, C.gold);
