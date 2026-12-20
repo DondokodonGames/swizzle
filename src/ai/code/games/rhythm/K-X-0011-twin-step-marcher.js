@@ -45,38 +45,54 @@
     game.draw.text(str, x, y, { size: sz, color: color, bold: true, align: align || 'center' });
   }
 
-  var MARCH_A = ['.##.', '####', '.##.', '#..#'];
-  var MARCH_B = ['.##.', '####', '.##.', '..##'];
+  var MARCH_A = ['...hhh...','..hhhhh..','...sks...','...sss...','..rrbrr..','.srrbrrs.','..rrrrr..','...d.d...','..dd.dd..'];
+  var MARCH_B = MARCH_A.slice();
+  MARCH_B[8] = '...ddd...';
+  var SOLDIER_COLORS = { h: '#38474c', s: '#efc59c', k: '#6b4340', r: '#a04c52', b: '#e6ba62', d: '#303640' };
+  var ARROWS = { up: '↑', down: '↓', left: '←', right: '→' };
 
   function bg() {
-    game.draw.gradient(0, H, [[0, C.bg], [1, C.bg2]]);
-    for (var i = 0; i < 10; i++) game.draw.rect(0, i * (H / 10), W, 2, '#00000008');
+    game.draw.gradient(0, H, [[0, '#d9dec0'], [0.55, '#89967b'], [1, '#38473e']]);
+    game.draw.rect(0, 560, W, 38, '#858b70');
+    for (var post = 0; post < 13; post++) {
+      var px = post * 85;
+      game.draw.rect(px, 482, 16, 143, '#6f7964');
+      game.draw.rect(px, 482, 16, 10, '#bdc3a0');
+    }
+    for (var row = 0; row < 10; row++) game.draw.line(0, 620 + row * 81, W, 620 + row * 81, '#c6c7a2', 3, 0.54);
   }
 
-  function drawPads(litDir, blinkOn) {
+  function drawPads(litDir, onBeat) {
     var keys = ['up', 'down', 'left', 'right'];
     for (var i = 0; i < keys.length; i++) {
       var k = keys[i], p = PADS[k];
       var base = p.group === 'L' ? C.panelL : C.panelR;
-      var isLit = k === litDir && blinkOn;
-      game.draw.circle(p.x, p.y, 96, C.panelOff, 0.5);
-      game.draw.circle(p.x, p.y, isLit ? 84 : 70, base, isLit ? 0.95 : 0.55);
+      var next = k === litDir;
+      game.draw.circle(p.x, p.y, 102, C.panelOff);
+      game.draw.circle(p.x, p.y, 87, next && onBeat ? C.gold : base, next ? 1 : 0.66);
+      if (next) game.draw.circle(p.x, p.y, 102, C.white, onBeat ? 0.26 : 0.12);
+      txt(ARROWS[k], p.x, p.y + 25, 79, next && onBeat ? C.ink : C.white);
     }
   }
 
   function drawMarcher(frameA, nextGroup) {
-    var y = H * 0.42;
-    game.draw.circle(W * 0.5, y + 140, 100, '#00000018');
-    game.draw.sprite(frameA ? MARCH_A : MARCH_B, { '#': C.marcher }, W * 0.5, y, 30, { anchor: 'center' });
-    var col = nextGroup === 'L' ? C.panelL : C.panelR;
-    game.draw.circle(W * 0.5 + (nextGroup === 'L' ? -70 : 70), y + 150, 22, col, 0.8);
+    var y = H * 0.43;
+    game.draw.circle(W * 0.5, y + 137, 104, C.ink, 0.15);
+    for (var soldier = -1; soldier <= 1; soldier++) {
+      var x = W * 0.5 + soldier * 249;
+      var center = soldier === 0;
+      game.draw.sprite(frameA ? MARCH_A : MARCH_B, SOLDIER_COLORS, x, y - (center ? 0 : 45), center ? 26 : 18, { anchor: 'center' });
+      game.draw.line(x + (center ? 82 : 57), y, x + (center ? 117 : 82), y, C.gold, 7);
+      game.draw.circle(x + (center ? 123 : 91), y, center ? 19 : 13, C.gold);
+    }
+    txt(nextGroup === 'L' ? '左足' : '右足', W / 2, y + 214, 48, C.white);
   }
 
   var steps, stepIdx, correctN, done, endWait, finished, ready, hitStop, shake, resolvedThis, beatStart, misses, nextMilestone;
 
   function buildSteps() {
     var arr = [];
-    var group = Math.random() < 0.5 ? 'L' : 'R';
+    var group = 'L';
     for (var i = 0; i < TOTAL; i++) {
       var pool = group === 'L' ? L_DIRS : R_DIRS;
       arr.push(pool[Math.floor(game.random(0, pool.length))]);
@@ -103,7 +119,7 @@
     if (dirTapped === target && Math.abs(t) <= WIN) {
       correctN++; hitStop = 0.06;
       game.feedback.good(PADS[target].x, PADS[target].y, { text: 'STEP', color: C.good });
-      game.audio.play('se_good', 0.3);
+      game.audio.tone(PADS[target].group === 'L' ? 130 : 182, 0.085, { wave: 'triangle', volume: 0.18, slide: -55 });
       if (correctN >= nextMilestone && nextMilestone < TOTAL) {
         game.fx.popup(correctN + ' / ' + TOTAL, W / 2, H * 0.24, { color: C.gold, size: 34 });
         game.audio.play('se_milestone', 0.35);
@@ -236,11 +252,14 @@
     bg();
     var target = !finished && stepIdx < TOTAL ? steps[stepIdx] : null;
     var soon = false;
+    var onBeat = false;
     if (target && ready <= 0) {
       var tt = (game.time.elapsed - readyStartT) - beatStart;
-      soon = tt > -0.6 && tt < 0.35;
+      soon = tt >= -0.6 && tt <= WIN;
+      onBeat = Math.abs(tt) <= WIN;
     }
-    drawPads(soon ? target : null, Math.floor(game.time.elapsed * 10) % 2 === 0);
+    drawPads(soon ? target : null, onBeat);
+    if (!done) txt(onBeat ? '今！ 光るパネルを押す' : '金色になったら踏む', W / 2, H * 0.64, 46, C.white);
     drawMarcher(Math.floor(game.time.elapsed * 4) % 2 === 0, target ? PADS[target].group : 'L');
 
     txt(correctN + ' / ' + TOTAL, W / 2, H * 0.06, 30, C.ink);
