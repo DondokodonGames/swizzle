@@ -1,7 +1,7 @@
 // K-X-0031-comet-arc-trace.js
 // コメットアークトレース — 円周に沿って伸びる彗星の光の尾を、指でなぞって追う
 // 操作: 円周上を伸びていく光の帯からはみ出さないよう、指でなぞり続ける
-// 終わり: 光の帯が一周し終われば成功。帯の外に指がはみ出せば失敗。開始から26秒で時間切れ
+// 終わり: 折り返す彗星を最後まで追えば成功。帯の外に指がはみ出せば失敗。開始から26秒で時間切れ
 // @mechanic: trace
 // @theme: comet_arc_tracer
 // 世界観: 丸いドームの天井を見上げる観測者。彗星が弧を描いて空を横切り、その光跡を指でなぞって記録する
@@ -32,8 +32,8 @@
   var state = S.ATTRACT;
   var ok = false;
 
-  var progress, cursorAngle, done, endWait, finished, dir;
-  var ready, hitStop, shake, segMarks;
+  var progress, cursorAngle, done, endWait, finished;
+  var ready, fingerId, fingerX, fingerY;
 
   function txt(str, x, y, sz, color, align) {
     game.draw.text(str, x + 2, y + 3, { size: sz, color: C.ink, bold: true, align: align || 'center' });
@@ -48,7 +48,20 @@
       var sx = (i * 137) % W, sy = (i * 89) % H;
       game.draw.rect(sx, sy, 2, 2, '#ffffff22');
     }
-    game.draw.circle(CX, CY, RADIUS + HALF + 20, C.lineDim, 0.15);
+    for (var i = 0; i < 32; i++) {
+      var a = i * Math.PI / 16;
+      var p = ptAt(a), q = ptAt(a + Math.PI / 16);
+      game.draw.line(CX + (p.x - CX) * 1.18, CY + (p.y - CY) * 1.18,
+        CX + (q.x - CX) * 1.18, CY + (q.y - CY) * 1.18, '#254b59', 5);
+      if (i % 4 === 0) game.draw.line(p.x, p.y, CX + (p.x - CX) * 1.18, CY + (p.y - CY) * 1.18, '#486576', 5);
+    }
+    game.draw.line(CX - 252, H * 0.78, CX + 252, H * 0.78, '#51788e', 8);
+    game.draw.line(CX - 103, H * 0.78, CX - 138, H * 0.90, '#51788e', 6);
+    game.draw.line(CX + 103, H * 0.78, CX + 138, H * 0.90, '#51788e', 6);
+    game.draw.rect(CX - 137, H * 0.815, 274, 36, '#15364a');
+    game.draw.rect(CX - 130, H * 0.82, 260 * progress, 13, C.line);
+    game.draw.line(CX - 58, H * 0.76, CX + 18, H * 0.70, '#ffd8a5', 15);
+    game.draw.line(CX - 27, H * 0.76, CX + 5, H * 0.78, '#51788e', 10);
   }
 
   // 目標角度: 0-1で往復せず、方向転換を含む累積角配列で「フェイント」を作る
@@ -59,8 +72,7 @@
   ];
 
   function targetAngle(p) {
-    var a = START_ANGLE;
-    var prevEnd = 0, curDir = 1;
+    var prevEnd = 0;
     var acc = 0;
     for (var i = 0; i < TURNS.length; i++) {
       var seg = TURNS[i];
@@ -85,54 +97,63 @@
   function initGame() {
     roundTimeLeft = ROUND_DEADLINE;
     progress = 0; cursorAngle = START_ANGLE; done = false; endWait = 0; finished = false;
-    ready = 0.8; hitStop = 0; shake = 0; segMarks = 0;
+    ready = 0.8; fingerId = null;
   }
 
   function onDrag(x, y) {
     if (done || ready > 0 || finished) return;
-    var dx = x - CX, dy = y - CY;
-    var dist = Math.hypot(dx, dy);
-    if (Math.abs(dist - RADIUS) > HALF) {
-      finished = true; ok = false; hitStop = 0.35;
-      game.feedback.bad(x, y, { text: 'MISS' });
-      shake = 0.3;
-      game.audio.play('se_failure', 0.4);
-      finish();
-      return;
-    }
-    var touchAngle = Math.atan2(dy, dx);
-    // 目標角に対する最短弧距離で進捗を近似
-    var target = targetAngle(Math.min(1, progress + 0.4));
-    var diff = Math.atan2(Math.sin(touchAngle - target), Math.cos(touchAngle - target));
-    if (Math.abs(diff) < 0.5) {
-      var newP = Math.min(1, progress + game.time.delta / ARC_DUR);
-      if (newP > progress) {
-        var beforeQ = Math.floor(progress * 4);
-        progress = newP;
-        var afterQ = Math.floor(progress * 4);
-        if (afterQ > beforeQ) { segMarks++; game.fx.popup(Math.round(progress * 100) + '%', x, y - 60, { color: C.gold, size: 34 }); game.audio.play('se_milestone', 0.3); }
+    var dx = x - fingerX, dy = y - fingerY;
+    var steps = Math.max(1, Math.ceil(Math.hypot(dx, dy) / 20));
+    for (var i = 1; i <= steps; i++) {
+      var px = fingerX + dx * i / steps, py = fingerY + dy * i / steps;
+      if (Math.abs(Math.hypot(px - CX, py - CY) - RADIUS) > HALF) {
+        finished = true; ok = false;
+        game.feedback.bad(px, py, { text: 'MISS' });
+        game.audio.play('se_failure', 0.4);
+        finish();
+        return;
       }
     }
-    cursorAngle = touchAngle;
-    if (progress >= 0.995) {
-      finished = true; ok = true; hitStop = 0.1;
-      var p2 = ptAt(targetAngle(1));
-      game.feedback.good(p2.x, p2.y, { text: 'CLEAR', color: C.good });
-      game.fx.burst(p2.x, p2.y, { color: C.gold, count: 20, speed: 380 });
-      game.audio.play('se_success', 0.5);
-      finish();
-    }
+    fingerX = x; fingerY = y;
+    cursorAngle = Math.atan2(y - CY, x - CX);
   }
 
-  game.onTap(function(x, y) {
+  function follow(dt) {
+    if (fingerId === null) return;
+    var head = targetAngle(progress);
+    var diff = Math.atan2(Math.sin(cursorAngle - head), Math.cos(cursorAngle - head));
+    if (Math.abs(diff) > 0.36) return;
+    var before = progress;
+    progress = Math.min(1, progress + dt / ARC_DUR);
+    if (Math.floor(before * 4) < Math.floor(progress * 4)) {
+      game.audio.tone(330 + 380 * progress, 0.18, { wave: 'sine', volume: 0.20 });
+    }
+    if (progress < 1) return;
+    finished = true; ok = true;
+    var end = ptAt(targetAngle(1));
+    game.feedback.good(end.x, end.y, { text: 'CLEAR', color: C.good });
+    game.fx.burst(end.x, end.y, { color: C.gold, count: 20, speed: 380 });
+    game.audio.play('se_success', 0.5);
+    finish();
+  }
+
+  game.onTap(function() {
     if (state === S.ATTRACT) { game.audio.play('se_coin'); state = S.PLAYING; initGame(); return; }
     if (state === S.RESULT) { state = S.ATTRACT; initGame(); demo.t = 0; return; }
   });
-  game.onPress(function(x, y) { if (state === S.PLAYING) { game.audio.play('se_tap', 0.05); onDrag(x, y); } });
-  game.onMove(function(x, y) {
-    if (state !== S.PLAYING) return;
-    if (Math.random() < 0.06) game.audio.play('se_tap', 0.02);
-    onDrag(x, y);
+  game.onPress(function(x, y, id) {
+    if (state !== S.PLAYING || done || ready > 0 || fingerId !== null) return;
+    var head = ptAt(targetAngle(progress));
+    if (Math.hypot(x - head.x, y - head.y) > HALF) return;
+    fingerId = id; fingerX = x; fingerY = y;
+    cursorAngle = Math.atan2(y - CY, x - CX);
+    game.audio.tone(380, 0.06, { wave: 'triangle', volume: 0.13 });
+  });
+  game.onMove(function(x, y, id) {
+    if (state === S.PLAYING && fingerId === id) onDrag(x, y);
+  });
+  game.onRelease(function(x, y, id) {
+    if (fingerId === id) fingerId = null;
   });
 
   function finish() {
@@ -150,8 +171,8 @@
       var a = targetAngle(p);
       if (prevA !== null) {
         var p1 = ptAt(prevA), p2 = ptAt(a);
-        game.draw.line(p1.x, p1.y, p2.x, p2.y, C.bandEdge, HALF * 2 + 8);
-        game.draw.line(p1.x, p1.y, p2.x, p2.y, C.band, HALF * 2 - 10);
+        game.draw.line(p1.x, p1.y, p2.x, p2.y, C.lineDim, HALF * 2);
+        game.draw.line(p1.x, p1.y, p2.x, p2.y, C.band, 6);
       }
       prevA = a;
     }
@@ -159,6 +180,9 @@
     game.draw.circle(start.x, start.y, 20, C.gold);
     if (headP < 1) {
       var head = ptAt(targetAngle(headP));
+      var tail = ptAt(targetAngle(Math.max(0, headP - 0.028)));
+      game.draw.line(head.x, head.y, tail.x, tail.y, C.line, 24);
+      game.draw.circle(head.x, head.y, 48, C.line, 0.19);
       game.draw.sprite(COMET, { '#': C.white }, head.x, head.y, 8, { anchor: 'center' });
     }
   }
@@ -183,6 +207,7 @@
       stepDemo(dt);
       drawArc(progress);
       game.draw.hand(demo.gx, demo.gy, { press: demo.press, scale: 15 });
+      txt('彗星を押さえ、折り返しも追う', CX, H * 0.91, 38, C.white);
       txt(GAME_TITLE, W / 2, H * 0.08, 46, C.white);
       txt('BEST ' + (game.best > 0 ? 'CLEAR' : '-'), W / 2, H * 0.12, 24, C.gold);
       if (Math.floor(game.time.elapsed * 1.8) % 2 === 0) {
@@ -205,7 +230,7 @@
 
     if (!done) {
       roundTimeLeft = Math.max(0, roundTimeLeft - dt);
-      if (roundTimeLeft === 0) { ok = false; finish(); }
+      if (roundTimeLeft === 0) { ok = false; finished = true; game.audio.play('se_failure', 0.4); finish(); }
     }
     if (done) {
       endWait -= dt;
@@ -214,17 +239,16 @@
         var pct = Math.round(progress * 100);
         if (ok) game.end.success(pct, { pct: pct }); else game.end.failure({ pct: pct });
       }
-    } else if (hitStop > 0) {
-      hitStop -= dt;
     } else if (ready > 0) {
       ready -= dt;
       if (ready <= 0) game.audio.play('se_tap');
+    } else {
+      follow(dt);
     }
-    if (shake > 0) shake -= dt;
 
     bg();
     drawArc(progress);
-    if (!finished) {
+    if (!finished && fingerId !== null) {
       var c = ptAt(cursorAngle);
       game.draw.circle(c.x, c.y, 16, C.white);
     }
@@ -236,7 +260,6 @@
   });
 
   game.onStart(function() {
-    game.audio.bgm('bgm_tense', 0.07);
     state = S.ATTRACT;
     initGame();
   });
