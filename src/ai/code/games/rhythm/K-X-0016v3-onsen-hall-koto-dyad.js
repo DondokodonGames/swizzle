@@ -14,7 +14,7 @@ var STYLE = { bg: ['#000000', '#0c0c0c'], main: ['#ffffff', '#ffb000', '#30d8ff'
   var W = game.canvas.width;
   var H = game.canvas.height;
 
-  // 70s MONO: 黒地に白ドットだけで描き、画面の帯ごとに色セロハン(琥珀・水色)を重ねる。音は矩形波の単音
+  // 70s MONO: 黒地に白ドットだけで描き、画面の帯ごとに色セロハン(琥珀・水色)を重ねる。伴奏は矩形波、箏は三角波と短い倍音
   var C = {
     bk: STYLE.bg[0], bk2: STYLE.bg[1], wh: STYLE.main[0], amber: STYLE.main[1], cyan: STYLE.main[2],
     red: STYLE.accent[0], gy: STYLE.accent[1], dg: '#4a4a4a'
@@ -159,7 +159,11 @@ var STYLE = { bg: ['#000000', '#0c0c0c'], main: ['#ffffff', '#ffb000', '#30d8ff'
   }
 
   function sfx(f, d, o) { if (!demoMode) game.audio.tone(f, d, o); }
-  function pluck(k, vol) { sfx(SCALE[k], 0.26, { wave: 'square', volume: 0.06 * (vol || 1) }); }
+  function pluck(k, vol) {
+    var strength = vol || 1;
+    sfx(SCALE[k], 0.24, { wave: 'triangle', volume: 0.10 * strength });
+    sfx(LOW[k], 0.045, { wave: 'square', volume: 0.025 * strength });
+  }
 
   function playBar(b) {
     if (demoMode || over || b >= nBars) return;
@@ -338,18 +342,23 @@ var STYLE = { bg: ['#000000', '#0c0c0c'], main: ['#ffffff', '#ffb000', '#30d8ff'
   function drawHall() {
     var t = game.time.elapsed;
     game.draw.gradient(0, H, [[0, C.bk2], [0.5, C.bk], [1, C.bk2]]);
-    // 奥の障子(白い格子)
-    for (var c = 0; c < 9; c++) game.draw.rect(60 + c * 120, 250, 4, 470, C.dg);
-    for (var r = 0; r < 5; r++) game.draw.rect(60, 250 + r * 110, 964, 4, C.dg);
-    // 窓の向こうの山と湯けむり
-    for (var m = 0; m < 30; m++) {
-      var mx = 30 + m * 35, my = GUEST_Y - 90 - Math.abs(Math.sin(m * 0.5)) * 70;
-      game.draw.rect(mx, my, 6, 6, C.gy);
+    // 障子の外には山稜と岩風呂。湯けむりは水面から立ち上る。
+    game.draw.rect(72, 250, W - 144, 475, '#555b62');
+    for (var x = 72; x < W - 72; x += 12) {
+      var ridge = Math.round((395 + 60 * Math.sin(x * 0.008) - 30 * Math.sin(x * 0.017)) / 12) * 12;
+      game.draw.rect(x, ridge, 12, 725 - ridge, '#262a30');
     }
-    for (var s = 0; s < 5; s++) {
-      var sy = GUEST_Y - 30 - ((t * 40 + s * 30) % 140);
-      game.draw.circle(120 + s * 200 + Math.sin(t + s) * 14, sy, 10 + s % 3 * 4, C.dg);
+    game.draw.rect(72, 628, W - 144, 97, '#707877');
+    for (var r = 0; r < 6; r++) {
+      var rippleX = 100 + ((r * 173 + t * 25) % 790);
+      game.draw.rect(rippleX, 650 + r * 11, 84, 3, C.wh, 0.24);
     }
+    for (var s = 0; s < 12; s++) {
+      var rise = (t * 33 + s * 52) % 170;
+      game.draw.circle(145 + s * 70 + Math.sin(t + s) * 16, 646 - rise, 10 + rise / 8, C.wh, 0.24 * (1 - rise / 170));
+    }
+    for (var c = 0; c <= 8; c++) game.draw.rect(72 + c * 117, 250, 5, 475, C.bk);
+    for (var rail = 250; rail <= 725; rail += 95) game.draw.rect(72, rail, W - 139, 5, C.bk);
     // 畳の目
     for (var y = BAND1 + 20; y < BAND2; y += 26) game.draw.rect(0, y, W, 2, C.dg, 0.6);
   }
@@ -400,8 +409,8 @@ var STYLE = { bg: ['#000000', '#0c0c0c'], main: ['#ffffff', '#ffb000', '#30d8ff'
     var t = game.time.elapsed;
     var resp = respBar();
     // 琴の胴
-    game.draw.rect(60, KOTO_TOP, W - 120, KOTO_BOT - KOTO_TOP, C.dg);
-    game.draw.rect(80, KOTO_TOP + 20, W - 160, KOTO_BOT - KOTO_TOP - 40, C.bk2);
+    game.draw.rect(60, KOTO_TOP, W - 120, KOTO_BOT - KOTO_TOP, '#a07752');
+    game.draw.rect(80, KOTO_TOP + 20, W - 160, KOTO_BOT - KOTO_TOP - 40, '#533823');
     for (var gl = 0; gl < 12; gl++) game.draw.rect(90, KOTO_TOP + 60 + gl * 58, W - 180, 2, C.dg, 0.5);
     // 押さえ所の線(拍で明るく)
     game.draw.rect(80, PRESS_Y - 4, W - 160, 8, C.gy, 0.5 + beatPulse * 0.5);
@@ -499,6 +508,10 @@ var STYLE = { bg: ['#000000', '#0c0c0c'], main: ['#ffffff', '#ffb000', '#30d8ff'
     drawGuests();
     drawKoto();
     drawStop();
+    if (running && !over && !demoMode) {
+      var instruction = respBar() ? '二つの輪を同時に押す · 一つは見送る' : '手本を聴く';
+      txt(instruction, W / 2, BAND2 - 30, 42, C.wh);
+    }
     if (judgeT > 0) txt(judgeW, W / 2, PRESS_Y - 250, 80, judgeC);
   }
 
@@ -559,6 +572,7 @@ var STYLE = { bg: ['#000000', '#0c0c0c'], main: ['#ffffff', '#ffb000', '#30d8ff'
       drawHud(false);
       txt(TITLE, W / 2, 96 + Math.sin(t * 3) * 4, 100, C.wh);
       txt('HI-SCORE ' + (game.best > 0 ? game.best : 0), W / 2, 180, 38, C.wh);
+      txt('二つの輪を同時に押す · 一つは見送る', W / 2, BAND2 - 100, 42, C.wh);
       if (Math.floor(t * 2) % 2 === 0) txt('► 100円 投入 ◄', W / 2, BAND2 - 30, 54, C.wh);
       else txt('TAP TO START', W / 2, BAND2 - 30, 50, C.gy);
       return;
