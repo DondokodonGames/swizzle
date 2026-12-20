@@ -296,3 +296,4 @@ rhythm/K-X-0006-drum-bonus-frenzy.js,needs_review,祭りの提灯と奏者と太
 rhythm/K-X-0006v2-bridge-opening-drum-medley.js,needs_review,石橋のアーチに継ぎ目を描画・4つの拍型と予習と本番を表示・有効打点を点灯し規定打数を表示・左右の打音を調整,Chromiumで描画確認・約15秒の単一モードで単体5800円は未達・100円は実プレイヤー未評価,48打全PERFECTでくす玉4つ・二重打ちと無操作と連打で失敗,unverified
 adv/K-X-0006v3-canal-lamplight-chase.js,needs_review,雪の岸に敷石と運河に街灯の反射を描画・光と羅針の対象を同期して方向を表示・点灯音を調整,Chromiumで描画確認・約20秒の単一モードで単体5800円は未達・100円は実プレイヤー未評価,4段階で32回全PERFECT・逆方向と無操作は5ミスで失敗,unverified
 rhythm/K-X-0007-keys-five-lane-rain.js,needs_review,オルガンの管と奏者と鍵盤を描画・判定線に着くまでの早押しをミス判定・鍵盤ごとに別の音程,Chromiumで描画確認・10音符の単一モードで単体5800円は未達・100円は実プレイヤー未評価,10音符成功・早押しと面違いと無操作は各3ミスで失敗,unverified
+run/K-X-0007v2-key-stair-grain-dodge.js,needs_review,音楽堂の窓を描き込み・危険な鍵を赤と×で表示・回避指示と鍵盤音を調整,Chromiumで描画確認・約19秒の単一モードで単体5800円は未達・100円は実プレイヤー未評価,7段クリアで37粒回避と被弾0・無操作は3回被弾で失敗,unverified
