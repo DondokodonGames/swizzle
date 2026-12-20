@@ -113,7 +113,7 @@ var STYLE = { bg: ['#f4f1e6', '#e6e1d2'], main: ['#141414', '#f4f1e6', '#6e6a60'
   // 角笛: 上がる=ピッチを上へ滑らせる / 下がる=下へ / 短い=一瞬
   function hornSound(type, mine) {
     var base = mine ? 294 : 392;
-    var wave = mine ? 'square' : 'sawtooth';
+    var wave = mine ? 'triangle' : 'sawtooth';
     if (type === '^') sfx(base, 0.3, { wave: wave, volume: 0.07, slide: 190 });
     else if (type === 'v') sfx(base * 1.5, 0.3, { wave: wave, volume: 0.07, slide: -170 });
     else sfx(base * 1.25, 0.1, { wave: wave, volume: 0.08 });
@@ -314,6 +314,13 @@ var STYLE = { bg: ['#f4f1e6', '#e6e1d2'], main: ['#141414', '#f4f1e6', '#6e6a60'
     game.draw.rect(560, 720, 520, 120, PAPER);
     hillLine(820, LEADER_Y + 60, 340, 860, 4);
     dither(560, 780, 520, 80, 24);
+    for (var tuft = 0; tuft < 22; tuft++) {
+      var tx = 22 + (tuft * 141) % 1030;
+      var ty = 1160 + (tuft * 79) % 230;
+      var wind = Math.sin(t * 1.1 + tuft) * 7;
+      game.draw.line(tx, ty, tx - 7 + wind, ty - 17, INK, 2, 0.44);
+      game.draw.line(tx, ty, tx + 11 + wind, ty - 27, INK, 3, 0.48);
+    }
     // 谷の川(太さの違う2本の筆)
     game.draw.line(0, 880, 480, 860, INK, 3);
     game.draw.line(480, 860, W, 900, INK, 6);
@@ -469,6 +476,11 @@ var STYLE = { bg: ['#f4f1e6', '#e6e1d2'], main: ['#141414', '#f4f1e6', '#6e6a60'
     glyph('v', PAD_X, PAD_Y + 160, 0.45, 0.9);
     game.draw.circle(PAD_X, PAD_Y, 26, INK);
     if (pressing) game.draw.circle(PAD_X, gy, 60, INK, 0.25);
+    if (state === S.PLAYING && !over) {
+      var k = Math.round(songT / SPB);
+      var myTurn = k >= 4 && k % 2 === 1 && Math.abs(songT - k * SPB) <= GOOD_W;
+      txt(myTurn ? '今！ 前の節を吹き返す' : '上・下へ払う ／ タップで一吹き', W / 2, H - 53, 38, INK);
+    }
   }
 
   function drawHud(showPlay) {
