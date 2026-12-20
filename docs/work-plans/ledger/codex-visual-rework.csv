@@ -329,3 +329,4 @@ rhythm/K-X-0037-blind-bell-strike.js,needs_review,暗い鐘楼と撞木と目隠
 rhythm/K-X-0027-shared-drum-split.js,needs_review,祭り櫓と提灯・一枚の太鼓皮を左右で分担・光の伸びと打音で左右を案内・押した瞬間で判定,10打の単一モードで単体5800円は未達・100円は実プレイヤー未評価,Chromiumで10打成功・逆側と無操作で失敗・対象スモーク合格,unverified
 rhythm/K-X-0022v3-wind-band-cymbal-wait.js,needs_review,舞台照明と木床・奏者と譜面台・シンバルの金属音を調整し待機と独奏と打点を表示,約15秒の固定譜面で単体5800円は未達・100円は実プレイヤー未評価,Chromiumで6打全PERFECTと太鼓独奏の見送り・合奏中の誤打と無操作は3ミスで失敗・スモーク合格,unverified
 rhythm/K-X-0026-dual-string-button.js,needs_review,夜の路上とギター奏者・左右の操作と弦の発光を描き分け・ギター音を追加し指ID分離と音符上限を修正,固定の短い曲で単体5800円は未達・100円は実プレイヤー未評価,Chromiumで右10音と左5ストローク成功・早押しと無操作で失敗・スモーク合格,unverified
+rhythm/K-X-0036-tandem-brake-duet.js,needs_review,山あいのケーブルカーと二人の制動手・動く光と制動枠で押すタイミングを表示・上下で異なる制動音,短い10点の単一モードで単体5800円は未達・100円は実プレイヤー未評価,Chromiumで上下を使い10点ノーミス・早押しと無操作は片側3ミスで失敗・スモーク合格,unverified
