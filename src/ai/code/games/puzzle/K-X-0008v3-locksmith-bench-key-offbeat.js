@@ -138,7 +138,7 @@ var STYLE = { bg: ['#000000', '#0000aa'], main: ['#00aaaa', '#ffffff', '#ffff55'
     openT[li] = 0.5; happyT = 0.35;
     var L = LOCKS[li];
     say(perfect ? 'PERFECT' : 'GOOD', L.x, L.y - 130);
-    sfx(L.note, 0.3, { wave: 'square', volume: 0.09 });
+    sfx(920, 0.045, { wave: 'triangle', volume: 0.14, slide: -520 });
     sfx(L.note, 0.18, { wave: 'triangle', volume: 0.1 });
     game.fx.burst(L.x, L.y, { color: L.col, count: perfect ? 14 : 8, speed: 300 });
     if (!demoMode) game.feedback.good(L.x, L.y - 40, { text: null, color: L.col, count: 4, volume: 0.07 });
@@ -292,6 +292,11 @@ var STYLE = { bg: ['#000000', '#0000aa'], main: ['#00aaaa', '#ffffff', '#ffff55'
     game.draw.rect(0, 900, W, 16, BRN);
     dither(0, 916, W, 88, BRN, 8);
     game.draw.rect(0, 1004, W, 4, BRN);
+    for (var grain = 0; grain < 10; grain++) {
+      var x = 35 + (grain * 193) % 960;
+      var y = 921 + grain % 4 * 18;
+      game.draw.line(x, y, Math.min(W, x + 112), y + 2, '#d59256', 2, 0.55);
+    }
   }
 
   function drawWireAndVise() {
@@ -302,12 +307,21 @@ var STYLE = { bg: ['#000000', '#0000aa'], main: ['#00aaaa', '#ffffff', '#ffff55'
     game.draw.rect(VISE_X - 200 - clamp1, VISE_Y + 40, 70, 60, CYN);
     game.draw.rect(VISE_X + 130 + clamp1, VISE_Y + 40, 70, 60, CYN);
     game.draw.rect(VISE_X - 200, VISE_Y + 100, 400, 24, DGR);
+    for (var jaw = -1; jaw <= 1; jaw += 2) {
+      var jx = VISE_X + jaw * (165 + clamp1);
+      game.draw.rect(jx - 29, VISE_Y + 46, 58, 7, '#c9eced');
+      for (var rib = 0; rib < 4; rib++) game.draw.rect(jx - 25, VISE_Y + 57 + rib * 8, 50, 3, '#346879');
+    }
     box(VISE_X - 200, VISE_Y + 100, 400, 24, CYN, 2);
     // 裏拍の輪(縮んで閉じる瞬間が差し込み)
     var cur = null;
     for (var i = 0; i < keys.length; i++) {
       var kk = keys[i];
       if (!kk.res && songT >= kk.k * SPB - 0.02 && songT <= kk.t + GOOD_W) { cur = kk; break; }
+    }
+    if (state === S.PLAYING && !over) {
+      var cue = cur && Math.abs(cur.t - songT) <= GOOD_W ? '今！ 同じ形の錠前を押す' : '歯の形を合わせて裏拍で押す';
+      txt(cue, W / 2, 1350, 42, cur && Math.abs(cur.t - songT) <= GOOD_W ? YEL : WHT);
     }
     if (cur && running) {
       var u = clamp((cur.t - songT) / (0.5 * SPB), 0, 1);
@@ -389,6 +403,9 @@ var STYLE = { bg: ['#000000', '#0000aa'], main: ['#00aaaa', '#ffffff', '#ffff55'
       game.draw.rect(x0, y0, PLATE_W, PLATE_H - 30, hit ? WHT : pr ? DGR : K0);
       box(x0, y0, PLATE_W, PLATE_H - 30, L.col, 6);
       box(x0 + 12, y0 + 12, PLATE_W - 24, PLATE_H - 54, L.col, 2);
+      for (var rivet = -1; rivet <= 1; rivet += 2) {
+        game.draw.circle(L.x + rivet * (PLATE_W / 2 - 24), y0 + 25, 6, L.col, 0.76);
+      }
       // 鍵穴(鍵の歯の並びと同じ形)
       var ky = L.y - 22;
       game.draw.rect(L.x - 70, ky - 10, 140, 20, hit ? RED : GRY);

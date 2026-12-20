@@ -300,3 +300,4 @@ run/K-X-0007v2-key-stair-grain-dodge.js,needs_review,音楽堂の窓を描き込
 rhythm/K-X-0007v3-lobby-piano-chord-pinch.js,needs_review,窓枠と床と開いたピアノの蓋を描画・和音受付時に対象の輪を強調・二本指の案内と鍵盤音を調整,Chromiumで描画確認・約14秒の単一モードで単体5800円は未達・100円は実プレイヤー未評価,二本指で和音16回全PERFECT・一本指と無操作は各5ミスで失敗,unverified
 rhythm/K-X-0008-keys-seven-disc-flow.js,needs_review,木枠と盤と奏者を描画・鍵盤と円盤の操作案内と音を変更・6音符3円盤に揃えて失敗イベントを再試行・早押し判定追加,Chromiumで描画確認・9イベントの単一モードで単体5800円は未達・100円は実プレイヤー未評価,9イベント成功・1ミスから回復可能・誤入力と無操作は各3ミスで失敗,unverified
 rhythm/K-X-0008v2-music-box-cylinder-swing.js,needs_review,工房の木目と箱の真鍮蝶番を描画・時計回りの案内と拍に合う取っ手の位置を強調・櫛歯の倍音を調整,Chromiumで描画確認・約14秒の単一モードで単体5800円は未達・100円は実プレイヤー未評価,時計回りで25本すべてPERFECT・逆回しと無操作で各6ミス,unverified
+puzzle/K-X-0008v3-locksmith-bench-key-offbeat.js,needs_review,木目と万力の鋼の溝と錠前の鋲を描画・裏拍の入力表示と開錠音を調整,Chromiumで描画確認・約18秒の単一モードで単体5800円は未達・100円は実プレイヤー未評価,鍵18本すべてPERFECT・違う錠前と無操作は各5ミスで失敗,unverified
