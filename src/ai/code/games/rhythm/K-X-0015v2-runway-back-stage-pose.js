@@ -163,7 +163,8 @@ var STYLE = { bg: ['#1c1634', '#4a2c5c'], main: ['#d8d2e4', '#e2487c', '#46bede'
   function camFlash(side, n) {
     flashSide = side;
     for (var i = 0; i < n; i++) flashes.push({ x: side === 0 ? game.random(60, 360) : game.random(720, 1020), y: game.random(1250, 1400), life: 0.25 + i * 0.05 });
-    sfx(2600, 0.03, { wave: 'square', volume: 0.04 });
+    sfx(2100, 0.031, { wave: 'square', volume: 0.055, slide: -950 });
+    sfx(380, 0.055, { wave: 'triangle', volume: 0.033 });
   }
 
   // ---- 押す=決めポーズ / 離す=ほどく(どちらも押し離しの瞬間で判定) ----
@@ -292,6 +293,12 @@ var STYLE = { bg: ['#1c1634', '#4a2c5c'], main: ['#d8d2e4', '#e2487c', '#46bede'
     for (var c = 0; c < 6; c++) {
       var bx = 120 + c * 168;
       game.draw.rect(bx - 18, 240, 36, VPY + 300 - 240, quiet ? HAZE : (c % 2 ? PINK : CYAN), quiet ? 0.05 : 0.08 + beatPulse * 0.08);
+    }
+    for (var fold = 0; fold < 10; fold++) {
+      var fx = 12 + fold * 24;
+      var tint = fold % 2 ? '#533351' : '#3d2545';
+      game.draw.rect(fx, 330, 23, 680, tint);
+      game.draw.rect(W - fx - 23, 330, 23, 680, tint);
     }
     // 背景パネルと電飾(予告: 無音の拍の数だけ赤く点滅)
     var back = proj(BACK_D);
@@ -426,6 +433,7 @@ var STYLE = { bg: ['#1c1634', '#4a2c5c'], main: ['#d8d2e4', '#e2487c', '#46bede'
       game.draw.circle(x, PAD_Y, r + 10, cue && Math.floor(t * 10) % 2 === 0 ? GOLD : INK);
       game.draw.circle(x, PAD_Y, r, on ? '#4a2c5c' : '#2a1e3e');
       game.draw.sprite(MODEL_POSE, PAL, x, PAD_Y, 9, { anchor: 'center', flipX: s === 1 });
+      txt(s ? '右' : '左', x, PAD_Y + 113, 37, cue ? GOLD : WHITE);
     }
   }
 
@@ -449,6 +457,12 @@ var STYLE = { bg: ['#1c1634', '#4a2c5c'], main: ['#d8d2e4', '#e2487c', '#46bede'
     drawModel();
     drawCrowd();
     drawPads(pressSide);
+    if (state === S.PLAYING && !over) {
+      var p = nextPose();
+      var prompt = hold && hold.pose ? (Math.abs(songT - hold.pose.relT) <= GOOD_W ? '今！ 指を離す' : '曲が戻るまでポーズを保つ') :
+        p && !p.pressRes && Math.abs(songT - p.pressT) <= GOOD_W ? '今！ カメラ側を押す' : '曲が止まるまで待つ';
+      txt(prompt, W / 2, H - 47, 43, WHITE);
+    }
     if (judgeT > 0) txt(judgeW, MODEL_X, Math.round(H * 0.3), judgeW === 'MISS' ? 84 : 66, judgeW === 'MISS' ? RED : GOLD);
   }
 
