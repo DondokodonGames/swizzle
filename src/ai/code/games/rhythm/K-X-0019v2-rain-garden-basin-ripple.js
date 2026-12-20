@@ -126,6 +126,7 @@ var STYLE = { bg: ['#bfe6ff', '#ffd6e8'], main: ['#9ad8c8', '#c8b8f0', '#ffffff'
   var state = S.ATTRACT;
 
   var demoMode, rounds, endT, totalH, running, songT, schedH, curB, readyT, realT, hitStop;
+  var holdingId;
   var hold, girl, touch, score, combo, maxCombo, perfects, goods, misses, rings, over, won, outroT, prevBest, endSent, beatPulse, ripples;
 
   function clamp(v, a, b) { return v < a ? a : (v > b ? b : v); }
@@ -143,7 +144,7 @@ var STYLE = { bg: ['#bfe6ff', '#ffd6e8'], main: ['#9ad8c8', '#c8b8f0', '#ffffff'
     totalH = bars * 6;
     running = demoMode; songT = demoMode ? -0.8 : 0; schedH = 0; curB = -1;
     readyT = demoMode ? 0 : READY_T; realT = 0; hitStop = 0;
-    hold = null; touch = null;
+    hold = null; holdingId = null; touch = null;
     girl = { flashT: 0, cheer: 0 };
     score = 0; combo = 0; maxCombo = 0; perfects = 0; goods = 0; misses = 0; rings = 0;
     over = false; won = false; outroT = 0; prevBest = game.best; endSent = false; beatPulse = 0;
@@ -197,7 +198,10 @@ var STYLE = { bg: ['#bfe6ff', '#ffd6e8'], main: ['#9ad8c8', '#c8b8f0', '#ffffff'
 
   function onBeat(b) {
     beatPulse = 1;
-    if (hold) sfx(1760, 0.08, { wave: 'triangle', volume: 0.05 });   // 押さえている間の数え「ちん」
+    if (hold) {
+      var releaseBeat = hold.te <= b * SPB + 0.001;
+      sfx(releaseBeat ? 2349 : 1397, releaseBeat ? 0.13 : 0.055, { wave: 'sine', volume: 0.09 });
+    }
   }
 
   function basinAt(x, y) {
@@ -295,14 +299,18 @@ var STYLE = { bg: ['#bfe6ff', '#ffd6e8'], main: ['#9ad8c8', '#c8b8f0', '#ffffff'
   }
 
   // ---- 入力: 押さえて、離す ----
-  game.onPress(function(x, y) {
+  game.onPress(function(x, y, id) {
     if (state !== S.PLAYING || over || y < SPLIT) return;
     if (readyT > 0) { game.audio.tone(880, 0.03, { wave: 'sine', volume: 0.03 }); return; }
+    if (hold) return;
     pressAt(x, y);
+    if (hold) holdingId = id;
   });
-  game.onRelease(function(x, y) {
+  game.onRelease(function(x, y, id) {
     if (state !== S.PLAYING) return;
     if (!hold) { touch = null; return; }
+    if (id !== holdingId) return;
+    holdingId = null;
     game.fx.burst(x, y, { color: WHITE, count: 4, speed: 80 });
     releaseAt();
   });
@@ -336,8 +344,17 @@ var STYLE = { bg: ['#bfe6ff', '#ffd6e8'], main: ['#9ad8c8', '#c8b8f0', '#ffffff'
     // 上画面: 雨上がりの空と庭(情景と拍)
     game.draw.gradient(230, SPLIT, [[0, SKY], [1, PINK_SKY]]);
     for (var k = 0; k < 4; k++) ring(540, 980, 520 - k * 26, [PINK, YEL, MINT, LAV][k] + '50', 18);
-    game.draw.rect(0, SPLIT - 120, W, 120, MOSS);
-    for (var g = 0; g < 14; g++) game.draw.circle(40 + g * 80, SPLIT - 118, 34, '#a8d890');
+    for (var g = 0; g < 19; g++) {
+      var shrubX = g * 63;
+      game.draw.circle(shrubX, SPLIT - 120 - (g * 13 % 42), 48 + g % 3 * 12, '#71a88d');
+      game.draw.circle(shrubX - 14, SPLIT - 131 - (g * 13 % 42), 29, '#93bfa1');
+    }
+    game.draw.gradient(SPLIT - 120, SPLIT, [[0, '#b5d19f'], [1, '#608f78']]);
+    for (var stone = 0; stone < 6; stone++) {
+      var stoneX = 66 + stone * 180;
+      roundRect(stoneX, SPLIT - 33 + stone % 2 * 10, 125, 24, 12, '#527971');
+      roundRect(stoneX, SPLIT - 38 + stone % 2 * 10, 125, 20, 10, '#809d94');
+    }
     // 石灯籠
     game.draw.rect(860, SPLIT - 300, 80, 180, STONE);
     roundRect(830, SPLIT - 340, 140, 50, 20, STONE_D);
@@ -397,7 +414,17 @@ var STYLE = { bg: ['#bfe6ff', '#ffd6e8'], main: ['#9ad8c8', '#c8b8f0', '#ffffff'
     game.draw.circle(b.x, b.y, b.r + 6, STONE_D);
     game.draw.circle(b.x, b.y, b.r, WATER);
     game.draw.circle(b.x + b.r * 0.15, b.y + b.r * 0.15, b.r * 0.8, DEEP, 0.35);
-    game.draw.circle(b.x - b.r * 0.45, b.y - b.r * 0.45, b.r * 0.16, WHITE, 0.7);
+    for (var streak = 0; streak < 4; streak++) {
+      var ry = b.y - b.r * (0.38 - streak * 0.12);
+      var rx = b.x - b.r * 0.54 + Math.sin(t * 2 + streak) * 7;
+      roundRect(rx, ry, b.r * (0.52 - streak * 0.09), 4, 2, '#f5fff890');
+    }
+    for (var chip = 0; chip < 12; chip++) {
+      var theta = chip * Math.PI / 6;
+      var cx = b.x + Math.cos(theta) * (b.r + 15);
+      var cy = b.y + Math.sin(theta) * (b.r + 15);
+      game.draw.circle(cx, cy, chip % 3 + 2, '#798895');
+    }
     // ふちの目印(輪が届く線)
     ring(b.x, b.y, b.r - 4, WHITE + 'a0', 4);
     // しずくの影(0.6秒前から縮む)
@@ -405,6 +432,9 @@ var STYLE = { bg: ['#bfe6ff', '#ffd6e8'], main: ['#9ad8c8', '#c8b8f0', '#ffffff'
       var lead = Math.max(0, rd.ts - songT);
       game.draw.circle(b.x, b.y, 14 + lead * 160, INK, 0.12);
       game.draw.circle(b.x, b.y, 12, WHITE, 0.8);
+      ring(b.x, b.y, 24 + lead * 135, '#233d51', 5);
+      game.draw.sprite(DROP, { w: WHITE, b: '#297d9d' }, b.x, b.y - lead * 160, 9, { anchor: 'center' });
+      if (Math.abs(songT - rd.ts) <= GOOD_W) ring(b.x, b.y, b.r + 28, '#194d62', 10);
     }
     // 椿の花びら(にせのしずく・赤いとげの波紋)
     if (rd && rd.decoy === i) {
@@ -430,7 +460,9 @@ var STYLE = { bg: ['#bfe6ff', '#ffd6e8'], main: ['#9ad8c8', '#c8b8f0', '#ffffff'
         ring(b.x, b.y, rr, YEL, 14);
         ring(b.x, b.y, rr, WHITE, 6);
         for (var p = 1; p < Math.floor(rr / V) + 1; p++) ring(b.x, b.y, p * V, WHITE + '60', 3);
-        ring(b.x, b.y, b.r + 2, PINK, 4 + near * 8);
+        var releaseNow = Math.abs(songT - q.te) <= GOOD_W;
+        ring(b.x, b.y, b.r + 2, releaseNow ? '#215c61' : PINK, 4 + near * 8);
+        if (releaseNow) ring(b.x, b.y, b.r + 25, WHITE, 8);
       } else if (q.state === 'done' && songT - q.endT < 1.2) {
         var fa = 1 - (songT - q.endT) / 1.2;
         ring(b.x, b.y, b.r + (1 - fa) * 20, YEL, 12 * fa + 2);
@@ -443,8 +475,21 @@ var STYLE = { bg: ['#bfe6ff', '#ffd6e8'], main: ['#9ad8c8', '#c8b8f0', '#ffffff'
 
   function drawBottom() {
     // 下画面: 苔の庭を真上から見た3つの手水鉢(遊び)
-    game.draw.gradient(SPLIT + 40, H, [[0, '#d8f0c8'], [1, MOSS]]);
-    for (var s = 0; s < 40; s++) game.draw.circle((s * 173) % 1060 + 10, SPLIT + 60 + (s * 97) % 1000, 10 + (s % 3) * 4, s % 2 ? '#c8e8b0' : '#a8d890');
+    game.draw.gradient(SPLIT + 40, H, [[0, '#a9c8a2'], [1, '#648f79']]);
+    var mossColors = ['#739b7b', '#98b88b', '#b4cea0'];
+    for (var s = 0; s < 144; s++) {
+      var x = (s * 173 + s * s * 11) % 1080;
+      var y = SPLIT + 55 + (s * 97 + s * s * 13) % 985;
+      game.draw.circle(x, y, 6 + (s % 5) * 5, mossColors[s % 3], 0.65);
+      if (s % 12 === 0) game.draw.sprite(LEAF, { g: '#9c674e', k: '#5f5148' }, x, y, 4, { anchor: 'center' });
+    }
+    var ready = running && !over ? waitingRound() : null;
+    var instruction = 'しずくの鉢を押し、輪がふちに届いたら離す';
+    if (hold) instruction = Math.abs(songT - hold.te) <= GOOD_W ? 'いま離す' : '押し続ける';
+    else if (ready && Math.abs(songT - ready.ts) <= GOOD_W) instruction = 'いま押す';
+    else if (ready && ready.ts - songT < 0.62) instruction = 'しずくが落ちるまで待つ';
+    roundRect(116, SPLIT + 28, W - 232, 54, 27, '#25483f');
+    game.draw.text(instruction, W / 2, SPLIT + 55, { size: 30, color: WHITE, bold: true, align: 'center' });
     for (var i = 0; i < BASINS.length; i++) drawBasin(i);
     for (var j = 0; j < ripples.length; j++) ring(ripples[j].x, ripples[j].y, 20 + ripples[j].t * 120, WHITE + '90', 4);
     if (touch && hold) { game.draw.circle(touch.x, touch.y, 30, PINK, 0.5); game.draw.circle(touch.x, touch.y, 14, WHITE); }

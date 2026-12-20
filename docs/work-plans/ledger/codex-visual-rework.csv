@@ -358,3 +358,4 @@ rhythm/K-X-0032-lantern-height-match.js,needs_review,断崖の灯台と連絡船
 rhythm/K-X-0020v3-salt-mine-lantern-pace.js,needs_review,坑道の木の支えと岩塩の結晶・拍と無音区間の案内・足音とランタンを掴むときの位置ずれと指IDを調整,約19秒の固定コースで単体5800円は未達・100円は実プレイヤー未評価,Chromiumで木枠28か所全PERFECT・坑道外と無操作は5ミスで失敗・短縮スモーク合格,unverified
 rhythm/K-X-0031v2-ring-wall-flag-guide.js,needs_review,城内の屋根と次の灯りの到達印・足音と案内表示・掴む位置の保存と指IDと6ミスでの終了を修正,約19秒の固定コースで単体5800円は未達・100円は実プレイヤー未評価,Chromiumで56灯全PERFECTと観光客6人帰着・コース逸脱と無操作は6ミスで失敗・短縮スモーク合格,unverified
 rhythm/K-X-0026v3-courtyard-harp-release.js,needs_review,石造りの中庭にアーチと竪琴の金具・長押しと離す合図と無音区間の案内・指IDと押し始めの音を調整,約14秒の固定譜面で単体5800円は未達・100円は実プレイヤー未評価,Chromiumで8音全PERFECT・早離しと無操作は3ミスで失敗・短縮スモーク合格,unverified
+rhythm/K-X-0019v2-rain-garden-basin-ripple.js,needs_review,雨庭の植栽・敷石と水面の反射・雨粒の到達と輪を離す合図を追加し合図音と指IDを調整,約14秒の固定譜面で単体5800円は未達・100円は実プレイヤー未評価,Chromiumで5輪と10判定すべてPERFECT・早離しと無操作は3ミスで失敗・短縮スモーク合格,unverified
