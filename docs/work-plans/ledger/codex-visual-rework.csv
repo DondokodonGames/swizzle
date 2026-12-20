@@ -343,3 +343,4 @@ rhythm/K-X-0022-ensemble-part-cue.js,needs_review,夜景の屋上ステージ・
 rhythm/K-X-0029v2-radio-room-dial-swing.js,needs_review,古い送信機の目盛りと夜の町・ダイヤル音と追従案内・指IDと中心を横切る際の誤回転と端の許容幅を修正,約13秒の固定譜面で単体5800円は未達・100円は実プレイヤー未評価,Chromiumで12PERFECTと3GOODと待機2回をノーミス・誤操作と無操作で失敗・短縮スモーク合格,unverified
 rhythm/K-X-0031v3-spinning-wheel-spiral-waltz.js,needs_review,紡ぎ小屋の糸束と布・成功時と糸切れ時の糸の動き・回転量の表示と釘の音・指IDと4ミスでの終了を修正,約13秒の固定譜面で単体5800円は未達・100円は実プレイヤー未評価,Chromiumで18拍全PERFECT・逆回しと無操作は4ミスで失敗・短縮スモーク合格,unverified
 rhythm/K-X-0026v2-underlake-string-rub.js,needs_review,墨絵の岩壁と水晶の面・共鳴胴と弦の音・大小の滴の上下操作を表示し別の指の干渉を防止,約14秒の固定譜面で単体5800円は未達・100円は実プレイヤー未評価,Chromiumで48打全PERFECTと水晶10個・等間隔の入力は水晶8個で失敗・無操作失敗・短縮スモーク合格,unverified
+rhythm/K-X-0032v3-jungle-vine-glowstone-rub.js,needs_review,密林の樹影と樹上足場と発光石の鉱脈・手本と返答の案内・発光音と指IDを調整,約15秒の固定譜面で単体5800円は未達・100円は実プレイヤー未評価,Chromiumで15打全PERFECTと4組接続・休みを含む誤操作と無操作は4ミスで失敗・短縮スモーク合格,unverified
