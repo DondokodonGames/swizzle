@@ -1,6 +1,6 @@
 // K-X-0038v3-snowstorm-bell-trail.js
 // 吹雪の鈴みち — 頂上の小屋へ渦を巻いて登る細い山道を、一歩先で拍ごとに鳴る救助犬の鈴を追って、はみ出さずに指で辿る。風に鈴がかき消される小節も同じ歩みで進む
-// 操作: 画面のどこでも押さえて指を動かすと、その動いた分だけガイドが歩く(どこから押してもよく、離して押し直せば続きから)。救助犬は1歩先を歩き、拍の頭ごとに鈴を鳴らして次の足あとへ跳ぶ。拍の頭の瞬間にガイドが犬の直前の足あと(1歩うしろ)に来ていればPERFECT、少しずれていればGOOD。遅れすぎ・追い越しすぎはMISSで、犬が綱を引いてガイドを足あとへ戻す。道の縁に寄ると縁が赤く光ってザクッと鳴り、はみ出すと深雪に膝まで埋まってMISS(道の真ん中へ戻される)。4小節目と6小節目は吹雪で伴奏と鈴と拍の灯が消え、犬も見えなくなる(1拍前に風のうなりと雪の渦で予告)。雪に残る足あとだけを頼りに、数えた拍の速さで進む(その間は得点2倍)
+// 操作: スコア欄より下を押さえて指を動かすと、その動いた分だけガイドが歩く(どこから押してもよく、離して押し直せば続きから)。救助犬は1歩先を歩き、拍の頭ごとに鈴を鳴らして次の足あとへ跳ぶ。拍の頭の瞬間にガイドが犬の直前の足あと(1歩うしろ)に来ていればPERFECT、少しずれていればGOOD。遅れすぎ・追い越しすぎはMISSで、犬が綱を引いてガイドを足あとへ戻す。道の縁に寄ると縁が赤く光ってザクッと鳴り、はみ出すと深雪に膝まで埋まってMISS(道の真ん中へ戻される)。4小節目と6小節目は吹雪で伴奏と鈴と拍の灯が消え、犬も見えなくなる(1拍前に風のうなりと雪の渦で予告)。雪に残る足あとだけを頼りに、数えた拍の速さで進む(その間は得点2倍)
 // 終わり: 96BPM・前奏1小節+7小節(32拍・20秒・足あと28か所)を辿って頂上の山小屋に着けばCLEAR(判定点+連続+吹雪の倍点+残りの灯)。MISS5回で吹雪の中に立ち止まってGAME OVER
 // @mechanic: guide_path
 // @theme: snowstorm_bell_dog_trail_break
@@ -340,27 +340,28 @@ var STYLE = { bg: ['#0a1230', '#1c2a58'], main: ['#e8f0ff', '#8aa0d0', '#d83a3a'
   }
 
   // ── 入力: どこからでも押さえて、動いた分だけ歩く ─────────────
-  var finger = { on: false, x: 0, y: 0 };
+  var finger = { on: false, id: null, x: 0, y: 0 };
   game.onTap(function (x, y) {
     if (state === S.ATTRACT) { game.audio.play('se_coin'); state = S.PLAYING; run = newRun(false); finger.on = false; return; }
     if (state === S.RESULT) { game.audio.play('se_tap', 0.3); state = S.ATTRACT; run = newRun(true); demo.t = 0; return; }
   });
-  game.onPress(function (x, y) {
-    if (state !== S.PLAYING || y < 230) return;
+  game.onPress(function (x, y, id) {
+    if (state !== S.PLAYING || y < 230 || finger.on) return;
+    finger.id = id;
     finger.on = true; finger.x = x; finger.y = y;
     game.audio.tone(330, 0.03, { wave: 'triangle', volume: 0.04 });
   });
-  game.onMove(function (x, y) {
-    if (state !== S.PLAYING || !finger.on) return;
+  game.onMove(function (x, y, id) {
+    if (state !== S.PLAYING || !finger.on || id !== finger.id) return;
     var dx = x - finger.x, dy = y - finger.y;
     finger.x = x; finger.y = y;
     if (run.clock < 0) return;
     var r = moveGuide(dx, dy);
     if (r === 'edge') game.audio.tone(180, 0.06, { wave: 'square', volume: 0.05 });
-    else if (r === 'step' && run.walkT > 70) { run.walkT = 0; game.audio.tone(900, 0.02, { wave: 'triangle', volume: 0.025 }); }
+    else if (r === 'step' && run.walkT > 70) { run.walkT = 0; game.audio.tone(142, 0.035, { wave: 'triangle', volume: 0.032, slide: -55 }); }
   });
-  game.onRelease(function () {
-    if (state !== S.PLAYING || !finger.on) return;
+  game.onRelease(function (x, y, id) {
+    if (state !== S.PLAYING || !finger.on || id !== finger.id) return;
     finger.on = false;
     game.audio.tone(260, 0.03, { wave: 'triangle', volume: 0.03 });
   });
@@ -374,20 +375,22 @@ var STYLE = { bg: ['#0a1230', '#1c2a58'], main: ['#e8f0ff', '#8aa0d0', '#d83a3a'
 
   function drawMountain() {
     game.draw.gradient(230, PAD_Y - 170, [[0, C.night0], [1, C.night1]]);
-    // 山頂を囲む段々(黒縁 + 明暗2色)
-    var rings = [[560, C.slopeD], [440, C.slopeL], [320, C.slopeD], [200, C.slopeL]];
-    for (var i = 0; i < rings.length; i++) {
-      game.draw.circle(PCX, PCY + 30, rings[i][0] + 8, C.ink);
-      game.draw.circle(PCX, PCY + 30, rings[i][0], rings[i][1]);
+    // Broken ridgelines and snow beds define the terrain outside the lamp beam.
+    for (var i = 0; i < 60; i++) {
+      var x = i * 18, rise = Math.abs(x - PCX) * 0.54;
+      var ridge = PCY - 436 + rise + Math.sin(i * 0.83) * 34 + Math.cos(i * 0.31) * 53;
+      var bank = PCY + 370 + Math.sin(i * 0.54) * 80;
+      game.draw.rect(x, ridge, 18, bank - ridge, C.slopeD);
+      game.draw.rect(x, ridge + 17, 18, 38 + (i * 17) % 72, '#46547e');
+      game.draw.rect(x, ridge + 23, 18, 18, '#667ba1');
     }
-    // 岩(道の外側)
-    for (var k = 0; k < 10; k++) {
-      var a = k * 0.63 + 0.3, rr = 290 + (k % 3) * 70;
-      var rx = PCX + Math.cos(a) * rr * 1.25, ry = PCY + Math.sin(a) * rr * 1.25;
+    for (var k = 0; k < 16; k++) {
+      var a = k * 0.63 + 0.3, rr = 250 + (k % 5) * 65;
+      var rx = PCX + Math.cos(a) * rr, ry = PCY + Math.sin(a) * rr;
       if (ry < 250 || ry > PAD_Y - 200) continue;
-      game.draw.circle(rx, ry, 34, C.ink);
-      game.draw.circle(rx, ry, 28, C.rockL);
-      game.draw.circle(rx + 8, ry + 8, 18, C.rockD);
+      game.draw.line(rx - 27, ry + 15, rx + 20, ry + 15, C.ink, 35);
+      game.draw.line(rx - 29, ry + 9, rx + 10, ry - 11, C.rockL, 19);
+      game.draw.line(rx - 20, ry + 1, rx + 3, ry - 12, C.snowD, 7);
     }
   }
 
@@ -408,13 +411,23 @@ var STYLE = { bg: ['#0a1230', '#1c2a58'], main: ['#e8f0ff', '#8aa0d0', '#d83a3a'
       game.draw.circle(PX[q], PY[q], hw, C.snowD);
       game.draw.circle(PX[q] - 6, PY[q] - 6, hw * 0.7, C.snowL);
     }
-    // 足あと(犬が通った所。吹雪の中でもうっすら残る)
+  }
+
+  function drawPrints() {
+    var brk = inBreakNow();
+    var visible = {};
     for (var f = 0; f < run.prints.length; f++) {
       var k = run.prints[f];
-      if (k <= run.judged - 2) continue;
+      if (k <= run.judged - 2 || visible[k]) continue;
+      visible[k] = true;
       var p = pointAt(stepS(k));
-      game.draw.circle(p.x - 10, p.y, 7, C.ink, 0.5);
-      game.draw.circle(p.x + 10, p.y - 6, 7, C.ink, 0.5);
+      var color = brk ? '#202d48' : C.ink;
+      for (var paw = -1; paw <= 1; paw += 2) {
+        var x = p.x + paw * 11, y = p.y - paw * 5;
+        game.draw.circle(x, y, 8, color, 0.85);
+        game.draw.circle(x - 6, y - 9, 3, color, 0.85);
+        game.draw.circle(x + 2, y - 11, 3, color, 0.85);
+      }
     }
   }
 
@@ -425,6 +438,12 @@ var STYLE = { bg: ['#0a1230', '#1c2a58'], main: ['#e8f0ff', '#8aa0d0', '#d83a3a'
     var hp = pointAt(PLEN);
     game.draw.circle(hp.x, hp.y - 30, 120, C.gold, 0.08 + run.beatPulse * 0.05);
     game.draw.sprite(HUT, HPAL, hp.x, hp.y - 40, 9, { anchor: 'center' });
+    if (!inBreakNow()) {
+      for (var plume = 0; plume < 4; plume++) {
+        var age = (t * 0.9 + plume / 4) % 1;
+        game.draw.circle(hp.x + 31 + age * 82, hp.y - 92 - age * 40, 5 + age * 18, C.snowL, 0.30 * (1 - age));
+      }
+    }
     if (inBreakNow()) return;
     // 救助犬(1歩先)。拍の頭で次の足あとへ跳ぶ
     var k = run.dogK;
@@ -475,16 +494,18 @@ var STYLE = { bg: ['#0a1230', '#1c2a58'], main: ['#e8f0ff', '#8aa0d0', '#d83a3a'
     }
   }
 
-  function drawPad(ghostXY) {
+  function drawPad() {
     var y0 = PAD_Y - 170;
-    game.draw.rect(0, y0, W, H - y0, C.ink);
-    game.draw.rect(0, y0 + 8, W, H - y0 - 8, C.slopeD);
-    game.draw.rect(0, y0 + 8, W, 18, C.slopeL);
-    // 雪の吹きだまり(押さえて動かす場所)
-    for (var k = 0; k < 6; k++) {
-      game.draw.circle(110 + k * 172, PAD_Y + 40 + (k % 2) * 30, 92, C.ink);
-      game.draw.circle(110 + k * 172, PAD_Y + 40 + (k % 2) * 30, 84, C.snowD);
-      game.draw.circle(100 + k * 172, PAD_Y + 28 + (k % 2) * 30, 58, C.snowL);
+    game.draw.rect(0, y0, W, H - y0, '#192b48');
+    game.draw.rect(0, y0, W, 7, C.snowD);
+    for (var k = 0; k < 9; k++) {
+      var x = k * 131, y = H - 45 + (k % 2) * 30;
+      game.draw.circle(x, y, 90, '#34486e');
+      game.draw.circle(x + 10, y + 22, 72, '#48628d');
+    }
+    if (!run.over) {
+      var text = inBreakNow() ? '足あとを頼りに 同じ拍で進む' : run.gust > 0 ? '吹雪が来る · 拍を覚える' : '指を動かし 鈴に合わせて足あとへ';
+      label(text, CX, PAD_Y - 50, 42, C.snowL);
     }
     if (finger.on && state === S.PLAYING) game.draw.circle(finger.x, finger.y, 60, C.gold, 0.25);
   }
@@ -532,9 +553,11 @@ var STYLE = { bg: ['#0a1230', '#1c2a58'], main: ['#e8f0ff', '#8aa0d0', '#d83a3a'
   function drawScene() {
     drawMountain();
     drawPath();
+    if (!inBreakNow()) drawPrints();
     drawHutAndDog();
     drawGuide();
     drawSnow();
+    if (inBreakNow()) drawPrints();
     drawPad();
     drawScanlines();
   }
