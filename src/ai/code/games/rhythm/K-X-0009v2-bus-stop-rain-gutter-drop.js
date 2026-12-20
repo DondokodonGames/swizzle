@@ -152,6 +152,7 @@ var STYLE = { bg: ['#05021a', '#160a3c'], main: ['#00f0ff', '#ff2bd6', '#ffe14a'
     say(perfect ? 'PERFECT' : 'GOOD', x, 420);
     sfx(PIPE_HZ[nt.pipe], 0.45, { wave: 'triangle', volume: 0.2 });
     sfx(PIPE_HZ[nt.pipe] * 2, 0.2, { wave: 'sine', volume: 0.06 });
+    if (perfect) sfx(PIPE_HZ[nt.pipe] * 3, 0.055, { wave: 'sine', volume: 0.026 });
     game.fx.burst(x, PIPE_BOT[nt.pipe] + 20, { color: C.cyan, count: perfect ? 12 : 7, speed: 300 });
     if (!demoMode) game.feedback.good(x, RAIL_Y, { text: null, color: C.yel, count: 5, volume: 0.06 });
     if (!demoMode && !milestone && hits >= 9) {
@@ -271,6 +272,12 @@ var STYLE = { bg: ['#05021a', '#160a3c'], main: ['#00f0ff', '#ff2bd6', '#ffe14a'
         game.draw.rect(bx + 16 + w * 34, 470 - bh + 24, 18, 14, on ? C.yel : C.dim, on ? 0.6 : 1);
       }
     }
+    for (var pane = 0; pane < 3; pane++) {
+      var paneX = pane * 360;
+      game.draw.rect(paneX + 16, 542, 328, GROUND_Y - 542, '#353d68', 0.26);
+      game.draw.line(paneX + 25, 1000, paneX + 280, 730, '#9ab3e0', 5, 0.2);
+      game.draw.line(paneX + 346, 540, paneX + 346, GROUND_Y, '#66608c', 8);
+    }
     // 雨すじ(段が上がるほど多く速く)
     var n = 26 + stage * 14, sp = 900 + stage * 400;
     for (var i = 0; i < n; i++) {
@@ -295,6 +302,11 @@ var STYLE = { bg: ['#05021a', '#160a3c'], main: ['#00f0ff', '#ff2bd6', '#ffe14a'
       neon(bx2, 1620, bx2 + 520, 1620, C.orange, 3);
       neon(bx2 + 520, 1620, bx2 + 520, 1780, C.orange, 3);
       for (var wi = 0; wi < 4; wi++) game.draw.rect(bx2 + 30 + wi * 120, 1650, 90, 60, C.yel, 0.5);
+      game.draw.rect(bx2 + 20, 1735, 492, 14, C.orange, 0.6);
+      for (var wheel = 0; wheel < 2; wheel++) {
+        game.draw.circle(bx2 + 113 + wheel * 280, 1772, 28, C.ink);
+        game.draw.circle(bx2 + 113 + wheel * 280, 1772, 10, '#726884');
+      }
       glowDot(bx2 + 510, 1750, 16, C.white);
     }
   }
@@ -329,6 +341,10 @@ var STYLE = { bg: ['#05021a', '#160a3c'], main: ['#00f0ff', '#ff2bd6', '#ffe14a'
         game.draw.rect(x + 8, ny - 30, 6, 56, C.yel, a);
         game.draw.rect(x + 8, ny - 30, 22, 8, C.yel, a);
       }
+    }
+    if (state === S.PLAYING && !over) {
+      var onBeat = nxt && running && Math.abs(BEAT_T[nxt.b] - songT) <= GOOD_W;
+      txt(onBeat ? '今！ タップして落とす' : '光る雨樋の真上でタップ', W / 2, H - 42, 44, onBeat ? C.yel : C.white);
     }
     // 次の音符へ縮む輪(閉じる瞬間が拍の頭)
     if (nxt && running) {
