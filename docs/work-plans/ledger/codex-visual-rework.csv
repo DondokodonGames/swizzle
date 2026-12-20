@@ -353,3 +353,4 @@ rhythm/K-X-0020-conduit-line-trace.js,needs_review,制御基板と通電する�
 rhythm/K-X-0031-comet-arc-trace.js,needs_review,観測ドームと望遠鏡と彗星の尾・進行音・彗星の位置と追跡判定を揃え指の移動途中も検査,短い固定1コースで単体5800円は未達・100円は実プレイヤー未評価,Chromiumで折り返しを含め100%・軌道外と無操作で失敗・短縮スモーク合格,unverified
 rhythm/K-X-0023v2-ferris-wheel-summit-round.js,needs_review,夜の遊園地の売店と頂上の点灯枠・星の番と待つ番を表示し操作音を調整,約21秒の固定譜面で単体5800円は未達・100円は実プレイヤー未評価,Chromiumで7音全PERFECT・割り込みと無操作は4ミスで失敗・短縮スモーク合格,unverified
 rhythm/K-X-0038-sonar-beat-sync.js,needs_review,深海の地形と潜水士と計器・ソナーと返答音・押した瞬間で判定し成功のたび拍が遅れる問題を修正,短い固定8拍で単体5800円は未達・100円は実プレイヤー未評価,Chromiumで8拍成功・早押しと無操作で失敗・スモーク合格,unverified
+rhythm/K-X-0023-rotating-stage-turn.js,needs_review,幕と回り舞台と四人の奏者・出番を順に知らせる音と押す合図・押した瞬間で判定,短い6回の単一モードで単体5800円は未達・100円は実プレイヤー未評価,Chromiumで6回成功・遅押しと無操作は3ミスで失敗・スモーク合格,unverified
