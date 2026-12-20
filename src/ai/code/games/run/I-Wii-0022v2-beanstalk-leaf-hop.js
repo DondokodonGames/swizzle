@@ -35,8 +35,11 @@
     crouch: ['..........', '...yyyy...', '..yyyyyy..', 'yyyyyyyyyy', '...ffff...', '...fkfk...', '..rbbbbr..', 'f..bbbb..f', '..bbbbbb..', '.bb....bb.', '..........'],
     jump: ['f..yyyy..f', '.fyyyyyyf.', 'yyyyyyyyyy', '...ffff...', '...fkfk...', '...fmmf...', '..rbbbbr..', '...bbbb...', '..b....b..', '.bb....bb.', '..........'],
   };
-  var BPAL = { y: '#ffd23a', f: '#ffd8b0', k: '#3a2040', m: '#ff5ab4', r: '#ff3a3a', b: '#3a7ad2' };
-  var LEAF = ['....gggg....', '..gggggggg..', '.gggglgggggg', 'ggglllggggg.', '.gggggggg...', '...gggg.....'];
+  var BPAL = { y: '#dba254', f: '#ffe0b6', k: '#413044', m: '#a54854', r: '#c7554c', b: '#284d63' };
+  var LEAF = [
+    '.........dddd...', '.....ddddgggd...', '..dddgggggggd...', '.dgggggggllgd...',
+    'dllllllggggd....', '.dggghhgggd.....', '..ddhhhddd......', '....dddd........'
+  ];
   var POD = ['.pp.', 'pPPp', 'pPPp', '.pp.'];
 
   function txt(s, x, y, sz, col) {
@@ -105,12 +108,20 @@
   function drawSky(camY, t) {
     var hk = Math.min(1, Math.max(0, -camY / 2400));
     game.draw.gradient(0, H, [[0, hk > 0.6 ? '#ffe6f4' : STYLE.bg[0]], [0.7, '#c8f0ff'], [1, STYLE.bg[1]]]);
-    // 虹と光の粒(遠景はゆっくり)
-    var ry = H * 0.3 - camY * 0.08;
-    var cols = ['#ff5a5a', '#ffa83a', '#ffd23a', '#3ad26a', '#3aa8ff', '#7a3ad2'];
-    for (var i = 0; i < cols.length; i++) for (var s = 0; s < 14; s++) {
-      var a = Math.PI + s / 13 * Math.PI;
-      game.draw.circle(W / 2 + Math.cos(a) * (520 - i * 22), ry + Math.sin(a) * (300 - i * 16), 12, cols[i] + '66');
+    var hillsY = H * 0.73 - camY * 0.29;
+    if (hillsY < H + 180) {
+      for (var ridge = 0; ridge < 7; ridge++) {
+        var hx = ridge * W / 6;
+        game.draw.circle(hx, hillsY + 195 + Math.sin(ridge * 2) * 81, 232, '#7eada9');
+        game.draw.circle(hx - 80, hillsY + 375 + Math.cos(ridge) * 50, 252, '#92bf9a');
+      }
+      for (var roof = 0; roof < 5; roof++) {
+        var sx = 72 + roof * 217, sy = hillsY + 239 + (roof % 2) * 44;
+        game.draw.rect(sx - 46, sy, 92, 62, '#fbdbaf');
+        game.draw.line(sx - 54, sy + 2, sx, sy - 36, '#9f655f', 15);
+        game.draw.line(sx, sy - 36, sx + 54, sy + 2, '#9f655f', 15);
+        game.draw.rect(sx - 8, sy + 30, 16, 32, '#7d6961');
+      }
     }
     for (var c = 0; c < 6; c++) {
       var cx = (c * 260 + t * 15) % (W + 300) - 150, cy = ((c * 377 - camY * 0.3) % (H + 200)) - 100;
@@ -125,21 +136,29 @@
   function drawStalk(cl, camY, t, warnLeaf, flashLeaf) {
     var L = cl.leaves;
     var top = L[L.length - 1].y - 400;
-    // つる本体(白縁+緑、枯れた所は茶色)
-    for (var y = top; y < 600; y += 40) {
+    // つるの輪郭と巻きひげ
+    for (var y = top; y < 600; y += 30) {
       var sy = y - camY;
-      if (sy < -60 || sy > H + 60) continue;
-      var sx = STALK_X + Math.sin(y * 0.01) * 26;
+      if (sy < -70 || sy > H + 70) continue;
+      var sx = STALK_X + Math.sin(y * 0.008) * 34;
+      var sx2 = STALK_X + Math.sin((y + 30) * 0.008) * 34;
       var dead = y > cl.doom;
-      game.draw.circle(sx, sy, 50, WHITE);
-      game.draw.circle(sx, sy, 40, dead ? BROWN : GREEN);
-      game.draw.circle(sx - 12, sy, 10, dead ? '#c8884a' : '#8af0a8');
+      game.draw.line(sx, sy, sx2, sy + 30, dead ? '#734b34' : '#285a4c', 97);
+      game.draw.line(sx - 5, sy, sx2 - 5, sy + 30, dead ? BROWN : '#4e9963', 70);
+      game.draw.line(sx - 16, sy, sx2 - 16, sy + 30, dead ? '#c27a4b' : '#a9d48a', 10);
+      if (y % 150 < 30) {
+        var reach = Math.sin(y * 0.049) > 0 ? 1 : -1;
+        game.draw.line(sx + reach * 32, sy, sx + reach * 94, sy - 39, dead ? BROWN : DARKG, 9);
+        game.draw.circle(sx + reach * 96, sy - 50, 13, dead ? BROWN : '#63a86e');
+      }
     }
     // ゴールの雲
     var gy = L[L.length - 1].y - camY - 120;
     if (gy > -200) {
       game.draw.circle(STALK_X, gy, 160, WHITE); game.draw.circle(STALK_X - 170, gy + 40, 110, WHITE); game.draw.circle(STALK_X + 170, gy + 40, 110, WHITE);
-      game.draw.circle(STALK_X, gy - 20, 40, Math.floor(t * 4) % 2 ? YEL : PINK);
+      game.draw.line(STALK_X, gy - 105, STALK_X, gy + 28, '#595474', 10);
+      game.draw.rect(STALK_X + 5, gy - 104, 96, 54, '#ce645a');
+      game.draw.rect(STALK_X + 13, gy - 96, 48, 8, '#f9be90');
     }
     for (var i = 0; i < L.length; i++) {
       var lf = L[i], ly = lf.y - camY;
@@ -151,8 +170,12 @@
       var isNext = i === cl.at + 1 && !cl.jump;
       var sc = i === flashLeaf ? 1.3 : 1;
       game.draw.line(STALK_X, ly + 10, x, ly, dead2 ? BROWN : DARKG, 12);
-      if (isNext && Math.floor(t * 6) % 2 === 0) game.draw.circle(x + shake, ly, 120, WHITE);
-      game.draw.sprite(LEAF, { g: i === flashLeaf ? WHITE : (dead2 ? BROWN : (warn ? YEL : GREEN)), l: '#c8ffd8' }, x + shake, ly, 18 * sc, { anchor: 'center', flipX: lf.side === 0 });
+      game.draw.sprite(LEAF, { d: dead2 ? '#754833' : '#235346', g: dead2 ? BROWN : '#469a62', l: warn ? YEL : '#bee39a', h: '#316b52' }, x + shake, ly + 10, 15 * sc, { anchor: 'center', flipX: lf.side === 0 });
+      if (isNext || i === flashLeaf) {
+        var marker = i === flashLeaf ? '#c94d56' : '#254a66';
+        game.draw.line(x - 81, ly, x + 81, ly, WHITE, 16);
+        game.draw.line(x - 81, ly, x + 81, ly, marker, 7);
+      }
       if (lf.gold && i > cl.at) game.draw.sprite(POD, { p: '#c89a1a', P: YEL }, x + (lf.side === 0 ? -80 : 80), ly - 30, 12, { anchor: 'center' });
     }
     // 枯れ上がりの線(赤い警告線+落ち葉)
@@ -168,9 +191,15 @@
     if (!cl.charging) return;
     var a = cl.leaves[cl.at];
     var x = SIDE_X[1 - a.side], y = a.y - cl.charge * HMAX - camY;
-    var near = Math.abs(cl.charge * HMAX - gapOf(cl)) <= TOL;
-    game.draw.line(x, a.y - camY, x, y, near ? YEL : '#ffffff99', 8);
-    game.draw.sprite(BOY.jump, { y: WHITE, f: WHITE, k: WHITE, m: WHITE, r: WHITE, b: WHITE }, x, y - 70, 9, { anchor: 'center', alpha: near ? 0.95 : 0.55 });
+    var targetY = cl.leaves[cl.at + 1].y - camY;
+    var near = Math.abs(y - targetY) <= TOL;
+    var rail = x + (a.side === 0 ? 145 : -145);
+    game.draw.line(rail, a.y - camY, rail, a.y - HMAX * 1.25 - camY, '#4d577b', 7);
+    game.draw.line(rail, targetY - TOL, rail, targetY + TOL, '#267257', 20);
+    game.draw.line(rail - 27, y, rail + 27, y, WHITE, 15);
+    game.draw.line(rail - 25, y, rail + 25, y, near ? '#267257' : '#4d577b', 7);
+    game.draw.line(x - 53, y, x + 53, y, near ? '#197059' : '#69567c', 8);
+    txt(near ? '離す' : y > targetY ? '長押し' : '高すぎ', x, targetY - 106, 38, near ? '#21634d' : '#544474');
   }
 
   function drawBoy(cl, camY, hl) {
@@ -187,6 +216,7 @@
     game.draw.circle(cx, cy, 128, WHITE);
     game.draw.circle(cx, cy, 116 * sq, pressing ? PINK : GREEN);
     game.draw.circle(cx - 30, cy - 34, 30 * sq, '#ffffff88');
+    txt(pressing ? '溜め中' : '長押し', cx, cy, 33, '#254538');
     var k = Math.min(1, cl.charge / 1.25);
     for (var i = 0; i < 24; i++) {
       if (i / 24 > k) break;
@@ -196,15 +226,18 @@
   }
 
   // ── ゲーム状態 ──
+  var chargeId;
   var cl, camY, timeLeft, ready, over, won, endT, score, perfects, prevBest, halt, pressingNow, lastCharge, maxLeaf;
 
   function initGame() {
+    chargeId = null;
     cl = makeClimber(makeStalk(NEEDED)); camY = cl.leaves[0].y - VIEW_Y;
     timeLeft = TIME_LIMIT; ready = 0.8; over = false; won = false; endT = 0; score = 0; perfects = 0;
     prevBest = game.best || 0; halt = null; pressingNow = false; lastCharge = 0; maxLeaf = 0;
   }
   function finish(ok) {
     if (over) return;
+    chargeId = null; cl.charging = false; pressingNow = false;
     over = true; won = ok; endT = 1.5;
     if (ok) score += Math.floor(timeLeft * 40) + 300;
     game.audio.stopBgm();
@@ -216,13 +249,15 @@
     if (state === S.ATTRACT) { game.audio.play('se_coin', 0.45); state = S.PLAYING; initGame(); return; }
     if (state === S.RESULT) { game.audio.play('se_tap', 0.2); state = S.ATTRACT; initGame(); demo.t = 0; return; }
   });
-  game.onPress(function (x, y) {
-    if (state !== S.PLAYING || over || ready > 0 || halt || cl.jump) return;
+  game.onPress(function (x, y, id) {
+    if (state !== S.PLAYING || over || ready > 0 || halt || cl.jump || cl.charging) return;
+    chargeId = id;
     cl.charging = true; cl.charge = 0; pressingNow = true;
     game.audio.play('se_tap', 0.25);
   });
-  game.onRelease(function (x, y) {
-    if (state !== S.PLAYING || !cl.charging) { pressingNow = false; return; }
+  game.onRelease(function (x, y, id) {
+    if (state !== S.PLAYING || !cl.charging || id !== chargeId) return;
+    chargeId = null;
     pressingNow = false;
     if (cl.charge < 0.05) { cl.charging = false; cl.charge = 0; game.audio.tone('C4', 0.04, { wave: 'sine', volume: 0.04 }); return; }
     var j = releaseJump(cl);
@@ -333,7 +368,14 @@
       timeLeft -= dt;
       var prevCharge = cl.charge;
       var landed = stepClimber(cl, dt, rateNow());
-      if (cl.charging && Math.floor(cl.charge * 10) !== Math.floor(prevCharge * 10)) game.audio.tone(300 + cl.charge * 500, 0.03, { wave: 'square', volume: 0.03 });
+      if (cl.charging) {
+        var threshold = gapOf(cl) - TOL;
+        if (prevCharge * HMAX < threshold && cl.charge * HMAX >= threshold) {
+          game.audio.tone(988, 0.11, { wave: 'triangle', volume: 0.12 });
+        } else if (Math.floor(cl.charge * 10) !== Math.floor(prevCharge * 10)) {
+          game.audio.tone(300 + cl.charge * 500, 0.035, { wave: 'sine', volume: 0.07 });
+        }
+      }
       if (landed) {
         var lp = boyPos(cl);
         if (landed.ok) {
@@ -353,7 +395,7 @@
       var myY = cl.leaves[cl.at].y;
       var eta = (cl.doom - myY) / cl.doomV;
       if (!cl.jump && eta < 0.7) { warnLeaf = cl.at; if (Math.floor(t * 12) !== Math.floor((t - dt) * 12)) game.audio.tone('B5', 0.03, { wave: 'square', volume: 0.04 }); }
-      if (cl.doom <= myY && !(cl.jump && cl.jump.ok) && !over) { cl.charging = false; halt = { t: 0.5, leaf: cl.at, fatal: true }; }
+      if (cl.doom <= myY && !(cl.jump && cl.jump.ok) && !over) { cl.charging = false; pressingNow = false; chargeId = null; halt = { t: 0.5, leaf: cl.at, fatal: true }; }
       if (timeLeft <= 0 && !over) { timeLeft = 0; game.feedback.bad(W / 2, H * 0.4, { text: 'TIME UP' }); finish(false); }
     }
     var bp = boyPos(cl);
