@@ -360,3 +360,4 @@ rhythm/K-X-0031v2-ring-wall-flag-guide.js,needs_review,城内の屋根と次の�
 rhythm/K-X-0026v3-courtyard-harp-release.js,needs_review,石造りの中庭にアーチと竪琴の金具・長押しと離す合図と無音区間の案内・指IDと押し始めの音を調整,約14秒の固定譜面で単体5800円は未達・100円は実プレイヤー未評価,Chromiumで8音全PERFECT・早離しと無操作は3ミスで失敗・短縮スモーク合格,unverified
 rhythm/K-X-0019v2-rain-garden-basin-ripple.js,needs_review,雨庭の植栽・敷石と水面の反射・雨粒の到達と輪を離す合図を追加し合図音と指IDを調整,約14秒の固定譜面で単体5800円は未達・100円は実プレイヤー未評価,Chromiumで5輪と10判定すべてPERFECT・早離しと無操作は3ミスで失敗・短縮スモーク合格,unverified
 sports/I-GBA-0058-pole-plate-balance.js,needs_review,夜の大道芸の舞台と衣装を描き直し・皿の傾きと左右案内・落下演出と操作音・風と修正入力を調整,10.5秒の単一課題で単体5800円は未達・100円は実プレイヤー未評価,Chromiumで適切な補正は10.5秒成功・逆入力は1.7秒で失敗・無操作は3.1秒で失敗・短縮スモーク合格,unverified
+sports/J-N641-0008-stool-stack-hold.js,needs_review,テントと木製スツールの脚や補強材と曲芸師の衣装を描き直し・突風の方向と予告音・補正方向と落下演出を調整,12秒の単一課題で単体5800円は未達・100円は実プレイヤー未評価,Chromiumで適切な補正は12秒成功・逆入力は2.3秒で失敗・無操作は2.9秒で失敗・短縮スモーク合格,unverified
