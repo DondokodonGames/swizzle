@@ -332,3 +332,4 @@ rhythm/K-X-0026-dual-string-button.js,needs_review,夜の路上とギター奏�
 rhythm/K-X-0036-tandem-brake-duet.js,needs_review,山あいのケーブルカーと二人の制動手・動く光と制動枠で押すタイミングを表示・上下で異なる制動音,短い10点の単一モードで単体5800円は未達・100円は実プレイヤー未評価,Chromiumで上下を使い10点ノーミス・早押しと無操作は片側3ミスで失敗・スモーク合格,unverified
 rhythm/K-X-0023v3-sugar-turntable-cube-tower.js,needs_review,祭りを望む菓子工房・角砂糖の粒と着地音・一拍目の投下と花の皿の見送りを表示,約16秒の固定譜面で単体5800円は未達・100円は実プレイヤー未評価,Chromiumで9粒全PERFECTと3塔完成と花皿3枚見送り・誤打と無操作は4ミスで失敗・スモーク合格,unverified
 rhythm/K-X-0034v3-temple-lotus-frog-drop.js,needs_review,明け方の寺と池の葉脈・着地の音・下スワイプ案内を追加し霧開始時の枝の表示と入力の指IDを修正,約15秒の固定譜面で単体5800円は未達・100円は実プレイヤー未評価,Chromiumで19打全PERFECTうち霧5打・誤操作と無操作は4ミスで失敗・スモーク合格,unverified
+rhythm/K-X-0028-rival-accuracy-duel.js,needs_review,木枠の対戦筐体と二人の奏者・上下の得点演出と打音・早押しでも相手の採点を飛ばさない処理,短い固定12音の単一対戦で単体5800円は未達・100円は実プレイヤー未評価,Chromiumで相手660点固定時に1200点で勝利・早押しと無操作と660点同点で失敗・短縮スモーク合格,unverified
