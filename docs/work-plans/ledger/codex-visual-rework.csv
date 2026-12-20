@@ -348,3 +348,4 @@ rhythm/K-X-0022v2-care-home-bell-wheel.js,needs_review,夕暮れの中庭が見�
 rhythm/K-X-0033-lane-flag-dispatch.js,needs_review,分岐駅の枕木と列車と操車係・方向矢印と残り時間・旗と発車音を追加し指を払った時点で判定,短い7回の単一モードで単体5800円は未達・100円は実プレイヤー未評価,Chromiumで7回成功・逆方向と無操作は失敗・スモーク合格,unverified
 rhythm/K-X-0019-ring-altar-pulse.js,needs_review,石室と守り手と点灯する台座・重なる輪の目標線と合図音・押した瞬間で判定,短い5回の単一モードで単体5800円は未達・100円は実プレイヤー未評価,Chromiumで5回成功900点・早押しと無操作で失敗・スモーク合格,unverified
 rhythm/K-X-0034-vault-pad-flash.js,needs_review,石室と扉番と解錠演出・圧力床の点灯と合図音を描き分け誤った床と早押しを押した瞬間に判定,短い7回の単一モードで単体5800円は未達・100円は実プレイヤー未評価,Chromiumで7枚成功・誤った床と早押しと無操作で失敗・スモーク合格,unverified
+rhythm/K-X-0030-ring-signal-tap.js,needs_review,夜景と信号塔と通信士・受信リングと信号の軌跡と合図音・押した瞬間で判定し通過後に見逃しが成立するよう修正,短い8回の単一モードで単体5800円は未達・100円は実プレイヤー未評価,Chromiumで8信号成功・早押しと無操作で失敗・スモーク合格,unverified
