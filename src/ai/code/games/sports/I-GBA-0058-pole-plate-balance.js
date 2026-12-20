@@ -13,9 +13,9 @@
   var W = game.canvas.width;
   var H = game.canvas.height;
 
-  // 70s VECTOR: 黒地に発光する線画のみ、塗りを使わない
+  // 夜の野外舞台をベクター風の輪郭で描く
   var C = {
-    bg: '#000000', line: '#39ff7a', lineDim: '#0a3a1a', accent: '#ffe14d',
+    bg: '#15102b', line: '#86efe5', lineDim: '#353256', accent: '#ffd18b',
     bad: '#ff3355', white: '#e8ffe8',
   };
 
@@ -29,38 +29,81 @@
   var ok = false;
 
   var tilt, tiltVel, wind, held, done, endWait, finished;
-  var ready, hitStop, shake, lastMilestone;
+  var ready, lastMilestone;
 
   function txt(str, x, y, sz, color, align) {
     game.draw.text(str, x, y, { size: sz, color: color, bold: true, align: align || 'center' });
   }
 
-  var PERFORMER_SPRITE = ['..##..', '.####.', '..##..', '#.##.#', '.#..#.'];
+  var PERFORMER_SPRITE = [
+    '......aaa......', '.....aaaaa.....', '....aaaaaaa....',
+    '......sss......', '......ses......', '......sss......',
+    '.....rwwrr....a', 'a...rrwrrrr..aa', 'aarrrrwrrrrrrr.',
+    '.rrrr.rwr.rrr..', '......rwr......', '.....rrrrr.....',
+    '.....nn.nn.....', '.....nn.nn.....', '....aaa.aaa....'
+  ];
+  var COSTUME = { a: C.accent, s: '#f3ab83', e: '#3f2348', r: '#dd516e', w: '#fff0c6', n: '#475080' };
 
   function bg() {
-    game.draw.gradient(0, H, [[0, '#050505'], [0.6, C.bg], [1, '#020402']]);
-    for (var i = 0; i < 6; i++) game.draw.circle(W * (0.15 + i * 0.15), H * (0.1 + (i % 2) * 0.03), 3, C.lineDim);
-    game.draw.line(0, H * 0.92, W, H * 0.92, C.lineDim, 4);
+    game.draw.gradient(0, H, [[0, '#211638'], [0.7, C.bg], [1, '#0d101f']]);
+    for (var i = 0; i < 15; i++) {
+      var x = W * i / 14, y = H * 0.21 + Math.sin(i * Math.PI / 14) * 94;
+      if (i < 14) game.draw.line(x, y, W * (i + 1) / 14, H * 0.21 + Math.sin((i + 1) * Math.PI / 14) * 94, '#8e687a', 4);
+      game.draw.circle(x, y + 12, 21, '#ffad6f', 0.13);
+      game.draw.circle(x, y + 12, 8, C.accent);
+    }
+    for (var plank = 0; plank < 9; plank++) {
+      var floorY = H * 0.71 + plank * plank * 5;
+      game.draw.line(0, floorY, W, floorY, '#57415b', 4);
+    }
+    for (var person = 0; person < 12; person++) {
+      var px = person * W / 11;
+      var py = H * 0.78 + (person * 17 % 44);
+      game.draw.circle(px, py, 22, '#222039');
+      game.draw.circle(px, py + 57, 43, '#222039');
+    }
   }
 
   function drawPerformer(t) {
-    var poleTopX = CX + t * 2.2, poleTopY = PERFORMER_Y - 220;
-    game.draw.sprite(PERFORMER_SPRITE, { '#': C.line }, CX, PERFORMER_Y, 22, { anchor: 'center' });
-    game.draw.line(CX, PERFORMER_Y - 90, poleTopX, poleTopY, C.line, 5);
-    // 皿(横1pxストリップの疑似楕円は不要、線と円で十分表現)
-    game.draw.line(poleTopX - 70, poleTopY - t * 0.6, poleTopX + 70, poleTopY + t * 0.6, C.accent, 8);
-    game.draw.circle(poleTopX, poleTopY, 10, C.accent);
+    var poleBaseX = CX + t * 0.7;
+    var poleBaseY = PERFORMER_Y - 131;
+    var poleTopX = poleBaseX + t * 4.5, poleTopY = PERFORMER_Y - 385;
+    game.draw.sprite(PERFORMER_SPRITE, COSTUME, poleBaseX, PERFORMER_Y, 17, { anchor: 'center' });
+    game.draw.line(poleBaseX, poleBaseY, poleTopX, poleTopY, '#9f6581', 14);
+    game.draw.line(poleBaseX, poleBaseY, poleTopX, poleTopY, C.accent, 5);
+    var angle = t * Math.PI / 180;
+    var dx = Math.cos(angle) * 115, dy = Math.sin(angle) * 115;
+    if (done && !ok) {
+      var drop = state === S.RESULT ? 1 : Math.min(1, (1.3 - endWait) / 0.7);
+      poleTopX += Math.sign(t) * drop * 156;
+      poleTopY += drop * drop * 435;
+    }
+    game.draw.line(poleTopX - dx, poleTopY - dy, poleTopX + dx, poleTopY + dy, '#b7596d', 26);
+    game.draw.line(poleTopX - dx, poleTopY - dy - 8, poleTopX + dx, poleTopY + dy - 8, Math.abs(t) > 27 ? C.bad : C.accent, 10);
+    var glint = Math.sin(game.time.elapsed * 23) * 0.8;
+    game.draw.circle(poleTopX + dx * glint, poleTopY + dy * glint - 11, 8, '#fff3da');
+  }
+
+  function drawControls() {
+    var correction = Math.abs(tilt) > 5 ? Math.sign(tilt) : 0;
+    for (var side = -1; side <= 1; side += 2) {
+      var x = CX + side * W * 0.25;
+      var color = side === -correction ? C.accent : C.line;
+      game.draw.rect(x - 168, H * 0.842, 336, 99, '#272344');
+      txt(side < 0 ? '◀ 左' : '右 ▶', x, H * 0.867, 42, color);
+    }
+    txt('傾いた皿と反対側をタップ', CX, H * 0.805, 34, C.white);
   }
 
   function initGame() {
     tilt = 0; tiltVel = 0; wind = 0; held = 0; done = false; endWait = 0; finished = false;
-    ready = 0.8; hitStop = 0; shake = 0; lastMilestone = 0;
+    ready = 0.8; lastMilestone = 0; ok = false;
   }
 
   function push(side) {
     if (finished || done || ready > 0) return;
-    game.audio.play('se_tap', 0.15);
-    tiltVel += side === 'right' ? -14 : 14;
+    game.audio.tone(side === 'left' ? 330 : 440, 0.08, { wave: 'triangle', volume: 0.10 });
+    tiltVel += side === 'left' ? -34 : 34;
   }
 
   game.onTap(function(x, y) {
@@ -77,10 +120,11 @@
   }
 
   function stepPhysics(dt) {
-    wind += (game.random(-1, 1) - wind) * dt * 0.6;
-    tiltVel += wind * dt * 30;
+    var gust = Math.sin(held * 1.85 + 0.7) * (23 + held * 1.2);
+    wind += (gust - wind) * Math.min(1, dt * 4);
+    tiltVel += (wind + tilt * 3.1) * dt;
     tilt += tiltVel * dt;
-    tiltVel *= 0.96;
+    tiltVel *= Math.exp(-dt * 2.4);
     tilt = Math.max(-MAX_TILT, Math.min(MAX_TILT, tilt));
   }
 
@@ -90,10 +134,13 @@
     var cyc = demo.t % 5.0;
     if (cyc < dt || demo.t <= dt) { tilt = 0; tiltVel = 0; wind = 0; held = 0; }
     // 実ロジックを流用: 傾きに応じて逆側を軽くタップし続ける
+    held = cyc;
     stepPhysics(dt);
-    if (Math.abs(tilt) > 10 && Math.random() < dt * 6) {
-      var side = tilt > 0 ? 'left' : 'right';
-      tiltVel += side === 'right' ? -14 : 14;
+    var anticipatedTilt = tilt + tiltVel * 0.22;
+    var shouldTap = Math.abs(anticipatedTilt) > 7;
+    if (shouldTap && Math.floor(cyc * 7) !== Math.floor((cyc - dt) * 7)) {
+      var side = anticipatedTilt > 0 ? 'left' : 'right';
+      tiltVel += side === 'left' ? -34 : 34;
       demo.gx = CX + (side === 'left' ? -150 : 150);
       demo.press = true;
       game.audio.play('se_tap', 0.08);
@@ -109,6 +156,7 @@
       bg();
       stepDemo(dt);
       drawPerformer(tilt);
+      drawControls();
       game.draw.hand(demo.gx, demo.gy, { press: demo.press, scale: 15 });
       txt(GAME_TITLE, W / 2, H * 0.08, 44, C.line);
       txt('BEST ' + (game.best > 0 ? Math.round(game.best * 10) / 10 + 's' : '-'), W / 2, H * 0.12, 22, C.accent);
@@ -128,7 +176,7 @@
       var rPct = Math.min(1, held / HOLD_TARGET);
       game.draw.rect(60, H * 0.16, W - 120, 16, C.lineDim);
       game.draw.rect(60, H * 0.16, (W - 120) * rPct, 16, ok ? C.line : C.accent);
-      if (!ok) txt('あと少し!', W / 2, H * 0.2, 24, C.white);
+      if (!ok) txt('皿を落とした', W / 2, H * 0.2, 34, C.white);
       if (Math.floor(game.time.elapsed * 2) % 2 === 0) txt('TAP TO CONTINUE', W / 2, H * 0.94, 24, C.line);
       return;
     }
@@ -141,8 +189,6 @@
         if (ok) game.end.success(heldR, { held: heldR });
         else game.end.failure({ held: heldR });
       }
-    } else if (hitStop > 0) {
-      hitStop -= dt;
     } else if (ready > 0) {
       ready -= dt;
       if (ready <= 0) game.audio.play('se_tap');
@@ -151,26 +197,28 @@
       held += dt;
       if (Math.floor(held) > lastMilestone && held < HOLD_TARGET) {
         lastMilestone = Math.floor(held);
-        game.fx.popup(lastMilestone + 's!', CX, PERFORMER_Y - 260, { color: C.accent, size: 34 });
-        game.audio.play('se_milestone', 0.3);
+        if (lastMilestone === 5 || lastMilestone === 8) {
+          game.audio.tone(660 + lastMilestone * 30, 0.15, { wave: 'sine', volume: 0.12 });
+          game.fx.burst(CX, H * 0.18, { color: C.accent, count: 8, speed: 95 });
+        }
       }
       if (Math.abs(tilt) >= MAX_TILT) {
-        ok = false; finished = true; hitStop = 0.35; shake = 0.3;
+        ok = false; finished = true;
         game.feedback.bad(CX, PERFORMER_Y - 220, { text: 'MISS' });
         game.audio.play('se_failure', 0.4);
         finish();
       } else if (held >= HOLD_TARGET) {
-        ok = true; finished = true; hitStop = 0.25;
+        ok = true; finished = true;
         game.feedback.good(CX, PERFORMER_Y - 220, { text: 'CLEAR', color: C.line });
         game.fx.burst(CX, PERFORMER_Y - 220, { color: C.accent, count: 20, speed: 380 });
         game.audio.play('se_success', 0.5);
         finish();
       }
     }
-    if (shake > 0) shake -= dt;
 
     bg();
     drawPerformer(tilt);
+    if (!done) drawControls();
 
     txt(held.toFixed(1) + ' / ' + HOLD_TARGET + 's', W / 2, H * 0.06, 30, C.line);
     var tiltPct = 1 - Math.abs(tilt) / MAX_TILT;
