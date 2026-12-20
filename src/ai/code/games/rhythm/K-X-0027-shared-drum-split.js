@@ -31,18 +31,29 @@
   var ok = false;
 
   var seq, round, hits, misses, beatT, resolved, score;
-  var done, endWait, finished, ready, hitStop, shake, flashSide;
+  var done, endWait, finished, ready, hitStop, flashTime, strikeSide;
 
   function txt(str, x, y, sz, color, align) {
     game.draw.text(str, x + 2, y + 3, { size: sz, color: C.ink, bold: true, align: align || 'center' });
     game.draw.text(str, x, y, { size: sz, color: color, bold: true, align: align || 'center' });
   }
 
-  var DRUMMER = ['.##.', '####', '.##.'];
+  var DRUMMER = ['...hhh...', '...hhh...', '..bbbbb..', '.bhbbbhb.', '...bbb...', '..bwbwb..', '..b...b..'];
 
   function bg() {
     game.draw.gradient(0, H, [[0, C.bg2], [1, C.bg]]);
-    game.draw.rect(0, H * 0.3, W, 8, '#00000030');
+    for (var post = 0; post < 2; post++) {
+      var x = W * (post ? 0.91 : 0.09);
+      game.draw.rect(x - 16, H * 0.18, 32, H * 0.77, '#56332a');
+      game.draw.line(x, H * 0.31, x + (post ? -145 : 145), H * 0.19, '#56332a', 21);
+    }
+    for (var i = 0; i < 6; i++) {
+      var x = W * (0.13 + i * 0.147), y = H * 0.25 + Math.sin(i * 0.62) * 35;
+      game.draw.line(x, H * 0.18, x, y, '#83684b', 4);
+      game.draw.circle(x, y + 24, 54, '#f29a44', 0.11);
+      game.draw.rect(x - 23, y, 46, 57, '#bc6040');
+      game.draw.rect(x - 11, y + 5, 22, 47, '#f4ba6b');
+    }
   }
 
   function beatDur(i) { return Math.max(0.75, DURS_BASE - i * 0.035); }
@@ -57,24 +68,37 @@
     }
   }
 
-  function drawDrum(litSide, hot) {
-    game.draw.circle(LX, DY, 150, litSide === 'L' && hot ? C.white : (litSide === 'L' ? C.hotL : C.drum));
-    game.draw.circle(LX, DY, 150, C.drumEdge, 0);
-    game.draw.circle(RXp, DY, 150, litSide === 'R' && hot ? C.white : (litSide === 'R' ? C.hotR : C.drum));
-    game.draw.circle(RXp, DY, 150, C.drumEdge, 0);
-    game.draw.rect(W * 0.5 - 4, DY - 150, 8, 300, C.drumEdge);
-    game.draw.sprite(DRUMMER, { '#': C.hotL }, LX, H * 0.85, 16, { anchor: 'center' });
-    game.draw.sprite(DRUMMER, { '#': C.hotR }, RXp, H * 0.85, 16, { anchor: 'center' });
+  function drawDrum(litSide, strikeSide, progress) {
+    var center = W * 0.5;
+    game.draw.circle(center, DY + 82, 327, C.drumEdge);
+    game.draw.circle(center, DY + 40, 327, C.drum);
+    for (var bolt = 0; bolt < 18; bolt++) {
+      var angle = Math.PI * 2 * bolt / 18;
+      game.draw.circle(center + Math.cos(angle) * 310, DY + 40 + Math.sin(angle) * 310, 10, '#b18950');
+    }
+    game.draw.circle(center, DY + 40, 289, '#d6ab79');
+    game.draw.circle(center, DY + 29, 270, '#ead0ad');
+    game.draw.line(center, DY - 183, center, DY + 239, '#a48160', 6);
+    for (var i = 0; i < 2; i++) {
+      var x = i ? RXp : LX, side = i ? 'R' : 'L', color = i ? C.hotR : C.hotL;
+      if (litSide === side || strikeSide === side) {
+        var radius = 30 + Math.min(1, progress) * 82;
+        game.draw.circle(x, DY + 35, 113, color, 0.36);
+        game.draw.circle(x, DY + 35, radius, strikeSide === side || progress >= 0.8 ? C.white : color, 0.85);
+      }
+      game.draw.sprite(DRUMMER, { h: '#d8a782', b: color, w: C.white }, x, H * 0.79, 22, { anchor: 'center' });
+      game.draw.line(x, H * 0.76, x + (i ? -47 : 47), H * (strikeSide === side ? 0.62 : 0.69), '#ceab7a', 14);
+    }
   }
 
   function initGame() {
     buildSeq(); round = 0; hits = 0; misses = 0; beatT = 0; resolved = false; score = 0;
     done = false; endWait = 0; finished = false;
-    ready = 0.8; hitStop = 0; shake = 0; flashSide = 0;
+    ready = 0.8; hitStop = 0; flashTime = 0; strikeSide = null;
   }
 
   function resolveTap(x) {
-    if (state !== S.PLAYING || ready > 0 || done || finished || resolved) return;
+    if (state !== S.PLAYING || ready > 0 || hitStop > 0 || done || finished || resolved) return;
     resolved = true;
     var side = x < W * 0.5 ? 'L' : 'R';
     var dur = beatDur(round);
@@ -82,11 +106,11 @@
     var wantSide = seq[round];
     var px = wantSide === 'L' ? LX : RXp;
     if (side === wantSide && ratio >= 0.8 && ratio <= 1.25) {
-      hits++; score += 100; flashSide = 0.15; hitStop = 0.08;
+      hits++; score += 100; flashTime = 0.15; strikeSide = wantSide; hitStop = 0.08;
       game.feedback.good(px, DY, { text: ratio >= 0.9 && ratio <= 1.1 ? 'PERFECT' : 'GOOD', color: C.gold });
-      if (hits === Math.ceil(TOTAL / 2)) { game.fx.popup('HALFWAY!', W / 2, DY - 220, { color: C.gold, size: 34 }); game.audio.play('se_milestone', 0.4); }
+      game.audio.tone(side === 'L' ? 105 : 148, 0.16, { wave: 'triangle', volume: 0.28 });
     } else {
-      misses++; hitStop = 0.25; shake = 0.2;
+      misses++; hitStop = 0.25;
       game.feedback.bad(px, DY, { text: 'MISS' });
     }
     advance();
@@ -99,10 +123,11 @@
     beatT = 0; resolved = false;
   }
 
-  game.onTap(function(x, y) {
+  game.onPress(function(x) { resolveTap(x); });
+
+  game.onTap(function() {
     if (state === S.ATTRACT) { game.audio.play('se_coin'); state = S.PLAYING; initGame(); return; }
     if (state === S.RESULT) { state = S.ATTRACT; initGame(); demo.t = 0; return; }
-    if (state === S.PLAYING) { game.audio.play('se_tap', 0.04); resolveTap(x); }
   });
 
   function finish() {
@@ -122,17 +147,19 @@
     var px = demo.side === 'L' ? LX : RXp;
     demo.gx = px + Math.sin(game.time.elapsed * 2.4) * 10;
     demo.gy = DY + Math.cos(game.time.elapsed * 2.0) * 8;
-    var ratio = cyc / 1.5;
+    var ratio = cyc / 1.35;
     demo.press = ratio > 0.85 && ratio < 1.0;
-    if (demo.press && !demo.did) { demo.did = true; flashSide = 0.15; game.feedback.good(px, DY, { text: 'PERFECT', color: C.gold, sound: 'se_good', volume: 0.2 }); }
+    if (demo.press && !demo.did) { demo.did = true; flashTime = 0.15; strikeSide = demo.side; game.feedback.good(px, DY, { text: 'PERFECT', color: C.gold }); }
   }
 
   game.onUpdate(function(dt) {
+    flashTime = Math.max(0, flashTime - dt);
     if (state === S.ATTRACT) {
       if (round === undefined) initGame();
       bg();
       stepDemo(dt);
-      drawDrum(demo.side, flashSide > 0);
+      drawDrum(demo.side, flashTime > 0 ? strikeSide : null, beatT / 1.35);
+      txt('光が広がったら、その側を叩く', W / 2, H * 0.88, 42, C.white);
       game.draw.hand(demo.gx, demo.gy, { press: demo.press, scale: 16 });
       txt(GAME_TITLE, W / 2, H * 0.08, 44, C.white);
       txt('BEST ' + (game.best > 0 ? game.best : '-'), W / 2, H * 0.12, 24, C.gold);
@@ -146,10 +173,10 @@
 
     if (state === S.RESULT) {
       bg();
-      drawDrum(null, false);
+      drawDrum(null, null, 0);
       txt(ok ? 'CLEAR' : 'GAME OVER', W / 2, H * 0.08, 48, ok ? C.good : C.bad);
       txt(hits + ' / ' + TOTAL, W / 2, H * 0.13, 30, C.gold);
-      if (!ok) txt('あと' + (MISS_LIMIT - misses) + '!', W / 2, H * 0.18, 22, C.white);
+      if (!ok) txt('あと' + (TOTAL - hits) + '打', W / 2, H * 0.18, 22, C.white);
       if (Math.floor(game.time.elapsed * 2) % 2 === 0) txt('TAP TO CONTINUE', W / 2, H * 0.95, 26, C.white);
       return;
     }
@@ -169,18 +196,16 @@
     } else if (!finished) {
       beatT += dt;
       var dur = beatDur(round);
-      if (beatT / dur > 1.35 && !resolved) {
-        resolved = true; misses++; hitStop = 0.25; shake = 0.2;
+      if (beatT / dur > 1.25 && !resolved) {
+        resolved = true; misses++; hitStop = 0.25;
         var wantSide = seq[round];
         game.feedback.bad(wantSide === 'L' ? LX : RXp, DY, { text: 'MISS' });
         advance();
       }
     }
-    if (flashSide > 0) flashSide -= dt;
-    if (shake > 0) shake -= dt;
 
     bg();
-    drawDrum(finished ? null : seq[round], flashSide > 0);
+    drawDrum(finished ? null : seq[round], flashTime > 0 ? strikeSide : null, finished ? 0 : beatT / beatDur(round));
 
     txt(hits + ' / ' + TOTAL, W / 2, H * 0.06, 32, C.white);
     game.draw.rect(60, 150, W - 120, 16, C.ink, 0.5);
@@ -189,7 +214,6 @@
   });
 
   game.onStart(function() {
-    game.audio.melody([['G3', 0.2], ['G3', 0.2], ['D4', 0.2], ['G4', 0.4]], { tempo: 150, wave: 'square', volume: 0.06, loop: true });
     state = S.ATTRACT;
     initGame();
   });

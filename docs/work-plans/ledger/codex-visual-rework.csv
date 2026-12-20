@@ -325,3 +325,5 @@ rhythm/K-X-0016-duet-mirror-strings.js,needs_review,木製の双弦と押さえ�
 rhythm/K-X-0016v2-bamboo-xylo-hand-echo.js,needs_review,工房の竹筒に節を描画・左右の打面と手本と返しの表示・竹の打音を調整,Chromiumで描画確認・4ラウンドの単一モードで単体5800円は未達・100円は実プレイヤー未評価,両手打ちを含む14打全PERFECT・誤入力と無操作は各4ミスで失敗,unverified
 rhythm/K-X-0016v3-onsen-hall-koto-dyad.js,needs_review,障子越しの山と露天風呂・木製の箏・二本指と見送りの案内・箏の弦音を調整,約14秒の単一モードで単体5800円は未達・100円は実プレイヤー未評価,Chromiumで9和音全PERFECTかつ5単音見送り・片指と無操作は各4ミスで失敗,unverified
 rhythm/K-X-0039-firefly-pattern-recall.js,needs_review,月夜の草原と蛍の発光・指揮者の拍手・見本と再現の案内を追加し初打が判定窓を越える不具合を修正,短い4拍の単一モードで単体5800円は未達・100円は実プレイヤー未評価,Chromiumで4拍成功・早押しと無操作で失敗・対象スモーク合格,unverified
+rhythm/K-X-0037-blind-bell-strike.js,needs_review,暗い鐘楼と撞木と目隠しの打ち手・鐘の倍音と打撃音を分離・押した瞬間で判定,5打の単一モードで単体5800円は未達・100円は実プレイヤー未評価,Chromiumで5打成功・早押しと無操作で失敗・対象スモーク合格,unverified
+rhythm/K-X-0027-shared-drum-split.js,needs_review,祭り櫓と提灯・一枚の太鼓皮を左右で分担・光の伸びと打音で左右を案内・押した瞬間で判定,10打の単一モードで単体5800円は未達・100円は実プレイヤー未評価,Chromiumで10打成功・逆側と無操作で失敗・対象スモーク合格,unverified
