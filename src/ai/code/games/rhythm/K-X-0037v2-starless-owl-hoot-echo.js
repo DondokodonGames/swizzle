@@ -22,7 +22,6 @@ var STYLE = { bg: ['#03040a', '#0c1426'], main: ['#5a4632', '#1c3a2a', '#c8b48c'
   };
   // 声の高さごとの色(0=低い 1=中 2=高い)
   var PCOL = ['#b07aff', '#6ae0a0', '#7ad8ff'];
-  var PNOTE = ['G4', 'D5', 'A5'];
   var PFREQ = [392, 587, 880];
 
   var GAME_TITLE = 'OWL ECHO';
@@ -188,7 +187,7 @@ var STYLE = { bg: ['#03040a', '#0c1426'], main: ['#5a4632', '#1c3a2a', '#c8b48c'
       var cs = FIRST + r * 8, rs = cs + 4;
       for (var i = 0; i < rounds[r].length; i++) {
         var sl = rounds[r][i][0], p = rounds[r][i][1];
-        calls.push({ t: (cs + sl / 2) * SPB, p: p, r: r, sounded: false, cued: false });
+        calls.push({ t: (cs + sl / 2) * SPB, p: p, r: r, sounded: false });
         resp.push({ t: (rs + sl / 2) * SPB, p: p, r: r, sl: sl, res: 0, n: idx++ });
       }
     }
@@ -224,14 +223,12 @@ var STYLE = { bg: ['#03040a', '#0c1426'], main: ['#5a4632', '#1c3a2a', '#c8b48c'
         bass: b % 4 === 0 ? [[BASS[bar % 4], 3.6], ['R', 0.4]] : [['R', 1]], bassWave: 'sine', bassVolume: 0.1
       });
     }
-    // 親の声(拍クロックに合わせて先に予約)
-    for (var i = 0; i < run.calls.length; i++) {
-      var c = run.calls[i];
-      if (!c.cued && run.clock + LEAD >= c.t) {
-        c.cued = true;
-        if (!run.demo) game.audio.melody([[PNOTE[c.p], 0.45]], { tempo: BPM, wave: 'sine', volume: 0.22, bass: [[PNOTE[c.p].replace(/\d/, function (d) { return String(+d - 1); }), 0.3]], bassWave: 'triangle', bassVolume: 0.05 });
-      }
-    }
+  }
+
+  function owlVoice(p, parent) {
+    var pitch = PFREQ[p];
+    sfx(pitch, 0.19, { wave: 'sine', volume: parent ? 0.25 : 0.18, slide: -pitch * 0.07 });
+    sfx(pitch * 2, 0.045, { wave: 'triangle', volume: 0.026 });
   }
 
   function onBeat(b) {
@@ -274,6 +271,7 @@ var STYLE = { bg: ['#03040a', '#0c1426'], main: ['#5a4632', '#1c3a2a', '#c8b48c'
         c.sounded = true;
         run.parentHoot = 0.22;
         echo(c.p, 0);
+        owlVoice(c.p, true);
       }
     }
   }
@@ -298,7 +296,7 @@ var STYLE = { bg: ['#03040a', '#0c1426'], main: ['#5a4632', '#1c3a2a', '#c8b48c'
     }
     run.chickHoot = 0.2;
     echo(p, 1);
-    sfx(PFREQ[p], 0.18, { wave: 'triangle', volume: 0.16, slide: PFREQ[p] * 0.06 });
+    owlVoice(p, false);
     if (!near) {
       if (run.extraCD > 0) return 'none';
       run.extraCD = E8;
@@ -384,10 +382,11 @@ var STYLE = { bg: ['#03040a', '#0c1426'], main: ['#5a4632', '#1c3a2a', '#c8b48c'
 
   // ── 入力 ─────────────────────────────────────────
   function padOf(y) {
-    if (y < PAD_TOP - 20) return -1;
-    var k = Math.floor((y - PAD_TOP) / (PAD_H + PAD_GAP));
-    k = Math.max(0, Math.min(2, k));
-    return 2 - k;
+    for (var p = 2; p >= 0; p--) {
+      var top = padY(p);
+      if (y >= top && y <= top + PAD_H) return p;
+    }
+    return -1;
   }
   game.onTap(function (x, y) {
     if (state === S.ATTRACT) { game.audio.play('se_coin'); state = S.PLAYING; run = newRun(false); return; }
@@ -420,24 +419,30 @@ var STYLE = { bg: ['#03040a', '#0c1426'], main: ['#5a4632', '#1c3a2a', '#c8b48c'
   function drawForest() {
     var t = game.time.elapsed;
     game.draw.gradient(230, PAD_TOP, [[0, C.sky0], [0.7, C.sky1], [1, '#060a14']]);
-    // 遠くの木立(奥の立方体の柱、ゆっくり霧が流れる)
-    for (var i = 0; i < 7; i++) {
-      var fx = 80 + i * 160 + Math.sin(i * 2.3) * 30;
-      for (var k = 0; k < 4 + (i % 3); k++) cube(fx, 1110 - k * 36, 6, MOSS);
+    // Layer silhouettes to leave an open listening space between the two owls.
+    for (var i = 0; i < 14; i++) {
+      var x = 30 + i * 81, y = 465 + (i * 91) % 350;
+      var trunk = 14 + (i % 4) * 4;
+      game.draw.rect(x, y - 145, trunk, 1190 - y, '#243940', 0.58);
+      game.draw.line(x, y + 78, x - 51, y + 20, '#243940', 12);
+      game.draw.line(x, y + 32, x + 47, y - 72, '#243940', 11);
+      for (var leaf = 0; leaf < 4; leaf++) cube(x + leaf * 18 - 27, y - 90 + leaf % 2 * 21, 6, MOSS);
     }
-    game.draw.rect(0, 860 + Math.sin(t * 0.6) * 12, W, 60, '#24304a', 0.16);
-    // 地面(等角に並べた苔の立方体)
+    for (var m = 0; m < 3; m++) {
+      game.draw.rect(0, 930 + 58 * m + Math.sin(t * 0.7 + m) * 18, W, 32, '#547184', 0.16);
+    }
     for (var row = 0; row < 3; row++) {
       for (var col = -1; col < 12; col++) cube(col * 96 + (row % 2) * 48, 1170 + row * 26, 8, MOSS);
     }
-    // 左の大木(親の止まり木)
-    for (var a = 0; a < 9; a++) cube(170, 1140 - a * 54, 9, BARK);
-    for (var b = 0; b < 3; b++) cube(230 + b * 54, PARENT_Y + 92 + b * 27, 9, BARK);
-    for (var c = 0; c < 8; c++) cube(100 + (c % 4) * 100, 520 - Math.floor(c / 4) * 60 + (c % 2) * 30, 10, LEAF);
-    // 右の若木(子の止まり木)
-    for (var d = 0; d < 6; d++) cube(930, 1140 - d * 54, 8, BARK);
-    for (var e = 0; e < 2; e++) cube(870 - e * 48, CHICK_Y + 72 + e * 24, 8, BARK);
-    for (var f = 0; f < 6; f++) cube(820 + (f % 3) * 90, 720 - Math.floor(f / 3) * 54 + (f % 2) * 26, 9, LEAF);
+    for (var i = 0; i < 2; i++) {
+      var x = i === 0 ? 170 : 930, y = i === 0 ? PARENT_Y : CHICK_Y;
+      var birdX = i === 0 ? PARENT_X : CHICK_X;
+      game.draw.line(x - 25, 1210, x + 22, y - 280, '#291f21', 80);
+      game.draw.line(x - 47, 1200, x - 2, y - 260, '#71523d', 16);
+      game.draw.line(x, y + 112, birdX, y + 55, '#322624', 44);
+      game.draw.line(x, y + 99, birdX, y + 47, '#78604c', 11);
+      for (var c = 0; c < 8; c++) cube(x - 136 + c % 4 * 91, y - 245 - Math.floor(c / 4) * 64 + c % 2 * 29, 9, LEAF);
+    }
   }
 
   function drawEchoes(dt) {
@@ -504,6 +509,9 @@ var STYLE = { bg: ['#03040a', '#0c1426'], main: ['#5a4632', '#1c3a2a', '#c8b48c'
     var who = resp ? 1 : call ? 0 : -1;
     game.draw.rect(30, BEAT_Y - 70, 120, 130, who === 0 ? C.blue : who === 1 ? C.amber : C.dim, 0.35);
     game.draw.sprite(who === 1 ? CHICK_IDLE : OWL_IDLE, who === 1 ? CHICK_PAL : OWL_PAL, 90, BEAT_Y - 4, who === 1 ? 7 : 5, { anchor: 'center' });
+    if (!run.over && (resp || call)) {
+      label(resp ? '返す · 同じ高さ、同じ拍' : '聴く · 高さと間を覚える', CX, BEAT_Y - 95, 42, resp ? C.amber : C.blue);
+    }
     for (var k = 0; k < 8; k++) {
       var x = 250 + k * 106;
       var head = k % 2 === 0;
@@ -525,7 +533,9 @@ var STYLE = { bg: ['#03040a', '#0c1426'], main: ['#5a4632', '#1c3a2a', '#c8b48c'
       var y = padY(p);
       var on = live && !run.over;
       game.draw.rect(20, y, W - 40, PAD_H, on ? shade(PCOL[p], 0.22) : '#0c1020');
-      for (var k = 0; k < 9; k++) cube(100 + k * 110, y + PAD_H / 2 + (k % 2) * 6, 8, on ? PAD_PAL[p] : PAD_DIM[p]);
+      game.draw.rect(26, y + 6, W - 52, 8, PCOL[p], on ? 0.58 : 0.18);
+      for (var k = 0; k <= p; k++) cube(W - 156 - k * 42, y + PAD_H / 2, 6, on ? PAD_PAL[p] : PAD_DIM[p]);
+      label(['低い声', '中の声', '高い声'][p], CX, y + PAD_H * 0.66, 45, on ? C.white : '#acb7d6');
       if (pressP === p) game.draw.rect(20, y, W - 40, PAD_H, C.white, 0.18);
       // 高さの目印: 上の段ほど高い位置に羽根
       game.draw.sprite(FEATHER, { w: PCOL[p], B: shade(PCOL[p], 0.5) }, 60, y + 30 + (2 - p) * 30, 8, { anchor: 'center' });

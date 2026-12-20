@@ -337,3 +337,4 @@ rhythm/K-X-0029-panel-knob-curve.js,needs_review,演奏用金属パネルと操�
 rhythm/K-X-0038v3-snowstorm-bell-trail.js,needs_review,雪山の稜線と山小屋の煙・雪の足音・吹雪の前後で鈴と足あとを案内し吹雪中も足あとを識別可能にした,約20秒の固定コースで単体5800円は未達・100円は実プレイヤー未評価,Chromiumで28歩全PERFECTうち吹雪8歩・コース逸脱と無操作は5ミスで失敗・短縮スモーク合格,unverified
 rhythm/K-X-0035-conduit-pulse-hold.js,needs_review,嵐の送電塔と技師と街の点灯・タップ音と通電音・帯の先頭で押して終点で離す判定と指IDを追加,短い固定8区画で単体5800円は未達・100円は実プレイヤー未評価,Chromiumでタップ4と長押し4で成功・早離しと無操作で失敗・対象スモーク合格,unverified
 rhythm/K-X-0036v2-drawbridge-brake-hold.js,needs_review,夕暮れの河口と船と橋桁の補強材・左右レバーと押す離す合図・停電中の拍数と指IDによる解放判定を追加,約15秒の固定譜面で単体5800円は未達・100円は実プレイヤー未評価,Chromiumで6回全PERFECTうち停電2回・早離しと無操作は4ミスで失敗・短縮スモーク合格,unverified
+rhythm/K-X-0037v2-starless-owl-hoot-echo.js,needs_review,夜の森を立体的な木立に描き直し親子の声の音色と高さを統一・聴く返すと三つの音高を表示,約19秒の固定譜面で単体5800円は未達・100円は実プレイヤー未評価,Chromiumで15声全PERFECTと4ラウンド成功・音高違いと無操作は4ミスで失敗・短縮スモーク合格,unverified
