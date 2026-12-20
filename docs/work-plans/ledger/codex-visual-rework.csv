@@ -323,3 +323,4 @@ rhythm/K-X-0015-freeform-break-beat.js,needs_review,舞台照明とダンサー�
 rhythm/K-X-0015v2-runway-back-stage-pose.js,needs_review,舞台袖の幕と左右ラベルを描画・待つと押すと保つと離す案内・シャッター音を調整,Chromiumで描画確認・約14秒の単一モードで単体5800円は未達・100円は実プレイヤー未評価,5ポーズ10判定全PERFECT・早離しと無操作は各4ミスで失敗,unverified
 rhythm/K-X-0015v3-neon-calligraphy-stage-ma.js,needs_review,舞台の照明架台と紙の繊維を描画・書く間と墨を待つ合図・筆音を変更,Chromiumで描画確認・約14秒の単一モードで単体5800円は未達・100円は実プレイヤー未評価,8筆全PERFECTと待ち3回・連打と無操作は各4ミスで失敗,unverified
 rhythm/K-X-0016-duet-mirror-strings.js,needs_review,木製の双弦と押さえる側と弾く側の表示・手本と入力の音を一致・押し離しの二重判定と見本の初期化を修正,Chromiumで描画確認・5音の単一モードで単体5800円は未達・100円は実プレイヤー未評価,二本指の和音を含め5音成功・誤入力と無操作で失敗,unverified
+rhythm/K-X-0016v2-bamboo-xylo-hand-echo.js,needs_review,工房の竹筒に節を描画・左右の打面と手本と返しの表示・竹の打音を調整,Chromiumで描画確認・4ラウンドの単一モードで単体5800円は未達・100円は実プレイヤー未評価,両手打ちを含む14打全PERFECT・誤入力と無操作は各4ミスで失敗,unverified
