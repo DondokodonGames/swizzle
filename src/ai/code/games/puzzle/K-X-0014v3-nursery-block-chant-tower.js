@@ -173,6 +173,7 @@ var STYLE = { bg: ['#d2cea6', '#a6a888'], main: ['#b65a4c', '#5672a0', '#c4a23e'
 
   function addHit(n, perfect, off) {
     n.res = 'ok'; placed++;
+    sfx(165, 0.075, { wave: 'triangle', volume: 0.10, slide: -65 });
     combo++; if (combo > maxCombo) maxCombo = combo;
     if (perfect) perfects++; else goods++;
     var silent = isBreakBar(n.round * 2 + 1);
@@ -298,6 +299,8 @@ var STYLE = { bg: ['#d2cea6', '#a6a888'], main: ['#b65a4c', '#5672a0', '#c4a23e'
     game.draw.rect(cx - w / 2 - 5 * s, cy - h / 2 - 5 * s, w + 10 * s, h + 10 * s, ink, a);
     game.draw.rect(cx - w / 2, cy - h / 2, w, h, col, a);
     if (white) return;
+    game.draw.line(cx - w / 2 + 5 * s, cy - h / 2 + 5 * s, cx + w / 2 - 5 * s, cy - h / 2 + 5 * s, LIGHT, 3 * s, 0.58 * a);
+    game.draw.line(cx + w / 2 - 5 * s, cy - h / 2 + 8 * s, cx + w / 2 - 5 * s, cy + h / 2, DARK, 6 * s, 0.25 * a);
     if (kind === 0) {
       game.draw.circle(cx, cy, h * 0.3, mark, a);
     } else if (kind === 1) {
@@ -323,6 +326,10 @@ var STYLE = { bg: ['#d2cea6', '#a6a888'], main: ['#b65a4c', '#5672a0', '#c4a23e'
     game.draw.circle(160 + Math.sin(t * 0.6) * 3, 420, 56, '#7f9a72');
     game.draw.circle(270, 430, 44, '#8fa880');
     game.draw.rect(206, 282, 8, 176, DARK);
+    game.draw.rect(60, 461, 300, 18, '#84674c');
+    game.draw.line(83, 391, 330, 294, '#f2efce', 5, 0.48);
+    game.draw.rect(0, 622, W, 14, '#b7a17b', 0.67);
+    for (var panel = 0; panel < 8; panel++) game.draw.rect(panel * 144 + 20, 636, 5, 730, '#ad9578', 0.26);
     // 背比べの柱(ゴールの印)
     game.draw.rect(910, FLOOR_Y - totalBlocks * BH - 40, 70, totalBlocks * BH + 40, '#c9b88a');
     for (var m = 0; m <= totalBlocks; m++) {
@@ -464,6 +471,11 @@ var STYLE = { bg: ['#d2cea6', '#a6a888'], main: ['#b65a4c', '#5672a0', '#c4a23e'
     drawPeople();
     drawChant();
     drawBins(gi);
+    if (state === S.PLAYING && !over) {
+      var bar = Math.floor(songT / BAR);
+      var cue = bar % 2 === 0 ? '先生の積み木の順を覚える' : isDarkBar(bar) ? '拍を数えて同じ順に積む' : '拍に合わせて同じ順に積む';
+      txt(cue, W / 2, H - 48, 43, LIGHT);
+    }
     if (judgeT > 0) txt(judgeW, TOWER_X - 40, Math.round(H * 0.4), judgeW === 'MISS' ? 84 : 66, judgeW === 'MISS' ? '#d86a5a' : LIGHT);
   }
 
