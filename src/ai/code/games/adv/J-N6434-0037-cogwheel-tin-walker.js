@@ -13,7 +13,7 @@
   var W = game.canvas.width;
   var H = game.canvas.height;
 
-  // 70s VECTOR: 暗い地に発光する線画。塗りは最小限(人形とネジの小さな光点のみ)
+  // 博覧会の深い青の展示台に、真鍮とブリキの輪郭を重ねる
   var STYLE = { bg: ['#01030c', '#06102a', '#0b1a3a'], main: ['#7cf7ff', '#3a9fd0', '#1b4a70'], accent: ['#fff36b', '#ff4f6d'] };
   var C = { bg1: STYLE.bg[0], bg2: STYLE.bg[1], bg3: STYLE.bg[2], cyan: STYLE.main[0], blue: STYLE.main[1], dim: STYLE.main[2], yellow: STYLE.accent[0], red: STYLE.accent[1], white: '#e8ffff', green: '#7dff9a' };
 
@@ -28,13 +28,17 @@
   var S = { ATTRACT: 0, PLAYING: 1, RESULT: 2 };
   var state = S.ATTRACT;
 
-  var WALKER_A = ['p......p', '.pppppp.', '...hh...', '...##...', '..####..', '...##...', '..#..#..'];
-  var WALKER_B = ['.p....p.', 'p.pppp.p', '...hh...', '...##...', '..####..', '...##...', '...##...'];
-  var WALKER_PAL = { 'p': '#fff36b', 'h': '#e8ffff', '#': '#7cf7ff' };
+  var WALKER_A = [
+    '.....aa.....', '.....mm.....', '....mmmd....', '....meed....',
+    '....mmmd....', '.am.tttt.ma.', '..adtaatda..', '....tttd....',
+    '....aaaa....', '....m..m....', '...mm..mm...', '...aa..aa...'
+  ];
+  var WALKER_B = WALKER_A.slice(0, 9).concat(['....mm.m....', '...mm..mm...', '..aa....aa..']);
+  var WALKER_PAL = { m: '#bdd4d8', d: '#647e91', e: '#172b41', t: '#538e9b', a: '#edb773' };
   var BOLT = ['.#.', '###', '.#.'];
 
   var gearA, omega, dirSign, revT, revWarn, theta, cool, steps, stumbles, bolts, boltsGot, timeLeft, total;
-  var ready, hitStop, finished, ok, done, endWait, fallY, stepFlash, milestone, wob;
+  var ready, hitStop, finished, ok, done, endWait, fallY, stepFlash, milestone, wob, stepOffset;
 
   function txt(str, x, y, sz, color, align) {
     game.draw.text(str, x, y, { size: sz, color: color, bold: true, align: align || 'center' });
@@ -46,7 +50,7 @@
     bolts = [];
     for (var i = 0; i < 4; i++) bolts.push({ a: i * Math.PI / 2 + 0.6, got: false });
     timeLeft = TIME_LIMIT; ready = 0.8; hitStop = 0; finished = false; ok = false; done = false; endWait = 0;
-    fallY = 0; stepFlash = 0; milestone = false; wob = 0;
+    fallY = 0; stepFlash = 0; stepOffset = 0; milestone = false; wob = 0;
   }
 
   function stepTap() {
@@ -58,25 +62,30 @@
       wob = 0.3;
       var p = walkerPos();
       game.feedback.bad(p.x, p.y - 80, { text: 'MISS', shake: 6, volume: 0.25 });
+      if (state === S.PLAYING) game.audio.tone(170, 0.12, { wave: 'triangle', volume: 0.13, slide: -65 });
       cool = COOLDOWN * 0.6;
       return;
     }
     theta -= dirSign * STEP;
+    stepOffset = dirSign * STEP;
     cool = COOLDOWN; steps++; stepFlash = 0.18;
     var q = walkerPos();
     if (Math.abs(theta) < 0.12) game.feedback.good(q.x, q.y - 90, { text: 'NICE', color: C.green, size: 40, volume: 0.2 });
-    if (state === S.PLAYING) game.audio.tone(steps % 2 ? 'C5' : 'E5', 0.05, { wave: 'square', volume: 0.05 });
+    if (state === S.PLAYING) game.audio.tone(steps % 2 ? 392 : 494, 0.09, { wave: 'triangle', volume: 0.10 });
   }
 
   function walkerPos() {
-    var a = -Math.PI / 2 + theta;
+    var a = -Math.PI / 2 + theta + stepOffset * Math.max(0, stepFlash / 0.18);
     var rr = R + 44;
     return { x: CX + Math.cos(a) * rr, y: CY + Math.sin(a) * rr - 40 + fallY };
   }
 
   function simulate(dt) {
     total += dt;
-    if (cool > 0) cool -= dt;
+    if (cool > 0) {
+      cool -= dt;
+      if (cool <= 0 && state === S.PLAYING) game.audio.tone(785, 0.08, { wave: 'sine', volume: 0.08 });
+    }
     if (stepFlash > 0) stepFlash -= dt;
     if (wob > 0) wob -= dt;
     // 回転: 速くなり、ときどき逆回転(0.6秒前に予告)
@@ -87,7 +96,10 @@
       if (state === S.PLAYING) game.audio.tone('A4', 0.1, { wave: 'sawtooth', volume: 0.04 });
     }
     if (revWarn > 0) revWarn -= dt;
-    if (revT <= 0) { dirSign = -dirSign; revT = game.random(2.2, 3.4); revWarn = 0; }
+    if (revT <= 0) {
+      dirSign = -dirSign; revT = game.random(2.2, 3.4); revWarn = 0;
+      if (state === S.PLAYING) game.audio.tone(324, 0.2, { wave: 'triangle', volume: 0.12, slide: -95 });
+    }
     var w = dirSign * omega;
     gearA += w * dt;
     theta += w * dt;
@@ -120,6 +132,14 @@
     var t = game.time.elapsed;
     game.draw.gradient(0, H, [[0, C.bg3], [0.5, C.bg2], [1, C.bg1]]);
     game.draw.rect(0, 0, W, H, C.cyan, 0.02 + 0.02 * Math.sin(t * 1.3));
+    for (var col = 0; col < 5; col++) {
+      var px = 90 + col * 225;
+      game.draw.line(px, H * 0.16, px, H * 0.77, '#273d56', 16);
+      game.draw.line(px - 6, H * 0.16, px - 6, H * 0.77, '#3a5468', 5);
+      for (var rivet = 0; rivet < 6; rivet++) game.draw.circle(px, H * 0.25 + rivet * 165, 5, '#8d7774', 0.6);
+    }
+    game.draw.rect(0, H * 0.785, W, 20, '#697780');
+    game.draw.rect(0, H * 0.795, W, 37, '#273342');
     // 遠景のワイヤーフレームの小歯車
     for (var g = 0; g < 3; g++) {
       var gx = g === 1 ? W * 0.85 : W * 0.12 + g * 20, gy = H * (0.22 + g * 0.08);
@@ -141,18 +161,27 @@
 
   function drawGear() {
     var t = game.time.elapsed;
-    // グロー(太い線を薄く→細い線を明るく)
-    ring(CX, CY, R, TEETH, gearA, C.blue, 12);
-    ring(CX, CY, R, TEETH, gearA, C.cyan, 4);
+    game.draw.circle(CX, CY + 32, R - 5, '#131d2b');
+    ring(CX, CY + 27, R, TEETH, gearA, '#624a49', 19);
+    game.draw.circle(CX, CY, R, '#8f6560');
+    game.draw.circle(CX, CY, R - 19, '#c49461');
+    game.draw.circle(CX, CY, R - 51, '#1b3245');
+    ring(CX, CY, R, TEETH, gearA, '#a07357', 21);
+    ring(CX, CY, R, TEETH, gearA, '#f1be83', 6);
     for (var k = 0; k < 6; k++) {
       var a = gearA + k * Math.PI / 3;
-      game.draw.line(CX, CY, CX + Math.cos(a) * (R - 20), CY + Math.sin(a) * (R - 20), C.blue, 3);
+      var x = CX + Math.cos(a) * (R - 35), y = CY + Math.sin(a) * (R - 35);
+      game.draw.line(CX, CY, x, y, '#a7785e', 44);
+      game.draw.line(CX, CY - 7, x, y - 7, '#dfab78', 8);
+      game.draw.circle(x, y, 10, '#514251');
     }
-    ring(CX, CY, 60, 8, -gearA * 2, C.cyan, 3);
+    game.draw.circle(CX, CY, 73, '#b4876b');
+    game.draw.circle(CX, CY, 48, '#26384c');
+    ring(CX, CY, 37, 6, gearA, '#e4b78a', 6);
     // 回転方向の矢印(逆回転の予告で赤く点滅)
-    var warn = revWarn > 0 && Math.floor(t * 12) % 2 === 0;
+    var warn = revWarn > 0;
     var col = warn ? C.red : C.cyan;
-    var dir = warn ? -dirSign : dirSign;
+    var dir = dirSign;
     for (var j = 0; j < 3; j++) {
       var aa = -Math.PI / 2 + Math.PI * 2 / 3 * j + gearA * 0.2;
       var rr = R * 0.55;
@@ -190,7 +219,7 @@
       var ka = -Math.PI / 2 + k * Math.PI * 2 / n;
       game.draw.circle(p.x + Math.cos(ka) * 70, p.y + 40 + Math.sin(ka) * 22, on ? 6 : 3, fill >= 1 ? C.white : C.blue, on ? 0.9 : 0.4);
     }
-    game.draw.sprite(fr, WALKER_PAL, p.x + sway, p.y, 16, { anchor: 'center' });
+    game.draw.sprite(fr, WALKER_PAL, p.x + sway, p.y - 30, 15, { anchor: 'center' });
     if (finished && hitStop > 0) game.draw.circle(p.x, p.y, 100 + Math.sin(t * 30) * 8, C.white, 0.3);
   }
 
@@ -198,14 +227,17 @@
     // 親指ゾーン: 踏み込みペダル(踏める時に光る)
     var t = game.time.elapsed;
     var y0 = H * 0.86;
-    var readyNow = cool <= 0;
+    var readyNow = cool <= 0 && ready <= 0 && !finished;
     var c = readyNow ? C.green : C.dim;
+    var prompt = finished ? '' : revWarn > 0 ? 'まもなく逆回転' : dirSign > 0 ? '回転 ↻　タップで左へ' : '回転 ↺　タップで右へ';
+    txt(prompt, CX, H * 0.823, 38, revWarn > 0 ? C.yellow : C.white);
     game.draw.line(W / 2 - 200, y0, W / 2 + 200, y0, c, readyNow ? 8 : 4);
     game.draw.line(W / 2 - 200, y0 + 90, W / 2 + 200, y0 + 90, c, readyNow ? 8 : 4);
     game.draw.line(W / 2 - 200, y0, W / 2 - 200, y0 + 90, c, readyNow ? 8 : 4);
     game.draw.line(W / 2 + 200, y0, W / 2 + 200, y0 + 90, c, readyNow ? 8 : 4);
     var fill = cool > 0 ? 1 - cool / COOLDOWN : 1;
-    game.draw.line(W / 2 - 180, y0 + 45, W / 2 - 180 + 360 * fill, y0 + 45, readyNow ? C.white : C.blue, 20);
+    game.draw.line(CX - 180, y0 + 71, CX - 180 + 360 * fill, y0 + 71, readyNow ? C.green : C.blue, 8);
+    if (!finished) txt(readyNow ? '踏める' : '待つ', CX, y0 + 36, 40, readyNow ? C.green : C.white);
     if (readyNow) game.draw.circle(W / 2, y0 + 45, 50 + Math.sin(t * 10) * 6, C.green, 0.12);
   }
 
@@ -275,7 +307,7 @@
         state = S.RESULT;
         drawScene(); drawResult();
         var score = steps * 10 + boltsGot * 60 + (ok ? 300 : 0) - stumbles * 20;
-        var st = { steps: steps, stumbles: stumbles, bolts: boltsGot, seconds: Math.floor(total) };
+        var st = { steps: steps, stumbles: stumbles, bolts: boltsGot, seconds: Math.floor(ok ? TIME_LIMIT : total) };
         if (ok) game.end.success(Math.max(0, score), st); else game.end.failure(st);
         return;
       }
@@ -309,7 +341,7 @@
   function drawResult() {
     game.draw.rect(0, 0, W, H, '#000000', 0.55);
     txt(ok ? 'CLEAR' : 'GAME OVER', W / 2, H * 0.25, 96, ok ? C.green : C.red);
-    txt(Math.floor(total) + '秒', W / 2, H * 0.34, 72, C.cyan);
+    txt(Math.floor(ok ? TIME_LIMIT : total) + '秒', W / 2, H * 0.34, 72, C.cyan);
     txt('x' + boltsGot, W / 2, H * 0.4, 48, C.yellow);
     var score = Math.max(0, steps * 10 + boltsGot * 60 + (ok ? 300 : 0) - stumbles * 20);
     txt('SCORE ' + score, W / 2, H * 0.46, 48, C.white);
