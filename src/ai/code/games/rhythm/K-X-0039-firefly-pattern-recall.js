@@ -29,24 +29,40 @@
   var ok = false;
 
   var pattern, showIdx, showT, phase; // phase: 'show' | 'recall'
-  var recallIdx, recallT, waitingTap, resolvedThisBeat, solved, done, endWait, finished;
-  var ready, hitStop, shake;
+  var recallT, flash, solved, done, endWait, finished;
+  var ready, hitStop;
 
   function txt(str, x, y, sz, color, align) {
     game.draw.text(str, x + 2, y + 3, { size: sz, color: C.ink, bold: true, align: align || 'center' });
     game.draw.text(str, x, y, { size: sz, color: color, bold: true, align: align || 'center' });
   }
 
-  var CONDUCTOR = ['..##..', '.####.', '..##..', '.####.'];
-
   function bg() {
-    game.draw.gradient(0, H, [[0, C.bg2], [1, C.bg]]);
-    for (var i = 0; i < 12; i++) {
-      var sx = (i * 211) % W, sy = H * 0.15 + (i * 77) % (H * 0.5);
-      game.draw.circle(sx, sy, 4, C.fireflyDim, 0.5);
+    game.draw.gradient(0, H, [[0, '#061220'], [0.63, '#214339'], [1, C.ink]]);
+    game.draw.circle(W * 0.78, H * 0.22, 75, '#c0e4c9', 0.16);
+    game.draw.circle(W * 0.78, H * 0.22, 38, '#c0e4c9', 0.66);
+    for (var i = 0; i < 54; i++) {
+      var x = (i * 83) % W, y = H * 0.79 + (i * 29) % (H * 0.21);
+      var tip = x + Math.sin(game.time.elapsed * 1.7 + i) * 18;
+      game.draw.line(x, y, tip, y - 55 - (i * 23) % 120, i % 2 ? C.ink : C.field, 4 + i % 4);
     }
-    var bob = Math.sin(game.time.elapsed * 2.2) * 10;
-    game.draw.sprite(CONDUCTOR, { '#': C.gold }, CX, H * 0.78 + bob, 16, { anchor: 'center' });
+    // The conductor faces the flash. Hands are shown apart until the player claps.
+    var y = H * 0.75, clap = hitStop > 0 && !finished;
+    game.draw.circle(CX, y - 65, 33, '#111b29');
+    game.draw.circle(CX, y + 37, 78, '#111b29');
+    game.draw.line(CX - 48, y, CX - (clap ? 12 : 91), y - 75, '#355651', 25);
+    game.draw.line(CX + 48, y, CX + (clap ? 12 : 91), y - 75, '#355651', 25);
+  }
+
+  function drawFirefly(strength) {
+    if (strength <= 0) return;
+    game.draw.circle(CX, CY, 130, C.firefly, strength * 0.08);
+    game.draw.circle(CX, CY, 72, C.firefly, strength * 0.18);
+    var wing = Math.sin(game.time.elapsed * 38) * 10;
+    game.draw.line(CX, CY - 9, CX - 38, CY - 40 - wing, C.white, 14, strength);
+    game.draw.line(CX, CY - 9, CX + 38, CY - 40 - wing, C.white, 14, strength);
+    game.draw.circle(CX, CY, 23, C.firefly, strength);
+    game.draw.circle(CX, CY + 6, 11, C.white, strength);
   }
 
   function makePattern() {
@@ -59,42 +75,42 @@
   function initGame() {
     pattern = makePattern();
     showIdx = 0; showT = 0.5; phase = 'show';
-    recallIdx = 0; recallT = 0; waitingTap = false; resolvedThisBeat = false;
+    recallT = 0; flash = 0;
     solved = 0; done = false; endWait = 0; finished = false;
-    ready = 0.8; hitStop = 0; shake = 0;
+    ready = 0.8; hitStop = 0;
   }
 
   function fireflyFlash() {
-    game.fx.burst(CX, CY, { color: C.firefly, count: 10, speed: 220 });
-    game.audio.tone(700, 0.12, { wave: 'sine', volume: 0.3 });
+    flash = 0.17;
+    if (state === S.PLAYING) game.audio.tone(840, 0.11, { wave: 'sine', volume: 0.17 });
   }
 
   function resolveTap() {
-    if (ready > 0 || done || finished || phase !== 'recall' || !waitingTap || resolvedThisBeat) return;
-    resolvedThisBeat = true;
-    var dist = Math.abs(recallT);
-    if (dist <= WINDOW_SEC) {
-      solved++; hitStop = 0.06;
-      game.feedback.good(CX, CY, { text: 'GOOD', color: C.good });
-      game.fx.burst(CX, CY, { color: C.gold, count: 12, speed: 260 });
-      game.audio.play('se_good', 0.3);
-      if (solved === Math.ceil(BEATS / 2)) game.fx.popup('HALFWAY!', CX, CY - 260, { color: C.gold, size: 40 });
-      if (solved >= BEATS) { ok = true; finished = true; finish(); }
-    } else {
-      hitStop = 0.35; shake = 0.3;
-      game.feedback.bad(CX, CY, { text: 'MISS' });
-      game.audio.play('se_bad', 0.4);
-      ok = false; finished = true; finish();
-    }
+    if (ready > 0 || done || finished || phase !== 'recall') return;
+    if (Math.abs(recallT) > WINDOW_SEC) { miss(); return; }
+    solved++;
+    hitStop = 0.14;
+    game.feedback.good(CX, CY, { text: 'GOOD', color: C.good });
+    game.audio.play('se_good', 0.22);
+    if (solved === BEATS) { ok = true; finished = true; finish(); }
+    else recallT -= pattern[solved];
   }
 
-  game.onTap(function(x, y) {
-    if (state === S.ATTRACT) { game.audio.play('se_coin'); state = S.PLAYING; initGame(); return; }
-    if (state === S.RESULT) { state = S.ATTRACT; initGame(); demo.t = 0; return; }
-    if (state === S.PLAYING) {
-      if (phase === 'recall') resolveTap();
-      else game.audio.play('se_tap', 0.04); // 記憶フェーズ中のタップは無視(音のみ)
-    }
+  function miss() {
+    game.feedback.bad(CX, CY, { text: 'MISS' });
+    game.audio.play('se_bad', 0.4);
+    ok = false;
+    finished = true;
+    finish();
+  }
+
+  game.onPress(function() {
+    if (state === S.PLAYING) resolveTap();
+  });
+
+  game.onTap(function() {
+    if (state === S.ATTRACT) { game.audio.play('se_coin'); state = S.PLAYING; initGame(); }
+    else if (state === S.RESULT) { state = S.ATTRACT; initGame(); demo.t = 0; demo.p = null; }
   });
 
   function finish() {
@@ -105,42 +121,44 @@
     endWait = 1.3;
   }
 
-  var demo = { t: 0, gx: CX, gy: CY, press: false, p: null, idx: 0, showT: 0, ph: 'show', rIdx: 0, rT: 0 };
-  function resetDemo() { demo.p = makePattern(); demo.idx = 0; demo.showT = 0.4; demo.ph = 'show'; demo.rIdx = 0; demo.rT = 0; demo.press = false; }
+  var demo = { t: 0, gx: CX, gy: CY, press: 0, p: null, idx: 0, showT: 0, ph: 'show', rIdx: 0, rT: 0 };
+  function resetDemo() { demo.p = makePattern(); demo.idx = 0; demo.showT = 0.4; demo.ph = 'show'; demo.rIdx = 0; demo.rT = 0; demo.press = 0; }
   function stepDemo(dt) {
     demo.t += dt;
+    demo.press = Math.max(0, demo.press - dt);
     if (!demo.p) resetDemo();
     if (demo.ph === 'show') {
       demo.showT -= dt;
       if (demo.showT <= 0) {
         fireflyFlash();
         demo.idx++;
-        if (demo.idx >= demo.p.length) { demo.ph = 'recall'; demo.rT = 0.4; }
+        if (demo.idx >= demo.p.length) { demo.ph = 'recall'; demo.rT = demo.p[1]; }
         else demo.showT = demo.p[demo.idx];
+      }
+    } else if (demo.ph === 'recall') {
+      demo.rT -= dt;
+      if (demo.rT <= 0) {
+        demo.press = 0.14;
+        game.feedback.good(CX, CY, { text: 'GOOD', color: C.good });
+        demo.rIdx++;
+        if (demo.rIdx >= demo.p.length) { demo.ph = 'rest'; demo.rT = 0.5; }
+        else demo.rT = demo.p[demo.rIdx];
       }
     } else {
       demo.rT -= dt;
-      if (demo.rT <= 0) {
-        demo.press = true;
-        game.feedback.good(CX, CY, { text: 'GOOD', color: C.good });
-        game.audio.play('se_good', 0.18);
-        demo.rIdx++;
-        if (demo.rIdx >= demo.p.length) { demo.p = null; demo.press = false; }
-        else demo.rT = demo.p[demo.rIdx];
-      } else if (demo.rT < 0.15) {
-        // keep press briefly true window handled by press flag reset below
-      }
+      if (demo.rT <= 0) resetDemo();
     }
-    if (demo.press && demo.rT > 0.1) demo.press = false;
   }
 
   game.onUpdate(function(dt) {
+    flash = Math.max(0, flash - dt);
+    hitStop = Math.max(0, hitStop - dt);
     if (state === S.ATTRACT) {
       bg();
       stepDemo(dt);
-      var lit = demo.ph === 'show' && demo.showT > (demo.p ? demo.p[demo.idx] || 0 : 0) - 0.15;
-      game.draw.circle(CX, CY, 50, lit ? C.firefly : C.fireflyDim, lit ? 0.9 : 0.4);
-      game.draw.hand(demo.gx, demo.gy, { press: demo.press, scale: 15 });
+      drawFirefly(flash / 0.17);
+      if (demo.ph !== 'show') game.draw.hand(demo.gx, demo.gy + 230, { press: demo.press > 0, scale: 15 });
+      txt(demo.ph === 'show' ? '光る間隔を覚える' : '同じ間隔で4回タップ', CX, CY + 130, 44, C.white);
       txt(GAME_TITLE, W / 2, H * 0.08, 40, C.white);
       txt('BEST ' + (game.best > 0 ? game.best : '-'), W / 2, H * 0.12, 24, C.gold);
       if (Math.floor(game.time.elapsed * 1.8) % 2 === 0) {
@@ -167,8 +185,6 @@
         if (ok) game.end.success(solved * 20, { solved: solved, total: BEATS });
         else game.end.failure({ solved: solved, total: BEATS });
       }
-    } else if (hitStop > 0) {
-      hitStop -= dt;
     } else if (ready > 0) {
       ready -= dt;
       if (ready <= 0) game.audio.play('se_tap');
@@ -178,33 +194,19 @@
         if (showT <= 0) {
           fireflyFlash();
           showIdx++;
-          if (showIdx >= pattern.length) { phase = 'recall'; recallT = 0.5; waitingTap = false; }
+          if (showIdx >= pattern.length) { phase = 'recall'; recallT = -pattern[1]; }
           else showT = pattern[showIdx];
         }
       } else {
         recallT += dt;
-        if (!waitingTap && recallT >= -WINDOW_SEC) { waitingTap = true; resolvedThisBeat = false; }
-        if (waitingTap && recallT > WINDOW_SEC && !resolvedThisBeat) {
-          resolvedThisBeat = true;
-          hitStop = 0.35; shake = 0.3;
-          game.feedback.bad(CX, CY, { text: 'MISS' });
-          game.audio.play('se_bad', 0.4);
-          ok = false; finished = true; finish();
-        }
-        if (!finished && recallT > WINDOW_SEC + 0.05) {
-          recallIdx++;
-          waitingTap = false;
-          if (recallIdx < pattern.length) recallT = -(pattern[recallIdx] - WINDOW_SEC - 0.05);
-        }
+        if (recallT > WINDOW_SEC) miss();
       }
     }
-    if (shake > 0) shake -= dt;
 
     bg();
     if (!finished) {
-      var showLit = phase === 'show' && showT > (pattern[showIdx] || 0) - 0.15;
-      var recallGlow = phase === 'recall' && waitingTap ? Math.max(0, 1 - Math.abs(recallT) / WINDOW_SEC) : 0;
-      game.draw.circle(CX, CY, 50, showLit ? C.firefly : C.fireflyDim, showLit ? 0.9 : (0.4 + recallGlow * 0.4));
+      drawFirefly(flash / 0.17);
+      txt(phase === 'show' ? '光る間隔を覚える' : '同じ間隔で4回タップ', CX, CY + 130, 44, C.white);
     }
 
     txt(solved + ' / ' + BEATS, W / 2, H * 0.06, 32, C.white);
@@ -214,7 +216,6 @@
   });
 
   game.onStart(function() {
-    game.audio.bgm('bgm_cute', 0.04);
     state = S.ATTRACT;
     initGame();
   });
