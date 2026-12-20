@@ -172,6 +172,7 @@ var STYLE = { bg: ['#2a1838', '#e0704a'], main: ['#2f4a6a', '#c8a050', '#e8e0d0'
 
   function pressLever(lev, id) {
     if (!running || hitStop > 0 || over) return;
+    if (held[lev]) return;
     held[lev] = true;
     var best = null, bd = 99;
     for (var i = 0; i < holds.length; i++) {
@@ -196,16 +197,18 @@ var STYLE = { bg: ['#2a1838', '#e0704a'], main: ['#2f4a6a', '#c8a050', '#e8e0d0'
   }
 
   function releaseLever(lev, id) {
-    held[lev] = false;
-    if (!running || hitStop > 0 || over) return;
     for (var i = 0; i < holds.length; i++) {
       var h = holds[i];
       if (h.st !== 'held' || h.lev !== lev) continue;
+      if (h.id !== id) return;
+      held[lev] = false;
+      if (!running || over) return;
       var d = songT - h.rT;
-      if (d < -GOOD_W) { failHold(h, 'early'); return; }
-      succeedHold(h, d);
+      if (Math.abs(d) > GOOD_W) failHold(h, d < 0 ? 'early' : 'over');
+      else succeedHold(h, d);
       return;
     }
+    held[lev] = false;
   }
 
   function succeedHold(h, d) {
@@ -236,6 +239,7 @@ var STYLE = { bg: ['#2a1838', '#e0704a'], main: ['#2f4a6a', '#c8a050', '#e8e0d0'
 
   function failHold(h, why) {
     h.st = 'done';
+    held[h.lev] = false;
     misses++; combo = 0;
     hitStop = HIT_STOP;
     lowered[h.lev] = baseLowered(h.lev);
@@ -295,12 +299,13 @@ var STYLE = { bg: ['#2a1838', '#e0704a'], main: ['#2f4a6a', '#c8a050', '#e8e0d0'
   }
 
   // ---- 入力: 左半分=左のレバー / 右半分=右のレバー(押さえ続けて離す) ----
-  var touchLev = {};
+  var touchLev = Object.create(null);
   game.onPress(function(x, y, id) {
     if (state !== S.PLAYING || over || readyT > 0 || y < 230) return;
     var lev = x < W / 2 ? 0 : 1;
+    if (held[lev] || hitStop > 0) return;
     touchLev[String(id)] = lev;
-    game.audio.tone(lev ? 180 : 150, 0.05, { wave: 'square', volume: 0.05 });
+    game.audio.tone(lev ? 176 : 132, 0.07, { wave: 'triangle', volume: 0.06, slide: -32 });
     pressLever(lev, id);
   });
   game.onRelease(function(x, y, id) {
@@ -313,7 +318,7 @@ var STYLE = { bg: ['#2a1838', '#e0704a'], main: ['#2f4a6a', '#c8a050', '#e8e0d0'
     releaseLever(lev, id);
   });
   game.onTap(function(x, y) {
-    if (state === S.ATTRACT) { game.audio.play('se_coin'); state = S.PLAYING; initGame(false); touchLev = {}; return; }
+    if (state === S.ATTRACT) { game.audio.play('se_coin'); state = S.PLAYING; initGame(false); touchLev = Object.create(null); return; }
     if (state === S.RESULT) { game.audio.play('se_tap', 0.3); state = S.ATTRACT; initGame(true); demo.t = 0; return; }
   });
 
@@ -341,10 +346,23 @@ var STYLE = { bg: ['#2a1838', '#e0704a'], main: ['#2f4a6a', '#c8a050', '#e8e0d0'
       var gx = ((t * 60 + g * 340) % (W + 200)) - 100;
       game.draw.sprite(GULL, { w: CREAM }, gx, 330 + g * 50 + Math.sin(t * 3 + g) * 10, 8, { anchor: 'center' });
     }
+    for (var pier = 0; pier < 15; pier++) {
+      var x = pier * 78 - 8, roof = 622 + (pier * 37) % 53;
+      if (x > 370 && x < 650) continue;
+      game.draw.rect(x, roof, 62, 680 - roof, '#443349');
+      game.draw.line(x - 2, roof, x + 64, roof, '#664859', 5);
+      for (var pane = 0; pane < 2; pane++) game.draw.rect(x + 12 + pane * 21, roof + 13, 8, 13, '#c17f60');
+    }
     game.draw.rect(0, 680, W, 144, RIVER);
     game.draw.rect(0, 680, W, 6, LIGHT, 0.5);
     for (var w = 0; w < waves.length; w++) game.draw.rect(waves[w].x, waves[w].y, 80, 6, CREAM, 0.35);
     for (var r = 0; r < 6; r++) game.draw.rect(500 - r * 6, 700 + r * 20, 80 + r * 12, 6, LIGHT, 0.4);
+    var barge = ((t * 34 + 380) % (W + 260)) - 130;
+    game.draw.line(barge - 102, 782, barge + 94, 782, '#b6a1a2', 4);
+    game.draw.rect(barge - 82, 751, 157, 25, OUT);
+    game.draw.rect(barge - 54, 726, 60, 25, '#766b71');
+    game.draw.rect(barge - 41, 731, 27, 10, LIGHT, 0.7);
+    game.draw.rect(barge + 57, 742, 12, 9, RED);
     // 岸の橋脚と二枚の橋桁(蝶番から跳ね上がる)
     game.draw.rect(0, 600, 150, 230, '#3a3040');
     game.draw.rect(W - 150, 600, 150, 230, '#3a3040');
@@ -357,12 +375,17 @@ var STYLE = { bg: ['#2a1838', '#e0704a'], main: ['#2f4a6a', '#c8a050', '#e8e0d0'
       var tx = hx + dir * Math.cos(ang) * len, ty = hy - Math.sin(ang) * len + shake;
       game.draw.line(hx, hy, tx, ty, OUT, 44);
       game.draw.line(hx, hy, tx, ty, '#5a4a40', 34);
-      game.draw.line(hx, hy - 10, tx, ty - 10, '#8a7058', 8);
+      game.draw.line(hx, hy - 10, tx, ty - 10, '#ac8768', 8);
+      for (var strut = 0; strut < 9; strut++) {
+        var f = strut / 9, next = (strut + 1) / 9;
+        var sx = hx + (tx - hx) * f, sy = hy + (ty - hy) * f;
+        game.draw.line(sx, sy + 27, hx + (tx - hx) * next, hy + (ty - hy) * next + 2, '#392e3a', 7);
+      }
       // 欄干の灯(押さえている間は先へ走る)
       var h = currentHold(lev);
       for (var k = 1; k <= 6; k++) {
         var px = hx + dir * Math.cos(ang) * len * k / 6.5, py = hy - Math.sin(ang) * len * k / 6.5 - 26;
-        var on = h && h.st === 'held' && dark < 0.5 && (songT - h.pT) / (h.n * SPB) * 6 >= k;
+        var on = h && h.st === 'held' && !isBreak(barOf(songT)) && (songT - h.pT) / (h.n * SPB) * 6 >= k;
         game.draw.circle(px, py, 7, on ? LIGHT : '#6a5a50');
       }
       game.draw.circle(hx, hy, 24, OUT);
@@ -396,6 +419,7 @@ var STYLE = { bg: ['#2a1838', '#e0704a'], main: ['#2f4a6a', '#c8a050', '#e8e0d0'
 
   // 壁の灯の板(左右)。次に押さえる側の灯が1小節前から点滅し、押さえる間に制動の光が1拍に灯1つずつ伸びる
   function drawBoards() {
+    var blackout = isBreak(barOf(songT)) && !over;
     for (var lev = 0; lev < 2; lev++) {
       var bx = lev ? 690 : 30, bw = 360, by = BOARD_Y - 70;
       game.draw.rect(bx, by, bw, 140, OUT);
@@ -403,7 +427,7 @@ var STYLE = { bg: ['#2a1838', '#e0704a'], main: ['#2f4a6a', '#c8a050', '#e8e0d0'
       game.draw.rect(bx + 6, by + 6, bw - 12, 8, STEEL);
       var h = currentHold(lev);
       if (!h) continue;
-      var lit = h.st === 'held' && dark < 0.5;
+      var lit = h.st === 'held' && !blackout;
       var prog = h.st === 'held' ? (songT - h.pT) / SPB : 0;
       var gap = 80, x0 = bx + bw / 2 - (h.n - 1) * gap / 2;
       if (lit) {
@@ -411,16 +435,19 @@ var STYLE = { bg: ['#2a1838', '#e0704a'], main: ['#2f4a6a', '#c8a050', '#e8e0d0'
         game.draw.rect(x0 - 30, BOARD_Y - 12, fw, 24, LIGHT, 0.85);
         game.draw.rect(x0 - 30, BOARD_Y - 22, fw, 44, LIGHT, 0.2);
       }
-      var blink = h.st === 'wait' && dark < 0.5 && Math.floor(songT * 6) % 2 === 0;
+      var blink = h.st === 'wait' && !blackout && Math.floor(songT * 6) % 2 === 0;
       var flash = missFx && missFx.lev === lev;
       for (var i = 0; i < h.n; i++) {
         var lx = x0 + i * gap;
         var f = lit ? clamp(prog - i, 0, 1) : 0;
         game.draw.circle(lx, BOARD_Y, 30, OUT);
-        game.draw.circle(lx, BOARD_Y, 25, dark > 0.5 ? '#2a2a3a' : (blink ? '#8a7030' : '#4a4038'));
+        game.draw.circle(lx, BOARD_Y, 25, blackout ? '#2a2a3a' : (blink ? '#8a7030' : '#4a4038'));
         if (f > 0) { game.draw.circle(lx, BOARD_Y, 25 * f, LIGHT); game.draw.circle(lx, BOARD_Y, 40, LIGHT, 0.25 * f); }
-        if (i === h.n - 1) game.draw.rect(lx - 32, BOARD_Y - 46, 64, 8, dark > 0.5 ? '#5a5a6a' : RED);
+        if (i === h.n - 1) game.draw.rect(lx - 32, BOARD_Y - 46, 64, 8, blackout ? '#5a5a6a' : RED);
       }
+      if (blackout) label(h.n + '拍 · 数える', bx + bw / 2, by + 171, 34, CREAM);
+      else if (lit && Math.abs(songT - h.rT) <= GOOD_W) label('離す', bx + bw / 2, by + 171, 43, LIGHT);
+      else if (h.st === 'wait' && Math.abs(songT - h.pT) <= GOOD_W) label('押す', bx + bw / 2, by + 171, 43, LIGHT);
       if (flash) {
         var sc = 1.1 + (HIT_STOP - missFx.t) * 0.8;
         game.draw.rect(bx + bw / 2 - bw * sc / 2, by + 70 - 70 * sc, bw * sc, 140 * sc, '#ffffff', 0.85);
@@ -467,7 +494,7 @@ var STYLE = { bg: ['#2a1838', '#e0704a'], main: ['#2f4a6a', '#c8a050', '#e8e0d0'
         var h = holds[i];
         if (h.lev !== lev || h.st !== 'wait') continue;
         var ahead = h.pT - songT;
-        if (ahead > SPB || ahead < -GOOD_W || dark > 0.5) continue;
+        if (ahead > SPB || ahead < -GOOD_W || isBreak(barOf(songT))) continue;
         var r = 82 + clamp(ahead / SPB, 0, 1) * 150;
         for (var q = 0; q < 32; q++) {
           var a1 = q / 32 * Math.PI * 2, a2 = (q + 1) / 32 * Math.PI * 2;
@@ -514,6 +541,10 @@ var STYLE = { bg: ['#2a1838', '#e0704a'], main: ['#2f4a6a', '#c8a050', '#e8e0d0'
     drawKeeper();
     if (dark > 0.02) game.draw.rect(0, 844, W, 596, OUT, 0.45 * dark);
     drawLevers();
+    if (!over) {
+      label('左', LEVER_X[0] - 156, H * 0.925, 42, CREAM);
+      label('右', LEVER_X[1] + 156, H * 0.925, 42, CREAM);
+    }
   }
 
   function drawResult(t) {
