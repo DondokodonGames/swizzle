@@ -24,7 +24,6 @@
   var DX = W * 0.5, RY = H * 0.70;
   var TOP_Y = H * 0.22;
   var FALL_T = 1.3;
-  var WIN = 0.36;
   var TYPES = ['up', 'down', 'left', 'right', 'up', 'left', 'down', 'right', 'up'];
   var GAPS = [1.9, 1.8, 1.7, 1.6, 1.5, 1.4, 1.3, 1.2];
   var TOTAL = TYPES.length;
@@ -38,16 +37,33 @@
     game.draw.text(str, x, y, { size: sz, color: color, bold: true, align: align || 'center' });
   }
 
-  var RUNNER_A = ['..#..', '.###.', '#####', '.#.#.'];
-  var RUNNER_JUMP = ['..#..', '.###.', '.###.', '#...#'];
-  var RUNNER_DUCK = ['.....', '#####', '#####', '.....'];
+  var RUNNER_A = ['....nnn....', '...nnnnn...', '...nsssn...', '....sks....', '..bbbbbbg..', '.sbbbbbbgg.', '..bbbbbbgg.', '...nnnn....', '..nn..nn...', '.ww....ww..'];
+  var RUNNER_JUMP = ['s...nnn...s', '.b.nnnnn.b.', '..bnsssnb..', '...bsksb...', '...bbbbg...', '...bbbbg...', '...nnnn....', '..nn..nn...', '..ww..ww...'];
+  var RUNNER_DUCK = ['...nnnn....', '..nsssn.g..', '...sksbbgg.', '..bbbbbngg.', '.ww....ww..'];
+  var UNIFORM = { n: '#25344b', s: '#e5ad89', k: '#231f32', b: '#5397ab', g: '#db9f59', w: '#fff2cb' };
+  var ARROWS = { up: '↑', down: '↓', left: '←', right: '→' };
+  var ACTIONS = { up: 'ジャンプ', down: 'しゃがむ', left: '左へかわす', right: '右へかわす' };
 
   function bg() {
-    game.draw.gradient(0, H, [[0, C.bg2], [1, C.bg]]);
-    game.draw.rect(DX - 220, TOP_Y - 40, 440, RY - TOP_Y + 140, C.lane, 0.5);
-    game.draw.line(DX - 220, TOP_Y - 40, DX - 220, RY + 100, C.laneEdge, 6);
-    game.draw.line(DX + 220, TOP_Y - 40, DX + 220, RY + 100, C.laneEdge, 6);
-    for (var i = 0; i < 8; i++) game.draw.line(DX - 220, TOP_Y + i * 70, DX + 220, TOP_Y + i * 70, '#ffffff05', 2);
+    game.draw.gradient(0, H, [[0, '#172436'], [0.53, '#3d5264'], [1, '#15212f']]);
+    game.draw.line(DX - 158, TOP_Y - 100, DX - 385, H, '#8198a5', 11);
+    game.draw.line(DX + 158, TOP_Y - 100, DX + 385, H, '#8198a5', 11);
+    var scroll = (game.time.elapsed * 2.8) % 1;
+    for (var i = 0; i < 8; i++) {
+      var depth = (i + scroll) / 8;
+      var y = TOP_Y + depth * depth * (H - TOP_Y);
+      var width = 153 + depth * depth * 201;
+      game.draw.line(DX - width, y, DX + width, y, '#718495', 3 + depth * 3);
+      if (i % 2 === 0) {
+        game.draw.rect(DX - width - 53, y - 32, 40, 22, '#e0b773');
+        game.draw.rect(DX + width + 12, y - 32, 40, 22, '#e0b773');
+      }
+    }
+    for (var side = -1; side <= 1; side += 2) {
+      var pipe = DX + side * 437;
+      game.draw.line(pipe, H * 0.26, pipe, H * 0.84, '#0c1624', 29);
+      game.draw.line(pipe - 5, H * 0.26, pipe - 5, H * 0.84, '#56717b', 9);
+    }
   }
 
   function buildSchedule() {
@@ -60,13 +76,14 @@
     return q;
   }
 
-  var events, evIdx, curEvent, cleared, done, endWait, finished, ready, hitStop, shake, nextMilestone, dodgeX;
+  var events, evIdx, curEvent, cleared, done, endWait, finished, ready, nextMilestone, dodgeX, actionT, action, failText;
 
   var readyStartT = 0;
   function initGame() {
+    roundTimeLeft = ROUND_DEADLINE;
     events = buildSchedule(); evIdx = 0; curEvent = null; cleared = 0;
     done = false; endWait = 0; finished = false;
-    ready = 0.8; hitStop = 0; shake = 0; readyStartT = 0; nextMilestone = 4; dodgeX = 0;
+    ready = 0.8; readyStartT = 0; nextMilestone = 4; dodgeX = 0; action = ''; actionT = 0; ok = false; failText = '';
   }
 
   function finish() {
@@ -79,12 +96,8 @@
 
   function resolveOK(type) {
     cleared++;
-    hitStop = 0.06;
     game.feedback.good(DX, RY, { text: 'CLEAR', color: C.good });
-    game.audio.play(type === 'up' ? 'se_jump' : 'se_good', 0.35);
-    if (type === 'up') dodgeX = 0;
-    if (type === 'left') dodgeX = -70;
-    if (type === 'right') dodgeX = 70;
+    game.audio.tone(820, 0.12, { wave: 'triangle', volume: 0.1 });
     if (cleared >= nextMilestone && nextMilestone < TOTAL) {
       game.fx.popup(cleared + ' / ' + TOTAL, DX, RY - 260, { color: C.gold, size: 34 });
       game.audio.play('se_milestone', 0.35);
@@ -93,9 +106,9 @@
     if (cleared >= TOTAL) { ok = true; finished = true; finish(); }
   }
 
-  function resolveFail() {
-    hitStop = 0.32; shake = 0.28;
-    game.feedback.bad(DX, RY, { text: 'HIT' });
+  function resolveFail(reason) {
+    failText = reason;
+    game.feedback.bad(DX, RY, { text: reason });
     game.audio.play('se_bad', 0.4);
     ok = false; finished = true; finish();
   }
@@ -103,10 +116,23 @@
   function onSwipeInput(dir) {
     if (state !== S.PLAYING || ready > 0 || done || finished || !curEvent || curEvent.resolved) return;
     curEvent.resolved = true;
-    if (dir === curEvent.type) resolveOK(curEvent.type);
-    else resolveFail();
+    if (dir === curEvent.type) game.audio.tone(520, 0.07, { wave: 'sine', volume: 0.10 });
+    else resolveFail('方向が違う');
   }
-  game.onSwipe(function(dir) { onSwipeInput(dir); });
+  game.onSwipe(onSwipeInput);
+
+  var mouseStart = null;
+  game.onPress(function(x, y, id) {
+    if (id === 'mouse') mouseStart = { x: x, y: y };
+  });
+  game.onRelease(function(x, y, id) {
+    if (id !== 'mouse' || !mouseStart) return;
+    var dx = x - mouseStart.x, dy = y - mouseStart.y;
+    mouseStart = null;
+    if (Math.max(Math.abs(dx), Math.abs(dy)) < 60) return;
+    var dir = Math.abs(dx) >= Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : (dy > 0 ? 'down' : 'up');
+    onSwipeInput(dir);
+  });
 
   game.onTap(function(x, y) {
     if (state === S.ATTRACT) { game.audio.play('se_coin'); state = S.PLAYING; initGame(); return; }
@@ -118,45 +144,79 @@
       curEvent = events[evIdx]; curEvent.r = 0; curEvent.resolved = false;
       evIdx++;
     }
-    if (curEvent && !curEvent.resolved) {
-      curEvent.r += dt / FALL_T;
-      if (curEvent.r >= 1) { curEvent.resolved = true; resolveFail(); }
+    if (!curEvent) return;
+    var prev = curEvent.r;
+    curEvent.r += dt / FALL_T;
+    if (prev < 0.60 && curEvent.r >= 0.60 && !curEvent.resolved) {
+      game.audio.tone(625, 0.11, { wave: 'triangle', volume: 0.09 });
     }
-    if (curEvent && curEvent.resolved && curEvent.r >= 1) curEvent = null;
-    if (dodgeX !== 0) { dodgeX *= 0.86; if (Math.abs(dodgeX) < 1) dodgeX = 0; }
+    if (curEvent.resolved && curEvent.r >= 0.84 && !curEvent.acted) {
+      curEvent.acted = true;
+      startAction(curEvent.type);
+    }
+    if (curEvent.r >= 1) {
+      if (!curEvent.resolved) resolveFail('スワイプが間に合わなかった');
+      else {
+        resolveOK(curEvent.type);
+        curEvent = null;
+      }
+    }
+  }
+
+  function startAction(type) {
+    action = type;
+    dodgeX = 0;
+    actionT = 0.42;
+    if (type === 'left') dodgeX = -180;
+    if (type === 'right') dodgeX = 180;
+    if (type === 'up') game.audio.play('se_jump', 0.29);
+    else game.audio.tone(type === 'down' ? 240 : 370, 0.12, { wave: 'triangle', volume: 0.12, slide: -115 });
   }
 
   function obstacleY(r) { return TOP_Y + (RY - TOP_Y) * r; }
 
   function drawObstacle(ev) {
     var y = obstacleY(ev.r);
-    var soon = ev.r > 0.55 && ev.r < 1;
-    var blink = soon && Math.floor(game.time.elapsed * 10) % 2 === 0;
-    var col = blink ? C.bad : C.ob;
-    if (ev.type === 'up') {
-      game.draw.rect(DX - 110, y, 220, 60, C.obDark);
-      game.draw.rect(DX - 110, y - 10, 220, 16, col);
-    } else if (ev.type === 'down') {
-      game.draw.rect(DX - 200, y - 90, 400, 40, C.obDark);
-      game.draw.rect(DX - 200, y - 54, 400, 12, col);
-    } else if (ev.type === 'left') {
-      game.draw.rect(DX - 20, y - 90, 130, 160, C.obDark);
-      game.draw.rect(DX + 90, y - 90, 20, 160, col);
-    } else if (ev.type === 'right') {
-      game.draw.rect(DX - 110, y - 90, 130, 160, C.obDark);
-      game.draw.rect(DX - 110, y - 90, 20, 160, col);
+    var scale = 0.48 + Math.min(1, ev.r) * 0.52;
+    var width = (ev.type === 'up' ? 242 : ev.type === 'down' ? 470 : 195) * scale;
+    var offset = (ev.type === 'left' ? 125 : ev.type === 'right' ? -125 : 0) * scale;
+    var height = (ev.type === 'down' ? 53 : ev.type === 'up' ? 62 : 192) * scale;
+    var x = DX + offset - width / 2;
+    var top = y - (ev.type === 'down' ? 185 : 70) * scale;
+    var col = ev.resolved && !done ? C.good : C.gold;
+    game.draw.rect(x - 5, top - 5, width + 10, height + 10, '#121a27');
+    game.draw.rect(x, top, width, height, '#795f40');
+    game.draw.rect(x + 8, top + 8, width - 16, 13 * scale, '#d9ac68');
+    for (var i = 0; i < 4; i++) {
+      var sx = x + (i + 0.3) * width / 4;
+      game.draw.line(sx, top + height - 6, sx + width * 0.1, top + height - 21 * scale, col, 7 * scale);
     }
+    game.draw.circle(x + 11 * scale, top + 13 * scale, 4 * scale, '#32313e');
+    game.draw.circle(x + width - 11 * scale, top + 13 * scale, 4 * scale, '#32313e');
   }
 
   function drawRunner() {
     var frame = RUNNER_A;
-    if (curEvent && curEvent.resolved && curEvent.r < 1) {
-      if (curEvent.type === 'up') frame = RUNNER_JUMP;
-      else if (curEvent.type === 'down') frame = RUNNER_DUCK;
+    var elapsed = 1 - actionT / 0.42;
+    var movement = actionT > 0 ? Math.sin(Math.PI * elapsed) : 0;
+    var rise = 0;
+    if (actionT > 0 && action === 'up') { frame = RUNNER_JUMP; rise = 158 * movement; }
+    if (actionT > 0 && action === 'down') { frame = RUNNER_DUCK; rise = -34; }
+    var x = DX + dodgeX * movement;
+    game.draw.circle(x, RY + 76, 46 - rise * 0.13, '#00000045');
+    game.draw.sprite(frame, UNIFORM, x, RY - 14 - rise + Math.sin(game.time.elapsed * 21) * 5, 18, { anchor: 'center' });
+  }
+
+  function drawCue(ev) {
+    var label = '障害物に合わせてスワイプ';
+    var col = C.white;
+    if (ev) {
+      label = ARROWS[ev.type] + ' ' + ACTIONS[ev.type];
+      col = ev.resolved ? C.good : C.gold;
     }
-    var x = DX + dodgeX;
-    game.draw.circle(x, RY + 50, 60, '#00000020');
-    game.draw.sprite(frame, { '#': (finished && !ok) ? C.bad : C.runner }, x, RY, 22, { anchor: 'center' });
+    game.draw.rect(W * 0.14, H * 0.811, W * 0.72, 116, '#172538');
+    txt(label, DX, H * 0.842, 50, col);
+    if (ev) game.draw.rect(W * 0.19, H * 0.864, W * 0.62 * Math.max(0, 1 - ev.r), 7, col);
   }
 
   var demo = { t: 0, gx: DX, gy: RY, press: false, swipeDir: '' };
@@ -165,28 +225,30 @@
   function stepDemo(dt) {
     demo.t += dt;
     var cyc = demo.t % 5.6;
-    if (cyc < dt || demo.t <= dt) { demoIdx = 0; demoElapsed = 0; demoEv = null; dodgeX = 0; }
+    if (cyc < dt || demo.t <= dt) { demoIdx = 0; demoElapsed = 0; demoEv = null; curEvent = null; dodgeX = 0; actionT = 0; }
     demoElapsed += dt;
     if (!demoEv && demoIdx < demoTypes.length && demoElapsed >= demoIdx * 1.3 + 0.2) {
       demoEv = { type: demoTypes[demoIdx], r: 0, resolved: false }; curEvent = demoEv; demoIdx++;
     }
     demo.press = false;
-    if (demoEv && !demoEv.resolved) {
+    if (demoEv) {
       demoEv.r += dt / FALL_T;
-      if (demoEv.r > 0.55) {
+      if (demoEv.r > 0.75 && !demoEv.resolved) {
         demoEv.resolved = true;
-        demo.press = true;
-        resolveOK(demoEv.type);
-        curEvent = null; demoEv = null;
+        startAction(demoEv.type);
       }
+      demo.press = demoEv.resolved;
+      if (demoEv.r >= 1) { curEvent = null; demoEv = null; }
     }
-    demo.gx = DX; demo.gy = RY;
+    demo.gx = DX + (action === 'left' ? -1 : action === 'right' ? 1 : 0) * (demo.press ? 155 : 0);
+    demo.gy = RY + (action === 'up' ? -1 : action === 'down' ? 1 : 0) * (demo.press ? 115 : 0);
   }
 
   var ROUND_DEADLINE = 26;
   var roundTimeLeft = ROUND_DEADLINE;
 
   game.onUpdate(function(dt) {
+    if (actionT > 0) actionT = Math.max(0, actionT - dt);
     if (state === S.ATTRACT) {
       roundTimeLeft = ROUND_DEADLINE;
       if (events === undefined) initGame();
@@ -194,6 +256,7 @@
       stepDemo(dt);
       if (curEvent) drawObstacle(curEvent);
       drawRunner();
+      drawCue(curEvent);
       game.draw.hand(demo.gx, demo.gy + 180, { press: demo.press, scale: 22 });
       txt(GAME_TITLE, W / 2, H * 0.08, 42, C.white);
       txt('BEST ' + (game.best > 0 ? game.best : '-'), W / 2, H * 0.12, 22, C.gold);
@@ -207,14 +270,14 @@
       drawRunner();
       txt(ok ? 'CLEAR' : 'GAME OVER', W / 2, H * 0.08, 48, ok ? C.good : C.bad);
       txt(cleared + ' / ' + TOTAL, W / 2, H * 0.13, 30, C.gold);
-      if (!ok) txt('あと' + (TOTAL - cleared) + '個!', W / 2, H * 0.17, 24, C.white);
+      if (!ok) txt(failText, W / 2, H * 0.17, 36, C.white);
       if (Math.floor(game.time.elapsed * 2) % 2 === 0) txt('TAP TO CONTINUE', W / 2, H * 0.94, 24, C.white);
       return;
     }
 
     if (state === S.PLAYING && !done) {
       roundTimeLeft = Math.max(0, roundTimeLeft - dt);
-      if (roundTimeLeft === 0) { ok = false; finished = true; finish(); }
+      if (roundTimeLeft === 0) resolveFail('時間切れ');
     }
     if (done) {
       endWait -= dt;
@@ -223,19 +286,17 @@
         if (ok) game.end.success(cleared, { cleared: cleared, total: TOTAL });
         else game.end.failure({ cleared: cleared, total: TOTAL });
       }
-    } else if (hitStop > 0) {
-      hitStop -= dt;
     } else if (ready > 0) {
       ready -= dt;
       if (ready <= 0) { readyStartT = game.time.elapsed; game.audio.play('se_tap'); }
     } else if (!finished) {
       stepEvents(dt);
     }
-    if (shake > 0) shake -= dt;
 
     bg();
-    if (curEvent && !finished) drawObstacle(curEvent);
+    if (curEvent) drawObstacle(curEvent);
     drawRunner();
+    if (!done) drawCue(curEvent);
 
     txt(cleared + ' / ' + TOTAL, W / 2, H * 0.06, 30, C.white);
     var barW = W - 120;
