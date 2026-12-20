@@ -31,8 +31,15 @@
   var state = S.ATTRACT;
   var ok = false;
 
-  var FIREFLY_SPRITE = ['.##.', '####', '.##.'];
-  var NET_SPRITE = ['#....#', '.#..#.', '..##..', '..##..', '.#..#.'];
+  var FIREFLY_SPRITE = [
+    '....n....', '...nnn...', '..wbbbw..', '.wwbbbww.', '..wwgww..', '...ggg...', '....g....'
+  ];
+  var COLLECTOR = [
+    '.....hhh....', '....hhhhh...', '...hhhhhhh..', '....hsss....', '....hsks....',
+    '...rttts....', '..rtttttss..', '..rrttttt.s.', '...ttttt....', '....bbb.....',
+    '...bb.bb....', '..cc...cc...'
+  ];
+  var COAT = { h: '#584e51', s: '#d5a484', k: '#302938', r: '#92666a', t: '#4b7277', b: '#263c4f', c: '#182b38' };
 
   function txt(str, x, y, sz, color, align) {
     game.draw.text(str, x + 2, y + 3, { size: sz, color: C.ink, bold: true, align: align || 'center' });
@@ -40,55 +47,83 @@
   }
 
   function bg() {
-    game.draw.gradient(0, H, [[0, C.sky1], [0.6, C.sky2], [1, C.hill]]);
-    for (var i = 0; i < 5; i++) {
-      var hx = (i / 5) * W;
-      game.draw.circle(hx, H * 0.7, 60, C.hill2, 0.5);
+    var t = game.time.elapsed;
+    game.draw.gradient(0, H, [[0, '#111930'], [0.48, '#254455'], [1, '#0e2630']]);
+    game.draw.circle(W * 0.73, H * 0.235, 74, '#cad9c6', 0.76);
+    game.draw.circle(W * 0.76, H * 0.215, 64, '#24384b');
+    for (var i = 0; i < 8; i++) {
+      var x = i * W / 7;
+      game.draw.circle(x, H * 0.474 + Math.sin(i * 3) * 49, 119 + i % 3 * 38, '#1a3540');
     }
-    game.draw.rect(0, H * 0.75, W, H * 0.25, C.hill);
-    game.draw.line(PX - 260, PY + 40, PX + 260, PY + 40, C.branch, 22);
-    game.draw.sprite(NET_SPRITE, { '#': C.leaf }, PX, H * 0.86, 10, { anchor: 'center' });
+    game.draw.gradient(H * 0.49, H * 0.80, [[0, '#244451'], [1, '#172e3b']]);
+    for (var r = 0; r < 24; r++) {
+      var wx = r * 173 % W + Math.sin(t * 0.9 + r) * 12;
+      var wy = H * 0.51 + (r * 97 % 486);
+      game.draw.line(wx, wy, wx + 32 + r % 4 * 20, wy, '#9fc3af', 4, 0.12 + r % 4 * 0.05);
+    }
+    for (var reed = 0; reed < 64; reed++) {
+      var rx = reed * 127 % W;
+      var ry = H * (0.68 + (reed % 4) * 0.065);
+      var lean = Math.sin(t + reed) * 17 + (reed % 3 - 1) * 31;
+      var height = 52 + reed % 7 * 19;
+      var stalk = reed % 3 ? '#244c48' : '#54715b';
+      game.draw.line(rx, ry + 94, rx + lean, ry - height, stalk, reed % 3 + 4);
+      if (reed % 5 === 0) game.draw.line(rx + lean, ry - height, rx + lean - 3, ry - height - 23, '#514737', 10);
+    }
+    game.draw.line(24, PY + 150, PX - 118, PY + 28, '#292628', 39);
+    game.draw.line(PX - 118, PY + 28, PX + 112, PY - 3, '#533d37', 25);
+    game.draw.line(PX - 112, PY + 18, PX + 108, PY - 12, '#8a6350', 5);
+    for (var leaf = 0; leaf < 5; leaf++) {
+      var lx = PX - 220 + leaf * 65, ly = PY + 35 - leaf * 8;
+      game.draw.line(lx, ly, lx + 38, ly - 49, '#4f705c', 8);
+      game.draw.line(lx + 29, ly - 39, lx + 65, ly - 63, '#6d8a69', 14);
+    }
   }
 
-  var caught, round, phase, phaseT, netX, netY, twitch;
+  var caught, round, phase, phaseT, twitch, swing, escape, reason;
   var done, endWait, finished;
-  var ready, hitStop, shake, flashBad;
+  var ready, hitStop;
 
   function newFirefly() {
     phase = 'rest'; phaseT = 0; twitch = 0;
   }
 
   function initGame() {
-    caught = 0; round = 0; flashBad = false;
+    caught = 0; round = 0; swing = 0; escape = 0; reason = ''; ok = false;
     done = false; endWait = 0; finished = false;
-    ready = 0.8; hitStop = 0; shake = 0;
+    ready = 0.8; hitStop = 0;
     newFirefly();
   }
 
-  function resolveTap(early) {
-    if (finished || done || ready > 0 || hitStop > 0) return;
+  function resolveTap() {
+    if (finished || done || ready > 0 || hitStop > 0 || phase === 'caught') return;
     if (phase === 'twitch') {
+      swing = 0.32;
       caught++; hitStop = 0.12;
       game.feedback.good(PX, PY, { text: 'GOT IT', color: C.good });
       game.fx.burst(PX, PY, { color: C.fireflyLit, count: 16, speed: 280 });
-      game.audio.play('se_good', 0.4);
+      game.audio.tone(932, 0.20, { wave: 'triangle', volume: 0.12 });
       if (caught === Math.ceil(TOTAL / 2)) game.fx.popup(caught + ' / ' + TOTAL, PX, PY - 180, { color: C.gold, size: 40 });
-      if (caught >= TOTAL) { ok = true; finished = true; finish(); return; }
-      round++; newFirefly();
+      phase = 'caught';
+      if (caught >= TOTAL) { ok = true; finished = true; finish(); }
     } else {
-      flashBad = true; hitStop = 0.35;
-      game.feedback.bad(PX, PY, { text: early ? '早い!' : 'MISS' });
-      shake = 0.3;
-      game.audio.play('se_bad', 0.4);
-      ok = false; finished = true; finish();
+      miss('早すぎた');
     }
+  }
+
+  function miss(message) {
+    reason = message;
+    phase = 'escaped'; escape = 0;
+    game.feedback.bad(PX, PY, { text: message });
+    game.audio.tone(391, 0.23, { wave: 'triangle', volume: 0.12, slide: -210 });
+    ok = false; finished = true; finish();
   }
 
   game.onTap(function(x, y) {
     if (state === S.ATTRACT) { game.audio.play('se_coin'); state = S.PLAYING; initGame(); return; }
     if (state === S.RESULT) { state = S.ATTRACT; initGame(); demo.t = 0; return; }
     if (state !== S.PLAYING) return;
-    resolveTap(true);
+    resolveTap();
   });
 
   function finish() {
@@ -104,34 +139,64 @@
     var rest = REST_T[Math.min(round, REST_T.length - 1)];
     phaseT += dt;
     if (phase === 'rest') {
-      if (phaseT >= rest) { phase = 'twitch'; phaseT = 0; game.audio.play('se_tap', 0.1); }
+      if (phaseT >= rest) {
+        phase = 'twitch'; phaseT = 0;
+        game.audio.tone(1245, 0.12, { wave: 'sine', volume: 0.12 });
+      }
     } else if (phase === 'twitch') {
       twitch = Math.sin(phaseT * 40) * 6;
-      if (phaseT >= TWITCH_T) {
-        // 逃げられた
-        flashBad = true; hitStop = 0.3;
-        game.feedback.bad(PX, PY, { text: 'MISS' });
-        shake = 0.25;
-        game.audio.play('se_bad', 0.4);
-        ok = false; finished = true; finish();
-      }
+      if (phaseT >= TWITCH_T) miss('飛び立った');
+    } else if (phase === 'caught' && swing <= 0) {
+      round++; newFirefly();
     }
   }
 
   function drawFirefly() {
+    if (phase === 'caught' || phase === 'done' || escape > 0.85) return;
+    var lit = phase === 'twitch' || phase === 'escaped';
+    var fx = PX + (lit ? twitch : 0) + escape * 470;
+    var fy = PY - 52 - escape * 490;
+    var glow = lit ? 74 : 39;
+    game.draw.circle(fx, fy + 12, glow, C.fireflyLit, lit ? 0.28 : 0.12);
+    game.draw.circle(fx, fy + 12, glow * 0.66, '#eaff9c', 0.25);
+    if (lit) {
+      var flap = 28 + Math.abs(Math.sin(game.time.elapsed * 36)) * 29;
+      game.draw.line(fx - flap, fy - 18, fx - 8, fy, '#d2f5d9', 9);
+      game.draw.line(fx + flap, fy - 18, fx + 8, fy, '#d2f5d9', 9);
+    }
+    game.draw.sprite(FIREFLY_SPRITE, { n: '#1d3039', b: '#4b6c4c', w: '#96b9a0', g: lit ? '#edff9c' : '#a1c657' }, fx, fy, 11, { anchor: 'center' });
+  }
+
+  function drawCollector() {
+    var x = W * 0.23, y = H * 0.738;
+    var reach = swing > 0 ? Math.sin(Math.PI * swing / 0.32) : 0;
+    var hx = W * 0.35 + reach * W * 0.14, hy = H * 0.58 - reach * H * 0.18;
+    game.draw.sprite(COLLECTOR, COAT, x, y, 18, { anchor: 'center' });
+    game.draw.line(x + 72, y - 26, hx, hy, '#ba9771', 12);
+    game.draw.circle(hx, hy, 64, '#b4d9cc', 0.2);
+    for (var i = 0; i < 16; i++) {
+      var a = i * Math.PI / 8, b = a + Math.PI / 8;
+      game.draw.line(hx + Math.cos(a) * 66, hy + Math.sin(a) * 66, hx + Math.cos(b) * 66, hy + Math.sin(b) * 66, '#c5dcd4', 5);
+    }
+    for (var m = -2; m <= 2; m++) {
+      game.draw.line(hx - 42, hy + m * 17 - 18, hx + 42, hy + m * 17 + 18, '#b4d9cc', 2, 0.53);
+    }
+  }
+
+  function drawCue() {
+    if (done) return;
     var lit = phase === 'twitch';
-    var fx = PX + (lit ? twitch : 0);
-    var fy = PY - 30 + (lit ? 0 : Math.sin(game.time.elapsed * 2) * 4);
-    if (lit) game.draw.circle(fx, fy, 46, C.fireflyLit, 0.35);
-    if (flashBad) game.draw.circle(fx, fy, 60, C.bad, 0.3);
-    game.draw.sprite(FIREFLY_SPRITE, { '#': lit ? C.fireflyLit : C.firefly }, fx, fy, 18, { anchor: 'center' });
+    var label = phase === 'rest' ? '翅が震えるまで待つ' : lit ? 'いまタップ' : '網ですくった';
+    game.draw.rect(W * 0.15, H * 0.81, W * 0.7, 99, '#172b3a');
+    txt(label, PX, H * 0.837, 44, lit ? C.fireflyLit : C.white);
+    if (lit) game.draw.rect(W * 0.21, H * 0.854, W * 0.58 * Math.max(0, 1 - phaseT / TWITCH_T), 8, C.fireflyLit);
   }
 
   var demo = { t: 0, gx: PX, gy: H * 0.86, press: false };
   function stepDemo(dt) {
     demo.t += dt;
     var cyc = demo.t % 2.3;
-    if (cyc < dt || demo.t <= dt) { phase = 'rest'; phaseT = 0; round = 0; flashBad = false; }
+    if (cyc < dt || demo.t <= dt) { phase = 'rest'; phaseT = 0; round = 0; swing = 0; }
     phaseT += dt;
     var restD = 1.1;
     if (phase === 'rest') {
@@ -141,18 +206,22 @@
       twitch = Math.sin(phaseT * 40) * 6;
       if (phaseT < dt) { demo.gx = PX; demo.gy = PY - 30; }
       demo.press = phaseT < 0.22;
-      if (phaseT >= TWITCH_T) { phase = 'done'; }
+      if (phaseT >= TWITCH_T) { phase = 'done'; swing = 0.32; }
     } else {
       demo.press = false;
     }
   }
 
   game.onUpdate(function(dt) {
+    swing = Math.max(0, (swing || 0) - dt);
+    if (phase === 'escaped') escape += dt;
     if (state === S.ATTRACT) {
       if (phase === undefined) initGame();
       bg();
       stepDemo(dt);
       drawFirefly();
+      drawCollector();
+      drawCue();
       game.draw.hand(demo.gx, demo.gy, { press: demo.press, scale: 24 });
       txt(GAME_TITLE, W / 2, H * 0.1, 44, C.white);
       txt('BEST ' + (game.best > 0 ? game.best + '/' + TOTAL : '-'), W / 2, H * 0.14, 24, C.gold);
@@ -167,9 +236,11 @@
     if (state === S.RESULT) {
       bg();
       drawFirefly();
+      drawCollector();
+      drawCue();
       txt(ok ? 'CLEAR' : 'GAME OVER', W / 2, H * 0.1, 50, ok ? C.good : C.bad);
       txt(caught + ' / ' + TOTAL, W / 2, H * 0.16, 32, C.gold);
-      if (!ok) txt('あと' + (TOTAL - caught) + '匹!', W / 2, H * 0.21, 26, C.white);
+      if (!ok) txt(reason, W / 2, H * 0.21, 36, C.white);
       if (Math.floor(game.time.elapsed * 2) % 2 === 0) txt('TAP TO CONTINUE', W / 2, H * 0.92, 26, C.white);
       return;
     }
@@ -189,10 +260,11 @@
     } else {
       stepGame(dt);
     }
-    if (shake > 0) shake -= dt;
 
     bg();
     drawFirefly();
+    drawCollector();
+    drawCue();
 
     txt(caught + ' / ' + TOTAL, W / 2, H * 0.06, 32, C.white);
     game.draw.rect(60, 150, W - 120, 14, C.ink, 0.5);
