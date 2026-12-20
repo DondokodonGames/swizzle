@@ -331,3 +331,4 @@ rhythm/K-X-0022v3-wind-band-cymbal-wait.js,needs_review,舞台照明と木床・
 rhythm/K-X-0026-dual-string-button.js,needs_review,夜の路上とギター奏者・左右の操作と弦の発光を描き分け・ギター音を追加し指ID分離と音符上限を修正,固定の短い曲で単体5800円は未達・100円は実プレイヤー未評価,Chromiumで右10音と左5ストローク成功・早押しと無操作で失敗・スモーク合格,unverified
 rhythm/K-X-0036-tandem-brake-duet.js,needs_review,山あいのケーブルカーと二人の制動手・動く光と制動枠で押すタイミングを表示・上下で異なる制動音,短い10点の単一モードで単体5800円は未達・100円は実プレイヤー未評価,Chromiumで上下を使い10点ノーミス・早押しと無操作は片側3ミスで失敗・スモーク合格,unverified
 rhythm/K-X-0023v3-sugar-turntable-cube-tower.js,needs_review,祭りを望む菓子工房・角砂糖の粒と着地音・一拍目の投下と花の皿の見送りを表示,約16秒の固定譜面で単体5800円は未達・100円は実プレイヤー未評価,Chromiumで9粒全PERFECTと3塔完成と花皿3枚見送り・誤打と無操作は4ミスで失敗・スモーク合格,unverified
+rhythm/K-X-0034v3-temple-lotus-frog-drop.js,needs_review,明け方の寺と池の葉脈・着地の音・下スワイプ案内を追加し霧開始時の枝の表示と入力の指IDを修正,約15秒の固定譜面で単体5800円は未達・100円は実プレイヤー未評価,Chromiumで19打全PERFECTうち霧5打・誤操作と無操作は4ミスで失敗・スモーク合格,unverified

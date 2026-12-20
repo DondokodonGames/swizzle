@@ -248,7 +248,7 @@ var STYLE = { bg: ['#1c1a33', '#4b3f72'], main: ['#2c6e6a', '#86c06c', '#efe2c8'
     if (demoMode) game.fx.popup(w, lx, ly - 170, { color: col, size: 46 });
     else game.feedback.good(lx, ly - 170, { text: n.mist ? w + ' x2' : w, color: col, size: w === 'PERFECT' ? 54 : 44, count: 10, volume: 0.1 });
     var scale = [587, 698, 784, 880, 1047, 1175];
-    sfx(scale[bloomed % scale.length], 0.1, { wave: 'triangle', volume: 0.08 });
+    sfx(scale[bloomed % scale.length], 0.12, { wave: 'sine', volume: 0.09 });
     if (!demoMode && bloomed === 10 && !ms10) {
       ms10 = true;
       game.audio.play('se_milestone', 0.5);
@@ -314,6 +314,7 @@ var STYLE = { bg: ['#1c1a33', '#4b3f72'], main: ['#2c6e6a', '#86c06c', '#efe2c8'
         if (frog.kind === 'leaf') {
           leafSq[frog.leaf] = 0.22;
           flowers[frog.leaf]++;
+          sfx(380, 0.065, { wave: 'triangle', volume: 0.045, slide: -130 });
           ripples.push({ x: frog.x, y: frog.y + 40, r: 60, life: 0.5 });
           game.fx.burst(frog.x, frog.y + 10, { color: CORAL, count: 10, speed: 260 });
         } else {
@@ -362,13 +363,13 @@ var STYLE = { bg: ['#1c1a33', '#4b3f72'], main: ['#2c6e6a', '#86c06c', '#efe2c8'
 
   // ---- 入力: 押して下へ払う ----
   game.onPress(function(x, y, id) {
-    if (state !== S.PLAYING || over || readyT > 0) return;
+    if (state !== S.PLAYING || over || readyT > 0 || touch) return;
     touch = { id: id, y0: y, fired: false };
     crouchT = 0.15;
     game.audio.tone(330, 0.03, { wave: 'triangle', volume: 0.03 });
   });
   game.onMove(function(x, y, id) {
-    if (!touch || touch.fired || state !== S.PLAYING || over) return;
+    if (!touch || touch.id !== id || touch.fired || state !== S.PLAYING || over) return;
     if (y - touch.y0 >= FLICK_D) {
       touch.fired = true; pureTaps = 0;
       game.audio.play('se_jump', 0.3);
@@ -376,9 +377,10 @@ var STYLE = { bg: ['#1c1a33', '#4b3f72'], main: ['#2c6e6a', '#86c06c', '#efe2c8'
     }
   });
   game.onRelease(function(x, y, id) {
-    if (!touch || state !== S.PLAYING || over) { touch = null; return; }
+    if (!touch || touch.id !== id) return;
+    if (state !== S.PLAYING || over) { touch = null; return; }
     if (!touch.fired) {
-      if (y - touch.y0 >= FLICK_D * 0.6) {
+      if (y - touch.y0 >= FLICK_D) {
         game.audio.play('se_jump', 0.3);
         flick();
       } else {
@@ -447,15 +449,29 @@ var STYLE = { bg: ['#1c1a33', '#4b3f72'], main: ['#2c6e6a', '#86c06c', '#efe2c8'
     // 明け方の日(大きなドットの半円)
     oval(820, WATER_Y - 24, 120, 120, CREAM, 0.55);
     oval(820, WATER_Y - 24, 84, 84, PEACH, 0.8);
-    // 遠くの寺の屋根と塔(1色のシルエット)
-    blk(60, WATER_Y - 156, 420, 36, INK, 0.9);
-    blk(108, WATER_Y - 192, 324, 36, INK, 0.9);
-    blk(36, WATER_Y - 132, 468, 24, INK, 0.9);
-    blk(132, WATER_Y - 108, 276, 108, INK, 0.85);
-    for (var c = 0; c < 4; c++) blk(156 + c * 72, WATER_Y - 84, 24, 60, DUSK, 0.6);
-    for (var p = 0; p < 4; p++) blk(888 - p * 18, WATER_Y - 312 + p * 72, 96 + p * 36, 24, INK, 0.85);
+    // The temple sits above layered silhouettes of the far shore.
+    for (var bank = 0; bank < 30; bank++) {
+      var bx = bank * 36;
+      var ridge = WATER_Y - 132 - (1 + Math.sin(bank * 0.52)) * 36;
+      blk(bx, ridge, 36, WATER_Y - ridge, DUSK, 0.85);
+    }
+    blk(132, WATER_Y - 120, 276, 120, INK, 0.92);
+    for (var r = 0; r < 5; r++) {
+      var sw = 216 + r * 48;
+      blk(270 - sw / 2, WATER_Y - 218 + r * 18, sw, 24, INK, 0.95);
+    }
+    pxLine(44, WATER_Y - 123, 496, WATER_Y - 123, '#97778e');
+    for (var c = 0; c < 4; c++) {
+      blk(144 + c * 72, WATER_Y - 94, 36, 70, DUSK);
+      blk(156 + c * 72, WATER_Y - 82, DOT, 48, PEACH, 0.54);
+    }
+    for (var p = 0; p < 4; p++) {
+      var roofY = WATER_Y - 312 + p * 72, width = 96 + p * 36;
+      blk(936 - width / 2, roofY, width, 24, INK, 0.92);
+      blk(912 - p * 6, roofY + 24, 48 + p * 12, 48, INK, 0.9);
+      pxLine(936 - width / 2, roofY + 24, 936 + width / 2, roofY + 24, DUSK);
+    }
     blk(924, WATER_Y - 360, 12, 48, INK, 0.85);
-    blk(920, WATER_Y - 60, 24, 60, INK, 0.85);
     // 柳の茂み(画面上端)と垂れる細枝
     blk(0, 230, W, 60, INK);
     for (var s = 0; s < 10; s++) {
@@ -495,6 +511,8 @@ var STYLE = { bg: ['#1c1a33', '#4b3f72'], main: ['#2c6e6a', '#86c06c', '#efe2c8'
         oval(lx, ly, 90, 34 * sq, LEAF);
         blk(lx - 6, ly - 34 * sq, DOT, 34 * sq, POND);
         blk(lx - 12, ly - 6, 24, DOT, POND, 0.8);
+        pxLine(lx + 12, ly, lx + 60, ly - 12, CREAM, 0.20);
+        pxLine(lx - 12, ly + 12, lx - 60, ly + 20, INK, 0.24);
       }
       if (flash) {
         var sc = 1.15 + (HIT_STOP - missFx.t) * 0.8;
@@ -506,7 +524,7 @@ var STYLE = { bg: ['#1c1a33', '#4b3f72'], main: ['#2c6e6a', '#86c06c', '#efe2c8'
         ring(lx, ly, 100, 42, CORAL, gl.g);
         oval(lx, ly, 60, 22, CORAL, 0.35 * gl.g * pulse);
         if (onlyGlow) { oval(lx, ly, 90, 34, LEAF, 0.35); ring(lx, ly, 92, 36, CORAL, gl.g); }
-        if (!onlyGlow && gl.r >= 0 && mistLv < 0.5) ring(lx, ly, 100 + gl.r * 150, 42 + gl.r * 64, CORAL, 0.9);
+        if (!onlyGlow && gl.r >= 0 && !isMist(barOf(songT))) ring(lx, ly, 100 + gl.r * 150, 42 + gl.r * 64, CORAL, 0.9);
       }
       // 開いた花(葉ごとに最大3輪)
       var nf = Math.min(3, flowers[i]);
@@ -564,7 +582,7 @@ var STYLE = { bg: ['#1c1a33', '#4b3f72'], main: ['#2c6e6a', '#86c06c', '#efe2c8'
     for (var s = 0; s < 6; s++) oval(90 + s * 180, PAD_Y + 60 + (s % 2) * 30, 72, 26, INK, 0.7);
     for (var r = 0; r < 8; r++) pxLine(30 + r * 140, H, 50 + r * 140, H - 160 - (r % 3) * 40, POND, 0.9);
     var cx = W / 2, cy = PAD_Y + 50;
-    var on = mistLv < 0.5;
+    var on = !isMist(barOf(songT));
     var a = on ? 0.4 + beatPulse * 0.5 : 0.25;
     for (var c = 0; c < 3; c++) {
       var y0 = cy + c * 52;
@@ -608,14 +626,16 @@ var STYLE = { bg: ['#1c1a33', '#4b3f72'], main: ['#2c6e6a', '#86c06c', '#efe2c8'
   }
 
   function drawScene() {
+    var hidden = running && !over && isMist(barOf(songT));
     drawSky();
     drawPond();
-    drawLeaves(false);
-    drawFrog();
+    if (!hidden) drawLeaves(false);
+    if (!hidden) drawFrog();
     drawDrops();
     drawMist();
-    if (mistLv > 0.3) drawLeaves(true);
+    if (hidden || mistLv > 0.3) drawLeaves(true);
     drawPad();
+    if (!over) label(hidden ? '霧の中でも拍を数える' : '葉と輪が重なったら下へ払う', W / 2, PAD_Y + 206, 36, CREAM);
   }
 
   function drawResult(t) {
@@ -672,8 +692,7 @@ var STYLE = { bg: ['#1c1a33', '#4b3f72'], main: ['#2c6e6a', '#86c06c', '#efe2c8'
       game.draw.rect(0, 218, W, DOT, CORAL, 0.6);
       label(GAME_TITLE, W / 2, 96 + Math.sin(t * 3) * 4, 88, CORAL);
       label('HI-SCORE ' + game.best, W / 2, 180, 34, CREAM);
-      if (Math.floor(t * 2) % 2 === 0) label('► 100円 投入 ◄', W / 2, H * 0.962, 44, CORAL);
-      else label('TAP TO START', W / 2, H * 0.962, 40, CREAM);
+      label('TAP TO START', W / 2, H * 0.977, 38, CREAM);
       return;
     }
 
