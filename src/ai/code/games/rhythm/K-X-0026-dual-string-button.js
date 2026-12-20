@@ -32,8 +32,8 @@
   var ok = false;
 
   var rightRound, rightHits, note, strumIdx, strumHits, strumActive, strumWinT, misses, score, playT;
-  var pressLeftActive, pressLeftX;
-  var done, endWait, finished, ready, hitStop, shake, flashLine, flashString;
+  var pressLeftId, pressLeftX;
+  var done, endWait, finished, ready, hitStop, flashLine, flashString;
   var STRUM_TIMES;
 
   function txt(str, x, y, sz, color, align) {
@@ -41,33 +41,80 @@
     game.draw.text(str, x, y, { size: sz, color: color, bold: true, align: align || 'center' });
   }
 
-  var BUSKER = ['..##..', '.####.', '..##..', '.####.', '#.##.#'];
+  var BUSKER = [
+    '....hhhh....', '...hhhhhh...', '...hssssh...', '...ssksks...',
+    '....ssss....', '...jjssjj...', '..jjsrrjjj..', '.jjjjrjjjjj.',
+    '.jjjjrjjjjj.', '..jjjrjjjj..', '...jjjjjj...', '...kk..kk...'
+  ];
+  var BUSKER_COLORS = { h: '#30252b', s: '#dca480', k: '#20151c', j: '#336e78', r: '#e8a14e' };
 
   function bg() {
-    game.draw.gradient(0, H, [[0, C.bg2], [1, C.bg]]);
-    game.draw.rect(RX - 130, SPAWN_Y - 30, 260, LINE_Y - SPAWN_Y + 60, C.panel, 0.4);
-    game.draw.rect(0, H * 0.9, W, 6, '#ffffff08');
+    game.draw.gradient(0, H, [[0, '#17162b'], [0.58, '#483043'], [1, '#221b28']]);
+    for (var i = 0; i < 8; i++) {
+      var x = i * 145 - 20, roof = 280 + (i * 79) % 210;
+      game.draw.rect(x, roof, 138, H * 0.426 - roof, '#292435');
+      for (var floor = roof + 50; floor < H * 0.393; floor += 113) {
+        game.draw.rect(x + 22, floor, 25, 48, '#745148');
+        game.draw.rect(x + 75, floor, 25, 48, '#a47753');
+      }
+    }
+    game.draw.rect(0, H * 0.426, W, H * 0.574, '#302733');
+    for (var row = 0; row < 7; row++) game.draw.rect(0, H * 0.426 + row * 30 + row * row * 17, W, 4, '#52404a');
+    game.draw.rect(RX - 130, SPAWN_Y - 30, 260, LINE_Y - SPAWN_Y + 60, C.ink, 0.68);
   }
 
-  function newNote() { return { t: 0, dur: 1.05, resolved: false }; }
+  function newNote() { return { t: 0, dur: 1.05 }; }
 
   function drawRight() {
-    game.draw.rect(RX - 140, LINE_Y - 8, 280, 16, flashLine > 0 ? C.white : '#ffffff30');
+    var lit = note && note.t >= note.dur * 0.75 && note.t <= note.dur * 1.25;
+    game.draw.rect(RX - 140, LINE_Y - 22, 280, 44, C.ink);
+    game.draw.rect(RX - 135, LINE_Y - 6, 270, 12, flashLine > 0 ? C.white : lit ? C.accent : '#9c8084');
     if (note && !finished) {
       var p = Math.min(1.3, note.t / note.dur);
       var y = SPAWN_Y + (LINE_Y - SPAWN_Y) * p;
-      game.draw.circle(RX, y, 36, C.accent);
+      game.draw.circle(RX, y, 44, C.ink);
+      game.draw.circle(RX, y, 34, lit ? C.white : C.accent);
     }
+    txt('右 · ラインでタップ', RX, H * 0.83, 37, C.white);
   }
 
   function drawLeft() {
-    var hot = strumActive;
-    game.draw.line(LX, STRING_Y0, LX, STRING_Y1, hot ? C.white : C.string, hot ? 12 : 8);
-    game.draw.circle(LX, STRING_Y0 - 24, 18, hot ? C.gold : C.string, hot ? 1 : 0.6);
+    var hot = strumActive || flashString > 0;
+    game.draw.rect(LX - 125, STRING_Y0 - 70, 250, STRING_Y1 - STRING_Y0 + 70, C.ink, 0.78);
+    for (var i = 0; i < 6; i++) {
+      var x = LX - 86 + i * 34;
+      var wave = flashString > 0 ? Math.sin(game.time.elapsed * 88 + i) * 12 : 0;
+      game.draw.line(x, STRING_Y0 - 43, x + wave, (STRING_Y0 + STRING_Y1) / 2, hot ? C.white : C.string, hot ? 6 : 3);
+      game.draw.line(x + wave, (STRING_Y0 + STRING_Y1) / 2, x, STRING_Y1 - 12, hot ? C.white : C.string, hot ? 6 : 3);
+    }
+    if (strumActive) {
+      var y = STRING_Y0 + 88;
+      game.draw.line(LX - 104, y, LX + 104, y, C.gold, 12);
+      for (var d = -1; d <= 1; d += 2) {
+        game.draw.line(LX + d * 104, y, LX + d * 69, y - 31, C.gold, 12);
+        game.draw.line(LX + d * 104, y, LX + d * 69, y + 31, C.gold, 12);
+      }
+    }
+    txt('左 · 光ったら横にスワイプ', LX, H * 0.89, 34, C.white);
   }
 
   function drawBusker() {
-    game.draw.sprite(BUSKER, { '#': C.gold }, W * 0.5, H * 0.90 + Math.sin(game.time.elapsed * 2.4) * 6, 22, { anchor: 'center' });
+    var x = W * 0.30, y = H * 0.34 + Math.sin(game.time.elapsed * 2.4) * 6;
+    game.draw.circle(x, y, 168, '#d09a65', 0.10);
+    game.draw.rect(x - 96, H * 0.414, 192, 11, C.ink, 0.64);
+    game.draw.sprite(BUSKER, BUSKER_COLORS, x, y, 23, { anchor: 'center' });
+    game.draw.circle(x - 33, y + 29, 58, '#ad633d');
+    game.draw.circle(x - 2, y + 15, 44, '#c9854f');
+    game.draw.circle(x - 10, y + 18, 17, C.ink);
+    game.draw.line(x - 10, y + 18, x + 143, y - 26, '#86533f', 22);
+    game.draw.line(x - 53, y + 30, x + 143, y - 26, '#efd5a9', 4);
+  }
+
+  function playStrum() {
+    if (state !== S.PLAYING) return;
+    [164.81, 246.94, 329.63].forEach(function (pitch) {
+      game.audio.tone(pitch, 0.22, { wave: 'triangle', volume: 0.10 });
+    });
   }
 
   function scheduleStrums() {
@@ -79,9 +126,9 @@
     rightRound = 0; rightHits = 0; note = newNote();
     strumIdx = 0; strumHits = 0; strumActive = false; strumWinT = 0;
     misses = 0; score = 0; playT = 0;
-    pressLeftActive = false; pressLeftX = 0;
+    pressLeftId = null; pressLeftX = 0;
     done = false; endWait = 0; finished = false;
-    ready = 0.8; hitStop = 0; shake = 0; flashLine = 0; flashString = 0;
+    ready = 0.8; hitStop = 0; flashLine = 0; flashString = 0;
     scheduleStrums();
   }
 
@@ -92,32 +139,33 @@
   }
 
   function resolveRight() {
-    if (state !== S.PLAYING || ready > 0 || done || finished || !note || note.resolved) return;
-    note.resolved = true;
+    if (state !== S.PLAYING || ready > 0 || done || finished || !note) return;
     var ratio = note.t / note.dur;
     if (ratio >= 0.75 && ratio <= 1.25) {
       rightHits++; score += 80;
       flashLine = 0.15; hitStop = 0.06;
       game.feedback.good(RX, LINE_Y, { text: 'GOOD', color: C.good });
+      game.audio.tone(329.63, 0.14, { wave: 'triangle', volume: 0.19 });
     } else {
-      misses++; hitStop = 0.2; shake = 0.15;
+      misses++; hitStop = 0.2;
       game.feedback.bad(RX, LINE_Y, { text: 'MISS' });
     }
     rightRound++;
     if (rightRound === Math.ceil(TOTAL_NOTES / 2)) { game.fx.popup('HALFWAY!', RX, LINE_Y - 260, { color: C.gold, size: 32 }); game.audio.play('se_milestone', 0.4); }
     if (checkEnd()) return;
-    note = newNote();
+    note = rightRound < TOTAL_NOTES ? newNote() : null;
   }
 
   function resolveStrum(dx) {
     strumActive = false;
+    pressLeftId = null;
     if (Math.abs(dx) >= 120) {
       strumHits++; score += 120;
       flashString = 0.2; hitStop = 0.08;
       game.feedback.good(LX, STRING_Y0, { text: 'NICE', color: C.gold });
-      game.audio.play('se_powerup', 0.3);
+      playStrum();
     } else {
-      misses++; hitStop = 0.2; shake = 0.15;
+      misses++; hitStop = 0.2;
       game.feedback.bad(LX, STRING_Y0, { text: 'MISS' });
     }
     strumIdx++;
@@ -127,19 +175,19 @@
   game.onTap(function(x, y) {
     if (state === S.ATTRACT) { game.audio.play('se_coin'); state = S.PLAYING; initGame(); return; }
     if (state === S.RESULT) { state = S.ATTRACT; initGame(); demo.t = 0; return; }
-    if (state === S.PLAYING && x >= W * 0.5) { game.audio.play('se_tap', 0.04); resolveRight(); }
   });
-  game.onPress(function(x, y) {
-    if (state !== S.PLAYING || x >= W * 0.5) return;
-    pressLeftActive = true; pressLeftX = x;
-    game.audio.play('se_tap', 0.03);
+  game.onPress(function(x, y, id) {
+    if (state !== S.PLAYING || ready > 0 || done || finished) return;
+    if (x >= W * 0.5) { resolveRight(); return; }
+    if (!strumActive || pressLeftId !== null) return;
+    pressLeftId = id;
+    pressLeftX = x;
   });
-  game.onRelease(function(x, y) {
-    if (state !== S.PLAYING || !pressLeftActive) return;
-    pressLeftActive = false;
-    game.audio.play('se_tap', 0.02);
-    if (ready > 0 || done || finished) return;
-    if (strumActive) resolveStrum(x - pressLeftX);
+  game.onMove(function(x, y, id) {
+    if (!done && strumActive && id === pressLeftId && Math.abs(x - pressLeftX) >= 120) resolveStrum(x - pressLeftX);
+  });
+  game.onRelease(function(x, y, id) {
+    if (id === pressLeftId) pressLeftId = null;
   });
 
   function finish() {
@@ -154,7 +202,7 @@
   function stepDemo(dt) {
     demo.t += dt;
     var cyc = demo.t % 2.8;
-    if (cyc < dt || demo.t <= dt) { demo.n = newNote(); demo.n.dur = 1.0; demo.did = false; demo.side = 'r'; }
+    if (cyc < dt || demo.t <= dt) { demo.n = newNote(); demo.n.dur = 1.0; demo.did = false; demo.side = 'r'; strumActive = false; }
     if (cyc < 1.3) {
       demo.side = 'r';
       demo.n.t += dt;
@@ -163,15 +211,15 @@
       demo.gx = RX + Math.sin(game.time.elapsed * 2.4) * 10;
       demo.gy = LINE_Y + Math.cos(game.time.elapsed * 2) * 8;
       demo.press = ratio > 0.8 && ratio < 1.0;
-      if (demo.press && !demo.did) { demo.did = true; flashLine = 0.15; game.feedback.good(RX, LINE_Y, { text: 'GOOD', color: C.good, sound: 'se_good', volume: 0.2 }); }
+      if (demo.press && !demo.did) { demo.did = true; flashLine = 0.15; game.feedback.good(RX, LINE_Y, { text: 'GOOD', color: C.good }); }
     } else {
-      demo.side = 'l';
+      if (demo.side !== 'l') { demo.side = 'l'; demo.did = false; note = null; }
       var lp = (cyc - 1.3) / 1.5;
       strumActive = lp < 0.6;
       demo.gx = LX + Math.sin(lp * Math.PI * 3) * 90;
       demo.gy = STRING_Y0 + 60 + Math.sin(game.time.elapsed * 3) * 6;
       demo.press = lp < 0.6;
-      if (lp >= 0.6 && !demo.did) { demo.did = true; flashString = 0.2; game.feedback.good(LX, STRING_Y0, { text: 'NICE', color: C.gold, sound: 'se_powerup', volume: 0.2 }); }
+      if (lp >= 0.6 && !demo.did) { demo.did = true; flashString = 0.2; game.feedback.good(LX, STRING_Y0, { text: 'NICE', color: C.gold }); }
     }
   }
 
@@ -221,13 +269,11 @@
       if (ready <= 0) game.audio.play('se_tap');
     } else if (!finished) {
       playT += dt;
-      note.t += dt;
-      if (note.t / note.dur > 1.35 && !note.resolved) {
-        note.resolved = true; misses++; hitStop = 0.2; shake = 0.15;
-        game.feedback.bad(RX, LINE_Y, { text: 'MISS' });
-        rightRound++;
-        if (!checkEnd()) note = newNote();
+      if (note) {
+        note.t += dt;
+        if (note.t / note.dur > 1.25) resolveRight();
       }
+      if (done) return;
       if (!strumActive && strumIdx < TOTAL_STRUMS && STRUM_TIMES && playT >= STRUM_TIMES[strumIdx]) {
         strumActive = true; strumWinT = 0;
         game.audio.play('se_tap', 0.06);
@@ -239,12 +285,11 @@
     }
     if (flashLine > 0) flashLine -= dt;
     if (flashString > 0) flashString -= dt;
-    if (shake > 0) shake -= dt;
 
     bg();
-    if (!finished) { drawRight(); drawLeft(); }
-    else { drawRight(); drawLeft(); }
     drawBusker();
+    drawRight();
+    drawLeft();
 
     txt(rightHits + '/' + TOTAL_NOTES + '  ' + strumHits + '/' + TOTAL_STRUMS, W / 2, H * 0.06, 28, C.white);
     game.draw.rect(60, 150, W - 120, 16, C.ink, 0.5);
@@ -253,7 +298,6 @@
   });
 
   game.onStart(function() {
-    game.audio.melody([['E4', 0.25], ['G4', 0.25], ['B4', 0.25], ['E5', 0.5]], { tempo: 132, wave: 'sawtooth', volume: 0.05, loop: true });
     state = S.ATTRACT;
     initGame();
   });
