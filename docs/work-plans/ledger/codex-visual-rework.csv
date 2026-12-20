@@ -321,3 +321,4 @@ rhythm/K-X-0014v2-hill-shepherd-horn-canon.js,needs_review,墨絵の斜面に草
 puzzle/K-X-0014v3-nursery-block-chant-tower.js,needs_review,園の窓と壁と積み木の木口を描画・先生と自分の番と無灯火区間の操作案内・積み木の着地音を追加,Chromiumで描画確認・約19秒の単一モードで単体5800円は未達・100円は実プレイヤー未評価,静かな区間の8個を含む15個全PERFECT・種類違いと無操作は各4ミスで失敗,unverified
 rhythm/K-X-0015-freeform-break-beat.js,needs_review,舞台照明とダンサーのポーズを描画・残り打数と制限時間を表示・達成後の余分な入力を判定・タップ音を変更,Chromiumで描画確認・3ラウンドの単一モードで単体5800円は未達・100円は実プレイヤー未評価,3回と5回と6回で全ラウンド成功・余分な入力と無操作で失敗,unverified
 rhythm/K-X-0015v2-runway-back-stage-pose.js,needs_review,舞台袖の幕と左右ラベルを描画・待つと押すと保つと離す案内・シャッター音を調整,Chromiumで描画確認・約14秒の単一モードで単体5800円は未達・100円は実プレイヤー未評価,5ポーズ10判定全PERFECT・早離しと無操作は各4ミスで失敗,unverified
+rhythm/K-X-0015v3-neon-calligraphy-stage-ma.js,needs_review,舞台の照明架台と紙の繊維を描画・書く間と墨を待つ合図・筆音を変更,Chromiumで描画確認・約14秒の単一モードで単体5800円は未達・100円は実プレイヤー未評価,8筆全PERFECTと待ち3回・連打と無操作は各4ミスで失敗,unverified
