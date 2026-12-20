@@ -13,16 +13,16 @@
   var W = game.canvas.width;
   var H = game.canvas.height;
 
-  // 70s MONO: 白ドット + 横帯のカラーセロハン
+  // 暗い石造りの廊下と、真鍮の蓄圧器と青い水
   var STYLE = {
-    bg: ['#020202', '#0b0b0b', '#161616'],
+    bg: ['#14202a', '#1e313c', '#2a4147'],
     main: ['#f2f2f2', '#9a9a9a', '#444444'],
     accent: ['#ffd23f', '#44e0ff'],
   };
   var WHITE = STYLE.main[0];
   var BAND_TOP = STYLE.accent[0];
   var BAND_MID = STYLE.accent[1];
-  var BAND_BOT = '#ff7a3d';
+  var BAND_BOT = '#e2a468';
   var BAD_C = '#ff4b4b';
 
   var GAME_TITLE = 'SQUIRT CORRIDOR';
@@ -37,15 +37,14 @@
   var state = S.ATTRACT;
 
   var WALKER = [
-    ['..ww..', '..ww..', '.wwww.', 'w.ww.w', '..ww..', '.w..w.', '.w..w.'],
-    ['..ww..', '..ww..', '.wwww.', '.www.w', 'w.ww..', '..w.w.', '.w...w'],
+    ['....hhh....', '...hhhhh...', '...hsssh...', '....sks....', '...rtttr...', '..rtttttr..', '..ssbb.ss..', '...bbbb....', '...b..b....', '..cc..cc...'],
+    ['....hhh....', '...hhhhh...', '...hsssh...', '....sks....', '...rtttr...', '..rsttttr..', '...tbbb.s..', '...bbbb....', '....bb.....', '...cc.cc...']
   ];
-  var NOZZLE = ['www.', 'wwww', 'www.'];
-  var DOOR = ['wwwwww', 'w....w', 'w.ww.w', 'w....w', 'w...ww', 'w....w', 'wwwwww'];
+  var COAT = { h: '#966447', s: '#ffcf9b', k: '#352936', r: '#bd6452', t: '#e6af59', b: '#486474', c: '#ead3ac' };
   var FOOT = ['.ww.', 'wwww', 'wwww', '.ww.', '.ww.'];
 
   var step, resetT, resetNeed, feint, misses, perfects, timeLeft, ready, hitStop, ended, endWait, won, score;
-  var scroll, spurt, readyAt, walkAnim, wet;
+  var scroll, spurt, walkAnim, wet;
 
   function txt(s, x, y, size, color, align) {
     game.draw.text(s, x, y, { size: size, color: color, bold: true, align: align || 'center', font: 'monospace' });
@@ -58,7 +57,6 @@
     resetT = 0;
     feint = step >= 4 && Math.random() < 0.35 ? { at: resetNeed * 0.8, done: false } : null;
     spurt = 0.3;
-    readyAt = -1;
   }
 
   function initGame() {
@@ -102,7 +100,7 @@
       hitStop = 0.35;
       spurt = 0.45;
       game.feedback.bad(W / 2, PLAYER_Y - 200, { text: 'MISS', volume: demo ? 0 : undefined });
-      if (!demo) game.audio.play('se_break', 0.2);
+      if (!demo) game.audio.tone(218, 0.19, { wave: 'triangle', volume: 0.13, slide: -140 });
       resetT = 0;
       if (feint) feint.done = false;
       return;
@@ -115,7 +113,7 @@
     scroll = 0.22;
     walkAnim = 0.22;
     game.feedback.good(W / 2, PLAYER_Y - 220, { text: perfect ? 'PERFECT' : 'GOOD', color: BAND_MID, count: perfect ? 14 : 6, volume: demo ? 0 : undefined });
-    if (!demo) game.audio.play('se_jump', 0.25);
+    if (!demo) game.audio.tone(188, 0.09, { wave: 'triangle', volume: 0.13, slide: -49 });
     if (!demo && step === 5) {
       game.fx.popup(step + ' / ' + NEEDED, W / 2, 360, { color: BAND_TOP, size: 64 });
       game.audio.play('se_milestone', 0.5);
@@ -139,73 +137,88 @@
     if (feint && !feint.done && resetT >= feint.at) {
       feint.done = true;
       resetT = feint.at * 0.45;
-      if (!demo) game.audio.tone('E3', 0.08, { wave: 'square', volume: 0.06 });
+      spurt = 0.21;
+      if (!demo) game.audio.tone('E3', 0.1, { wave: 'triangle', volume: 0.10 });
     }
     if (!was && isReset()) {
-      readyAt = game.time.elapsed;
-      if (!demo) game.audio.tone('A5', 0.06, { wave: 'square', volume: 0.06 });
+      if (!demo) game.audio.tone('A5', 0.18, { wave: 'sine', volume: 0.13 });
     }
   }
 
   // ── 描画 ──
   function drawBackground() {
-    var t = game.time.elapsed;
     game.draw.gradient(0, H, [[0, STYLE.bg[2]], [0.5, STYLE.bg[0]], [1, STYLE.bg[1]]]);
-    // 星のような白ドット
-    for (var i = 0; i < 40; i++) {
-      var x = (i * 137) % W, y = (i * 311 + Math.floor(t * 20)) % H;
-      game.draw.rect(x, y, 3, 3, WHITE, 0.08 + 0.05 * Math.sin(t * 3 + i));
+    for (var row = 0; row < 14; row++) {
+      var y = 226 + row * 95;
+      for (var side = 0; side < 2; side++) {
+        var x = side ? W - 190 : 0;
+        var fill = row % 2 ? '#314953' : '#29434c';
+        game.draw.rect(x, y, 190, 89, fill);
+        game.draw.line(x + 18, y + 4, x + 164, y + 4, '#48636a', 3);
+        if (row % 3 === 0) {
+          var lampX = x + 97;
+          game.draw.circle(lampX, y + 45, 43, '#e6af64', 0.18);
+          game.draw.rect(lampX - 13, y + 20, 26, 49, '#dca964');
+          game.draw.rect(lampX - 5, y + 24, 10, 36, '#ffdf9e');
+        }
+      }
     }
-    game.draw.rect(0, 0, W, H, WHITE, 0.015 + 0.015 * Math.sin(t * 1.4));
+    game.draw.line(173, 233, 173, 1470, '#ad8463', 9);
+    game.draw.line(W - 173, 233, W - 173, 1470, '#ad8463', 9);
   }
 
   function tileY(k) {
-    // k: 自分の床から何枚先か(0=足元)
-    var s = scroll > 0 ? (1 - scroll / 0.22) * TILE_H : 0;
-    return PLAYER_Y - k * TILE_H + s;
+    return PLAYER_Y - k * TILE_H - scroll / 0.22 * TILE_H;
+  }
+
+  function canStep() {
+    return isReset() && scroll <= 0 && hitStop <= 0 && ready <= 0 && !ended;
   }
 
   function drawCorridor() {
     var t = game.time.elapsed;
-    // 壁
-    game.draw.rect(170, 240, 10, 1260, WHITE, 0.8);
-    game.draw.rect(W - 180, 240, 10, 1260, WHITE, 0.8);
-    for (var k = -1; k <= 5; k++) {
+    for (var k = -2; k <= 5; k++) {
       var y = tileY(k);
       var idx = step + k;
-      if (y < 220 || y > 1520) continue;
-      if (idx > NEEDED) continue;
+      if (y < 275 || y > 1520 || idx < 0 || idx > NEEDED) continue;
+      var target = k === 1;
+      game.draw.rect(191, y - 161, W - 382, 163, target ? '#355a5b' : '#293f4d');
+      game.draw.rect(197, y - 161, W - 394, 5, '#516b70');
+      for (var joint = 1; joint <= 6; joint++) {
+        var sx = 200 + joint * 100 + idx % 2 * 21;
+        game.draw.line(sx, y - 156, sx, y - 12, '#21363f', 4);
+      }
+      game.draw.rect(191, y - 14, W - 382, 13, target ? '#ad8863' : '#4f626b');
       if (idx === NEEDED) {
-        game.draw.sprite(DOOR, { w: WHITE }, W / 2, y - 60, 22, { anchor: 'center' });
+        game.draw.rect(W / 2 - 132, y - 170, 264, 156, '#553b37');
+        game.draw.rect(W / 2 - 103, y - 155, 206, 138, '#8d674a');
+        game.draw.rect(W / 2 - 5, y - 155, 10, 138, '#503731');
+        game.draw.circle(W / 2 - 23, y - 79, 8, BAND_TOP);
+        game.draw.circle(W / 2 + 23, y - 79, 8, BAND_TOP);
         continue;
       }
-      // 床板(白ドットの枠)
-      for (var d = 0; d < 20; d++) {
-        game.draw.rect(200 + d * 34, y - 6, 18, 6, WHITE, k === 1 ? 0.95 : 0.45);
-      }
-      if (k >= 1 && idx < NEEDED) {
-        // 水鉄砲のノズル
-        game.draw.sprite(NOZZLE, { w: WHITE }, 200, y - 90, 12, { anchor: 'center' });
-      }
+      if (k < 1) continue;
+      game.draw.rect(199, y - 118, 67, 55, '#865f44');
+      game.draw.rect(209, y - 110, 70, 30, '#d3a368');
+      game.draw.rect(261, y - 114, 22, 38, '#9f795c');
+      game.draw.circle(269, y - 95, 8, '#25313a');
     }
-    // 次の床のばね目盛り(満ちると灯り)
+    if (step >= NEEDED) return;
     var ny = tileY(1);
-    if (step < NEEDED) {
-      var f = Math.min(1, resetT / resetNeed);
-      for (var g = 0; g < 8; g++) {
-        var on = g < Math.floor(f * 8);
-        game.draw.rect(W - 150, ny - 30 - g * 22, 40, 16, on ? BAND_MID : STYLE.main[2]);
-      }
-      var lit = isReset() && scroll <= 0;
-      game.draw.circle(W - 130, ny - 230, 30, lit ? BAND_TOP : STYLE.main[2]);
-      if (lit) game.draw.circle(W - 130, ny - 230, 44 + Math.sin(t * 12) * 4, BAND_TOP, 0.3);
-      // 作動中の水しぶき
-      if (spurt > 0 || !isReset()) {
-        var a = spurt > 0 ? 0.95 : 0.35;
-        for (var s = 0; s < 14; s++) {
-          var sx = 230 + ((s * 53 + t * 900) % 620);
-          game.draw.rect(sx, ny - 110 + Math.sin(s + t * 20) * 10, 10, 6, BAND_MID, a);
-        }
+    var fill = Math.min(1, resetT / resetNeed);
+    var lit = canStep();
+    game.draw.rect(W - 265, ny - 151, 57, 127, '#172a34');
+    game.draw.rect(W - 253, ny - 139, 33, 103, '#384b50');
+    game.draw.rect(W - 253, ny - 36 - fill * 103, 33, fill * 103, lit ? BAND_TOP : BAND_MID);
+    game.draw.circle(W - 237, ny - 164, 18, lit ? '#ffde85' : '#71716b');
+    if (lit) game.draw.circle(W - 237, ny - 164, 35, '#ffde85', 0.22);
+    if (spurt > 0 || hitStop > 0) {
+      var sprayY = hitStop > 0 ? PLAYER_Y - 97 : ny - 95;
+      for (var drop = 0; drop < 16; drop++) {
+        var flight = ((drop * 41 + t * 1180) % 518) / 518;
+        var dx = 276 + flight * 518;
+        var dy = sprayY - 24 * Math.sin(flight * Math.PI) + Math.sin(drop * 9) * (8 + flight * 41);
+        game.draw.line(dx - 13, dy, dx, dy - 2, drop % 3 ? BAND_MID : WHITE, 6, 0.81 - flight * 0.35);
       }
     }
   }
@@ -214,7 +227,7 @@
     var t = game.time.elapsed;
     var frame = walkAnim > 0 ? 1 : Math.floor(t * 2) % 2;
     var y = PLAYER_Y - 70 + Math.sin(t * 3) * 4;
-    game.draw.sprite(WALKER[frame], { w: WHITE }, W / 2 + Math.sin(t * 1.2) * 5, y, 22, { anchor: 'center' });
+    game.draw.sprite(WALKER[frame], COAT, W / 2 + Math.sin(t * 1.2) * 5, y, 17, { anchor: 'center' });
     if (wet > 0) {
       for (var i = 0; i < 8; i++) game.draw.rect(W / 2 - 80 + i * 22, y - 60 + ((t * 400 + i * 30) % 120), 6, 12, BAND_MID, 0.9);
     }
@@ -234,9 +247,13 @@
   function drawPad() {
     var t = game.time.elapsed;
     var y = H * 0.84;
-    var lit = isReset() && scroll <= 0 && step < NEEDED;
+    var lit = canStep() && step < NEEDED;
     game.draw.circle(W / 2, y, 140, lit ? WHITE : STYLE.main[2], lit ? 0.25 + 0.1 * Math.sin(t * 8) : 0.25);
-    game.draw.sprite(FOOT, { w: WHITE }, W / 2, y, 26, { anchor: 'center' });
+    game.draw.sprite(FOOT, { w: lit ? BAND_TOP : WHITE }, W / 2, y, 23, { anchor: 'center' });
+    if (!ended) {
+      var prompt = hitStop > 0 ? '水に当たった' : scroll > 0 ? '移動中' : lit ? '灯りが点いた　タップ' : '灯りが点くまで待つ';
+      txt(prompt, W / 2, H * 0.754, 44, lit ? BAND_TOP : WHITE);
+    }
     for (var m = 0; m < MAX_MISS; m++) game.draw.circle(W / 2 - 80 + m * 80, y + 200, 18, m < MAX_MISS - misses ? WHITE : STYLE.main[2]);
   }
 
@@ -325,6 +342,8 @@
 
     // PLAYING
     if (ended) {
+      scroll = Math.max(0, scroll - dt);
+      walkAnim = Math.max(0, walkAnim - dt);
       endWait -= dt;
       if (endWait <= 0) {
         state = S.RESULT;
@@ -337,6 +356,8 @@
       if (ready <= 0) game.audio.play('se_tap', 0.3);
     } else if (hitStop > 0) {
       hitStop -= dt;
+      spurt = Math.max(0, spurt - dt);
+      wet = Math.max(0, wet - dt);
       if (hitStop <= 0 && misses >= MAX_MISS) endGame(false, false);
     } else {
       timeLeft -= dt;
