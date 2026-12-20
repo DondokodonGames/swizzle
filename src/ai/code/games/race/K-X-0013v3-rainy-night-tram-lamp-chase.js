@@ -242,7 +242,10 @@ var STYLE = { bg: ['#0c0a2c', '#2a1460', '#4a1a6a'], main: ['#ffd23f', '#22e3ff'
   }
 
   // ---- 指(実入力とデモで共通) ----
-  function dragStart(x, y) { finger.on = true; finger.x = x; finger.y = y; sfx(520, 0.04, { wave: 'triangle', volume: 0.05 }); }
+  function dragStart(x, y) {
+    finger.on = true; finger.x = x; finger.y = y;
+    sfx(380, 0.09, { wave: 'triangle', volume: 0.06, slide: 80 });
+  }
   function dragMove(x, y) { if (finger.on) { finger.x = x; finger.y = y; } }
   function dragEnd() { if (finger.on) sfx(260, 0.08, { wave: 'triangle', volume: 0.04, slide: -100 }); finger.on = false; }
 
@@ -362,6 +365,9 @@ var STYLE = { bg: ['#0c0a2c', '#2a1460', '#4a1a6a'], main: ['#ffd23f', '#22e3ff'
         var blink = 0.55 + 0.45 * Math.sin(t * 3 + gx * 2 + gy);
         game.draw.rect(bx + 24, by + 60, 70, 18, nc, blink);
         game.draw.rect(bx + 120, by + 110, 60, 14, nc, blink * 0.7);
+        for (var seam = 0; seam < 4; seam++) game.draw.line(bx + 13, by + 44 + seam * 35, bx + 196, by + 44 + seam * 35, C.ink, 3, 0.52);
+        game.draw.rect(bx + 28, by + 182, 66, 12, nc, 0.29 * blink);
+        game.draw.rect(bx + 37, by + 195, 48, 5, nc, 0.19 * blink);
       }
     }
     // 水たまりの波紋
@@ -530,6 +536,10 @@ var STYLE = { bg: ['#0c0a2c', '#2a1460', '#4a1a6a'], main: ['#ffd23f', '#22e3ff'
     drawCity();
     drawTrack();
     drawDash();
+    if (state === S.PLAYING && !over) {
+      var cue = finger.on ? '縮む輪に電車を合わせる' : '押したまま動かして灯りを追う';
+      txt(cue, W / 2, H - 24, 36, C.white);
+    }
     if (judgeT > 0) txt(judgeW, judgeX, judgeY, judgeW === 'MISS' ? 66 : 58, judgeW === 'MISS' ? C.red : (judgeW === 'PERFECT' ? C.yellow : C.cyan));
   }
 
