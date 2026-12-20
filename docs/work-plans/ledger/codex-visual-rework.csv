@@ -327,3 +327,4 @@ rhythm/K-X-0016v3-onsen-hall-koto-dyad.js,needs_review,障子越しの山と露�
 rhythm/K-X-0039-firefly-pattern-recall.js,needs_review,月夜の草原と蛍の発光・指揮者の拍手・見本と再現の案内を追加し初打が判定窓を越える不具合を修正,短い4拍の単一モードで単体5800円は未達・100円は実プレイヤー未評価,Chromiumで4拍成功・早押しと無操作で失敗・対象スモーク合格,unverified
 rhythm/K-X-0037-blind-bell-strike.js,needs_review,暗い鐘楼と撞木と目隠しの打ち手・鐘の倍音と打撃音を分離・押した瞬間で判定,5打の単一モードで単体5800円は未達・100円は実プレイヤー未評価,Chromiumで5打成功・早押しと無操作で失敗・対象スモーク合格,unverified
 rhythm/K-X-0027-shared-drum-split.js,needs_review,祭り櫓と提灯・一枚の太鼓皮を左右で分担・光の伸びと打音で左右を案内・押した瞬間で判定,10打の単一モードで単体5800円は未達・100円は実プレイヤー未評価,Chromiumで10打成功・逆側と無操作で失敗・対象スモーク合格,unverified
+rhythm/K-X-0022v3-wind-band-cymbal-wait.js,needs_review,舞台照明と木床・奏者と譜面台・シンバルの金属音を調整し待機と独奏と打点を表示,約15秒の固定譜面で単体5800円は未達・100円は実プレイヤー未評価,Chromiumで6打全PERFECTと太鼓独奏の見送り・合奏中の誤打と無操作は3ミスで失敗・スモーク合格,unverified
