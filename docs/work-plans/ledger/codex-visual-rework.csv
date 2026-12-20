@@ -355,3 +355,4 @@ rhythm/K-X-0023v2-ferris-wheel-summit-round.js,needs_review,夜の遊園地の�
 rhythm/K-X-0038-sonar-beat-sync.js,needs_review,深海の地形と潜水士と計器・ソナーと返答音・押した瞬間で判定し成功のたび拍が遅れる問題を修正,短い固定8拍で単体5800円は未達・100円は実プレイヤー未評価,Chromiumで8拍成功・早押しと無操作で失敗・スモーク合格,unverified
 rhythm/K-X-0023-rotating-stage-turn.js,needs_review,幕と回り舞台と四人の奏者・出番を順に知らせる音と押す合図・押した瞬間で判定,短い6回の単一モードで単体5800円は未達・100円は実プレイヤー未評価,Chromiumで6回成功・遅押しと無操作は3ミスで失敗・スモーク合格,unverified
 rhythm/K-X-0032-lantern-height-match.js,needs_review,断崖の灯台と連絡船と灯台守・高さの一致を色と線で表示し接近音と成功音と指IDを調整,短い6隻の単一モードで単体5800円は未達・100円は実プレイヤー未評価,Chromiumで6隻成功・高さの不一致と無操作で失敗・スモーク合格,unverified
+rhythm/K-X-0020v3-salt-mine-lantern-pace.js,needs_review,坑道の木の支えと岩塩の結晶・拍と無音区間の案内・足音とランタンを掴むときの位置ずれと指IDを調整,約19秒の固定コースで単体5800円は未達・100円は実プレイヤー未評価,Chromiumで木枠28か所全PERFECT・坑道外と無操作は5ミスで失敗・短縮スモーク合格,unverified
