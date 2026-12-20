@@ -26,47 +26,76 @@
   var JUDGE_Y = H * 0.66;
   var SPAWN_Y = H * 0.16;
   var TRAVEL = 1.05;
+  var HOLD_LENGTH = 0.52;
+  var WINDOW = 0.13;
 
   var S = { ATTRACT: 0, PLAYING: 1, RESULT: 2 };
   var state = S.ATTRACT;
   var ok = false;
 
-  var solved, done, endWait, finished, seg, round, holding, holdT;
-  var ready, hitStop, shake;
+  var solved, done, endWait, finished, seg, round, holdId;
+  var ready, hitStop;
 
   function txt(str, x, y, sz, color, align) {
     game.draw.text(str, x + 2, y + 3, { size: sz, color: C.ink, bold: true, align: align || 'center' });
     game.draw.text(str, x, y, { size: sz, color: color, bold: true, align: align || 'center' });
   }
 
-  var LINEMAN = ['.##.', '####', '.##.', '####'];
+  var LINEMAN = ['..yyyy..', '.yyyyyy.', '..ssss..', '..skss..', '...ss...', '..oooo..', '.oobboo.', '.oobboo.', '..b..b..'];
+  var CREW = { y: '#ffd26d', s: '#e4b08d', k: C.ink, o: '#e89654', b: '#37435d' };
 
   function bg() {
-    game.draw.gradient(0, H, [[0, C.bg2], [1, C.bg]]);
-    game.draw.line(CX, SPAWN_Y - 60, CX, JUDGE_Y + 200, C.line, 30);
-    game.draw.line(60, JUDGE_Y, W - 60, JUDGE_Y, C.judge, 6);
-    var bob = Math.sin(game.time.elapsed * 2.6) * 8;
-    game.draw.sprite(LINEMAN, { '#': C.gold }, W * 0.82, JUDGE_Y + bob, 12, { anchor: 'center' });
+    game.draw.gradient(0, H, [[0, '#121d36'], [0.62, '#39495a'], [1, C.bg]]);
+    var t = game.time.elapsed;
+    for (var i = 0; i < 46; i++) {
+      var x = ((i * 103 - t * 145) % W + W) % W;
+      var y = 245 + (i * 157 + t * 600) % (H - 245);
+      game.draw.rect(x, y, 3, 12 + i % 3 * 7, '#7795b3', 0.23);
+    }
+    for (var tower = 0; tower < 2; tower++) {
+      var x = tower ? 925 : 155;
+      game.draw.line(x - 84, H * 0.86, x, H * 0.27, '#192635', 19);
+      game.draw.line(x + 84, H * 0.86, x, H * 0.27, '#192635', 19);
+      for (var r = 0; r < 4; r++) {
+        var y = H * (0.40 + r * 0.115), span = 31 + r * 12;
+        game.draw.line(x - span, y, x + span, y, '#1d2c3d', 12);
+      }
+    }
+    game.draw.rect(CX - 114, SPAWN_Y - 36, 228, JUDGE_Y - SPAWN_Y + 145, C.ink, 0.74);
+    game.draw.line(CX, SPAWN_Y - 30, CX, JUDGE_Y + 96, '#506481', 11);
+    game.draw.rect(CX - 143, JUDGE_Y - 34, 286, 68, C.ink);
+    game.draw.rect(CX - 133, JUDGE_Y - 25, 266, 50, '#546678');
+    game.draw.line(CX - 121, JUDGE_Y, CX + 121, JUDGE_Y, C.judge, 9);
+    for (var block = 0; block < TOTAL; block++) {
+      var bx = 112 + block * 117, by = H * 0.91 - (block * 21) % 62;
+      game.draw.rect(bx - 42, by, 84, H - by, '#192534');
+      game.draw.rect(bx - 32, by - 8, 64, 8, '#374760');
+      for (var floor = by + 19; floor < H - 12; floor += 40) {
+        game.draw.rect(bx - 25, floor, 13, 22, block < solved ? '#f4ce78' : '#364860');
+        game.draw.rect(bx + 12, floor, 13, 22, block < solved ? '#f4ce78' : '#364860');
+      }
+    }
+    game.draw.line(W * 0.66, JUDGE_Y + 86, W * 0.91, JUDGE_Y + 86, '#b79e79', 13);
+    game.draw.sprite(LINEMAN, CREW, W * 0.80, JUDGE_Y - 4, 20, { anchor: 'center' });
   }
 
   function newSeg(isHold, dur) {
-    return { hold: isHold, t: 0, dur: dur, resolved: false, pressed: false, pressOk: false };
+    return { hold: isHold, t: 0, dur: dur, resolved: false };
   }
 
   function initGame() {
     solved = 0; done = false; endWait = 0; finished = false;
-    ready = 0.8; hitStop = 0; shake = 0; round = 0; holding = false; holdT = 0;
+    ready = 0.8; hitStop = 0; round = 0; holdId = null;
     seg = newSeg(false, TRAVEL);
   }
 
-  function segY(s) { return SPAWN_Y + (JUDGE_Y - SPAWN_Y) * Math.min(1, s.t / s.dur); }
+  function segY(s) { return SPAWN_Y + (JUDGE_Y - SPAWN_Y) * s.t / s.dur; }
 
   function succeedSeg() {
-    solved++; hitStop = 0.1;
+    solved++; hitStop = 0.1; holdId = null;
     game.feedback.good(CX, JUDGE_Y, { text: seg.hold ? 'GOOD' : 'PERFECT', color: C.good });
     game.fx.burst(CX, JUDGE_Y, { color: C.gold, count: 14, speed: 300 });
     game.audio.play('se_good', 0.35);
-    if (solved === Math.ceil(TOTAL / 2)) game.fx.popup('HALFWAY!', CX, JUDGE_Y - 260, { color: C.gold, size: 40 });
     if (solved >= TOTAL) { ok = true; finished = true; finish(); return; }
     round++;
     var isHold = round % 2 === 1;
@@ -74,39 +103,30 @@
   }
 
   function failSeg() {
-    hitStop = 0.35; shake = 0.3;
+    hitStop = 0.35; holdId = null;
     game.feedback.bad(CX, JUDGE_Y, { text: 'MISS' });
     game.audio.play('se_bad', 0.4);
     ok = false; finished = true; finish();
   }
 
-  function onPressDown(x, y) {
-    if (ready > 0 || done || finished || !seg || seg.resolved) return;
-    holding = true; holdT = 0;
-    var atJudge = Math.abs(segY(seg) - JUDGE_Y) < 60;
-    if (!seg.hold) {
-      if (atJudge) { seg.resolved = true; succeedSeg(); } else { seg.resolved = true; failSeg(); }
-    }
-  }
-  function onPressUp() {
-    if (ready > 0 || done || finished || !seg || seg.resolved) { holding = false; return; }
-    holding = false;
+  game.onPress(function(x, y, id) {
+    if (state !== S.PLAYING || ready > 0 || hitStop > 0 || done || seg.resolved || holdId !== null) return;
+    if (Math.abs(seg.t - seg.dur) > WINDOW) { seg.resolved = true; failSeg(); return; }
     if (seg.hold) {
-      var atJudge = Math.abs(segY(seg) - JUDGE_Y) < 90;
-      if (atJudge && holdT > seg.dur * 0.25) { seg.resolved = true; succeedSeg(); }
-      else { seg.resolved = true; failSeg(); }
+      holdId = id;
+      game.audio.tone(165, HOLD_LENGTH, { wave: 'triangle', volume: 0.13 });
+    } else {
+      seg.resolved = true;
+      game.audio.tone(640, 0.09, { wave: 'sine', volume: 0.18 });
+      succeedSeg();
     }
-  }
-
-  game.onPress(function(x, y) {
-    if (state !== S.PLAYING) return;
-    game.audio.play('se_tap', 0.06);
-    onPressDown(x, y);
   });
-  game.onRelease(function() {
-    if (state !== S.PLAYING) return;
-    game.audio.play('se_tap', 0.06);
-    onPressUp();
+
+  game.onRelease(function(x, y, id) {
+    if (state !== S.PLAYING || holdId === null || id !== holdId || seg.resolved || done) return;
+    seg.resolved = true;
+    if (Math.abs(seg.t - seg.dur - HOLD_LENGTH) <= WINDOW) succeedSeg();
+    else failSeg();
   });
 
   game.onTap(function(x, y) {
@@ -125,42 +145,34 @@
   function drawSeg(s) {
     if (!s) return;
     var y = segY(s);
-    var p = s.t / s.dur;
-    if (p > 0.42) {
-      var blink = Math.floor(game.time.elapsed * 12) % 2 === 0;
-      if (blink) game.draw.circle(CX, JUDGE_Y, 70, C.judge, 0.25);
-    }
+    var tail = s.hold ? (JUDGE_Y - SPAWN_Y) * HOLD_LENGTH / s.dur : 0;
+    var held = state === S.ATTRACT ? demo.press && s.hold : holdId !== null;
+    var release = held && Math.abs(s.t - s.dur - HOLD_LENGTH) <= WINDOW;
+    var open = Math.abs(s.t - s.dur) <= WINDOW;
     if (s.hold) {
-      var tailLen = 200;
-      game.draw.line(CX, y, CX, y - tailLen, C.holdGlow, 40);
-      game.draw.line(CX, y, CX, y - tailLen, C.hold, 24);
-      game.draw.circle(CX, y, 22, C.hold);
-    } else {
-      game.draw.circle(CX, y, 26, C.noteGlow, 0.6);
-      game.draw.circle(CX, y, 18, C.note);
+      game.draw.line(CX, y, CX, y - tail, C.holdGlow, 43);
+      game.draw.line(CX, y, CX, y - tail, held ? C.white : C.hold, 23);
+      game.draw.circle(CX, y - tail, 24, release ? C.gold : C.hold);
     }
+    game.draw.circle(CX, y, 28, open ? C.white : s.hold ? C.hold : C.note);
+    if (open || release) game.draw.circle(CX, JUDGE_Y, 58, C.judge, 0.22);
+    if (held) {
+      var progress = Math.max(0, Math.min(1, (s.t - s.dur) / HOLD_LENGTH));
+      game.draw.rect(CX - 165, JUDGE_Y + 100, 330, 14, C.ink);
+      game.draw.rect(CX - 165, JUDGE_Y + 100, 330 * progress, 14, C.hold);
+    }
+    var action = release ? '帯の終点で離す' : held ? '押したまま' : s.hold ? '帯の先頭で長押し' : '点が線に重なったらタップ';
+    txt(action, CX, H * 0.81, 43, release || open ? C.gold : C.white);
   }
 
-  var demo = { t: 0, gx: CX, gy: JUDGE_Y, press: false, s: null };
+  var demo = { t: 0, press: false };
   function stepDemo(dt) {
     demo.t += dt;
-    if (round === undefined || round === null) initGame();
-    if (!demo.s) { demo.s = newSeg(demo.t % 2.4 < 1.2 === false, 0.95); demo.s.hold = Math.floor(demo.t / 2.4) % 2 === 1; }
-    demo.s.t += dt;
-    seg = demo.s;
-    var y = segY(demo.s);
-    demo.gx = CX; demo.gy = y;
-    var p = demo.s.t / demo.s.dur;
-    if (demo.s.hold) {
-      demo.press = p > 0.3 && p < 0.95;
-    } else {
-      if (p > 0.45 && p < 0.55 && !demo.s.telegraphed) {
-        demo.s.telegraphed = true; demo.press = true;
-        game.feedback.good(CX, JUDGE_Y, { text: 'PERFECT', color: C.good });
-        game.audio.play('se_good', 0.2);
-      } else if (p >= 0.55) demo.press = false;
-    }
-    if (p >= 1) { demo.s = null; demo.press = false; }
+    var duration = TRAVEL + HOLD_LENGTH + 0.30;
+    var cycle = Math.floor(demo.t / duration);
+    seg.hold = cycle % 2 !== 0;
+    seg.t = Math.min(demo.t % duration, seg.hold ? TRAVEL + HOLD_LENGTH : TRAVEL + 0.1);
+    demo.press = seg.t >= TRAVEL && seg.t < TRAVEL + (seg.hold ? HOLD_LENGTH : 0.09);
   }
 
   game.onUpdate(function(dt) {
@@ -168,8 +180,9 @@
       bg();
       stepDemo(dt);
       drawSeg(seg);
-      game.draw.hand(demo.gx, demo.gy, { press: demo.press, scale: 15 });
+      game.draw.hand(CX + 67, JUDGE_Y + 54, { press: demo.press, scale: 15 });
       txt(GAME_TITLE, W / 2, H * 0.08, 42, C.white);
+      txt('8区画をつないで街に送電', CX, H * 0.20, 38, C.gold);
       txt('BEST ' + (game.best > 0 ? game.best : '-'), W / 2, H * 0.12, 24, C.gold);
       if (Math.floor(game.time.elapsed * 1.8) % 2 === 0) {
         txt('► 100円 投入 ◄', W / 2, H * 0.94, 40, C.gold);
@@ -202,13 +215,12 @@
       if (ready <= 0) game.audio.play('se_tap');
     } else if (!finished) {
       seg.t += dt;
-      if (holding) holdT += dt;
-      if (seg.t > seg.dur && !seg.resolved) {
+      var deadline = seg.dur + (seg.hold && holdId !== null ? HOLD_LENGTH : 0) + WINDOW;
+      if (seg.t > deadline && !seg.resolved) {
         seg.resolved = true;
         failSeg();
       }
     }
-    if (shake > 0) shake -= dt;
 
     bg();
     if (!finished) drawSeg(seg);
@@ -220,7 +232,6 @@
   });
 
   game.onStart(function() {
-    game.audio.melody([['G3', 0.3], ['B3', 0.3], ['D4', 0.3], ['G4', 0.6]], { tempo: 120, wave: 'sawtooth', volume: 0.05, loop: true });
     state = S.ATTRACT;
     initGame();
   });
