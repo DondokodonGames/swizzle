@@ -13,8 +13,6 @@
   var W = game.canvas.width;
   var H = game.canvas.height;
 
-  // NEO-RETRO: 限定5色 + 差し色(ランタンの琥珀)1色だけを強く
-  var STYLE = { bg: ['#1f1530', '#3a2550'], main: ['#6b2f5a', '#8c6a8f', '#e9d8b4'], accent: ['#ffc933', '#ff5a5a'] };
   var C = { dark: '#1f1530', mid: '#3a2550', wine: '#6b2f5a', stone: '#8c6a8f', cream: '#e9d8b4', amber: '#ffc933', red: '#ff5a5a' };
 
   var TITLE = 'CELLAR DASH';
@@ -31,20 +29,20 @@
   var state = S.ATTRACT;
 
   var CART = [
-    ['...hhh....', '...hfh....', '..rrrrr...', 'wwwwwwwwww', 'wbbwbbwbbw', 'wwwwwwwwww', '.kk....kk.', '.kk....kk.'],
-    ['...hhh....', '...hfh....', '..rrrrr...', 'wwwwwwwwww', 'wbbwbbwbbw', 'wwwwwwwwww', '.k.k..k.k.', '..k....k..']
+    ['...hhh....', '...hff....', '..rrfr..g.', 'wwwwwwgggw', 'wwbbwwgggw', 'wwwwwwwwww', '.kk....kk.', '.kk....kk.'],
+    ['...hhh....', '...hff....', '..rrfr..g.', 'wwwwwwgggw', 'wwbbwwgggw', 'wwwwwwwwww', '.k.k..k.k.', '..k....k..']
   ];
-  var CART_PAL = { h: '#2a1a12', f: '#f2c8a0', r: C.red, w: C.stone, b: C.wine, k: C.cream };
+  var CART_PAL = { h: '#2a1a12', f: '#f2c8a0', r: C.red, w: C.stone, b: '#593943', g: '#d59a5b', k: '#acb3bf' };
   var BARREL = ['.cwwwc.', 'cwwwwwc', 'ccccccc', 'cwwwwwc', 'cwwwwwc', 'ccccccc', 'cwwwwwc', '.cwwwc.'];
   var BARREL_PAL = { c: C.dark, w: C.wine };
-  var HOT_BARREL_PAL = { c: C.cream, w: '#b04a64' };
+  var HOT_BARREL_PAL = { c: '#2b1d2f', w: '#db8e57' };
   var GRAPES = ['..g..', '.ggg.', 'ppppp', '.ppp.', 'ppppp', '.ppp.', '..p..'];
   var GRAPES_PAL = { g: '#7ad36b', p: '#b04ad8' };
   var LANTERN = [['.aa.', 'aYYa', 'aYYa', '.aa.'], ['.aa.', 'aYaa', 'aaYa', '.aa.']];
   var LANTERN_PAL = { a: C.amber, Y: '#fff2b0' };
   var BAT = [['k...k', 'kk.kk', '.kkk.'], ['.....', 'kkkkk', '.k.k.']];
 
-  var dist, speed, boost, h, vh, obs, grapes, ready, hitStop, crashObj, finished, done, endWait, ok, timeUp, elapsedRun, grapesGot, halfShown, warnPlayed;
+  var dist, speed, boost, h, vh, obs, grapes, ready, hitStop, crashObj, finished, done, endWait, ok, timeUp, elapsedRun, grapesGot, halfShown;
 
   function txt(str, x, y, sz, color, align) {
     game.draw.text(str, x + 4, y + 4, { size: sz, color: C.dark, bold: true, align: align || 'center' });
@@ -61,6 +59,8 @@
       var r = Math.random();
       var type;
       if (n < 1) type = 'barrel';
+      else if (n === 1) type = 'beam';
+      else if (n === 2) type = 'gap';
       else if (r < 0.34) type = 'barrel';
       else if (r < 0.62) type = 'beam';
       else if (r < 0.86) type = 'gap';
@@ -87,12 +87,13 @@
     dist = 0; speed = 560; boost = 0; h = 0; vh = 0;
     ready = 0.8; hitStop = 0; crashObj = null;
     finished = false; done = false; endWait = 0; ok = false; timeUp = false;
-    elapsedRun = 0; grapesGot = 0; halfShown = false; warnPlayed = 0;
+    elapsedRun = 0; grapesGot = 0; halfShown = false;
+    pressFx = 0;
     buildCourse();
   }
 
   function hop() {
-    if (h > 0.5 || hitStop > 0 || finished) return false;
+    if (h > 0.5 || vh > 0 || hitStop > 0 || finished) return false;
     vh = HOP_V;
     game.audio.play('se_jump', 0.3);
     game.fx.burst(CART_X, RAIL_Y, { color: C.cream, count: 6, speed: 160 });
@@ -134,7 +135,7 @@
     if (h > 0 || vh > 0) {
       vh -= GRAV * dt;
       h += vh * dt;
-      if (h <= 0) { h = 0; vh = 0; game.audio.play('se_tap', 0.08); }
+      if (h <= 0) { h = 0; vh = 0; game.audio.tone(138, 0.06, { wave: 'triangle', volume: 0.12, slide: -45 }); }
     }
     // 障害
     var cx0 = dist + CART_X - CART_W / 2 + 18, cx1 = dist + CART_X + CART_W / 2 - 18;
@@ -143,7 +144,9 @@
       var sx = o.x - dist;
       if (!o.warn && sx - CART_X < speed * 0.7 && sx > CART_X) {
         o.warn = true;
-        if (state === S.PLAYING) game.audio.tone(o.type === 'beam' ? 'G5' : 'D5', 0.06, { wave: 'square', volume: 0.05 });
+        if (state === S.PLAYING && (i === 0 || o.x - obs[i - 1].x > 180)) {
+          game.audio.tone(o.type === 'beam' ? 294 : 587, 0.11, { wave: 'triangle', volume: 0.12 });
+        }
       }
       if (o.x + o.w < cx0 || o.x > cx1) continue;
       if (o.type === 'barrel' && h < 88) { crash(o); return; }
@@ -183,12 +186,26 @@
       game.draw.rect(ax, CEIL_Y + 40, 50, RAIL_Y - CEIL_Y - 40, C.wine, 0.6);
       game.draw.circle(ax + 205, CEIL_Y + 170, 150, C.mid, 0.9);
       game.draw.rect(ax + 55, CEIL_Y + 170, 300, RAIL_Y - CEIL_Y - 170, C.mid, 0.9);
+      for (var stone = 0; stone < 9; stone++) {
+        var a = Math.PI + (stone + 0.5) * Math.PI / 9;
+        var sx = ax + 205 + Math.cos(a) * 152, sy = CEIL_Y + 170 + Math.sin(a) * 152;
+        game.draw.line(sx, sy, sx + Math.cos(a) * 23, sy + Math.sin(a) * 23, '#826886', 12);
+      }
+      for (var brick = 0; brick < 5; brick++) {
+        game.draw.rect(ax + 5, CEIL_Y + 180 + brick * 76, 39, 5, '#806080', 0.6);
+      }
     }
     // 中景の樽棚
     var off2 = (d * 0.6) % 300;
     for (var j = -1; j < 5; j++) {
       var bx = j * 300 - off2 + 60;
-      for (var k = 0; k < 2; k++) game.draw.sprite(BARREL, BARREL_PAL, bx + k * 90, RAIL_Y - 150 - k * 70, 10, { alpha: 0.3 });
+      for (var shelf = 0; shelf < 2; shelf++) {
+        var sy = RAIL_Y - 102 - shelf * 134;
+        game.draw.rect(bx - 18, sy, 210, 12, '#65475a');
+        for (var k = 0; k < 3; k++) {
+          game.draw.sprite(BARREL, BARREL_PAL, bx + k * 68, sy - 36, 9, { anchor: 'center', alpha: 0.58 });
+        }
+      }
     }
     // 演出の相手: 奥の線路を走る影のトロッコ
     var rivalX = W * 0.62 + Math.sin(t * 0.5) * 220;
@@ -212,6 +229,13 @@
       game.draw.sprite(LANTERN[Math.floor(t * 4 + m) % 2], LANTERN_PAL, lx + sw, CEIL_Y + 92, 9, { anchor: 'center' });
     }
     game.draw.sprite(BAT[Math.floor(t * 6) % 2], { k: C.stone }, W * 0.8 + Math.sin(t * 1.3) * 90, CEIL_Y + 40 + Math.cos(t * 2.1) * 20, 8, { anchor: 'center' });
+    var exitX = COURSE + CART_X - d;
+    if (exitX < W + 180) {
+      game.draw.rect(exitX - 165, CEIL_Y + 70, 330, RAIL_Y - CEIL_Y - 70, '#f3bc79');
+      game.draw.rect(exitX - 137, CEIL_Y + 96, 274, RAIL_Y - CEIL_Y - 96, '#ffe2aa');
+      game.draw.line(exitX - 120, RAIL_Y - 88, exitX + 120, RAIL_Y - 88, '#ba845d', 9);
+      txt('荷揚げ口', exitX, CEIL_Y + 145, 42, C.cream);
+    }
     // 線路
     game.draw.rect(0, RAIL_Y, W, H * 0.72 - RAIL_Y, C.wine);
     var off4 = d % 90;
@@ -234,7 +258,11 @@
       } else if (o.type === 'beam') {
         game.draw.rect(sx, CEIL_Y, o.w, BEAM_BOTTOM - CEIL_Y, '#5a3a2a');
         game.draw.rect(sx + o.w - 16, CEIL_Y, 16, BEAM_BOTTOM - CEIL_Y, C.dark);
-        game.draw.rect(sx - 10, BEAM_BOTTOM - 26, o.w + 20, 26, C.cream);
+        game.draw.rect(sx - 10, BEAM_BOTTOM - 26, o.w + 20, 26, '#ce9c79');
+        for (var stripe = 0; stripe < 3; stripe++) {
+          var edge = sx + 10 + stripe * 31;
+          game.draw.line(edge, BEAM_BOTTOM - 23, edge + 15, BEAM_BOTTOM - 3, '#674053', 9);
+        }
         if (blink) game.draw.rect(sx - 10, BEAM_BOTTOM + 4, o.w + 20, 8, C.amber);
       } else {
         game.draw.rect(sx, RAIL_Y, o.w, H * 0.72 - RAIL_Y, C.dark);
@@ -268,13 +296,31 @@
     }
   }
 
+  function hopCueTime(obstacle) { return obstacle.type === 'gap' ? 0.18 : 0.31; }
+
   function drawThumb(pressed) {
     var t = game.time.elapsed;
     game.draw.gradient(H * 0.72, H, [[0, C.mid], [1, C.dark]]);
     for (var i = 0; i < 12; i++) game.draw.rect(i * 96, H * 0.72, 88, 12, C.wine);
-    var r = 150 + Math.sin(t * 3) * 8;
+    var next = null;
+    for (var n = 0; n < obs.length; n++) {
+      if (obs[n].x + obs[n].w + 57 > dist + CART_X) { next = obs[n]; break; }
+    }
+    var prompt = '樽と切れ目はジャンプ　低い梁はそのまま';
+    var active = false;
+    if (next && !finished) {
+      var ahead = next.x - dist - CART_X;
+      if (next.type === 'beam' && ahead < speed * 0.68) prompt = '低い梁　跳ばずに通る';
+      else if (next.type !== 'beam' && ahead < speed * 0.7 && ahead > 0) {
+        var cueTime = hopCueTime(next);
+        active = h <= 0 && ahead / speed < cueTime && ahead / speed > cueTime - 0.08;
+        prompt = active ? 'いまタップ' : (next.type === 'gap' ? '線路の切れ目' : '転がり出た樽');
+      }
+    }
+    if (!finished) txt(prompt, W / 2, H * 0.756, 36, active ? C.amber : C.cream);
+    var r = 139 + Math.sin(t * 3) * 5;
     game.draw.circle(W / 2, H * 0.84, r + 24, C.dark);
-    game.draw.circle(W / 2, H * 0.84, r, pressed ? C.amber : C.wine);
+    game.draw.circle(W / 2, H * 0.84, r, pressed || active ? C.amber : C.wine);
     game.draw.circle(W / 2, H * 0.84, r * 0.72, C.mid, 0.6);
     // 上向きの記号(跳ねる)
     game.draw.rect(W / 2 - 16, H * 0.84 - 10, 32, 80, C.cream);
@@ -338,7 +384,8 @@
         var o = obs[i];
         var ahead = o.x - (dist + CART_X);
         var wantHop = o.type !== 'beam' || demo.fail;
-        if (wantHop && ahead > 0 && ahead < 150 && !o.demoDone) {
+        var cueTime = hopCueTime(o);
+        if (wantHop && ahead > 0 && ahead < speed * cueTime && !o.demoDone) {
           o.demoDone = true;
           hop(); demo.tapT = 0.2;
         }
