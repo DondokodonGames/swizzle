@@ -1,6 +1,6 @@
 // K-X-0023v3-sugar-turntable-cube-tower.js
 // 回る飾り台の角砂糖の塔 — 三人の職人が囲む回る飾り台。自分の前に皿が回ってくる三拍子の一拍目にだけ角砂糖を落とし、皿ごとの塔を目印の高さまで積む。ずれた分だけ塔が傾く
-// 操作: 画面のどこでも押すと、自分の持ち場の注ぎ口から角砂糖が一粒落ちる(押した瞬間で判定)。台は1小節で1/3回り、三拍子の一拍目ごとに3枚の皿のどれかが注ぎ口の真下に来る。一拍目の頭で押すとPERFECT/GOOD。押したずれは皿の上の位置のずれ(px表示)になり、塔の平均の傾きが大きすぎると上の2粒が崩れてMISS。二拍目・三拍目(皿の無い時)に落とす・一拍目を外す・積み足りない皿を見送るとMISS。目印の高さまで積んだ皿は右奥の職人が砂糖の花を載せ、次に回ってきたら落とさずに見送るとNICE(花の皿は0.6秒前から赤く点滅し警告音)。崩れた塔は次に回ってきた時に積み直せる
+// 操作: スコア欄より下を押すと、自分の持ち場の注ぎ口から角砂糖が一粒落ちる(押した瞬間で判定)。台は1小節で1/3回り、三拍子の一拍目ごとに3枚の皿のどれかが注ぎ口の真下に来る。一拍目の頭で押すとPERFECT/GOOD。押したずれは皿の上の位置のずれ(px表示)になり、塔の平均の傾きが大きすぎると上の2粒が崩れてMISS。二拍目・三拍目(皿の無い時)に落とす・一拍目を外す・積み足りない皿を見送るとMISS。目印の高さまで積んだ皿は右奥の職人が砂糖の花を載せ、次に回ってきたら落とさずに見送るとNICE(花の皿は0.6秒前から赤く点滅し警告音)。崩れた塔は次に回ってきた時に積み直せる
 // 終わり: 150BPM・三拍子の前奏1小節+12小節(約15.6秒・3枚の塔で角砂糖9粒)を MISS 3回以内で終えればCLEAR(判定点+連続+塔の完成+まっすぐボーナス)。MISS 4回でGAME OVER
 // @mechanic: drop_timing
 // @theme: sugar_turntable_cube_tower
@@ -122,7 +122,7 @@ var STYLE = { bg: ['#fde9d2', '#e9b98f'], main: ['#ff9fb8', '#9fe3c8', '#ffe28a'
 
   // ---- 拍クロック(1本だけ)。一拍目=皿が注ぎ口の真下 / 他の職人も一拍目に飾る ----
   function stepClock(dt) {
-    if (!running) return;
+    if (!running || over) return;
     songT += dt;
     while (schedBar < BARS && songT >= schedBar * BAR - LEAD) { playBar(schedBar); schedBar++; }
     while (songT >= (headN + 1) * SPB) {
@@ -191,8 +191,8 @@ var STYLE = { bg: ['#fde9d2', '#e9b98f'], main: ['#ff9fb8', '#9fe3c8', '#ffe28a'
     joyT = 0.5;
     say(perfect ? 'PERFECT' : 'GOOD');
     dxW = (dx >= 0 ? '+' : '') + Math.round(dx); dxT = 0.6;
-    sfx(perfect ? 2093 : 1568, 0.08, { wave: 'square', volume: 0.06 });
-    sfx(1047, 0.12, { wave: 'triangle', volume: 0.08 });
+    sfx(perfect ? 2149 : 1637, 0.045, { wave: 'triangle', volume: 0.11 });
+    sfx(313, 0.035, { wave: 'triangle', volume: 0.09, slide: -66 });
     var top = TY + PRY - SIDE * pl.cubes.length - 20;
     if (!demoMode) game.feedback.good(TX, top, { text: null, color: FACES[ps.p][1], count: perfect ? 14 : 8, volume: 0.15 });
     else game.fx.burst(TX, top, { color: FACES[ps.p][1], count: 10, speed: 240 });
@@ -274,6 +274,11 @@ var STYLE = { bg: ['#fde9d2', '#e9b98f'], main: ['#ff9fb8', '#9fe3c8', '#ffe28a'
   function sugar(x, y, f, a, face) {
     cube(x, y, CUBE, SIDE, f, a);
     if (face) {
+      for (var grain = 0; grain < 8; grain++) {
+        var gx = x + 5 + (grain * 13) % 24;
+        var gy = y + 18 + (grain * 11) % 23;
+        game.draw.rect(gx, gy, 3, 3, WHITE, 0.38 * a);
+      }
       game.draw.rect(x - CUBE * 0.36, y + 18, 6, 8, INK, a);
       game.draw.rect(x - CUBE * 0.18, y + 26, 6, 8, INK, a);
     }
@@ -289,19 +294,33 @@ var STYLE = { bg: ['#fde9d2', '#e9b98f'], main: ['#ff9fb8', '#9fe3c8', '#ffe28a'
   function drawRoom() {
     var t = game.time.elapsed;
     game.draw.gradient(0, H, [[0, CREAM], [0.45, PEACH], [0.7, '#d9a47a'], [1, '#b07a52']]);
-    // 奥の棚と瓶(立方体で)
-    for (var r = 0; r < 2; r++) {
-      var sy = 330 + r * 190;
-      for (var s = 0; s < 6; s++) cube(120 + s * 168, sy + 70, 168, 26, F_SHELF);
-      for (var j = 0; j < 7; j++) {
-        var jx = 110 + j * 145 + r * 60, f = FACES[(j + r) % 3];
-        cube(jx, sy + 6 + Math.sin(t * 1.2 + j) * 2, 56, 50, f, 0.85);
-      }
+    // Festival lanterns are visible beyond the workshop's central window.
+    game.draw.rect(328, 242, 424, 466, '#89654c');
+    var sky = ['#2a314a', '#383a56', '#514967', '#765878', '#926785'];
+    for (var band = 0; band < sky.length; band++) game.draw.rect(336, 253 + band * 88, 408, 88, sky[band]);
+    game.draw.rect(328, 242, 424, 13, '#89654c');
+    game.draw.rect(328, 690, 424, 18, '#89654c');
+    for (var l = 0; l < 5; l++) {
+      var lx = 372 + l * 83, ly = 345 + Math.sin(l * 0.8) * 35;
+      game.draw.line(lx, 254, lx, ly, '#c5ad99', 4);
+      game.draw.circle(lx, ly, 36, '#ffd569', 0.11);
+      game.draw.rect(lx - 17, ly - 18, 34, 42, l % 2 ? '#e98683' : '#ffc467', 0.85 + 0.1 * Math.sin(t * 3 + l));
+      game.draw.rect(lx - 12, ly + 24, 24, 5, '#b87b58');
     }
-    // 窓の外の祭りの灯
-    for (var l = 0; l < 9; l++) {
-      var lx = 70 + l * 118, ly = 268 + Math.sin(l * 1.3) * 10;
-      game.draw.rect(lx - 12, ly - 12, 24, 24, l % 2 ? '#ff8fb0' : '#ffd84a', 0.75 + 0.25 * Math.sin(t * 3 + l));
+    game.draw.rect(535, 250, 10, 450, '#89654c');
+    game.draw.rect(329, 471, 423, 9, '#89654c');
+    for (var r = 0; r < 2; r++) {
+      var sy = 370 + r * 186;
+      for (var side = 0; side <= 1; side++) {
+        var shelf = 155 + side * 770;
+        cube(shelf, sy + 73, 280, 22, F_SHELF);
+        for (var j = 0; j < 3; j++) {
+          var jx = shelf - 78 + j * 78, f = FACES[(j + r) % 3];
+          cube(jx, sy - j % 2 * 12, 54, 55, f, 0.93);
+          cube(jx, sy - j % 2 * 12 - 14, 38, 12, F_WOOD);
+          game.draw.rect(jx - 18, sy + 22, 27, 15, '#f9e7cd', 0.9);
+        }
+      }
     }
     // 床の市松
     var fy = Math.round(H * 0.7);
@@ -382,17 +401,21 @@ var STYLE = { bg: ['#fde9d2', '#e9b98f'], main: ['#ff9fb8', '#9fe3c8', '#ffe28a'
     cube(x, y - 60, 120, 50, F_HOPPER);
     cube(x, y + tip * 0.5, 70, 30, F_HOPPER);
     if (tipT <= 0) sugar(x, y - 74, FACES[(Math.round(songT / BAR) % 3 + 3) % 3], 1, true);
-    // 一拍目まで縮む輪(注ぎ口の真下に皿が来る瞬間)
-    if (running) {
-      var nb = Math.ceil((songT - 0.05) / BAR), until = nb * BAR - songT;
-      if (until >= 0 && until < BAR) {
-        var rr = 60 + 140 * (until / BAR);
-        for (var d = 0; d < 12; d++) {
-          var a = d / 12 * Math.PI * 2;
-          game.draw.rect(x + Math.cos(a) * rr - 6, TY + PRY + Math.sin(a) * rr * 0.5 - 6, 12, 12, RED, 0.75);
-        }
-      }
+    // The landing guide follows the same window used to judge the drop.
+    if (!running || over) return;
+    var pass = passes[Math.round(songT / BAR)];
+    if (!pass || pass.res) return;
+    var until = pass.t - songT;
+    var blocked = full(plates[pass.p]);
+    var open = Math.abs(until) <= GOOD_W;
+    var rr = 63 + 140 * Math.max(0, until) / BAR;
+    var ink = blocked ? RED : open ? '#337961' : '#805439';
+    for (var d = 0; d < 12; d++) {
+      var angle = d * Math.PI / 6;
+      game.draw.rect(x + Math.cos(angle) * rr - 6, TY + PRY + Math.sin(angle) * rr * 0.5 - 6, 12, 12, ink);
     }
+    if (blocked && Math.abs(until) <= WARN) txt('花の皿は見送る', TX, H * 0.93, 46, '#ffc4aa');
+    else if (open) txt('今、落とす', TX, H * 0.93, 46, '#e7ffd6');
   }
 
   function drawScene() {
@@ -467,8 +490,8 @@ var STYLE = { bg: ['#fde9d2', '#e9b98f'], main: ['#ff9fb8', '#9fe3c8', '#ffe28a'
       game.draw.hand(TX + 150, CHUTE_Y + 120 + (demo.press > 0 ? 0 : -30), { press: demo.press > 0, scale: 16 });
       txt(TITLE, W / 2, 96 + Math.sin(t * 3) * 5, 88, '#ff8fb0');
       txt('HI-SCORE ' + (game.best > 0 ? game.best : 0), W / 2, 156, 34, WHITE);
-      if (Math.floor(t * 2) % 2 === 0) txt('► 100円 投入 ◄', W / 2, H - 50, 46, '#ff8fb0');
-      else txt('TAP TO START', W / 2, H - 50, 42, WHITE);
+      txt('皿が真下に来たら押す', TX, H - 72, 38, WHITE);
+      txt('TAP TO START', TX, H - 25, 36, '#ff8fb0');
       return;
     }
 
