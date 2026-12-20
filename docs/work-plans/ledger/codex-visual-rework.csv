@@ -346,3 +346,4 @@ rhythm/K-X-0026v2-underlake-string-rub.js,needs_review,墨絵の岩壁と水晶�
 rhythm/K-X-0032v3-jungle-vine-glowstone-rub.js,needs_review,密林の樹影と樹上足場と発光石の鉱脈・手本と返答の案内・発光音と指IDを調整,約15秒の固定譜面で単体5800円は未達・100円は実プレイヤー未評価,Chromiumで15打全PERFECTと4組接続・休みを含む誤操作と無操作は4ミスで失敗・短縮スモーク合格,unverified
 rhythm/K-X-0022v2-care-home-bell-wheel.js,needs_review,夕暮れの中庭が見える音楽室・ベルの倍音・ハート案内と三段の読み取り窓を判定範囲と同期,約15秒の固定譜面で単体5800円は未達・100円は実プレイヤー未評価,Chromiumでハート15枚全PERFECT・別の段と無操作は4ミスで失敗・短縮スモーク合格,unverified
 rhythm/K-X-0033-lane-flag-dispatch.js,needs_review,分岐駅の枕木と列車と操車係・方向矢印と残り時間・旗と発車音を追加し指を払った時点で判定,短い7回の単一モードで単体5800円は未達・100円は実プレイヤー未評価,Chromiumで7回成功・逆方向と無操作は失敗・スモーク合格,unverified
+rhythm/K-X-0019-ring-altar-pulse.js,needs_review,石室と守り手と点灯する台座・重なる輪の目標線と合図音・押した瞬間で判定,短い5回の単一モードで単体5800円は未達・100円は実プレイヤー未評価,Chromiumで5回成功900点・早押しと無操作で失敗・スモーク合格,unverified
