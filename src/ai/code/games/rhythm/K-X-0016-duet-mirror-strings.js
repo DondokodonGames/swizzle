@@ -37,8 +37,17 @@
   function bg() {
     game.draw.gradient(0, H, [[0, C.bg], [1, C.bg2]]);
     game.draw.rect(W * 0.5 - 4, H * 0.24, 8, H * 0.5, C.ink, 0.5);
-    game.draw.line(LX, H * 0.30, LX, ZY + ZR - 20, C.ink, 3);
-    game.draw.line(RX, H * 0.30, RX, ZY + ZR - 20, C.ink, 3);
+    for (var side = 0; side < 2; side++) {
+      var x = side ? RX : LX;
+      game.draw.rect(x - 97, H * 0.29, 194, ZY - H * 0.29 + ZR, '#9c6745');
+      game.draw.rect(x - 86, H * 0.30, 172, ZY - H * 0.30 + ZR, '#c29665');
+      for (var grain = 0; grain < 9; grain++) {
+        var gx = x - 77 + grain * 19;
+        game.draw.line(gx, H * 0.32, gx + 5, ZY + 50, '#886043', 2, 0.44);
+      }
+      game.draw.rect(x - 63, H * 0.32, 126, 24, C.ink);
+      game.draw.line(x, H * 0.32, x, ZY + ZR - 20, '#f7d6a3', 7);
+    }
   }
 
   function drawZones(leftHeld, litL, litR) {
@@ -48,8 +57,8 @@
     game.draw.circle(RX, ZY, ZR, C.ink, 0.08);
     if (litL) game.draw.circle(LX, ZY, ZR * 0.62, C.accent, 0.55);
     if (litR) game.draw.circle(RX, ZY, ZR * 0.62, C.accent, 0.55);
-    txt('L', LX, ZY + 18, 60, C.ink);
-    txt('R', RX, ZY + 18, 60, C.ink);
+    txt('押さえる', LX, ZY + 18, 42, C.ink);
+    txt('弾く', RX, ZY + 18, 46, C.ink);
   }
 
   var seq, stepIdx, correctN, phase, showT, gapT, leftHeld, leftId, resolvedThis, stepStart;
@@ -70,7 +79,7 @@
 
   var readyStartT = 0;
   function initGame() {
-    seq = buildSeq(); stepIdx = 0; correctN = 0; phase = 'show'; showT = 0; gapT = 0.5;
+    seq = buildSeq(); showIdx = -1; stepIdx = 0; correctN = 0; phase = 'show'; showT = 0; gapT = 0.5;
     leftHeld = false; leftId = null; resolvedThis = false; stepStart = 0;
     done = false; endWait = 0; finished = false;
     ready = 0.8; hitStop = 0; shake = 0; readyStartT = 0; nextMilestone = 3;
@@ -119,9 +128,10 @@
     if (ready > 0 || done || finished || phase !== 'input' || resolvedThis) return;
     var target = seq[stepIdx];
     if (target === 'L') {
+      if (zone === 'L') toneFor('L');
       if (zone === 'L') { resolvedThis = true; pass(); } else { resolvedThis = true; fail(); }
     } else if (target === 'R') {
-      if (zone === 'R') { resolvedThis = true; pass(); } else { resolvedThis = true; fail(); }
+      if (zone === 'R' && !leftHeld) { resolvedThis = true; pass(); } else { resolvedThis = true; fail(); }
     } else {
       if (zone === 'R' && leftHeld) { resolvedThis = true; pass(); }
       else if (zone === 'R' && !leftHeld) { resolvedThis = true; fail(); }
@@ -131,8 +141,15 @@
   game.onPress(function(x, y, id) {
     if (state !== S.PLAYING) return;
     var zone = x < W * 0.5 ? 'L' : 'R';
-    if (zone === 'L') { leftHeld = true; leftId = id; game.audio.play('se_tap', 0.15); }
-    else { game.audio.play('se_tap', 0.2); resolveInput('R'); }
+    if (zone === 'L') {
+      if (leftHeld) return;
+      leftHeld = true; leftId = id;
+      if (phase === 'input' && seq[stepIdx] === 'B') toneFor('L');
+      resolveInput('L');
+    } else {
+      if (phase === 'input') toneFor(leftHeld ? 'B' : 'R');
+      resolveInput('R');
+    }
   });
   game.onRelease(function(x, y, id) {
     if (state !== S.PLAYING) return;
@@ -141,7 +158,7 @@
   game.onTap(function(x, y) {
     if (state === S.ATTRACT) { game.audio.play('se_coin'); state = S.PLAYING; initGame(); return; }
     if (state === S.RESULT) { state = S.ATTRACT; initGame(); demo.t = 0; return; }
-    if (state === S.PLAYING && x < W * 0.5) resolveInput('L');
+
   });
 
   function stepShow(dt) {
@@ -244,6 +261,7 @@
     game.draw.sprite(PLAYER, { '#': (finished && !ok) ? C.bad : C.ink }, W * 0.5, H * 0.16, 20, { anchor: 'center' });
 
     txt(correctN + ' / ' + SEQ_LEN + '   ' + (phase === 'show' ? '聴く' : '再現'), W / 2, H * 0.06, 28, C.ink);
+    if (!done && ready <= 0) txt(phase === 'show' ? '手本の順番を覚える' : '同じ順に弾く　両方は左を押さえて右', W / 2, H * 0.87, 42, C.ink);
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.94, 42, C.accent);
   });
 
