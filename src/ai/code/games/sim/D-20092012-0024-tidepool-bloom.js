@@ -36,36 +36,55 @@
     game.draw.text(str, x, y, { size: sz, color: color, bold: true, align: align || 'center' });
   }
 
-  var BLOB_A = ['.####.', '########', '########', '.####.'];
-  var BLOB_B = ['..##..', '.######.', '.######.', '..##..'];
-
   function bg() {
-    game.draw.gradient(0, H, [[0, C.water1], [1, C.water2]]);
-    for (var i = 0; i < 5; i++) {
-      var ry = (H * 0.1 + i * H * 0.16 + Math.sin(game.time.elapsed * 0.6 + i) * 20);
-      game.draw.circle(W * 0.5, ry, W * 0.55, C.ripple, 0.04);
+    var t = game.time.elapsed;
+    game.draw.gradient(0, H, [[0, '#739caa'], [0.38, '#328d92'], [1, '#164759']]);
+    for (var i = 0; i < 18; i++) {
+      var side = i % 2;
+      var x = side ? W - (12 + i * 11 % 74) : 12 + i * 21 % 81;
+      var y = H * 0.16 + i * 86;
+      game.draw.circle(x, y + 12, 48 + i % 4 * 11, '#365961');
+      game.draw.circle(x - 7, y, 42 + i % 4 * 11, '#547979');
+      game.draw.circle(x - 16, y - 18, 9, '#77958a');
+    }
+    for (var ray = 0; ray < 31; ray++) {
+      var rx = (ray * 173 + t * 22) % (W + 90) - 45;
+      var ry = H * 0.20 + ray * 121 % Math.round(H * 0.62);
+      game.draw.line(rx, ry, rx + 56 + ray % 4 * 22, ry + Math.sin(t * 1.3 + ray) * 15, '#c0eee0', 4, 0.12);
+    }
+    for (var kelp = 0; kelp < 12; kelp++) {
+      var kx = (kelp * 83) % W, ky = H * 0.91;
+      game.draw.line(kx, ky, kx + Math.sin(t + kelp) * 26, ky - 54 - kelp % 3 * 25, '#307578', 7);
     }
   }
 
-  function spawnDot(preyOnly) {
-    var isPrey = preyOnly || Math.random() < 0.65;
-    var r = isPrey ? game.random(18, selfR * 0.8) : selfR * game.random(1.25, 1.6);
-    var ang = game.random(0, Math.PI * 2);
-    var dist = game.random(500, 780);
-    return {
-      x: selfX + Math.cos(ang) * dist, y: selfY + Math.sin(ang) * dist,
-      r: r, prey: isPrey, vx: game.random(-20, 20), vy: game.random(-20, 20),
-      warned: false, alive: true,
-    };
+  function spawnDot(preyOnly, forceDanger) {
+    var isPrey = !forceDanger && (preyOnly || Math.random() < 0.65);
+    var r = isPrey ? game.random(18, selfR * 0.8) : selfR * game.random(1.18, 1.42);
+    var angle = game.random(0, Math.PI * 2);
+    var best = null, bestGap = -Infinity;
+    for (var i = 0; i < 18; i++) {
+      var a = angle + i * Math.PI / 9;
+      var span = i % 2 ? 480 : 350;
+      var x = Math.max(92, Math.min(W - 92, selfX + Math.cos(a) * span));
+      var y = Math.max(H * 0.23, Math.min(H * 0.81, selfY + Math.sin(a) * span));
+      var gap = Math.hypot(x - selfX, y - selfY) - selfR - r - 86;
+      for (var j = 0; j < dots.length; j++) {
+        if (!dots[j].alive) continue;
+        gap = Math.min(gap, Math.hypot(x - dots[j].x, y - dots[j].y) - r - dots[j].r);
+      }
+      if (gap > bestGap) { bestGap = gap; best = { x: x, y: y }; }
+    }
+    return { x: best.x, y: best.y, r: r, vx: game.random(-20, 20), vy: game.random(-20, 20), alive: true };
   }
 
   function initGame() {
     selfX = W * 0.5; selfY = H * 0.55; selfR = 46;
-    eaten = 0; timeLeft = ROUND_TIME; done = false; endWait = 0; finished = false;
+    eaten = 0; ok = false; holdId = null; holdX = null; holdY = null; timeLeft = ROUND_TIME; done = false; endWait = 0; finished = false;
     ready = 0.8; hitStop = 0; shake = 0;
     dots = [];
     for (var i = 0; i < 4; i++) dots.push(spawnDot(true));
-    dots.push(spawnDot(false));
+    dots.push(spawnDot(false, true));
   }
 
   function hitTest(px, py) {
@@ -77,20 +96,22 @@
     return null;
   }
 
-  var holdX = null, holdY = null;
+  var holdX = null, holdY = null, holdId = null;
 
-  game.onPress(function(x, y) {
-    if (state !== S.PLAYING || ready > 0 || finished) return;
+  game.onPress(function(x, y, id) {
+    if (state !== S.PLAYING || ready > 0 || finished || holdId !== null) return;
+    holdId = id;
     holdX = x; holdY = y;
     game.audio.play('se_tap', 0.06);
     game.fx.burst(x, y, { color: C.white, count: 4, speed: 120 });
   });
-  game.onMove(function(x, y) {
-    if (state !== S.PLAYING || ready > 0 || finished) return;
+  game.onMove(function(x, y, id) {
+    if (state !== S.PLAYING || ready > 0 || finished || id !== holdId) return;
     holdX = x; holdY = y;
-    if (Math.random() < 0.04) game.audio.play('se_tap', 0.02);
   });
-  game.onRelease(function(x, y) {
+  game.onRelease(function(x, y, id) {
+    if (id !== holdId) return;
+    holdId = null;
     holdX = null; holdY = null;
     if (state === S.PLAYING) game.audio.play('se_tap', 0.03);
   });
@@ -120,26 +141,25 @@
       var d = dots[i];
       if (!d.alive) continue;
       d.x += d.vx * dt; d.y += d.vy * dt;
-      if (d.x < 60 || d.x > W - 60) d.vx *= -1;
-      if (d.y < H * 0.16 || d.y > H * 0.88) d.vy *= -1;
-      if (!d.prey) {
-        var dist = Math.hypot(d.x - selfX, d.y - selfY);
-        if (dist < selfR + d.r + 140 && !d.warned) d.warned = true;
-      }
+      if ((d.x < 92 && d.vx < 0) || (d.x > W - 92 && d.vx > 0)) d.vx *= -1;
+      if ((d.y < H * 0.23 && d.vy < 0) || (d.y > H * 0.81 && d.vy > 0)) d.vy *= -1;
     }
 
     var hit = hitTest(selfX, selfY);
     if (hit) {
-      hit.alive = false;
-      if (hit.prey) {
+      if (hit.r < selfR) {
+        hit.alive = false;
         eaten++;
         selfR = Math.min(120, selfR + 6);
         game.feedback.good(hit.x, hit.y, { text: 'GOOD' });
         game.fx.burst(hit.x, hit.y, { color: C.gold, count: 10, speed: 250 });
-        game.audio.play('se_good', 0.35);
+        game.audio.tone(430 + eaten * 64, 0.14, { wave: 'sine', volume: 0.12, slide: 100 });
         if (eaten === Math.ceil(TOTAL / 2)) game.fx.popup('HALFWAY!', selfX, selfY - 140, { color: C.gold, size: 38 });
-        dots.push(spawnDot(Math.random() < 0.7));
-        if (eaten >= TOTAL) { ok = true; finished = true; hitStop = 0.1; finish(); }
+        if (state === S.PLAYING && eaten >= TOTAL) { ok = true; finished = true; hitStop = 0.1; finish(); }
+        else {
+          var hasFood = dots.some(function(dot) { return dot.alive && dot.r < selfR; });
+          dots.push(spawnDot(state === S.ATTRACT || !hasFood || Math.random() < 0.7));
+        }
       } else {
         hitStop = 0.35;
         game.feedback.bad(hit.x, hit.y, { text: 'HIT' });
@@ -150,6 +170,7 @@
     }
 
     if (!finished) {
+      if (state === S.ATTRACT) return;
       timeLeft -= dt;
       if (timeLeft <= 0) { timeLeft = 0; ok = false; finished = true; finish(); }
     }
@@ -162,7 +183,9 @@
     var cyc = demo.t % 4.2;
     if (cyc < dt || demo.t <= dt) {
       selfX = W * 0.5; selfY = H * 0.55; selfR = 46; eaten = 0;
-      dots = [spawnDot(true), spawnDot(true)];
+      dots = [];
+      dots.push(spawnDot(true));
+      dots.push(spawnDot(true));
       demoState = { target: dots[0] };
     }
     demo.press = true;
@@ -235,18 +258,38 @@
     for (var i = 0; i < dots.length; i++) {
       var d = dots[i];
       if (!d.alive) continue;
-      var edge = d.prey ? C.preyEdge : C.dangerEdge;
-      var fill = d.prey ? C.prey : C.danger;
-      if (!d.prey && d.warned && Math.floor(game.time.elapsed * 8) % 2 === 0) {
-        game.draw.circle(d.x, d.y, d.r + 14, C.dangerEdge, 0.4);
+      var edible = d.r < selfR;
+      var edge = edible ? '#285d64' : '#743e63';
+      var fill = edible ? '#9bd9bf' : '#d98296';
+      if (!edible) {
+        for (var tooth = 0; tooth < 10; tooth++) {
+          var a = tooth * Math.PI / 5;
+          game.draw.line(d.x + Math.cos(a) * (d.r - 3), d.y + Math.sin(a) * (d.r - 3), d.x + Math.cos(a) * (d.r + 14), d.y + Math.sin(a) * (d.r + 14), edge, 7);
+        }
       }
-      game.draw.circle(d.x, d.y, d.r + 5, edge);
-      game.draw.circle(d.x, d.y, d.r, fill);
+      game.draw.circle(d.x, d.y, d.r, edge);
+      game.draw.circle(d.x, d.y, d.r - 5, fill);
+      game.draw.circle(d.x - d.r * 0.22, d.y - d.r * 0.25, d.r * 0.24, '#f4edd5', 0.72);
+      if (!edible) txt('!', d.x, d.y + 7, 42, C.white);
     }
-    var frame = Math.floor(game.time.elapsed * 3) % 2 === 0 ? BLOB_A : BLOB_B;
-    var wob = Math.sin(game.time.elapsed * 3) * 6;
-    game.draw.circle(selfX, selfY + 4, selfR + 6, C.selfEdge);
-    game.draw.sprite(frame, { '#': C.self }, selfX, selfY + wob, selfR / 3.2, { anchor: 'center' });
+    var tx = state === S.ATTRACT ? demo.gx : holdX;
+    var ty = state === S.ATTRACT ? demo.gy : holdY;
+    if (tx !== null && !done) {
+      var dx = tx - selfX, dy = ty - selfY, len = Math.hypot(dx, dy);
+      for (var i = selfR + 14; i < len - 24; i += 28) {
+        game.draw.circle(selfX + dx * i / len, selfY + dy * i / len, 4, '#e5f8dc', 0.6);
+      }
+      game.draw.circle(tx, ty, 22, '#d5f0dd', 0.28);
+    }
+    game.draw.circle(selfX, selfY, selfR, '#805e55');
+    game.draw.circle(selfX, selfY, selfR - 6, '#f0b978');
+    game.draw.circle(selfX - selfR * 0.15, selfY - selfR * 0.12, selfR * 0.66, '#f6d398');
+    game.draw.circle(selfX + selfR * 0.18, selfY + selfR * 0.16, selfR * 0.26, '#b47e70');
+    game.draw.circle(selfX - selfR * 0.28, selfY - selfR * 0.31, selfR * 0.13, '#fff1ca');
+    if (!done) {
+      game.draw.rect(W * 0.1, H * 0.891, W * 0.8, 73, '#194b57');
+      txt('ドラッグで小さい粒を吸収　大きい粒は避ける', W / 2, H * 0.907, 32, C.white);
+    }
   }
 
   game.onStart(function() {
