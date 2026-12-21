@@ -40,22 +40,33 @@
     game.draw.text(str, x, y, { size: sz, color: color, bold: true, align: align || 'center' });
   }
 
-  var GUNNER = ['..#..', '.###.', '#####', '.#.#.'];
-
-  function voxelShip(cx, cy, s, topC, lc, rc) {
-    game.draw.rect(cx - s * 1.4, cy - s * 0.3, s * 2.8, s * 0.6, lc, 1);
-    game.draw.rect(cx - s * 1.4, cy - s * 0.7, s * 1.4, s * 0.5, topC, 1);
-    game.draw.rect(cx, cy - s * 0.5, s * 1.4, s * 0.3, rc, 1);
-    game.draw.rect(cx - s * 0.3, cy - s * 1.1, s * 0.6, s * 0.5, topC, 1);
+  var chargeId;
+  function voxelShip(x, y, size, top, left, right) {
+    game.draw.rect(x - size * 2, y, size * 4, size * 0.32, left);
+    game.draw.rect(x - size * 1.65, y + size * 0.3, size * 3.3, size * 0.24, right);
+    game.draw.rect(x - size * 1.95, y - size * 0.11, size * 3.9, size * 0.12, top);
+    for (var port = -3; port <= 3; port++) game.draw.circle(x + port * size * 0.48, y + size * 0.17, size * 0.07, '#e5bc8d');
+    for (var mast = -1; mast <= 1; mast++) {
+      var mx = x + mast * size * 1.07;
+      var h = size * (mast ? 1.12 : 1.62);
+      game.draw.line(mx, y, mx, y - h - size * 0.18, left, size * 0.11);
+      game.draw.rect(mx - size * 0.36, y - h, size * 0.72, h * 0.73, top);
+      game.draw.line(mx - size * 0.4, y - h, mx + size * 0.4, y - h, right, size * 0.08);
+      game.draw.line(mx - size * 0.26, y - h * 0.45, mx + size * 0.28, y - h * 0.45, right, size * 0.06);
+    }
   }
 
   function bg(scroll) {
     game.draw.gradient(0, H, [[0, C.sea1], [1, C.sea2]]);
+    game.draw.circle(W * 0.72, H * 0.24, 87, '#e8c099', 0.55);
     var pulse = 0.03 + 0.03 * Math.sin(game.time.elapsed * 1.3);
     game.draw.rect(0, 0, W, H, '#ffffff', pulse);
     for (var i = 0; i < 10; i++) {
       var y = (i * 90 + (scroll % 90));
-      game.draw.rect(0, H * 0.30 + y, W, 4, C.wave, 0.35);
+      for (var wave = 0; wave < 5; wave++) {
+        var x = (i * 71 + wave * 242 + scroll * 1.2) % W;
+        game.draw.line(x, H * 0.32 + y, x + 124, H * 0.32 + y, C.wave, 4, 0.35);
+      }
     }
     voxelShip(W * 0.22, H * 0.34, 40, C.hullTop, C.hullL, C.hullR);
     voxelShip(W * 0.78, H * 0.30, 34, C.hullTop, C.hullL, C.hullR);
@@ -71,24 +82,31 @@
     var isCharging = pressing;
     game.draw.circle(BTN.x, BTN.y, BTN.r + 16, isCharging ? C.gaugeFill : '#1a2a3a', isCharging ? 0.5 : 0.3);
     game.draw.circle(BTN.x, BTN.y, BTN.r, C.hullR, 1);
-    game.draw.sprite(GUNNER, { '#': C.ink }, BTN.x, BTN.y, 18, { anchor: 'center' });
+    var inBand = charge >= BAND_LO && charge <= BAND_HI;
+    game.draw.circle(BTN.x, BTN.y, BTN.r * 0.83, '#2b4155');
+    if (state !== S.RESULT && !done) {
+      txt(inBand ? '離す' : '長押し', BTN.x, BTN.y, 47, inBand ? C.gold : C.white);
+      var hint = inBand ? '適正範囲　いま離す' : charge > BAND_HI ? '帯を越えた' : 'ゲージを帯までためる';
+      txt(hint, W / 2, H * 0.69, 42, inBand ? C.gold : C.white);
+    }
     var barX = 90, barW = W - 180, barY = H * 0.60, barH = 44;
     game.draw.rect(barX, barY, barW, barH, C.gaugeBg, 1);
     game.draw.rect(barX + barW * BAND_LO, barY, barW * (BAND_HI - BAND_LO), barH, C.band, 0.55);
-    game.draw.rect(barX, barY, barW * Math.min(1, charge), barH, C.gaugeFill, 1);
+    game.draw.rect(barX, barY, barW * Math.min(1, charge), barH, C.gaugeFill, 0.23);
+    game.draw.rect(barX + barW * Math.min(1, charge) - 4, barY - 6, 8, barH + 12, C.white);
   }
 
   var pressing, charge, waveIdx, waveClock, hits, halfCalled, flashT, flashGood;
   var done, endWait, finished, ready, hitStop, shake;
 
   function initGame() {
-    pressing = false; charge = 0; waveIdx = 0; waveClock = 0; hits = 0; halfCalled = false;
+    pressing = false; chargeId = null; ok = false; charge = 0; waveIdx = 0; waveClock = 0; hits = 0; halfCalled = false;
     flashT = 0; flashGood = false;
     done = false; endWait = 0; finished = false; ready = 0.8; hitStop = 0; shake = 0;
   }
 
-  function resolveVolley() {
-    var success = charge >= BAND_LO && charge <= BAND_HI;
+  function resolveVolley(timedOut) {
+    var success = !timedOut && charge >= BAND_LO && charge <= BAND_HI;
     flashT = 0.25; flashGood = success;
     if (success) {
       hits++;
@@ -99,12 +117,12 @@
       if (!halfCalled) { halfCalled = true; game.fx.popup('NICE', W * 0.5, H * 0.30, { color: C.gold, size: 32 }); game.audio.play('se_milestone', 0.3); }
       if (hits >= NEEDED && !finished) { ok = true; finished = true; finish(); }
     } else {
-      game.feedback.bad(W * 0.5, H * 0.44, { text: 'MISS' });
+      game.feedback.bad(W * 0.5, H * 0.44, { text: timedOut ? '時間切れ' : '帯から外れた' });
       game.audio.play('se_bad', 0.4);
       hitStop = 0.3; shake = 0.22;
     }
     waveIdx++;
-    charge = 0; pressing = false; waveClock = 0;
+    charge = 0; pressing = false; chargeId = null; waveClock = 0;
     if (waveIdx >= WAVES && !finished) { ok = hits >= NEEDED; finished = true; finish(); }
   }
 
@@ -112,15 +130,15 @@
     if (state === S.ATTRACT) { game.audio.play('se_coin'); state = S.PLAYING; initGame(); return; }
     if (state === S.RESULT) { state = S.ATTRACT; initGame(); demo.t = 0; return; }
   });
-  game.onPress(function(x, y) {
-    if (state !== S.PLAYING || ready > 0 || finished) return;
+  game.onPress(function(x, y, id) {
+    if (state !== S.PLAYING || ready > 0 || finished || pressing || hitStop > 0) return;
     var d = Math.hypot(x - BTN.x, y - BTN.y);
     if (d > BTN.r * 1.2) return;
     game.audio.play('se_tap', 0.08);
-    pressing = true;
+    pressing = true; chargeId = id;
   });
-  game.onRelease(function(x, y) {
-    if (state !== S.PLAYING || ready > 0 || finished) return;
+  game.onRelease(function(x, y, id) {
+    if (state !== S.PLAYING || ready > 0 || finished || id !== chargeId) return;
     game.audio.play('se_tap', 0.04);
     if (pressing) resolveVolley();
   });
@@ -194,8 +212,12 @@
       if (ready <= 0) game.audio.play('se_tap');
     } else if (!finished) {
       waveClock += dt;
-      if (pressing) charge = Math.min(1, charge + dt / MAX_HOLD);
-      if (waveClock >= WAVE_TIMEOUT) resolveVolley();
+      if (pressing) {
+        var before = charge;
+        charge = Math.min(1, charge + dt / MAX_HOLD);
+        if (before < BAND_LO && charge >= BAND_LO) game.audio.tone(844, 0.12, { wave: 'sine', volume: 0.12 });
+      }
+      if (waveClock >= WAVE_TIMEOUT) resolveVolley(true);
     }
 
     var shakeX = 0;

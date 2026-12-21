@@ -393,3 +393,4 @@ fight/D-20172021-0037-final-cache-standoff.js,needs_review,資材置き場とケ
 fight/D-20222026-0033-corsair-broadside-charge.js,needs_review,夕暮れの海と砦と船の甲板を描き直し・長押し位置と受付区間の合図音と失敗理由と指IDを追加,長押し1回の単一課題で単体5800円は未達・100円は実プレイヤー未評価,Chromiumで金の帯で解放成功・早離しと無操作で失敗・短縮スモーク合格,unverified
 luck/I-3DS-0010-lantern-wish-blow.js,needs_review,夜祭りの屋根と提灯と提灯守りを描き直し・願い札の浮上と適正帯の表示と合図音・指IDと失敗理由を追加,2回の単一課題で単体5800円は未達・100円は実プレイヤー未評価,Chromiumで2回成功・早離しと長押ししすぎと無操作で失敗・短縮スモーク合格,unverified
 run/J-N641-0011-windup-runner-dash.js,needs_review,工房と木の走路と走者と回るぜんまいを描き直し・離す合図と到達タイムと指IDを追加・金帯の外では距離不足になるよう調整,100mの単一試走で単体5800円は未達・100円は実プレイヤー未評価,Chromiumで100mを3.2秒・早離しは86mで失敗・巻きすぎと無操作でも失敗・短縮スモーク合格,unverified
+shoot/D-20172021-0047-flagship-charge-volley.js,needs_review,旗艦と僚艦の船体と帆と波を描き直し・長押し位置と適正帯の合図音を追加・指IDと時間切れの自動成功を修正,2回の単一課題で単体5800円は未達・100円は実プレイヤー未評価,Chromiumで2回成功・早離しと無操作で失敗・短縮スモーク合格,unverified
