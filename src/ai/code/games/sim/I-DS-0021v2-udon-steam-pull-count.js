@@ -134,7 +134,7 @@ var STYLE = { bg: ['#e8d8b8', '#c8a878'], main: ['#2c3a6a', '#f4ecd8', '#a8382c'
     pulls++; idle = 0; jerk = 0.16;
     if (real) totalPulls++;
     var notes = ['C4', 'D4', 'E4', 'G4', 'A4', 'C5', 'D5', 'E5', 'G5'];
-    game.audio.tone(notes[Math.min(8, pulls - 1)], 0.09, { wave: 'square', volume: 0.07, slide: 80 });
+    game.audio.tone(notes[Math.min(8, pulls - 1)], 0.11, { wave: 'triangle', volume: 0.09, slide: 50 });
     game.audio.play('se_tap', real ? 0.25 : 0.12);
     var tipY = tipAt(pulls);
     if (tipY < steamTop()) game.fx.burst(DX, tipY, { color: C.cream, count: 6, speed: 140 });
@@ -182,7 +182,7 @@ var STYLE = { bg: ['#e8d8b8', '#c8a878'], main: ['#2c3a6a', '#f4ecd8', '#a8382c'
   function resolveBad() {
     var b = badPending;
     badPending = null;
-    game.feedback.bad(DX, b ? b.y : H * 0.5, { text: 'MISS' });
+    game.feedback.bad(DX, b ? b.y : H * 0.5, { text: lastDiff > 0 ? '短い' : '長い' });
     if (b && b.real) { misses++; perfectRun = 0; }
     phase = 'served'; phT = 0.2;
   }
@@ -241,6 +241,20 @@ var STYLE = { bg: ['#e8d8b8', '#c8a878'], main: ['#2c3a6a', '#f4ecd8', '#a8382c'
     game.draw.gradient(0, H, [[0, '#f4e6c8'], [0.6, C.wall], [1, C.wood]]);
     for (var y = 240; y < H * 0.72; y += 60) game.draw.rect(0, y, W, 3, '#c8b088', 0.6);
     for (var x = 0; x < W; x += 90) game.draw.rect(x + ((Math.floor(x / 90) % 2) * 45), 240, 3, H * 0.48, '#c8b088', 0.35);
+    var shelfY = H * 0.22;
+    game.draw.rect(56, shelfY, 310, 20, '#855d49');
+    game.draw.rect(63, shelfY - 9, 293, 9, '#b7855f');
+    for (var dish = 0; dish < 4; dish++) {
+      var dx = 105 + dish * 65, dy = shelfY - 20 - dish % 2 * 8;
+      oval(dx, dy, 26, 18, '#426575');
+      oval(dx, dy - 7, 26, 8, '#e8dac3');
+      oval(dx, dy - 7, 20, 5, '#8f9a94');
+    }
+    for (var beam = 0; beam < 4; beam++) {
+      var bx = 64 + beam * 254;
+      game.draw.line(bx, 229, bx, 312, '#b08666', 11);
+      game.draw.circle(bx, 303, 4, '#805c51');
+    }
     // のれん
     for (var n = 0; n < 5; n++) {
       var sway = Math.sin(t * 1.4 + n) * 6;
@@ -255,6 +269,15 @@ var STYLE = { bg: ['#e8d8b8', '#c8a878'], main: ['#2c3a6a', '#f4ecd8', '#a8382c'
     // 柱
     game.draw.rect(PILLAR_X - 30, 230, 60, H * 0.62, '#9a7448');
     game.draw.rect(PILLAR_X - 30, 230, 12, H * 0.62, '#b88e5a');
+    for (var grain = 0; grain < 7; grain++) {
+      var gx = PILLAR_X - 7 + grain * 5, gy = 384 + grain * 127;
+      game.draw.line(gx, gy, gx + (grain % 2 ? 5 : -4), gy + 108, '#805939', 2);
+    }
+    for (var plank = 0; plank < 6; plank++) {
+      var py = H * 0.86 + plank * 48;
+      game.draw.line(0, py, W, py, '#785745', 4);
+      game.draw.line(plank * 177 % W, py + 14, plank * 177 % W + 125, py + 18, '#ae8660', 3);
+    }
   }
 
   function drawTag(hit) {
@@ -262,6 +285,7 @@ var STYLE = { bg: ['#e8d8b8', '#c8a878'], main: ['#2c3a6a', '#f4ecd8', '#a8382c'
     var t = game.time.elapsed;
     var blink = hit && Math.floor(t * 18) % 2 === 0;
     game.draw.line(PILLAR_X, ty - 70, PILLAR_X, ty - 40, C.ink, 3);
+    say('目標の長さ', PILLAR_X - 8, ty - 96, 33, '#694436');
     game.draw.sprite(TAG, { o: blink ? '#ffffff' : '#7a5230', y: blink ? '#ffffff' : '#f2e2b8', k: C.ink }, PILLAR_X, ty, hit ? 16 : 13, { anchor: 'center' });
     for (var x = PILLAR_X - 60; x > DX + 40; x -= 40) game.draw.rect(x - 20, ty - 3, 22, 6, C.red, 0.85);
   }
@@ -272,6 +296,14 @@ var STYLE = { bg: ['#e8d8b8', '#c8a878'], main: ['#2c3a6a', '#f4ecd8', '#a8382c'
     var thick = Math.max(16, 54 - len * 0.035);
     game.draw.line(DX, HY, DX, tipY, C.doughEdge, thick + 8);
     game.draw.line(DX, HY, DX, tipY, C.dough, thick);
+    for (var strand = -1; strand <= 1; strand++) {
+      var offset = strand * thick * 0.24;
+      game.draw.line(DX + offset, HY + 6, DX + offset, tipY, '#fff8e4', 2.5);
+    }
+    for (var unit = 1; unit <= Math.min(pulls, 2); unit++) {
+      var level = tipAt(unit);
+      game.draw.line(DX - 64, level, DX - 40, level, '#6d5346', 4);
+    }
     for (var k = 1; k < pulls; k++) {
       var yy = tipAt(k);
       if (yy < tipY - 10) game.draw.rect(DX - thick / 2, yy, thick, 3, C.doughEdge, 0.8);
@@ -302,7 +334,14 @@ var STYLE = { bg: ['#e8d8b8', '#c8a878'], main: ['#2c3a6a', '#f4ecd8', '#a8382c'
     oval(DX, POT_Y + 128, 250, 34, '#000000', 0.25);
     game.draw.rect(DX - 200, POT_Y, 400, 120, '#3a3a40');
     game.draw.rect(DX - 220, POT_Y - 12, 440, 26, '#5a5a62');
-    game.draw.rect(DX - 180, POT_Y + 4, 360, 14, '#7ab0c8');
+    oval(DX, POT_Y - 4, 188, 24, '#8a9599');
+    oval(DX, POT_Y - 3, 165, 19, '#547d94');
+    for (var ripple = 0; ripple < 5; ripple++) {
+      var rx = DX - 116 + ripple * 52;
+      oval(rx, POT_Y - 8 + Math.sin(t * 5 + ripple) * 4, 19, 4, '#adcad0');
+    }
+    game.draw.line(DX - 171, POT_Y + 47, DX + 166, POT_Y + 47, '#565864', 6);
+    game.draw.line(DX - 176, POT_Y + 79, DX + 171, POT_Y + 79, '#30303a', 6);
     for (var f = 0; f < 5; f++) game.draw.circle(DX - 140 + f * 70, POT_Y + 140 + Math.sin(t * 9 + f) * 6, 26, f % 2 ? C.gold : C.red, 0.85);
   }
 
@@ -346,8 +385,12 @@ var STYLE = { bg: ['#e8d8b8', '#c8a878'], main: ['#2c3a6a', '#f4ecd8', '#a8382c'
   }
 
   function drawPullCount() {
-    if (pulls <= 0) return;
-    say(String(pulls), DX + 150, HY + 30, 90, C.indigo);
+    say(pulls + ' 引き', DX + 171, HY + 43, 53, C.indigo);
+    if (done || phase !== 'pull') return;
+    var label = pulls < 2 ? 'タップで一引き　伸び幅を覚える' : '札の高さで手を止める';
+    game.draw.rect(56, H * 0.907, W - 112, 75, '#49393b');
+    say(label, W / 2, H * 0.925, 41, C.cream);
+    if (pulls > 0) game.draw.rect(101, H * 0.936, (W - 202) * Math.min(1, idle / SETTLE), 6, C.gold);
   }
 
   function drawScene(mood) {
@@ -396,7 +439,7 @@ var STYLE = { bg: ['#e8d8b8', '#c8a878'], main: ['#2c3a6a', '#f4ecd8', '#a8382c'
       say('SCORE ' + finalScore, W * 0.5, H * 0.38, 48, C.cream);
       say('BEST ' + Math.max(game.best || 0, won ? finalScore : 0), W * 0.5, H * 0.425, 38, C.gold);
       if (newRec) { if (Math.floor(resultT * 4) % 2 === 0) say('NEW RECORD', W * 0.5, H * 0.47, 56, C.gold); }
-      else if (!won && lastDiff > 0) say('あと' + lastDiff + '回!', W * 0.5, H * 0.47, 52, C.red);
+      else if (!won && lastDiff !== 0) say(lastDiff > 0 ? 'あと' + lastDiff + '引き' : -lastDiff + '引き多い', W * 0.5, H * 0.47, 52, C.red);
       else if (!won) say('あと' + Math.max(1, NEEDED - wins) + '玉!', W * 0.5, H * 0.47, 52, C.red);
       if (Math.floor(game.time.elapsed * 2) % 2 === 0) say('TAP TO CONTINUE', W * 0.5, H * 0.955, 40, C.cream);
       return;
