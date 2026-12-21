@@ -386,3 +386,4 @@ adv/D-20132016-0019-shade-eye-hideout.js,needs_review,月明かりの廃墟と�
 board/J-N644-0004-lantern-freeze-landing.js,needs_review,夜市の屋根と観客と軽業師と提灯を描き直し・消灯音と受付ゲージ・足場間の跳躍と着地音を追加し足場に合わせて猶予を短縮,3回の単一課題で単体5800円は未達・100円は実プレイヤー未評価,Chromiumで3回着地成功・点灯中の早押しと無操作の見逃しで失敗・短縮スモーク合格,unverified
 sports/I-Switch2-0002-ring-stare-down.js,needs_review,土俵と俵と観客と力士を描き直し・相手の目と視線の線・合図音とゲージと立ち合いの動きを追加,3回の単一課題で単体5800円は未達・100円は実プレイヤー未評価,Chromiumで3回成功・にらみ合い中の早押しと無操作で失敗・短縮スモーク合格,unverified
 puzzle/I-Switch-0005v3-kelp-puffer-squeeze.js,needs_review,海藻と海底と岩の質感・岩の縁を実際の判定幅に近づけサイズ別の操作案内を追加,固定12関門の単一コースで単体5800円は未達・100円は実プレイヤー未評価,Chromiumで12関門適合と8PERFECT・長押しし続けると3衝突・無操作は適合0で失敗・短縮スモーク合格,unverified
+adv/I-GBA-0008-bellows-blast.js,needs_review,岩壁と通気口と探検家と蛇腹を描き直し・風の筋と解放音・満タンの表示と指IDとデモの解放を修正,長押し1回の単一課題で単体5800円は未達・100円は実プレイヤー未評価,Chromiumで満タン解放成功・48％での早離しと無操作で失敗・短縮スモーク合格,unverified

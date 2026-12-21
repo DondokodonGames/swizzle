@@ -27,55 +27,90 @@
   var state = S.ATTRACT;
   var ok = false;
 
-  var charge, holding, done, endWait, finished, ready, hitStop, shake, released, clogged;
+  var charge, holding, done, endWait, finished, ready, hitStop, clogged;
 
   function txt(str, x, y, sz, color, align) {
     game.draw.text(str, x + 2, y + 3, { size: sz, color: C.ink, bold: true, align: align || 'center' });
     game.draw.text(str, x, y, { size: sz, color: color, bold: true, align: align || 'center' });
   }
 
-  var EXPLORER = ['.##.', '####', '.##.', '#..#'];
-
-  function voxel(x, y, s, top, left, right) {
-    game.draw.rect(x - s, y - s * 0.5, s * 2, s * 0.5, top);
-    game.draw.rect(x - s, y, s, s, left);
-    game.draw.rect(x, y, s, s, right);
-  }
+  var EXPLORER = ['...hhhh.....','..hhhhhh....','.hhhhhhhh...','...sks......','...sss......','..ggttt.....','..ggtttss...','...ttttt....','...bbbb.....','...bb.bb....','..cc...cc...'];
+  var PAL = { h: '#d0a46d', s: '#e0ab8b', k: '#3d2a3a', g: '#71505a', t: '#52808a', b: '#3e4860', c: '#caa994' };
+  var pumpId, blastT;
 
   function bg() {
-    game.draw.gradient(0, H, [[0, C.bg], [1, C.bg2]]);
-    for (var i = 0; i < 6; i++) voxel(80 + i * 180, H * 0.16, 36, C.rockTop, C.rockLeft, C.rockRight);
-    voxel(CX, VENT_Y, 90, C.rockTop, C.rockLeft, C.rockRight);
+    game.draw.gradient(0, H, [[0, '#202235'], [0.56, '#503c43'], [1, '#2b2432']]);
+    for (var i = 0; i < 17; i++) {
+      var x = (i % 2 ? W - 50 : 52) + Math.sin(i * 2) * 67;
+      var y = 190 + i * 95;
+      game.draw.circle(x, y, 118 + i % 3 * 42, '#59464a');
+      game.draw.circle(x - 30, y - 22, 77 + i % 3 * 21, '#725953');
+      game.draw.line(x - 70, y + 41, x + 15, y + 21, '#4e3c46', 9);
+    }
+    game.draw.circle(CX, VENT_Y, 196, '#796461');
+    game.draw.circle(CX, VENT_Y, 159, '#514650');
+    game.draw.circle(CX, VENT_Y, 127, clogged ? '#2a2635' : '#568b89');
+    for (var grate = -2; grate <= 2; grate++) {
+      var gx = CX + grate * 43;
+      var height = Math.sqrt(128 * 128 - (grate * 43) * (grate * 43));
+      game.draw.line(gx, VENT_Y - height, gx, VENT_Y + height, '#927e73', 12);
+    }
     if (clogged) {
-      for (var d = 0; d < 5; d++) game.draw.circle(CX - 40 + d * 20, VENT_Y - 20 + (d % 2) * 10, 14, C.dust, 0.8);
+      for (var d = 0; d < 19; d++) {
+        var a = d * 2.4, r = 23 + d * 4.8;
+        game.draw.circle(CX + Math.cos(a) * r, VENT_Y + Math.sin(a) * r, 22 + d % 3 * 4, d % 2 ? '#a18c7e' : '#796866');
+      }
+    }
+    if (blastT > 0) {
+      for (var streak = 0; streak < 15; streak++) {
+        var k = ((0.56 - blastT) * 2.7 + streak * 0.113) % 1;
+        var sy = PUMP_Y - (PUMP_Y - VENT_Y) * k;
+        var sx = CX + Math.sin(streak * 3.1) * (25 + k * 90);
+        game.draw.line(sx, sy, sx + 8, sy - 66, '#e8efce', 6, blastT);
+      }
     }
   }
 
   function initGame() {
-    charge = 0; holding = false; done = false; endWait = 0; finished = false; ready = 0.8; hitStop = 0; shake = 0;
-    released = false; clogged = true;
+    charge = 0; holding = false; done = false; endWait = 0; finished = false; ready = 0.8; hitStop = 0;
+    clogged = true; ok = false; blastT = 0; pumpId = null; roundTimeLeft = ROUND_DEADLINE;
   }
 
   function drawBellows(squeeze) {
-    var h = 120 - squeeze * 40;
-    voxel(CX, PUMP_Y, 70, C.bellowsTop, C.bellowsLeft, C.bellowsRight);
-    game.draw.rect(CX - 50, PUMP_Y - h, 100, h, C.bellowsLeft, 0.9);
-    game.draw.sprite(EXPLORER, { '#': C.white }, CX, PUMP_Y - h - 60, 22, { anchor: 'center' });
+    var y = PUMP_Y - 194 + squeeze * 99;
+    game.draw.rect(CX - 175, PUMP_Y - 6, 350, 35, '#594044');
+    game.draw.rect(CX - 154, y + 15, 308, PUMP_Y - y - 15, '#945c51');
+    for (var fold = 1; fold <= 5; fold++) {
+      var fy = y + fold * (PUMP_Y - y) / 6;
+      game.draw.line(CX - 153, fy, CX + 153, fy, '#623e44', 11);
+      game.draw.line(CX - 153, fy - 6, CX + 153, fy - 6, '#d28f65', 5);
+    }
+    game.draw.rect(CX - 179, y, 358, 22, '#d19c68');
+    game.draw.rect(CX + 142, y + 18, 75, 26, '#75918b');
+    game.draw.sprite(EXPLORER, PAL, CX - 243, y - 39, 22, { anchor: 'center' });
+    if (!done) {
+      var hint = charge >= 1 ? '満タン　指を離す' : holding || (state === S.ATTRACT && demo.press) ? '押し続けて風をためる' : '長押しで風をためる';
+      game.draw.rect(W * 0.13, H * 0.812, W * 0.74, 98, '#382c3e');
+      txt(hint, CX, H * 0.839, 43, charge >= 1 ? '#e5f3bd' : C.white);
+    }
   }
 
-  game.onPress(function(x, y) {
-    if (state !== S.PLAYING || finished || ready > 0 || done) return;
+  game.onPress(function(x, y, id) {
+    if (state !== S.PLAYING || finished || ready > 0 || done || holding) return;
+    pumpId = id;
     holding = true;
     game.audio.play('se_tap', 0.05);
   });
 
-  game.onRelease(function(x, y) {
-    if (state !== S.PLAYING) return;
+  game.onRelease(function(x, y, id) {
+    if (state !== S.PLAYING || id !== pumpId) return;
+    pumpId = null;
     if (!holding) return;
     holding = false;
     if (finished || ready > 0 || done) return;
-    released = true;
-    var success = charge >= 0.95;
+    blastT = 0.56;
+    game.audio.tone(118, 0.24, { wave: 'triangle', volume: 0.15, slide: -62 });
+    var success = charge >= 1;
     hitStop = success ? 0.15 : 0.3;
     if (success) {
       ok = true; finished = true; clogged = false;
@@ -85,7 +120,6 @@
       finish();
     } else {
       game.feedback.bad(CX, PUMP_Y, { text: 'あと' + Math.max(1, Math.round((1 - charge) * 100)) + '%!' });
-      shake = 0.2;
       game.audio.play('se_bad', 0.4);
       ok = false; finished = true;
       finish();
@@ -111,11 +145,11 @@
     var cyc = demo.t % 3.2;
     if (cyc < dt || demo.t <= dt) { demo.charge = 0; clogged = true; }
     if (cyc < 2.2) { demo.press = true; demo.charge = Math.min(1, cyc / 2.15); }
-    else if (cyc < 2.3 && demo.charge < 1) {
+    else if (cyc < 2.3 && clogged) {
       demo.charge = 1;
       game.feedback.good(CX, VENT_Y, { text: 'CLEAR', color: C.good });
       game.audio.play('se_break', 0.3);
-      clogged = false;
+      clogged = false; blastT = 0.56; demo.press = false;
     } else { demo.press = false; }
     charge = demo.charge;
   }
@@ -124,6 +158,7 @@
   var roundTimeLeft = ROUND_DEADLINE;
 
   game.onUpdate(function(dt) {
+    blastT = Math.max(0, (blastT || 0) - dt);
     if (state === S.ATTRACT) {
       roundTimeLeft = ROUND_DEADLINE;
       bg();
@@ -146,8 +181,8 @@
       bg();
       drawBellows(0);
       txt(ok ? 'CLEAR' : 'GAME OVER', W / 2, H * 0.08, 48, ok ? C.good : C.bad);
-      txt(Math.round(charge * 100) + '%', W / 2, H * 0.13, 30, C.gold);
-      if (!ok) txt('あと' + Math.max(1, Math.round((1 - charge) * 100)) + '%!', W / 2, H * 0.17, 24, C.white);
+      txt(Math.floor(charge * 100) + '%', W / 2, H * 0.13, 30, C.gold);
+      if (!ok) txt(roundTimeLeft <= 0 ? '時間切れ' : 'あと' + Math.max(1, Math.round((1 - charge) * 100)) + '%!', W / 2, H * 0.17, 24, C.white);
       if (Math.floor(game.time.elapsed * 2) % 2 === 0) txt('TAP TO CONTINUE', W / 2, H * 0.92, 24, C.white);
       return;
     }
@@ -160,7 +195,7 @@
       endWait -= dt;
       if (endWait <= 0) {
         state = S.RESULT;
-        var pct = Math.round(charge * 100);
+        var pct = Math.floor(charge * 100);
         if (ok) game.end.success(pct, { pct: pct }); else game.end.failure({ pct: pct });
       }
     } else if (hitStop > 0) {
@@ -178,12 +213,11 @@
         charge = Math.max(0, charge - dt * 0.4);
       }
     }
-    if (shake > 0) shake -= dt;
 
     bg();
-    drawBellows(charge);
+    drawBellows(done ? 0 : charge);
 
-    txt(Math.round(charge * 100) + ' / ' + 100, W / 2, H * 0.06, 30, C.white);
+    txt(Math.floor(charge * 100) + ' / ' + 100, W / 2, H * 0.06, 30, C.white);
     game.draw.rect(W * 0.25, H * 0.16, W * 0.5, 24, C.ink, 0.4);
     game.draw.rect(W * 0.25, H * 0.16, W * 0.5 * charge, 24, C.gold);
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.5, 56, C.gold);
