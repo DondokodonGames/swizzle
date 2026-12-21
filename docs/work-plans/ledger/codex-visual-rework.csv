@@ -391,3 +391,4 @@ adv/I-GBA-0020-chameleon-tongue-reach.js,needs_review,夜の林と枝とカメ�
 adv/J-GC4-0013-quarry-charge-breach.js,needs_review,谷の日差しと線路と岩肌を描き直し・ゲージの範囲に入った合図音と離す指示・操作中の指IDを追加,5区画の単一課題で単体5800円は未達・100円は実プレイヤー未評価,Chromiumで5区画全PERFECT・早離しを続けた場合と無操作では失敗・短縮スモーク合格,unverified
 fight/D-20172021-0037-final-cache-standoff.js,needs_review,資材置き場とケースと両者を描き直し・構えとガード解除とゲージの条件・離す合図音と動きと指IDを追加,単一対峙で単体5800円は未達・100円は実プレイヤー未評価,Chromiumでガード解除と満充電で成功・ガード中の解放と無操作で失敗・短縮スモーク合格,unverified
 fight/D-20222026-0033-corsair-broadside-charge.js,needs_review,夕暮れの海と砦と船の甲板を描き直し・長押し位置と受付区間の合図音と失敗理由と指IDを追加,長押し1回の単一課題で単体5800円は未達・100円は実プレイヤー未評価,Chromiumで金の帯で解放成功・早離しと無操作で失敗・短縮スモーク合格,unverified
+luck/I-3DS-0010-lantern-wish-blow.js,needs_review,夜祭りの屋根と提灯と提灯守りを描き直し・願い札の浮上と適正帯の表示と合図音・指IDと失敗理由を追加,2回の単一課題で単体5800円は未達・100円は実プレイヤー未評価,Chromiumで2回成功・早離しと長押ししすぎと無操作で失敗・短縮スモーク合格,unverified
