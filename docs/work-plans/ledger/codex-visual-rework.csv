@@ -389,3 +389,4 @@ puzzle/I-Switch-0005v3-kelp-puffer-squeeze.js,needs_review,海藻と海底と岩
 adv/I-GBA-0008-bellows-blast.js,needs_review,岩壁と通気口と探検家と蛇腹を描き直し・風の筋と解放音・満タンの表示と指IDとデモの解放を修正,長押し1回の単一課題で単体5800円は未達・100円は実プレイヤー未評価,Chromiumで満タン解放成功・48％での早離しと無操作で失敗・短縮スモーク合格,unverified
 adv/I-GBA-0020-chameleon-tongue-reach.js,needs_review,夜の林と枝とカメレオンと蛍を描き直し・舌と蛍を同じ高さに合わせ解放範囲と合図音と枝折れ演出と指IDを追加,長押し1回の単一課題で単体5800円は未達・100円は実プレイヤー未評価,Chromiumで適切な解放で捕獲・早離しと押しすぎによる枝折れと無操作で失敗・短縮スモーク合格,unverified
 adv/J-GC4-0013-quarry-charge-breach.js,needs_review,谷の日差しと線路と岩肌を描き直し・ゲージの範囲に入った合図音と離す指示・操作中の指IDを追加,5区画の単一課題で単体5800円は未達・100円は実プレイヤー未評価,Chromiumで5区画全PERFECT・早離しを続けた場合と無操作では失敗・短縮スモーク合格,unverified
+fight/D-20172021-0037-final-cache-standoff.js,needs_review,資材置き場とケースと両者を描き直し・構えとガード解除とゲージの条件・離す合図音と動きと指IDを追加,単一対峙で単体5800円は未達・100円は実プレイヤー未評価,Chromiumでガード解除と満充電で成功・ガード中の解放と無操作で失敗・短縮スモーク合格,unverified
