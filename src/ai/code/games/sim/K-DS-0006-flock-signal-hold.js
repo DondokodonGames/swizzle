@@ -36,14 +36,32 @@
     game.draw.text(str, x, y, { size: sz, color: color, bold: true, align: align || 'center' });
   }
 
-  var BIRD = ['#...#', '##.##', '.###.'];
+  var BIRD = [
+    ['w.........w', 'ww.......ww', '.ww..n..ww.', '..wwbnbww..', '...wbbbw...', '....bbb....', '.....b.....'],
+    ['.....n.....', '...wwnww...', '.wwwbbbwww.', 'ww..bbb..ww', '....bbb....', '.....b.....']
+  ];
+  var FLOCK_PAL = { w: '#5a677d', n: '#efc997', b: '#263b53' };
+  var LEAD_PAL = { w: '#a16d67', n: '#ffe6a4', b: '#794d57' };
 
   function bg() {
-    game.draw.gradient(0, H, [[0, C.sky1], [1, C.sky2]]);
-    for (var i = 0; i < 4; i++) {
-      var cx = W * (0.15 + i * 0.28), cy = H * (0.15 + (i % 2) * 0.06);
-      game.draw.circle(cx, cy, 44, C.cloud, 0.55);
-      game.draw.circle(cx + 40, cy + 6, 34, C.cloud, 0.5);
+    var t = game.time.elapsed;
+    game.draw.gradient(0, H, [[0, '#adc4cf'], [0.45, '#edd0a0'], [0.7, '#7aa4a2'], [1, '#456b80']]);
+    game.draw.circle(W * 0.77, H * 0.29, 98, '#fce0a5', 0.83);
+    for (var i = 0; i < 16; i++) {
+      var x = (i * 225 + t * 13) % (W + 260) - 130;
+      var y = H * (0.17 + i % 5 * 0.06);
+      game.draw.line(x, y, x + 125 + i % 4 * 21, y, '#f8e3c8', 7, 0.45);
+    }
+    for (var hill = 0; hill < 8; hill++) {
+      var hx = hill * 170;
+      game.draw.circle(hx, H * 0.65 + (hill * 31 % 70), 121 + hill % 3 * 22, '#6d8e91');
+      game.draw.circle(hx + 55, H * 0.717 + (hill * 39 % 80), 123, '#5a8186');
+    }
+    game.draw.rect(0, H * 0.74, W, H * 0.26, '#557e8b');
+    for (var wake = 0; wake < 27; wake++) {
+      var wx = (wake * 169 + t * 44) % W;
+      var wy = H * 0.755 + wake * 53 % 387;
+      game.draw.line(wx, wy, wx + 37 + wake % 4 * 23, wy, '#a9c6bb', 4, 0.46);
     }
   }
 
@@ -53,7 +71,7 @@
 
   function initGame() {
     round = 0; misses = 0; cdT = newCooldown(); cooldown = cdT; ready = false; resolved = false;
-    tight = 1; flapPhase = 0;
+    tight = 1; flapPhase = 0; ok = false;
     done = false; endWait = 0; finished = false;
     readyIn = 0.8; hitStop = 0; shake = 0; flashOk = true; flashT = 0;
   }
@@ -69,7 +87,7 @@
       flashOk = true; flashT = 0.15;
       converge(0.35);
       game.feedback.good(CX, CY - 200, { text: 'GOOD' });
-      game.audio.play('se_tap', 0.2);
+      game.audio.tone(720, 0.16, { wave: 'triangle', volume: 0.10, slide: 120 });
       if (round === Math.floor(TOTAL / 2)) { game.fx.popup(round + ' / ' + TOTAL, CX, CY - 260, { color: C.gold, size: 36 }); game.audio.play('se_milestone', 0.3); }
       if (round >= TOTAL) { ok = true; finished = true; finish(); return; }
       cdT = newCooldown(); cooldown = cdT; ready = false; resolved = false;
@@ -103,7 +121,7 @@
     flapPhase += dt * 3;
     if (!ready) {
       cdT -= dt;
-      if (cdT <= 0) { ready = true; resolved = false; cdT = 0; game.audio.play('se_powerup', 0.15); }
+      if (cdT <= 0) { ready = true; resolved = false; cdT = 0; game.audio.tone(1010, 0.12, { wave: 'sine', volume: 0.12 }); }
     } else {
       cdT += dt;
       if (cdT >= LATE_WINDOW && !resolved) {
@@ -124,29 +142,47 @@
   function stepDemo(dt) {
     demo.t += dt;
     var cyc = demo.t % 2.6;
-    if (cyc < dt || demo.t <= dt) { demo.cdT = 0.9; demo.ready = false; demo.resolved = false; }
+    if (cyc < dt || demo.t <= dt) { demo.cdT = 0.9; cooldown = 0.9; demo.ready = false; demo.resolved = false; }
     flapPhase += dt * 3;
     demo.press = false;
     if (!demo.ready) {
       demo.cdT -= dt;
-      if (demo.cdT <= 0) { demo.ready = true; demo.resolved = false; }
-    } else if (!demo.resolved) {
+      if (demo.cdT <= 0) { demo.ready = true; demo.resolved = false; demo.cdT = 0; }
+    } else if (demo.cdT > 0.12 && !demo.resolved) {
       demo.resolved = true; demo.press = true;
       game.feedback.good(CX, CY - 200, { text: 'GOOD' });
-      game.audio.play('se_tap', 0.1);
+      flashOk = true; flashT = 0.15;
     }
+    if (demo.ready) demo.cdT += dt;
+    if (demo.cdT >= LATE_WINDOW) { demo.ready = false; demo.cdT = 0.9; }
+    flashT = Math.max(0, flashT - dt);
     ready = demo.ready; cdT = demo.cdT;
   }
 
   function drawFlock() {
-    var spread = 70 * (0.4 + tight * 0.9);
+    var spread = 104 + (1 - tight) * 49;
     for (var i = -2; i <= 2; i++) {
-      var bx = CX + i * spread * (1 + Math.abs(i) * 0.15);
-      var by = CY + Math.abs(i) * spread * 0.55 + Math.sin(flapPhase + i) * 8;
-      game.draw.sprite(BIRD, { '#': i === 0 ? C.lead : C.bird }, bx, by, i === 0 ? 20 : 15, { anchor: 'center' });
+      var loose = (1 - tight) * 125;
+      var bx = CX + i * spread * 1.53 + Math.sin(flapPhase * 0.65 + i * 3) * loose * 0.45;
+      var by = CY + Math.abs(i) * 94 + Math.sin(flapPhase * 1.5 + i) * (8 + loose) + Math.abs(i) * loose * 0.22;
+      var frame = Math.floor(flapPhase * 2.4 + Math.abs(i) * 0.4) % BIRD.length;
+      game.draw.sprite(BIRD[frame], i === 0 ? LEAD_PAL : FLOCK_PAL, bx, by, i === 0 ? 17 : 14, { anchor: 'center' });
     }
-    var glow = ready ? (0.5 + 0.4 * Math.sin(game.time.elapsed * 14)) : 0.3;
-    game.draw.circle(CX, CY - 200, 44, ready ? C.signal : C.signalDim, glow);
+    var armed = ready && !done;
+    var ly = CY - 200;
+    game.draw.circle(CX, ly, 70, armed ? '#fff1a7' : '#52687a', armed ? 0.45 : 0.24);
+    game.draw.rect(CX - 37, ly - 36, 74, 72, '#364856');
+    game.draw.rect(CX - 27, ly - 24, 54, 46, armed ? '#ffed9d' : '#869293');
+    if (flashT > 0 && flashOk) {
+      var reach = (1 - flashT / 0.15) * 210;
+      for (var r = -3; r <= 3; r++) game.draw.line(CX + r * reach * 0.28, ly + reach * 0.89, CX + r * reach * 0.26, ly + reach, '#fff0b0', 5, 0.72);
+    }
+    if (done) return;
+    game.draw.rect(W * 0.14, H * 0.795, W * 0.72, 115, '#273d4d');
+    var label = armed ? 'いまタップ　群れに合図' : '誘導灯が光るまで待つ';
+    txt(label, CX, H * 0.823, 44, armed ? '#ffe7a2' : C.white);
+    var fraction = armed ? Math.max(0, 1 - cdT / LATE_WINDOW) : Math.min(1, Math.max(0, 1 - cdT / cooldown));
+    game.draw.rect(W * 0.2, H * 0.847, W * 0.6 * fraction, 9, armed ? '#ffe7a2' : '#9fc6bb');
   }
 
   game.onUpdate(function(dt) {
