@@ -1,6 +1,6 @@
 // K-DS-0001-conveyor-part-drop.js
 // パーツ差し込みライン — 流れてくる箱に部品を落とすタイミングを合わせる玩具工場ライン
-// 操作: シュートの真下に箱が来た瞬間にタップして部品を落とす
+// 操作: 落下中にも箱が進むので、着地点に箱が届くタイミングでタップする
 // 終わり: 規定数(7個)を箱に収めれば成功。3回外せば失敗
 // @mechanic: drop_timing
 // @theme: toy_assembly_line
@@ -27,7 +27,8 @@
   var CHUTE_X = W * 0.5;
   var CHUTE_TOP = H * 0.24;
   var BELT_Y = H * 0.56;
-  var DROP_HALF = 100;
+  var DROP_HALF = 58;
+  var FALL_TIME = 0.36;
   var MISS_X = W * 0.74;
   var BOX_W = 170, BOX_H = 96;
   var SPEED = 260;
@@ -42,24 +43,32 @@
     game.draw.text(str, x, y, { size: sz, color: color, bold: true, align: align || 'center' });
   }
 
-  var ARM_IDLE = ['.####.', '###### ', '.####.', '..##..'];
-  var ARM_PUSH = ['######', '.####.', '.####.', '..##..'];
+  var PART = ['..dddd..','.dlllld.','dllwwlld','dllwwlld','.dlllld.','..dddd..'];
+  var PART_PAL = { d: '#30586e', l: '#62c5bf', w: '#c9f1d2' };
 
   function bg() {
-    game.draw.gradient(0, H, [[0, C.bg2], [1, C.bg]]);
-    for (var i = 0; i < 6; i++) {
-      game.draw.rect(W * (0.08 + i * 0.16), H * 0.15, 26, H * 0.28, '#ffffff08');
+    game.draw.gradient(0, H, [[0, '#233045'], [0.57, '#4b6571'], [1, '#202f45']]);
+    for (var i = 0; i < 5; i++) {
+      var x = 28 + i * 235;
+      game.draw.rect(x, H * 0.23, 174, H * 0.23, '#3e5967');
+      game.draw.rect(x + 12, H * 0.25, 150, H * 0.17, '#263e53');
+      game.draw.rect(x + 21, H * 0.27, 67, 16, i % 2 ? '#ddab77' : '#75a8a1');
+      game.draw.line(x + 85, H * 0.25, x + 85, H * 0.41, '#607d82', 4);
+      game.draw.circle(x + 147, H * 0.405, 7, '#92b2b2');
     }
-    game.draw.line(CHUTE_X, 0, CHUTE_X, CHUTE_TOP, C.partDark, 40);
+    for (var row = 0; row < 6; row++) {
+      game.draw.line(0, H * 0.705 + row * 100, W, H * 0.705 + row * 100, '#3d5466', 4);
+    }
   }
 
-  var boxes, filled, misses, armPush, armT, done, endWait, finished, ready, hitStop, shake, dropFlash;
+  var boxes, filled, misses, done, endWait, finished, ready, hitStop, drop;
+  var beltTravel;
 
   function initGame() {
     boxes = []; filled = 0; misses = 0;
-    armPush = false; armT = 0;
+    drop = null; beltTravel = 0; ok = false;
     done = false; endWait = 0; finished = false;
-    ready = 0.8; hitStop = 0; shake = 0; dropFlash = null;
+    ready = 0.8; hitStop = 0;
     spawnTimer = 0.3;
   }
   var spawnTimer = 0.3;
@@ -68,32 +77,30 @@
     boxes.push({ x: -BOX_W, has: false, counted: false });
   }
 
-  function tryDrop() {
-    if (ready > 0 || done || finished || hitStop > 0) return;
-    armPush = true; armT = 0.15;
-    game.audio.play('se_tap', 0.15);
-    var target = null;
-    for (var i = 0; i < boxes.length; i++) {
-      var b = boxes[i];
-      if (!b.has && !b.counted && Math.abs(b.x + BOX_W / 2 - CHUTE_X) < DROP_HALF) { target = b; break; }
+  function boxAtLanding(list, remaining) {
+    for (var i = 0; i < list.length; i++) {
+      var b = list[i];
+      if (!b.counted && Math.abs(b.x + BOX_W / 2 + SPEED * remaining - CHUTE_X) < DROP_HALF) return b;
     }
+    return null;
+  }
+
+  function tryDrop() {
+    if (ready > 0 || done || finished || hitStop > 0 || drop) return;
+    drop = { t: 0 };
+    game.audio.tone(432, 0.10, { wave: 'triangle', volume: 0.11, slide: -150 });
+  }
+
+  function landPart() {
+    var target = boxAtLanding(boxes, FALL_TIME - drop.t);
     if (target) {
       target.has = true; target.counted = true; filled++;
-      dropFlash = { x: CHUTE_X, y: BELT_Y, ok: true, t: 0.18 };
-      hitStop = 0.12;
-      game.feedback.good(CHUTE_X, BELT_Y, { text: 'IN', color: C.good });
-      game.audio.play('se_coin', 0.3);
-      if (filled === Math.ceil(TOTAL / 2)) {
-        game.fx.popup(filled + ' / ' + TOTAL, CHUTE_X, BELT_Y - 200, { color: C.gold, size: 38 });
-        game.audio.play('se_milestone', 0.3);
-      }
+      game.feedback.good(CHUTE_X, BELT_Y, { text: '箱に入った', color: C.good });
+      game.audio.tone(710, 0.16, { wave: 'triangle', volume: 0.12 });
       if (filled >= TOTAL) { ok = true; finished = true; finish(); }
     } else {
-      dropFlash = { x: CHUTE_X, y: BELT_Y, ok: false, t: 0.3 };
-      hitStop = 0.3;
-      misses++;
-      shake = 0.2;
-      game.feedback.bad(CHUTE_X, BELT_Y, { text: 'MISS' });
+      misses++; hitStop = 0.22;
+      game.feedback.bad(CHUTE_X, BELT_Y, { text: '箱の外に落ちた' });
       if (misses >= MISS_LIMIT) { ok = false; finished = true; finish(); }
     }
   }
@@ -113,60 +120,90 @@
   }
 
   function stepBoxes(dt) {
+    beltTravel += SPEED * dt;
     for (var i = 0; i < boxes.length; i++) {
       var b = boxes[i];
       b.x += SPEED * dt;
       if (!b.has && !b.counted && b.x > MISS_X) {
         b.counted = true;
         misses++;
-        shake = 0.15;
-        game.feedback.bad(b.x, BELT_Y, { text: 'MISS' });
+        game.feedback.bad(b.x, BELT_Y, { text: '箱が通り過ぎた' });
         hitStop = Math.max(hitStop, 0.25);
         if (misses >= MISS_LIMIT) { ok = false; finished = true; finish(); }
       }
+    }
+    if (drop && !finished) {
+      drop.t += dt;
+      if (drop.t >= FALL_TIME) { landPart(); drop = null; }
     }
     while (boxes.length && boxes[0].x > W + BOX_W) boxes.shift();
     spawnTimer -= dt;
     if (spawnTimer <= 0 && !finished) { spawnBox(); spawnTimer = PERIOD; }
   }
 
-  function drawScene(bList, armPushLocal) {
+  function drawScene(bList, part) {
     bg();
-    game.draw.line(0, BELT_Y + BOX_H * 0.5 + 14, W, BELT_Y + BOX_H * 0.5 + 14, C.beltEdge, 10);
-    game.draw.line(0, BELT_Y + BOX_H * 0.5, W, BELT_Y + BOX_H * 0.5, C.belt, 20);
-    for (var i = 0; i < bList.length; i++) {
-      var b = bList[i];
-      var bx = b.x, by = BELT_Y;
-      game.draw.rect(bx, by - BOX_H / 2, BOX_W, BOX_H, C.boxDark);
-      game.draw.rect(bx + 10, by - BOX_H / 2 + 10, BOX_W - 20, BOX_H - 28, C.boxIn);
-      if (b.has) game.draw.circle(bx + BOX_W / 2, by - 6, 26, C.part);
-      game.draw.rect(bx, by - BOX_H / 2, BOX_W, 8, C.box);
+    var belt = BELT_Y + BOX_H / 2;
+    game.draw.rect(0, belt, W, 105, '#202b40');
+    game.draw.rect(0, belt, W, 13, '#90a3a9');
+    var travel = state === S.ATTRACT ? demo.t * SPEED : beltTravel;
+    for (var slat = -1; slat < 14; slat++) {
+      var sx = slat * 90 + travel % 90;
+      game.draw.circle(sx, belt + 52, 33, '#435b6c');
+      game.draw.circle(sx, belt + 52, 19, '#80969d');
+      game.draw.circle(sx, belt + 52, 7, '#303c4d');
     }
-    // drop zone marker
-    var pulse = 0.4 + 0.3 * Math.abs(Math.sin(game.time.elapsed * 4));
-    game.draw.line(CHUTE_X - DROP_HALF, BELT_Y - BOX_H / 2 - 6, CHUTE_X - DROP_HALF, BELT_Y + BOX_H / 2 + 6, C.gold, 3);
-    game.draw.line(CHUTE_X + DROP_HALF, BELT_Y - BOX_H / 2 - 6, CHUTE_X + DROP_HALF, BELT_Y + BOX_H / 2 + 6, C.gold, 3);
-    // chute + arm
-    game.draw.rect(CHUTE_X - 34, CHUTE_TOP - 40, 68, 40, C.partDark);
-    game.draw.sprite(armPushLocal ? ARM_PUSH : ARM_IDLE, { '#': C.white }, CHUTE_X, CHUTE_TOP - 60, 12, { anchor: 'center' });
-    if (armPushLocal) game.draw.circle(CHUTE_X, CHUTE_TOP + 6, 20, C.part, pulse);
+    for (var i = 0; i < bList.length; i++) {
+      var b = bList[i], x = b.x, top = BELT_Y - BOX_H / 2;
+      game.draw.rect(x, top, BOX_W, BOX_H, '#9b6655');
+      game.draw.rect(x + 10, top + 10, BOX_W - 20, 61, '#423747');
+      game.draw.rect(x + 3, top, BOX_W - 6, 11, '#deae79');
+      if (b.has) game.draw.sprite(PART, PART_PAL, x + BOX_W / 2, BELT_Y - 10, 8, { anchor: 'center' });
+      game.draw.rect(x + 9, top + 70, BOX_W - 18, 24, '#cc9268');
+      game.draw.rect(x + BOX_W * 0.42, top + 75, 28, 9, '#e6c395');
+    }
+    var aligned = !part && boxAtLanding(bList, FALL_TIME);
+    var cue = aligned ? '#c4f0bc' : '#c3aaa0';
+    for (var dash = CHUTE_TOP + 54; dash < BELT_Y - 46; dash += 40) {
+      game.draw.line(CHUTE_X, dash, CHUTE_X, dash + 17, cue, 5);
+    }
+    game.draw.line(CHUTE_X - DROP_HALF, BELT_Y - 52, CHUTE_X + DROP_HALF, BELT_Y - 52, cue, 8);
+    game.draw.rect(CHUTE_X - 62, CHUTE_TOP - 115, 124, 153, '#35465c');
+    game.draw.rect(CHUTE_X - 47, CHUTE_TOP - 90, 94, 94, '#729a9d');
+    game.draw.rect(CHUTE_X - 35, CHUTE_TOP - 76, 70, 50, '#29364b');
+    game.draw.circle(CHUTE_X - 15, CHUTE_TOP - 51, 7, cue);
+    game.draw.circle(CHUTE_X + 15, CHUTE_TOP - 51, 7, cue);
+    game.draw.rect(CHUTE_X - 42, CHUTE_TOP + 10, 84, 25, '#c0aaa0');
+    if (part) {
+      var progress = Math.min(1, part.t / FALL_TIME);
+      var y = CHUTE_TOP + 41 + (BELT_Y - CHUTE_TOP - 48) * progress * progress;
+      game.draw.sprite(PART, PART_PAL, CHUTE_X, y, 10, { anchor: 'center' });
+    }
+    if (!done) {
+      var hint = part ? '部品が落下中' : aligned ? 'いま落とす　タップ' : '箱が落下位置に届く前にタップ';
+      game.draw.rect(W * 0.13, H * 0.755, W * 0.74, 106, '#23364b');
+      txt(hint, CHUTE_X, H * 0.784, 43, aligned ? '#c4f0bc' : C.white);
+    }
   }
 
   var demo = { t: 0, gx: CHUTE_X, gy: BELT_Y, press: false, boxes: [], spawnT: 0, filled: 0 };
   function stepDemo(dt) {
     demo.t += dt;
     var cyc = demo.t % 4.4;
-    if (cyc < dt || demo.t <= dt) { demo.boxes = []; demo.spawnT = 0; demo.filled = 0; }
+    if (cyc < dt || demo.t <= dt) { demo.boxes = []; demo.spawnT = 0; demo.part = null; }
     demo.spawnT -= dt;
     if (demo.spawnT <= 0) { demo.boxes.push({ x: -BOX_W, has: false, counted: false }); demo.spawnT = PERIOD; }
     demo.press = false;
-    for (var i = 0; i < demo.boxes.length; i++) {
-      var b = demo.boxes[i];
-      b.x += SPEED * dt;
-      if (!b.has && !b.counted && Math.abs(b.x + BOX_W / 2 - CHUTE_X) < 18) {
-        b.has = true; b.counted = true; demo.filled++;
-        demo.press = true; demo.gx = CHUTE_X; demo.gy = BELT_Y;
+    for (var i = 0; i < demo.boxes.length; i++) demo.boxes[i].x += SPEED * dt;
+    if (demo.part) {
+      demo.part.t += dt;
+      if (demo.part.t >= FALL_TIME) {
+        var target = boxAtLanding(demo.boxes, FALL_TIME - demo.part.t);
+        if (target) { target.has = true; target.counted = true; }
+        demo.part = null;
       }
+    } else if (boxAtLanding(demo.boxes, FALL_TIME)) {
+      demo.part = { t: 0 }; demo.press = true;
     }
     while (demo.boxes.length && demo.boxes[0].x > W + BOX_W) demo.boxes.shift();
   }
@@ -174,7 +211,7 @@
   game.onUpdate(function(dt) {
     if (state === S.ATTRACT) {
       stepDemo(dt);
-      drawScene(demo.boxes, demo.press);
+      drawScene(demo.boxes, demo.part);
       game.draw.hand(demo.gx, demo.gy + 40, { press: demo.press, scale: 16 });
       txt(GAME_TITLE, W / 2, H * 0.08, 46, C.white);
       txt('BEST ' + (game.best > 0 ? game.best : '-'), W / 2, H * 0.12, 24, C.gold);
@@ -210,14 +247,7 @@
     } else if (!finished) {
       stepBoxes(dt);
     }
-    if (armT > 0) { armT -= dt; if (armT <= 0) armPush = false; }
-    if (dropFlash) { dropFlash.t -= dt; if (dropFlash.t <= 0) dropFlash = null; }
-    if (shake > 0) shake -= dt;
-
-    drawScene(boxes, armPush);
-    if (dropFlash) {
-      game.draw.circle(dropFlash.x, dropFlash.y, dropFlash.ok ? 50 : 60, dropFlash.ok ? C.good : C.bad, 0.35);
-    }
+    drawScene(boxes, drop);
 
     txt(filled + ' / ' + TOTAL, W / 2, H * 0.06, 32, C.white);
     game.draw.rect(60, 150, W - 120, 16, C.ink, 0.5);
