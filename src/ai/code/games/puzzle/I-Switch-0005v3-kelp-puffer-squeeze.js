@@ -12,7 +12,7 @@
 (function (game) {
   var W = game.canvas.width, H = game.canvas.height;
   // 80s NEON: 濃紺〜黒のグラデ + シアン/マゼンタ/イエロー/白、同色を重ねた疑似グロー、点滅
-  var STYLE = { bg: ['#02041a', '#081646', '#0a2a50'], main: ['#00eaff', '#ff3ad0', '#fff03a'], accent: ['#ff8a00', '#ffffff'] };
+  var STYLE = { bg: ['#0a1831', '#154151', '#153348'], main: ['#83d9d2', '#f297a4', '#ffdf87'], accent: ['#ff8a00', '#ffffff'] };
   var DEEP = '#01020c';
 
   var GAPS = [150, 72, 125, 62, 160, 95, 56, 145, 78, 165, 58, 132];
@@ -176,6 +176,9 @@
         var yy = FLOOR - s * 110;
         var xx = kx + Math.sin(t * 1.5 + k + s * 0.6) * 22;
         game.draw.line(prevX, prevY, xx, yy, k % 2 ? '#0a5a4a' : '#0a4a5a', 10);
+        var side = s % 2 ? -1 : 1;
+        game.draw.line(xx, yy, xx + side * (75 - s * 4), yy - 62, k % 2 ? '#24705f' : '#24566b', 21);
+        game.draw.line(xx, yy, xx + side * (65 - s * 4), yy - 51, '#438b79', 4, 0.55);
         prevX = xx; prevY = yy;
       }
     }
@@ -185,15 +188,23 @@
       game.draw.circle(bx + Math.sin(t * 2 + b2) * 8, by, 5 + (b2 % 3) * 2, STYLE.main[0], 0.25);
     }
     game.draw.rect(0, FLOOR, W, H - FLOOR, '#06102a');
-    game.draw.line(0, FLOOR, W, FLOOR, STYLE.main[0], 3);
+    for (var pebble = 0; pebble < 18; pebble++) {
+      var x = ((pebble * 191 - t * 32) % W + W) % W;
+      game.draw.circle(x, FLOOR + 42 + pebble % 4 * 17, 13 + pebble % 6 * 8, '#315064');
+      game.draw.circle(x - 5, FLOOR + 34 + pebble % 4 * 17, 5 + pebble % 4 * 2, '#607c7b');
+    }
   }
 
   function rockColumn(x, y0, y1, hl) {
     if (y1 <= y0) return;
-    var col = hl ? '#ffffff' : '#1a2a5a';
-    game.draw.rect(x - ROCK_W / 2, y0, ROCK_W, y1 - y0, col);
-    game.draw.rect(x - ROCK_W / 2, y0, 8, y1 - y0, hl ? '#ffffff' : STYLE.main[1], 0.6);
-    game.draw.rect(x + ROCK_W / 2 - 8, y0, 8, y1 - y0, hl ? '#ffffff' : STYLE.main[1], 0.6);
+    game.draw.rect(x - ROCK_W / 2, y0, ROCK_W, y1 - y0, hl ? '#ead9ca' : '#305365');
+    for (var row = y0 + 14; row < y1 - 10; row += 79) {
+      var ox = Math.sin(row * 0.04) * 13;
+      game.draw.line(x - ROCK_W / 2 + 8, row, x + ROCK_W / 2 - 8, row + ox, '#233e54', 7);
+      game.draw.line(x + ox, row + 4, x + ox - 19, Math.min(y1, row + 66), '#263f54', 5);
+      game.draw.line(x - ROCK_W / 2 + 12, row + 11, x + ox - 7, row + 13, '#78918c', 3, 0.57);
+    }
+    game.draw.rect(x - ROCK_W / 2, y0, 9, y1 - y0, '#829a93', 0.7);
   }
 
   function drawGates(hlStop) {
@@ -208,8 +219,8 @@
       // トゲ(危険の記号)
       for (var s = -2; s <= 2; s++) {
         var sx = gt.x + s * 26;
-        game.draw.line(sx, topEnd, sx + 6, topEnd + 22, white ? '#ffffff' : '#ff3a5a', 6);
-        game.draw.line(sx, botStart, sx + 6, botStart - 22, white ? '#ffffff' : '#ff3a5a', 6);
+        game.draw.line(sx, topEnd, sx + 6, topEnd + 5, white ? '#ffffff' : '#e18c96', 7);
+        game.draw.line(sx, botStart, sx + 6, botStart - 5, white ? '#ffffff' : '#e18c96', 7);
       }
       // 渦(小さすぎると巻かれる)
       var sw = t * 6 + i;
@@ -257,10 +268,14 @@
     }
     var cur = (f.r - R_MIN) / (R_MAX - R_MIN);
     game.draw.rect(gx + gw * cur - 5, gy - 14, 10, 54, STYLE.main[2]);
+    if (nx && scene !== 'RESULT') {
+      var hint = f.r > nx.g ? '大きすぎる　離してしぼむ' : f.r < nx.g * 0.74 ? '小さい　長押しでふくらむ' : '適正範囲　大きさを合わせる';
+      neon(hint, W / 2, H * 0.89, 40, f.r > nx.g ? STYLE.main[1] : STYLE.main[2]);
+    }
     // ふくらましボタン
     var pr = f.puffing ? 1 : 0;
-    game.draw.circle(W / 2, H * 0.925, 84 + pr * 10, STYLE.main[1], 0.25 + 0.1 * Math.sin(t * 5) + pr * 0.3);
-    game.draw.circle(W / 2, H * 0.925, 46 + pr * 22, STYLE.main[2], 0.55);
+    game.draw.circle(W / 2, H * 0.955, 65 + pr * 10, STYLE.main[1], 0.25 + 0.1 * Math.sin(t * 5) + pr * 0.3);
+    game.draw.circle(W / 2, H * 0.955, 40 + pr * 22, STYLE.main[2], 0.55);
   }
 
   function neon(s, x, y, size, color) {
