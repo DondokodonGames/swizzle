@@ -68,7 +68,10 @@
     return { lo: mid - half, hi: mid + half, mid: mid, layers: 2 + (i % 3), crack: 0 };
   }
 
+  var chargeId;
+
   function initGame() {
+    chargeId = null;
     walls = [];
     for (var i = 0; i < NEEDED; i++) walls.push(makeWall(i));
     broken = 0; perfects = 0; timeLeft = TIME_LIMIT; score = 0;
@@ -150,7 +153,9 @@
 
   function stepWorld(dt, isDemo) {
     if (phase === 'charge') {
+      var wasBelow = charge < curWall().lo;
       charge += chargeSpeed * (1 + charge * 0.6) * dt;
+      if (!isDemo && wasBelow && charge >= curWall().lo) game.audio.tone(862, 0.12, { wave: 'sine', volume: 0.12 });
       if (charge >= 1) { charge = 1; releaseCharge(); }
     } else if (phase === 'fuse') {
       fuseT -= dt;
@@ -206,6 +211,7 @@
     game.draw.gradient(0, GROUND_Y, [[0, C.sky0], [0.6, C.sky1], [1, C.sky2]]);
     game.draw.rect(0, 0, W, H, '#ffd23f', 0.03 + 0.03 * Math.sin(t * 1.6));
     var off = (broken * 180 + (phase === 'scroll' ? (0.6 - scrollT) * 300 : 0)) % 360;
+    game.draw.circle(W * 0.23, 463, 108, '#f7c98e', 0.55);
     // 遠い崖(ストリップ)
     for (var i = -1; i < 5; i++) {
       var bx = i * 360 - off * 0.3;
@@ -218,6 +224,11 @@
     game.draw.rect(0, GROUND_Y, W, H - GROUND_Y, C.ground);
     for (var r = 0; r < 12; r++) game.draw.rect(((r * 120 - off) % 1440 + 1440) % 1440 - 180, GROUND_Y + 30, 60, 14, C.rail);
     game.draw.rect(0, GROUND_Y + 16, W, 8, C.rail);
+    for (var tie = -1; tie < 13; tie++) {
+      var tx = tie * 106 - off % 106;
+      game.draw.line(tx, GROUND_Y + 10, tx + 19, GROUND_Y + 83, '#73544a', 15);
+    }
+    game.draw.line(0, GROUND_Y + 68, W, GROUND_Y + 68, '#8f8583', 10);
     // 遠くで作業する別の班のクレーン(演出のみ)
     var cx = 880 + Math.sin(t * 0.7) * 30;
     game.draw.line(cx, 300, cx, 700, '#3b2640', 10);
@@ -231,6 +242,9 @@
       var y = GROUND_Y - hgt + row * 40;
       var col = row % w.layers === 0 ? C.rock2 : (row % 2 ? C.rock1 : C.rock0);
       game.draw.rect(x + wob + (row % 2) * 10, y, WALL_W - (row % 2) * 10, 38, col, alpha);
+      var seam = x + wob + 48 + (row * 43) % (WALL_W - 65);
+      game.draw.line(seam, y + 3, seam - 17, y + 38, '#665766', 5, alpha);
+      game.draw.line(x + 19 + wob, y + 32, seam - 21, y + 29, '#c09c84', 3, alpha * 0.6);
       game.draw.rect(x + wob + 30 + (row * 23) % 70, y + 10, 26, 10, C.rockDark, alpha * 0.6);
     }
     for (var c = 0; c < w.crack; c++) {
@@ -295,6 +309,12 @@
     // 詰めすぎ予告: 帯を越えたら赤く点滅
     if (hot && Math.floor(game.time.elapsed * 12) % 2 === 0) game.draw.rect(GAUGE_X, GAUGE_Y, GAUGE_W, GAUGE_H, C.bad, 0.25);
     game.draw.sprite(STICK, STICK_PAL, GAUGE_X + fill, GAUGE_Y + GAUGE_H / 2, 10, { anchor: 'center' });
+    if (state !== S.RESULT && !done) {
+      var hint = phase === 'charge' ? (hot ? '帯を越えた' : charge >= w.lo ? 'いま離す' : '緑の帯まで長押し') :
+        phase === 'aim' ? '長押しでゲージをためる' : phase === 'fuse' ? '結果を待つ' : '次の区画へ';
+      game.draw.rect(W * 0.17, KEG_Y - 171, W * 0.66, 64, '#493944');
+      txt(hint, W / 2, KEG_Y - 142, 38, hot ? C.bad : C.ink);
+    }
     // 押す場所(親指ゾーン)の火薬樽
     var pr = phase === 'charge' ? 1.08 : 1 + Math.sin(game.time.elapsed * 4) * 0.03;
     game.draw.circle(W / 2, KEG_Y, 90 * pr, '#8a3c2a');
@@ -335,16 +355,19 @@
     if (state === S.ATTRACT) { game.audio.play('se_coin', 0.5); state = S.PLAYING; initGame(); return; }
     if (state === S.RESULT) { state = S.ATTRACT; initGame(); demo.t = 0; return; }
   });
-  game.onPress(function(x, y) {
-    if (state !== S.PLAYING || finished) return;
+  game.onPress(function(x, y, id) {
+    if (state !== S.PLAYING || finished || chargeId !== null) return;
     if (ready > 0) { game.audio.play('se_tap', 0.15); return; }
-    if (!beginCharge()) {
+    if (beginCharge()) chargeId = id;
+    else {
       game.audio.play('se_tap', 0.15);
       game.fx.burst(x, y, { color: C.dust, count: 4, speed: 100 });
     }
   });
-  game.onRelease(function(x, y) {
-    if (state !== S.PLAYING || finished) return;
+  game.onRelease(function(x, y, id) {
+    if (state !== S.PLAYING || id !== chargeId) return;
+    chargeId = null;
+    if (finished) return;
     if (phase !== 'charge') return;
     releaseCharge();
     game.fx.burst(x, y, { color: C.gold, count: 5, speed: 160 });
