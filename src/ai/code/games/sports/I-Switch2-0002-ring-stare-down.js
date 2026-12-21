@@ -22,40 +22,68 @@
 
   var GAME_TITLE = 'STARE DOWN';
   var TOTAL = 3;
-  var PX = W * 0.32, RX = W * 0.68, FY = H * 0.4;
+  var PX = W * 0.32, RX = W * 0.68, FY = H * 0.571;
 
   var S = { ATTRACT: 0, PLAYING: 1, RESULT: 2 };
   var state = S.ATTRACT;
   var ok = false;
 
   var won, done, endWait, finished;
-  var ready, hitStop, shake;
-  var round, watching, watchT, watchDur, cueOn, resolved, safeTapAllowed;
+  var ready, chargeT, reason;
+  var round, watching, watchT, watchDur, cueOn, resolved;
 
   function txt(str, x, y, sz, color, align) {
     game.draw.text(str, x + 2, y + 3, { size: sz, color: C.ink, bold: true, align: align || 'center' });
     game.draw.text(str, x, y, { size: sz, color: color, bold: true, align: align || 'center' });
   }
 
-  var RIKISHI_STILL = ['.##.', '####', '.##.', '#..#'];
-  var RIKISHI_CHARGE = ['.##.', '####', '##.#', '.##.'];
+  var RIKISHI = [
+    '.....hhh.....','....hhhhh....','....ssskss...','....sssss....',
+    '..sssssss....','.ssssssssss..','.ss.ssssss.s.','....ssssss...',
+    '...mmmmmmm...','...sssssss...','...ss...ss...','..ss.....ss..'
+  ];
+  var PAL = { h: '#413040', s: '#cd946c', k: '#3b2634', m: '#457490' };
+  var RIVAL_PAL = { h: '#3b293b', s: '#dfab82', k: '#382933', m: '#a75659' };
 
   function bg() {
-    game.draw.gradient(0, H, [[0, C.bg2], [1, C.bg]]);
-    game.draw.circle(W * 0.5, H * 0.48, 320, C.ringEdge);
-    game.draw.circle(W * 0.5, H * 0.48, 300, C.ring);
-    game.draw.circle(W * 0.5, H * 0.48, 300, C.ringLine, 0.15);
+    game.draw.gradient(0, H, [[0, '#251d34'], [0.5, '#553b4a'], [1, '#30253c']]);
+    for (var row = 0; row < 3; row++) {
+      var y = H * 0.29 + row * 89;
+      for (var seat = 0; seat < 12; seat++) {
+        var x = seat * W / 11 + row % 2 * 22;
+        var yy = y + (seat * 37 % 33);
+        game.draw.circle(x, yy, 21, row % 2 ? '#64516a' : '#59445d');
+        game.draw.circle(x, yy + 35, 33, '#584459');
+      }
+    }
+    game.draw.rect(60, H * 0.195, W - 120, 16, '#966364');
+    game.draw.rect(80, H * 0.197, W - 160, 6, '#cf9677');
+    for (var lamp = 0; lamp < 5; lamp++) {
+      var lx = 119 + lamp * 210;
+      game.draw.rect(lx, H * 0.212, 49, 74, '#865b60');
+      game.draw.rect(lx + 9, H * 0.222, 31, 40, '#cd9c79');
+    }
+    game.draw.circle(W / 2, H * 0.605 + 24, 402, '#503641');
+    game.draw.circle(W / 2, H * 0.605, 400, '#a97561');
+    game.draw.circle(W / 2, H * 0.605, 377, '#bd8a70');
+    game.draw.circle(W / 2, H * 0.605, 360, '#a77966');
+    for (var bale = 0; bale < 42; bale++) {
+      var a = bale * Math.PI / 21;
+      game.draw.circle(W / 2 + Math.cos(a) * 371, H * 0.605 + Math.sin(a) * 371, 12, '#d5ab7f');
+    }
+    game.draw.line(W * 0.44, H * 0.635, W * 0.44, H * 0.694, '#e9cda1', 13);
+    game.draw.line(W * 0.56, H * 0.635, W * 0.56, H * 0.694, '#e9cda1', 13);
   }
 
   function newRound(r) {
     watching = true; watchT = 0;
     watchDur = 1.0 + game.random(0.4, 1.1) - r * 0.05;
-    cueOn = false; resolved = false; safeTapAllowed = false;
+    cueOn = false; resolved = false;
   }
 
   function initGame() {
     won = 0; done = false; endWait = 0; finished = false;
-    ready = 0.8; hitStop = 0; shake = 0;
+    ready = 0.8; chargeT = 0; reason = ''; ok = false;
     round = 0;
     newRound(0);
   }
@@ -63,27 +91,21 @@
   function onTapRing(x, y) {
     if (state !== S.PLAYING || ready > 0 || finished || resolved) return;
     if (watching) {
-      // 見られている間に動いた → 反則負け
-      resolved = true;
-      hitStop = 0.35;
-      game.feedback.bad(PX, FY, { text: 'MISS' });
-      shake = 0.3;
-      game.audio.play('se_bad', 0.4);
-      ok = false; finished = true; finish();
+      fail('視線が外れる前に動いた');
       return;
     }
     if (cueOn) {
       resolved = true;
       won++;
-      hitStop = 0.1;
+      chargeT = 0.32;
       game.feedback.good(PX, FY, { text: 'PERFECT', color: C.good });
       game.fx.burst(PX, FY, { color: C.gold, count: 16, speed: 320 });
-      game.audio.play('se_good', 0.4);
+      game.audio.tone(237, 0.13, { wave: 'triangle', volume: 0.13, slide: -76 });
       if (won === Math.ceil(TOTAL / 2)) game.fx.popup('HALFWAY!', W / 2, H * 0.16, { color: C.gold, size: 40 });
       if (won >= TOTAL) { ok = true; finished = true; finish(); return; }
       round++;
       newRound(round);
-      ready = 0.3;
+      ready = 0.34;
     }
   }
 
@@ -93,6 +115,14 @@
     if (state === S.PLAYING) { game.audio.play('se_tap', 0.04); onTapRing(x, y); }
   });
 
+  function fail(message) {
+    reason = message;
+    resolved = true; ok = false; finished = true;
+    game.feedback.bad(PX, FY, { text: message });
+    game.audio.play('se_bad', 0.4);
+    finish();
+  }
+
   function finish() {
     if (done) return;
     done = true;
@@ -101,10 +131,26 @@
     endWait = 1.3;
   }
 
-  function drawFighters(charge) {
-    game.draw.sprite(charge ? RIKISHI_CHARGE : RIKISHI_STILL, { '#': C.player }, PX, FY, 22, { anchor: 'center' });
-    game.draw.sprite(charge ? RIKISHI_CHARGE : RIKISHI_STILL, { '#': C.rival }, RX, FY, 22, { anchor: 'center', flipX: true });
-    game.draw.circle(RX - 40, FY - 30, 14, watching ? C.eyeOn : C.eyeOff);
+  function drawFighters() {
+    var charge = Math.sin(chargeT / 0.32 * Math.PI) * 108;
+    var face = watching ? 0 : 16;
+    var y = FY + (watching ? Math.sin(watchT * 6) * 3 : 0);
+    game.draw.circle(PX + charge, y + 113, 86, '#5c454c', 0.52);
+    game.draw.circle(RX - charge, y + 113, 86, '#5c454c', 0.52);
+    game.draw.sprite(RIKISHI, PAL, PX + charge, y, 21, { anchor: 'center' });
+    game.draw.sprite(RIKISHI, RIVAL_PAL, RX - charge, y, 21, { anchor: 'center', flipX: true });
+    var eyeX = RX - charge - 50 + face;
+    game.draw.rect(eyeX - 11, y - 72, 23, 11, watching ? '#f8d2ac' : '#d58d72');
+    game.draw.circle(eyeX + (watching ? -4 : 4), y - 67, 5, '#30293b');
+    if (watching && !done) {
+      for (var i = 0; i < 5; i++) game.draw.line(eyeX - 31 - i * 24, y - 66, eyeX - 42 - i * 24, y - 66, '#ffd0aa', 4, 0.6);
+    }
+    if (!done) {
+      var hint = chargeT > 0 ? '立ち合い成功' : cueOn ? '視線が外れた　タップ' : 'にらみ合い　待つ';
+      game.draw.rect(W * 0.13, H * 0.813, W * 0.74, 110, '#3f2d43');
+      txt(hint, W / 2, H * 0.839, 48, cueOn ? '#e5f3bd' : C.white);
+      if (cueOn) game.draw.rect(W * 0.2, H * 0.86, W * 0.6 * Math.max(0, 1 - watchT / 0.45), 8, '#c8e1ad');
+    }
   }
 
   var demo = { t: 0, gx: PX, gy: H * 0.85, press: false };
@@ -115,7 +161,9 @@
     watching = cyc < watchDur;
     cueOn = cyc >= watchDur && cyc < watchDur + 0.35;
     demo.press = false;
-    if (cueOn && cyc < watchDur + 0.1) {
+    watchT = watching ? cyc : cyc - watchDur;
+    if (cueOn && cyc >= watchDur + 0.17 && cyc - dt < watchDur + 0.17) {
+      chargeT = 0.32;
       demo.press = true;
       game.feedback.good(PX, FY, { text: 'PERFECT', color: C.good });
       game.audio.play('se_good', 0.2);
@@ -123,11 +171,12 @@
   }
 
   game.onUpdate(function(dt) {
+    chargeT = Math.max(0, (chargeT || 0) - dt);
     if (state === S.ATTRACT) {
       if (round === undefined) initGame();
       bg();
       stepDemo(dt);
-      drawFighters(cueOn);
+      drawFighters();
       game.draw.hand(demo.gx, demo.gy, { press: demo.press, scale: 15 });
       txt(GAME_TITLE, W / 2, H * 0.08, 42, C.white);
       txt('BEST ' + (game.best > 0 ? game.best : '-'), W / 2, H * 0.12, 22, C.gold);
@@ -141,10 +190,10 @@
 
     if (state === S.RESULT) {
       bg();
-      drawFighters(false);
+      drawFighters();
       txt(ok ? 'CLEAR' : 'GAME OVER', W / 2, H * 0.08, 46, ok ? C.good : C.bad);
       txt(won + ' / ' + TOTAL, W / 2, H * 0.13, 28, C.gold);
-      if (!ok) txt('あと' + (TOTAL - won) + '回!', W / 2, H * 0.18, 24, C.white);
+      if (!ok) txt(reason, W / 2, H * 0.18, 36, C.white);
       if (Math.floor(game.time.elapsed * 2) % 2 === 0) txt('TAP TO CONTINUE', W / 2, H * 0.94, 24, C.white);
       return;
     }
@@ -156,8 +205,6 @@
         if (ok) game.end.success(won, { won: won, total: TOTAL });
         else game.end.failure({ won: won, total: TOTAL });
       }
-    } else if (hitStop > 0) {
-      hitStop -= dt;
     } else if (ready > 0) {
       ready -= dt;
       if (ready <= 0) game.audio.play('se_tap');
@@ -165,21 +212,14 @@
       watchT += dt;
       if (watching && watchT >= watchDur) {
         watching = false; cueOn = true; watchT = 0;
-        game.audio.play('se_milestone', 0.3);
-      } else if (!watching && cueOn && watchT > 0.45 && !resolved) {
-        // 合図を逃した
-        resolved = true;
-        hitStop = 0.35;
-        game.feedback.bad(PX, FY, { text: 'MISS' });
-        shake = 0.3;
-        game.audio.play('se_bad', 0.4);
-        ok = false; finished = true; finish();
+        game.audio.tone(840, 0.13, { wave: 'sine', volume: 0.13 });
+      } else if (cueOn && watchT > 0.45 && !resolved) {
+        fail('合図に間に合わなかった');
       }
     }
-    if (shake > 0) shake -= dt;
 
     bg();
-    drawFighters(cueOn);
+    drawFighters();
 
     txt(won + ' / ' + TOTAL, W / 2, H * 0.06, 30, C.white);
     game.draw.rect(60, 150, W - 120, 16, C.ink, 0.5);
