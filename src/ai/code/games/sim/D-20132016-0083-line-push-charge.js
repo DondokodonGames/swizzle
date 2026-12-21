@@ -35,15 +35,23 @@
     game.draw.text(str, x, y, { size: sz, color: color, bold: true, align: align || 'center' });
   }
 
-  var COMMANDER = ['.##.', '####', '.##.', '#..#'];
-  var TROOP = ['.#.', '###', '#.#'];
+  var TROOP = ['...hh....','..hhhh...','..hss....','...ss....','..ccccc..','.ccwccsc.','..cccccc.','..bbbbb..','..bb.bb..','.dd...dd.'];
+  var ALLY = { h: '#374c63', s: '#dfad88', c: '#5f98a6', w: '#b2c3b7', b: '#37475e', d: '#d9b394' };
+  var ENEMY = { h: '#6b4b5b', s: '#d9a281', c: '#ad7068', w: '#d8aa84', b: '#5a4155', d: '#c8a58d' };
+  var holdId, advanceLine, reason;
 
   function bg() {
-    var pulse = 0.03 + 0.03 * Math.sin(game.time.elapsed * 1.3);
-    game.draw.gradient(0, H, [[0, C.bg2], [1, C.bg]]);
-    game.draw.rect(0, H * 0.55, W, H * 0.2, C.ground);
-    game.draw.rect(0, H * 0.55, W, 4, C.groundEdge);
-    game.draw.rect(0, 0, W, H, '#ffffff', pulse);
+    game.draw.gradient(0, H, [[0, '#433d58'], [0.47, '#ac846f'], [1, '#453842']]);
+    for (var ridge = 0; ridge < 8; ridge++) {
+      var x = ridge * 167;
+      game.draw.circle(x, H * 0.43 + ridge % 3 * 38, 136, '#70606c');
+      game.draw.circle(x + 35, H * 0.49 + ridge % 2 * 48, 121, '#63505b');
+    }
+    game.draw.rect(0, H * 0.54, W, H * 0.2, '#826652');
+    for (var stone = 0; stone < 27; stone++) {
+      var sx = stone * 113 % W, sy = H * 0.56 + stone * 59 % 325;
+      game.draw.line(sx, sy, sx + 35 + stone % 3 * 13, sy - 7, '#b69070', 5);
+    }
   }
 
   var chargeVal, holdActive, released, warnedOverload;
@@ -55,7 +63,7 @@
 
   function initGame() {
     roundTimeLeft = ROUND_DEADLINE;
-    chargeVal = 0; holdActive = false; released = false; warnedOverload = false;
+    holdId = null; advanceLine = 0.5; reason = ''; ok = false; chargeVal = 0; holdActive = false; released = false; warnedOverload = false;
     pushLine = 0.5; done = false; endWait = 0; finished = false;
     ready = 0.8; hitStop = 0; shake = 0; milestoneShown = false;
   }
@@ -74,21 +82,24 @@
     } else {
       pushLine = Math.min(0.75, 0.5 + val / 200);
       hitStop = 0.35;
-      game.feedback.bad(CX, H * 0.4, { text: val > HIGH ? 'MISS' : 'MISS' });
+      reason = val > HIGH ? 'ためすぎた' : '力が足りなかった';
+      game.feedback.bad(CX, H * 0.4, { text: reason });
       shake = 0.3;
       game.audio.play('se_failure', 0.4);
     }
     finish();
   }
 
-  game.onPress(function(x, y) {
-    if (state !== S.PLAYING || ready > 0 || finished || done) return;
+  game.onPress(function(x, y, id) {
+    if (state !== S.PLAYING || ready > 0 || finished || done || holdActive) return;
+    holdId = id;
     holdActive = true;
     game.audio.play('se_tap', 0.15);
     game.fx.burst(x, y, { color: C.gold, count: 6, speed: 160 });
   });
-  game.onRelease(function(x, y) {
-    if (state !== S.PLAYING || !holdActive) return;
+  game.onRelease(function(x, y, id) {
+    if (state !== S.PLAYING || !holdActive || id !== holdId || done) return;
+    holdId = null;
     holdActive = false;
     game.audio.play('se_tap', 0.2);
     resolve(chargeVal);
@@ -105,26 +116,21 @@
     endWait = 1.3;
   }
 
-  function drawTroops(mass, bobT) {
-    var n = 5;
-    for (var i = 0; i < n; i++) {
-      var bx = CX - 180 + i * 90 + Math.sin(bobT * 2.1 + i) * 6;
-      var by = H * 0.52 + Math.cos(bobT * 1.7 + i * 1.3) * 5 - mass * 40;
-      game.draw.sprite(TROOP, { '#': C.ally }, bx, by, 16, { anchor: 'center' });
-    }
-  }
-
   function drawScene(val, line) {
     var bobT = game.time.elapsed;
-    // enemy line
-    var enemyX = W * (0.78 - line * 0.2);
-    game.draw.rect(enemyX, H * 0.3, 30, H * 0.24, C.enemyDark);
-    game.draw.sprite(TROOP, { '#': C.enemy }, enemyX + 15, H * 0.28 + Math.sin(bobT * 1.9) * 4, 14, { anchor: 'center' });
-    // friendly line marker
-    var friendX = W * (0.22 + line * 0.2);
-    game.draw.rect(friendX - 30, H * 0.3, 30, H * 0.24, C.allyDark);
-    game.draw.sprite(COMMANDER, { '#': C.gold }, friendX - 15, H * 0.24 + Math.sin(bobT * 1.6) * 4, 16, { anchor: 'center' });
-    drawTroops(val / 100, bobT);
+    advanceLine += (line - advanceLine) * 0.14;
+    var progress = (advanceLine - 0.5) / 0.42;
+    for (var i = 0; i < 4; i++) {
+      var dy = i * 52 + 5 * Math.sin(bobT * 6 + i);
+      var x = W * 0.24 + progress * W * 0.29 - (i % 2) * 45;
+      var ex = W * 0.71 + progress * W * 0.18 + (i % 2) * 48;
+      var y = H * 0.45 + dy;
+      game.draw.sprite(TROOP, ALLY, x, y, 18, { anchor: 'center' });
+      game.draw.sprite(TROOP, ENEMY, ex, y, 18, { anchor: 'center', flipX: true });
+    }
+    var marker = W * (0.5 + progress * 0.24);
+    game.draw.line(marker, H * 0.39, marker, H * 0.606, '#e8b991', 8);
+    game.draw.rect(marker + 4, H * 0.391, 77, 40, '#c28279');
     // charge gauge
     var gx = 120, gy = H * 0.68, gw = W - 240, gh = 64;
     game.draw.rect(gx, gy, gw, gh, C.ink, 0.6);
@@ -132,8 +138,10 @@
     var danger = val >= HIGH;
     var warnBlink = Math.floor(bobT * 8) % 2 === 0;
     if (danger && warnBlink) game.draw.rect(gx + (HIGH / OVERLOAD) * gw, gy, ((OVERLOAD - HIGH) / OVERLOAD) * gw, gh, C.bad, 0.5);
-    game.draw.rect(gx, gy, Math.max(2, (val / OVERLOAD) * gw), gh, C.gold);
+    game.draw.rect(gx, gy, Math.max(2, (val / OVERLOAD) * gw), gh, C.gold, 0.25);
+    game.draw.rect(gx + Math.min(val / OVERLOAD, 1) * gw - 4, gy - 8, 8, gh + 16, C.white);
     game.draw.rect(gx, gy, gw, gh, C.white, 0);
+    if (!done) txt(val >= LOW && val <= HIGH ? 'いま指を離す' : val > HIGH ? '帯を越えた' : '長押しで緑の帯までためる', CX, H * 0.769, 44, C.white);
     txt(Math.round(val) + '%', gx + gw / 2, gy + gh / 2 + 12, 34, C.white);
   }
 
@@ -177,7 +185,7 @@
       txt(ok ? 'CLEAR' : 'GAME OVER', W / 2, H * 0.08, 50, ok ? C.zone : C.bad);
       txt(Math.round(chargeVal) + '%', W / 2, H * 0.13, 32, C.gold);
       if (!ok) {
-        var near = chargeVal < LOW ? 'あと少し!' : 'ぎりぎり!';
+        var near = reason;
         txt(near, W / 2, H * 0.18, 26, C.white);
       }
       if (Math.floor(game.time.elapsed * 2) % 2 === 0) txt('TAP TO CONTINUE', W / 2, H * 0.94, 26, C.white);
@@ -186,7 +194,7 @@
 
     if (!done) {
       roundTimeLeft = Math.max(0, roundTimeLeft - dt);
-      if (roundTimeLeft === 0) { ok = false; finish(); }
+      if (roundTimeLeft === 0) { ok = false; reason = '時間切れ'; finish(); }
     }
     if (done) {
       endWait -= dt;
@@ -203,12 +211,12 @@
     } else if (!finished) {
       if (holdActive) {
         chargeVal += RATE * dt;
-        if (!milestoneShown && chargeVal >= 50) {
+        if (!milestoneShown && chargeVal >= LOW) {
           milestoneShown = true;
           game.fx.popup('GOOD', CX, H * 0.4, { color: C.gold, size: 36 });
-          game.audio.play('se_milestone', 0.4);
+          game.audio.tone(815, 0.12, { wave: 'sine', volume: 0.12 });
         }
-        if (chargeVal >= HIGH && !warnedOverload) {
+        if (chargeVal > HIGH && !warnedOverload) {
           warnedOverload = true;
           game.audio.play('se_bad', 0.15);
         }
