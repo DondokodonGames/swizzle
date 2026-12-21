@@ -24,7 +24,7 @@
   var RIGHT_POST = W * 0.82;
   var CENTER = W / 2;
   var REACH = W * 0.32;
-  var PULL_GAIN = 0.21;
+  var PULL_GAIN = 0.28;
   var SLIP = 0.12;
   var CD_OK = 0.45;
   var CD_SLIP = 0.7;
@@ -33,25 +33,12 @@
   var state = S.ATTRACT;
 
   var GUARD = [
-    '..###...',
-    '.#####..',
-    '..#.#...',
-    '.#####..',
-    '#.###.##',
-    '..###...',
-    '..#.#...',
-    '.##.##..'
+    '....hhhh....', '...hhhhhh...', '...hsssh....', '....sks.....',
+    '...rrrrr....', '..rrrrrrss..', '..rbbbb.....', '...bbbb.....',
+    '..bb..bb....', '.cc....cc...'
   ];
-  var HOOD = [
-    '...##...',
-    '..####..',
-    '..#..#..',
-    '.######.',
-    '##.##.#.',
-    '..####..',
-    '..#..#..',
-    '.##..##.'
-  ];
+  var GUARD_PAL = { h: '#e5b477', s: '#d79165', k: '#322c3d', r: '#347e89', b: '#354b63', c: '#786170' };
+  var RIVAL_PAL = { h: '#8a606c', s: '#bd927f', k: '#271f35', r: '#65465f', b: '#4f455e', c: '#756070' };
   var FIST = ['.###.', '#####', '#####', '.###.'];
   var PALM = ['#.#.#', '#.#.#', '#####', '.###.'];
   var BEAST = [
@@ -76,13 +63,17 @@
   function nextGrip() {
     if (grip.mode === 'tight') {
       if (Math.random() < 0.28) { grip.mode = 'twitch'; grip.t = 0.28; }
-      else {
-        grip.mode = 'open'; grip.t = window_;
-        game.audio.tone('A5', 0.06, { wave: 'triangle', volume: 0.05 });
-      }
+      else openGrip();
+    } else if (grip.mode === 'twitch') {
+      openGrip();
     } else {
       grip.mode = 'tight'; grip.t = game.random(0.8, 1.4);
     }
+  }
+
+  function openGrip() {
+    grip.mode = 'open'; grip.t = window_;
+    if (state === S.PLAYING) game.audio.tone(880, 0.13, { wave: 'sine', volume: 0.13 });
   }
 
   function simStep(dt) {
@@ -91,7 +82,7 @@
     if (cd > 0) cd -= dt;
     if (flashT > 0) flashT -= dt;
     if (pullAnim > 0) pullAnim -= dt;
-    mark -= 0.05 * dt;
+    mark -= 0.041 * dt;
     if (mark >= 1) return 'won';
     if (mark <= -1) return 'lost';
     return null;
@@ -111,7 +102,7 @@
     return early ? 'perfect' : 'good';
   }
 
-  function flagX() { return CENTER - mark * REACH; }
+  function flagX() { return CENTER - Math.max(-1, Math.min(1, mark)) * REACH; }
 
   function txt(str, x, y, size, color) {
     game.draw.text(str, x, y, { size: size, color: color || MONO.dot, bold: true, align: 'center', font: 'monospace' });
@@ -119,54 +110,56 @@
 
   function drawScene() {
     var t = game.time.elapsed;
-    game.draw.gradient(0, H, [[0, '#101010'], [0.55, '#050505'], [1, '#121212']]);
-    // 星(白ドット、瞬き)
-    for (var i = 0; i < 40; i++) {
-      var sx = (i * 263) % W, sy = (i * 131) % (H * 0.3) + H * 0.04;
-      var tw = 0.4 + 0.6 * Math.abs(Math.sin(t * 1.3 + i));
-      game.draw.rect(sx, sy, 6, 6, MONO.dot, tw);
+    game.draw.gradient(0, H, [[0, '#1c2548'], [0.44, '#56627f'], [1, '#342c43']]);
+    for (var i = 0; i < 32; i++) {
+      var sx = i * 263 % W, sy = i * 131 % (H * 0.25) + H * 0.08;
+      game.draw.circle(sx, sy, 2 + i % 3, '#e1dcba', 0.45 + 0.3 * Math.abs(Math.sin(t + i)));
     }
-    game.draw.circle(W * 0.78, H * 0.16, 60, MONO.dot, 0.9);
-    game.draw.circle(W * 0.76, H * 0.155, 54, MONO.ink);
-    // 砂丘の稜線(点の連なり)
-    for (var x = 0; x < W; x += 12) {
-      var dy = Math.sin(x * 0.006 + 1) * 40 + Math.sin(x * 0.017) * 14;
-      game.draw.rect(x, H * 0.36 + dy, 6, 6, MONO.dim);
-      game.draw.rect(x, H * 0.66 + dy * 0.6, 6, 6, MONO.dot, 0.8);
+    game.draw.circle(W * 0.78, H * 0.23, 65, '#f6e2ae');
+    game.draw.circle(W * 0.804, H * 0.215, 54, '#394561');
+    for (var ridge = 0; ridge < 8; ridge++) {
+      var rx = ridge * 177 - 70;
+      game.draw.circle(rx, H * 0.43 + Math.sin(ridge * 2) * 41, 139, '#3b405f');
+      game.draw.circle(rx + 90, H * 0.57 + Math.cos(ridge * 2) * 38, 168, '#69536a');
     }
-    // 遠くを歩く荷獣(常時bob)
-    var bx = ((t * 30) % (W + 300)) - 150;
-    game.draw.sprite(BEAST, { '#': MONO.dim }, bx, H * 0.33 + Math.sin(t * 3) * 4, 8, { anchor: 'center' });
-    // 焚き火の明滅(環境光パルス)
-    game.draw.rect(0, 0, W, H, MONO.dot, 0.02 + 0.02 * Math.sin(t * 5));
+    game.draw.rect(0, H * 0.56, W, H * 0.44, '#5f4b59');
+    for (var grain = 0; grain < 24; grain++) {
+      var x = grain * 157 % W, y = H * 0.58 + grain * 43 % 330;
+      game.draw.line(x, y, x + 32 + grain % 4 * 18, y - 6, '#9b7580', 3, 0.46);
+    }
+    var bx = (t * 30 % (W + 300)) - 150;
+    game.draw.sprite(BEAST, { '#': '#9a7980' }, bx, H * 0.39 + Math.sin(t * 3) * 4, 8, { anchor: 'center' });
   }
 
   function drawTug() {
     var t = game.time.elapsed;
     var fx_ = flagX();
     var sag = Math.sin(t * 4) * 5;
+    game.draw.line(LEFT_POST, ROPE_Y + 146, RIGHT_POST, ROPE_Y + 146, '#b2998c', 6);
+    game.draw.line(CENTER, ROPE_Y + 126, CENTER, ROPE_Y + 164, '#e6c69d', 5);
+    game.draw.circle(fx_, ROPE_Y + 146, 13, '#ffd591');
+    txt('自陣', LEFT_POST, ROPE_Y + 185, 30, MONO.dot);
+    txt('相手陣', RIGHT_POST, ROPE_Y + 185, 30, MONO.dot);
     // 杭
     game.draw.rect(LEFT_POST - 8, ROPE_Y - 90, 16, 180, MONO.dot);
     game.draw.rect(RIGHT_POST - 8, ROPE_Y - 90, 16, 180, MONO.dim);
     // 綱(点線)
     for (var x = W * 0.06; x < W * 0.94; x += 18) {
       var yy = ROPE_Y + Math.sin((x / W) * Math.PI) * (8 + sag);
-      game.draw.rect(x, yy - 4, 12, 8, MONO.dot);
+      game.draw.rect(x, yy - 4, 18, 9, '#b79175');
+      game.draw.line(x, yy + 2, x + 7, yy - 3, '#ebc5a0', 3);
     }
     // 旗
     var big = flashT > 0 ? 1.6 : 1;
     game.draw.rect(fx_ - 4, ROPE_Y - 120 * big, 8, 120 * big, MONO.dot);
     game.draw.rect(fx_, ROPE_Y - 120 * big, 60 * big, 40 * big, flashT > 0 ? MONO.dot : MONO.band1);
     // こちらの見張り番(左)
-    var lean = pullAnim > 0 ? -16 : 0;
+    var lean = pullAnim > 0 ? -Math.sin(pullAnim / 0.2 * Math.PI) * 35 : 0;
     for (var g = 0; g < 2; g++) {
-      game.draw.sprite(GUARD, { '#': MONO.dot }, W * 0.08 + g * 70 + lean, ROPE_Y - 30 + Math.sin(t * 2 + g) * 4, 12, { anchor: 'center' });
+      game.draw.sprite(GUARD, GUARD_PAL, W * 0.12 + g * 66 + lean, ROPE_Y - 42 - g * 14, 16, { anchor: 'center' });
+      game.draw.sprite(GUARD, RIVAL_PAL, W * 0.84 + g * 74, ROPE_Y - 38 - g * 16, 16, { anchor: 'center', flipX: true });
     }
-    // 影の一団(右、半透明)と握り手
     var twitchJ = grip.mode === 'twitch' ? Math.sin(t * 60) * 6 : 0;
-    for (var h = 0; h < 3; h++) {
-      game.draw.sprite(HOOD, { '#': MONO.dim }, W * 0.88 + h * 40, ROPE_Y - 40 - h * 10 + Math.sin(t * 2.2 + h) * 4, 12, { anchor: 'center', alpha: 0.7 });
-    }
     var open = grip.mode === 'open';
     var hx = W * 0.72 + twitchJ, hy = ROPE_Y;
     if (open) game.draw.circle(hx, hy, 80, MONO.dot, 0.25 + 0.15 * Math.sin(t * 30));
@@ -174,29 +167,21 @@
   }
 
   function drawArms() {
-    // 親指ゾーン: 自分の両手。回復中は暗く、回復すると白く灯る
-    var ready_ = cd <= 0;
-    var y = H * 0.84;
-    for (var s = -1; s <= 1; s += 2) {
-      var x = W / 2 + s * 150;
-      game.draw.sprite(FIST, { '#': ready_ ? MONO.dot : MONO.dim }, x, y + Math.sin(game.time.elapsed * 3 + s) * 5, 26, { anchor: 'center' });
-    }
-    var frac = ready_ ? 1 : 1 - cd / CD_SLIP;
-    game.draw.rect(W * 0.25, H * 0.9, W * 0.5, 16, MONO.dim);
-    game.draw.rect(W * 0.25, H * 0.9, W * 0.5 * Math.max(0, Math.min(1, frac)), 16, MONO.dot);
-  }
-
-  function drawCellophane() {
-    game.draw.rect(0, 0, W, H * 0.24, MONO.band1, 0.22);
-    game.draw.rect(0, H * 0.4, W, H * 0.2, MONO.band2, 0.16);
-    game.draw.rect(0, H * 0.76, W, H * 0.24, MONO.band3, 0.18);
+    var canPull = cd <= 0 && grip.mode === 'open' && ready <= 0;
+    var text = ready > 0 ? '相手が手を開いたら引く' : cd > 0 ? '腕の回復を待つ' : canPull ? 'いま引く　タップ' : '相手が手を開くまで待つ';
+    var y = H * 0.795;
+    game.draw.rect(W * 0.14, y, W * 0.72, 136, '#282739');
+    txt(text, CENTER, y + 52, 42, canPull ? '#fff0bd' : MONO.dot);
+    var frac = canPull ? grip.t / window_ : cd > 0 ? 1 - cd / CD_SLIP : 0;
+    game.draw.rect(W * 0.21, y + 91, W * 0.58, 9, '#615464');
+    game.draw.rect(W * 0.21, y + 91, W * 0.58 * frac, 9, canPull ? '#ffd591' : '#88b1b5');
   }
 
   function drawHud() {
     for (var i = 0; i < NEEDED; i++) {
       game.draw.rect(W / 2 - 150 + i * 64, 80, 44, 44, i < pulls ? MONO.dot : MONO.dim);
     }
-    txt(pulls + ' / ' + NEEDED, W * 0.85, 102, 40);
+    txt(pulls + ' 回', W * 0.85, 102, 40);
     var low = timeLeft < 3 && Math.floor(game.time.elapsed * 6) % 2 === 0;
     game.draw.rect(80, 170, W - 160, 18, MONO.dim);
     game.draw.rect(80, 170, (W - 160) * Math.max(0, timeLeft / TIME_LIMIT), 18, low ? MONO.warn : MONO.dot);
@@ -235,9 +220,11 @@
     if (done || hitStop > 0 || ready > 0) { game.audio.play('se_tap', 0.08); return; }
     var res = tryPull();
     if (res === 'slip') {
-      game.feedback.bad(W * 0.72, ROPE_Y, { text: 'MISS', shake: 8 });
+      game.feedback.bad(W * 0.72, ROPE_Y, { text: '綱が滑った', shake: 8 });
+      game.audio.tone(210, 0.16, { wave: 'triangle', volume: 0.11, slide: -95 });
     } else {
-      game.audio.play('se_tap', 0.3);
+      game.audio.tone(350, 0.13, { wave: 'triangle', volume: 0.12, slide: -90 });
+      game.fx.burst(flagX(), ROPE_Y + 38, { color: '#deb294', count: 11, speed: 210 });
       game.feedback.good(W * 0.72, ROPE_Y, { text: res === 'perfect' ? 'PERFECT' : 'GOOD', color: MONO.band1 });
       if (pulls === 3) { game.audio.play('se_milestone', 0.4); game.fx.popup('3 / ' + NEEDED, CENTER, ROPE_Y - 220, { color: MONO.dot, size: 56 }); }
     }
@@ -247,7 +234,7 @@
     if (state === S.ATTRACT) {
       if (mark === undefined) initGame();
       stepDemo(dt);
-      drawScene(); drawTug(); drawArms(); drawCellophane();
+      drawScene(); drawTug(); drawArms();
       game.draw.hand(demo.gx, demo.gy, { press: demo.press > 0, scale: 14 });
       txt(GAME_TITLE, W / 2, H * 0.08, 84);
       txt('HI-SCORE ' + game.best, W / 2, H * 0.13, 34);
@@ -257,10 +244,10 @@
     }
 
     if (state === S.RESULT) {
-      drawScene(); drawTug(); drawCellophane();
+      drawScene(); drawTug();
       var score = pulls * 100 + perfects * 50;
       txt(ok ? 'CLEAR' : (why === 'time' ? 'TIME UP' : 'GAME OVER'), W / 2, H * 0.3, 100, ok ? MONO.band3 : MONO.warn);
-      txt(pulls + ' / ' + NEEDED, W / 2, H * 0.37, 56);
+      txt(pulls + ' 回', W / 2, H * 0.37, 56);
       txt('PERFECT ' + perfects + '  MISS ' + slips, W / 2, H * 0.62, 36);
       txt('SCORE ' + score, W / 2, H * 0.67, 44, MONO.band1);
       if (ok && score > game.best) txt('NEW RECORD', W / 2, H * 0.72, 48, MONO.band3);
@@ -292,12 +279,12 @@
     } else {
       timeLeft -= dt;
       var r = simStep(dt);
-      if (r === 'won' || pulls >= NEEDED) endRound(true, 'won');
+      if (r === 'won') endRound(true, 'won');
       else if (r === 'lost') endRound(false, 'lost');
       else if (timeLeft <= 0) { timeLeft = 0; endRound(false, 'time'); }
     }
 
-    drawScene(); drawTug(); drawArms(); drawCellophane(); drawHud();
+    drawScene(); drawTug(); if (!done && hitStop <= 0) drawArms(); drawHud();
     if (ready > 0) txt(ready > 0.3 ? 'READY?' : 'GO!', W / 2, H * 0.3, 100, MONO.band1);
   });
 
