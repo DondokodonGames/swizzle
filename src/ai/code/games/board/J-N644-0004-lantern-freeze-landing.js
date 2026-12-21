@@ -22,7 +22,6 @@
   };
 
   var GAME_TITLE = 'LANTERN LEAP';
-  var TIME_LIMIT = 11;
   var NEEDED = 3;
   var CX = W * 0.5, CY = H * 0.46;
 
@@ -35,15 +34,38 @@
     game.draw.text(str, x, y, { size: sz, color: color, bold: true, align: align || 'center' });
   }
 
-  var PERF_SPRITE = ['.##.', '####', '.##.', '#..#'];
+  var PERF_SPRITE = ['....hhhh....','...hhhhhh...','...hsssh....','....sks.....','....sss.....','...ttttt....','..sttttts...','...twwtt....','...bbbbb....','..bb..bb....','..cc..cc....'];
+  var COSTUME = { h: '#5d3e50', s: '#e2a181', k: '#382c3d', t: '#637c94', w: '#d38b64', b: '#424662', c: '#decc9a' };
+  var START_X = W * 0.26, LAND_X = W * 0.74, STAGE_Y = H * 0.68;
+  var LEAP_T = 0.48;
 
   function bg() {
-    game.draw.gradient(0, H, [[0, C.bg2], [1, C.bg]]);
-    game.draw.rect(0, 0, W, H, C.outline, 0.15);
+    var t = game.time.elapsed;
+    game.draw.gradient(0, H, [[0, '#28243d'], [0.55, '#6a495d'], [1, '#25283d']]);
+    for (var roof = 0; roof < 7; roof++) {
+      var x = roof * 181 - 33, y = H * 0.41 + roof % 3 * 82;
+      game.draw.rect(x, y, 146, H * 0.22, '#51445c');
+      game.draw.line(x - 10, y + 8, x + 60, y - 42, '#3d354e', 17);
+      game.draw.line(x + 60, y - 42, x + 154, y + 5, '#3d354e', 17);
+      game.draw.rect(x + 37, y + 40, 29, 64, '#b88978');
+    }
+    for (var lamp = 0; lamp < 9; lamp++) {
+      var lx = lamp * W / 8 + Math.sin(t * 0.8 + lamp) * 4;
+      var ly = H * 0.285 + Math.sin(lamp * Math.PI / 8) * 80;
+      game.draw.rect(lx - 11, ly - 12, 22, 30, '#946873');
+      game.draw.rect(lx - 6, ly - 8, 12, 21, '#c39b7e');
+    }
+    game.draw.rect(0, STAGE_Y + 98, W, H - STAGE_Y - 98, '#302f46');
+    for (var r = 0; r < 14; r++) {
+      var rx = r * W / 13, ry = STAGE_Y + 141 + (r * 31 % 58);
+      game.draw.circle(rx, ry, 28, '#47394e');
+      game.draw.circle(rx, ry + 53, 48, '#47394e');
+    }
   }
 
-  var P = { WANDER: 0, WINDOW: 1 };
-  var round, phase, phaseT, wanderDur, done, endWait, finished, ready, hitStop, shake, halfCalled, platR;
+  var P = { WANDER: 0, WINDOW: 1, LEAP: 2 };
+  var round, phase, phaseT, wanderDur, done, endWait, finished, ready, platR, failReason;
+  function windowTime() { return 0.70 - round * 0.12; }
 
   function newRound() {
     phase = P.WANDER; phaseT = 0;
@@ -53,41 +75,45 @@
 
   function initGame() {
     round = 0; newRound();
-    done = false; endWait = 0; finished = false; halfCalled = false;
-    ready = 0.8; hitStop = 0; shake = 0;
+    done = false; endWait = 0; finished = false; ok = false; failReason = '';
+    ready = 0.8;
   }
 
-  function attemptTap(x, y) {
-    if (finished) return;
+  function attemptTap() {
+    if (finished || phase === P.LEAP) return;
     if (phase === P.WINDOW) {
-      round++;
-      game.feedback.good(x, y, { text: 'GOOD', color: C.good });
-      game.fx.burst(x, y, { color: C.gold, count: 16, speed: 320 });
-      game.audio.play('se_jump', 0.4);
-      if (round === Math.ceil(NEEDED / 2) && !halfCalled) {
-        halfCalled = true;
-        game.fx.popup('NICE', x, y - 130, { color: C.gold, size: 32 });
-        game.audio.play('se_milestone', 0.3);
-      }
-      if (round >= NEEDED) {
-        ok = true; finished = true; hitStop = 0.2;
-        game.audio.play('se_success', 0.5);
-        finish();
-      } else {
-        newRound();
-      }
+      phase = P.LEAP; phaseT = 0;
+      game.audio.play('se_jump', 0.34);
     } else {
-      ok = false; finished = true; hitStop = 0.3; shake = 0.3;
-      game.feedback.bad(x, y, { text: 'MISS' });
-      game.audio.play('se_bad', 0.45);
-      finish();
+      fail('灯りがまだ点いていた');
     }
+  }
+
+  function land() {
+    round++;
+    var landedX = round % 2 ? LAND_X : START_X;
+    game.feedback.good(landedX, STAGE_Y - 88, { text: '着地', color: C.good });
+    game.fx.burst(landedX, STAGE_Y - 15, { color: C.gold, count: 16, speed: 260 });
+    game.audio.tone(531, 0.11, { wave: 'triangle', volume: 0.10, slide: -150 });
+    if (round >= NEEDED) {
+      ok = true; finished = true;
+      game.audio.play('se_success', 0.5);
+      finish();
+    } else newRound();
+  }
+
+  function fail(reason) {
+    failReason = reason;
+    ok = false; finished = true;
+    game.feedback.bad(CX, STAGE_Y - 84, { text: reason });
+    game.audio.play('se_bad', 0.45);
+    finish();
   }
 
   game.onTap(function(x, y) {
     if (state === S.ATTRACT) { game.audio.play('se_coin'); state = S.PLAYING; initGame(); return; }
     if (state === S.RESULT) { state = S.ATTRACT; initGame(); demo.t = 0; return; }
-    if (state === S.PLAYING && ready <= 0) attemptTap(x, y);
+    if (state === S.PLAYING && ready <= 0) attemptTap();
   });
 
   function finish() {
@@ -101,26 +127,48 @@
     phaseT += dt;
     if (phase === P.WANDER && phaseT >= wanderDur) {
       phase = P.WINDOW; phaseT = 0;
-      game.audio.play('se_powerup', 0.25);
-    } else if (phase === P.WINDOW && phaseT >= 0.7) {
-      ok = false; finished = true; hitStop = 0.3; shake = 0.3;
-      game.feedback.bad(CX, CY, { text: 'MISS' });
-      game.audio.play('se_bad', 0.45);
-      finish();
+      game.audio.tone(620, 0.12, { wave: 'sine', volume: 0.13 });
+    } else if (phase === P.WINDOW && phaseT >= windowTime()) {
+      fail('飛び乗る間を逃した');
+    } else if (phase === P.LEAP && phaseT >= LEAP_T) {
+      land();
     }
   }
 
+  function platform(x, size, target) {
+    game.draw.rect(x - size + 8, STAGE_Y, size * 2 - 16, 105, '#6b4958');
+    game.draw.rect(x - size, STAGE_Y, size * 2, 25, target ? '#e1a87f' : '#bc8880');
+    for (var plank = x - size + 21; plank < x + size - 12; plank += 39) {
+      game.draw.line(plank, STAGE_Y + 27, plank, STAGE_Y + 97, '#8a606b', 4);
+    }
+    game.draw.line(x - size + 9, STAGE_Y + 46, x + size - 9, STAGE_Y + 46, '#c3937d', 5);
+  }
+
   function drawScene() {
-    var telegraph = phase === P.WANDER && (wanderDur - phaseT) < 0.6;
     var lit = phase === P.WANDER;
-    var flick = telegraph && Math.floor(game.time.elapsed * 14) % 2 === 0;
-    var col = (lit && !flick) ? C.lit : (phase === P.WINDOW ? C.dim : C.litDark);
-    game.draw.circle(CX, CY - 260, platR * 0.7, col, 0.5);
-    game.draw.circle(CX, CY - 260, 40, lit ? C.lit : C.dim);
-    game.draw.circle(CX, CY + 250, platR, C.platDark);
-    game.draw.circle(CX, CY + 250, platR - 14, C.plat);
-    var bx = CX + (lit ? Math.sin(game.time.elapsed * 5) * 60 : 0);
-    game.draw.sprite(PERF_SPRITE, { '#': C.outline }, bx, CY + 100, 26, { anchor: 'center' });
+    var near = lit && wanderDur - phaseT < 0.45;
+    var scale = phase === P.LEAP ? Math.min(1, phaseT / LEAP_T) : 0;
+    var sway = lit ? Math.sin(game.time.elapsed * (near ? 10 : 4)) * 38 : 0;
+    var index = ok && done ? round - 1 : round;
+    var from = index % 2 ? LAND_X : START_X;
+    var to = index % 2 ? START_X : LAND_X;
+    var lx = to + sway, ly = CY - 160;
+    game.draw.line(to, H * 0.22, lx, ly - 51, '#d0a491', 6);
+    if (lit) game.draw.circle(lx, ly, 112, '#f9c486', near ? 0.19 : 0.3);
+    game.draw.rect(lx - 41, ly - 52, 82, 104, '#563849');
+    game.draw.rect(lx - 33, ly - 41, 66, 82, lit ? '#f7b974' : '#65566c');
+    for (var rib = -1; rib <= 1; rib++) game.draw.line(lx + rib * 17, ly - 37, lx + rib * 17, ly + 36, lit ? '#b57b5c' : '#4f415b', 4);
+    platform(from, round ? Math.min(190, platR + 40) : 135, false);
+    platform(to, platR, true);
+    var x = from + (to - from) * scale;
+    var y = STAGE_Y - 107 - Math.sin(scale * Math.PI) * 205;
+    game.draw.sprite(PERF_SPRITE, COSTUME, x, y, 19, { anchor: 'center' });
+    if (!done) {
+      var hint = lit ? (near ? 'もうすぐ消灯　待つ' : '灯りが消えるまで待つ') : phase === P.WINDOW ? 'いまタップで飛び乗る' : '着地中';
+      game.draw.rect(W * 0.12, H * 0.81, W * 0.76, 110, '#30283f');
+      txt(hint, CX, H * 0.837, 43, phase === P.WINDOW ? '#d4f0bd' : C.ink);
+      if (phase === P.WINDOW) game.draw.rect(W * 0.19, H * 0.857, W * 0.62 * Math.max(0, 1 - phaseT / windowTime()), 8, '#d4f0bd');
+    }
   }
 
   var demo = { t: 0, gx: CX, gy: CY + 250, press: false };
@@ -130,14 +178,11 @@
     var cyc = demo.t % 3.0;
     if (cyc < dt || demo.t <= dt) resetDemo();
     if (cyc < 1.6) { phase = P.WANDER; phaseT = cyc; wanderDur = 1.6; demo.press = false; }
-    else if (cyc < 2.3) {
-      phase = P.WINDOW; phaseT = cyc - 1.6; demo.press = cyc > 2.15;
-      if (demo.press && round < NEEDED) {
-        round++;
-        game.feedback.good(CX, CY + 100, { text: 'GOOD', color: C.good });
-        game.audio.play('se_good', 0.2);
-      }
-    } else { phase = P.WANDER; phaseT = 0; demo.press = false; }
+    else if (cyc < 1.93) {
+      phase = P.WINDOW; phaseT = cyc - 1.6; demo.press = false;
+    } else {
+      phase = P.LEAP; phaseT = cyc - 1.93; demo.press = cyc < 2.07;
+    }
     demo.gx = CX; demo.gy = CY + 100;
   }
 
@@ -163,7 +208,7 @@
       drawScene();
       txt(ok ? 'CLEAR' : 'GAME OVER', W / 2, H * 0.09, 46, ok ? C.good : C.bad);
       txt(round + ' / ' + NEEDED, W / 2, H * 0.14, 28, C.gold);
-      if (!ok) txt('あと' + Math.max(1, NEEDED - round) + '回!', W / 2, H * 0.18, 22, C.ink);
+      if (!ok) txt(failReason, W / 2, H * 0.18, 37, C.ink);
       if (Math.floor(game.time.elapsed * 2) % 2 === 0) txt('TAP TO CONTINUE', W / 2, H * 0.94, 24, C.ink);
       return;
     }
@@ -175,15 +220,12 @@
         if (ok) game.end.success(round, { round: round, needed: NEEDED });
         else game.end.failure({ round: round, needed: NEEDED });
       }
-    } else if (hitStop > 0) {
-      hitStop -= dt;
     } else if (ready > 0) {
       ready -= dt;
       if (ready <= 0) game.audio.play('se_tap');
     } else if (!finished) {
       stepPlay(dt);
     }
-    if (shake > 0) shake -= dt;
 
     bg();
     drawScene();
