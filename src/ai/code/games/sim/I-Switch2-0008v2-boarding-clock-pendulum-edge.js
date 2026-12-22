@@ -7,6 +7,7 @@
 // 世界観: 古い柱時計のある下宿屋の廊下で、下宿の管理人が狂った振り子を指で少しずつ揺らし、箱のふちに当たる寸前のいちばん端で止めて時計の癖を直していく
 // 残るもの: 正誤(CLEAR/GAME OVER) + ふちぎりぎりで止めた回数・PERFECT数・一番近かった距離・スコア
 // スタイル: 8bit HANDHELD
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;

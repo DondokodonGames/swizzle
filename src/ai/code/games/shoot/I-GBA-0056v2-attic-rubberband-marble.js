@@ -7,6 +7,7 @@
 // 世界観: 雨の日の屋根裏の子ども部屋で、ひとり遊びの少年が輪ゴムの発射台でビー玉を飛ばし、積み木の壁に当てて棚の下の箱へ入れていく
 // 残るもの: 正誤(CLEAR/GAME OVER) + 入れた箱の数・残りビー玉・鈴ボーナス・スコア
 // スタイル: VOXEL BLOCK
+// @art-direction: stone
 
 (function (game) {
   var W = game.canvas.width, H = game.canvas.height;

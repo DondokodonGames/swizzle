@@ -7,6 +7,7 @@
 // 世界観: 土俵の上、二人が組み合う。相手は毎回どれかの構えを見せる。三すくみで勝つ技を選べば押し、外せば押される
 // 残るもの: 勝敗(CLEAR/GAME OVER) + ラリー数 + 正答数
 // スタイル: 90s 16bit
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;   // 1080

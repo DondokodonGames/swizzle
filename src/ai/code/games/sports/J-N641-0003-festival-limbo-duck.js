@@ -1,12 +1,13 @@
 // J-N641-0003-festival-limbo-duck.js
 // 祭り度胸試しの限界くぐり — 徐々に下がってくる横木に触れないよう指でかがませ耐えた時間を競う
-// 操作: 画面をホールドすると踊り子がかがむ。横木が低い間はホールドし続け、上がったら離す
-// 終わり: 目標時間ぴったり耐えれば成功。横木に触れる/離すタイミングを外すと失敗
+// 操作: 画面をホールドすると踊り子がかがむ。横木が低い間はホールドし続け、上がったら離して息を整える
+// 終わり: 目標時間ぴったり耐えれば成功。早く離したり、長押しし続けて息が切れたりして横木に触れると失敗
 // @mechanic: dodge
 // @theme: festival_limbo_duck
 // 世界観: 夏祭りの度胸試しに挑む踊り子が、じわじわ下がってくる横木にかがんでくぐり抜け、耐え抜いた時間を競う
 // 残るもの: 正誤(CLEAR/GAME OVER) + 耐えた秒数
 // スタイル: 2000s ARCADE POP
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;
@@ -25,7 +26,9 @@
   var BAR_HIGH_Y = H * 0.40;
   var BAR_LOW_Y = H * 0.72;
   var CYCLE = 2.3;
-  var LOW_ZONE = 0.62; // fraction of cycle where bar is near low (must duck)
+  var LOW_ZONE = 0.62;
+  var HEAD_Y = H * 0.798 - 255;
+  var BREATH = 1.52;
 
   var S = { ATTRACT: 0, PLAYING: 1, RESULT: 2 };
   var state = S.ATTRACT;
@@ -36,17 +39,28 @@
     game.draw.text(str, x, y, { size: sz, color: color, bold: true, align: align || 'center' });
   }
 
-  var DANCER_SPR_STAND = ['.##.', '####', '.##.', '.#.#'];
-  var DANCER_SPR_DUCK = ['####', '.##.'];
+  var STAND = ['....hhhh....','...hhhhhh...','...hsssh....','....sks.....','....sss.....','...rrrrr....','..rrrrrrr...','..srrwrrs...','...bbbbbb...','...bb.bb....','..cc...cc...'];
+  var DUCK = ['...hhhh.....','..hsssh.....','...sksrrr...','....srrrrss.','.....bbbb...','....cc..cc..'];
+  var COSTUME = { h: '#4a2e44', s: '#e7a780', k: '#38263c', r: '#ce6657', w: '#f2d4ac', b: '#3c536a', c: '#f1e1bf' };
 
   function bg(t) {
-    game.draw.gradient(0, H, [[0, C.bg], [1, C.bg2]]);
-    for (var i = 0; i < 5; i++) {
-      var x = W * (0.1 + i * 0.2);
-      game.draw.rect(x - 6, 0, 12, H, '#ffffff', 0.06 + 0.04 * Math.sin(t * 1.6 + i));
+    game.draw.gradient(0, H, [[0, '#3d3153'], [0.57, '#a26069'], [1, '#372d4b']]);
+    for (var i = 0; i < 10; i++) {
+      var x = i * W / 9;
+      var y = H * 0.27 + Math.sin(i * Math.PI / 9) * 76;
+      game.draw.circle(x, y + 24, 35, '#f8b778', 0.20);
+      game.draw.rect(x - 16, y, 32, 54, '#d18b65');
+      game.draw.rect(x - 8, y + 7, 16, 40, '#f6c088');
     }
-    var pulse = 0.05 + 0.05 * Math.sin(t * 2);
-    game.draw.rect(0, 0, W, H, '#ffffff', pulse * 0.15);
+    for (var c = 0; c < 14; c++) {
+      var px = c * W / 13, py = H * 0.58 + (c * 31 % 51) + Math.sin(t * 2 + c) * 6;
+      game.draw.circle(px, py, 24, '#5c405a');
+      game.draw.circle(px, py + 49, 39, '#5c405a');
+    }
+    game.draw.rect(0, H * 0.793, W, H * 0.207, '#795161');
+    for (var board = 0; board < 6; board++) {
+      game.draw.line(0, H * 0.797 + board * board * 13, W, H * 0.797 + board * board * 13, '#a47274', 4);
+    }
   }
 
   function barYAt(elapsed) {
@@ -63,49 +77,58 @@
     return y;
   }
   function dangerAt(elapsed) {
-    var ph = (elapsed % CYCLE) / CYCLE;
-    return ph < LOW_ZONE * 0.92;
+    return barYAt(elapsed) + 10 >= HEAD_Y;
   }
   function warnAt(elapsed) {
-    var ph = (elapsed % CYCLE) / CYCLE;
-    return ph > LOW_ZONE * 0.92 - 0.10 && ph < LOW_ZONE * 0.92;
+    return !dangerAt(elapsed) && dangerAt(elapsed + 0.21);
   }
 
   function drawScene(barY, ducking, warn) {
-    game.draw.rect(W * 0.16, H * 0.3, 14, H * 0.55, C.pole);
-    game.draw.rect(W * 0.84 - 14, H * 0.3, 14, H * 0.55, C.pole);
-    game.draw.rect(W * 0.16, barY - 10, W * 0.68, 20, warn ? C.badc : C.bar);
-    game.draw.circle(W * 0.16, barY, 16, C.poleD);
-    game.draw.circle(W * 0.84, barY, 16, C.poleD);
-    var spr = ducking ? DANCER_SPR_DUCK : DANCER_SPR_STAND;
-    var dy = ducking ? H * 0.76 : H * 0.70;
-    game.draw.sprite(spr, { '#': C.dancer }, W * 0.5, dy, 30, { anchor: 'center' });
+    var danger = barY + 10 >= HEAD_Y;
+    for (var side = -1; side <= 1; side += 2) {
+      var x = BAR_X + side * W * 0.34;
+      game.draw.rect(x - 18, H * 0.35, 36, H * 0.45, '#755560');
+      game.draw.rect(x - 14, H * 0.35, 8, H * 0.45, '#cc9d88');
+      for (var mark = 0; mark < 8; mark++) game.draw.rect(x - 15, H * 0.4 + mark * 87, 27, 6, '#4f3e57');
+    }
+    var floor = H * 0.798;
+    game.draw.sprite(ducking ? DUCK : STAND, COSTUME, BAR_X, floor - (ducking ? 57 : 133), ducking ? 19 : 24, { anchor: 'center' });
+    var col = danger ? '#df776d' : warn ? '#ffd18f' : '#acd9d3';
+    game.draw.rect(W * 0.16, barY - 11, W * 0.68, 22, '#413245');
+    game.draw.rect(W * 0.16 + 10, barY - 7, W * 0.68 - 20, 12, col);
+    game.draw.circle(W * 0.16, barY, 15, '#d6a57d');
+    game.draw.circle(W * 0.84, barY, 15, '#d6a57d');
+    if (!done) {
+      var prompt = danger ? '長押しでかがむ' : warn ? '棒が下がる　長押し' : ducking ? '棒が上がった　指を離す' : '棒が高い間は待つ';
+      game.draw.rect(W * 0.13, H * 0.838, W * 0.74, 105, '#3d3047');
+      txt(prompt, BAR_X, H * 0.864, 43, col);
+      game.draw.rect(W * 0.2, H * 0.884, W * 0.6, 8, '#684d61');
+      game.draw.rect(W * 0.2, H * 0.884, W * 0.6 * breath / BREATH, 8, '#c8e3c7');
+    }
   }
 
-  var elapsed, ducking, survived, failed, best, milestoneCalled;
+  var elapsed, ducking, survived, milestoneCalled, breath, duckId;
   var done, endWait, finished, ready, hitStop, shake;
 
   function initGame() {
-    elapsed = 0; ducking = false; survived = 0; failed = false; milestoneCalled = false;
+    elapsed = 0; ducking = false; survived = 0; milestoneCalled = false; breath = BREATH; duckId = null; ok = false;
     done = false; endWait = 0; finished = false;
     ready = 0.8; hitStop = 0; shake = 0;
   }
 
-  function setDuck(v, x, y) {
+  function setDuck(v) {
     if (finished || ready > 0) return;
     if (v === ducking) return;
     ducking = v;
-    var py = y || H * 0.7;
-    if (v) game.feedback.good(W * 0.5, py, { text: '', color: C.dancer, count: 5, sound: 'se_tap' });
-    else game.feedback.good(W * 0.5, py, { text: '', color: '#ffffff', count: 5, sound: 'se_tap' });
+    if (state === S.PLAYING) game.audio.tone(v ? 310 : 420, 0.11, { wave: 'triangle', volume: 0.10 });
   }
 
   function checkContact() {
     var barY = barYAt(elapsed);
     var danger = dangerAt(elapsed);
     if (danger && !ducking) {
-      shake = 0.25; hitStop = 0.3; failed = true; finished = true; ok = false;
-      game.feedback.bad(W * 0.5, barY, { text: 'MISS' });
+      shake = 0.25; hitStop = 0.3; finished = true; ok = false;
+      game.feedback.bad(W * 0.5, barY, { text: '棒に触れた' });
       game.audio.play('se_failure', 0.5);
       finish();
     }
@@ -113,6 +136,7 @@
 
   function winRun() {
     if (finished) return;
+    survived = GOAL_TIME;
     finished = true; ok = true; hitStop = 0.15;
     game.fx.burst(W * 0.5, H * 0.7, { color: C.gold, count: 24, speed: 400 });
     game.audio.play('se_success', 0.5);
@@ -130,19 +154,33 @@
     if (state === S.ATTRACT) { game.audio.play('se_coin'); state = S.PLAYING; initGame(); return; }
     if (state === S.RESULT) { state = S.ATTRACT; initGame(); demo.t = 0; return; }
   });
-  game.onPress(function(x, y) { if (state === S.PLAYING) setDuck(true, x, y); });
-  game.onRelease(function(x, y) { if (state === S.PLAYING) setDuck(false, x, y); });
+  game.onPress(function(x, y, id) {
+    if (state !== S.PLAYING || ready > 0 || finished || duckId !== null || breath <= 0) return;
+    duckId = id;
+    setDuck(true);
+  });
+  game.onRelease(function(x, y, id) {
+    if (state !== S.PLAYING || id !== duckId) return;
+    duckId = null;
+    setDuck(false);
+  });
+
+  function updateBreath(dt) {
+    breath = Math.max(0, Math.min(BREATH, breath + dt * (ducking ? -1 : 3.2)));
+    if (ducking && breath <= 0) setDuck(false);
+  }
 
   var demo = { t: 0, gx: W * 0.5, gy: H * 0.86, press: false };
   function stepDemo(dt) {
     demo.t += dt;
     var cyc = demo.t % 6.4;
-    if (cyc < dt || demo.t <= dt) initGame();
+    if (cyc < dt || demo.t <= dt) { initGame(); ready = 0; }
     elapsed += dt;
     var danger = dangerAt(elapsed);
-    var wantDuck = danger;
-    if (wantDuck !== ducking) setDuck(wantDuck, demo.gx, demo.gy);
+    var wantDuck = danger || warnAt(elapsed);
+    if (wantDuck !== ducking) setDuck(wantDuck);
     demo.press = ducking;
+    updateBreath(dt);
     if (!finished) {
       checkContact();
       survived += dt;
@@ -188,7 +226,10 @@
       ready -= dt;
       if (ready <= 0) game.audio.play('se_tap');
     } else if (!finished) {
+      var wasWarning = warnAt(elapsed);
       elapsed += dt;
+      if (!wasWarning && warnAt(elapsed)) game.audio.tone(625, 0.14, { wave: 'sine', volume: 0.11 });
+      updateBreath(dt);
       checkContact();
       if (!finished) {
         survived += dt;

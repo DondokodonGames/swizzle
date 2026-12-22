@@ -1,12 +1,13 @@
 // GH-PS-0040-crate-stack-height.js
 // クレートスタッカー — 埠頭のクレーンで積み荷を落とし、崩さず高く積む
 // 操作: 左右に揺れる積み荷を、下の山の真上に来た瞬間にタップして落とす
-// 終わり: 規定段数まで崩さず積めば成功。ズレて落とせば崩落して失敗
+// 終わり: 規定段数まで崩さず積めば成功。ズレて落とせば崩落して失敗。開始から26秒で時間切れ
 // @mechanic: stack
 // @theme: harbor_crane
 // 世界観: 埠頭のクレーンで、目のついた木箱を船倉に積み上げる。積むほど山は細く許容範囲が狭まり、時おり突風で箱が大きく振れる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 積み上げた段数
 // スタイル: NEO-RETRO
+// @art-direction: water
 
 (function(game) {
   var W = game.canvas.width;   // 1080
@@ -52,7 +53,11 @@
 
   function tolFor(lv) { return Math.max(64, 148 - lv * 9); }
 
+  var ROUND_DEADLINE = 26;
+  var roundTimeLeft;
+
   function initGame() {
+    roundTimeLeft = ROUND_DEADLINE;
     stackXs = [W / 2];
     height = 1; tol = tolFor(1); camY = 0; faceHit = 0;
     swingX = W / 2; swingDir = 1; swingT = 0;
@@ -224,6 +229,10 @@
     }
 
     // ── PLAYING ──
+    if (!done) {
+      roundTimeLeft = Math.max(0, roundTimeLeft - dt);
+      if (roundTimeLeft === 0) { ok = false; finish(); }
+    }
     if (done) {
       endWait -= dt;
       if (endWait <= 0) {
@@ -249,6 +258,8 @@
     txt((height - 1) + ' / ' + NEEDED, W / 2, H * 0.055, 34, C.white);
     game.draw.rect(60, 76, W - 120, 16, C.ink, 0.5);
     game.draw.rect(60, 76, (W - 120) * Math.min(1, (height - 1) / NEEDED), 16, C.gold);
+    game.draw.rect(52, 16, W - 104, 9, '#182032', 0.6);
+    game.draw.rect(52, 16, (W - 104) * roundTimeLeft / ROUND_DEADLINE, 9, roundTimeLeft <= 5 ? '#f57377' : '#cde9e8');
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.42, 60, C.gold);
   });
 

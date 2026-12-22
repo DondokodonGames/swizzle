@@ -7,6 +7,7 @@
 // 世界観: 古い芝居小屋の楽屋で、衣装係が錦絵に描かれた襟元の重ね色を手がかりに、演者が下から順に着ていけるよう衣装を衣桁へ並べ替える
 // 残るもの: 正誤(CLEAR/GAME OVER) + 掛けた枚数・最大連続・残り秒のスコア
 // スタイル: HD POST 3D
+// @art-direction: fabric
 
 (function(game) {
   var W = game.canvas.width;

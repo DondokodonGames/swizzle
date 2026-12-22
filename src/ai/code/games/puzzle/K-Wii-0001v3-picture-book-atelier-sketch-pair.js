@@ -7,6 +7,7 @@
 // 世界観: 絵本作家のアトリエで、画家見習いが、作家の積み木人形がとった身振りと同じ身振りの下絵を、机に伏せて並べた下絵ブロックの中から二枚探し出し、拍に乗ってめくってそろえる
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・PERFECT/GOOD/MISS数・そろえた組の数・最大コンボ
 // スタイル: VOXEL BLOCK
+// @art-direction: wood
 var STYLE = { bg: ['#f2dcc0', '#c9a27c'], main: ['#e8c48a', '#b98a52', '#8a6038'], accent: ['#4a7fd8', '#ef5a4a'] };
 
 (function (game) {

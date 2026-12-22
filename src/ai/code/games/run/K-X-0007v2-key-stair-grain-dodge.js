@@ -7,6 +7,7 @@
 // 世界観: 夜の音楽堂の鍵盤の形をした大階段で、小さな帽子の小人の演奏家が、食い込んだ拍に降ってくる赤い音の粒をよけて白い鍵から鍵へ跳び移りながら、てっぺんの舞台まで渡っていく
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・上った段・よけた粒・かすり数・PERFECT/GOOD数・当たった数
 // スタイル: 80s ISO
+// @art-direction: fabric
 var STYLE = { bg: ['#1a1238', '#3a2258'], main: ['#f4ecd8', '#2a2438', '#7a3048'], accent: ['#ffd04a', '#ff4a5a'] };
 
 (function (game) {
@@ -203,7 +204,7 @@ var STYLE = { bg: ['#1a1238', '#3a2258'], main: ['#f4ecd8', '#2a2438', '#7a3048'
     var s = Math.round(songT / SPB);
     var off = Math.abs(songT - s * SPB);
     prevLane = lane; lane = to; hopT = 0.16; keyLitT[to] = 0.15;
-    sfx(PITCH_HZ[to], 0.07, { wave: 'square', volume: 0.06 });
+    sfx(PITCH_HZ[to], 0.12, { wave: 'triangle', volume: 0.1 });
     if (off <= GOOD_W && s * SPB < endT) {
       var perfect = off <= PERF_W;
       combo++; if (combo > maxCombo) maxCombo = combo;
@@ -333,7 +334,12 @@ var STYLE = { bg: ['#1a1238', '#3a2258'], main: ['#f4ecd8', '#2a2438', '#7a3048'
       var ax = 90 + a * 160, ay = 300;
       game.draw.rect(ax, ay, 90, 200, '#2a1e4a');
       game.draw.circle(ax + 45, ay, 45, '#2a1e4a');
-      game.draw.rect(ax + 8, ay + 8, 74, 184, '#ffd04a', 0.12 + beatPulse * 0.08);
+      game.draw.circle(ax + 45, ay, 35, '#aa7584', 0.45);
+      game.draw.rect(ax + 10, ay, 70, 187, '#b0798f', 0.4);
+      game.draw.rect(ax + 43, ay - 35, 4, 222, '#3a2c52');
+      for (var pane = 0; pane < 4; pane++) game.draw.rect(ax + 9, ay + 29 + pane * 40, 72, 4, '#3a2c52');
+      game.draw.rect(ax - 10, ay + 187, 110, 13, '#63516d');
+      game.draw.rect(ax + 115, ay - 72, 18, 480, '#46305b', 0.72);
     }
     // 段: 奥(上)から手前(下)へ
     var warn = [0, 0, 0, 0, 0];
@@ -417,13 +423,20 @@ var STYLE = { bg: ['#1a1238', '#3a2258'], main: ['#f4ecd8', '#2a2438', '#7a3048'
     for (var l = 0; l < LANES; l++) {
       var x = l * kw + 10, lit = keyLitT[l] > 0;
       var col = lit ? C.white : C.ivory;
-      if (warn[l] && Math.floor(game.time.elapsed * 12) % 2) col = '#ff9aa4';
+      if (warn[l]) col = Math.floor(game.time.elapsed * 8) % 2 ? '#ff9aa4' : '#e37d8b';
       game.draw.rect(x, KEY_Y - 70 + (lit ? 8 : 0), kw - 20, 230, C.ivoryS);
       game.draw.rect(x, KEY_Y - 80 + (lit ? 8 : 0), kw - 20, 230, col);
       if (l === lane) game.draw.sprite(HAT, { g: C.green }, x + (kw - 20) / 2, KEY_Y + 60, 14, { anchor: 'center' });
-      if (warn[l]) game.draw.sprite(GRAIN, GR_PAL, x + (kw - 20) / 2, KEY_Y - 20, 7, { anchor: 'center' });
+      if (warn[l]) {
+        var center = x + (kw - 20) / 2;
+        game.draw.line(center - 22, KEY_Y - 25, center + 22, KEY_Y + 19, '#782b3d', 8);
+        game.draw.line(center + 22, KEY_Y - 25, center - 22, KEY_Y + 19, '#782b3d', 8);
+      }
     }
     for (var b = 0; b < 4; b++) if (b !== 2) game.draw.rect((b + 1) * kw - 26, KEY_Y - 80, 52, 120, C.ebony);
+    if (!demoMode && !over) {
+      txt(warn[lane] ? '赤い鍵から移動！' : '赤い鍵を避けてのぼる', W / 2, KEY_Y - 132, 44, warn[lane] ? '#ffa6ad' : C.ivory);
+    }
     // 8分の点: 拍の頭は大きい白、粒が落ちる位置は赤
     var bar = running ? Math.floor(songT / BAR) : 1;
     var inBar = running ? (songT - bar * BAR) / EIGHTH : -1;

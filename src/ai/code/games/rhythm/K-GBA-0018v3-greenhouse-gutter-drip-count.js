@@ -7,6 +7,7 @@
 // 世界観: 雨の降る植物園の温室。植物学者が三本の雨樋から重なって落ちるしずくのうち、札を下げた一本の雨樋のしずくだけを数え、拍に合わせて観察手帳に数を記す
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・数え当てた回数・PERFECT/GOOD/MISS数
 // スタイル: 8bit PC MONITOR
+// @art-direction: water
 
 (function(game) {
   var STYLE = { bg: ['#000000', '#0000aa'], main: ['#00aaaa', '#55ff55', '#ffffff'], accent: ['#ffff55', '#ff5555'] };
@@ -272,6 +273,12 @@
 
   function drawHouse(dt) {
     game.draw.gradient(0, H, [[0, C.black], [0.45, C.blue], [1, C.black]]);
+    for (var pane = 0; pane < 8; pane++) {
+      var px = pane * 135;
+      game.draw.rect(px + 3, 253, 129, 304, pane % 2 ? '#194450' : '#17404b', 0.7);
+      game.draw.line(px + 16, 388, px + 110, 287, C.white, 3, 0.28);
+      game.draw.line(px + 22, 529, px + 118, 428, C.cyan, 3, 0.22);
+    }
     // 外の雨(ガラスの向こう)
     for (var i = 0; i < rain.length; i++) {
       var r = rain[i];
@@ -301,6 +308,9 @@
       game.draw.rect(x - 120, 566, 240, 4, C.white);
       game.draw.rect(x - 10, 586, 20, 26, C.cyan);
       if (mark) game.draw.sprite(TAG, { y: C.yellow, k: C.black }, x + 70, 616 + Math.sin(game.time.elapsed * 4) * 4, 9, { anchor: 'center' });
+      game.draw.rect(x - 100, BASIN_Y + 89, 200, 15, C.brown);
+      game.draw.rect(x - 88, BASIN_Y + 104, 8, 33, C.brown);
+      game.draw.rect(x + 80, BASIN_Y + 104, 8, 33, C.brown);
       // 鉢と植物
       game.draw.sprite(PLANTS[g], PLANT_PAL, x, BASIN_Y - 10, 14, { anchor: 'center' });
       game.draw.sprite(POTSPR, { b: C.brown }, x, BASIN_Y + 60, 14, { anchor: 'center' });
@@ -343,7 +353,7 @@
     var sl = ar ? slotNow(ar) : -1;
     for (var i = 0; i < 8; i++) {
       var x = x0 + i * (cw + gap);
-      var cur = ar && !ar.ans && sl === i;
+      var cur = ar && !ar.ans && sl === i && Math.abs(clock - (ar.as * SPB + i * E)) <= GOOD_W;
       var picked = ar && ar.ans && ar.v === i + 1;
       var truth = ar && ar.ans && ar.count === i + 1;
       var warn = warnT > 0 && ar && !ar.ans && i >= sl && Math.floor(game.time.elapsed * 10) % 2 === 0;
@@ -381,6 +391,10 @@
     var ar = roundForAnswer();
     var live = ar && !ar.ans && !over;
     frame(120, PAD_Y, W - 240, PAD_H, padFlash > 0 ? C.white : (live ? C.yellow : C.cyan), live ? C.blue : C.black);
+    if (state === S.PLAYING && !over) {
+      var instruction = live ? '数えた数字が光ったらタップ' : ar ? '次の雨樋を待つ' : '黄色い枠のしずくだけ数える';
+      label(instruction, W / 2, PAD_Y - 34, 38, live ? C.yellow : C.white);
+    }
     if (live) dither(140, PAD_Y + 20, W - 280, PAD_H - 40, C.cyan, 20, 4);
     game.draw.sprite(STAMP, { y: live ? C.yellow : C.gray, r: live ? C.red : C.gray }, 540, PAD_Y + PAD_H / 2 + (padFlash > 0 ? 14 : 0), 22, { anchor: 'center' });
   }

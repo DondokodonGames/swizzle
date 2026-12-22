@@ -7,6 +7,7 @@
 // 世界観: 夜の路地、逃げる影を追う。届く間合いの帯に入った瞬間だけ投げが届く。早すぎ・遠すぎれば外れる
 // 残るもの: 捕まえた数(SCORE) + 挑戦回数
 // スタイル: 90s BIG SPRITE
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;   // 1080

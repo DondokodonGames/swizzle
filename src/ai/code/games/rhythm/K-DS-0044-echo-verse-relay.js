@@ -1,12 +1,13 @@
 // K-DS-0044-echo-verse-relay.js
 // エコーヴァースリレー — 呼びかけ役が発した節回しを、同じリズムで返す掛け合い
 // 操作: 呼びかけ役の光る合図(節)が鳴った直後、同じ拍でタップして節を返す
-// 終わり: 規定本数(6節)を全てタイミングよく返せば成功。3回外せば失敗
+// 終わり: 6節を通してミス2回までなら成功。3回外せば失敗
 // @mechanic: rhythm
 // @theme: call_and_response_duet
 // 世界観: 広場の即興掛け合い。呼びかけ役が節を投げ、返し役(プレイヤー)は同じ拍で節を打ち返し続ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + PERFECTで返した節の数
 // スタイル: 2000s ARCADE POP
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;
@@ -39,19 +40,35 @@
     game.draw.text(str, x, y, { size: sz, color: color, bold: true, align: align || 'center' });
   }
 
-  var CALLER_S = ['.####.', '#.##.#', '######', '.####.', '..##..'];
-  var RESP_S = ['.####.', '#.##.#', '######', '.####.', '.#..#.'];
+  var SINGER = [
+    '....hhhh....', '...hhhhhh...', '...ssssss...', '...sisiss...',
+    '...ssssss...', '....ssss....', '..jjjjjjjj..', '.jjjwwjjjj..',
+    '.jjjwwjj.s..', '..jjjjjsmm..', '..jjjjjj.m..', '...jjjj.....'
+  ];
+  var CALLER_PAL = { h: '#5e3a51', s: '#f8b685', i: '#542842', j: '#cd6351', w: '#ffecc7', m: '#33283f' };
+  var REPLY_PAL = { h: '#3c325a', s: '#dc946e', i: '#482b52', j: '#427997', w: '#fff3d9', m: '#33283f' };
+  var CALL_NOTES = ['E4', 'G4', 'A4', 'G4', 'D4', 'E4'];
+  var CALL_LEAD = 0.32;
 
   function bg() {
-    game.draw.gradient(0, H, [[0, C.bg1], [1, C.bg2]]);
-    for (var i = 0; i < 5; i++) {
-      var px = W * (0.12 + i * 0.19);
-      game.draw.rect(px - 14, 0, 28, H, C.pillar, 0.08);
+    game.draw.gradient(0, H, [[0, '#fce1b8'], [0.58, '#eaae94'], [1, '#5a4681']]);
+    for (var i = 0; i < 6; i++) {
+      var x = i * 185 - 20, top = 580 - i % 3 * 43;
+      game.draw.rect(x, top, 152, 680, i % 2 ? '#a87482' : '#985f73');
+      for (var floor = 0; floor < 3; floor++) {
+        var y = top + 64 + floor * 153;
+        game.draw.rect(x + 20, y, 40, 74, '#694b71');
+        game.draw.rect(x + 91, y, 40, 74, '#684b71');
+      }
+    }
+    game.draw.rect(0, H * 0.69, W, H * 0.31, '#53456f');
+    for (var row = 0; row < 7; row++) {
+      game.draw.line(0, H * 0.70 + row * 83, W, H * 0.70 + row * 83, '#8a7192', 3);
     }
   }
 
   var seq, idx, hits, misses, hitScores, done, endWait, finished;
-  var ready, hitStop, shake, noteT, curJudge, judgeT, callerPulse, callerPulseT;
+  var ready, noteT, callerPulse, replyPulse, sung;
 
   function buildSeq() {
     // 呼びかけの節パターン: 間隔がだんだんタイトに/ばらつくよう作る
@@ -68,29 +85,26 @@
   function initGame() {
     seq = buildSeq(); idx = 0; hits = 0; misses = 0; hitScores = [];
     done = false; endWait = 0; finished = false;
-    ready = 0.8; hitStop = 0; shake = 0; noteT = 0;
-    curJudge = ''; judgeT = 0; callerPulse = 0; callerPulseT = -1;
+    ready = 0.8; noteT = 0; callerPulse = 0; replyPulse = 0; sung = 0;
   }
 
   function currentCallTime() { return idx < seq.length ? seq[idx] : 1e9; }
 
   function resolveMiss() {
     misses++;
-    hitStop = 0.3;
     game.feedback.bad(CX, HIT_Y, { text: 'MISS' });
-    shake = 0.22;
     game.audio.play('se_bad', 0.4);
     idx++;
-    if (misses >= MISS_LIMIT) { ok = false; finished = true; finish(); }
+    if (misses >= MISS_LIMIT || idx >= TOTAL) { ok = misses < MISS_LIMIT; finished = true; finish(); }
   }
 
   function resolveHit(judgeStr) {
     hits++;
     hitScores.push(judgeStr);
-    hitStop = judgeStr === 'PERFECT' ? 0.08 : 0.05;
+    replyPulse = 0.23;
     game.feedback.good(CX, HIT_Y, { text: judgeStr, color: judgeStr === 'PERFECT' ? C.gold : C.good });
     game.fx.burst(CX, HIT_Y, { color: judgeStr === 'PERFECT' ? C.gold : C.good, count: judgeStr === 'PERFECT' ? 16 : 10, speed: 300 });
-    game.audio.play('se_good', 0.4);
+    game.audio.tone(CALL_NOTES[idx], 0.22, { wave: 'triangle', volume: 0.17 });
     if (hits === Math.ceil(TOTAL / 2)) game.fx.popup('HALFWAY!', CX, HIT_Y - 200, { color: C.gold, size: 40 });
     idx++;
     if (idx >= TOTAL) { ok = true; finished = true; finish(); }
@@ -102,7 +116,7 @@
     var dt2 = noteT - callT;
     if (Math.abs(dt2) <= WINDOW_PERFECT) { resolveHit('PERFECT'); }
     else if (Math.abs(dt2) <= WINDOW_GOOD) { resolveHit('GOOD'); }
-    else { /* 早すぎ/遅すぎタップは反応だけ返し判定は流さない */ game.audio.play('se_tap', 0.15); }
+    else if (dt2 >= -CALL_LEAD || noteT > WINDOW_GOOD) resolveMiss();
   }
 
   game.onTap(function(x, y) {
@@ -122,19 +136,21 @@
   function drawCaller(pulse) {
     var s = 1 + pulse * 0.25;
     game.draw.circle(CX, CALL_Y, 96 * s, C.callerDark, 0.35);
-    game.draw.sprite(CALLER_S, { '#': C.caller }, CX, CALL_Y, 24 * s, { anchor: 'center' });
+    game.draw.sprite(SINGER, CALLER_PAL, CX, CALL_Y - 27, 24 * s, { anchor: 'center' });
   }
 
   function drawResponder(hitPulse) {
     var s = 1 + hitPulse * 0.2;
     game.draw.circle(CX, HIT_Y + 210, 90 * s, C.responderDark, 0.3);
-    game.draw.sprite(RESP_S, { '#': C.responder }, CX, HIT_Y + 210, 24 * s, { anchor: 'center' });
+    game.draw.sprite(SINGER, REPLY_PAL, CX - 34, HIT_Y + 278, 27 * s, { anchor: 'center', flipX: true });
   }
 
   function drawTrack() {
     game.draw.line(CX, CALL_Y + 70, CX, HIT_Y + 60, '#00000018', 40);
     game.draw.line(CX - 130, HIT_Y, CX + 130, HIT_Y, C.responder, 8);
-    game.draw.circle(CX, HIT_Y, 20, C.white, 0.6);
+    var cue = !done && Math.abs(noteT - currentCallTime()) <= WINDOW_GOOD;
+    if (cue) game.draw.rect(CX - 148, HIT_Y - 26, 296, 52, C.good, 0.48);
+    if (!done) txt(cue ? 'いま返す' : '音が青い線に届いたらタップ', CX, H * 0.863, 42, C.white);
   }
 
   function drawNotes(nowT, lookAhead) {
@@ -157,8 +173,7 @@
     if (cyc < dt || demo.t <= dt) { idx = 0; hits = 0; misses = 0; noteT = 0; }
     noteT = cyc;
     var callT = currentCallTime();
-    callerPulseT = callT;
-    callerPulse = Math.max(0, 1 - Math.abs(noteT - (callT - TRAVEL * 0.15)) * 6);
+    callerPulse = Math.max(0, 1 - Math.abs(noteT - (callT - CALL_LEAD)) * 6);
     if (noteT >= callT - 0.02 && noteT <= callT + 0.02 && idx < seq.length) {
       demo.press = true;
       game.feedback.good(CX, HIT_Y, { text: 'PERFECT', color: C.gold, sound: 'se_good', volume: 0.25 });
@@ -176,7 +191,7 @@
       stepDemo(dt);
       drawTrack();
       drawNotes(noteT, TRAVEL + 0.1);
-      drawCaller(callerPulse);
+      drawCaller(Math.min(1, callerPulse * 4));
       drawResponder(demo.press ? 1 : 0);
       game.draw.hand(CX, HIT_Y + 460, { press: demo.press, scale: 20 });
       txt(GAME_TITLE, W / 2, H * 0.08, 46, C.responderDark);
@@ -206,27 +221,32 @@
       if (endWait <= 0) {
         state = S.RESULT;
         var perfects = hitScores.filter(function(s) { return s === 'PERFECT'; }).length;
-        if (ok) game.end.success(hits, { hits: hits, total: TOTAL, perfects: perfects });
-        else game.end.failure({ hits: hits, total: TOTAL, perfects: perfects });
+        if (ok) game.end.success(hits, { hits: hits, total: TOTAL, perfects: perfects, misses: misses });
+        else game.end.failure({ hits: hits, total: TOTAL, perfects: perfects, misses: misses });
       }
-    } else if (hitStop > 0) {
-      hitStop -= dt;
     } else if (ready > 0) {
       ready -= dt;
       if (ready <= 0) { game.audio.play('se_tap'); noteT = 0; }
     } else if (!finished) {
       noteT += dt;
       var callT = currentCallTime();
-      callerPulse = Math.max(0, 1 - Math.abs(noteT - callT) * 6);
+      while (sung < seq.length && noteT >= seq[sung] - CALL_LEAD) {
+        if (sung >= idx) {
+          callerPulse = 0.24;
+          game.audio.tone(CALL_NOTES[sung], 0.19, { wave: 'sine', volume: 0.16 });
+        }
+        sung++;
+      }
       if (noteT > callT + WINDOW_GOOD) resolveMiss();
     }
-    if (shake > 0) shake -= dt;
+    callerPulse = Math.max(0, callerPulse - dt);
+    replyPulse = Math.max(0, replyPulse - dt);
 
     bg();
     drawTrack();
     if (!finished) drawNotes(noteT, TRAVEL + 0.1);
-    drawCaller(callerPulse);
-    drawResponder(hitStop > 0 && hitStop > 0.02 ? 1 : 0);
+    drawCaller(Math.min(1, callerPulse * 4));
+    drawResponder(replyPulse * 4);
 
     txt(hits + ' / ' + TOTAL, W / 2, H * 0.06, 32, C.responderDark);
     game.draw.rect(60, 150, W - 120, 16, C.ink, 0.15);
@@ -238,7 +258,6 @@
   });
 
   game.onStart(function() {
-    game.audio.melody([['E4', 0.5], ['G4', 0.5], ['A4', 0.5], ['E5', 1]], { tempo: 118, wave: 'square', volume: 0.06, loop: true });
     state = S.ATTRACT;
     initGame();
   });

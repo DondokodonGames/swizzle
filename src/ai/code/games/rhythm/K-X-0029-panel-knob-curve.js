@@ -7,6 +7,7 @@
 // 世界観: 演奏用制御盤の操作員。音符に合わせてボタンを押す区間と、溝に沿ってつまみを指でなぞり回す曲線区間が交互に現れる一連の演奏を成立させる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 通過できた区間数
 // スタイル: SKEUOMORPH
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;
@@ -23,21 +24,25 @@
   var CX = W * 0.5;
   var BTN_Y = H * 0.74, SPAWN_Y = H * 0.28;
   var CY0 = H * 0.50;
-  var HALF_C = 92;
-  var CURVE_WINDOW = 1.9;
+  var HALF_C = 58;
+  var CURVE_WINDOW = 2.1;
   var MISS_LIMIT = 3;
 
   var EVENTS = ['tap', 'curve', 'tap', 'tap', 'curve', 'tap', 'curve', 'tap', 'curve', 'tap', 'curve'];
   var TOTAL = EVENTS.length;
 
-  var CURVE_PTS = [{ x: CX - 150, y: CY0 + 60 }, { x: CX, y: CY0 - 70 }, { x: CX + 150, y: CY0 + 60 }];
-  var CURVE_SEG = [], CURVE_LEN = 0;
-  (function() {
-    for (var i = 1; i < CURVE_PTS.length; i++) {
-      var d = Math.hypot(CURVE_PTS[i].x - CURVE_PTS[i - 1].x, CURVE_PTS[i].y - CURVE_PTS[i - 1].y);
-      CURVE_SEG.push(d); CURVE_LEN += d;
+  var CURVE_PTS = [], CURVE_SEG = [], CURVE_LEN = 0;
+  for (var step = 0; step <= 12; step++) {
+    var angle = Math.PI + step * Math.PI / 12;
+    var point = { x: CX + Math.cos(angle) * 200, y: CY0 + 78 + Math.sin(angle) * 200 };
+    if (step > 0) {
+      var previous = CURVE_PTS[step - 1];
+      var length = Math.hypot(point.x - previous.x, point.y - previous.y);
+      CURVE_SEG.push(length);
+      CURVE_LEN += length;
     }
-  })();
+    CURVE_PTS.push(point);
+  }
 
   var S = { ATTRACT: 0, PLAYING: 1, RESULT: 2 };
   var state = S.ATTRACT;
@@ -45,20 +50,32 @@
 
   var round, hits, misses, score, resolved;
   var tapT, tapDur;
-  var curveGrab, curveProg, curveT, curveCursorX, curveCursorY;
-  var done, endWait, finished, ready, hitStop, shake, flashHot;
+  var curveId, curveProg, curveT, curveCursorX, curveCursorY;
+  var done, endWait, finished, ready, hitStop, flashHot;
 
   function txt(str, x, y, sz, color, align) {
     game.draw.text(str, x + 2, y + 3, { size: sz, color: C.ink, bold: true, align: align || 'center' });
     game.draw.text(str, x, y, { size: sz, color: color, bold: true, align: align || 'center' });
   }
 
-  var OPERATOR = ['.##.', '####', '.##.', '####', '#..#'];
+  var OPERATOR = ['..hhhh..', '.hhhhhh.', '.hssssh.', '.sksks..', '..ssss..', '..jjjj..', '.jjjjjj.', 'JJjjjjJJ'];
 
   function bg() {
-    game.draw.gradient(0, H, [[0, C.bg2], [1, C.bg]]);
-    game.draw.rect(40, H * 0.15, W - 80, H * 0.72, C.panel, 0.35);
-    game.draw.rect(40, H * 0.15, W - 80, 6, C.panelHi, 0.4);
+    game.draw.gradient(0, H, [[0, '#413846'], [0.46, '#171b27'], [1, '#15121a']]);
+    for (var i = 0; i < 9; i++) {
+      var x = 88 + i * 116;
+      game.draw.circle(x, H * 0.17, 54, i % 2 ? '#a77351' : '#47767c', 0.16);
+      game.draw.line(x, H * 0.17, CX + (x - CX) * 1.5, H, '#292635', 5);
+    }
+    game.draw.rect(90, H * 0.24, W - 180, H * 0.66, '#151317');
+    game.draw.rect(102, H * 0.24 + 12, W - 204, H * 0.64, C.panelEdge);
+    game.draw.rect(119, H * 0.24 + 29, W - 238, H * 0.64 - 38, C.panel);
+    for (var i = 0; i < 4; i++) {
+      var boltX = i % 2 ? W - 151 : 151, boltY = i < 2 ? H * 0.27 : H * 0.855;
+      game.draw.circle(boltX, boltY, 14, C.groove);
+      game.draw.circle(boltX - 2, boltY - 3, 10, C.panelHi);
+      game.draw.line(boltX - 6, boltY + 3, boltX + 4, boltY - 7, C.ink, 3);
+    }
   }
 
   function distToSeg(px, py, ax, ay, bx, by) {
@@ -79,34 +96,57 @@
   }
 
   function drawButton(hot, p) {
-    game.draw.circle(CX, BTN_Y, 110, C.panelEdge);
-    game.draw.circle(CX, BTN_Y, 90, hot ? C.white : C.accent);
+    game.draw.circle(CX, BTN_Y + 12, 110, C.ink);
+    game.draw.circle(CX, BTN_Y, 107, C.panelHi);
+    game.draw.circle(CX, BTN_Y, 92, hot ? C.white : p === undefined ? '#8a6945' : C.accent);
+    game.draw.circle(CX, BTN_Y + 8, 73, hot ? C.gold : '#ca8f3b', 0.64);
     if (p !== undefined && !finished) {
       var y = SPAWN_Y + (BTN_Y - SPAWN_Y) * Math.min(1.3, p);
       game.draw.circle(CX, y, 34, C.gold);
     }
   }
 
-  function drawCurve(hot, cursorX, cursorY) {
+  function drawCurve(active, cursorX, cursorY) {
     for (var j = 1; j < CURVE_PTS.length; j++) {
-      game.draw.line(CURVE_PTS[j - 1].x, CURVE_PTS[j - 1].y, CURVE_PTS[j].x, CURVE_PTS[j].y, C.groove, HALF_C * 2 + 8);
-      game.draw.line(CURVE_PTS[j - 1].x, CURVE_PTS[j - 1].y, CURVE_PTS[j].x, CURVE_PTS[j].y, hot ? '#3a3020' : C.panel, HALF_C * 2 - 10);
+      var a = CURVE_PTS[j - 1], b = CURVE_PTS[j];
+      game.draw.line(a.x, a.y, b.x, b.y, C.groove, HALF_C * 2 + 8);
     }
-    game.draw.circle(CURVE_PTS[0].x, CURVE_PTS[0].y, 30, C.accent);
-    game.draw.circle(CURVE_PTS[CURVE_PTS.length - 1].x, CURVE_PTS[CURVE_PTS.length - 1].y, 30, C.gold);
-    if (cursorX !== undefined) game.draw.circle(cursorX, cursorY, 20, C.white);
+    var acc = 0;
+    for (var j = 1; j < CURVE_PTS.length; j++) {
+      var a = CURVE_PTS[j - 1], b = CURVE_PTS[j];
+      var segment = CURVE_SEG[j - 1];
+      game.draw.line(a.x, a.y, b.x, b.y, active ? '#39776c' : '#675e55', HALF_C * 2 - 16);
+      if (active && curveProg > acc) {
+        var t = Math.min(1, (curveProg - acc) / segment);
+        game.draw.line(a.x, a.y, a.x + (b.x - a.x) * t, a.y + (b.y - a.y) * t, '#9ff1c3', 10);
+      }
+      acc += segment;
+    }
+    if (active) {
+      var axisY = CY0 + 78;
+      game.draw.circle(CX, axisY + 9, 93, C.ink);
+      game.draw.circle(CX, axisY, 91, C.panelHi);
+      game.draw.circle(CX, axisY, 74, '#343c3d');
+      var angle = Math.PI + Math.PI * curveProg / CURVE_LEN;
+      game.draw.line(CX, axisY, CX + Math.cos(angle) * 61, axisY + Math.sin(angle) * 61, '#9ff1c3', 12);
+      game.draw.circle(CX, axisY, 14, C.panelHi);
+      game.draw.circle(CURVE_PTS[0].x, CURVE_PTS[0].y, 31, '#a9f0bc');
+      var goal = CURVE_PTS[CURVE_PTS.length - 1];
+      game.draw.circle(goal.x, goal.y, 31, C.gold);
+      if (cursorX !== undefined) game.draw.circle(cursorX, cursorY, 19, C.white);
+    }
   }
 
   function drawOperator() {
-    game.draw.sprite(OPERATOR, { '#': C.accent }, CX, H * 0.90 + Math.sin(game.time.elapsed * 3) * 6, 20, { anchor: 'center' });
+    game.draw.sprite(OPERATOR, { h: '#2a2328', s: '#e0af87', k: C.ink, j: '#526671', J: '#8caaa6' }, 252, H * 0.90, 22, { anchor: 'center' });
   }
 
   function initGame() {
     round = 0; hits = 0; misses = 0; score = 0; resolved = false;
     tapT = 0; tapDur = 1.0;
-    curveGrab = false; curveProg = 0; curveT = 0; curveCursorX = CURVE_PTS[0].x; curveCursorY = CURVE_PTS[0].y;
+    curveId = null; curveProg = 0; curveT = 0; curveCursorX = CURVE_PTS[0].x; curveCursorY = CURVE_PTS[0].y;
     done = false; endWait = 0; finished = false;
-    ready = 0.8; hitStop = 0; shake = 0; flashHot = 0;
+    ready = 0.8; hitStop = 0; flashHot = 0;
   }
 
   function checkEnd() {
@@ -118,18 +158,18 @@
   function startRound() {
     resolved = false;
     if (EVENTS[round] === 'tap') { tapT = 0; tapDur = Math.max(0.85, 1.05 - round * 0.02); }
-    else { curveGrab = false; curveProg = 0; curveT = 0; curveCursorX = CURVE_PTS[0].x; curveCursorY = CURVE_PTS[0].y; }
+    else { curveId = null; curveProg = 0; curveT = 0; curveCursorX = CURVE_PTS[0].x; curveCursorY = CURVE_PTS[0].y; }
   }
 
   function onSuccessRound(gain, label) {
     hits++; score += gain; flashHot = 0.15; hitStop = 0.08;
     game.feedback.good(CX, EVENTS[round] === 'tap' ? BTN_Y : CY0, { text: label, color: C.gold });
     round++;
-    if (round === Math.ceil(TOTAL / 2)) { game.fx.popup('HALFWAY!', CX, H * 0.20, { color: C.gold, size: 32 }); game.audio.play('se_milestone', 0.4); }
+    if (round === Math.ceil(TOTAL / 2)) game.audio.play('se_milestone', 0.4);
     if (!checkEnd()) startRound();
   }
   function onFailRound() {
-    misses++; hitStop = 0.25; shake = 0.2;
+    misses++; hitStop = 0.25;
     game.feedback.bad(CX, EVENTS[round] === 'tap' ? BTN_Y : CY0, { text: 'MISS' });
     round++;
     if (!checkEnd()) startRound();
@@ -138,34 +178,51 @@
   game.onTap(function(x, y) {
     if (state === S.ATTRACT) { game.audio.play('se_coin'); state = S.PLAYING; initGame(); return; }
     if (state === S.RESULT) { state = S.ATTRACT; initGame(); demo.t = 0; return; }
-    if (state !== S.PLAYING || ready > 0 || done || finished || resolved) return;
-    game.audio.play('se_tap', 0.04);
-    if (EVENTS[round] === 'tap') {
-      resolved = true;
-      var ratio = tapT / tapDur;
-      if (ratio >= 0.85 && ratio <= 1.2) onSuccessRound(100, ratio <= 1.05 ? 'PERFECT' : 'GOOD');
-      else onFailRound();
-    }
   });
 
-  game.onPress(function(x, y) {
-    if (state !== S.PLAYING || ready > 0 || done || finished || resolved) return;
-    if (EVENTS[round] !== 'curve') return;
-    if (Math.hypot(x - CURVE_PTS[0].x, y - CURVE_PTS[0].y) <= HALF_C * 1.3) {
-      curveGrab = true; game.audio.play('se_tap', 0.03);
+  game.onPress(function(x, y, id) {
+    if (state !== S.PLAYING || ready > 0 || hitStop > 0 || done || finished || resolved) return;
+    if (EVENTS[round] === 'tap') {
+      if (Math.hypot(x - CX, y - BTN_Y) > 175) return;
+      resolved = true;
+      var ratio = tapT / tapDur;
+      if (ratio >= 0.85 && ratio <= 1.2) {
+        game.audio.tone(523, 0.12, { wave: 'triangle', volume: 0.18 });
+        onSuccessRound(100, ratio <= 1.05 ? 'PERFECT' : 'GOOD');
+      } else onFailRound();
+      return;
+    }
+    var start = CURVE_PTS[0];
+    if (curveId === null && Math.hypot(x - start.x, y - start.y) <= HALF_C) {
+      curveId = id;
+      curveCursorX = x; curveCursorY = y;
     }
   });
-  game.onMove(function(x, y) {
-    if (state !== S.PLAYING || ready > 0 || done || finished || resolved) return;
-    if (EVENTS[round] !== 'curve' || !curveGrab) return;
-    if (Math.random() < 0.06) game.audio.play('se_tap', 0.02);
-    var r = evalCurve(x, y);
-    if (r.dist > HALF_C) { resolved = true; curveGrab = false; onFailRound(); return; }
-    if (r.len > curveProg) curveProg = r.len;
+  game.onMove(function(x, y, id) {
+    if (state !== S.PLAYING || done || resolved || curveId === null || id !== curveId) return;
+    var dx = x - curveCursorX, dy = y - curveCursorY;
+    var steps = Math.max(1, Math.ceil(Math.hypot(dx, dy) / 24));
+    var before = curveProg;
+    for (var i = 1; i <= steps; i++) {
+      var r = evalCurve(curveCursorX + dx * i / steps, curveCursorY + dy * i / steps);
+      if (r.dist > HALF_C) { resolved = true; curveId = null; onFailRound(); return; }
+      curveProg = Math.max(curveProg, r.len);
+    }
     curveCursorX = x; curveCursorY = y;
-    if (curveProg >= CURVE_LEN - 16) { resolved = true; curveGrab = false; onSuccessRound(130, 'NICE'); }
+    if (Math.floor(curveProg / 80) > Math.floor(before / 80)) {
+      game.audio.tone(260 + curveProg, 0.09, { wave: 'triangle', volume: 0.10 });
+    }
+    if (curveProg >= CURVE_LEN - 16) {
+      resolved = true; curveId = null; onSuccessRound(130, 'NICE');
+    }
   });
-  game.onRelease(function(x, y) { if (state === S.PLAYING) { curveGrab = false; game.audio.play('se_tap', 0.02); } });
+  game.onRelease(function(x, y, id) {
+    if (curveId !== null && id === curveId) {
+      curveId = null;
+      curveProg = 0;
+      curveCursorX = CURVE_PTS[0].x; curveCursorY = CURVE_PTS[0].y;
+    }
+  });
 
   function finish() {
     if (done) return;
@@ -186,7 +243,7 @@
       demo.gx = CX + Math.sin(game.time.elapsed * 2.4) * 10;
       demo.gy = BTN_Y + Math.cos(game.time.elapsed * 2) * 8;
       demo.press = ratio > 0.8 && ratio < 1.0;
-      if (demo.press && !demo.did) { demo.did = true; flashHot = 0.15; game.feedback.good(CX, BTN_Y, { text: 'PERFECT', color: C.gold, sound: 'se_good', volume: 0.2 }); }
+      if (demo.press && !demo.did) { demo.did = true; flashHot = 0.15; game.feedback.good(CX, BTN_Y, { text: 'PERFECT', color: C.gold }); }
     } else {
       demo.mode = 'curve';
       var lp = Math.min(1, (cyc - 1.2) / 1.5);
@@ -204,20 +261,22 @@
       demo.gx = px; demo.gy = py;
       demo.press = lp < 1;
       curveCursorX = px; curveCursorY = py; curveProg = target;
-      if (lp >= 1 && !demo.did2) { demo.did2 = true; flashHot = 0.15; game.feedback.good(CX, CY0, { text: 'NICE', color: C.gold, sound: 'se_good', volume: 0.2 }); }
+      if (lp >= 1 && !demo.did2) { demo.did2 = true; flashHot = 0.15; game.feedback.good(CX, CY0, { text: 'NICE', color: C.gold }); }
       if (lp < 0.05) demo.did2 = false;
     }
   }
 
   game.onUpdate(function(dt) {
+    flashHot = Math.max(0, flashHot - dt);
     if (state === S.ATTRACT) {
       if (round === undefined) initGame();
       bg();
       stepDemo(dt);
       if (demo.mode === 'tap') { drawButton(flashHot > 0, tapT / 1.0); drawCurve(false); }
-      else { drawButton(false); drawCurve(flashHot > 0, curveCursorX, curveCursorY); }
+      else { drawButton(false); drawCurve(true, curveCursorX, curveCursorY); }
       drawOperator();
       game.draw.hand(demo.gx, demo.gy, { press: demo.press, scale: 16 });
+      txt(demo.mode === 'tap' ? '光ったボタンを押す' : '緑から黄色までなぞる', CX, H * 0.58, 40, C.white);
       txt(GAME_TITLE, W / 2, H * 0.08, 40, C.white);
       txt('BEST ' + (game.best > 0 ? game.best : '-'), W / 2, H * 0.12, 22, C.gold);
       if (Math.floor(game.time.elapsed * 1.8) % 2 === 0) {
@@ -257,19 +316,18 @@
         if (tapT / tapDur > 1.35 && !resolved) { resolved = true; onFailRound(); }
       } else {
         curveT += dt;
-        if (curveT > CURVE_WINDOW && !resolved) { resolved = true; curveGrab = false; onFailRound(); }
+        if (curveT > CURVE_WINDOW && !resolved) { resolved = true; curveId = null; onFailRound(); }
       }
     }
-    if (flashHot > 0) flashHot -= dt;
-    if (shake > 0) shake -= dt;
 
     bg();
     if (!finished) {
-      if (EVENTS[round] === 'tap') { drawButton(flashHot > 0, tapT / tapDur); drawCurve(false); }
-      else { drawButton(false); drawCurve(flashHot > 0, curveCursorX, curveCursorY); }
+      if (EVENTS[round] === 'tap') { drawButton(flashHot > 0 || (tapT / tapDur >= 0.85 && tapT / tapDur <= 1.2), tapT / tapDur); drawCurve(false); }
+      else { drawButton(false); drawCurve(true, curveCursorX, curveCursorY); }
     } else { drawButton(false); drawCurve(false); }
     drawOperator();
 
+    if (!finished) txt(EVENTS[round] === 'tap' ? '光ったボタンを押す' : '緑から黄色までなぞる', CX, H * 0.58, 40, C.white);
     txt(hits + ' / ' + TOTAL, W / 2, H * 0.06, 30, C.white);
     game.draw.rect(60, 150, W - 120, 16, C.ink, 0.5);
     game.draw.rect(60, 150, (W - 120) * (hits / TOTAL), 16, C.gold);
@@ -277,7 +335,6 @@
   });
 
   game.onStart(function() {
-    game.audio.melody([['D4', 0.2], ['F4', 0.2], ['A4', 0.2], ['D5', 0.4]], { tempo: 136, wave: 'sawtooth', volume: 0.05, loop: true });
     state = S.ATTRACT;
     initGame();
   });

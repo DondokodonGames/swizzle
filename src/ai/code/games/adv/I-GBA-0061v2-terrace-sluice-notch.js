@@ -7,6 +7,7 @@
 // 世界観: 山あいの棚田の水門で、笠をかぶった水番の老人が、軋む水門の輪を一段ずつ締め、下の田があふれる前に上から順に水を止めていく
 // 残るもの: 正誤(CLEAR/GAME OVER) + 締めた段数・滑らせた回数・PERFECT数・スコア
 // スタイル: 8bit HOME
+// @art-direction: water
 
 (function (game) {
   var STYLE = { bg: ['#5cb8ff', '#3a8a3a', '#1c3a1c'], main: ['#8ad84a', '#2a6ad8', '#b86a2a'], accent: ['#f8f8f8', '#e83a3a'] };

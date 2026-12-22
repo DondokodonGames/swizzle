@@ -7,6 +7,7 @@
 // 世界観: 深海探査艇の操縦席で、探査員が左右に往復する読み取り枠に、のぞき窓の外で待つ深海魚の標識を拍の頭で捉えて記録していく
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・読み取った標識の数・PERFECT/GOOD/MISS数・最大コンボ
 // スタイル: NEO-RETRO
+// @art-direction: water
 
 (function(game) {
   var STYLE = { bg: ['#0a1030', '#16406a'], main: ['#2f8f8a', '#bfeedd', '#1b2348'], accent: ['#ff6a1a', '#fff4e0'] };
@@ -234,11 +235,15 @@
   var VX0 = 70, VX1 = 1010, VY0 = 400, VY1 = 1180;
   function drawSea() {
     var e = game.time.elapsed;
-    game.draw.gradient(VY0, VY1, [[0, C.sea], [1, C.deep]]);
-    // 遠くの岩棚(大きいドット)
-    for (var x = VX0; x < VX1; x += DOT * 2) {
-      var hgt = 3 + Math.round(2 * Math.sin(x * 0.013) + Math.sin(x * 0.041));
-      game.draw.rect(x, VY1 - hgt * DOT * 2, DOT * 2, hgt * DOT * 2, C.hull);
+    if (game.draw.hasImage && game.draw.hasImage('scene')) {
+      game.draw.image('scene', 0, VY0, W, VY1 - VY0);
+    } else {
+      game.draw.gradient(VY0, VY1, [[0, C.sea], [1, C.deep]]);
+      // 遠くの岩棚(大きいドット)
+      for (var x = VX0; x < VX1; x += DOT * 2) {
+        var hgt = 3 + Math.round(2 * Math.sin(x * 0.013) + Math.sin(x * 0.041));
+        game.draw.rect(x, VY1 - hgt * DOT * 2, DOT * 2, hgt * DOT * 2, C.hull);
+      }
     }
     // マリンスノー
     for (var i = 0; i < SNOW.length; i++) {
@@ -317,7 +322,11 @@
     }
     var col = R.flash > 0 ? C.cream : C.orange;
     var s = FRAME_HALF, t = 14, l = 44;
-    if (hot) game.draw.rect(x - s, FY - s, s * 2, s * 2, C.orange, 0.3);
+    if (hot) {
+      game.draw.rect(x - s, FY - s, s * 2, s * 2, C.orange, 0.3);
+      game.draw.line(x - 58, FY + s + 62, x + 58, FY + s + 62, C.cream, 9);
+    }
+    if (state === S.PLAYING && !R.over) txt(hot ? '今、標識を読む' : '標識の魚に枠が重なるまで待つ', W / 2, H - 63, 46, C.cream);
     // 四隅の括弧
     game.draw.rect(x - s, FY - s, l, t, col); game.draw.rect(x - s, FY - s, t, l, col);
     game.draw.rect(x + s - l, FY - s, l, t, col); game.draw.rect(x + s - t, FY - s, t, l, col);
@@ -426,9 +435,13 @@
   }
 
   // ── 入力 ───────────────────────────────────────────────
-  game.onTap(function(x, y) {
+  game.onTap(function() {
     if (state === S.ATTRACT) { game.audio.play('se_coin'); state = S.PLAYING; initGame(); return; }
     if (state === S.RESULT) { game.audio.play('se_tap', 0.3); state = S.ATTRACT; initGame(); demo.t = 0; demo.cyc = 0; return; }
+  });
+
+  game.onPress(function() {
+    if (state !== S.PLAYING) return;
     var res = scan();
     if (res === 'locked') {
       game.audio.play('se_tap', 0.2);

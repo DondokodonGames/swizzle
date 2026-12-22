@@ -7,6 +7,7 @@
 // 世界観: 砂に埋もれた遺跡の発掘隊員が、伏せられた紋様タイルを2枚ずつめくって同じ紋様を探し当て、盤面をすべて片付ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 片付けたペア数
 // スタイル: TOON SHADE
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

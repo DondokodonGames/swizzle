@@ -7,6 +7,7 @@
 // 世界観: 夕暮れの海沿いの道を走る二人乗り自転車で、後ろの乗り手が前の乗り手の肩越しの合図に合わせ、食い込んだ拍の一点でペダルを踏み込んで二人の脚をそろえ、岬の灯台まで漕ぎ切る
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・合わせた踏み込みの数・PERFECT/GOOD/MISS数・最大連続
 // スタイル: MODE7 PSEUDO
+// @art-direction: water
 var STYLE = { bg: ['#ffa860', '#5a3a78'], main: ['#3c3e5c', '#2a6aa8', '#7aa848'], accent: ['#ffe84a', '#ff4a62'] };
 
 (function (game) {

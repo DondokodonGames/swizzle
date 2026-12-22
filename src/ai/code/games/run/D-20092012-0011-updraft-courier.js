@@ -7,6 +7,7 @@
 // 世界観: 高層ビルの谷間を行き来する送風ユニット配達員。指先の高さに合わせて上下しながら、迫る看板や配管をかわして荷物を届ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 抜けた障害物帯の数
 // スタイル: TOON SHADE
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;

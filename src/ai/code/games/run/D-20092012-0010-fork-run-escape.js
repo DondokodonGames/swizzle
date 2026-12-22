@@ -1,12 +1,13 @@
 // D-20092012-0010-fork-run-escape.js
 // フォークラン・エスケープ — 追ってくる大きな影から、分かれ道を正しい方向へスワイプして逃げ切る小さな探検者
 // 操作: 分岐点で安全な方の道が光るので、その方向へスワイプして進路を選ぶ
-// 終わり: 規定数(5箇所)の分岐を正しく抜けきれば逃げ切り成功。誤った道へ進めば影に捕まり失敗
+// 終わり: 規定数(5箇所)の分岐を正しく抜けきれば逃げ切り成功。誤った道へ進めば影に捕まり失敗。開始から26秒で時間切れ
 // @mechanic: swipe_direction
 // @theme: fork_run_escape
 // 世界観: 積み木で組まれた立方体の地下遺跡。小さな探検者が、追ってくる巨大な影から分かれ道を選びながら出口まで走り抜ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 抜けた分岐数
 // スタイル: VOXEL BLOCK
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;
@@ -57,7 +58,11 @@
     }
   }
 
+  var ROUND_DEADLINE = 26;
+  var roundTimeLeft;
+
   function initGame() {
+    roundTimeLeft = ROUND_DEADLINE;
     buildForks();
     idx = 0; shadowChase = 0; runnerX = CX;
     done = false; endWait = 0; finished = false;
@@ -161,6 +166,10 @@
       return;
     }
 
+    if (!done) {
+      roundTimeLeft = Math.max(0, roundTimeLeft - dt);
+      if (roundTimeLeft === 0) { ok = false; finish(); }
+    }
     if (done) {
       endWait -= dt;
       if (endWait <= 0) {
@@ -183,6 +192,8 @@
     txt(idx + ' / ' + TOTAL, W / 2, H * 0.06, 32, C.white);
     game.draw.rect(60, 150, W - 120, 16, C.ink, 0.5);
     game.draw.rect(60, 150, (W - 120) * (idx / TOTAL), 16, C.gold);
+    game.draw.rect(52, 16, W - 104, 9, '#182032', 0.6);
+    game.draw.rect(52, 16, (W - 104) * roundTimeLeft / ROUND_DEADLINE, 9, roundTimeLeft <= 5 ? '#f57377' : '#cde9e8');
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.5, 58, C.gold);
   });
 

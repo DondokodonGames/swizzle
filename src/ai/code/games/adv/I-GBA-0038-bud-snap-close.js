@@ -7,6 +7,7 @@
 // 世界観: おもちゃ箱のような庭。次々に開くつぼみを、虫が止まる前に両側からつまんで閉じてあげる花の番人
 // 残るもの: 正誤(CLEAR/GAME OVER) + 閉じられたつぼみの数
 // スタイル: TOON SHADE
+// @art-direction: foliage
 
 (function(game) {
   var W = game.canvas.width;

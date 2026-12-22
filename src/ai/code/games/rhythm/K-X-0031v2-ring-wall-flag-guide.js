@@ -7,6 +7,7 @@
 // 世界観: 円形の城壁に囲まれた町で、小旗を持った観光案内の少女が、城壁の上の円い遊歩道を跳ねる拍に乗って一周し、後ろに続く観光客の列を正門まで連れ帰る
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・灯した灯りの数・PERFECT/GOOD/MISS数・最大連続・残った観光客
 // スタイル: 80s NEON
+// @art-direction: light
 var STYLE = { bg: ['#07031a', '#1a0838'], main: ['#00f0ff', '#ff2bd6', '#ffe14a'], accent: ['#ff7a1a', '#ffffff'] };
 
 (function (game) {
@@ -195,6 +196,7 @@ var STYLE = { bg: ['#07031a', '#1a0838'], main: ['#00f0ff', '#ff2bd6', '#ffe14a'
       lost.push({ x: q.x, y: q.y, vx: (CX - q.x) * 0.35, vy: (CY - q.y) * 0.35, t: 0, c: TOUR_COLS[crew % TOUR_COLS.length] });
     }
     sfx(330, 0.2, { wave: 'sawtooth', volume: 0.05, slide: -200 });
+    if (!demoMode && crew === 0) finish(false);
   }
 
   function finish(ok) {
@@ -302,6 +304,9 @@ var STYLE = { bg: ['#07031a', '#1a0838'], main: ['#00f0ff', '#ff2bd6', '#ffe14a'
       var h = HOUSES[i], col = h.c === 0 ? C.pink + '90' : h.c === 1 ? C.cyan + '80' : C.yel + '70';
       game.draw.rect(h.x - h.s / 2, h.y - h.s / 2, h.s, h.s, C.town, 0.7);
       box(h.x, h.y, h.s, col, 3);
+      var roof = h.s * 0.38;
+      game.draw.line(h.x - roof, h.y + roof, h.x, h.y - roof, '#856890', 3);
+      game.draw.line(h.x, h.y - roof, h.x + roof, h.y + roof, '#856890', 3);
       if ((i + Math.floor(t * 1.5)) % 7 === 0) game.draw.rect(h.x - 5, h.y - 5, 10, 10, C.yel, 0.8);
     }
     ringL(CX, CY, 46, C.cyan, 4, 24);
@@ -383,7 +388,11 @@ var STYLE = { bg: ['#07031a', '#1a0838'], main: ['#00f0ff', '#ff2bd6', '#ffe14a'
       var r = big ? 12 : 7;
       if (on) { game.draw.circle(x, y, r * 2.2, C.yel, 0.18); game.draw.circle(x, y, r, C.yel); }
       else game.draw.circle(x, y, r * 0.7, '#4a3a6a');
-      if (next) ringL(x, y, r + 8 + Math.sin(t * 12) * 3, C.white, 3, 14);
+      if (next) {
+        ringL(x, y, r + 8 + Math.sin(t * 12) * 3, C.white, 3, 14);
+        game.draw.line(x, y, c.x, c.y, C.yel + '75', 4);
+        ringL(c.x, c.y, big ? 23 : 16, C.yel, 4, 16);
+      }
     }
   }
 
@@ -466,6 +475,9 @@ var STYLE = { bg: ['#07031a', '#1a0838'], main: ['#00f0ff', '#ff2bd6', '#ffe14a'
     drawCrew();
     drawGirl();
     drawSwingBar();
+    if (running && !over) {
+      txt(holding ? '灯りの先頭と歩調を合わせる' : '案内係を押さえてなぞる', CX, H * 0.914, 38, C.white);
+    }
     if (judgeT > 0) txt(judgeW, CX, CY + 10, judgeW === 'MISS' ? 80 : 60, judgeC);
   }
 
@@ -483,20 +495,25 @@ var STYLE = { bg: ['#07031a', '#1a0838'], main: ['#00f0ff', '#ff2bd6', '#ffe14a'
     tickWorld(dt);
   }
 
-  game.onPress(function (x, y) {
-    if (state !== S.PLAYING || over || readyT > 0) return;
+  var guideFinger = null, grabDX = 0, grabDY = 0;
+  game.onPress(function (x, y, id) {
+    if (state !== S.PLAYING || over || readyT > 0 || holding) return;
     if (!grab(x, y)) game.audio.tone('C3', 0.06, { wave: 'triangle', volume: 0.06 });
-    else { game.audio.tone('E5', 0.04, { wave: 'square', volume: 0.05 }); moveGuide(x, y); }
+    else {
+      var g = girlXY();
+      guideFinger = id; grabDX = g.x - x; grabDY = g.y - y;
+      game.audio.tone('E5', 0.06, { wave: 'sine', volume: 0.10 });
+    }
   });
-  game.onMove(function (x, y) {
-    if (state !== S.PLAYING || !holding || over || readyT > 0) return;
-    var r = moveGuide(x, y);
+  game.onMove(function (x, y, id) {
+    if (state !== S.PLAYING || !holding || id !== guideFinger || over || readyT > 0) return;
+    var r = moveGuide(x + grabDX, y + grabDY);
     if (r === 'bump') game.fx.burst(x, y, { color: C.bad, count: 5, speed: 160 });
-    else if (r === 'step') game.audio.tone('G4', 0.03, { wave: 'triangle', volume: 0.03 });
+    else if (r === 'step') game.audio.tone(205, 0.06, { wave: 'triangle', volume: 0.07, slide: -29 });
   });
-  game.onRelease(function () {
-    if (state !== S.PLAYING || !holding) return;
-    holding = false;
+  game.onRelease(function (x, y, id) {
+    if (state !== S.PLAYING || !holding || id !== guideFinger) return;
+    holding = false; guideFinger = null;
     if (!over) game.audio.tone('D4', 0.05, { wave: 'triangle', volume: 0.04 });
   });
   game.onTap(function () {

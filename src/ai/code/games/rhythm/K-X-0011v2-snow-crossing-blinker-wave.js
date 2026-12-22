@@ -7,6 +7,7 @@
 // 世界観: 雪の降る夜の街はずれの交差点で、蛍光の上着を着た交通整理の係員が、雪道の奥から次々に近づく車の合図を読み取り、拍に乗って手を払って曲がる・進む・徐行の向きを示して車を通していく
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・通した台数・PERFECT/GOOD/MISS数・最大コンボ
 // スタイル: MODE7 PSEUDO
+// @art-direction: ice
 var STYLE = { bg: ['#1a2440', '#3a4a70'], main: ['#c8d4e8', '#3a3f50', '#e8a030'], accent: ['#ff6a5a', '#f0f0f0'] };
 
 (function(game) {
@@ -193,8 +194,8 @@ var STYLE = { bg: ['#1a2440', '#3a4a70'], main: ['#c8d4e8', '#3a3f50', '#e8a030'
     if (w === 'PERFECT') perfects++; else goods++;
     if (demoMode) game.fx.popup(w, c.x, c.y - 170, { color: C.amber, size: 52 });
     else game.feedback.good(c.x, c.y - 170, { text: w, color: C.amber, size: w === 'PERFECT' ? 56 : 46, count: 12, volume: 0.15 });
-    sfx(880, 0.06, { wave: 'square', volume: 0.05 });
-    sfx(1175, 0.08, { wave: 'square', volume: 0.04 });
+    sfx(690, 0.075, { wave: 'triangle', volume: 0.09, slide: 130 });
+    sfx(1175, 0.12, { wave: 'sine', volume: 0.065 });
     if (!demoMode && combo === 8 && !milestone) {
       milestone = true;
       game.audio.play('se_milestone', 0.5);
@@ -303,6 +304,18 @@ var STYLE = { bg: ['#1a2440', '#3a4a70'], main: ['#c8d4e8', '#3a3f50', '#e8a030'
       // 地平線近くは霧で潰す
       if (dz < 90) game.draw.rect(0, y, W, STEP, C.fog, 0.85 - dz / 110);
     }
+    for (var post = 0; post < 4; post++) {
+      var depth = (post + 1) / 4;
+      var py = HY + (LINE_Y - HY) * depth;
+      var offset = 320 * depth + 24;
+      for (var side = -1; side <= 1; side += 2) {
+        var px = CX + side * offset;
+        var height = 85 * depth + 24;
+        game.draw.line(px, py, px, py - height, '#6d788c', 7 * depth + 2);
+        game.draw.rect(px - 7 * depth, py - height, 14 * depth, 21 * depth, '#d48062');
+        game.draw.rect(px - 7 * depth, py - height, 14 * depth, 6 * depth, '#fff3d9');
+      }
+    }
     // 横断歩道と停止線(拍ごとに光る判定線)
     for (var z = 0; z < 7; z++) game.draw.rect(CX - 300 + z * 92, LINE_Y + 30, 56, 120, C.white, 0.75);
     game.draw.rect(CX - 320, LINE_Y - 14, 640, 28, C.white);
@@ -409,6 +422,12 @@ var STYLE = { bg: ['#1a2440', '#3a4a70'], main: ['#c8d4e8', '#3a3f50', '#e8a030'
     drawWarden();
     drawFlakes(dt);
     drawSignal();
+    if (state === S.PLAYING && !over) {
+      var car = running ? nearCar() : null;
+      var onLine = car && Math.abs(songT - car.at) <= GOOD_W;
+      game.draw.rect(65, H - 115, W - 130, 87, '#141a2c', 0.9);
+      label(onLine ? '今！ 車の合図の向きへ払う' : '停止線で合図の向きへ払う', W / 2, H - 56, 43, onLine ? C.amber : C.white);
+    }
   }
 
   function drawHud() {

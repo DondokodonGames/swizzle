@@ -7,6 +7,7 @@
 // 世界観: 木箱の仕分け台。上から丸・四角・三角のブロックが落ちてくる。台には同じ形の穴が並び、合わない穴に落とすと詰まる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 通した個数 + 連続成功数
 // スタイル: VOXEL BLOCK
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;   // 1080

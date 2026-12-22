@@ -7,6 +7,7 @@
 // 世界観: 夕方の遊園地の噴水広場で、噴水係の少年が床の噴水口から勝手に噴き上がる水をゴムの蓋で一つずつ閉め、来園者の足元が水びたしになる前に広場を静める
 // 残るもの: 正誤(CLEAR/GAME OVER) + 閉めた数・残った蓋・水位%
 // スタイル: 2000s BILLBOARD 3D
+// @art-direction: water
 
 (function(game) {
   var W = game.canvas.width;

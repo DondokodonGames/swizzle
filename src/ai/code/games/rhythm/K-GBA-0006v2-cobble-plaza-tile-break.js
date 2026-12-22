@@ -7,6 +7,7 @@
 // 世界観: 石畳の広場の瓦割り大会で、鉢巻を締めた挑戦者が太鼓の合図に合わせた連打で積んだ瓦を上から割り抜き、段ごとに速まる太鼓に食らいつく
 // 残るもの: 正誤(CLEAR/GAME OVER) + 割った枚数・PERFECT数・最大コンボ・スコア
 // スタイル: 90s PRE-RENDER
+// @art-direction: stone
 (function (game) {
   var W = game.canvas.width;
   var H = game.canvas.height;
@@ -348,7 +349,9 @@
     for (var e = 0; e < 8; e++) {
       var sl = r.tl.slots[si * 8 + e];
       var x = W * 0.13 + e * W * 0.106, big = e % 2 === 0;
-      var col = sl.res === 'perfect' ? GOLD : sl.res === 'good' ? WHITE : sl.res === 'empty' ? '#2a3038' : r.strike ? TILE_L : TILE;
+      var cue = !r.cleared && sl.res === '' && Math.abs(r.songT - sl.t) <= GOODW;
+      if (cue) glow(x, PIP_Y, 68, GOLD, 0.35);
+      var col = cue ? GOLD : sl.res === 'perfect' ? GOLD : sl.res === 'good' ? WHITE : sl.res === 'empty' ? '#2a3038' : r.strike ? TILE_L : TILE;
       game.draw.rect(x - (big ? 38 : 28), PIP_Y - (big ? 38 : 28), big ? 76 : 56, big ? 76 : 56, INK);
       game.draw.rect(x - (big ? 32 : 22), PIP_Y - (big ? 32 : 22), big ? 64 : 44, big ? 64 : 44, col);
     }
@@ -357,6 +360,8 @@
       var px = W * 0.13 + Math.min(7.5, ph) * W * 0.106;
       game.draw.rect(px - 4, PIP_Y - 70, 8, 140, GOLD);
     }
+    if (!r.cleared) txt(r.strike ? '光る拍に合わせて叩く' : '休み · 太鼓の合図を待つ',
+      W / 2, PIP_Y + 160, 40, r.strike ? GOLD : WHITE);
     if (r.judgeT > 0) txt(r.judge, W * 0.5, PIP_Y - 150, 54, r.judge === 'MISS' ? CRIM : r.judge === 'PERFECT' ? GOLD : WHITE);
   }
 

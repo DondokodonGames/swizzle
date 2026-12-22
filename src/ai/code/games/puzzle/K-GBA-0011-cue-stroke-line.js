@@ -7,6 +7,7 @@
 // 世界観: 墨一色の書道道場。太鼓の合図ぴったりに筆を構え、一気に一本の線を引き切る一発勝負
 // 残るもの: 正誤(CLEAR/GAME OVER) + 引き切った本数
 // スタイル: 1BIT INK
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

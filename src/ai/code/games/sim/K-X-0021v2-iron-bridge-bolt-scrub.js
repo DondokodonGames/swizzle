@@ -7,6 +7,7 @@
 // 世界観: 川に架かる古い鉄道の鉄橋の点検で、ヘルメットに反射ベストと安全帯をつけた保線員が、継ぎ目の板のボルトの縁の錆をワイヤーブラシで拍に乗ってこすり落とし、一本ずつゆるめて交換に備える
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・ゆるめたボルトの数・PERFECT/GOOD/MISS数・空こすりの数・最大連続
 // スタイル: 8bit PC MONITOR
+// @art-direction: metal
 var STYLE = { bg: ['#000014', '#00103a'], main: ['#30ffff', '#ffff40', '#ff3030'], accent: ['#ffffff', '#ff40ff'] };
 
 (function (game) {

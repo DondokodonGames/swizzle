@@ -7,6 +7,7 @@
 // 世界観: 夜市の片隅のブリキおもちゃ修理屋が、閉店の鐘までに持ち込まれたゼンマイ鳥・ロボ・オルゴールの不調を見抜いて工具とつなぎ、順番待ちの客を捌き切る
 // 残るもの: 正誤(CLEAR/GAME OVER) + 直した数・最大連続・スコア
 // スタイル: SKEUOMORPH
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;

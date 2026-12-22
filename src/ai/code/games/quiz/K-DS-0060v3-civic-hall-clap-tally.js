@@ -7,6 +7,7 @@
 // 世界観: 市民会館の音楽会で、客席係の少年が通路の後ろに立ち、歌い手に合わせて客席から湧く手拍子の数を数え、静止の合図の拍で記録板の玉を押して拍手の数を書き留める
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・正しく数えた回数・PERFECT/GOOD/MISS数
 // スタイル: HYPERCASUAL 3D
+// @art-direction: wood
 var STYLE = { bg: ['#fbf8f3', '#efe9f4'], main: ['#ff7a6b', '#3fc1b0', '#ffc94a'], accent: ['#6b5bd6', '#2b2a3a'] };
 
 (function(game) {

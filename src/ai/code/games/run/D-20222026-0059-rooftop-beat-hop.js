@@ -7,6 +7,7 @@
 // 世界観: 夜の街並みを飛び越えて進む配達人が、曲の拍に合わせて屋根の継ぎ目を跳び越え、次の屋根へ渡っていく
 // 残るもの: 正誤(CLEAR/GAME OVER) + 拍に合わせて跳べた回数
 // スタイル: HYPERCASUAL 3D
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

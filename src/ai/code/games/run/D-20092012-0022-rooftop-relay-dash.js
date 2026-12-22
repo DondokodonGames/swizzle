@@ -7,6 +7,7 @@
 // 世界観: 夜の下町、崩れゆく屋根伝いを走る飛脚便が、途切れる屋上の隙間を跳びながら終着点まで駆け抜ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 跳び切った屋上数
 // スタイル: TOON SHADE
+// @art-direction: light
 (function(game) {
   var W = game.canvas.width;
   var H = game.canvas.height;

@@ -7,6 +7,7 @@
 // 世界観: 灯り職人見習いが、渡された火だねを素手で持ち続けられない熱さの間はじっと我慢し、冷めた一瞬だけ次の器へ送り出す
 // 残るもの: 正誤(CLEAR/GAME OVER) + 送り出せた回数
 // スタイル: 80s NEON
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

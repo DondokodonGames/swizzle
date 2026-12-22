@@ -7,6 +7,7 @@
 // 世界観: 近未来の前哨基地を無人機で叩く指揮官が、演出だけで描かれる敵防壁灯の残り数をちょうど読み切って撃破信号を送る
 // 残るもの: 正誤(CLEAR/GAME OVER) + 押した回数
 // スタイル: HD POST 3D
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

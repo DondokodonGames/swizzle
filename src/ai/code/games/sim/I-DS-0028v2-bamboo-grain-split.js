@@ -7,6 +7,7 @@
 // 世界観: 竹林の中の籠工房で、籠職人の爺さんが切り出したばかりの青竹を割り台に立て、繊維の筋に沿って一気に刃を走らせ、半分、また半分と籠ひご用の細い割り竹にしていく(割るほど細く、筋もうねる)
 // 残るもの: 正誤(CLEAR/GAME OVER) + 割れた回数・一筆割りの数・スコア
 // スタイル: 2000s BILLBOARD 3D
+// @art-direction: foliage
 
 (function(game) {
   var W = game.canvas.width;

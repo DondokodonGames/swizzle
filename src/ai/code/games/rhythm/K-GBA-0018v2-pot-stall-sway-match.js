@@ -7,6 +7,7 @@
 // 世界観: 市場の鍋修理の露店。職人が梁に吊るして揺らした鍋の響きを聞き比べ、軒の灯が刻む拍と同じ速さで鳴る一つを探し当てて槌で叩く。途中で市場の楽隊の拍子が行進からワルツへ変わる
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・見つけた鍋の数・PERFECT/GOOD/MISS数
 // スタイル: 90s HANDHELD COLOR
+// @art-direction: light
 
 (function(game) {
   var STYLE = { bg: ['#d6cfa8', '#b3ad88'], main: ['#4f5d57', '#a0654a', '#ece5c6'], accent: ['#d9a23f', '#b4473a'] };
@@ -164,12 +165,20 @@
     success(rd, p, ad <= PERFECT_W ? 1 : 2, k);
   }
 
-  function columnAt(x) {
+  function columnAt(x, y) {
     var rd = curRound();
     if (!rd) return -1;
     var m = rd.pots.length, best = -1, bd = W / (m + 1) / 2 + 10;
     for (var i = 0; i < m; i++) { var d = Math.abs(x - rd.pots[i].x0); if (d < bd) { bd = d; best = i; } }
-    return best;
+    if (y >= PAD_Y - 30) return best;
+    var nearest = -1, distance = 92;
+    var lift = Math.max(0, 1 - (clock - rd.s * SPB) / 0.18);
+    for (var j = 0; j < m; j++) {
+      var pos = potPos(rd, rd.pots[j]);
+      var dPot = Math.hypot(x - pos.x, y - (pos.y - lift * 40 + 40));
+      if (dPot < distance) { nearest = j; distance = dPot; }
+    }
+    return nearest;
   }
 
   function finish(ok) {
@@ -266,7 +275,7 @@
   game.onPress(function(x, y) {
     if (state !== S.PLAYING || over || hitStop > 0) return;
     if (y < 380) { game.audio.play('se_tap', 0.1); return; }
-    var col = columnAt(x);
+    var col = columnAt(x, y);
     game.fx.burst(x, y, { color: C.cream, count: 4, speed: 100 });
     if (col < 0) { tone(160, 0.05, { wave: 'square', volume: 0.06 }); return; }
     tapPot(col);
@@ -292,6 +301,16 @@
     // 日よけ(太い縞)とひだ
     for (var s = 0; s < 6; s++) game.draw.rect(s * 180, 236, 180, 140, s % 2 ? C.cream : C.rust);
     for (var c = 0; c < 12; c++) game.draw.circle(45 + c * 90, 376, 45, c % 2 ? C.cream : C.rust);
+    for (var seam = 0; seam < 6; seam++) {
+      var sx = seam * 180;
+      game.draw.line(sx + 6, 236, sx + 18, 390, C.wood2, 3, 0.55);
+      game.draw.line(sx + 154, 236, sx + 171, 389, C.wood2, 3, 0.38);
+    }
+    for (var post = 0; post < 2; post++) {
+      var px = post ? W - 51 : 22;
+      game.draw.rect(px, 420, 29, CRAFT_Y - 360, C.wood2);
+      game.draw.line(px + 6, 425, px + 6, CRAFT_Y + 55, C.wood, 5);
+    }
     // 梁
     game.draw.rect(0, PIVOT_Y - 26, W, 40, C.wood2);
     game.draw.rect(0, PIVOT_Y - 26, W, 10, C.wood);
@@ -358,6 +377,7 @@
     var rd = curRound();
     if (!rd || inSwitch()) {
       roundRect(60, PAD_Y, W - 120, PAD_H, 30, C.ink, 0.35);
+      if (inSwitch()) label('ここから三拍子', W / 2, PAD_Y + PAD_H / 2, 40, C.cream);
       return;
     }
     var m = rd.pots.length, w = W / (m + 1) - 20;
@@ -368,6 +388,7 @@
       roundRect(x + 10, PAD_Y + 10, w - 20, PAD_H - 20, 18, hot ? C.amber : C.wood2);
       game.draw.sprite(POT, POT_PAL, p.x0, PAD_Y + PAD_H / 2, 6, { anchor: 'center' });
     }
+    if (!rd.done && !over) label('灯と同時に鳴った鍋か、その下の台をタップ', W / 2, PAD_Y - 58, 35, C.cream);
     // 灯の拍(パッドの上の帯も光る)。回の終わりの予告は赤
     var warn = warnT > 0 && Math.floor(game.time.elapsed * 10) % 2 === 0;
     game.draw.rect(0, PAD_Y - 30, W, 16, warn ? C.red : C.amber, warn ? 0.9 : lamp * 0.8);

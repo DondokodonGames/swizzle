@@ -7,6 +7,7 @@
 // 世界観: 町役場の窓口で、新米の係員が隣の先輩の押した判子の数を聞き取り、窓口に並ぶ町の人の書類に同じ数だけ拍に乗って判子を押し、卓上ベルを鳴らして書類を返す
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・数ぴったりで返した書類の数・PERFECT/GOOD/MISS数・押した判子の数
 // スタイル: 90s PRE-RENDER
+// @art-direction: wood
 var STYLE = { bg: ['#101014', '#22222a', '#3a3640'], main: ['#b8986a', '#7c8a98', '#dcd6c6'], accent: ['#d8503a', '#5ac4d4'] };
 
 (function(game) {
@@ -109,7 +110,7 @@ var STYLE = { bg: ['#101014', '#22222a', '#3a3640'], main: ['#b8986a', '#7c8a98'
       if (slot === 0) senMarks = [];
       if (slot < n) {
         senStampT = 1; senMarks.push({ i: slot, t: 1 });
-        tone(150, 0.07, { wave: 'square', volume: 0.09 * vol() });
+        tone(225, 0.045, { wave: 'triangle', volume: 0.15 * vol(), slide: -100 });
         tone(80, 0.09, { wave: 'triangle', volume: 0.12 * vol() });
       } else if (slot === n) {
         senBellT = 1;
@@ -183,7 +184,7 @@ var STYLE = { bg: ['#101014', '#22222a', '#3a3640'], main: ['#b8986a', '#7c8a98'
     var r = curRound();
     if (r < 0 || rounds[r].state !== 'active') { tone(110, 0.06, { wave: 'triangle', volume: 0.05 * vol() }); return; } // 吸い取り紙を叩くだけ
     var R = rounds[r];
-    tone(160, 0.07, { wave: 'square', volume: 0.09 * vol() });
+    tone(205, 0.045, { wave: 'triangle', volume: 0.15 * vol(), slide: -95 });
     tone(85, 0.09, { wave: 'triangle', volume: 0.12 * vol() });
     if (R.k >= R.n) { R.marks.push({ i: Math.min(7, R.k), bad: true }); failRound(r); return; } // 押しすぎ
     var off = songT - slotTime(respBar(r), R.k);
@@ -404,6 +405,11 @@ var STYLE = { bg: ['#101014', '#22222a', '#3a3640'], main: ['#b8986a', '#7c8a98'
       var xl = 120 - 120 * p, xr = 960 + 120 * p;
       game.draw.rect(xl, y, xr - xl, 4, Math.floor(y / 24) % 2 === 0 ? C.wood2 : '#523a2c');
     }
+    for (var grain = 0; grain < 24; grain++) {
+      var grainY = y0 + 17 + grain * 22;
+      var grainX = 128 + (grain * 181) % 613;
+      game.draw.line(grainX, grainY, grainX + 118 + grain % 3 * 32, grainY + 2, C.woodHi, 2, 0.48);
+    }
     game.draw.rect(120, y0, 840, 5, C.woodHi);
     game.draw.rect(0, y1, W, 46, C.woodHi);
     game.draw.rect(0, y1, W, 6, C.brassHi, 0.6);
@@ -434,7 +440,9 @@ var STYLE = { bg: ['#101014', '#22222a', '#3a3640'], main: ['#b8986a', '#7c8a98'
     game.draw.rect(x0 + 14, dy - 150 + 16, wDoc, 300, C.ink, 0.4);
     game.draw.rect(x0, dy - 150, wDoc, 300, fl && Math.floor(t * 20) % 2 === 0 ? C.white : C.paper);
     game.draw.rect(x0, dy - 150, wDoc, 6, C.white, 0.6);
-    for (var ln = 0; ln < 3; ln++) game.draw.rect(x0 + 40, dy - 120 + ln * 26, 420 - ln * 90, 10, C.lineGray, 0.6);
+    game.draw.line(x0 + 38, dy - 76, x0 + wDoc - 38, dy - 76, C.lineGray, 2);
+    label('申請書', x0 + 184, dy - 93, 36, C.wood, 'left');
+    label('受付 ' + (r + 1), x0 + wDoc - 42, dy - 93, 31, C.wood, 'right');
     for (var i = 0; i < 8; i++) {
       var bx = boxX(i);
       game.draw.rect(bx - 38, dy - 38, 76, 76, C.paperDk);
@@ -449,8 +457,7 @@ var STYLE = { bg: ['#101014', '#22222a', '#3a3640'], main: ['#b8986a', '#7c8a98'
       } else {
         game.draw.circle(mx, dy, 30, C.red);
         game.draw.circle(mx, dy, 23, C.paper);
-        game.draw.circle(mx, dy, 16, C.red);
-        game.draw.circle(mx, dy, 6, C.paper);
+        label('印', mx, dy + 10, 31, C.red);
       }
     }
     // 判子(次に押す枠の上に構える)
@@ -486,6 +493,7 @@ var STYLE = { bg: ['#101014', '#22222a', '#3a3640'], main: ['#b8986a', '#7c8a98'
     game.draw.rect(BELL_X - 8, BELL_Y - 120 + bl * 18, 16, 40, C.brassDk);
     game.draw.circle(BELL_X, BELL_Y - 124 + bl * 18, 24, C.brass);
     game.draw.circle(BELL_X - 6, BELL_Y - 130 + bl * 18, 8, C.brassHi);
+    label('ベル', BELL_X, BELL_Y + 111, 37, C.white);
     if (bl > 0) {
       game.draw.circle(BELL_X, BELL_Y, 130 + (1 - bl) * 120, C.cyan, 0.25 * bl);
       game.draw.circle(BELL_X, BELL_Y, 90 + (1 - bl) * 80, C.white, 0.2 * bl);
@@ -512,6 +520,11 @@ var STYLE = { bg: ['#101014', '#22222a', '#3a3640'], main: ['#b8986a', '#7c8a98'
     label('BEST ' + prevBest, 50, 164, 30, C.brass, 'left');
     label(cleared + ' / ' + rounds.length, W - 50, 96, 54, C.amber, 'right');
     for (var m = 0; m < MISS_MAX; m++) game.draw.circle(W - 210 + m * 64, 160, 18, m < misses ? C.red : C.lampOff);
+    if (!over) {
+      var bar = Math.floor(tickN / 8);
+      var prompt = bar === 0 ? '先輩と同じ数だけ押す' : bar % 2 ? '先輩の判子を数える' : '灯に合わせて押す・同じ数でベル';
+      label(prompt, W / 2, HUD_H + 52, 43, bar % 2 ? C.cyan : C.brassHi);
+    }
     game.draw.rect(0, HUD_H - 8, W, 8, C.lampOff);
     game.draw.rect(0, HUD_H - 8, W * Math.min(1, songT / slotTime(END_BAR, 0)), 8, C.brass);
   }

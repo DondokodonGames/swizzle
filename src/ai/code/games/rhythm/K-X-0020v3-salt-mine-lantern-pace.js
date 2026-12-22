@@ -7,6 +7,7 @@
 // 世界観: 岩塩を掘る古い坑道の奥で、ヘルメットの坑夫がランタンの灯を細い坑道からはみ出さないよう拍の速さで運び、暗い切羽で待つ仲間に明かりを届ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・届いた木枠の数・PERFECT/GOOD/MISS数・最大連続・残りの灯
 // スタイル: 90s 16bit
+// @art-direction: stone
 var STYLE = { bg: ['#140c1c', '#2a1838'], main: ['#a86a32', '#8a6a78', '#ffd05a'], accent: ['#ff9a2a', '#5ab4ff'] };
 
 (function (game) {
@@ -303,8 +304,21 @@ var STYLE = { bg: ['#140c1c', '#2a1838'], main: ['#a86a32', '#8a6a78', '#ffd05a'
       var y = 250 + i * 118 + Math.sin(t * 0.3 + i) * 5;
       game.draw.rect(0, y, W, 34, i % 2 ? C.strata1 : C.strata2, 0.45);
     }
-    // 遠景2: 古いはりの影
-    for (var b = 0; b < 5; b++) game.draw.rect(b * 240 + 60, 230, 26, 1210, C.ink, 0.25);
+    // Structural timbers and visibly faceted seams of rock salt.
+    for (var b = 0; b < 5; b++) {
+      var x = b * 240 + 60;
+      game.draw.rect(x, 230, 31, 1210, C.ink, 0.38);
+      game.draw.line(x + 4, 241, x + 92, 422, '#5c4653', 11);
+      game.draw.rect(x + 5, 354, 5, 860, '#7e5a62', 0.28);
+    }
+    for (var seam = 0; seam < 7; seam++) {
+      var x = 52 + (seam * 167) % 960, y = 336 + (seam * 157) % 960;
+      for (var shard = 0; shard < 3; shard++) {
+        var sx = x + shard * 23, sy = y + shard * 13;
+        game.draw.line(sx, sy + 31, sx + 11, sy - 17, '#9d8297', 12);
+        game.draw.line(sx + 4, sy + 16, sx + 11, sy - 17, C.salt, 4);
+      }
+    }
     // 塩の結晶のきらめき
     for (var s = 0; s < 26; s++) {
       var sx = (s * 389) % W, sy = 260 + ((s * 547) % 1160);
@@ -465,6 +479,11 @@ var STYLE = { bg: ['#140c1c', '#2a1838'], main: ['#a86a32', '#8a6a78', '#ffd05a'
     drawMiner();
     drawBeatLamps();
     drawRail();
+    if (running && !over) {
+      var silent = isBreakBar(barOf(Math.floor(Math.max(0, songT) / SPB)));
+      var hint = silent ? '音が消えても同じ歩調' : holding ? '一拍で木枠ひとつ' : 'ランタンを押さえて運ぶ';
+      txt(hint, W / 2, H - 43, 39, silent ? C.blue : C.gold);
+    }
     if (judgeT > 0) txt(judgeW, W / 2, ROWS[0] - 100, 64, judgeC);
   }
 
@@ -481,20 +500,24 @@ var STYLE = { bg: ['#140c1c', '#2a1838'], main: ['#a86a32', '#8a6a78', '#ffd05a'
     tickWorld(dt);
   }
 
-  game.onPress(function (x, y) {
-    if (state !== S.PLAYING || over || readyT > 0) return;
-    if (!grab(x, y)) game.audio.tone('C3', 0.06, { wave: 'triangle', volume: 0.06 });
-    else if (holding) moveLamp(x, y);
+  var lampFinger = null, grabDX = 0, grabDY = 0;
+  game.onPress(function (x, y, id) {
+    if (state !== S.PLAYING || over || readyT > 0 || holding) return;
+    if (!grab(x, y)) {
+      game.audio.tone('C3', 0.06, { wave: 'triangle', volume: 0.06 });
+      return;
+    }
+    lampFinger = id; grabDX = lampX - x; grabDY = lampY - y;
   });
-  game.onMove(function (x, y) {
-    if (state !== S.PLAYING || !holding || over || readyT > 0) return;
-    var r = moveLamp(x, y);
-    if (r === 'step') game.audio.tone('G3', 0.05, { wave: 'triangle', volume: 0.06 });
+  game.onMove(function (x, y, id) {
+    if (state !== S.PLAYING || !holding || id !== lampFinger || over || readyT > 0) return;
+    var r = moveLamp(x + grabDX, y + grabDY);
+    if (r === 'step') game.audio.tone('G3', 0.08, { wave: 'triangle', volume: 0.08, slide: -28 });
     else if (r === 'bump') game.fx.burst(lampX, lampY, { color: C.salt, count: 5, speed: 160 });
   });
-  game.onRelease(function () {
-    if (state !== S.PLAYING || !holding) return;
-    holding = false;
+  game.onRelease(function (x, y, id) {
+    if (state !== S.PLAYING || !holding || id !== lampFinger) return;
+    holding = false; lampFinger = null;
     if (!over) game.audio.tone('D4', 0.05, { wave: 'triangle', volume: 0.04 });
   });
   game.onTap(function () {

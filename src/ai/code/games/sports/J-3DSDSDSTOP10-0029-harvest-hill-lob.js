@@ -7,6 +7,7 @@
 // 世界観: 収穫祭の丘で村の投げ手が、麦わらで編んだ草地の的へ布玉を弓なりに放り、向かい風と追い風を読みながら5投で高得点を狙う
 // 残るもの: 正誤(CLEAR/GAME OVER) + 5投の合計点とPERFECT数
 // スタイル: 2000s BILLBOARD 3D
+// @art-direction: foliage
 
 (function (game) {
   var W = game.canvas.width;

@@ -7,6 +7,7 @@
 // 世界観: 石畳の中庭で行われる石はじき勝負。道の途中に構える相手の石を避けながら、自分の石をはじいてゴールの輪へ先に押し込む
 // 残るもの: 正誤(CLEAR/GAME OVER) + 決めたゴール数
 // スタイル: 2000s ARCADE POP
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

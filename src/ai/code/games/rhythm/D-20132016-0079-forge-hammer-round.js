@@ -7,6 +7,7 @@
 // 世界観: 一夜限りの鍛冶場を任された見習い鍛冶師が、火床の輝きに合わせて槌を短く打ち、長く押し込む工程を交互にこなす
 // 残るもの: 正誤(CLEAR/GAME OVER) + 成功させた工程の数
 // スタイル: VOXEL BLOCK
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;
@@ -49,6 +50,10 @@
     game.draw.rect(ANVIL_X - 170, ANVIL_Y - 40, 340, 40, C.anvilTop);
     game.draw.rect(ANVIL_X - 170, ANVIL_Y, 170, 90, C.anvilL);
     game.draw.rect(ANVIL_X, ANVIL_Y, 170, 90, C.anvilR);
+    game.draw.rect(ANVIL_X - 98, ANVIL_Y + 74, 196, 27, '#634658');
+    game.draw.line(ANVIL_X - 105, ANVIL_Y - 37, ANVIL_X - 254, ANVIL_Y - 16, '#9e8391', 19);
+    game.draw.line(ANVIL_X + 103, ANVIL_Y - 33, ANVIL_X + 230, ANVIL_Y - 46, '#9e8391', 19);
+    game.draw.line(ANVIL_X - 149, ANVIL_Y - 43, ANVIL_X + 156, ANVIL_Y - 43, '#d6b2a4', 7);
   }
 
   function newNote(idx) {
@@ -69,7 +74,7 @@
   function judgeGood() {
     hits++; comboJudged++;
     game.feedback.good(ANVIL_X, ANVIL_Y - 30, { text: comboJudged >= 3 ? 'PERFECT' : 'GOOD', color: C.good });
-    game.audio.play('se_good', 0.4);
+    game.audio.tone(166 + comboJudged * 31, 0.17, { wave: 'triangle', volume: 0.18, slide: -67 });
     game.fx.burst(ANVIL_X, ANVIL_Y - 30, { color: C.emberHot, count: 14, speed: 300 });
     hitStop = 0.05;
     if (hits === Math.ceil(TOTAL / 2)) { game.fx.popup('COMBO', ANVIL_X, ANVIL_Y - 260, { color: C.gold, size: 40 }); game.audio.play('se_milestone', 0.35); }
@@ -143,6 +148,11 @@
       game.draw.circle(ANVIL_X, ANVIL_Y - 30, 46 + (n.pressing ? 10 : 0), col, n.resolved ? 1 : glow);
       game.draw.sprite(HAMMER_SPRITE, { '#': C.white }, ANVIL_X - 130, ANVIL_Y - 90 - (n.pressing ? 20 : 0), 18, { anchor: 'center' });
       drawGauge(n);
+      if (!n.resolved) {
+        var release = n.pressing && Math.abs(n.pressT - n.need) < 0.12;
+        var action = n.kind === 'tap' ? '叩く' : release ? '指をはなす' : '長押し';
+        txt(action, ANVIL_X, ANVIL_Y + 247, 46, release || n.kind === 'tap' ? C.gold : C.white);
+      }
     }
   }
 

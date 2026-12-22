@@ -7,6 +7,7 @@
 // 世界観: 夏の家庭菜園で、畑番の少女が畝の穴からぴょこぴょこ顔を出すモグラ人形に玩具の水鉄砲で水を当て、タンクが空になる前に10回命中させる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 命中数と命中率
 // スタイル: HYPERCASUAL 3D
+// @art-direction: foliage
 
 (function(game) {
   var STYLE = { bg: ['#f4fbf6', '#dff3e6', '#c6e8d2'], main: ['#7a5a44', '#4bb3fd'], accent: ['#ff8a5c', '#ffd23f'] };

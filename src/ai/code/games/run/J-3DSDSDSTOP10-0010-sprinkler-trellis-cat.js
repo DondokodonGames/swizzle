@@ -7,6 +7,7 @@
 // 世界観: 屋上菜園の竹やぐらを、見張り番の子猫が回転散水機の水の筋をやり過ごしながら一段ずつ登り、傾いた風見鶏を直しに行く
 // 残るもの: 正誤(CLEAR/GAME OVER) + 登った段数・かすめ回避(NICE)数・スコア
 // スタイル: 8bit HANDHELD
+// @art-direction: foliage
 
 (function (game) {
   var W = game.canvas.width;

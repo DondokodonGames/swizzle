@@ -7,6 +7,7 @@
 // 世界観: 闘技場の裁定人見習いが、双方が掲げる刻印板の数値を瞬時に比べ、勝る方を打ち鳴らして裁定する
 // 残るもの: 正誤(CLEAR/GAME OVER) + 正しく裁定した回数
 // スタイル: 70s MONO
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;

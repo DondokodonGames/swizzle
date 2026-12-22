@@ -7,6 +7,7 @@
 // 世界観: 牧場の干し草小屋で、2階の戸口に立つ牧童が、ポニーに引かれて行き来する荷車の籠へ干し草の束を弧で放り込み、5つの籠を満たす
 // 残るもの: 正誤(CLEAR/GAME OVER) + 入れた籠の数と投げた束の数
 // スタイル: 8bit HOME
+// @art-direction: foliage
 
 (function(game) {
   var STYLE = { bg: ['#5c94fc', '#a4e4fc', '#000000'], main: ['#ac7c00', '#f8d878'], accent: ['#f83800', '#00a800'] };

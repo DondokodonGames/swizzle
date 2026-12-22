@@ -7,6 +7,7 @@
 // 世界観: 夜市の射的台に立つ弓引きが、提灯明かりの的の中心を狙って弦を引き絞り、3射の合計点でその日の腕前を競う
 // 残るもの: 正誤(CLEAR/GAME OVER) + 合計点
 // スタイル: 70s VECTOR
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

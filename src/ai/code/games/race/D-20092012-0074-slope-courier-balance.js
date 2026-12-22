@@ -7,6 +7,7 @@
 // 世界観: 山間の集落へ荷物を届ける自転車配達人。石だらけの急な下り坂を、体重移動だけで転ばずに駆け抜ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 到達した坂の距離%
 // スタイル: MODE7 PSEUDO
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;
@@ -34,8 +35,9 @@
     game.draw.text(str, x, y, { size: sz, color: color, bold: true, align: align || 'center' });
   }
 
-  var RIDER_A = ['..##..', '.####.', '..##..', '#####.', '.#.#..'];
-  var RIDER_B = ['..##..', '.####.', '..##..', '.#####', '..#.#.'];
+  var RIDER_A = ['...kkkk...','..khhhhk..','..kswwsk..','...kssk...','.kkbbbbkk.','ksbbbbbbsk','..kcccck..','...kkkk...','..k....k..'];
+  var riderPalette = { k: '#494154', h: '#db9c69', s: '#e7ad93', w: '#f2e5bf', b: C.jersey, c: '#77979c' };
+  var RIDER_B = ['...kkkk...','..khhhhk..','..kswwsk..','...kssk...','.kkbbbbkk.','ksbbbbbbsk','..kcccck..','...kkkk...','...k..k...'];
 
   var runT, balance, bumps, nextBumpIdx, done, endWait, finished, wobble, milestoneShown;
   var ready, hitStop, shake, scrollOfs;
@@ -64,7 +66,7 @@
   function lean(dir) {
     if (state !== S.PLAYING || ready > 0 || done || finished) return;
     balance += dir * 0.30;
-    game.audio.play('se_tap', 0.15);
+    game.audio.tone(dir < 0 ? 365 : 510, 0.10, { wave: 'triangle', volume: 0.14, slide: 80 });
     game.fx.burst(dir < 0 ? W * 0.18 : W * 0.82, H * 0.85, { color: C.gold, count: 6, speed: 160 });
   }
 
@@ -124,6 +126,9 @@
       var cx = CX + b.side * wRoad * 0.28;
       var blink = Math.floor(game.time.elapsed * 9) % 2 === 0;
       if (blink) game.draw.circle(cx, y, 18 + t * 10, C.bad, 0.85);
+      var size = 12 + t * 21;
+      game.draw.line(cx - size, y + size, cx, y - size, '#745c68', 9);
+      game.draw.line(cx, y - size, cx + size, y + size, '#745c68', 9);
     }
   }
 
@@ -156,7 +161,7 @@
       stepDemo(dt);
       drawRoad(balance, dt);
       for (var i = 0; i < bumps.length; i++) drawBump(bumps[i], dt);
-      game.draw.sprite(Math.floor(elapsed * 6) % 2 === 0 ? RIDER_A : RIDER_B, { '#': C.jersey }, CX + balance * 60, H * 0.86 + Math.sin(elapsed * 2.4) * 6, 18, { anchor: 'center' });
+      game.draw.sprite(Math.floor(elapsed * 6) % 2 === 0 ? RIDER_A : RIDER_B, riderPalette, CX + balance * 60, H * 0.86 + Math.sin(elapsed * 2.4) * 6, 18, { anchor: 'center' });
       game.draw.hand(demo.gx, demo.gy, { press: demo.press, scale: 15 });
       txt(GAME_TITLE, W / 2, H * 0.08, 44, C.white);
       txt('BEST ' + (game.best > 0 ? game.best + '%' : '-'), W / 2, H * 0.12, 24, C.gold);
@@ -193,7 +198,7 @@
       if (ready <= 0) game.audio.play('se_tap');
     } else if (!finished) {
       runT += dt;
-      balance *= 0.985;
+      balance *= Math.exp((Math.abs(balance) > 0.24 ? 0.94 : -1.1) * dt);
       for (var k = 0; k < bumps.length; k++) {
         var b = bumps[k];
         if (!b.hit && runT >= b.t) {
@@ -222,7 +227,7 @@
     bg(elapsed);
     drawRoad(balance, dt);
     if (!finished) for (var m = 0; m < bumps.length; m++) drawBump(bumps[m], dt);
-    game.draw.sprite(Math.floor(elapsed * 6) % 2 === 0 ? RIDER_A : RIDER_B, { '#': C.jersey }, CX + balance * 60, H * 0.86, 18, { anchor: 'center' });
+    game.draw.sprite(Math.floor(elapsed * 6) % 2 === 0 ? RIDER_A : RIDER_B, riderPalette, CX + balance * 60, H * 0.86, 18, { anchor: 'center' });
 
     game.draw.rect(60, 150, W - 120, 16, C.ink, 0.5);
     game.draw.rect(60, 150, (W - 120) * Math.min(1, runT / RUN_TIME), 16, C.gold);
@@ -231,6 +236,11 @@
     game.draw.rect(W * 0.5 - 220, H * 0.78, 440, 20, C.ink, 0.5);
     game.draw.rect(W * 0.5 - 8, H * 0.78, 16, 20, C.white);
     game.draw.circle(W * 0.5 + balance * 200, H * 0.78 + 10, 14, Math.abs(balance) > 0.7 ? C.bad : C.gold);
+    if (Math.abs(balance) >= 0.23 && !finished) {
+      var padX = W * (balance > 0 ? 0.22 : 0.78), padY = H * 0.86;
+      game.draw.line(padX - 32, padY - 23, padX, padY + 9, '#ffe09e', 8);
+      game.draw.line(padX, padY + 9, padX + 32, padY - 23, '#ffe09e', 8);
+    }
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.5, 58, C.gold);
   });
 

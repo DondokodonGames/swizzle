@@ -7,6 +7,7 @@
 // 世界観: 噴煙のおさまった火山の灰の斜面で、観測所の新人研究員が板に乗って滑り降り、突き出た岩の脇すれすれをかすめながら麓の観測小屋へ戻る
 // 残るもの: 正誤(CLEAR/GAME OVER) + かすめ得点・PERFECT数・最接近(cm)
 // スタイル: 90s LOW POLY
+// @art-direction: stone
 var STYLE = { bg: ['#4a4252', '#9a8e92', '#c9bdb0'], main: ['#6e6670', '#3a343e', '#e8e0d4'], accent: ['#ff7a2a', '#3ad0ff'] };
 
 (function (game) {
@@ -141,7 +142,7 @@ var STYLE = { bg: ['#4a4252', '#9a8e92', '#c9bdb0'], main: ['#6e6670', '#3a343e'
         var hit = Math.abs(predictX(tArr, w.dir) - rk.x) < rk.r + RIDER_R;
         if (!rk.warned && hit && tArr <= WARN_T) {
           rk.warned = true;
-          game.audio.tone(740, 0.06, { wave: 'square', volume: 0.05 });
+          game.audio.tone(470, 0.11, { wave: 'triangle', volume: 0.13, slide: -170 });
         }
         rk.hot = hit && tArr <= WARN_T;
         if (rk.p >= 1) { judge(rk); if (w.phase !== 'run') return; }
@@ -282,7 +283,10 @@ var STYLE = { bg: ['#4a4252', '#9a8e92', '#c9bdb0'], main: ['#6e6670', '#3a343e'
     game.draw.line(fx, fy, apx, apy, oc, 1);
     if (rk.hot && !rk.done) {
       // 危険予告: 進路上の地面に赤い印
-      if (hot) game.draw.rect(sx(rk.x, 1) - 40, RY + 40, 80, 10, RED, 0.8);
+      var dangerX = sx(rk.x, 1), width = (rk.r + RIDER_R) * HALF;
+      game.draw.line(dangerX - width, RY + 50, dangerX + width, RY + 50, RED, 7);
+      game.draw.line(dangerX - width, RY + 34, dangerX - width, RY + 66, RED, 7);
+      game.draw.line(dangerX + width, RY + 34, dangerX + width, RY + 66, RED, 7);
     }
   }
 
@@ -294,6 +298,11 @@ var STYLE = { bg: ['#4a4252', '#9a8e92', '#c9bdb0'], main: ['#6e6670', '#3a343e'
     fillTri(x - 90, y + 26 - tilt, x + 90, y + 26 + tilt, x + 90, y + 40 + tilt, hl ? '#ffffff' : SKY);
     fillTri(x - 90, y + 26 - tilt, x + 90, y + 40 + tilt, x - 90, y + 40 - tilt, hl ? '#ffffff' : '#2a8ab0');
     game.draw.line(x - 90, y + 26 - tilt, x + 90, y + 26 + tilt, INK, 2);
+    for (var grit = 0; grit < 7; grit++) {
+      var gx = x - w.dir * ((grit * 29 + game.time.elapsed * 210) % 140);
+      var gy = y + 40 + (grit * 43 + game.time.elapsed * 220) % 93;
+      game.draw.circle(gx, gy, 3 + grit % 4, ASH, 0.45);
+    }
     if (w.phase === 'tumble' || (w.phase === 'over' && !w.won)) {
       var tf = Math.floor(game.time.elapsed * 10) % 2 === 0 ? TUMBLE_A : TUMBLE_B;
       game.draw.sprite(tf, RIDER_PAL, x + 40, y + 10, 12, { anchor: 'center' });

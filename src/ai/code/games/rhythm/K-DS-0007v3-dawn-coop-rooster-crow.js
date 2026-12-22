@@ -7,6 +7,7 @@
 // 世界観: 夜明けの鶏舎で、若い雄鶏が屋根の上の先輩の鳴き声に耳を澄まして息を溜め、鳴き終わりのすぐ後の裏拍で自分の番の声を上げて朝を告げる
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・PERFECT/GOOD/MISS数・鳴き継いだ回数
 // スタイル: 70s MONO
+// @art-direction: light
 var STYLE = { bg: ['#000000', '#0c0c0c'], main: ['#ffffff', '#9a9a9a', '#4a4a4a'], accent: ['#ff9a20', '#30ff60'] };
 
 (function (game) {
@@ -192,6 +193,7 @@ var STYLE = { bg: ['#000000', '#0c0c0c'], main: ['#ffffff', '#9a9a9a', '#4a4a4a'
     var R = curRound();
     yellT = 0.35;
     tone(660, 0.18 + Math.min(1, held / FULL_HOLD) * 0.2, { wave: 'square', volume: 0.06 * vol(), slide: 330 });
+    tone(418, 0.14, { wave: 'triangle', volume: 0.045 * vol(), slide: -92 });
     if (!R || songT < R.start * SPB - 0.25) {
       if (held < MIN_HOLD) return;                 // 息を溜めていない一押しは声にならない
       glareT = 0.6; missCommon(); return;          // 誰も鳴いていない時に鳴いた
@@ -309,6 +311,11 @@ var STYLE = { bg: ['#000000', '#0c0c0c'], main: ['#ffffff', '#9a9a9a', '#4a4a4a'
     for (var p = 0; p < 9; p++) dotLine(80, 780 + p * 70, 1000, 780 + p * 70, 24, 4, C.dark);
     dotLine(80, 740, 80, 1420, 14, 6, C.white);
     dotLine(1000, 740, 1000, 1420, 14, 6, C.white);
+    for (var post = 0; post < 7; post++) {
+      var px = 46 + post * 165;
+      dotLine(px, 1350, px, 1450, 18, 7, C.gray);
+      if (post < 6) dotLine(px, 1370, px + 165, 1370, 19, 4, C.gray);
+    }
     // 巣箱の窓とめんどり(瞬き)
     for (var h = 0; h < 3; h++) {
       var hx = 170 + h * 150, hy = 880;
@@ -361,6 +368,11 @@ var STYLE = { bg: ['#000000', '#0c0c0c'], main: ['#ffffff', '#9a9a9a', '#4a4a4a'
     // 拍のランプ(今の小節の8分)
     var bar = running ? Math.floor(beatN / 4) : 0;
     var R = curRound();
+    var open = R && holding && held >= MIN_HOLD && songT >= R.end * SPB && Math.abs(songT - R.target * SPB) <= GOOD_W;
+    if (state === S.PLAYING && running) {
+      label(open ? '今、指を離す' : holding ? '先輩が鳴き終わるまで押す' : '押して息をためる', W / 2, 1865, 46, C.white);
+      if (open) game.draw.line(435, 1603, 645, 1603, C.white, 9);
+    }
     for (var s = 0; s < 8; s++) {
       var lx = 150 + s * 112, ly = 1700, big = s % 2 === 0, sz = big ? 64 : 40;
       var slotT = (bar * 4 + s * 0.5) * SPB;

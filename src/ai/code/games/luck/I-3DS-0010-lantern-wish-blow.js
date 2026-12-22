@@ -1,12 +1,13 @@
 // I-3DS-0010-lantern-wish-blow.js
 // ウィッシュブリーズ — 夜祭りの提灯守りが息を溜め願い札をちょうど良い強さで空へ吹き上げる
 // 操作: 画面を長押しして息ゲージを溜め、狙いの帯に入ったら指を離して吹く。弱すぎ・溜めすぎは失敗
-// 終わり: 規定回数(2回)、帯の中で離せば成功。帯を外す・溜めすぎて燃えれば失敗
+// 終わり: 規定回数(2回)、帯の中で離せば成功。帯を外す・溜めすぎて燃えれば失敗。開始から26秒で時間切れ
 // @mechanic: hold_charge
 // @theme: lantern_wish_blow
 // 世界観: 夜祭りの提灯守りが、灯芯の願い札に息を吹きかけて空へ舞い上げる。溜めすぎれば札が燃え尽きる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 成功させた回数
 // スタイル: 2000s HANDHELD PASTEL
+// @art-direction: light
 (function(game) {
   var W = game.canvas.width;
   var H = game.canvas.height;
@@ -35,7 +36,9 @@
     game.draw.text(str, x, y, { size: sz, color: color, bold: true, align: align || 'center' });
   }
 
-  var GUARDIAN = ['.###.', '#####', '.###.', '.#.#.'];
+  var GUARDIAN = ['....hhhh....','...hhhhhh...','...hsssh....','....sks.....','....sss.....','...rtttr....','..rrtttrr...','..srtttrs...','...ttttt....','...bb.bb....','..cc...cc...'];
+  var PAL = { h: '#513e5a', s: '#d9a891', k: '#3c3047', r: '#8b6e97', t: '#a47b94', b: '#4e5878', c: '#e5c5aa' };
+  var owner, reason;
 
   function sweetFor(idx) {
     // 2回目は帯が狭くなる(精度プレッシャー)
@@ -46,27 +49,71 @@
 
   function bg() {
     game.draw.gradient(0, H, [[0, C.bg2], [1, C.bg]]);
-    for (var i = 0; i < 20; i++) {
-      var a = (i / 20) * Math.PI * 2 + game.time.elapsed * 0.15;
-      game.draw.circle(CX + Math.cos(a) * 420, H * 0.2 + Math.sin(a) * 120, 3, '#ffffff20');
+    var t = game.time.elapsed;
+    for (var i = 0; i < 32; i++) {
+      var x = i * 173 % W, y = 234 + i * 103 % 630;
+      game.draw.circle(x, y, 2 + i % 3, '#ecdcbc', 0.45);
     }
+    game.draw.circle(W * 0.74, H * 0.23, 79, '#e7d5bd');
+    game.draw.circle(W * 0.766, H * 0.216, 68, C.bg2);
+    for (var roof = 0; roof < 7; roof++) {
+      var rx = roof * 168, ry = H * 0.57 + roof % 3 * 45;
+      game.draw.rect(rx, ry, 154, H * 0.29, '#493952');
+      game.draw.line(rx - 7, ry, rx + 76, ry - 39, '#664b68', 12);
+      game.draw.line(rx + 76, ry - 39, rx + 162, ry, '#664b68', 12);
+      game.draw.rect(rx + 51, ry + 41, 37, 67, '#b78178');
+    }
+    for (var lamp = 0; lamp < 9; lamp++) {
+      var lx = lamp * W / 8 + Math.sin(t + lamp) * 4, ly = H * 0.47 + Math.sin(lamp * Math.PI / 8) * 92;
+      game.draw.circle(lx, ly, 26, '#f2af82', 0.23);
+      game.draw.rect(lx - 12, ly - 15, 24, 32, '#c78a7c');
+    }
+    game.draw.rect(0, H * 0.84, W, H * 0.16, '#392d46');
   }
 
   function drawLantern(lift) {
-    game.draw.circle(CX, CY - lift, 90, C.lanternDark);
-    game.draw.circle(CX, CY - lift, 78, C.lantern);
-    game.draw.sprite(GUARDIAN, { '#': C.gold }, CX, H * 0.72, 24, { anchor: 'center' });
+    var flying = burst > 0 ? (1 - burst) * 370 : 0;
+    var ly = CY - lift;
+    game.draw.circle(CX, ly, 138, '#f6bb83', 0.19);
+    game.draw.rect(CX - 92, ly - 109, 184, 218, '#6f4560');
+    game.draw.rect(CX - 81, ly - 92, 162, 184, '#d99585');
+    game.draw.rect(CX - 62, ly - 79, 124, 158, '#f9ce95');
+    for (var rib = -2; rib <= 2; rib++) game.draw.line(CX + rib * 28, ly - 84, CX + rib * 28, ly + 83, '#bd7e7a', 4);
+    game.draw.line(CX - 84, ly - 103, CX + 84, ly - 103, '#a16c73', 10);
+    game.draw.line(CX, ly + 21, CX, ly + 51, '#937566', 6);
+    var paperX = CX + Math.sin(flying * 0.02) * 46;
+    var paperY = ly + 34 - flying;
+    game.draw.rect(paperX - 17, paperY, 34, 64, reason === '札が燃えた' ? '#6a414e' : '#fff0ce');
+    game.draw.line(paperX - 7, paperY + 13, paperX + 5, paperY + 45, '#ac6b79', 4);
+    game.draw.sprite(GUARDIAN, PAL, CX - 201, H * 0.714, 23, { anchor: 'center' });
   }
 
+  function drawGauge() {
+    var inRange = charge >= sweetLo && charge <= sweetHi;
+    var x = W * 0.2, w = W * 0.6, y = H * 0.615;
+    game.draw.rect(x, y, w, 25, C.gauge);
+    game.draw.rect(x + sweetLo * w, y, (sweetHi - sweetLo) * w, 25, '#a9d8ad');
+    game.draw.rect(x + Math.min(1, charge) * w - 5, y - 9, 10, 43, charge > sweetHi ? C.over : C.gold);
+    if (!done) {
+      var hint = burst > 0 ? '願い札が舞い上がった' : inRange ? 'いま指を離す' : charge > sweetHi ? '息が強すぎる' : '長押しで息をためる';
+      game.draw.rect(W * 0.11, H * 0.815, W * 0.78, 92, '#382d48');
+      txt(hint, CX, H * 0.839, 43, inRange ? '#d5efb8' : C.white);
+    }
+  }
+
+  var ROUND_DEADLINE = 26;
+  var roundTimeLeft;
+
   function initGame() {
+    roundTimeLeft = ROUND_DEADLINE;
     won = 0; done = false; endWait = 0; finished = false;
-    ready = 0.8; hitStop = 0; shake = 0;
+    ready = 0.8; hitStop = 0; shake = 0; owner = null; reason = ''; ok = false;
     charge = 0; holding = false; overWarned = false; burst = 0;
     var sw = sweetFor(0); sweetLo = sw.lo; sweetHi = sw.hi;
   }
 
   function startHold() {
-    if (done || ready > 0 || finished) return;
+    if (done || ready > 0 || finished || hitStop > 0) return;
     holding = true;
   }
 
@@ -90,7 +137,8 @@
       charge = 0; overWarned = false;
     } else {
       hitStop = 0.3;
-      game.feedback.bad(CX, CY, { text: p < sweetLo ? 'WEAK' : 'MISS' });
+      reason = p < sweetLo ? '息が足りなかった' : '息が強すぎた';
+      game.feedback.bad(CX, CY, { text: reason });
       shake = 0.3;
       game.audio.play('se_bad', 0.4);
       ok = false; finished = true; finish();
@@ -101,8 +149,16 @@
     if (state === S.ATTRACT) { game.audio.play('se_coin'); state = S.PLAYING; initGame(); return; }
     if (state === S.RESULT) { state = S.ATTRACT; initGame(); demo.t = 0; return; }
   });
-  game.onPress(function(x, y) { if (state === S.PLAYING) { game.audio.play('se_tap', 0.06); startHold(); } });
-  game.onRelease(function(x, y) { if (state === S.PLAYING) { game.fx.burst(x, y, { color: C.gold, count: 4, speed: 100 }); releaseHold(); } });
+  game.onPress(function(x, y, id) {
+    if (state !== S.PLAYING || owner !== null) return;
+    startHold();
+    if (holding) { owner = id; game.audio.play('se_tap', 0.06); }
+  });
+  game.onRelease(function(x, y, id) {
+    if (state !== S.PLAYING || id !== owner) return;
+    owner = null;
+    releaseHold();
+  });
 
   function finish() {
     if (done) return;
@@ -116,20 +172,21 @@
   function stepDemo(dt) {
     demo.t += dt;
     var cyc = demo.t % 3.4;
-    if (cyc < dt || demo.t <= dt) { charge = 0; var sw = sweetFor(0); sweetLo = sw.lo; sweetHi = sw.hi; }
+    if (cyc < dt || demo.t <= dt) { charge = 0; burst = 0; var sw = sweetFor(0); sweetLo = sw.lo; sweetHi = sw.hi; }
     if (cyc < 2.0) {
       demo.press = true;
-      charge = Math.min(1.05, (cyc / 2.0) * (sweetLo + (sweetHi - sweetLo) * 0.5) / 1);
       charge = (cyc / 2.0) * ((sweetLo + sweetHi) / 2);
     } else if (cyc < 2.15) {
       demo.press = false;
-      if (charge >= sweetLo && charge <= sweetHi) {
+      if (burst <= 0) {
+        burst = 1;
         game.feedback.good(CX, CY, { text: 'NICE', color: C.good });
         game.audio.play('se_powerup', 0.25);
       }
     } else {
       demo.press = false;
     }
+    if (burst > 0) burst -= dt;
   }
 
   game.onUpdate(function(dt) {
@@ -138,9 +195,7 @@
       bg();
       stepDemo(dt);
       drawLantern(charge * 60);
-      game.draw.rect(CX - 140, H * 0.58, 280, 24, C.gauge);
-      game.draw.rect(CX - 140 + (sweetLo * 280), H * 0.58, (sweetHi - sweetLo) * 280, 24, C.sweet, 0.7);
-      game.draw.rect(CX - 140, H * 0.58, Math.min(280, charge * 280), 24, C.gold, 0.9);
+      drawGauge();
       game.draw.hand(demo.gx, demo.gy, { press: demo.press, scale: 15 });
       txt(GAME_TITLE, W / 2, H * 0.08, 44, C.white);
       txt('BEST ' + (game.best > 0 ? game.best : '-'), W / 2, H * 0.12, 24, C.gold);
@@ -157,11 +212,15 @@
       drawLantern(0);
       txt(ok ? 'CLEAR' : 'GAME OVER', W / 2, H * 0.08, 50, ok ? C.good : C.bad);
       txt(won + ' / ' + TOTAL, W / 2, H * 0.13, 32, C.gold);
-      if (!ok) txt('あと' + (TOTAL - won) + '回!', W / 2, H * 0.18, 26, C.white);
+      if (!ok) txt(reason, W / 2, H * 0.18, 26, C.white);
       if (Math.floor(game.time.elapsed * 2) % 2 === 0) txt('TAP TO CONTINUE', W / 2, H * 0.92, 26, C.white);
       return;
     }
 
+    if (!done) {
+      roundTimeLeft = Math.max(0, roundTimeLeft - dt);
+      if (roundTimeLeft === 0) { ok = false; reason = '時間切れ'; finish(); }
+    }
     if (done) {
       endWait -= dt;
       if (endWait <= 0) {
@@ -176,16 +235,18 @@
       if (ready <= 0) game.audio.play('se_tap');
     } else if (!finished) {
       if (holding) {
+        var before = charge;
         charge += dt * 0.5;
+        if (before < sweetLo && charge >= sweetLo) game.audio.tone(829, 0.14, { wave: 'sine', volume: 0.13 });
         // telegraph: 溜めすぎ(燃え尽き)ゾーンに入る0.5〜0.8秒前から警告
         if (charge > sweetHi + 0.08 && !overWarned) {
           overWarned = true;
         }
         if (charge > 1.0) {
-          charge = 1.0;
+          charge = 1.0; reason = '札が燃えた';
           hitStop = 0.35;
           holding = false;
-          game.feedback.bad(CX, CY, { text: 'BURN' });
+          game.feedback.bad(CX, CY, { text: '札が燃えた' });
           shake = 0.35;
           game.audio.play('se_bad', 0.4);
           ok = false; finished = true; finish();
@@ -196,15 +257,12 @@
     if (burst > 0) burst -= dt;
 
     bg();
-    var overDanger = holding && charge > sweetHi;
-    var blink = Math.floor(game.time.elapsed * 12) % 2 === 0;
     drawLantern(charge * 60);
-    game.draw.rect(CX - 140, H * 0.58, 280, 24, C.gauge);
-    game.draw.rect(CX - 140 + (sweetLo * 280), H * 0.58, (sweetHi - sweetLo) * 280, 24, C.sweet, 0.7);
-    if (overDanger && blink) game.draw.rect(CX + sweetHi * 280 - 140, H * 0.58, (1 - sweetHi) * 280, 24, C.over, 0.9);
-    game.draw.rect(CX - 140, H * 0.58, Math.min(280, charge * 280), 24, holding ? C.gold : C.lanternDark, 0.95);
+    drawGauge();
 
     txt(won + ' / ' + TOTAL, W / 2, H * 0.06, 32, C.white);
+    game.draw.rect(52, 16, W - 104, 9, '#182032', 0.6);
+    game.draw.rect(52, 16, (W - 104) * roundTimeLeft / ROUND_DEADLINE, 9, roundTimeLeft <= 5 ? '#f57377' : '#cde9e8');
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.30, 58, C.gold);
   });
 

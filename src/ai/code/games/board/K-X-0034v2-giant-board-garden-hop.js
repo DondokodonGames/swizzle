@@ -7,6 +7,7 @@
 // 世界観: 夏祭りの日の芝生の庭に描かれた巨大な盤面で、駒役の帽子をかぶった子が、マスからマスへ逃げていく光の玉を拍に乗って一マスずつ跳んで追いかけ、庭の端まで追い詰めてつかまえる
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・追いついた回数・PERFECT/GOOD/NICE/MISS数・最大連続
 // スタイル: HYPERCASUAL 3D
+// @art-direction: foliage
 var STYLE = { bg: ['#f6f8fc', '#dfe7f2'], main: ['#ff7a59', '#ffd23f', '#5bc0be'], accent: ['#2d3142', '#ffffff'] };
 
 (function (game) {

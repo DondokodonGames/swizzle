@@ -7,6 +7,7 @@
 // 世界観: 夜市の広場に立つ一座の操り人形師。うろつく観客人形を次々に仲間へ誘いながら、同じ観客を狙うライバル一座の巡回からわずかに出し抜く
 // 残るもの: 正誤(CLEAR/GAME OVER) + 仲間にできた観客数
 // スタイル: 2000s ARCADE POP
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

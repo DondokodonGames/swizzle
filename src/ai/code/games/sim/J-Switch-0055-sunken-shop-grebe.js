@@ -7,6 +7,7 @@
 // 世界観: 洪水で沈んだ川辺の村で、潜りの得意な見習いのカイツブリが、水面の小舟で待つ雑貨屋の主人に頼まれた品を、水底に沈んだ店の棚から一つずつ拾って届ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 届けた数・取り違え数・止まった位置のぴったり度
 // スタイル: HD POST 3D
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;

@@ -7,6 +7,7 @@
 // 世界観: 夜行列車の郵便車で、仕分け係の見習いネズミが、揺れる棚に積まれた同じ包装の小包から、中身が詰まってひと回りふくらんだ速達の箱だけを見抜いて駅ごとに抜き取る
 // 残るもの: 正誤(CLEAR/GAME OVER) + 抜き取った数・PERFECT数
 // スタイル: 80s ISO
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;

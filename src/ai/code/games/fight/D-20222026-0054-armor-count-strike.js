@@ -7,6 +7,7 @@
 // 世界観: 前線に展開した機甲小隊の砲手が、敵機の残り装甲値を読み、光る発砲合図に合わせてちょうどの回数だけ主砲を撃ち抜く
 // 残るもの: 正誤(CLEAR/GAME OVER) + 命中回数
 // スタイル: HD POST 3D
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;

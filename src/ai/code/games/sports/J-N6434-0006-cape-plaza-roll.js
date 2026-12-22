@@ -7,6 +7,7 @@
 // 世界観: 夕暮れの岬に残る古い石畳の広場で灯台守の孫が、海風に流されるのを読みながら鉄球を指ではじき、広場の奥の木の的玉へ3投で寄せきる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 輪に入った投数と最も近い距離
 // スタイル: MODE7 PSEUDO
+// @art-direction: water
 
 (function (game) {
   var W = game.canvas.width;

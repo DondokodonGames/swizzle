@@ -7,6 +7,7 @@
 // 世界観: 夏の庭の土の下に広がるアリの巣で、初めて外回りを任された見習いの働きアリが、入口から女王の部屋までの曲がりくねった通路と脇穴に散らばった砂糖粒や種を拾い集め、雨水がしみ出す前に部屋へ運び込む
 // 残るもの: 正誤(CLEAR/GAME OVER) + 集めた宝の数・当たった数・到着秒
 // スタイル: 8bit HANDHELD
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

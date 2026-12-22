@@ -7,6 +7,7 @@
 // 世界観: 夕暮れの石造りの館の中庭で開かれる演奏会で、ハープ弾きが奥から届く長い音の帯のあいだ弦を引き絞って溜め、音の終わりの拍で一気に弾き放つ。チェロの伴奏が休む小節も自分の拍を保つ
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・弾けた音数・PERFECT/GOOD/MISS数・最大コンボ
 // スタイル: 2000s BILLBOARD 3D
+// @art-direction: stone
 
 (function(game) {
   var STYLE = { bg: ['#4a5a94', '#f29a6b', '#ffd9a8'], main: ['#d9c7a6', '#e0405e', '#3b82d6'], accent: ['#ffd84a', '#ffffff'] };
@@ -262,13 +263,16 @@
   }
 
   // ---- 入力 ----
-  game.onPress(function(x, y) {
-    if (state !== S.PLAYING || over || hitStop > 0) return;
+  var harpFinger = null;
+  game.onPress(function(x, y, id) {
+    if (state !== S.PLAYING || !running || over || hitStop > 0 || pressing) return;
+    harpFinger = id;
     pressDown();
     game.audio.tone(holdIdx >= 0 ? 330 : 220, 0.06, { wave: 'triangle', volume: 0.04, slide: 60 });
   });
-  game.onRelease(function(x, y) {
-    if (state !== S.PLAYING || over) return;
+  game.onRelease(function(x, y, id) {
+    if (state !== S.PLAYING || over || id !== harpFinger) return;
+    harpFinger = null;
     if (!pressing) return;
     var r = pressUp();
     if (r === 'none') game.audio.tone(392, 0.12, { wave: 'triangle', volume: 0.03 });
@@ -336,6 +340,18 @@
         if (bz < 1 || bz > ZMAX) continue;
         game.draw.line(CX - 520 / bz, yOf(bz), CX + 520 / bz, yOf(bz), C.white, 2 + 6 / bz);
       }
+    }
+    // Bands across the colonnade read as arches above the path.
+    for (var bay = 0; bay < 5; bay++) {
+      var ax = 160 + bay * 190, ay = HY - 110;
+      var px = ax - 66, py = ay;
+      for (var arch = 1; arch <= 12; arch++) {
+        var ang = Math.PI + arch * Math.PI / 12;
+        var nx = ax + Math.cos(ang) * 66, ny = ay + Math.sin(ang) * 98;
+        game.draw.line(px, py, nx, ny, '#7d6885', 10);
+        px = nx; py = ny;
+      }
+      game.draw.rect(ax - 15, ay + 12, 30, 30, '#a38c8a', 0.65);
     }
     // 噴水(いちばん奥)
     var fz = ZMAX - 0.3;
@@ -446,6 +462,9 @@
     game.draw.line(440, 1470, 560, 1790, snap ? C.white : C.harpD, 30 * sc);
     game.draw.rect(530, 1774, 150, 26, C.harpD);
     game.draw.circle(440, 1470, 18, fr);
+    game.draw.line(659, 1431, 659, 1773, '#f1bd72', 5);
+    game.draw.line(450, 1467, 648, 1424, '#f1bd72', 5);
+    for (var pin = 0; pin < 8; pin++) game.draw.circle(466 + pin * 24, 1463 - (26 + pin * 24) / 220 * 50, 6, C.gold);
     var n = notes[cur];
     var charge = (n && holdIdx === cur && pressing) ? Math.min(1, n.held / ((n.e - n.s) * SPB)) : 0;
     for (var sI = 0; sI < 8; sI++) {
@@ -480,6 +499,13 @@
     drawCourt();
     drawNotes();
     drawStage();
+    if (running && !over) {
+      var n = notes[cur];
+      var silent = beatN >= 0 && isBreakBeat(beatN);
+      var release = n && pressing && holdIdx === cur && Math.abs(songT - n.e * SPB) <= GOOD_W;
+      var hint = silent ? '伴奏が消えても拍を数える' : release ? '鈴の拍 · 離す' : pressing && holdIdx === cur ? '弦を引いたまま' : '花が届いたら長押し';
+      txt(hint, CX, H * 0.952, 39, release && !silent ? C.gold : C.white);
+    }
     if (judgeT > 0) txt(judgeW, CX, 1120, judgeW === 'MISS' ? 70 : 80, judgeW === 'MISS' ? C.bad : C.gold);
   }
 

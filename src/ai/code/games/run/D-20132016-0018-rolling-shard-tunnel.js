@@ -7,6 +7,7 @@
 // 世界観: 地底を貫く結晶トンネル。転がる鉱石球を指で誘導し、狭まる壁と突き出す岩棚に触れぬよう最深部まで転がしきる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 進んだ秒数
 // スタイル: VOXEL BLOCK
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

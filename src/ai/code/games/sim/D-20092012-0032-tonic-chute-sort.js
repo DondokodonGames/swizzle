@@ -7,6 +7,7 @@
 // 世界観: 薬品工房の集荷シュート。見習いが色違いの雫を漏斗で受け止め、対応する瓶へ振り分けて仕上げる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 回収した雫の数
 // スタイル: PIXEL HD
+// @art-direction: metal
 (function(game) {
   var W = game.canvas.width;
   var H = game.canvas.height;

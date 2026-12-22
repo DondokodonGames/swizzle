@@ -7,6 +7,7 @@
 // 世界観: ハロウィン前夜の仮装用品店で、フェイスペイント係の店員が、そわそわ揺れてくしゃみもする客の子の顔に、お手本カードの模様の輪郭と目鼻の線を指でなぞって一本ずつ描き写していく
 // 残るもの: 正誤(CLEAR/GAME OVER) + 描いた本数・PERFECT数・線の精度%・にじみ数のスコア
 // スタイル: 90s 16bit
+// @art-direction: light
 
 var STYLE = { bg: ['#2b1b4a', '#4a2c6e'], main: ['#ff8c1a', '#7b3fbf', '#ffd9b8'], accent: ['#5dff9e', '#ff3b6b'] };
 
@@ -292,16 +293,20 @@ var STYLE = { bg: ['#2b1b4a', '#4a2c6e'], main: ['#ff8c1a', '#7b3fbf', '#ffd9b8'
   function drawBg() {
     var t = game.time.elapsed;
     // 層1: 店の壁(夕暮れの紫)
-    game.draw.gradient(0, H, [[0, '#1d1236'], [0.35, STYLE.bg[0]], [0.7, STYLE.bg[1]], [1, '#22143a']]);
-    // 層2: 衣装棚のシルエット(帽子・マント・ちょうちん)
-    for (var s = 0; s < 3; s++) {
-      var sy = 300 + s * 330;
-      game.draw.rect(0, sy, W, 16, '#1a0f2e');
-      for (var k = 0; k < 6; k++) {
-        var sx = 70 + k * 190 + (s % 2) * 80;
-        if ((k + s) % 3 === 0) game.draw.sprite(PUMPKIN, PUMP_PAL, sx, sy - 40, 9, { anchor: 'center', alpha: 0.55 + 0.25 * Math.sin(t * 3 + k + s) });
-        else if ((k + s) % 3 === 1) { game.draw.rect(sx - 40, sy - 90, 80, 74, '#3a2260'); game.draw.rect(sx - 52, sy - 22, 104, 8, '#3a2260'); }
-        else { game.draw.rect(sx - 30, sy - 120, 60, 104, '#2e1a4e'); game.draw.rect(sx - 4, sy - 132, 8, 14, '#3a2260'); }
+    if (game.draw.hasImage && game.draw.hasImage('scene')) {
+      game.draw.image('scene', 0, 0, W, H);
+    } else {
+      game.draw.gradient(0, H, [[0, '#1d1236'], [0.35, STYLE.bg[0]], [0.7, STYLE.bg[1]], [1, '#22143a']]);
+      // 層2: 衣装棚のシルエット(帽子・マント・ちょうちん)
+      for (var s = 0; s < 3; s++) {
+        var sy = 300 + s * 330;
+        game.draw.rect(0, sy, W, 16, '#1a0f2e');
+        for (var k = 0; k < 6; k++) {
+          var sx = 70 + k * 190 + (s % 2) * 80;
+          if ((k + s) % 3 === 0) game.draw.sprite(PUMPKIN, PUMP_PAL, sx, sy - 40, 9, { anchor: 'center', alpha: 0.55 + 0.25 * Math.sin(t * 3 + k + s) });
+          else if ((k + s) % 3 === 1) { game.draw.rect(sx - 40, sy - 90, 80, 74, '#3a2260'); game.draw.rect(sx - 52, sy - 22, 104, 8, '#3a2260'); }
+          else { game.draw.rect(sx - 30, sy - 120, 60, 104, '#2e1a4e'); game.draw.rect(sx - 4, sy - 132, 8, 14, '#3a2260'); }
+        }
       }
     }
     // ちょうちんの飾り紐(ゆれる)

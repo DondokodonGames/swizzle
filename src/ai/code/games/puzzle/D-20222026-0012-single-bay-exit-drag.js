@@ -7,6 +7,7 @@
 // 世界観: 立体駐車場の誘導員が、通路をふさいで動けなくなった1台の車を、両脇の駐車列に触れないよう出口ゲートまで手引きする
 // 残るもの: 正誤(CLEAR/GAME OVER) + 進んだ距離割合
 // スタイル: 8bit HOME
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;

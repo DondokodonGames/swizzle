@@ -7,6 +7,7 @@
 // 世界観: 夜更けの寄木細工工房で、見習い職人が師匠のからくり盆の試しを受ける。師匠が玉を忍ばせた秘密箱を盆の四隅で入れ替えるたび、その箱がどの角を渡って最後にどこへ止まったかを、盆のフェルトに指で道筋を描いて答える
 // 残るもの: 正誤(CLEAR/GAME OVER) + 当てた回数・道筋まで完全になぞれたPERFECT数
 // スタイル: SKEUOMORPH
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;

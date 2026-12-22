@@ -1,12 +1,13 @@
 // K-X-0023v2-ferris-wheel-summit-round.js
 // 観覧車の頂上リレー — 中心の灯が1小節で歌った節を、次の1小節でゴンドラの奏者たちが一音ずつ順番に重ねて返す。自分の星のゴンドラが頂上に来た音でだけ鳴らす
-// 操作: 画面のどこでも押すと自分の音を鳴らす(押した瞬間で判定)。1回は2小節: 1小節目は観覧車の中心の灯が節を歌い、上の弧に音の位置が点で並ぶ(点には、その音を返すゴンドラの形=丸・四角・ひし形・自分の星が付く)。2小節目は観覧車が一音ごとに一つずつ回り、頂上に来たゴンドラがその音を返す。星のゴンドラが頂上に着く音の瞬間に押すとPERFECT/GOOD。他のゴンドラの音・中心が歌っている小節・音の無い所で押すと割り込みで崩れてMISS、自分の音を逃してもMISS。頂上に近づくゴンドラは0.4秒前から光って次の番を知らせる。成功が続くほど観覧車の骨組みが一本ずつ灯って音が重なり、MISSで灯が崩れる
+// 操作: スコア欄より下を押すと自分の音を鳴らす(押した瞬間で判定)。1回は2小節: 1小節目は観覧車の中心の灯が節を歌い、上の弧に音の位置が点で並ぶ(点には、その音を返すゴンドラの形=丸・四角・ひし形・自分の星が付く)。2小節目は観覧車が一音ごとに一つずつ回り、頂上に来たゴンドラがその音を返す。星のゴンドラが頂上に着く音の瞬間に押すとPERFECT/GOOD。他のゴンドラの音・中心が歌っている小節・音の無い所で押すと割り込みで崩れてMISS、自分の音を逃してもMISS。頂上に近づくゴンドラは0.4秒前から光って次の番を知らせる。成功が続くほど観覧車の骨組みが一本ずつ灯って音が重なり、MISSで灯が崩れる
 // 終わり: 126BPM・前奏1小節+5往復(10小節・約21秒・自分の音7つ)を MISS 3回以内で終えればCLEAR(判定点+重なりボーナス+残り)。MISS 4回でGAME OVER
 // @mechanic: turn_attack
 // @theme: ferris_wheel_summit_round
 // 世界観: 夜の遊園地の観覧車で、ゴンドラごとに乗り込んだ楽団が、中心の灯の歌った節を頂上に来た順に一音ずつ受け継いで返し、星のゴンドラの奏者は自分のゴンドラが頂上に来た番の音だけを入れる
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・入れられた自分の音の数・PERFECT/GOOD/MISS数・最大の重なり
 // スタイル: 70s VECTOR
+// @art-direction: light
 var STYLE = { bg: ['#000004', '#030318'], main: ['#6ef7ff', '#ffd25a', '#ff6ad5'], accent: ['#ffffff', '#ff4a4a'] };
 
 (function (game) {
@@ -145,8 +146,8 @@ var STYLE = { bg: ['#000004', '#030318'], main: ['#6ef7ff', '#ffd25a', '#ff6ad5'
     var px = CX + Math.cos(th) * R, py = CY + Math.sin(th) * R;
     return { px: px, py: py, x: px, y: py + 66 };
   }
-  function nextFor(g) {
-    for (var j = 0; j < notes.length; j++) if (!notes[j].res && notes[j].g === g && notes[j].t > songT) return notes[j];
+  function nextFor(g, grace) {
+    for (var j = 0; j < notes.length; j++) if (!notes[j].res && notes[j].g === g && notes[j].t >= songT - (grace || 0)) return notes[j];
     return null;
   }
 
@@ -159,7 +160,7 @@ var STYLE = { bg: ['#000004', '#030318'], main: ['#6ef7ff', '#ffd25a', '#ff6ad5'
     score += perfect ? 100 + layer * 12 : 50 + layer * 6;
     youT = 0.5; flash[0] = 0.35;
     say(perfect ? 'PERFECT' : 'GOOD');
-    sfx(n.pitch, 0.3, { wave: 'sine', volume: 0.13 });
+    sfx(n.pitch, 0.34, { wave: 'sine', volume: 0.16 });
     sfx(n.pitch, 0.12, { wave: 'triangle', volume: 0.06 });
     var p = gondolaPos(0, wheelS());
     if (!demoMode) game.feedback.good(p.x, p.y, { text: null, color: AMBER, count: perfect ? 14 : 8, volume: 0.15 });
@@ -291,6 +292,15 @@ var STYLE = { bg: ['#000004', '#030318'], main: ['#6ef7ff', '#ffd25a', '#ff6ad5'
       var sx = (i * 263) % W, sy = 240 + (i * 151) % 1300, tw = 0.3 + 0.3 * Math.sin(t * 2 + i);
       game.draw.line(sx, sy, sx + 3, sy, i % 5 ? WHITE + '80' : CYAN, 3 * tw + 1);
     }
+    // Stall roofs and lit windows read as a fairground behind the wheel.
+    for (var booth = 0; booth < 7; booth++) {
+      var x = 28 + booth * 152, y = H * 0.78 - (booth % 3) * 44;
+      var col = booth % 2 ? '#5c4584' : '#777187';
+      game.draw.rect(x + 12, y - 95, 112, 95, '#221938');
+      poly([[x, y - 96], [x + 65, y - 140], [x + 137, y - 96]], col, 4, false);
+      game.draw.rect(x + 28, y - 70, 24, 40, AMBER, 0.26 + 0.10 * Math.sin(t * 2 + booth));
+      game.draw.rect(x + 77, y - 70, 24, 40, AMBER, 0.31);
+    }
     // 地面・柵・テントの輪郭
     var gy = Math.round(H * 0.82);
     gl(0, gy, W, gy, CYAN, 3);
@@ -327,6 +337,12 @@ var STYLE = { bg: ['#000004', '#030318'], main: ['#6ef7ff', '#ffd25a', '#ff6ad5'
     // 頂上のスポットライト
     gl(CX - 260, 240, CX - 60, CY - R - 10, WHITE, 2);
     gl(CX + 260, 240, CX + 60, CY - R - 10, WHITE, 2);
+    var next = nextFor(0, GOOD_W);
+    var open = running && !over && next && Math.abs(songT - next.t) <= GOOD_W;
+    var top = CY - R;
+    game.draw.line(CX - 88, top + 47, CX - 88, top - 36, open ? AMBER : '#636fa3', 5);
+    game.draw.line(CX + 88, top + 47, CX + 88, top - 36, open ? AMBER : '#636fa3', 5);
+    if (open) game.draw.circle(CX, top, 76, AMBER, 0.15);
     // ゴンドラ
     for (var g = 0; g < 4; g++) drawGondola(g, s);
   }
@@ -424,6 +440,12 @@ var STYLE = { bg: ['#000004', '#030318'], main: ['#6ef7ff', '#ffd25a', '#ff6ad5'
     drawStaff();
     drawWheel();
     drawPortrait();
+    if (running && !over && songT >= firstBar * BAR) {
+      var next = nextFor(0, GOOD_W);
+      var open = next && Math.abs(songT - next.t) <= GOOD_W;
+      var phase = isCallNow() && !open ? '中心の音を聴く' : open ? '星の番 · 押す' : '星が頂上に来るまで待つ';
+      txt(phase, 420, H * 0.899, 40, open ? AMBER : WHITE);
+    }
     if (judgeT > 0) txt(judgeW, CX, CY + 16, judgeW === 'MISS' ? 76 : 62, judgeW === 'MISS' ? RED : AMBER);
   }
 

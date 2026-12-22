@@ -7,6 +7,7 @@
 // 世界観: 静かな茶室。見習いが客人の湯呑みに湯を注ぐ。溢れさせても注ぎ足りなくても作法違反になる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 注いだ量(目標との差)
 // スタイル: 1BIT INK
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;

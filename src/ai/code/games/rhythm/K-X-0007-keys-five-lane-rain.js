@@ -7,6 +7,7 @@
 // 世界観: 灯りの鍵盤楽器。5本のレーンを音符が絶え間なく降り注ぎ、奏者は鍵盤に重なる刹那を狙って押さえ続ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 押さえられた音符数
 // スタイル: PIXEL HD
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;
@@ -26,6 +27,8 @@
   var LANE_W = W / LANES;
   var HIT_Y = H * 0.72;
   var TOTAL = 10;
+  var HIT_PHASE = 0.83;
+  var KEY_NOTES = [262, 330, 392, 440, 523];
   var MISS_LIMIT = 3;
 
   var S = { ATTRACT: 0, PLAYING: 1, RESULT: 2 };
@@ -38,8 +41,8 @@
   }
 
   var NOTE_SPRITE = ['.###.', '#####', '#####', '.###.'];
-  var KEYBOT_A = ['.##.', '####', '.##.', '#..#'];
-  var KEYBOT_B = ['.##.', '####', '.##.', '.##.'];
+  var ORGANIST = ['..hhhhhh..','.hhhhhhhh.','..ssksks..','..ssssss..','.bbbbbbbb.','bbbgwgbbbb','bbbbbbbbbb','.bb....bb.','ddd....ddd'];
+  var ORGANIST_PAL = { h: '#3c344b', s: '#e0ac91', k: '#212239', b: '#496a81', g: '#cfbb7a', w: '#f4eed9', d: '#242837' };
 
   function laneX(i) { return LANE_W * i + LANE_W / 2; }
 
@@ -48,19 +51,31 @@
     for (var i = 0; i < LANES; i++) {
       game.draw.rect(LANE_W * i, H * 0.16, LANE_W - 6, H * 0.66, i % 2 === 0 ? C.laneA : C.laneB, 0.7);
     }
-    // 常時アニメ(ATTRACTが静止して見えないようにする明滅)
-    var pulse = 0.5 + 0.5 * Math.sin(game.time.elapsed * 1.9);
-    game.draw.rect(0, 0, W, H, C.n3, 0.015 + 0.03 * pulse);
+    for (var pipe = 0; pipe < LANES; pipe++) {
+      var px = laneX(pipe);
+      var top = H * 0.21 + Math.abs(2 - pipe) * 71;
+      game.draw.rect(px - 36, top, 72, HIT_Y - top, '#3d5367', 0.65);
+      game.draw.rect(px - 30, top + 5, 16, HIT_Y - top - 5, '#6e8d9b', 0.48);
+      game.draw.rect(px - 45, top, 90, 13, '#8a9c9d');
+      game.draw.rect(px - 26, top + 62, 52, 20, C.ink, 0.7);
+    }
+    game.draw.rect(0, HIT_Y + 54, W, H - HIT_Y - 54, '#281f2c');
+    for (var seam = 0; seam < 5; seam++) {
+      game.draw.line(0, HIT_Y + 75 + seam * 82, W, HIT_Y + 75 + seam * 82, '#62434b', 3);
+    }
+    game.draw.sprite(ORGANIST, ORGANIST_PAL, W / 2 - 320, H * 0.89, 15, { anchor: 'center' });
   }
 
   function drawKeys(litLane, flash) {
+    game.draw.line(0, HIT_Y, W, HIT_Y, C.white, 5);
     for (var i = 0; i < LANES; i++) {
-      var lit = litLane === i;
-      game.draw.rect(LANE_W * i + 6, HIT_Y - 8, LANE_W - 18, 60, lit && flash ? C.keyLit : C.key, 1);
-      game.draw.rect(LANE_W * i + 6, HIT_Y - 8, LANE_W - 18, 10, LANE_COL[i], 0.9);
+      var lit = litLane === i && flash;
+      var x = LANE_W * i + 8;
+      game.draw.rect(x, HIT_Y + 4, LANE_W - 16, 118, '#746b79');
+      game.draw.rect(x + 6, HIT_Y + 10, LANE_W - 28, 88, lit ? C.keyLit : '#d6cbd2');
+      game.draw.rect(x + 6, HIT_Y + 8, LANE_W - 28, 15, LANE_COL[i]);
+      txt(String(i + 1), laneX(i), HIT_Y + 77, 46, C.key);
     }
-    var frame = Math.floor(game.time.elapsed * 4) % 2 === 0 ? KEYBOT_A : KEYBOT_B;
-    game.draw.sprite(frame, { '#': C.white }, W * 0.5, H * 0.10, 18, { anchor: 'center' });
   }
 
   var round, note, cleared, misses, done, endWait, finished;
@@ -78,15 +93,16 @@
   }
 
   function tryPress(lane) {
-    if (!note || note.resolved || ready > 0 || done || finished) return;
+    if (!note || note.resolved || ready > 0 || hitStop > 0 || done || finished) return;
     note.resolved = true;
-    var correct = lane === note.lane;
+    var onBeat = note.t >= note.dur * HIT_PHASE;
+    var correct = onBeat && lane === note.lane;
     flashLane = lane; flashT = 0.12;
     hitStop = correct ? 0.06 : 0.25;
     if (correct) {
       cleared++;
       game.feedback.good(laneX(lane), HIT_Y, { text: 'NICE', color: C.good });
-      game.audio.play('se_good', 0.35);
+      game.audio.tone(KEY_NOTES[lane], 0.18, { wave: 'triangle', volume: 0.15 });
       if (!milestoneShown && cleared >= Math.ceil(TOTAL / 2)) {
         milestoneShown = true;
         game.fx.popup(cleared + ' / ' + TOTAL, W / 2, H * 0.28, { color: C.gold, size: 36 });
@@ -94,7 +110,7 @@
       }
     } else {
       misses++;
-      game.feedback.bad(laneX(lane), HIT_Y, { text: 'MISS' });
+      game.feedback.bad(laneX(lane), HIT_Y, { text: onBeat ? 'MISS' : '早い' });
       shake = 0.18;
       game.audio.play('se_bad', 0.3);
     }
@@ -126,7 +142,8 @@
   function drawNote(k) {
     if (!k) return;
     var p = Math.min(1, k.t / k.dur);
-    var y = H * 0.18 + (HIT_Y - H * 0.18) * p;
+    var y = H * 0.18 + (HIT_Y - H * 0.18) * Math.min(1, p / HIT_PHASE);
+    if (!k.resolved && p >= HIT_PHASE) game.draw.circle(laneX(k.lane), HIT_Y, 53, LANE_COL[k.lane], 0.31);
     game.draw.sprite(NOTE_SPRITE, { '#': LANE_COL[k.lane] }, laneX(k.lane), y, 12, { anchor: 'center' });
   }
 
@@ -138,7 +155,7 @@
     if (!note) note = newNote();
     note.t += dt;
     var p = note.t / note.dur;
-    if (p > 0.62 && !note.resolved) {
+    if (p >= HIT_PHASE && !note.resolved) {
       note.resolved = true;
       flashLane = note.lane; flashT = 0.12;
       game.feedback.good(laneX(note.lane), HIT_Y, { text: 'NICE', color: C.good });
@@ -216,6 +233,7 @@
     for (var m = 0; m < MISS_LIMIT; m++) {
       game.draw.circle(W - 60 - m * 30, 140, 9, m < misses ? C.bad : '#ffffff30');
     }
+    if (!done) txt('音符が線に来たらタップ', W / 2 + 154, H * 0.88, 39, C.white);
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.40, 56, C.gold);
   });
 

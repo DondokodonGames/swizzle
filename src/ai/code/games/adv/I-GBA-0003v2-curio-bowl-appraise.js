@@ -7,6 +7,7 @@
 // 世界観: 古道具市の露店で、目利きの古物商が鑑定札の写し絵を手がかりに、並んだ写し物の茶碗から本物の一碗だけを探し当てて買い付ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 見抜いた数と残り時間ボーナス
 // スタイル: 70s MONO
+// @art-direction: wood
 
 (function (game) {
   var W = game.canvas.width, H = game.canvas.height;

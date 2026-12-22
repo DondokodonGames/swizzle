@@ -7,6 +7,7 @@
 // 世界観: 干上がった塩湖に残る丸い塩の台地で、帆走車乗りの見習いが自分の車をはじいて滑らせ、台地に居座るほかの帆走車を縁から塩原へ突き落とす。夕風の大会で最後まで台地に残るための一押し勝負
 // 残るもの: 正誤(CLEAR/GAME OVER) + 落とした台数・連続落とし(NICE)数・自分の落下回数
 // スタイル: 2000s BILLBOARD 3D
+// @art-direction: water
 
 (function(game) {
   var W = game.canvas.width;

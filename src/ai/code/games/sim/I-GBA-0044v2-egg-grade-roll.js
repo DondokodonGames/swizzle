@@ -7,6 +7,7 @@
 // 世界観: 朝の養鶏場の選卵台で、選卵係が鶏小屋の口から2列で転がってくる卵を見比べ、わずかに大きいほうだけをL玉のかごへすくい上げて選り分ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア(正しく選んだ組数と早取りボーナス)
 // スタイル: 8bit HOME
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;

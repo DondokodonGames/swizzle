@@ -7,6 +7,7 @@
 // 世界観: 科学館の吹き抜けホールで、天井から吊られた大振り子の実演を任された解説員が、床の真鍮の印の真上に玉が来た一瞬だけ手を出してぴたりと止め、見学の子どもたちを驚かせる
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・止めた本数・PERFECT数・MISS数
 // スタイル: HD POST 3D
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;

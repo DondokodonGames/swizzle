@@ -7,6 +7,7 @@
 // 世界観: 霧の朝の河口の渡し場で、渡し守が桟橋につないだ舟に座り、左手で舟縁を拍ごとに叩いて刻みながら右手で食い込む拍だけ呼び太鼓を打って、対岸に散らばる客を一人ずつ桟橋へ呼び集める
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・舟縁と太鼓それぞれの成功数・PERFECT/GOOD/MISS数・最大コンボ・集まった客の数
 // スタイル: 1BIT INK
+// @art-direction: water
 
 (function (game) {
   var STYLE = { bg: ['#f2efe6', '#f2efe6'], main: ['#141414', '#f2efe6', '#141414'], accent: ['#141414', '#f2efe6'] };
@@ -281,6 +282,11 @@
       var wx = ((w * 230 + t * (50 + w * 8)) % 1300) - 140;
       game.draw.rect(wx, 1000 + w * 28, 160 - w * 12, 8, PAPER);
     }
+    for (var reed = 0; reed < 22; reed++) {
+      var rx = 8 + reed * 49;
+      var ry = 974 + reed % 4 * 6;
+      game.draw.line(rx, ry, rx + (reed % 2 ? 10 : -9), ry - 20 - reed % 3 * 7, INK, 3);
+    }
     // 桟橋と集まった客
     game.draw.rect(0, 1168, W, 16, INK);
     game.draw.rect(0, 1184, W, 40, PAPER);
@@ -342,6 +348,10 @@
     game.draw.rect(60, 1380, 960, 18, INK);
     game.draw.line(60, 1388, 0, 1300, INK, 18);
     game.draw.line(1020, 1388, 1080, 1300, INK, 18);
+    for (var plank = 0; plank < 5; plank++) {
+      var py = 1321 + plank * 12;
+      game.draw.line(28 + plank * 8, py, W - 28 - plank * 8, py, INK, 3);
+    }
     // 渡し守
     var bob = stopT > 0 ? 0 : beatPulse * 10 + Math.sin(t * 1.5) * 3;
     var art = oopsT > 0 ? MAN_OOPS : (rimArm > 0 || drumArm > 0) ? MAN_SHOUT : MAN;
@@ -415,6 +425,10 @@
     drawLandscape();
     drawClock();
     drawFerry();
+    if (state === S.PLAYING && !over) {
+      txt('□ 舟縁', RIM_X, H * 0.953, 38, INK);
+      txt('○ 太鼓', DRUM_X, H * 0.953, 38, INK);
+    }
     if (judgeT > 0) txt(judgeW, judgeX, judgeY, judgeW === 'MISS' ? 70 : 60, INK);
   }
 

@@ -7,6 +7,7 @@
 // 世界観: 石窯が並ぶピザ店の仕込み場で、生地職人が宙に放った生地の弧を読み、落ちる先の台で受けては次の台へ放って回していく
 // 残るもの: 正誤(CLEAR/GAME OVER) + 受けた数・裏拍で受けた数・PERFECT数・最大コンボ・スコア
 // スタイル: 90s LOW POLY
+// @art-direction: stone
 (function (game) {
   var STYLE = { bg: ['#2a1a18', '#6a3a26'], main: ['#f2deb0', '#d8d2c6', '#b8502a'], accent: ['#ffb030', '#5ad0e0'] };
   var W = game.canvas.width;

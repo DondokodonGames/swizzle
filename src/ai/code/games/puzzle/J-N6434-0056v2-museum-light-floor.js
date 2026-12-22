@@ -7,6 +7,7 @@
 // 世界観: 休日の科学館の展示ホールで、新人の解説員が六角パネルの光る床の展示が灯った順番を覚え、ベンチで見学する子どもたちの前で同じ順にぴょんぴょん踏んで床を鳴らしてみせる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 正しく踏んだ枚数・ためらわず踏めたPERFECT数・残り秒スコア
 // スタイル: 2000s HANDHELD PASTEL
+// @art-direction: light
 var STYLE = { bg: ['#fde8f0', '#e6f0ff'], main: ['#ffb3d1', '#9fe0d0', '#c8b8ff'], accent: ['#ffd76a', '#ff7a8a'] };
 
 (function(game) {

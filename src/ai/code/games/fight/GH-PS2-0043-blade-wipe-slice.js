@@ -7,6 +7,7 @@
 // 世界観: 夜番の剣士。次々と迫る覆面の刺客を、間合いに入る前に斬る。刃を拭う手間を怠ると視界が滲む
 // 残るもの: 正誤(CLEAR/GAME OVER) + 斬った人数
 // スタイル: TOON SHADE
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;   // 1080

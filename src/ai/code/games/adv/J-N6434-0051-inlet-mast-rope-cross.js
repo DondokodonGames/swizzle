@@ -7,6 +7,7 @@
 // 世界観: 嵐の翌朝の漁村で網元の見習いの少女が、沈みかけた船の帆柱の間に垂れた綱を振り子のように渡り、トゲフグの群れる入り江に落ちずに対岸の網小屋へ浮き玉を届ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 渡った本数と残り時間のスコア
 // スタイル: 8bit HANDHELD
+// @art-direction: water
 var STYLE = { bg: ['#9bbc0f', '#8bac0f'], main: ['#306230', '#0f380f', '#8bac0f'], accent: ['#9bbc0f', '#0f380f'] };
 
 (function(game) {

@@ -7,6 +7,7 @@
 // 世界観: 中庭で自主練に励む見習いの跳び手が、振り子状に揺れる縄が足元の窓に重なる一瞬だけを狙って跳び続け、縄に引っかからず回数を重ねる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 跳び越えた回数
 // スタイル: SKEUOMORPH
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

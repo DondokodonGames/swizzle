@@ -7,6 +7,7 @@
 // 世界観: 古い無線局の送信室で、ヘッドホンの通信士が周波数のつまみを三拍子の速さで左右の止めのあいだに振り、観測窓の道筋どおりに拍ごとの目盛りへ合わせて夜の放送の波を整える
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・PERFECT/GOOD/MISS数・最大連続・PERFECT率
 // スタイル: 2000s HANDHELD PASTEL
+// @art-direction: water
 var STYLE = { bg: ['#fdf0f4', '#e6f0fb'], main: ['#a8d8c8', '#f7b9c4', '#b9c8f0'], accent: ['#7a6a8a', '#ffffff'] };
 
 (function(game) {
@@ -25,6 +26,7 @@ var STYLE = { bg: ['#fdf0f4', '#e6f0fb'], main: ['#a8d8c8', '#f7b9c4', '#b9c8f0'
   var SPB = 60 / BPM;
   var BAR = 3;
   var STOP = 120;
+  var STOP_TOL = 3; // Endpoints can fall between consecutive input frames.
   var PERFECT_W = 0.07, GOOD_W = 0.15;
   var HOLD_TOL = 24;
   var MISS_MAX = 4;
@@ -209,7 +211,7 @@ var STYLE = { bg: ['#fdf0f4', '#e6f0fb'], main: ['#a8d8c8', '#f7b9c4', '#b9c8f0'
       if (songT < bt - SPB) break;
       var crossed = false, tc = songT;
       if (e.stop) {
-        crossed = e.dir > 0 ? cur >= STOP - 1 : cur <= -STOP + 1;
+        crossed = e.dir > 0 ? cur >= STOP - STOP_TOL : cur <= -STOP + STOP_TOL;
       } else if (e.dir > 0 ? (prv < e.ang && cur >= e.ang) : (prv > e.ang && cur <= e.ang)) {
         crossed = true;
         var span = cur - prv;
@@ -316,7 +318,7 @@ var STYLE = { bg: ['#fdf0f4', '#e6f0fb'], main: ['#a8d8c8', '#f7b9c4', '#b9c8f0'
 
   game.onPress(function(x, y, id) {
     soundOn = true;
-    if (state !== S.PLAYING || over) return;
+    if (state !== S.PLAYING || over || grab) return;
     var r = Math.hypot(x - KX, y - KY);
     if (y > BOT.y && r > 50 && r < 470) {
       grab = { id: id };
@@ -327,13 +329,16 @@ var STYLE = { bg: ['#fdf0f4', '#e6f0fb'], main: ['#a8d8c8', '#f7b9c4', '#b9c8f0'
     }
   });
   game.onMove(function(x, y, id) {
-    if (!grab || state !== S.PLAYING || over) return;
+    if (!grab || id !== grab.id || state !== S.PLAYING || over) return;
+    if (Math.hypot(x - KX, y - KY) < 50) { grab.centered = true; return; }
+    if (grab.centered) { lastFA = fingerAng(x, y); grab.centered = false; return; }
     var snd = turnTo(x, y);
     if (snd === 2) game.audio.tone(120, 0.06, { wave: 'square', volume: lvl(0.08) });
-    else if (snd === 1) game.audio.tone(1400, 0.012, { wave: 'square', volume: lvl(0.025) });
+    else if (snd === 1) game.audio.tone(760 + dial * 2.2, 0.035, { wave: 'triangle', volume: lvl(0.05) });
   });
   game.onRelease(function(x, y, id) {
-    if (grab && state === S.PLAYING) game.audio.tone(660, 0.03, { wave: 'sine', volume: lvl(0.04) });
+    if (!grab || id !== grab.id) return;
+    if (state === S.PLAYING) game.audio.tone(660, 0.03, { wave: 'sine', volume: lvl(0.04) });
     grab = null;
   });
   game.onTap(function(x, y) {
@@ -377,6 +382,13 @@ var STYLE = { bg: ['#fdf0f4', '#e6f0fb'], main: ['#a8d8c8', '#f7b9c4', '#b9c8f0'
     blob(70, ry, 940, rh, 28, C.lav, 0.55);
     blob(96, ry + 20, 340, 220, 22, C.night);
     for (var s = 0; s < 12; s++) game.draw.circle(110 + (s * 71) % 320, ry + 40 + (s * 37) % 150, 4, C.white, 0.5 + 0.5 * Math.sin(t * 2 + s));
+    for (var ridge = 0; ridge < 16; ridge++) {
+      var rx = 104 + ridge * 20;
+      var h = 22 + (ridge * 17) % 51;
+      game.draw.rect(rx, ry + 226 - h, 20, h, '#5c709d');
+      if (ridge % 3 === 0) game.draw.rect(rx + 4, ry + 210 - h, 5, 7, C.butter, 0.65);
+    }
+    game.draw.rect(188, ry + 25, 8, 208, '#a8aada');
     // アンテナ塔(格子)
     var mx = 330;
     game.draw.line(mx - 40, ry + 236, mx, ry + 40, C.ink, 4);
@@ -395,6 +407,15 @@ var STYLE = { bg: ['#fdf0f4', '#e6f0fb'], main: ['#a8d8c8', '#f7b9c4', '#b9c8f0'
       var vx = 700 + v * 72;
       game.draw.circle(vx, ry + 180, 26, C.butter, 0.45 + beatGlow * 0.5);
       game.draw.circle(vx, ry + 180, 14, C.white, 0.6 + beatGlow * 0.4);
+    }
+    for (var slot = 0; slot < 7; slot++) {
+      game.draw.rect(678 + slot * 40, ry + 134, 24, 7, C.deep, 0.38);
+      game.draw.rect(678 + slot * 40, ry + 146, 24, 7, C.deep, 0.26);
+    }
+    for (var tick = -4; tick <= 4; tick++) {
+      var a = tick * 0.22;
+      game.draw.line(810 + Math.sin(a) * 72, ry + 120 - Math.cos(a) * 72,
+        810 + Math.sin(a) * 61, ry + 120 - Math.cos(a) * 61, C.deep, 3);
     }
     // 送信機のメーター(針はつまみと同じ角度)
     var mrad = dial * Math.PI / 180 * 0.5;
@@ -459,6 +480,12 @@ var STYLE = { bg: ['#fdf0f4', '#e6f0fb'], main: ['#a8d8c8', '#f7b9c4', '#b9c8f0'
     }
     game.draw.line(SCOPE.x + 16, NOW_Y, SCOPE.x + SCOPE.w - 16, NOW_Y, C.white, 4);
     var hot = stopT > 0;
+    if (state === S.PLAYING && readyT <= 0 && !over) {
+      var bar = Math.max(0, Math.min(plan.length - 1, Math.floor(songT / (BAR * SPB))));
+      var error = Math.abs(idealAt(songT) - dial);
+      var hint = plan[bar].k !== 'sweep' ? '端で止める' : error < 14 ? '道筋に合っています' : '針を道筋に合わせる';
+      game.draw.text(hint, KX, SCOPE.y + 50, { size: 36, color: error < 14 ? C.butter : C.white, bold: true });
+    }
     game.draw.circle(angToX(dial), NOW_Y, hot ? 30 : 22, hot ? C.white : C.butter);
     game.draw.circle(angToX(dial), NOW_Y, hot ? 18 : 12, hot ? C.coral : C.white);
   }
@@ -510,7 +537,13 @@ var STYLE = { bg: ['#fdf0f4', '#e6f0fb'], main: ['#a8d8c8', '#f7b9c4', '#b9c8f0'
       var o = pegXY(ga, KNOB_R * sc - 18), u = pegXY(ga, KNOB_R * sc - 46);
       game.draw.line(o.x, o.y, u.x, u.y, C.white, 6);
     }
-    game.draw.circle(KX, KY, KNOB_R * 0.55, C.cream);
+    game.draw.circle(KX, KY, KNOB_R * 0.55, '#bcb5c9');
+    game.draw.circle(KX - 4, KY - 6, KNOB_R * 0.49, C.cream);
+    for (var rivet = 0; rivet < 3; rivet++) {
+      var bolt = pegXY(dial + rivet * 120, 82);
+      game.draw.circle(bolt.x, bolt.y, 10, C.lav);
+      game.draw.line(bolt.x - 4, bolt.y, bolt.x + 4, bolt.y, C.ink, 3);
+    }
     // 影の針(手本)
     var gv = guideAt(songT);
     if (gv > 0 && state !== S.RESULT && !over) {
@@ -556,6 +589,7 @@ var STYLE = { bg: ['#fdf0f4', '#e6f0fb'], main: ['#a8d8c8', '#f7b9c4', '#b9c8f0'
     drawRoom(t);
     drawScope(t);
     drawKnob(t);
+    if (!over) game.draw.text('つまみの縁をなぞって回す', KX, H - 83, { size: 38, color: C.ink, bold: true });
   }
 
   function fade(dt) {

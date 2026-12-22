@@ -1,12 +1,13 @@
 // D-20092012-0004-candy-rope-feed.js
 // キャンディロープフィード — 吊るされた飴を、ロープをなぞって切りながら下の生き物の口へ落とす
 // 操作: 飴を吊るすロープを指でなぞって切る。切ると飴が落ちて弾む
-// 終わり: 飴が口の中に着地すれば成功。地面や棘に落ちれば失敗
+// 終わり: 飴が口の中に着地すれば成功。地面や棘に落ちれば失敗。開始から26秒で時間切れ
 // @mechanic: trace
 // @theme: candy_rope_feed
 // 世界観: 洞穴の巣に住む小さな生き物。天井から吊るされた飴を、ロープをなぞり切って口元まで届ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 到達した落下進捗%
 // スタイル: 2000s HANDHELD PASTEL
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;
@@ -57,7 +58,11 @@
   var ropes, candy, spikes, cutCount, progress, phase, settleT;
   var done, endWait, finished, ready, hitStop, shake, milestoneShown;
 
+  var ROUND_DEADLINE = 26;
+  var roundTimeLeft;
+
   function initGame() {
+    roundTimeLeft = ROUND_DEADLINE;
     ropes = buildRopes();
     candy = { x: W * 0.5, y: H * 0.30, vx: 0, vy: 0 };
     spikes = [{ x: W * 0.18, y: GROUND_Y }, { x: W * 0.82, y: GROUND_Y }];
@@ -237,6 +242,10 @@
       return;
     }
 
+    if (!done) {
+      roundTimeLeft = Math.max(0, roundTimeLeft - dt);
+      if (roundTimeLeft === 0) { ok = false; finish(); }
+    }
     if (done) {
       endWait -= dt;
       if (endWait <= 0) {
@@ -258,6 +267,8 @@
     drawScene();
 
     txt(progress + ' / 100', W / 2, H * 0.06, 30, C.white);
+    game.draw.rect(52, 16, W - 104, 9, '#182032', 0.6);
+    game.draw.rect(52, 16, (W - 104) * roundTimeLeft / ROUND_DEADLINE, 9, roundTimeLeft <= 5 ? '#f57377' : '#cde9e8');
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.42, 58, C.gold);
   });
 

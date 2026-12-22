@@ -7,6 +7,7 @@
 // 世界観: 夕立ちの上がった果樹園で、虫とり網を持つ子が拍ごとに枝を渡る甲虫を追い、着地した枝を押さえながら奥へ奥へと追い詰める
 // 残るもの: 正誤(CLEAR/GAME OVER) + 押さえた数・食いの跳びを押さえた数・PERFECT数・最大コンボ・スコア
 // スタイル: MODE7 PSEUDO
+// @art-direction: foliage
 (function (game) {
   var STYLE = { bg: ['#5c6a8e', '#f2c98c'], main: ['#3f7a3a', '#2a5530', '#6a4a2e'], accent: ['#f0a020', '#f6f2e0'] };
   var W = game.canvas.width;

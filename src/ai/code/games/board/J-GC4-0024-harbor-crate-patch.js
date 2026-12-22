@@ -7,6 +7,7 @@
 // 世界観: 夕暮れの運河に浮かぶ木箱の足場で、見習い荷役のカエルが向こう岸のクレーンに抜かれる穴を同じ形の箱で塞ぎ続け、塞ぐたびに自分のクレーンで相手の足場を一つずつ抜いて先に沈める
 // 残るもの: 正誤(CLEAR/GAME OVER) + 塞いだ穴の数・PERFECT数・スコア
 // スタイル: VOXEL BLOCK
+// @art-direction: water
 
 (function (game) {
   var W = game.canvas.width;

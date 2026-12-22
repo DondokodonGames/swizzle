@@ -7,6 +7,7 @@
 // 世界観: 白黒の画面に浮かぶ敵影。ロックした敵にだけ印が付く。制限時間が来たら、印の付いた敵だけ一斉に消える
 // 残るもの: ロック数(SCORE) + BEST
 // スタイル: 1BIT INK
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;   // 1080

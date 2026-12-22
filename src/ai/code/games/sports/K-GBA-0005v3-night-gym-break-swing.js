@@ -7,6 +7,7 @@
 // 世界観: 灯りを落とした夜の体育館で、居残り練習の打者が天井から吊った投球機の球を、溜めたバットで拍の頭に迎え打つ
 // 残るもの: 正誤(CLEAR/GAME OVER) + 打った数・暗闇で打った数・PERFECT数・スコア
 // スタイル: HD POST 3D
+// @art-direction: light
 (function (game) {
   var W = game.canvas.width;
   var H = game.canvas.height;
@@ -57,7 +58,7 @@
     ['............', '...hhhh.....', '..hhhhhh..bb', '..hhhhhh.bb.', '...ssss.bb..', '..jjjjjjs...', '.jjjjjjjjs..', '.jjjjjjjj...', '..jjjjjjj...', '..jjjjjj....', '..pppppp....', '.ppp..pp....', '.pp...ppp...', 'pp.....pp...', 'kk.....kk...', '............'],
     ['............', '....hhhh....', '...hhhhhh...', '...hhhhhh...', '....ssss....', 'bbbsjjjjjj..', '..bbsjjjjjj.', '....jjjjjjj.', '....jjjjjj..', '....jjjjjj..', '....pppppp..', '....pp..pp..', '...pp...pp..', '..pp.....pp.', '..kk.....kk.', '............']
   ];
-  var BAT_PAL = { h: '#3a4048', s: SKIN, j: STEEL, p: SAND, k: INK, b: GLOW };
+  var BAT_PAL = { h: '#283448', s: SKIN, j: '#856752', p: '#a8a5a1', k: INK, b: GLOW };
   var MACHINE = ['......rr......', '......rr......', '..mmmmmmmmmm..', '.mmwwmmmmwwmm.', '.mwwwwmmwwwwm.', '.mmwwmmmmwwmm.', '..mmmmmmmmmm..', '.....mggm.....'];
   var MACH_PAL = { r: STEEL, m: '#4a4440', w: '#7a7068', g: EMBER };
   var GRIP = ['..gggggggggggggg', '.gtgtgtgtggggggg', '..gggggggggggggg'];
@@ -206,7 +207,10 @@
     if (perfect) r.perfects++; else r.goods++;
     r.score += ((perfect ? 300 : 150) + r.combo * 20) * (blind ? 2 : 1);
     game.feedback.good(HX, HY, { text: perfect ? 'PERFECT' : 'GOOD', color: perfect ? GLOW : SAND, count: perfect ? 18 : 10, volume: loud ? 0.4 : 0 });
-    if (loud) game.audio.tone(perfect ? 1480 : 1100, 0.08, { wave: 'square', volume: 0.07 });
+    if (loud) {
+      game.audio.tone(178, 0.11, { wave: 'triangle', volume: 0.19, slide: -68 });
+      game.audio.tone(perfect ? 1480 : 1100, 0.08, { wave: 'square', volume: 0.07 });
+    }
     if (r.hits === 4 && !r.milestone) {
       r.milestone = true;
       game.fx.popup('NICE 4', W / 2, H * 0.45, { color: GLOW, size: 78 });
@@ -286,23 +290,42 @@
   function drawGym(r) {
     var tt = game.time.elapsed;
     game.draw.gradient(0, H, [[0, BG0], [0.3, BG1], [0.36, FLOOR_D], [1, FLOOR_L]]);
-    // 奥の壁と高窓(月明かり)
-    game.draw.rect(0, H * 0.12, W, H * 0.24, WALL);
+    game.draw.rect(0, H * 0.12, W, H * 0.24, '#303541');
     for (var w = 0; w < 5; w++) {
-      var wx = 90 + w * 210;
-      game.draw.rect(wx, H * 0.15, 120, 80, STEEL, 0.35 + 0.05 * Math.sin(tt * 0.7 + w));
-      game.draw.rect(wx + 56, H * 0.15, 8, 80, WALL);
+      var wx = 30 + w * 219;
+      game.draw.rect(wx - 7, H * 0.177, 154, 118, '#151b29');
+      game.draw.rect(wx, H * 0.18, 140, 105, '#68849e', 0.56 + 0.05 * Math.sin(tt * 0.7 + w));
+      game.draw.line(wx + 5, H * 0.228, wx + 75, H * 0.182, '#a9bec7', 5);
+      game.draw.rect(wx + 67, H * 0.18, 7, 105, '#252c37');
+      game.draw.rect(wx, H * 0.206, 140, 7, '#252c37');
     }
-    // 天井のトラス
-    game.draw.rect(0, H * 0.125, W, 10, '#3a342e');
-    for (var tx = 0; tx < W; tx += 90) game.draw.line(tx, H * 0.13, tx + 90, H * 0.19, '#3a342e', 4);
-    game.draw.rect(0, H * 0.19, W, 8, '#3a342e');
+    for (var rack = 0; rack < 4; rack++) {
+      var sx = rack % 2 ? W * 0.71 : W * 0.04;
+      var sy = H * 0.29 + Math.floor(rack / 2) * 43;
+      game.draw.rect(sx, sy, W * 0.25, 37, '#4f4243');
+      game.draw.line(sx, sy, sx + W * 0.25, sy, '#8b6956', 7);
+    }
+    game.draw.rect(0, H * 0.128, W, 9, '#55483c');
+    for (var tx = 0; tx < W; tx += 108) game.draw.line(tx, H * 0.132, tx + 108, H * 0.177, '#55483c', 4);
+    game.draw.rect(0, H * 0.176, W, 8, '#55483c');
     // 床板(消失点へ収束する目地 + 奥ほど詰まる横の継ぎ目)
     for (var i = -9; i <= 9; i++) game.draw.line(W / 2 + i * 34, H * 0.36, W / 2 + i * 210, H, '#3e3022', 3);
     for (var n = 1; n < 12; n++) { var fy = H * 0.36 + H * 0.64 * (n / 12) * (n / 12); game.draw.rect(0, fy, W, 3, '#3e3022'); }
     // コートの白線(かすれた)
     game.draw.rect(W * 0.18, H * 0.5, W * 0.64, 6, SAND, 0.25);
     // スポットライトの円錐(唯一残った灯り)
+    var netL = W * 0.19, netR = W * 0.81, netTop = H * 0.38, netBottom = H * 0.55;
+    game.draw.line(netL, netTop, netL, netBottom, STEEL, 9);
+    game.draw.line(netR, netTop, netR, netBottom, STEEL, 9);
+    game.draw.line(netL, netTop, netR, netTop, STEEL, 9);
+    for (var mesh = 0; mesh <= 12; mesh++) {
+      var wireX = netL + (netR - netL) * mesh / 12;
+      game.draw.line(wireX, netTop, wireX, netBottom, '#918477', 2);
+    }
+    for (var mesh = 1; mesh < 8; mesh++) {
+      var wireY = netTop + (netBottom - netTop) * mesh / 8;
+      game.draw.line(netL, wireY, netR, wireY, '#918477', 2);
+    }
     var lit = r && r.dark ? 0.35 : 1;
     for (var y = H * 0.14; y < H * 0.84; y += 28) {
       var cw = 70 + (y - H * 0.14) * 0.62;
@@ -338,6 +361,9 @@
       if (!b.fired) continue;
       if (b.res === '') {
         if (!ballSeen(r, b, t)) continue;
+        if (t - b.tFire < 0.35 * SPB) {
+          txt(Math.round((b.tArr - b.tFire) / SPB) + '拍', MX + 116, MY, 45, GLOW);
+        }
         var p = ballPos(b, t);
         game.draw.circle(p.x + 10, HY + 150 - (1 - Math.min(1, p.p)) * 120, p.r * 0.9, INK, 0.3);
         bloom(p.x, p.y, p.r, BALLC, 1);
@@ -372,7 +398,9 @@
     // 握り(親指ゾーン)
     game.draw.rect(W * 0.2, PAD_Y - 100, W * 0.6, 200, r.holding ? WOOD : INK, r.holding ? 0.55 : 0.45);
     game.draw.rect(W * 0.2, PAD_Y - 100, W * 0.6, 6, r.holding ? GLOW : SAND, 0.8);
-    game.draw.sprite(GRIP, GRIP_PAL, W / 2, PAD_Y, 22, { anchor: 'center' });
+    game.draw.sprite(GRIP, GRIP_PAL, W / 2, PAD_Y - 38, 16, { anchor: 'center' });
+    var cue = r.dark ? '暗転中も拍を数える' : r.holding ? '球が打点に来たら離す' : '長押しでバットを引く';
+    txt(cue, W / 2, PAD_Y + 48, 43, GLOW);
   }
 
   function vignette() {

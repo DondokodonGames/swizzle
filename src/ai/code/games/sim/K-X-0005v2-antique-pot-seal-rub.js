@@ -7,6 +7,7 @@
 // 世界観: 骨董修復室の作業台で、修復師が回転台に載せた古い壺の口まわりに残る封の蝋を、跳ねる拍に合わせた往復の数だけ布でこすって削り取り、釉薬を傷つけずに壺を元の姿に戻す
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・削り取った封の数・PERFECT/GOOD/MISS数・引っかき傷の数
 // スタイル: 2010s FLAT MOBILE
+// @art-direction: fabric
 var STYLE = { bg: ['#f3eee5', '#ece5d8', '#dccfb9'], main: ['#2e6e68', '#e48a46', '#3a3a4a'], accent: ['#e2564a', '#f3c24f'] };
 
 (function(game) {
@@ -160,7 +161,7 @@ var STYLE = { bg: ['#f3eee5', '#ece5d8', '#dccfb9'], main: ['#2e6e68', '#e48a46'
       if (Math.abs(bo) <= GOOD_W && !sl.used[best]) {
         sl.used[best] = true; sl.good++;
         if (Math.abs(bo) <= PERFECT_W) { sl.perfect++; perfects++; score += 50; } else { goods++; score += 25; }
-        tone(best % 2 === 0 ? 520 : 780, 0.05, { wave: 'square', volume: 0.05 * vol() });
+        tone(best % 2 === 0 ? 260 : 365, 0.075, { wave: 'triangle', volume: 0.065 * vol(), slide: -90 });
         for (var f = 0; f < 4; f++) flakes.push({ x: clothX() + game.random(-30, 30), y: SEAL_Y + game.random(-40, 40), vx: game.random(-200, 200), vy: game.random(-260, -60), life: 0.7 });
         return true;
       }
@@ -273,6 +274,10 @@ var STYLE = { bg: ['#f3eee5', '#ece5d8', '#dccfb9'], main: ['#2e6e68', '#e48a46'
     // 作業台
     rrect(30, TABLE_Y, W - 60, 70, 24, C.wood);
     game.draw.rect(30, TABLE_Y + 46, W - 60, 24, C.woodDk);
+    for (var grain = 0; grain < 11; grain++) {
+      var grainX = 49 + grain * 89;
+      game.draw.line(grainX, TABLE_Y + 20 + grain % 3 * 7, grainX + 77, TABLE_Y + 23 + grain % 3 * 7, C.woodDk, 2, 0.55);
+    }
     // 拡大鏡のアーム(右上)
     game.draw.line(W - 90, HUD_H + 40, W - 90, POT_Y - 160, C.ink, 10);
     game.draw.line(W - 90, POT_Y - 160, W - 190, POT_Y - 220, C.ink, 10);
@@ -286,9 +291,21 @@ var STYLE = { bg: ['#f3eee5', '#ece5d8', '#dccfb9'], main: ['#2e6e68', '#e48a46'
     // ろくろ台
     rrect(POT_X - 270, POT_Y + POT_R + 10, 540, 46, 23, C.ink);
     rrect(POT_X - 150, POT_Y + POT_R - 26, 300, 50, 18, C.tealDk);
+    game.draw.circle(POT_X, POT_Y, POT_R + 5, C.tealDk);
     game.draw.circle(POT_X, POT_Y, POT_R, body);
+    if (!fl) {
+      for (var shade = 0; shade < 10; shade++) {
+        game.draw.circle(POT_X - 6 - shade * 4, POT_Y - 3 - shade * 3, POT_R - 15 - shade * 9, '#80c3ab', 0.038);
+      }
+      for (var groove = 0; groove < 13; groove++) {
+        var offset = -190 + groove * 31;
+        var half = Math.sqrt(POT_R * POT_R - offset * offset) - 6;
+        game.draw.line(POT_X - half, POT_Y + offset, POT_X + half, POT_Y + offset, C.tealDk, 2, 0.26);
+      }
+    }
     rrect(POT_X - 100, POT_Y - POT_R - 80, 200, 120, 24, fl ? C.white : C.tealDk);
     rrect(POT_X - 140, POT_Y - POT_R - 108, 280, 44, 22, body);
+    rrect(POT_X - 114, POT_Y - POT_R - 103, 228, 24, 12, C.tealDk);
     // 帯の模様(台が回ると流れる)
     for (var b = 0; b < 2; b++) {
       var by = POT_Y + 110 + b * 46;
@@ -397,6 +414,10 @@ var STYLE = { bg: ['#f3eee5', '#ece5d8', '#dccfb9'], main: ['#2e6e68', '#e48a46'
     var active = sl && bp >= sl.s && bp < sl.e;
     rrect(PAD_X0, PAD_Y0, PAD_X1 - PAD_X0, PAD_Y1 - PAD_Y0, 40, rub.down ? C.sand : C.off);
     rrect(PAD_X0 + 16, PAD_Y0 + 16, PAD_X1 - PAD_X0 - 32, PAD_Y1 - PAD_Y0 - 32, 30, active ? C.cream : C.bg);
+    if (!demoMode && !over) {
+      var tip = active ? '玉に合わせて左右にこする' : rub.down ? '指を離して次の封を待つ' : '印が光ったら布をこする';
+      label(tip, PAD_CX, PAD_Y1 - 33, 42, active ? C.tealDk : C.ink);
+    }
     // 往復の矢じり(アイコン)
     for (var s = -1; s <= 1; s += 2) {
       var ax = PAD_CX + s * 360;

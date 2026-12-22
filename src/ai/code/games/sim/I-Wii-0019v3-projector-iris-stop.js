@@ -7,6 +7,7 @@
 // 世界観: 古い映画館の映写室で、映写技師がフィルムを掛け替えるたびにゆっくり回る絞りリングを指定の目盛りぴったりで止め、客席のスクリーンにくっきりした映像を映し続ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 掛けた巻数・PERFECT数・スコア
 // スタイル: 1BIT INK
+// @art-direction: wood
 
 (function (game) {
   var W = game.canvas.width;

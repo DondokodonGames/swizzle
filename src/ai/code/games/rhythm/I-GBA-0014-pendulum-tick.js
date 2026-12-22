@@ -1,12 +1,13 @@
 // I-GBA-0014-pendulum-tick.js
 // ペンデュラムティック — 時計工房で一定のリズムで振れ続ける大振り子を、狙った真下のタイミングで止める
 // 操作: 一定のリズムで左右に振れる振り子が、中央(真下)を通過する瞬間に合わせてタップする
-// 終わり: 規定回数(4回)続けて中央で止められれば成功。ずれたタイミングで止めれば失敗
+// 終わり: 規定回数(4回)続けて中央で止められれば成功。ずれたタイミングで止めれば失敗。開始から26秒で時間切れ
 // @mechanic: rhythm
 // @theme: clocksmith_pendulum
 // 世界観: 時計工房の作業台。時計職人が調律のため、一定のリズムで振れる大振り子を狙った拍で止め続ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 止められた回数
 // スタイル: HYPERCASUAL 3D
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;
@@ -33,10 +34,18 @@
     game.draw.text(str, x, y, { size: sz, color: color, bold: true, align: align || 'center' });
   }
 
-  var SMITH = ['.##.', '####', '.##.', '#..#'];
+  var SMITH = ['...hhhh...','..hkkkkh..','..hswwsh..','...ssss...','.kkbbbkk..','ksbbbbbbsk','..kbbbk...','..kk..kk..'];
   function bg() {
     game.draw.gradient(0, H, [[0, C.bg], [1, C.bg2]]);
-    game.draw.sprite(SMITH, { '#': C.pivot }, W * 0.16, H * 0.82, 20, { anchor: 'center' });
+    var t = game.time.elapsed;
+    for (var slat = 0; slat < 9; slat++) {
+      var y = H * 0.69 + slat * 75;
+      game.draw.rect(80, y, W - 160, slat % 2 ? 49 : 69, '#463443', 0.42);
+    }
+    game.draw.line(PIVOT_X - 320, PIVOT_Y - 54, PIVOT_X + 320, PIVOT_Y - 54, '#ddb081', 18);
+    game.draw.line(PIVOT_X, PIVOT_Y - 54, PIVOT_X, PIVOT_Y, '#a07265', 14);
+    game.draw.sprite(SMITH, { k: '#473548', h: '#d49d72', s: '#e5b193', w: '#f9dfac', b: '#7b9999' },
+      W * 0.16, H * 0.82 + Math.sin(t * 3) * 3, 15, { anchor: 'center' });
   }
 
   function newRound() {
@@ -44,7 +53,11 @@
     omega = Math.PI / tempo;
   }
 
+  var ROUND_DEADLINE = 26;
+  var roundTimeLeft;
+
   function initGame() {
+    roundTimeLeft = ROUND_DEADLINE;
     stopped = 0; done = false; endWait = 0; finished = false; ready = 0.8; hitStop = 0; shake = 0;
     round = 0; theta = Math.PI / 3.2;
     newRound();
@@ -64,7 +77,14 @@
     game.draw.circle(PIVOT_X, PIVOT_Y, 16, C.pivot);
     // 中央(真下)マーカー: 常時見える的
     game.draw.line(PIVOT_X, PIVOT_Y + ROD_LEN - 50, PIVOT_X, PIVOT_Y + ROD_LEN + 50, C.gold, 4);
+    var targetY = PIVOT_Y + ROD_LEN;
+    var hot = Math.abs(p.x - PIVOT_X) < 60;
+    var rim = hot ? '#f5e3a1' : '#8a7373';
+    game.draw.line(PIVOT_X - 60, targetY - 23, PIVOT_X - 60, targetY + 66, rim, 7);
+    game.draw.line(PIVOT_X + 60, targetY - 23, PIVOT_X + 60, targetY + 66, rim, 7);
+    game.draw.circle(p.x, p.y, 48, '#5c4051');
     game.draw.circle(p.x, p.y, 42, C.bob);
+    if (hot) game.draw.circle(p.x, p.y, 59, '#f5e3a1', 0.25);
     game.draw.circle(p.x - 12, p.y - 12, 14, '#ffffff', 0.5);
   }
 
@@ -79,7 +99,7 @@
       stopped++;
       game.feedback.good(p.x, p.y, { text: 'TICK', color: C.good });
       game.fx.burst(p.x, p.y, { color: C.gold, count: 16, speed: 340 });
-      game.audio.play('se_good', 0.4);
+      game.audio.tone(385 + stopped * 90, 0.20, { wave: 'sine', volume: 0.17, slide: -65 });
       if (stopped === Math.ceil(TOTAL / 2)) { game.fx.popup(stopped + ' / ' + TOTAL, PIVOT_X, H * 0.14, { color: C.gold, size: 36 }); game.audio.play('se_milestone', 0.3); }
       if (stopped >= TOTAL) { ok = true; finished = true; finish(); return; }
       round++; newRound(); phaseT = -Math.PI / 2;
@@ -148,6 +168,10 @@
       return;
     }
 
+    if (!done) {
+      roundTimeLeft = Math.max(0, roundTimeLeft - dt);
+      if (roundTimeLeft === 0) { ok = false; finish(); }
+    }
     if (done) {
       endWait -= dt;
       if (endWait <= 0) {
@@ -171,6 +195,8 @@
     txt(stopped + ' / ' + TOTAL, W / 2, H * 0.06, 30, C.ink);
     game.draw.rect(60, 150, W - 120, 16, C.ink, 0.12);
     game.draw.rect(60, 150, (W - 120) * (stopped / TOTAL), 16, C.gold);
+    game.draw.rect(52, 16, W - 104, 9, '#182032', 0.6);
+    game.draw.rect(52, 16, (W - 104) * roundTimeLeft / ROUND_DEADLINE, 9, roundTimeLeft <= 5 ? '#f57377' : '#cde9e8');
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.65, 54, C.gold);
   });
 

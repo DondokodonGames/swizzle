@@ -7,6 +7,7 @@
 // 世界観: 夜霧の吊り橋。橋番の蛙が太鼓の拍に合わせ、渡ってくる蛍の灯りを輪の中で受け取って橋を照らす
 // 残るもの: 正誤(CLEAR/GAME OVER) + 叩けた拍数
 // スタイル: 2000s ARCADE POP
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;
@@ -43,6 +44,13 @@
     for (var i = 0; i < 6; i++) game.draw.circle((i * 180 + 60) % W, H * 0.18 + (i % 2) * 30, 4, C.lantern, 0.4);
     game.draw.rect(0, H * 0.60, W, 26, C.bridgeEdge);
     game.draw.rect(0, H * 0.60, W, 14, C.bridge);
+    for (var pier = 0; pier < 9; pier++) {
+      var px = 75 + pier * 140;
+      var py = H * 0.60 + 45 + pier % 3 * 17;
+      game.draw.line(px, H * 0.60, px - 12, py + 106, '#4d5667', 14);
+      game.draw.line(px + 5, py + 21, px + 63, py + 21, '#729096', 4, 0.38);
+      game.draw.line(px + 11, py + 117, px + 80, py + 117, '#729096', 3, 0.3);
+    }
     game.draw.sprite(FROG, { '#': C.accent }, W * 0.5, H * 0.12, 9, { anchor: 'center' });
   }
 
@@ -66,6 +74,7 @@
     if (hitThisBeat) return;
     if (dist < 0.22) {
       hitThisBeat = true; hits++;
+      game.audio.tone(480 + hits * 45, 0.14, { wave: 'triangle', volume: 0.17, slide: 125 });
       flashRing = 0.15;
       game.feedback.good(CX, CY, { text: hits >= N ? 'CLEAR' : 'NICE', color: C.good });
       if (!milestoneShown && hits >= Math.ceil(N / 2)) {
@@ -103,7 +112,16 @@
     var ringCol = flashRing > 0 ? C.gold : C.ring;
     game.draw.circle(CX, CY, RING_R, ringCol, flashRing > 0 ? 0.9 : 0.5);
     game.draw.circle(CX, CY, RING_R - 16, C.ink, 0.2);
-    game.draw.circle(lx, CY, 20, C.lantern);
+    var hot = !hitThisBeat && Math.abs(0.5 - phase) < 0.22;
+    if (hot) {
+      game.draw.line(CX - 27, CY - 125, CX, CY - 99, '#f6df98', 8);
+      game.draw.line(CX, CY - 99, CX + 27, CY - 125, '#f6df98', 8);
+    }
+    var wing = Math.sin(game.time.elapsed * 32) * 4;
+    game.draw.circle(lx - 14, CY - 9 - wing, 13, '#e5dac2', 0.55);
+    game.draw.circle(lx + 11, CY - 12 + wing, 11, '#e5dac2', 0.55);
+    game.draw.circle(lx, CY, 18, C.lantern);
+    game.draw.circle(lx - 6, CY - 7, 5, '#fff7bd', 0.9);
     game.draw.circle(lx, CY, 30, C.lantern, 0.25);
   }
 

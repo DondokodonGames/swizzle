@@ -7,6 +7,7 @@
 // 世界観: 夏の河原の花火大会の見物席で、うちわを持った浴衣の子どもが、一斉に開いて一瞬で消えた花火の数を目に焼き付け、拍に乗ってうちわを振りながら吊り提灯を灯して同じ数まで数え上げる
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・数え当てた回数・PERFECT/GOOD/MISS数・最大連続
 // スタイル: MODERN AD-GAME
+// @art-direction: light
 var STYLE = { bg: ['#0b1446', '#5a2a8a'], main: ['#ff3d6e', '#ffd23f', '#3de8ff'], accent: ['#7cff6b', '#ffffff'] };
 
 (function (game) {

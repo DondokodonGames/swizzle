@@ -7,6 +7,7 @@
 // 世界観: 夕暮れの遺跡の発掘現場で、日よけ帽の発掘者が石の台座の穴に詰まった石の栓に木の槌でのみを当て、三拍子の1拍目ごとに叩いて一歩ずつ押し出し、日が沈む前に台座の外の砂の穴へ落とす
 // 残るもの: 正誤(CLEAR/TIME UP) + スコア・押し出した歩数・PERFECT/GOOD/MISS数・残った小節数
 // スタイル: 90s 16bit
+// @art-direction: stone
 var STYLE = { bg: ['#2a1a4a', '#c8506a', '#f6a04a'], main: ['#d8b070', '#8a6a4a', '#5a8ac8'], accent: ['#ffe066', '#e83a3a'] };
 
 (function(game) {
@@ -128,6 +129,7 @@ var STYLE = { bg: ['#2a1a4a', '#c8506a', '#f6a04a'], main: ['#d8b070', '#8a6a4a'
 
   function slip() {
     misses++;
+    tone(81, 0.16, { wave: 'sawtooth', volume: 0.055 * vol(), slide: -38 });
     steps = Math.max(0, steps - 1);
     hitStop = HIT_STOP; flashT = HIT_STOP;
     game.feedback.bad(plugX + PLUG_L / 2, PLUG_Y - 120, { text: 'MISS', shake: demoMode ? 4 : 12, volume: armed ? 0.45 : 0.001 });
@@ -139,11 +141,12 @@ var STYLE = { bg: ['#2a1a4a', '#c8506a', '#f6a04a'], main: ['#d8b070', '#8a6a4a'
     swingT = 0; strikeT = 1;
     var b = Math.round(songT / BAR);
     var off = songT - b * BAR;
-    tone(170, 0.06, { wave: 'square', volume: 0.08 * vol() });
+    tone(128, 0.085, { wave: 'triangle', volume: 0.13 * vol(), slide: -61 });
     if (Math.abs(off) <= GOOD_W) {
       if (b === 0 || b >= END_BAR) return;
       if (PLAN[b] === 'G' && !struck[b]) {
         struck[b] = 'hit'; steps++;
+        tone(460, 0.05, { wave: 'triangle', volume: 0.06 * vol(), slide: -170 });
         if (Math.abs(off) <= PERFECT_W) {
           perfects++; score += 150;
           game.feedback.good(plugX, PLUG_Y - 100, { text: 'PERFECT', color: C.gold, size: 50, count: 12, volume: armed ? 0.2 : 0.001 });
@@ -240,7 +243,15 @@ var STYLE = { bg: ['#2a1a4a', '#c8506a', '#f6a04a'], main: ['#d8b070', '#8a6a4a'
     var py0 = PED_Y - 60;
     game.draw.rect(60, py0, W - 120, PED_H + 160, C.pit);
     game.draw.rect(60, py0, W - 120, 14, C.pitDk);
-    for (var l = 0; l < 4; l++) game.draw.rect(60, py0 + 60 + l * 90, W - 120, 4, C.pitDk, 0.6);
+    for (var l = 0; l < 4; l++) {
+      var soilY = py0 + 60 + l * 90;
+      for (var cell = 0; cell < 16; cell++) {
+        var soilX = 60 + cell * 60;
+        var edge = soilY + Math.round(Math.sin(cell * 1.2 + l) * 12);
+        game.draw.rect(soilX, edge, 59, 34, l % 2 ? '#754938' : '#9a6545', 0.6);
+        game.draw.rect(soilX + 9, edge + 21, 15 + cell % 4 * 3, 6, C.sand, 0.4);
+      }
+    }
     // 砂の穴(落とし先)
     game.draw.rect(PIT_X0 + 20, PED_Y + 120, W - PIT_X0 - 100, PED_H - 20, C.pitDk);
     game.draw.rect(PIT_X0 + 20, PED_Y + PED_H - 40, W - PIT_X0 - 100, 60, C.dune2);
@@ -253,7 +264,14 @@ var STYLE = { bg: ['#2a1a4a', '#c8506a', '#f6a04a'], main: ['#d8b070', '#8a6a4a'
     game.draw.rect(PED_X0, PED_Y, PED_X1 - PED_X0, PED_H, C.stone);
     game.draw.rect(PED_X0, PED_Y, PED_X1 - PED_X0, 14, C.stoneHi);
     game.draw.rect(PED_X1 - 20, PED_Y, 20, PED_H, C.stoneDk);
-    for (var b = 0; b < 3; b++) game.draw.rect(PED_X0 + 30 + b * 190, PED_Y + 230, 120, 10, C.stoneDk);
+    for (var b = 0; b < 3; b++) {
+      var bx = PED_X0 + 30 + b * 180;
+      game.draw.rect(bx, PED_Y + 173, 144, 100, C.stoneDk);
+      game.draw.rect(bx + 6, PED_Y + 179, 132, 88, C.stoneHi, 0.52);
+      game.draw.line(bx + 22, PED_Y + 248, bx + 72, PED_Y + 197, C.stoneDk, 7);
+      game.draw.line(bx + 72, PED_Y + 197, bx + 121, PED_Y + 248, C.stoneDk, 7);
+      game.draw.line(bx + 42, PED_Y + 248, bx + 102, PED_Y + 248, C.stoneDk, 7);
+    }
     // 栓の通る穴
     game.draw.rect(PED_X0, PLUG_Y - PLUG_H / 2 - 10, PED_X1 - PED_X0, PLUG_H + 20, C.outline);
     // 右端の目印(ここを越えると落ちる)
@@ -281,6 +299,11 @@ var STYLE = { bg: ['#2a1a4a', '#c8506a', '#f6a04a'], main: ['#d8b070', '#8a6a4a'
       game.draw.rect(x + s, sy, 6, h, fl && Math.floor(t * 20) % 2 === 0 ? C.white : C.stone);
       game.draw.rect(x + s, sy + 8, 6, 12, C.stoneHi);
       game.draw.rect(x + s, sy + h - 22, 6, 16, C.stoneDk);
+    }
+    for (var chip = 0; chip < 11; chip++) {
+      var chipX = 12 + (chip * 89) % 286;
+      var chipY = 26 + (chip * 41) % 62;
+      game.draw.rect(x + chipX, y + chipY + tilt * chipX * 0.5, 8 + chip % 3 * 6, 5, C.stoneDk, 0.62);
     }
     // 彫られた輪(栓の面)
     var fx = x + PLUG_L - 30, fy = y + tilt * (PLUG_L - 30) * 0.5 + h / 2;
@@ -348,7 +371,7 @@ var STYLE = { bg: ['#2a1a4a', '#c8506a', '#f6a04a'], main: ['#d8b070', '#8a6a4a'
       var on = i === cur && lampT > 0;
       game.draw.circle(lx, LAMP_Y, r + 8, C.outline);
       game.draw.circle(lx, LAMP_Y, r, on ? (i === 0 ? C.gold : C.sand) : C.earth);
-      game.draw.circle(lx - r * 0.3, LAMP_Y - r * 0.3, r * 0.3, C.white, on ? 0.5 : 0.15);
+      label(String(i + 1), lx, LAMP_Y + 13, i === 0 ? 53 : 40, on ? C.ink : C.white);
     }
     var nx = upcoming();
     var first = W / 2 - 220;
@@ -356,6 +379,12 @@ var STYLE = { bg: ['#2a1a4a', '#c8506a', '#f6a04a'], main: ['#d8b070', '#8a6a4a'
     if (nx === 'R') {
       game.draw.line(first - 50, LAMP_Y - 50, first + 50, LAMP_Y + 50, C.red, 16);
       game.draw.line(first + 50, LAMP_Y - 50, first - 50, LAMP_Y + 50, C.red, 16);
+    }
+    if (!demoMode && !over && toppleT < 0) {
+      var bar = Math.round(songT / BAR);
+      var canStrike = PLAN[bar] === 'G' && !struck[bar] && Math.abs(songT - bar * BAR) <= GOOD_W;
+      var guide = canStrike ? '今だ！ タップ' : nx === 'G' ? '次の1でタップ' : nx === 'R' || PLAN[bar] === 'R' ? '×：叩かずに待つ' : '金の合図を待つ';
+      label(guide, W / 2, LAMP_Y - 125, 48, canStrike ? C.gold : C.white);
     }
     // 歩数の目盛り(残り)
     for (var s = 0; s < NEED; s++) {

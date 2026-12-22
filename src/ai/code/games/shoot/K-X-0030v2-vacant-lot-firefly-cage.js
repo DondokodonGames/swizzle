@@ -7,6 +7,7 @@
 // 世界観: 夏の夜の住宅街の空き地で、麦わら帽子の子どもが、草むらから八方へ寄ってくる蛍の光に狙いを定め、輪の門に入った瞬間にそっとつまんで虫かごに集め、最後にみんな空へ放してあげる
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・つかまえた数・PERFECT/GOOD/MISS数・最大連続
 // スタイル: 2010s FLAT MOBILE
+// @art-direction: foliage
 var STYLE = { bg: ['#1f2a4d', '#1c2646'], main: ['#2f8f6a', '#f4f1e8', '#ffb35c'], accent: ['#e6ff6e', '#ff6b6b'] };
 
 (function(game) {

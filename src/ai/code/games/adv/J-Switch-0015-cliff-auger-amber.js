@@ -7,6 +7,7 @@
 // 世界観: 嵐で崩れた海辺の段丘崖で、化石掘りの見習いの少女が、断面に透けて見える琥珀とアンモナイトの層まで手回しの錐を回した分だけ掘り下げ、空き缶や古靴の層は素通りして、潮が満ちる前に宝だけを割らずに掘り当てる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 集めた点数・PERFECT数・しくじり数
 // スタイル: VOXEL BLOCK
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

@@ -7,6 +7,7 @@
 // 世界観: 博物館の整理室で、整理係が作業台に伏せた土器のかけらをめくり、割れ目の凸凹が噛み合う対を探して貼り合わせ、壺を組み直していく
 // 残るもの: 正誤(CLEAR/GAME OVER) + 貼り合わせた対の数・めくり違い数・最大連続一致
 // スタイル: 2000s BILLBOARD 3D
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

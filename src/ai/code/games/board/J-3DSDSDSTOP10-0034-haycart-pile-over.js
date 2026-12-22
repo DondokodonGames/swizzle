@@ -7,6 +7,7 @@
 // 世界観: 収穫祭の昼下がり、農家の子が納屋の滑車で吊った干し草やカボチャを荷車に積み上げ、垣根の向こうで得意げに立つ隣の畑のかかしを、あふれる収穫の山で頭まで埋めてしまう
 // 残るもの: 正誤(CLEAR/GAME OVER) + 積んだ段数・ぴったり数・落とした数
 // スタイル: 2000s BILLBOARD 3D
+// @art-direction: foliage
 
 (function(game) {
   var W = game.canvas.width;

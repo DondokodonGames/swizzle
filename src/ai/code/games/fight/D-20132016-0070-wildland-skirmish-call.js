@@ -7,6 +7,7 @@
 // 世界観: 荒野を行く傭兵小隊の一度きりの遭遇戦。隊長は敵部隊の得意技を見切り、火・水・風の三つ巴で応戦する
 // 残るもの: 正誤(CLEAR/GAME OVER) + 制した手数
 // スタイル: 90s 16bit
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

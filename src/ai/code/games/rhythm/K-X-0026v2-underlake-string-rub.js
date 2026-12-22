@@ -7,6 +7,7 @@
 // 世界観: 地底湖のほとりで、旅の楽師が湖面に張った一本弦を跳ねる拍でこすり、拍に乗った音だけを洞窟の天井へこだまさせて水晶を灯していく
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・灯した水晶の数・PERFECT/GOOD/MISS数・最大コンボ
 // スタイル: 1BIT INK
+// @art-direction: water
 
 (function(game) {
   var STYLE = { bg: ['#f3efe4', '#e6e1d2'], main: ['#161513', '#f3efe4', '#000000'], accent: ['#ffffff', '#2b2925'] };
@@ -167,7 +168,8 @@
     showJudge(w);
     vib = 1;
     var note = TUNE[key % TUNE.length];
-    sfx(note, d > 0 ? 0.32 : 0.18, 'triangle', 0.13);
+    sfx(note, d > 0 ? 0.29 : 0.18, 'triangle', 0.14);
+    sfx(note, 0.045, 'sine', 0.08, d > 0 ? -35 : -18);
     if (!demoMode) { echoes.push({ t: songT + SPB * 0.5, f: note, v: 0.05 }); echoes.push({ t: songT + SPB, f: note, v: 0.022 }); }
     arcs.push({ x: x, age: 0, big: w === 'PERFECT' });
     game.fx.burst(x, STRING_Y, { color: INK, count: w === 'PERFECT' ? 10 : 6, speed: 260 });
@@ -225,18 +227,21 @@
   }
 
   // ---- 入力 ----
-  game.onPress(function(x, y) {
-    if (state !== S.PLAYING || over) return;
+  var fingerId = null;
+  game.onPress(function(x, y, id) {
+    if (state !== S.PLAYING || over || fin.down) return;
+    fingerId = id;
     fingerStart(x, y);
     game.audio.tone(300, 0.03, { wave: 'triangle', volume: 0.03 });
   });
-  game.onMove(function(x, y) {
-    if (state !== S.PLAYING || over) return;
+  game.onMove(function(x, y, id) {
+    if (state !== S.PLAYING || over || id !== fingerId) return;
     var r = fingerMove(x, y);
     if (r === 'miss') game.fx.shake(3, 0.08);
   });
-  game.onRelease(function(x, y) {
-    if (state !== S.PLAYING) return;
+  game.onRelease(function(x, y, id) {
+    if (state !== S.PLAYING || id !== fingerId) return;
+    fingerId = null;
     if (fin.down) game.audio.tone(200, 0.03, { wave: 'triangle', volume: 0.02 });
     fin.down = false;
   });
@@ -299,6 +304,16 @@
     dither(W - 94, CEIL_Y, 48, 1120, 12, 0.5);
     dither(94, CEIL_Y + 200, 36, 900, 12, 0.2);
     dither(W - 130, CEIL_Y + 200, 36, 900, 12, 0.2);
+    // Broken contours suggest rock layers without competing with the two drop lanes.
+    for (var shelf = 0; shelf < 7; shelf++) {
+      var ly = CEIL_Y + 140 + shelf * 115;
+      var left = 80 + (shelf * 41) % 90, right = W - 90 - (shelf * 73) % 100;
+      game.draw.line(45, ly - 40, left, ly, INK, 7);
+      game.draw.line(left, ly, left + 72, ly + 12, INK, 4);
+      game.draw.line(right, ly + 34, W - 44, ly - 4, INK, 6);
+      dither(left - 30, ly + 12, 86, 18, 6, 0.28);
+      dither(right + 4, ly + 44, 64, 12, 6, 0.28);
+    }
     // 鍾乳石。2本の長い石から滴が落ちる
     var xs = [150, 250, 470, 560, 610, 820, 900];
     for (var s = 0; s < xs.length; s++) stalactite(xs[s], 60 + (s * 53) % 90, 34);
@@ -308,7 +323,9 @@
     for (var c = 0; c < CRYSTALS; c++) {
       var p = crystalPos(c);
       if (c < lit) {
-        diamond(p.x, p.y, 18, 34, PAPER);
+        diamond(p.x, p.y, 22, 39, PAPER);
+        game.draw.line(p.x, p.y - 30, p.x - 8, p.y + 7, INK, 3);
+        game.draw.line(p.x - 8, p.y + 7, p.x + 10, p.y + 3, INK, 2);
         var glow = (c === sparkI && sparkT > 0) ? sparkT * 2 : nod * 0.5;
         if (glow > 0.05) {
           var rl = 30 + glow * 30;
@@ -382,8 +399,12 @@
   function drawString() {
     var x0 = 150, x1 = W - 50;
     // 胴(左の共鳴箱)と右の杭
-    game.draw.rect(30, STRING_Y - 46, 130, 96, INK);
-    game.draw.circle(92, STRING_Y + 2, 20, PAPER);
+    game.draw.circle(76, STRING_Y + 2, 49, INK);
+    game.draw.rect(72, STRING_Y - 42, 84, 88, INK);
+    game.draw.circle(92, STRING_Y + 2, 22, PAPER);
+    game.draw.circle(92, STRING_Y + 2, 14, INK);
+    game.draw.line(117, STRING_Y - 31, 117, STRING_Y + 32, PAPER, 5);
+    game.draw.line(130, STRING_Y - 31, 130, STRING_Y + 32, PAPER, 3);
     game.draw.rect(x1 - 8, STRING_Y - 30, 16, 120, INK);
     if (flashT > 0) {
       var ex = 1 + flashT * 2;
@@ -434,6 +455,10 @@
     drawDrops();
     drawLake();
     drawString();
+    if (!over) {
+      txt('大きい滴で下へ', DX_DOWN, STRING_Y + 224, 39, INK);
+      txt('小さい滴で上へ', DX_UP, STRING_Y + 224, 39, INK);
+    }
     if (judgeT > 0) txt(judgeW, W / 2, 1180, judgeW === 'PERFECT' ? 76 : 64, INK);
   }
 

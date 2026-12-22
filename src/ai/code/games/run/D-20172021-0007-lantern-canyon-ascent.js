@@ -7,6 +7,7 @@
 // 世界観: 岩壁の迫る峡谷を昇ってゆく一つの熱気ランタン。吹き荒れる谷風に煽られる傾きを、左右への重心移動で支えながら頂上のリッジを目指す
 // 残るもの: 正誤(CLEAR/GAME OVER) + 昇った高度(%)
 // スタイル: HD POST 3D
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

@@ -7,6 +7,7 @@
 // 世界観: 深い渓谷のロープウェイ小屋で、機械番が手回しの巻き上げ機を歯止めが戻るたびに一段ずつ回し、対岸の崖の上の駅まで村人を乗せた籠を3回上げる
 // 残るもの: 正誤(CLEAR/GAME OVER・TIME UP) + 上げた籠の数・回した段数・灯の直後に回せた回数・滑らせた回数・スコア
 // スタイル: 8bit HANDHELD
+// @art-direction: metal
 
 (function (game) {
   var STYLE = { bg: ['#9bbc0f', '#8bac0f'], main: ['#306230', '#0f380f'], accent: ['#c4dc5c'] };

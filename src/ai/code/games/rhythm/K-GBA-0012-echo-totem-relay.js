@@ -1,5 +1,5 @@
 // K-GBA-0012-echo-totem-relay.js
-// エコートーテム・リレー — 光って鳴った石トーテムの並びを、直後に同じ順番とリズムでタップし返す
+// エコートーテム・リレー — 光って鳴った石トーテムの並びを、直後に同じ順番でタップし返す
 // 操作: トーテムが光った順番を見て覚え、光り終わったら同じ順にタップして返す
 // 終わり: 規定ラウンド(4回)を全て正しく返せれば成功。順番間違い/制限時間切れで失敗
 // @mechanic: memory_sequence
@@ -7,6 +7,7 @@
 // 世界観: 霧の谷に並ぶ3体の石トーテム。谷の精霊が鳴らした音の並びを、そのまま石に触れて木霊のように返す儀式
 // 残るもの: 正誤(CLEAR/GAME OVER) + 到達ラウンド数
 // スタイル: 8bit HANDHELD
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;
@@ -34,7 +35,11 @@
     { x: W * 0.50, y: H * 0.36, note: 'E4' },
     { x: W * 0.74, y: H * 0.42, note: 'G4' },
   ];
-  var TOTEM_SPRITE = ['.##.', '####', '.##.', '####', '.##.', '####'];
+  var TOTEM_SPRITES = [
+    ['..SSSSSS..', '.SLSSLSSS.', '.SSSSSSES.', '.SLLLLSES.', '.SSLLSSES.', '.SESSSEES.', '.SSLLSSES.', '.SSSSSEES.', 'SSSSSEEEEE', 'EEEEEEEEEE'],
+    ['...SSSS...', '..SSSSSS..', '.SLLSSLLS.', '.SSSLSSSS.', '.SLLLLLLS.', '.SSSSSEES.', '.SSLLSSES.', '.SSSSSEES.', 'SSSSSEEEEE', 'EEEEEEEEEE'],
+    ['.SS....SS.', '.SSSSSSSS.', '.SLSSSSLS.', '.SSLLLLSS.', '..SSSSSS..', '.SLSLSSLS.', '.SSSSSEES.', '.SSLLSEES.', 'SSSSSEEEEE', 'EEEEEEEEEE'],
+  ];
 
   function txt(str, x, y, sz, color, align) {
     game.draw.text(str, x + 2, y + 3, { size: sz, color: C.ink, bold: true, align: align || 'center' });
@@ -47,7 +52,19 @@
 
   function bg() {
     game.draw.gradient(0, H, [[0, C.bg2], [1, C.bg]]);
-    for (var i = 0; i < 6; i++) game.draw.rect(0, H * 0.55 + i * 40, W, 2, '#ffffff05');
+    for (var side = 0; side < 2; side++) {
+      for (var tier = 0; tier < 8; tier++) {
+        var width = 178 - tier * 14;
+        var x = side ? W - width : 0;
+        game.draw.rect(x, H * 0.19 + tier * 98, width, H * 0.49, tier % 2 ? C.bg : C.frame);
+        game.draw.line(x + 20, H * 0.24 + tier * 98, x + width - 12, H * 0.24 + tier * 98, C.totemEdge, 3);
+      }
+    }
+    for (var i = 0; i < 9; i++) {
+      var y = H * 0.47 + i * 64;
+      var drift = Math.sin(game.time.elapsed * 0.55 + i) * 110;
+      game.draw.rect(110 + drift, y, W - 220, 18 + i * 3, C.accent, 0.08);
+    }
     game.draw.rect(0, 0, W, 18, C.frame);
     game.draw.rect(0, H - 18, W, 18, C.frame);
   }
@@ -58,7 +75,10 @@
       var lit = (i === litTotem);
       var g = glow[i];
       if (g > 0.02) game.draw.circle(t.x, t.y + 40, 120, C.totemLit, g * 0.35);
-      game.draw.sprite(TOTEM_SPRITE, { '#': lit ? C.totemLit : C.totem }, t.x, t.y, 20, { anchor: 'center' });
+      game.draw.rect(t.x - 104, t.y + 79, 208, 29, C.frame);
+      game.draw.sprite(TOTEM_SPRITES[i], {
+        S: C.totem, E: C.totemEdge, L: lit || g > 0.35 ? C.accent : C.ink,
+      }, t.x, t.y, 18, { anchor: 'center' });
       if (badTotem === i) game.draw.circle(t.x, t.y + 40, 130, C.bad, 0.3);
     }
   }
@@ -150,6 +170,7 @@
       playT += dt;
       if (playT >= GAP_T) {
         phase = 'input'; inputBudget = seq.length * 0.95 + 1.0; inputT = inputBudget;
+        game.audio.tone('C5', 0.1, { wave: 'triangle', volume: 0.08 });
       }
     } else if (phase === 'input') {
       inputT -= dt;
@@ -212,7 +233,7 @@
       drawTotems();
       txt(ok ? 'CLEAR' : 'GAME OVER', W / 2, H * 0.12, 50, ok ? C.good : C.bad);
       txt(round + ' / ' + ROUNDS.length, W / 2, H * 0.18, 32, C.gold);
-      if (!ok) txt('あと1ラウンド!', W / 2, H * 0.23, 26, C.white);
+      if (!ok) txt('あと' + (ROUNDS.length - round) + 'ラウンド！', W / 2, H * 0.23, 26, C.white);
       if (Math.floor(game.time.elapsed * 2) % 2 === 0) txt('TAP TO CONTINUE', W / 2, H * 0.92, 26, C.white);
       return;
     }
@@ -245,7 +266,15 @@
       game.draw.rect(W * 0.5 - 200, H * 0.62, 400, 20, C.ink, 0.5);
       game.draw.rect(W * 0.5 - 200, H * 0.62, 400 * pct, 20, pct > 0.3 ? C.accent : C.bad);
     }
-    if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.5, 58, C.gold);
+    if (!finished) {
+      var responding = phase === 'input';
+      txt(responding ? '光った順に石像をタップ' : '石像が光る順を覚える', W / 2, H * 0.56, 45, responding ? C.gold : C.white);
+      if (responding) {
+        for (var k = 0; k < seq.length; k++) {
+          game.draw.circle(W / 2 + (k - (seq.length - 1) / 2) * 54, H * 0.66, 13, k < inputIdx ? C.gold : C.totem);
+        }
+      }
+    }
   });
 
   game.onStart(function() {

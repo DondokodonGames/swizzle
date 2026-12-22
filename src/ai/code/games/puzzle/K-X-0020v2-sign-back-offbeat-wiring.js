@@ -7,6 +7,7 @@
 // 世界観: 夜の繁華街のビルの屋上で、ヘルメットに反射ベストの電気工が電飾看板の裏側に回り、表拍ごとに灯る端子を裏拍で一本ずつ電線で結んで、家・魚・湯のみの絵柄の看板を通りへ灯していく
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・灯った看板の数・PERFECT/GOOD/MISS数・最大連続
 // スタイル: 2010s FLAT MOBILE
+// @art-direction: light
 var STYLE = { bg: ['#1d2340', '#2a3158'], main: ['#ff5d8f', '#3ad6c5', '#ffd23f'], accent: ['#ffffff', '#ff6b4a'] };
 
 (function (game) {

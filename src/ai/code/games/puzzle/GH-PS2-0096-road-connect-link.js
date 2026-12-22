@@ -7,6 +7,7 @@
 // 世界観: 空から見た開拓地。広場を中心に家が次々に現れる。家ごとに猶予の輪が細っていき、切れる前に道を広場までつながないと孤立する
 // 残るもの: 正誤(CLEAR/GAME OVER) + つないだ家の数
 // スタイル: MODE7 PSEUDO
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;   // 1080

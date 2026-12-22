@@ -7,6 +7,7 @@
 // 世界観: からくり屋敷の試練の間で、扇を手にした挑戦者が、仕掛け人形の繰り出す団扇の腕・床を払う大扇・ばね仕掛けの押し板を、拍に合わせて扇で受け流していく
 // 残るもの: 正誤(CLEAR/GAME OVER) + 判定スコア(PERFECT/GOOD/MISS数・拍型ごとの受け数・最大コンボ)
 // スタイル: 90s BIG SPRITE
+// @art-direction: wood
 
 (function(game) {
   var STYLE = { bg: ['#4a2c1a', '#1c0f08'], main: ['#c8783a', '#f2e0b8', '#2c5aa8'], accent: ['#ffd040', '#e83828'] };
@@ -597,6 +598,15 @@
     var r = 100 + R.pulse * 26;
     ring(CP.x, CP.y, r, SEC_COL[si], 10, 0.12 + R.pulse * 0.15);
     ring(CP.x, CP.y, 40, C.paper, 6, 0);
+    if (state === S.PLAYING && !R.over && R.ready <= 0) {
+      var h = R.hits.find(function(hit) { return hit.st === 'wait' && Math.abs((R.bp - hit.b) * SPB) <= WIN_G; });
+      if (h) {
+        var mark = h.t === 'H' ? '↓' : h.t === 'L' ? '↑' : '← →';
+        txt(mark, CP.x, CP.y, 58, C.paper);
+        game.draw.line(CP.x - 65, CP.y + 129, CP.x + 65, CP.y + 129, C.gold, 10);
+      }
+      txt('動きが輪に届いた拍で払う', W / 2, H * 0.949, 49, C.paper);
+    }
   }
 
   function drawStrip() {

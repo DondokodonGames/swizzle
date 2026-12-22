@@ -1,12 +1,13 @@
 // GH-PS-0046-horse-pick-near-miss.js
 // レーンピック — 調子の良い走者を見極めて1頭を選び、あとは声援を送って見守る
 // 操作: 出走前、各レーンのオーラの強さ(調子)を見て1つタップして選ぶ。レース中は下の声援ゾーンを連打して盛り上げる
-// 終わり: 選んだ走者が1着なら成功。僅差の2着以下なら「あと◯着差」を悔しがって終わる
+// 終わり: 選んだ走者が1着なら成功。僅差の2着以下なら「あと◯着差」を悔しがって終わる。開始から26秒で時間切れ
 // @mechanic: near_miss
 // @theme: track_form_pick
 // 世界観: 4レーンの走路。出走前に見えるオーラの強さだけが手がかり。選んだ後は声援を送るだけで、結果は僅差になる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 着差(秒)
 // スタイル: 90s LOW POLY
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;   // 1080
@@ -158,8 +159,12 @@
     }
   }
 
+  var ROUND_DEADLINE = 26;
+  var roundTimeLeft = ROUND_DEADLINE;
+
   game.onUpdate(function(dt) {
     if (state === S.ATTRACT) {
+      roundTimeLeft = ROUND_DEADLINE;
       if (form === undefined) initGame();
       trackBg();
       stepDemo(dt);
@@ -191,6 +196,10 @@
     }
 
     // ── PLAYING ──
+    if (state === S.PLAYING && !done) {
+      roundTimeLeft = Math.max(0, roundTimeLeft - dt);
+      if (roundTimeLeft === 0) { ok = false; finished = true; finish(); }
+    }
     if (done) {
       endWait -= dt;
       if (endWait <= 0) {
@@ -234,6 +243,10 @@
       game.draw.rect(60, 60, W - 120, 20, C.lane);
       game.draw.rect(60, 60, (W - 120) * progress, 20, RUNNER_COL[pickIdx]);
       game.draw.rect(60, H * 0.86, W - 120, 90, C.lane, 0.5);
+    }
+    if (state === S.PLAYING) {
+      game.draw.rect(52, 16, W - 104, 9, '#182032', 0.6);
+      game.draw.rect(52, 16, (W - 104) * roundTimeLeft / ROUND_DEADLINE, 9, roundTimeLeft <= 5 ? '#f57377' : '#cde9e8');
     }
   });
 

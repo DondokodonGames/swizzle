@@ -7,6 +7,7 @@
 // 世界観: 丘の上のガラス温室で、花市の朝便までに注文の8輪をそろえたい見習い園丁が、芽ごとに違う「ちょうどの水」を数えながら次々に咲かせていく
 // 残るもの: 正誤(CLEAR/GAME OVER) + 咲かせた数・根腐れ数・枯らした数
 // スタイル: 8bit HOME
+// @art-direction: foliage
 
 (function(game) {
   var W = game.canvas.width;

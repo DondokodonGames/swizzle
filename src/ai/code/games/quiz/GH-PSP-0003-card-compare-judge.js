@@ -7,6 +7,7 @@
 // 世界観: 灯りの落ちた賭け卓。めくられた2枚の札のうち強い方を瞬時に見抜く。数字は大きいほど強いが、冠のついた1の札だけはどんな大きな数字にも勝つ下克上の一枚
 // 残るもの: 正誤(CLEAR/GAME OVER) + 正解数 + 最速判定
 // スタイル: PIXEL HD
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;   // 1080

@@ -7,6 +7,7 @@
 // 世界観: 移動見世物の的当て小屋。指先から放たれるインクの彗星を自分で描いた軌跡で導き、並んだ色的をすべて光らせる射手
 // 残るもの: 正誤(CLEAR/GAME OVER) + 点灯させた的の数
 // スタイル: 70s VECTOR
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

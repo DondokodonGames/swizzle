@@ -7,6 +7,7 @@
 // 世界観: 円形の回り舞台。奏者たちが順番に一節ずつ音を重ねていく合奏で、自分の出番は一巡につき一瞬だけ。我慢して待ち、その一瞬だけ音を重ねる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 合わせられた出番数
 // スタイル: MODE7 PSEUDO
+// @art-direction: fabric
 
 (function(game) {
   var W = game.canvas.width;
@@ -31,36 +32,51 @@
   var ok = false;
 
   var hits, strikes, cycleT, cycleLen, resolved, score;
-  var done, endWait, finished, ready, hitStop, shake, flashSpot;
-  var back1, back2, back3;
+  var done, endWait, finished, ready, hitStop, flashSpot, lastPart;
 
   function txt(str, x, y, sz, color, align) {
     game.draw.text(str, x + 2, y + 3, { size: sz, color: C.ink, bold: true, align: align || 'center' });
     game.draw.text(str, x, y, { size: sz, color: color, bold: true, align: align || 'center' });
   }
 
-  var PLAYER = ['.##.', '####', '.##.', '####', '#..#'];
-  var BACKUP = ['.##.', '####', '.##.'];
+  var MUSICIAN = ['..hhhh..', '.hhhhhh.', '.hssss..', '..sks...', '..ssss..', '.jjjjjj.', 'jjjjjjjj', '..jjjj..'];
 
   function bg() {
-    game.draw.gradient(0, H, [[0, C.bg2], [1, C.bg]]);
-    for (var i = 0; i < 8; i++) {
-      var yy = H * 0.34 + i * i * 6;
-      game.draw.rect(0, yy, W, 3, C.floorLine, 0.3);
+    game.draw.gradient(0, H, [[0, '#211932'], [0.55, '#443450'], [1, '#192338']]);
+    for (var i = 0; i < 16; i++) {
+      var x = i * 70;
+      game.draw.rect(x, H * 0.18, 55, H * 0.35, i % 2 ? '#4c324d' : '#59384c');
+      game.draw.rect(x + 8, H * 0.18, 8, H * 0.35, '#784a57', 0.55);
     }
-    game.draw.rect(0, H * 0.34, W, H * 0.5, C.floor, 0.12);
+    for (var i = 0; i < 8; i++) {
+      var y = H * 0.52 + i * i * 12;
+      game.draw.rect(0, y, W, 4, '#7a6266', 0.42);
+    }
   }
 
   function phaseOf(t, len) { return (t % len) / len; }
 
   function drawBackups() {
-    var p1 = phaseOf(cycleT, cycleLen);
-    var lit1 = p1 > 0.02 && p1 < 0.16;
-    var lit2 = p1 > 0.26 && p1 < 0.40;
-    var lit3 = p1 > 0.50 && p1 < 0.64;
-    game.draw.sprite(BACKUP, { '#': lit1 ? C.spot : C.accent }, W * 0.22, H * 0.42 + Math.sin(game.time.elapsed * 2.3) * 6, lit1 ? 15 : 11, { anchor: 'center', alpha: lit1 ? 1 : 0.5 });
-    game.draw.sprite(BACKUP, { '#': lit2 ? C.spot : C.accent }, W * 0.78, H * 0.42 + Math.cos(game.time.elapsed * 2.1) * 6, lit2 ? 15 : 11, { anchor: 'center', alpha: lit2 ? 1 : 0.5 });
-    game.draw.sprite(BACKUP, { '#': lit3 ? C.spot : C.accent }, W * 0.5, H * 0.34 + Math.sin(game.time.elapsed * 1.9) * 5, lit3 ? 15 : 11, { anchor: 'center', alpha: lit3 ? 1 : 0.5 });
+    var phase = phaseOf(cycleT, cycleLen);
+    var center = H * 0.52;
+    for (var row = -120; row <= 120; row += 6) {
+      var width = Math.sqrt(Math.max(0, 1 - row * row / 14400)) * 471;
+      game.draw.rect(CX - width, center + row + 19, width * 2, 6, '#221a2b');
+      game.draw.rect(CX - width, center + row, width * 2, 6, row < 0 ? '#91766f' : '#785b58');
+    }
+    for (var i = 0; i < 4; i++) {
+      var angle = Math.PI / 2 + (phase - 0.8 + i / 4) * Math.PI * 2;
+      var x = CX + Math.cos(angle) * 351, y = center + Math.sin(angle) * 99;
+      var inTurn = i === 0 ? phase >= WIN0 && phase <= WIN1 : Math.abs(phase - (0.8 - i * 0.25)) < 0.09;
+      var coat = [C.gold, '#a783af', '#7ca9c2', '#84ac92'][i];
+      var size = 14 + Math.round((1 + Math.sin(angle)) * 2);
+      game.draw.circle(x, y - 38, 98, coat, inTurn ? 0.5 : 0.12);
+      game.draw.sprite(MUSICIAN, { h: '#2a2335', s:'#e8b88d', k: C.ink, j: coat }, x, y - 45, size, { anchor: 'center' });
+      var instrument = i % 2 ? '#b47b58' : '#cbb18c';
+      game.draw.circle(x + 37, y - 24, 24, instrument);
+      game.draw.line(x + 37, y - 24, x + 68, y - 72, C.ink, 8);
+      if (i === 0) game.draw.circle(x, y - 134, 13, inTurn ? C.white : C.gold);
+    }
   }
 
   function drawBar(hot) {
@@ -71,17 +87,17 @@
   }
 
   function drawPlayer(hot) {
-    game.draw.sprite(PLAYER, { '#': hot ? C.spot : C.accent }, CX, H * 0.90, 22, { anchor: 'center' });
+    txt(hot ? '今、押す' : '金色の区間まで待つ', CX, H * 0.886, 43, hot ? C.gold : C.white);
   }
 
   function initGame() {
     hits = 0; strikes = 0; cycleT = 0; cycleLen = 1.7; resolved = false; score = 0;
     done = false; endWait = 0; finished = false;
-    ready = 0.8; hitStop = 0; shake = 0; flashSpot = 0;
+    ready = 0.8; hitStop = 0; flashSpot = 0; lastPart = -1;
   }
 
   function resolveTap() {
-    if (state !== S.PLAYING || ready > 0 || done || finished || resolved) return;
+    if (state !== S.PLAYING || ready > 0 || hitStop > 0 || done || finished || resolved) return;
     var p = phaseOf(cycleT, cycleLen);
     if (p < WIN0) {
       game.feedback.bad(CX, H * 0.90, { text: null, sound: 'se_bad', volume: 0.15, shake: 4, flashColor: '#552222' });
@@ -91,11 +107,12 @@
     if (p <= WIN1) {
       hits++; score += 100;
       flashSpot = 0.2; hitStop = 0.1;
+      game.audio.tone(587, 0.19, { wave: 'triangle', volume: 0.18 });
       game.feedback.good(CX, H * 0.90, { text: p < WIN0 + (WIN1 - WIN0) * 0.4 ? 'GOOD' : 'PERFECT', color: C.gold });
       if (hits === Math.ceil(TOTAL / 2)) { game.fx.popup('HALFWAY!', CX, H * 0.6, { color: C.gold, size: 36 }); game.audio.play('se_milestone', 0.4); }
     } else {
       strikes++;
-      hitStop = 0.2; shake = 0.2;
+      hitStop = 0.2;
       game.feedback.bad(CX, H * 0.90, { text: 'MISS' });
     }
     advance();
@@ -104,13 +121,14 @@
   function advance() {
     if (strikes >= STRIKE_LIMIT) { ok = false; finished = true; finish(); return; }
     if (hits >= TOTAL) { ok = true; finished = true; finish(); return; }
-    cycleT = 0; resolved = false; cycleLen = Math.max(1.3, cycleLen - 0.06);
+    cycleT = 0; resolved = false; lastPart = -1; cycleLen = Math.max(1.3, cycleLen - 0.06);
   }
 
-  game.onTap(function(x, y) {
+  game.onPress(resolveTap);
+
+  game.onTap(function() {
     if (state === S.ATTRACT) { game.audio.play('se_coin'); state = S.PLAYING; initGame(); return; }
     if (state === S.RESULT) { state = S.ATTRACT; initGame(); demo.t = 0; return; }
-    if (state === S.PLAYING) { game.audio.play('se_tap', 0.04); resolveTap(); }
   });
 
   function finish() {
@@ -133,7 +151,7 @@
     demo.press = p > WIN0 && p < WIN1;
     if (demo.press && !demo.did) {
       demo.did = true;
-      game.feedback.good(CX, H * 0.90, { text: 'PERFECT', color: C.gold, sound: 'se_good', volume: 0.2 });
+      game.feedback.good(CX, H * 0.90, { text: 'PERFECT', color: C.gold });
       flashSpot = 0.2;
     }
   }
@@ -145,7 +163,7 @@
       stepDemo(dt);
       drawBackups();
       drawBar(flashSpot > 0);
-      drawPlayer(flashSpot > 0);
+      drawPlayer(demo.press);
       game.draw.hand(demo.gx, demo.gy, { press: demo.press, scale: 16 });
       txt(GAME_TITLE, W / 2, H * 0.08, 42, C.white);
       txt('BEST ' + (game.best > 0 ? game.best : '-'), W / 2, H * 0.12, 24, C.gold);
@@ -161,7 +179,6 @@
       bg();
       drawBackups();
       drawBar(false);
-      drawPlayer(false);
       txt(ok ? 'CLEAR' : 'GAME OVER', W / 2, H * 0.08, 48, ok ? C.good : C.bad);
       txt(hits + ' / ' + TOTAL, W / 2, H * 0.13, 30, C.gold);
       if (!ok) txt('あと' + (TOTAL - hits) + '!', W / 2, H * 0.18, 22, C.white);
@@ -184,21 +201,25 @@
     } else if (!finished) {
       cycleT += dt;
       var p = phaseOf(cycleT, cycleLen);
+      var part = p >= WIN0 ? 3 : p >= 0.50 ? 2 : p >= 0.25 ? 1 : 0;
+      if (part !== lastPart) {
+        lastPart = part;
+        game.audio.tone([196, 247, 330, 480][part], 0.13, { wave: part === 3 ? 'sine' : 'triangle', volume: 0.13 });
+      }
       if (cycleT >= cycleLen && p < 0.1 && !resolved) {
         resolved = true;
         strikes++;
-        hitStop = 0.2; shake = 0.2;
+        hitStop = 0.2;
         game.feedback.bad(CX, H * 0.90, { text: 'MISS' });
         advance();
       }
     }
     if (flashSpot > 0) flashSpot -= dt;
-    if (shake > 0) shake -= dt;
 
     bg();
     drawBackups();
     drawBar(flashSpot > 0);
-    drawPlayer(flashSpot > 0);
+    if (!done) drawPlayer(phaseOf(cycleT, cycleLen) >= WIN0 && phaseOf(cycleT, cycleLen) <= WIN1 && hitStop <= 0);
 
     txt(hits + ' / ' + TOTAL, W / 2, H * 0.06, 32, C.white);
     game.draw.rect(60, 150, W - 120, 16, C.ink, 0.5);
@@ -207,7 +228,6 @@
   });
 
   game.onStart(function() {
-    game.audio.melody([['G3', 0.2], ['B3', 0.2], ['D4', 0.2], ['G4', 0.4]], { tempo: 138, wave: 'triangle', volume: 0.06, loop: true });
     state = S.ATTRACT;
     initGame();
   });

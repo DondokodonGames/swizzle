@@ -7,6 +7,7 @@
 // 世界観: 月夜の麦わら迷路で、かくれんぼの逃げ役の子どもが、見張り台で目を覆って数える鬼の目を盗み、藁束の陰から陰へ駆け抜けて出口の提灯門を目指す
 // 残るもの: 正誤(CLEAR/GAME OVER) + 走った距離・陰でやり過ごした回数・スコア
 // スタイル: 8bit HOME
+// @art-direction: light
 
 (function (game) {
   var W = game.canvas.width, H = game.canvas.height;

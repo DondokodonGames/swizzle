@@ -7,6 +7,7 @@
 // 世界観: 雲海を見下ろす高原の電波中継所で、ヘッドセットの技師が前の中継所から跳ねて届く信号の玉を三拍子の1拍目に弾き、光った受信皿へ跳ね送って次の中継所へ合図をつないでいく
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・届けた玉の数・真ん中に入れた数・PERFECT/GOOD/MISS数・最大連続
 // スタイル: 90s PRE-RENDER
+// @art-direction: water
 var STYLE = { bg: ['#141a2e', '#a0607a'], main: ['#8c96a6', '#c8a060', '#1c2230'], accent: ['#4ad8ff', '#ffb84a'] };
 
 (function(game) {
@@ -351,14 +352,14 @@ var STYLE = { bg: ['#141a2e', '#a0607a'], main: ['#8c96a6', '#c8a060', '#1c2230'
     if (state === S.ATTRACT) { game.audio.play('se_coin'); state = S.PLAYING; run = newRun(false); return; }
     if (state === S.RESULT) { game.audio.play('se_tap', 0.3); state = S.ATTRACT; run = newRun(true); demo.t = 0; return; }
   });
-  game.onPress(function(x, y) {
-    if (state !== S.PLAYING || run.over || run.hitStop > 0 || y < 230) return;
-    run.drag = { x0: x, x: x, y: y };
+  game.onPress(function(x, y, id) {
+    if (state !== S.PLAYING || run.over || run.hitStop > 0 || run.drag || y < 230) return;
+    run.drag = { id: id, x0: x, x: x, y: y };
     run.pose = 1; run.poseT = 0.15;
     game.audio.tone(330, 0.03, { wave: 'triangle', volume: 0.05 });
   });
-  game.onMove(function(x, y) {
-    if (state !== S.PLAYING || !run.drag) return;
+  game.onMove(function(x, y, id) {
+    if (state !== S.PLAYING || !run.drag || run.drag.id !== id) return;
     var before = run.drag.x - run.drag.x0;
     run.drag.x = x;
     var now = x - run.drag.x0;
@@ -368,8 +369,8 @@ var STYLE = { bg: ['#141a2e', '#a0607a'], main: ['#8c96a6', '#c8a060', '#1c2230'
       if ((before < mark) !== (now < mark)) game.audio.tone(RPITCH[i], 0.03, { wave: 'sine', volume: 0.04 });
     }
   });
-  game.onRelease(function(x, y) {
-    if (state !== S.PLAYING || !run.drag) return;
+  game.onRelease(function(x, y, id) {
+    if (state !== S.PLAYING || !run.drag || run.drag.id !== id) return;
     var len = x - run.drag.x0;
     run.drag = null;
     if (run.over || run.hitStop > 0) return;
@@ -576,13 +577,21 @@ var STYLE = { bg: ['#141a2e', '#a0607a'], main: ['#8c96a6', '#c8a060', '#1c2230'
     game.draw.rect(86, RAIL_Y - 20, W - 172, 40, '#1c222c');
     game.draw.rect(86, RAIL_Y - 20, W - 172, 4, C.hi, 0.25);
     var nf = nextTarget();
+    var readyToSend = nf && !run.over && run.hitStop <= 0 && Math.abs(run.clock - nf.tF) <= GOOD_W;
+    if (!run.over) {
+      var instruction = readyToSend && run.drag ? 'いま離す' : run.drag ? '光る受信皿の目盛りに合わせる' : '左から右へ引き、1拍目で離す';
+      label(instruction, W / 2, RAIL_Y - 92, 39, readyToSend ? C.amber : C.hi);
+    }
     var x0 = run.drag ? run.drag.x0 : 130;
     for (var i = 0; i < 3; i++) {
       var mx = x0 + (RX[i] - CR_X);
       var hot = nf && nf.tgt === i;
       var col = mx > W - 20 ? C.bad : RCOL[i];
       var a = run.drag ? 1 : 0.35;
-      if (hot && run.drag && Math.floor(game.time.elapsed * 10) % 2 === 0) game.draw.circle(Math.min(mx, W - 20), RAIL_Y, 34, col, 0.4);
+      if (hot && mx <= W - 20) {
+        game.draw.circle(mx, RAIL_Y, 34, col, readyToSend ? 0.85 : 0.35);
+        label(['近', '中', '遠'][i], mx, RAIL_Y + 71, 31, C.hi);
+      }
       game.draw.rect(Math.min(mx, W - 20) - 5, RAIL_Y - 44, 10, 88, col, a);
     }
     if (run.drag) {

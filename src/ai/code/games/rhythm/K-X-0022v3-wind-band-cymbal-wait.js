@@ -1,12 +1,13 @@
 // K-X-0022v3-wind-band-cymbal-wait.js
 // 最後列のシンバル — 楽団が鳴っているあいだは構えたまま我慢し、音がすっと抜けた静けさの中、自分の出番の拍でだけ大シンバルを一打
-// 操作: 画面のどこでも押すとシンバルを打ち合わせる(押した瞬間で判定)。楽団が鳴っている拍(指揮棒が拍を刻み、左の音量の柱が満ちている)に打つと音がぶつかって崩れMISS。楽団が止むと指揮者は拳を上げて静止し、拍の表示も止まる。その静けさの中で拍を数え続け、譜面台の★の拍で打つとPERFECT/GOOD。指揮者は出番の0.55秒前に指揮棒でこちらを指す(左の太鼓を指したら太鼓の独奏なので打たずに我慢するとNICE)。打った直後のシンバルが震えている間の二打目・休みの拍・出番の見逃しもMISS。前奏の1小節は打っても罰なし
+// 操作: 画面上部のスコア欄を除く舞台を押すとシンバルを打ち合わせる(押した瞬間で判定)。楽団が鳴っている拍(指揮棒が拍を刻み、左の音量の柱が満ちている)に打つと音がぶつかって崩れMISS。楽団が止むと指揮者は拳を上げて静止し、拍の表示も止まる。その静けさの中で拍を数え続け、譜面台の★の拍で打つとPERFECT/GOOD。指揮者は出番の0.55秒前に指揮棒でこちらを指す(左の太鼓を指したら太鼓の独奏なので打たずに我慢するとNICE)。打った直後のシンバルが震えている間の二打目・休みの拍・出番の見逃しもMISS。前奏の1小節は打っても罰なし
 // 終わり: 132BPM・前奏1小節+7小節(約14.5秒・出番6回+太鼓の独奏1回)を MISS 2回以内で終えればCLEAR(判定点+連続+我慢のNICE+残り)。MISS 3回でGAME OVER
 // @mechanic: cooldown_tap
 // @theme: wind_band_cymbal_wait
 // 世界観: 大ホールの舞台に並んだ大きな吹奏楽団の最後列で、シンバル奏者が仲間の音が鳴り続ける間は構えたまま待ち、全員の音が抜けた静けさの中で自分の出番の一打だけを数えて打ち鳴らす
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・決めた出番の数・PERFECT/GOOD/MISS数・我慢できた独奏の数・最大連続
 // スタイル: 90s BIG SPRITE
+// @art-direction: fabric
 var STYLE = { bg: ['#1c1430', '#6a2a3a'], main: ['#e8b84a', '#2a3a7a', '#c86a3a'], accent: ['#ffffff', '#e23a4a'] };
 
 (function (game) {
@@ -109,7 +110,7 @@ var STYLE = { bg: ['#1c1430', '#6a2a3a'], main: ['#e8b84a', '#2a3a7a', '#c86a3a'
 
   // ---- 拍クロック(1本だけ)。休みの拍は伴奏も拍の表示も消えるが、時計は刻み続ける ----
   function stepClock(dt) {
-    if (!running) return;
+    if (!running || over) return;
     songT += dt;
     while (schedBar < BARS && songT >= schedBar * BAR - LEAD) { playBar(schedBar); schedBar++; }
     while (songT >= (headN + 1) * SPB) {
@@ -138,10 +139,10 @@ var STYLE = { bg: ['#1c1430', '#6a2a3a'], main: ['#e8b84a', '#2a3a7a', '#c86a3a'
   function say(w) { judgeW = w; judgeT = 0.45; }
 
   function crashSound(v) {
-    sfx(1800, 0.55, { wave: 'triangle', volume: 0.07 * v });
-    sfx(2600, 0.45, { wave: 'square', volume: 0.03 * v, slide: -300 });
-    sfx(3400, 0.35, { wave: 'sawtooth', volume: 0.022 * v, slide: -500 });
-    sfx(5200, 0.2, { wave: 'square', volume: 0.012 * v });
+    sfx(1237, 0.38, { wave: 'triangle', volume: 0.07 * v });
+    sfx(2761, 0.21, { wave: 'square', volume: 0.03 * v, slide: -300 });
+    sfx(3479, 0.14, { wave: 'sawtooth', volume: 0.022 * v, slide: -500 });
+    sfx(5081, 0.09, { wave: 'square', volume: 0.012 * v });
   }
 
   function addHit(tg, perfect) {
@@ -177,7 +178,7 @@ var STYLE = { bg: ['#1c1430', '#6a2a3a'], main: ['#e8b84a', '#2a3a7a', '#c86a3a'
   function crash() {
     if (!running || over) return 'none';
     crashT = 0.3;
-    if (songT < freeUntil) { sfx(1500, 0.12, { wave: 'triangle', volume: 0.04 }); return 'free'; }
+    if (songT < freeUntil) { crashSound(0.24); return 'free'; }
     var i = Math.round(songT / SPB), off = songT - i * SPB, tg = targetAt[i];
     if (tg && tg.kind === 'X' && !tg.res) {
       if (Math.abs(off) <= GOOD_W) { addHit(tg, Math.abs(off) <= PERFECT_W); vibT = 0.9 * SPB; return 'ok'; }
@@ -264,14 +265,23 @@ var STYLE = { bg: ['#1c1430', '#6a2a3a'], main: ['#e8b84a', '#2a3a7a', '#c86a3a'
   function drawHall() {
     var t = game.time.elapsed;
     game.draw.gradient(0, H, [[0, HALL], [0.3, CURTAIN], [0.42, '#4a1e2a'], [0.43, STAGE], [1, '#4a2e1c']]);
-    // 横1層の背景: 幕のひだと天井の照明
-    for (var f = 0; f < 12; f++) game.draw.rect(f * 92 + 20, 236, 22, 560, '#000000', 0.16);
+    // Curtain folds and wood boards share the perspective of the stage.
+    for (var f = 0; f < 18; f++) {
+      var fx = f * 60;
+      game.draw.rect(fx, 236, 17, 500, INK, 0.30);
+      game.draw.rect(fx + 21, 236, 7, 500, '#e38670', 0.13);
+    }
     for (var l = 0; l < 5; l++) {
       var lx = 140 + l * 200;
-      game.draw.circle(lx, 262, 26, GOLD, 0.8);
+      game.draw.circle(lx, 262, 18, '#ffe1a4', 0.9);
       game.draw.circle(lx, 262, 46 + Math.sin(t * 2 + l) * 4, GOLD, 0.12 + (bandOn() ? beatPulse * 0.15 : 0));
+      for (var beam = 0; beam < 92; beam++) {
+        var spread = 6 + beam * 0.74;
+        game.draw.rect(lx - spread, 282 + beam * 5, spread * 2, 5, '#ffe1a4', 0.055 * (1 - beam / 92));
+      }
     }
     for (var p = 0; p < 8; p++) game.draw.rect(0, 830 + p * 140, W, 5, INK, 0.25);
+    for (var board = -8; board <= 8; board++) game.draw.line(W / 2 + board * 48, 816, W / 2 + board * 175, H, '#654129', 4);
   }
 
   function batonTip() {
@@ -322,12 +332,18 @@ var STYLE = { bg: ['#1c1430', '#6a2a3a'], main: ['#e8b84a', '#2a3a7a', '#c86a3a'
         var bob = on ? -beatPulse * 6 * ((i + r) % 2 ? 1 : 0.6) : 0;
         var y = ry + bob;
         var kind = (i + r * 2) % 4;
-        if (kind === 0) game.draw.rect(x + 3 * px, y - 2 * px, px * 2, px * 6, GOLD);
-        else if (kind === 1) game.draw.circle(x - 3 * px, y - px, px * 3, GOLD);
-        else if (kind === 2) game.draw.rect(x - px, y - 4 * px, px, px * 7, INK);
-        else game.draw.rect(x + 2 * px, y - px, px * 4, px, '#c0c0c8');
         game.draw.sprite(BACKER, PAL, x, y + 3 * px, px, { anchor: 'center' });
-        game.draw.rect(x - 4 * px, y + 7 * px, 8 * px, px, INK, 0.3);
+        var bell = x + (kind % 2 ? -3 : 3) * px;
+        if (kind < 2) {
+          game.draw.line(x, y + px, bell, y - px, COPPER, px * 2);
+          game.draw.circle(bell, y - px, px * 2, GOLD);
+          game.draw.circle(bell, y - px, px, DULL);
+        } else {
+          game.draw.line(x, y - px, x + 4 * px, y + 2 * px, kind === 2 ? '#181824' : '#aab0bf', px);
+        }
+        game.draw.line(x - px, y + 6 * px, x - px, y + 12 * px, INK, 4);
+        game.draw.rect(x - 3 * px, y + 4 * px, 6 * px, 3 * px, '#292533');
+        game.draw.rect(x - 2 * px, y + 4 * px, 4 * px, px, '#d8c6ac');
       }
     }
     // 左の太鼓(独奏で光る)
@@ -370,16 +386,20 @@ var STYLE = { bg: ['#1c1430', '#6a2a3a'], main: ['#e8b84a', '#2a3a7a', '#c86a3a'
 
   function cymbal(x, y, r, col, glow) {
     game.draw.circle(x, y, r + 9, INK);
-    game.draw.circle(x, y, r, col);
-    game.draw.circle(x, y, r * 0.66, INK, 0.12);
-    game.draw.circle(x, y, r * 0.24, COPPER);
-    game.draw.circle(x - r * 0.38, y - r * 0.38, r * 0.15, WHITE, 0.7);
+    game.draw.circle(x, y, r, '#806037');
+    game.draw.circle(x - 3, y - 5, r * 0.94, col);
+    for (var ring = 1; ring <= 4; ring++) {
+      game.draw.circle(x, y, r * (0.24 + ring * 0.16), INK, 0.085);
+    }
+    game.draw.circle(x, y, r * 0.24, '#c99445');
+    game.draw.circle(x - r * 0.11, y - r * 0.14, r * 0.10, '#fceac2', 0.74);
     if (glow) game.draw.circle(x, y, r + 26, GOLD, 0.18);
   }
 
   function drawPlayer() {
     var t = game.time.elapsed;
-    var ready = running && level <= 0.15 && vibT <= 0;
+    var cue = running && !over ? cueTarget() : null;
+    var ready = cue && cue.kind === 'X' && !cue.res && vibT <= 0;
     var bx = PL_X, by = PL_Y;
     ellipse(bx, by + 210, 300, 40, INK, 0.45);
     var L, Rr, r = 128, col = DULL, glow = false;
@@ -387,7 +407,7 @@ var STYLE = { bg: ['#1c1430', '#6a2a3a'], main: ['#e8b84a', '#2a3a7a', '#c86a3a'
     else if (vibT > 0) {
       var sh = Math.sin(t * 70) * 12;
       L = [bx - 240 + sh, by - 40]; Rr = [bx + 240 - sh, by - 40]; col = '#b89440';
-    } else if (ready) { L = [bx - 255, by - 90 + Math.sin(t * 3) * 6]; Rr = [bx + 255, by - 90 + Math.sin(t * 3) * 6]; col = GOLD; glow = true; }
+    } else if (ready) { L = [bx - 255, by - 90 + Math.sin(t * 3) * 6]; Rr = [bx + 255, by - 90 + Math.sin(t * 3) * 6]; col = GOLD; glow = Math.abs(songT - cue.t) <= GOOD_W; }
     else { L = [bx - 220, by + 40]; Rr = [bx + 220, by + 40]; r = 112; }
     var white = stopT > 0;
     if (white) col = WHITE;
@@ -436,6 +456,12 @@ var STYLE = { bg: ['#1c1430', '#6a2a3a'], main: ['#e8b84a', '#2a3a7a', '#c86a3a'
     drawConductor();
     drawMeterAndStand();
     drawPlayer();
+    if (running && !over) {
+      var cue = cueTarget();
+      var inWindow = cue && cue.kind === 'X' && !cue.res && Math.abs(songT - cue.t) <= GOOD_W;
+      var label = inWindow ? '打つ！' : cue && cue.kind === 'k' ? '太鼓の独奏 · 待つ' : cue && cue.kind === 'X' && !cue.res ? 'シンバルの出番 · 構える' : '待つ';
+      txt(label, W / 2, H * 0.96, 42, inWindow ? GOLD : WHITE);
+    }
     if (judgeT > 0) txt(judgeW, W / 2, Math.round(H * 0.6), judgeW === 'MISS' ? 80 : 66, judgeW === 'MISS' ? RED : (judgeW === 'NICE' ? WHITE : GOLD));
   }
 
@@ -473,8 +499,7 @@ var STYLE = { bg: ['#1c1430', '#6a2a3a'], main: ['#e8b84a', '#2a3a7a', '#c86a3a'
       game.draw.hand(PL_X + 170, PL_Y + 150 + (demo.press > 0 ? 0 : -30), { press: demo.press > 0, scale: 16 });
       txt(TITLE, W / 2, 96 + Math.sin(t * 3) * 5, 92, GOLD);
       txt('HI-SCORE ' + (game.best > 0 ? game.best : 0), W / 2, 150, 34, WHITE);
-      if (Math.floor(t * 2) % 2 === 0) txt('► 100円 投入 ◄', W / 2, H - 50, 46, GOLD);
-      else txt('TAP TO START', W / 2, H - 50, 42, WHITE);
+      txt('TAP TO START', W / 2, H - 135, 42, WHITE);
       return;
     }
 

@@ -7,6 +7,7 @@
 // 世界観: 雨上がりの裏庭で、甲虫の渡し守が葉っぱの小舟を櫂のひと掻きずつ水たまり伝いに漕ぎ、泥に乗り上げる前に排水口の船着き場へ届ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 渡った水たまり数・漕いだ回数
 // スタイル: 2010s FLAT MOBILE
+// @art-direction: water
 
 (function(game) {
   var W = game.canvas.width;
@@ -118,20 +119,21 @@
     vy = -py / len * p * POWER;
     strokes++; lastStroke = 0; rowAnim = 0.35;
     ripples.push({ x: bx, y: by + 20, t: 0 });
-    if (live) game.audio.play('se_jump', 0.35);
+    if (live) game.audio.tone(215 + p * 1.1, 0.15, { wave: 'triangle', volume: 0.17, slide: -95 });
     return true;
   }
 
   function previewEnd(px, py) {
     var len = Math.hypot(px, py);
     var p = Math.min(MAX_PULL, len);
-    var dist = (p * POWER) / LN_R;
+    var dist = len < 26 ? 0 : Math.max(0, p * POWER - 14) / LN_R;
     return { dx: -px / (len || 1), dy: -py / (len || 1), dist: dist };
   }
 
   function stepBoat(dt, live) {
     var keep = Math.pow(RETAIN, dt);
-    bx += vx * dt; by += vy * dt;
+    var travel = (1 - keep) / LN_R;
+    bx += vx * travel; by += vy * travel;
     vx *= keep; vy *= keep;
     if (Math.hypot(vx, vy) < 14) { vx = 0; vy = 0; }
     if (rowAnim > 0) rowAnim -= dt;
@@ -253,6 +255,12 @@
       game.draw.circle(P.x - P.r * 0.35, P.y - P.r * 0.4, P.r * 0.22, C.shine, 0.35 + 0.1 * Math.sin(t * 2 + k2));
       if (k2 > 0 && k2 <= reached) game.draw.circle(P.x, P.y, 16, C.good, 0.8);
     }
+    var nextPool = POOLS[reached + 1];
+    if (nextPool) {
+      var fx = nextPool.x, fy = nextPool.y - nextPool.r * 0.62;
+      game.draw.line(fx - 24, fy - 21, fx, fy, '#f7ddb0', 7);
+      game.draw.line(fx, fy, fx + 24, fy - 21, '#f7ddb0', 7);
+    }
     // 排水口(ゴール)
     var G = POOLS[3];
     game.draw.circle(G.x, G.y, 70, '#ffffff', 0.25 + 0.2 * Math.sin(t * 4));
@@ -292,6 +300,10 @@
       var f = j / n;
       var ex = bx + pe.dx * pe.dist * f, ey = by + pe.dy * pe.dist * f;
       if (!inWater(ex, ey)) bad = true;
+      for (var i = 0; i < PEBBLES.length; i++) {
+        var stone = PEBBLES[i];
+        if (Math.hypot(ex - stone.x, ey - stone.y) < stone.r + BOAT_R) bad = true;
+      }
       game.draw.circle(ex, ey, 7, bad ? C.bad : C.white, bad ? 0.9 : 0.8);
     }
     var len = Math.min(MAX_PULL, Math.hypot(px, py));

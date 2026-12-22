@@ -7,6 +7,7 @@
 // 世界観: 広場に立つ旅の吟遊詩人が、楽曲の音符を一つも落とさず拾い続け、連鎖が伸びるほど舞い込む金色のカードを手繰り寄せる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 拾った数と集めたカード数
 // スタイル: 2000s HANDHELD PASTEL
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;
@@ -66,9 +67,14 @@
       var t = Math.max(0, Math.min(1, n.t / APPROACH));
       var y = SPAWN_Y + (RING.y - SPAWN_Y) * t;
       var r = 20 + t * 20;
+      if (n.t >= APPROACH * 0.55 && n.t <= APPROACH + 0.28) {
+        game.draw.line(RING.x - 38, RING.y + RING.r + 43, RING.x + 38, RING.y + RING.r + 43, '#f9d992', 8);
+      }
       if (n.card) {
         game.draw.rect(RING.x - r * 0.7, y - r, r * 1.4, r * 2, C.cardEdge, 1);
         game.draw.rect(RING.x - r * 0.5, y - r * 0.8, r, r * 1.6, C.card, 1);
+        game.draw.line(RING.x, y - r * 0.55, RING.x, y + r * 0.28, C.cardEdge, 5);
+        game.draw.circle(RING.x - r * 0.14, y + r * 0.24, r * 0.17, C.cardEdge);
       } else {
         game.draw.circle(RING.x, y, r, C.noteEdge);
         game.draw.circle(RING.x, y, r * 0.7, C.note);
@@ -101,7 +107,7 @@
       flashT = 0.2; flashGood = true;
       game.feedback.good(RING.x, RING.y, { text: n.card ? 'PERFECT' : 'GOOD', color: n.card ? C.gold : C.good });
       game.fx.burst(RING.x, RING.y, { color: n.card ? C.card : C.note, count: n.card ? 22 : 12, speed: 320 });
-      game.audio.play(n.card ? 'se_coin' : 'se_good', 0.3);
+      game.audio.tone(n.card ? 725 : 430 + combo * 14, 0.16, { wave: 'triangle', volume: 0.16, slide: n.card ? 150 : 55 });
       hitStop = 0.1;
       if (!halfCalled && hits >= Math.ceil(NEEDED / 2)) { halfCalled = true; game.fx.popup('NICE', RING.x, RING.y - 200, { color: C.gold, size: 32 }); game.audio.play('se_milestone', 0.3); }
       if (hits >= NEEDED && !finished) { ok = true; finished = true; finish(); }

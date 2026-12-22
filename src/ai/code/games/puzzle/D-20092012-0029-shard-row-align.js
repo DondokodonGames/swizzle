@@ -7,6 +7,7 @@
 // 世界観: 台座に一列に並ぶ色違いの結晶の欠片。職人見習いが欠片をドラッグで並べ替え、同色を3つ揃えて共鳴させる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 最大連続数
 // スタイル: VOXEL BLOCK
+// @art-direction: light
 (function(game) {
   var W = game.canvas.width;
   var H = game.canvas.height;

@@ -7,6 +7,7 @@
 // 世界観: 暗号解読室の捜査官が、緑・黄・灰の色ヒント列を読み解いて矛盾のない候補語を見つけ出し、規定回数以内に暗号の正解語を当てる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 正解までに使った回数
 // スタイル: 70s MONO
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

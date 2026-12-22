@@ -7,6 +7,7 @@
 // 世界観: 果樹園の収穫祭で、脚立の下に立つ手伝いの子が、揺すられた枝から弾け飛ぶ林檎の落ちる先を弧の出だしで読み、かごを構えて先回りする
 // 残るもの: 正誤(CLEAR/GAME OVER) + 受け止めた数と中心キャッチ数
 // スタイル: 90s HANDHELD COLOR
+// @art-direction: foliage
 
 (function (game) {
   var W = game.canvas.width, H = game.canvas.height;
@@ -24,15 +25,15 @@
 
   var BRANCHES = [{ x: W * 0.18, y: H * 0.30 }, { x: W * 0.42, y: H * 0.25 }, { x: W * 0.64, y: H * 0.29 }, { x: W * 0.86, y: H * 0.26 }];
 
-  var KID_A = ['..###..', '..#e#..', '...#...', '.#####.', '#.###.#', '..###..', '..#.#..', '.##.##.'];
-  var KID_B = ['..###..', '..#e#..', '...#...', '.#####.', '#.###.#', '..###..', '.#...#.', '##...##'];
-  var KID_PAL = { '#': STYLE.accent[1], 'e': STYLE.main[2] };
-  var BASKET = ['#########', '#.#.#.#.#', '.#.#.#.#.', '..#####..'];
-  var BASKET_PAL = { '#': '#8a6a3a' };
-  var APPLE = ['...#.', '.##g.', '#####', '#####', '.###.'];
-  var APPLE_PAL = { '#': STYLE.main[0], 'g': STYLE.main[1] };
-  var APPLE_GOLD = { '#': STYLE.accent[0], 'g': STYLE.main[1] };
-  var APPLE_HL = { '#': '#ffffff', 'g': '#ffffff' };
+  var KID_A = ['...hhhh...', '..hhhhhh..', '...sfs....', '...sss....', '..bbbbbb..', '.sbbbbbs..', '..bbdbb...', '...d.d....', '..dd.dd...'];
+  var KID_B = ['...hhhh...', '..hhhhhh..', '...sfs....', '...sss....', '..bbbbbb..', '.sbbbbbs..', '..bbdbb...', '..dd..dd..', '.dd....dd.'];
+  var KID_PAL = { h: '#ecb270', s: '#ffd0a4', f: '#513e4b', b: '#6f8d94', d: '#47576b' };
+  var BASKET = ['lllllllllll', 'lkckckckckl', '.lkckckckl.', '..lllllll..'];
+  var BASKET_PAL = { l: '#61473f', k: '#bb8c5c', c: '#e0ad69' };
+  var APPLE = ['....b.l.', '....bl..', '.rrhr...','rrhhhrr.','rhhrrrrr','rrrsssrr','.rrssrr.','..rrrr..'];
+  var APPLE_PAL = { b: '#5b403b', l: '#669a6e', r: '#c96c62', h: '#f6a67e', s: '#a75052' };
+  var APPLE_GOLD = { b: '#5b403b', l: '#669a6e', r: '#e3ac57', h: '#ffe1a6', s: '#a77753' };
+  var APPLE_HL = { b: '#ffffff', l: '#ffffff', r: '#ffffff', h: '#ffffff', s: '#ffffff' };
   var LADDER = ['#...#', '#####', '#...#', '#...#', '#####', '#...#', '#...#', '#####', '#...#'];
 
   var scr = 'ATTRACT';
@@ -50,7 +51,7 @@
   function launchToward(br, landX, flight, ax) {
     var vx = (landX - br.x - 0.5 * ax * flight * flight) / flight;
     var vy = (CATCH_Y - br.y - 0.5 * GRAV * flight * flight) / flight;
-    return { x: br.x, y: br.y, vx: vx, vy: vy, ax: ax, t: 0, landX: landX, flight: flight, gold: (o.thrown % 5) === 4, done: false };
+    return { x: br.x, y: br.y, startX: br.x, startY: br.y, vx: vx, vy: vy, ax: ax, t: 0, landX: landX, flight: flight, gold: (o.thrown % 5) === 4, done: false };
   }
 
   function chooseShake() {
@@ -92,6 +93,7 @@
     var center = off < 28;
     if (center) o.centers++;
     game.feedback.good(o.kidX, GROUND - 170, { text: center ? 'PERFECT' : 'GOOD', color: center ? STYLE.accent[0] : STYLE.main[2], size: 46 });
+    game.audio.tone(center ? 770 : 540, 0.15, { wave: 'triangle', slide: 130, volume: 0.20 });
     if (a.gold) { game.audio.play('se_coin', 0.45); game.fx.burst(o.kidX, GROUND - 110, { color: STYLE.accent[0], count: 20, speed: 380 }); }
     if (o.caught === APPLES / 2) { game.fx.popup(o.caught + ' / ' + APPLES, W / 2, H * 0.2, { color: STYLE.main[2], size: 50 }); game.audio.play('se_milestone', 0.4); }
     if (o.caught >= APPLES) { o.win = true; o.halt = 0.5; }
@@ -107,12 +109,10 @@
     else if (o.thrown < APPLES && o.apples.every(function (q) { return q.t > q.flight * 0.55; })) { o.wait -= dt; if (o.wait <= 0) { chooseShake(); o.wait = Math.max(0.15, 0.45 - o.thrown * 0.03); } }
     for (var i = 0; i < o.apples.length; i++) {
       var a = o.apples[i];
-      a.t += dt;
-      a.vx += a.ax * dt;
-      a.vy += GRAV * dt;
-      a.x += a.vx * dt;
-      a.y += a.vy * dt;
-      if (a.vy > 0 && a.y >= CATCH_Y) { a.y = CATCH_Y; land(a); if (o.lost) return; }
+      a.t = Math.min(a.flight, a.t + dt);
+      a.x = a.startX + a.vx * a.t + 0.5 * a.ax * a.t * a.t;
+      a.y = a.startY + a.vy * a.t + 0.5 * GRAV * a.t * a.t;
+      if (a.t >= a.flight) { a.x = a.landX; a.y = CATCH_Y; land(a); if (o.lost) return; }
     }
     o.apples = o.apples.filter(function (q) { return !q.done; });
     if (o.left <= 0 && !o.win) { o.left = 0; o.lost = true; o.halt = 0.5; o.culprit = o.apples[0] || null; o.missBy = 0; }
@@ -144,7 +144,12 @@
     // 幹と樹冠(太い形)
     game.draw.rect(W * 0.46, H * 0.28, 70, GROUND - H * 0.28, '#6b5033');
     var sway = Math.sin(t * 1.6) * 8;
-    for (var c = 0; c < 7; c++) game.draw.circle(W * (0.06 + c * 0.148) + sway, H * 0.22 + (c % 2) * 40, 150, STYLE.main[1], 0.95);
+    for (var c = 0; c < 7; c++) {
+      var cx = W * (0.06 + c * 0.148) + sway, cy = H * 0.22 + c % 2 * 40;
+      game.draw.circle(cx, cy, 150, '#5c876b');
+      game.draw.circle(cx - 24, cy - 31, 92, '#79a070', 0.94);
+      game.draw.line(cx - 65, cy + 37, cx + 40, cy + 26, '#476f5b', 9);
+    }
     for (var b = 0; b < BRANCHES.length; b++) {
       var br = BRANCHES[b];
       var jig = (o.shaking === br) ? Math.sin(t * 60) * 12 : 0;
@@ -165,6 +170,13 @@
 
   function fruit(a, hl) {
     game.draw.circle(a.x, GROUND + 6, 26 + (a.y / GROUND) * 16, '#000000', 0.18);
+    var left = a.flight - a.t;
+    if (!hl && left > 0 && left < 0.79) {
+      var aligned = Math.abs(a.landX - o.kidX) <= BASKET_HALF + 14;
+      var mark = aligned ? '#eee5af' : '#bca881';
+      game.draw.line(a.landX - 46, CATCH_Y + 43, a.landX + 46, CATCH_Y + 43, mark, 7);
+      game.draw.line(a.landX, CATCH_Y + 38, a.landX, CATCH_Y + 75, mark, 5);
+    }
     game.draw.sprite(APPLE, hl ? APPLE_HL : (a.gold ? APPLE_GOLD : APPLE_PAL), a.x, a.y, hl ? 20 : 13, { anchor: 'center' });
   }
 
@@ -210,7 +222,7 @@
     }
     simulate(dt);
     var a = o.apples[o.apples.length - 1];
-    if (a && demo.read !== a && a.t > 0.18) {
+    if (a && demo.read !== a && a.flight - a.t < 0.75) {
       demo.read = a;
       demo.round++;
       var guess = demo.round === 1 ? a.landX : a.landX + (a.landX > W / 2 ? -260 : 260);

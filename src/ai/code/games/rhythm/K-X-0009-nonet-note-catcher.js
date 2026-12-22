@@ -7,6 +7,7 @@
 // 世界観: 地底の巨大歯車パイプオルガンを操る整備演奏士。9本のパイプが同時に音符を落とし、判定窓の中で正しいパイプを押さえて鳴らす
 // 残るもの: 正誤(CLEAR/GAME OVER) + 弾けた音符数とコンボ最大値
 // スタイル: PIXEL HD
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;   // 1080
@@ -40,18 +41,38 @@
     game.draw.text(str, x, y, { size: sz, color: color, bold: true, align: align || 'center' });
   }
 
+  var ORGANIST = ['...hhhhhh...','..hhhhhhhh..','..ssksskss..','...ssssss...','..bbwwwwbb..','.bbbwwwwbbb.','ssbbbbbbbbss','..bbbbbbbb..','..d.d..d.d..'];
+  var ORGANIST_PAL = { h: '#a87944', s: '#dfb898', k: '#222331', b: '#5e7c8c', w: '#bc9c68', d: '#28313c' };
+  var PIPE_HZ = [131, 147, 165, 175, 196, 220, 247, 262, 294];
   var PIPE_CAP = ['.###.', '#####'];
 
   function bg() {
     game.draw.gradient(0, H, [[0, C.bg], [1, C.bg2]]);
+    for (var beam = 0; beam < 7; beam++) {
+      var beamY = 278 + beam * 197;
+      game.draw.rect(0, beamY, W, 105, beam % 2 ? '#20222d' : '#272632');
+      game.draw.line(0, beamY + 4, W, beamY + 4, '#544754', 3);
+    }
     for (var i = 0; i < LANES; i++) {
       var x = laneX(i);
+      var crown = TOP_Y - 45 - (4 - Math.abs(4 - i)) * 28;
+      game.draw.rect(x - 34, crown, 68, HIT_Y - crown, '#303e4b');
+      game.draw.rect(x - 27, crown + 5, 12, HIT_Y - crown - 5, '#526b79');
+      game.draw.rect(x - 40, crown, 80, 16, '#aa916a');
+      game.draw.rect(x - 24, crown + 63, 48, 17, C.ink);
       game.draw.rect(x - laneW * 0.36, TOP_Y - 40, laneW * 0.72, HIT_Y - TOP_Y + 120, C.pipe, 0.5);
       game.draw.line(x - laneW * 0.36, TOP_Y - 40, x - laneW * 0.36, HIT_Y + 80, C.pipeEdge, 3);
       game.draw.line(x + laneW * 0.36, TOP_Y - 40, x + laneW * 0.36, HIT_Y + 80, C.pipeEdge, 3);
       game.draw.sprite(PIPE_CAP, { '#': C.pipeEdge }, x, TOP_Y - 55, 8, { anchor: 'center' });
     }
-    game.draw.line(60, HIT_Y, W - 60, HIT_Y, C.hitline, 6);
+    game.draw.line(60, HIT_Y, W - 60, HIT_Y, C.white, 6);
+    for (var key = 0; key < LANES; key++) {
+      var kx = laneX(key);
+      game.draw.rect(kx - 46, HIT_Y + 10, 92, 105, '#817272');
+      game.draw.rect(kx - 43, HIT_Y + 13, 86, 86, '#ddcbab');
+      txt(String(key + 1), kx, HIT_Y + 72, 40, C.ink);
+    }
+    game.draw.sprite(ORGANIST, ORGANIST_PAL, 174, H * 0.91, 13, { anchor: 'center' });
   }
 
   var notes, resolvedCount, misses, combo, comboMax, spawnQueue, spawnedN, done, endWait, finished, ready, hitStop, shake, nextMilestone;
@@ -93,10 +114,12 @@
     if (best && bestDist <= WIN) {
       best.resolved = true;
       resolvedCount++; combo++; comboMax = Math.max(comboMax, combo);
-      var mult = combo >= 5 ? 2 : (combo >= 3 ? 1.5 : 1);
+      var precise = bestDist <= WIN * 0.4;
       hitStop = 0.05;
-      game.feedback.good(laneX(lane), HIT_Y, { text: combo >= 5 ? 'PERFECT' : 'GOOD', color: best.golden ? C.gold : C.good });
-      game.audio.play(best.golden ? 'se_powerup' : 'se_good', 0.35);
+      game.feedback.good(laneX(lane), HIT_Y, { text: precise ? 'PERFECT' : 'GOOD', color: best.golden ? C.gold : C.good });
+      game.audio.tone(PIPE_HZ[lane], 0.24, { wave: 'triangle', volume: 0.15 });
+      game.audio.tone(PIPE_HZ[lane] * 2, 0.11, { wave: 'sine', volume: 0.055 });
+      if (best.golden) game.audio.play('se_powerup', 0.25);
       if (resolvedCount >= nextMilestone && nextMilestone < TOTAL) {
         game.fx.popup(resolvedCount + ' / ' + TOTAL, laneX(lane), HIT_Y - 220, { color: C.gold, size: 34 });
         game.audio.play('se_milestone', 0.35);
@@ -156,7 +179,8 @@
     for (var i = 0; i < notes.length; i++) {
       var n = notes[i];
       if (n.resolved) continue;
-      var near = Math.abs(n.y - HIT_Y) < WIN;
+      var near = Math.abs(n.y - HIT_Y) <= WIN;
+      if (near) game.draw.rect(laneX(n.lane) - 45, HIT_Y - 8, 90, 114, C.gold, 0.45);
       game.draw.circle(laneX(n.lane), n.y, near ? 30 : 24, n.golden ? C.noteGold : C.note);
       game.draw.circle(laneX(n.lane), n.y, near ? 14 : 10, C.white, 0.6);
     }
@@ -251,6 +275,7 @@
     var barW = W - 120;
     game.draw.rect(60, 150, barW, 12, C.ink, 0.5);
     game.draw.rect(60, 150, barW * Math.min(1, combo / 5), 12, combo >= 5 ? C.gold : C.pipeGlow);
+    if (!done) txt('音符が白線に来たらタップ', W * 0.64, H * 0.92, 43, C.white);
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.5, 56, C.gold);
   });
 

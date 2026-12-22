@@ -7,6 +7,7 @@
 // 世界観: 独自デザインの漕手が並ぶ手漕ぎ艇。号令役の掛け声に合わせ、左右のオールを交互に漕ぎ進む
 // 残るもの: 正誤(CLEAR/GAME OVER) + 漕げたストローク数
 // スタイル: 70s VECTOR
+// @art-direction: water
 
 (function(game) {
   var W = game.canvas.width;

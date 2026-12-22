@@ -7,6 +7,7 @@
 // 世界観: 夜の発電塔の屋上で、打ち返し訓練中の見習い整備ロボが、試験塔から曲がって撃ち出される光球を電磁ブレードのひと振りで次々と跳ね返す
 // 残るもの: 正誤(CLEAR/GAME OVER) + 打ち返した数と最大コンボ
 // スタイル: 80s NEON
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

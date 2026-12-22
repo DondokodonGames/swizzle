@@ -7,6 +7,7 @@
 // 世界観: 春の川べりの菜の花畑で、見習いの種まきコウノトリが、くちばしの種袋と首に下げた水袋を使い分け、耕した印の穴には種を、顔を出した芽には水を、飛びながら狙いすまして落としていく
 // 残るもの: 正誤(CLEAR/GAME OVER) + まけた数・PERFECT数・外し数
 // スタイル: 90s BIG SPRITE
+// @art-direction: foliage
 
 (function(game) {
   var W = game.canvas.width;

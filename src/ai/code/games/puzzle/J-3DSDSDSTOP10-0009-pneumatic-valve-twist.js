@@ -7,6 +7,7 @@
 // 世界観: 古い中央郵便局の地下で、気送管係が迷路のように枝分かれした配管の弁を一つずつひねり、速達の筒を締め切り前に正しい窓口へ送り込む
 // 残るもの: 正誤(CLEAR/GAME OVER) + 抜けた弁の数・跳ね返り数・残り時間
 // スタイル: 8bit PC MONITOR
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

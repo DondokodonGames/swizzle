@@ -7,6 +7,7 @@
 // 世界観: 山里の水車小屋の水路の分かれ目で、水車番が村から届く順番札の矢印どおりに水門の取っ手を払い、田・茶畑・野菜畑・洗い場へ水を次々切り替えて回す
 // 残るもの: 正誤(CLEAR/GAME OVER) + 切り替えた本数・最速の払い・得点
 // スタイル: 90s LOW POLY
+// @art-direction: water
 
 (function(game) {
   var W = game.canvas.width;

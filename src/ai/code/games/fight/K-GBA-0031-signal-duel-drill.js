@@ -7,6 +7,7 @@
 // 世界観: 稽古場で師範と向き合う弟子。矢継ぎ早に切り替わる手の合図それぞれに、正しい向きへ瞬時にスワイプして応じる反射稽古
 // 残るもの: 正誤(CLEAR/GAME OVER) + 正しく応じた回数
 // スタイル: SKEUOMORPH
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;

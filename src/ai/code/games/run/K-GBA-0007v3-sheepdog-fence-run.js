@@ -7,6 +7,7 @@
 // 世界観: 牧場の柵沿いの小道。牧羊犬が表拍ごとに一マスずつ駆け、倒れた丸太を跳び越え垂れた枝を伏せてくぐりながら、先を行く羊の群れを追う
 // 残るもの: 正誤(CLEAR/GAME OVER) + SCORE(PERFECT/GOOD/MISS数・最大コンボ)
 // スタイル: 80s ISO
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;

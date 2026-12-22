@@ -7,6 +7,7 @@
 // 世界観: 春の港の荷揚げ場で、荷箱から逃げ出したふわふわの綿毛たちを、見習いクレーン係が爪で優しくつまんで籠へ戻していく
 // 残るもの: 正誤(CLEAR/GAME OVER) + つまんだ数・金の綿毛ボーナスのスコア
 // スタイル: 2000s HANDHELD PASTEL
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;

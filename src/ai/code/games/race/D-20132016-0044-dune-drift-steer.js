@@ -7,6 +7,7 @@
 // 世界観: 砂丘を横断する速達バギー便。刻一刻とうねる一本道からはみ出さぬよう、荷を抱えた配達人が駆け抜ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 走破した距離%
 // スタイル: HYPERCASUAL 3D
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;
@@ -47,7 +48,10 @@
     for (var i = 0; i < 6; i++) {
       var cx = W * 0.5 + Math.sin((dist + i * 400) * 0.001) * 500;
       var cy = H * (0.46 + i * 0.02);
-      game.draw.circle(cx, cy, 90, C.sand, 0.35);
+      var wide = 38 + i * 3;
+      for (var crest = -2; crest <= 2; crest++) {
+        game.draw.circle(cx + crest * wide, cy + crest * crest * 5, 60 + i * 3, C.sand, 0.24);
+      }
     }
     game.draw.rect(0, 0, W, H, '#ffffff', 0.02 + 0.02 * Math.sin(game.time.elapsed * 1.2));
   }
@@ -64,6 +68,9 @@
       game.draw.rect(cx - hw - 10, y, 10, step + 2, C.roadEdge, alpha);
       game.draw.rect(cx + hw, y, 10, step + 2, C.roadEdge, alpha);
       game.draw.rect(cx - hw, y, hw * 2, step + 2, C.road, alpha * 0.85);
+      for (var wheel = -1; wheel <= 1; wheel += 2) {
+        game.draw.rect(cx + wheel * hw * 0.42 - 4, y, 8, step + 2, '#775d60', alpha * 0.33);
+      }
     }
   }
 
@@ -73,11 +80,20 @@
     vehX = centerAt(0); targetX = vehX; pressing = false; milestoneHit = 0;
   }
 
-  var BUGGY_SPRITE = ['.####.', '######', '.####.', '.#..#.'];
+  var BUGGY_SPRITE = ['..kkkkkk..','.kwwbbwwk.','kwwwbbwwwk','ktssttsstk','ktssttsstk','kbbbbbbbbk','krbbbbbbrk','.kkkkkkkk.'];
   function drawVehicle(x) {
     var bob = Math.sin(game.time.elapsed * 5) * 3;
     game.draw.circle(x, VEH_Y + 40 + bob, 60, C.buggyDark, 0.35);
-    game.draw.sprite(BUGGY_SPRITE, { '#': C.buggy }, x, VEH_Y + bob, 22, { anchor: 'center' });
+    var edge = HALF_WIDTH - 30, center = centerAt(dist);
+    game.draw.line(center - edge, VEH_Y - 30, center - edge, VEH_Y + 48, '#f5d696', 6);
+    game.draw.line(center + edge, VEH_Y - 30, center + edge, VEH_Y + 48, '#f5d696', 6);
+    for (var flake = 0; flake < 7; flake++) {
+      var dx = ((flake * 37 + dist * 0.24) % 124) - 62;
+      var dy = 57 + (flake * 23 + dist * 0.18) % 117;
+      game.draw.circle(x + dx, VEH_Y + dy, 4 + flake, '#e3b781', 0.33);
+    }
+    game.draw.sprite(BUGGY_SPRITE, { k: '#3b344c', w: '#f2d6a0', t: '#595072', b: C.buggy, s: '#8fa9aa', r: '#d97155' },
+      x, VEH_Y + bob, 15, { anchor: 'center' });
   }
 
   function offRoadCheck() {
@@ -93,7 +109,7 @@
   game.onPress(function(x, y) {
     if (state !== S.PLAYING) return;
     pressing = true; targetX = x;
-    game.audio.play('se_tap', 0.05);
+    game.audio.tone(230, 0.13, { wave: 'triangle', volume: 0.12, slide: 60 });
   });
   game.onMove(function(x, y) {
     if (state !== S.PLAYING || !pressing) return;

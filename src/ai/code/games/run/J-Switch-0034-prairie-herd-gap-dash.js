@@ -7,6 +7,7 @@
 // 世界観: 夏の大平原で、伝令の少年が、突進してくるバイソンの群れの列ごとに空いた獣道を見抜いて飛び込み、丘の上の鐘の柱まで知らせを走らせる
 // 残るもの: 正誤(CLEAR/GAME OVER) + くぐった列数・即決(PERFECT)数・転んだ回数
 // スタイル: 90s BIG SPRITE
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

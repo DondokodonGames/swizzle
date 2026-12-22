@@ -7,6 +7,7 @@
 // 世界観: 文房具店の倉庫で、棚卸し係が奥から流れてくる色ごとの箱へ、同じ色の鉛筆を拍に乗って振り分けていく
 // 残るもの: 正誤(CLEAR/GAME OVER) + 判定スコア(PERFECT/GOOD/MISS数・詰めた箱数・最大コンボ)
 // スタイル: 2000s BILLBOARD 3D
+// @art-direction: light
 
 (function(game) {
   var STYLE = { bg: ['#2c3e5c', '#6a86a8', '#c8b48c'], main: ['#e8483c', '#3c78e8', '#48b85c'], accent: ['#f4c430', '#ffffff'] };

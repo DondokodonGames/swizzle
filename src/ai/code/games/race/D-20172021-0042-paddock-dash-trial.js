@@ -7,6 +7,7 @@
 // 世界観: 牧場育ちの俊足の相棒獣を託された若い調教師が、出走直前の追い込み特訓で全力を絞り出し、直線コースの着順に賭ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 着順
 // スタイル: MODE7 PSEUDO
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;
@@ -35,8 +36,12 @@
     game.draw.text(str, x, y, { size: sz, color: color, bold: true, align: align || 'center' });
   }
 
-  var BEAST_A = ['.#.#.', '#####', '.###.', '#...#'];
-  var BEAST_B = ['.#.#.', '#####', '.###.', '.#.#.'];
+  var BEAST_A = ['..k..k..','..kmkk..','.kmwmmk.','.kwsswk.','..ksskk.','.k####k.','k######k','...kkk..','..kk.k..'];
+  var BEAST_B = ['..k..k..','..kmkk..','.kmwmmk.','.kwsswk.','..ksskk.','.k####k.','k######k','..kkkk..','...k.kk.'];
+
+  function beastPalette(body) {
+    return { '#': body, k: '#3d283c', m: '#9c6159', w: '#f7d7a5', s: '#cd9c85' };
+  }
 
   var PREP_BTN = { x: W * 0.5, y: H * 0.83, r: 150 };
 
@@ -69,7 +74,8 @@
     var frame = tapCount % 2 === 0 ? BEAST_A : BEAST_B;
     game.draw.circle(PREP_BTN.x, PREP_BTN.y, PREP_BTN.r, C.beastDark, 0.5);
     game.draw.circle(PREP_BTN.x, PREP_BTN.y, PREP_BTN.r * 0.78, C.beast, 0.85);
-    game.draw.sprite(frame, { '#': C.white }, PREP_BTN.x, PREP_BTN.y, 20, { anchor: 'center' });
+    game.draw.sprite(frame, beastPalette(C.gold), PREP_BTN.x, PREP_BTN.y + (tapCount % 2 ? -5 : 5), 21, { anchor: 'center' });
+    txt('連打でトレーニング', PREP_BTN.x, PREP_BTN.y + 198, 38, C.ink);
     var barW = W - 140;
     game.draw.rect(70, H * 0.60, barW, 34, '#2a1608', 0.5);
     game.draw.rect(70, H * 0.60, barW * pct, 34, C.gold);
@@ -90,11 +96,11 @@
       var rr = (r + 1) * 0.33;
       var ry = H * 0.44 + rr * rr * (H * 0.40) * (0.92 + r * 0.03);
       var rscale = 14 + rr * rr * 58 * (0.9 + r * 0.05);
-      game.draw.sprite(BEAST_A, { '#': C.rival }, laneX((r + 1) / 3) + shakeX, ry, rscale, { anchor: 'center', alpha: Math.min(1, t * 3) });
+      game.draw.sprite(BEAST_A, beastPalette(C.rival), laneX((r + 1) / 3) + shakeX, ry, rscale * 0.57, { anchor: 'center', alpha: Math.min(1, t * 3) });
     }
     var myLane = laneX(placement !== undefined ? (placement - 1) / 3 : 0.5);
     var frame = Math.sin(game.time.elapsed * 12) > 0 ? BEAST_A : BEAST_B;
-    game.draw.sprite(frame, { '#': C.beast }, myLane + shakeX, yPos, scale, { anchor: 'center' });
+    game.draw.sprite(frame, beastPalette(C.beast), myLane + shakeX, yPos, scale * 0.57, { anchor: 'center' });
   }
 
   function computePlacement() {
@@ -117,6 +123,7 @@
     if (d > PREP_BTN.r * 1.3) return;
     tapCount++;
     gauge = Math.min(100, gauge + (gauge < 70 ? 5 : 2.5));
+    game.audio.tone(190 + gauge * 3.2, 0.06, { wave: 'triangle', volume: 0.13, slide: 100 });
     game.fx.burst(x, y, { color: C.gold, count: 6, speed: 180 });
     if (!halfCalled && gauge >= 50) { halfCalled = true; game.fx.popup('NICE', PREP_BTN.x, PREP_BTN.y - 190, { color: C.gold, size: 32 }); game.audio.play('se_milestone', 0.3); }
     if (!bumpCalled && gauge >= 90) { bumpCalled = true; game.fx.popup('あと少し!', PREP_BTN.x, PREP_BTN.y - 190, { color: C.gold, size: 28 }); game.audio.play('se_powerup', 0.3); }
@@ -125,7 +132,6 @@
   game.onTap(function(x, y) {
     if (state === S.ATTRACT) { game.audio.play('se_coin'); state = S.PLAYING; initGame(); return; }
     if (state === S.RESULT) { state = S.ATTRACT; initGame(); demo.t = 0; return; }
-    if (state === S.PLAYING && ready <= 0) { game.audio.play('se_tap', 0.12); doTap(x, y); }
   });
   game.onPress(function(x, y) { if (state === S.PLAYING && ready <= 0) { game.audio.play('se_tap', 0.12); doTap(x, y); } });
 

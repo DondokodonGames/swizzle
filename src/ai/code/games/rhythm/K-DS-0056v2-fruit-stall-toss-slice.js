@@ -7,6 +7,7 @@
 // 世界観: 南国の朝市の果物屋台で、果物売りのおばさんが太鼓の拍ごとに放り上げるマンゴーや竜の実を、店番の少年が果物包丁で頂点の一瞬に切り分けて試食皿に並べていく
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・切り分けた果物の数・一筆切りの数・PERFECT/GOOD/MISS数・最大連続
 // スタイル: 90s 16bit
+// @art-direction: wood
 var STYLE = { bg: ['#3fa9f5', '#ffd27a'], main: ['#2b1a12', '#ff8a2a', '#2fae5a'], accent: ['#ff3d6e', '#ffe14d'] };
 
 (function(game) {
@@ -304,8 +305,8 @@ var STYLE = { bg: ['#3fa9f5', '#ffd27a'], main: ['#2b1a12', '#ff8a2a', '#2fae5a'
   }
 
   // ---- 判定(本番の指もATTRACTのゴーストも同じ関数) ----
-  function strokeStart(x, y) {
-    stroke = { lx: x, ly: y, len: 0, hits: [], grp: -1 };
+  function strokeStart(x, y, id) {
+    stroke = { id: id, lx: x, ly: y, len: 0, hits: [], grp: -1 };
     trail.push({ x: x, y: y, t: 0 });
   }
   function strokeMove(x, y) {
@@ -325,6 +326,7 @@ var STYLE = { bg: ['#3fa9f5', '#ffd27a'], main: ['#2b1a12', '#ff8a2a', '#2fae5a'
         if (Math.abs(d) > OFF_W) continue;
         var p = fruitPos(f);
         if (segDist(p.x, p.y, ax, ay, x, y) <= HIT_R) judgeCut(f, d, p);
+        if (!stroke) return;
         if (over || hitStop > 0) break;
       }
     }
@@ -333,7 +335,9 @@ var STYLE = { bg: ['#3fa9f5', '#ffd27a'], main: ['#2b1a12', '#ff8a2a', '#2fae5a'
   function strokeEnd(x, y) {
     if (!stroke) return;
     strokeMove(x, y);
+    var cut = stroke && stroke.hits.length > 0;
     stroke = null;
+    return cut;
   }
 
   function judgeCut(f, d, p) {
@@ -418,22 +422,21 @@ var STYLE = { bg: ['#3fa9f5', '#ffd27a'], main: ['#2b1a12', '#ff8a2a', '#2fae5a'
   }
 
   // ---- 入力: なぞる=包丁の線 ----
-  game.onPress(function(x, y) {
-    if (state !== S.PLAYING || over || y < 230) return;
-    strokeStart(x, y);
+  game.onPress(function(x, y, id) {
+    if (state !== S.PLAYING || over || stroke || y < 230) return;
+    strokeStart(x, y, id);
     if (readyT <= 0) game.audio.tone(2400, 0.02, { wave: 'square', volume: 0.025 });
   });
-  game.onMove(function(x, y) {
-    if (state !== S.PLAYING || !stroke) return;
+  game.onMove(function(x, y, id) {
+    if (state !== S.PLAYING || !stroke || stroke.id !== id) return;
     var was = stroke.len;
     strokeMove(x, y);
     // 包丁が風を切る音(一筆に1回)
     if (stroke && was < 120 && stroke.len >= 120 && readyT <= 0) game.audio.tone(1300, 0.05, { wave: 'triangle', volume: 0.025, slide: -700 });
   });
-  game.onRelease(function(x, y) {
-    if (state !== S.PLAYING || !stroke) return;
-    var hit = stroke.hits.length;
-    strokeEnd(x, y);
+  game.onRelease(function(x, y, id) {
+    if (state !== S.PLAYING || !stroke || stroke.id !== id) return;
+    var hit = strokeEnd(x, y);
     // 何も切らずに包丁を引いた時は小さく刃を返す音
     if (!hit && readyT <= 0 && !over) game.audio.tone(700, 0.03, { wave: 'square', volume: 0.015 });
   });
@@ -561,11 +564,13 @@ var STYLE = { bg: ['#3fa9f5', '#ffd27a'], main: ['#2b1a12', '#ff8a2a', '#2fae5a'
       if (f.st !== 'wait' || songT < f.t0 - 0.05) continue;
       var k = clamp((f.apexT - songT) / RISE, 0, 1);
       var cx = COLS[f.col];
-      var col = f.twin ? PINK : WHITE;
+      var cutNow = running && !over && hitStop <= 0 && Math.abs(songT - f.apexT) <= GOOD_W;
+      var col = cutNow ? SUN : f.twin ? PINK : WHITE;
       game.draw.circle(cx, APEX_Y, FR + 8, col, 0.12);
       dashRing(cx, APEX_Y, FR + 14 + k * 170, col, 7);
-      if (k < 0.12) dashRing(cx, APEX_Y, FR + 14, SUN, 9);
+      if (cutNow) dashRing(cx, APEX_Y, FR + 14, SUN, 11);
     }
+    if (running && !over) label('輪が光ったら果物を横切る', W / 2, APEX_Y - 226, 37, WHITE);
     // 二つ並びは一本の線で: 二つの頂点を結ぶ点線
     for (var j = 0; j + 1 < fruits.length; j++) {
       var a = fruits[j], b = fruits[j + 1];

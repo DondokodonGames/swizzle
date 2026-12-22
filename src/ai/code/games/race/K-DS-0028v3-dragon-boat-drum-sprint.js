@@ -7,6 +7,7 @@
 // 世界観: 初夏の川の競漕大会で、竜頭の舟の漕ぎ手が舳先の太鼓打ちの号令に合わせて櫂を連打で入れ、隣の組の竜舟と並んでゴールを競う
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・PERFECT/GOOD/MISS数・決まったひとかきの数・最大コンボ・ゴール時の差
 // スタイル: 90s BIG SPRITE
+// @art-direction: water
 var STYLE = { bg: ['#5ab0ee', '#e6f6ff'], main: ['#2a6fd0', '#f0c020', '#d83838'], accent: ['#30b060', '#ffffff'] };
 
 (function(game) {
@@ -233,7 +234,7 @@ var STYLE = { bg: ['#5ab0ee', '#e6f6ff'], main: ['#2a6fd0', '#f0c020', '#d83838'
       if (perfect) R.perfect++; else R.good++;
       R.phase = 0; R.splash = 0.2;
       game.feedback.good(CATCH_X + 40, LANE_Y - 120, { text: perfect ? 'PERFECT' : 'GOOD', color: perfect ? C.gold : C.white, size: perfect ? 46 : 38, count: perfect ? 8 : 5, volume: vq(0.16) });
-      tone(perfect ? 220 : 196, 0.08, { wave: 'triangle', volume: R.demo ? 0.04 : 0.12, slide: -80 });
+      tone(perfect ? (best.head ? 285 : 232) : 178, 0.09, { wave: 'triangle', volume: R.demo ? 0.04 : 0.15, slide: -88 });
       if (!R.demo && R.combo > 0 && R.combo % 12 === 0) {
         game.fx.popup('x' + R.combo, CATCH_X + 120, LANE_Y - 260, { color: C.gold, size: 90 });
         game.audio.play('se_milestone', 0.4);
@@ -523,11 +524,18 @@ var STYLE = { bg: ['#5ab0ee', '#e6f6ff'], main: ['#2a6fd0', '#f0c020', '#d83838'
         game.draw.circle(x, y, sl.head ? 22 : 14, C.grey, Math.max(0, 0.6 - sl.fx));
         continue;
       }
+      if (sl.st === 0 && Math.abs(R.songT - sl.t) <= sl.gw * 0.45) {
+        game.draw.line(CATCH_X - 26, y - 104, CATCH_X, y - 79, '#ffe79c', 8);
+        game.draw.line(CATCH_X, y - 79, CATCH_X + 26, y - 104, '#ffe79c', 8);
+      }
       var r = sl.head ? 36 : 22;
       game.draw.circle(x, y + 4, r + 6, C.ink, 0.5);
       game.draw.circle(x, y, r + 4, C.white);
       game.draw.circle(x, y, r, col);
-      if (sl.head) game.draw.circle(x - 10, y - 10, 9, C.white, 0.8);
+      if (sl.head) {
+        game.draw.line(x - 10, y + 13, x + 9, y - 14, C.white, 6);
+        game.draw.line(x + 7, y - 11, x + 17, y - 22, C.white, 12);
+      } else game.draw.line(x - 9, y + 10, x + 9, y - 10, C.white, 5);
     }
   }
 

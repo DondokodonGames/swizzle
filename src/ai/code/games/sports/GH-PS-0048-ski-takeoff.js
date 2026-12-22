@@ -7,6 +7,7 @@
 // 世界観: 雪山のジャンプ台。滑走してくる途中、台の端に来た瞬間だけ強く踏み切れる。ずれるほど距離が落ちる
 // 残るもの: 飛距離(m、SCORE) + BEST
 // スタイル: 90s LOW POLY
+// @art-direction: ice
 
 (function(game) {
   var W = game.canvas.width;   // 1080

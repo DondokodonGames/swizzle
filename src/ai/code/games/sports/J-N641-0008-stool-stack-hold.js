@@ -7,6 +7,7 @@
 // 世界観: サーカス見習いの曲芸師が積み上げた木製スツールの頂点に立ち、風にあおられても崩れずバランス芸を見せ切る
 // 残るもの: 正誤(CLEAR/GAME OVER) + 耐えた秒数
 // スタイル: 2000s ARCADE POP
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;
@@ -21,7 +22,6 @@
 
   var GAME_TITLE = 'STOOL BALANCE';
   var HOLD_TARGET = 12;
-  var TILT_MAX = 42;
   var TILT_FAIL = 60;
 
   var S = { ATTRACT: 0, PLAYING: 1, RESULT: 2 };
@@ -33,63 +33,95 @@
     game.draw.text(str, x, y, { size: sz, color: color, bold: true, align: align || 'center' });
   }
 
-  var PERF_A = ['.####.', '##..##', '.####.', '###.##', '.####.', '##..##'];
-  var PERF_B = ['.####.', '##..##', '.####.', '##.###', '.####.', '###.##'];
+  var PERFORMER = [
+    '......hh......', '.....hhhh.....', '.....ssss.....', '.....sess.....',
+    'a.....ss.....a', 'aa...wwww...aa', '.rrrrwwwwrrrr.',
+    '...rrrwwrrr...', '.....rwwr.....', '.....rrrr.....',
+    '.....b..b.....', '....bb..bb....', '....aa..aa....'
+  ];
+  var COSTUME = { h: '#83383e', s: '#eaa775', e: '#32253a', a: '#ffd27b', r: '#2f7181', w: '#fff2cd', b: '#203a50' };
 
   var STOOL_TOP_Y = H * 0.42;
-  var STOOL_W = 170, STOOL_H = 46, STOOL_GAP = 12;
+  var STOOL_W = 210, STOOL_H = 122;
   var N_STOOLS = 5;
 
   var tilt, tiltVel, timeHeld, gustTimer, gustDir, gustWarn;
-  var done, endWait, finished, ready, hitStop, shake;
+  var done, endWait, finished, ready;
 
   function bg() {
-    var pulse = 0.04 + 0.04 * Math.sin(game.time.elapsed * 1.4);
-    game.draw.gradient(0, H, [[0, C.bg2], [1, C.bg]]);
-    game.draw.rect(0, 0, W, H, '#ffffff', pulse * 0.4);
-    for (var i = 0; i < 3; i++) {
-      var lx = W * (0.2 + i * 0.3);
-      var flick = 0.06 + 0.06 * Math.abs(Math.sin(game.time.elapsed * 2 + i));
-      game.draw.rect(lx - 40, 0, 80, H * 0.5, C.gold, flick);
+    game.draw.gradient(0, H, [[0, '#ba594e'], [0.32, '#f5b86d'], [0.78, '#fff0ce'], [1, '#c48154']]);
+    for (var panel = 0; panel < 8; panel++) {
+      var x = (panel + 0.5) * W / 8;
+      game.draw.line(W / 2, 0, x, H * 0.73, '#943e43', 7, 0.16);
+      game.draw.line(W / 2, 0, x + W / 16, H * 0.73, '#fff1be', 5, 0.26);
+    }
+    for (var i = 0; i < 13; i++) {
+      var px = i * W / 12;
+      var py = H * 0.24 + Math.sin(i * Math.PI / 12) * 70;
+      game.draw.circle(px, py, 13, '#ffe6a3');
+    }
+    game.draw.rect(0, H * 0.81, W, H * 0.19, '#ad6548');
+    for (var plank = 0; plank < 6; plank++) {
+      var y = H * 0.81 + plank * plank * 14;
+      game.draw.line(0, y, W, y, '#925443', 5);
     }
   }
 
-  function stackX(t) {
-    // t in [-1,1] tilt amount -> horizontal offset of top stool relative to base
-    return W / 2 + t * 130;
-  }
-
-  function drawTower(tiltVal, performerFrame, cx, cyOffset) {
-    var baseX = W / 2, baseY = H * 0.82;
-    game.draw.rect(baseX - STOOL_W * 0.6, baseY, STOOL_W * 1.2, 30, C.poleDark);
-    var offsetPerLevel = (tiltVal / TILT_FAIL) * 22;
+  function drawTower(tiltVal) {
+    var baseX = W / 2, baseY = H * 0.81;
+    var offsetPerLevel = tiltVal / TILT_FAIL * 44;
+    var fall = done && !ok ? (state === S.RESULT ? 1 : Math.min(1, (1.3 - endWait) / 0.75)) : 0;
+    game.draw.rect(baseX - 148, baseY, 296, 28, C.poleDark);
     for (var i = 0; i < N_STOOLS; i++) {
-      var lvl = N_STOOLS - 1 - i;
-      var y = baseY - (i + 1) * (STOOL_H + STOOL_GAP);
-      var x = baseX + offsetPerLevel * (i + 1) * 0.6;
-      var col = i % 2 === 0 ? C.stool : C.stoolDark;
-      game.draw.rect(x - STOOL_W / 2, y, STOOL_W, STOOL_H, col);
-      game.draw.rect(x - STOOL_W / 2, y, STOOL_W, 6, '#ffffff', 0.3);
+      var level = i + 1;
+      var y = baseY - level * STOOL_H + fall * fall * i * 105;
+      var x = baseX + offsetPerLevel * level + fall * Math.sign(tiltVal) * i * 28;
+      var col = i % 2 === 0 ? '#b96540' : '#955138';
+      game.draw.line(x - 73, y + 22, x - 100 - offsetPerLevel, y + STOOL_H, C.poleDark, 25);
+      game.draw.line(x + 73, y + 22, x + 100 - offsetPerLevel, y + STOOL_H, col, 25);
+      game.draw.line(x - 92 - offsetPerLevel, y + 87, x + 92 - offsetPerLevel, y + 87, '#744633', 14);
+      game.draw.rect(x - STOOL_W / 2, y, STOOL_W, 27, col);
+      game.draw.rect(x - STOOL_W / 2, y, STOOL_W, 8, '#efb572');
+      game.draw.circle(x - 76, y + 16, 4, '#51372f');
+      game.draw.circle(x + 76, y + 16, 4, '#51372f');
     }
-    var topY = baseY - N_STOOLS * (STOOL_H + STOOL_GAP) - 10;
-    var topX = baseX + offsetPerLevel * N_STOOLS * 0.6;
-    var bob = Math.sin(game.time.elapsed * 3) * 6;
-    var frame = performerFrame ? PERF_B : PERF_A;
-    game.draw.sprite(frame, { '#': C.performer }, topX, topY - 40 + bob, 18, { anchor: 'center' });
-    return { topX: topX, topY: topY };
+    var topX = baseX + offsetPerLevel * N_STOOLS + fall * Math.sign(tiltVal) * 156;
+    var topY = baseY - N_STOOLS * STOOL_H + fall * fall * 425;
+    game.draw.sprite(PERFORMER, COSTUME, topX, topY - 117, 18, { anchor: 'center' });
+  }
+
+  function drawControls() {
+    var lean = tilt + tiltVel * 0.24;
+    for (var side = -1; side <= 1; side += 2) {
+      var x = W / 2 + side * W / 4;
+      var active = Math.abs(lean) > 16 && side === -Math.sign(lean);
+      game.draw.rect(x - 170, H * 0.852, 340, 95, active ? '#215d66' : '#633a3b');
+      txt(side < 0 ? '◀ 左' : '右 ▶', x, H * 0.876, 40, C.white);
+    }
+    txt('傾いた側と逆をタップ', W / 2, H * 0.765, 35, C.ink);
+  }
+
+  function drawGust() {
+    if (gustWarn <= 0) return;
+    var x = W / 2 - gustDir * (380 - (0.7 - gustWarn) * 170);
+    for (var i = 0; i < 4; i++) {
+      var y = H * 0.37 + 82 * i;
+      game.draw.line(x, y, x + gustDir * 110, y, '#9a683e', 8);
+      game.draw.line(x + gustDir * 110, y, x + gustDir * 85, y - 18, '#9a683e', 8);
+    }
   }
 
   function initGame() {
     tilt = 0; tiltVel = 0; timeHeld = 0;
     gustTimer = 1.2; gustDir = 0; gustWarn = 0;
     done = false; endWait = 0; finished = false;
-    ready = 0.8; hitStop = 0; shake = 0;
+    ready = 0.8; ok = false;
   }
 
   function counterPush(side) {
     if (finished || ready > 0) return;
-    tiltVel += side * -220;
-    game.audio.play('se_tap', 0.15);
+    tiltVel += side * 88;
+    game.audio.tone(side < 0 ? 247 : 330, 0.10, { wave: 'triangle', volume: 0.12 });
   }
 
   game.onTap(function(x, y) {
@@ -114,19 +146,19 @@
     if (gustWarn > 0) {
       gustWarn -= dt;
       if (gustWarn <= 0) {
-        tiltVel += gustDir * 130;
-        game.audio.play('se_tap', 0.08);
+        tiltVel += gustDir * 112;
+        game.audio.tone(145, 0.22, { wave: 'sine', volume: 0.12, slide: -45 });
       }
     } else if (gustTimer <= 0) {
       gustDir = Math.random() < 0.5 ? -1 : 1;
       gustWarn = 0.7;
       gustTimer = 1.6 + Math.random() * 0.8;
     }
-    tiltVel *= Math.pow(0.5, dt);
+    tiltVel = (tiltVel + tilt * 2.1 * dt) * Math.exp(-dt * 2.15);
     tilt += tiltVel * dt;
     tilt = Math.max(-90, Math.min(90, tilt));
     if (Math.abs(tilt) >= TILT_FAIL) {
-      finished = true; ok = false; hitStop = 0.4; shake = 0.35;
+      finished = true; ok = false;
       game.feedback.bad(W / 2, STOOL_TOP_Y, { text: 'MISS' });
       game.audio.play('se_break', 0.5);
       finish();
@@ -138,7 +170,7 @@
       game.audio.play('se_milestone', 0.3);
     }
     if (timeHeld >= HOLD_TARGET) {
-      finished = true; ok = true; hitStop = 0.3;
+      finished = true; ok = true;
       game.feedback.good(W / 2, STOOL_TOP_Y, { text: 'CLEAR', color: C.good });
       game.fx.burst(W / 2, STOOL_TOP_Y, { color: C.gold, count: 22, speed: 420 });
       game.audio.play('se_success', 0.5);
@@ -157,6 +189,7 @@
     if (Math.abs(demoTilt) > 24) { demoVel = -demoVel * 0.9; demo.press = true; }
     else demo.press = false;
     tilt = demoTilt;
+    tiltVel = demoVel;
     demo.gx = demoTilt > 0 ? W * 0.22 : W * 0.78;
     demo.gy = H * 0.88;
   }
@@ -166,7 +199,8 @@
       if (tilt === undefined) initGame();
       stepDemo(dt);
       bg();
-      drawTower(tilt, Math.sin(demo.t * 6) > 0, W / 2, 0);
+      drawTower(tilt);
+      drawControls();
       game.draw.hand(demo.gx, demo.gy, { press: demo.press, scale: 15 });
       txt(GAME_TITLE, W / 2, H * 0.09, 40, C.ink);
       txt('BEST ' + (game.best > 0 ? Math.floor(game.best) + 's' : '-'), W / 2, H * 0.13, 22, C.gold);
@@ -180,7 +214,7 @@
 
     if (state === S.RESULT) {
       bg();
-      drawTower(tilt, false, W / 2, 0);
+      drawTower(tilt);
       txt(ok ? 'CLEAR' : 'GAME OVER', W / 2, H * 0.09, 46, ok ? C.good : C.bad);
       txt(timeHeld.toFixed(1) + 's' + ' / ' + HOLD_TARGET + 's', W / 2, H * 0.14, 26, C.gold);
       if (!ok) txt('あと' + Math.max(0, (HOLD_TARGET - timeHeld)).toFixed(1) + 's!', W / 2, H * 0.18, 22, C.ink);
@@ -195,22 +229,16 @@
         if (ok) game.end.success(Math.round(timeHeld * 10), { heldSec: Number(timeHeld.toFixed(1)) });
         else game.end.failure({ heldSec: Number(timeHeld.toFixed(1)) });
       }
-    } else if (hitStop > 0) {
-      hitStop -= dt;
     } else if (ready > 0) {
       ready -= dt;
       if (ready <= 0) game.audio.play('se_tap');
     } else if (!finished) {
       stepPhysics(dt);
     }
-    if (shake > 0) shake -= dt;
-
     bg();
-    var warnAlpha = gustWarn > 0 ? 0.3 + 0.3 * Math.sin(game.time.elapsed * 20) : 0;
-    if (gustWarn > 0) {
-      game.draw.rect(gustDir > 0 ? W * 0.62 : 0, H * 0.2, W * 0.38, H * 0.5, '#ffffff', warnAlpha);
-    }
-    drawTower(tilt, false, W / 2, 0);
+    if (!done) drawGust();
+    drawTower(tilt);
+    if (!done) drawControls();
 
     txt(timeHeld.toFixed(1) + 's' + ' / ' + HOLD_TARGET + 's', W / 2, H * 0.06, 28, C.ink);
     var barW = W - 120;

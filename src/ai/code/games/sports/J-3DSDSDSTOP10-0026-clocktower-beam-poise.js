@@ -7,6 +7,7 @@
 // 世界観: 古い時計塔の屋上で見習いの振り子番が、嵐の晩に長い天秤板の上の鉄球を左右の板端をはたいて支え、鐘が鳴り終わるまで釣り合いを守る
 // 残るもの: 正誤(CLEAR/GAME OVER) + 耐えた秒数と中央キープ率
 // スタイル: 70s MONO
+// @art-direction: wood
 
 (function (game) {
   var W = game.canvas.width;

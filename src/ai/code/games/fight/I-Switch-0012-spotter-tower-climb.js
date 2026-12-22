@@ -7,6 +7,7 @@
 // 世界観: 山中の道場に建つ稽古櫓。相棒が下で肩を貸し、弟子は崩れかけの足場を交互に蹴って頂上の鐘まで駆け上がる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 登った段数
 // スタイル: VOXEL BLOCK
+// @art-direction: metal
 (function(game) {
   var W = game.canvas.width;
   var H = game.canvas.height;

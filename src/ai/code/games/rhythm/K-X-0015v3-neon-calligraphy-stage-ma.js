@@ -7,6 +7,7 @@
 // 世界観: 暗転した書の実演舞台で、蛍光の墨を含ませた大筆を持つ書家が、曲の型の拍が続く間は筆を止め、拍の裏に食い込む自分の間でだけ大きな紙に一筆ずつ決めて、文字ではない光の模様を書き上げる
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・決めた間の数・PERFECT/GOOD/MISS数・待って決めたNICEの数・墨が崩れた回数・最大連続
 // スタイル: 80s NEON
+// @art-direction: light
 var STYLE = { bg: ['#04021a', '#160a3c'], main: ['#00eeff', '#ff2ad4', '#fff23a'], accent: ['#ff8a1a', '#ffffff'] };
 
 (function (game) {
@@ -176,7 +177,8 @@ var STYLE = { bg: ['#04021a', '#160a3c'], main: ['#00eeff', '#ff2ad4', '#fff23a'
       return 'miss';
     }
     coolFrom = t; coolUntil = t + COOL;
-    sfx(1320, 0.06, { wave: 'triangle', volume: 0.08, slide: -400 });
+    sfx(980, 0.108, { wave: 'triangle', volume: 0.085, slide: -573 });
+    sfx(235, 0.075, { wave: 'sine', volume: 0.07, slide: -108 });
     var best = null, bd = 99;
     for (var i = 0; i < marks.length; i++) {
       var m = marks[i];
@@ -267,6 +269,12 @@ var STYLE = { bg: ['#04021a', '#160a3c'], main: ['#00eeff', '#ff2ad4', '#fff23a'
   function drawStage() {
     var t = game.time.elapsed;
     game.draw.gradient(0, H, [[0, BG1], [0.45, BG2], [1, BG1]]);
+    for (var truss = 0; truss < 6; truss++) {
+      var x = 21 + truss * 193;
+      game.draw.line(x, 249, x + 80, 308, '#504270', 5, 0.68);
+      game.draw.line(x + 80, 308, x + 160, 249, '#504270', 5, 0.68);
+      game.draw.rect(x + 62, 302, 37, 15, truss % 2 ? MAG : CYAN, 0.58);
+    }
     // 遠景: 客席の奥のブラックライトの帯と星のような点
     for (var i = 0; i < 24; i++) {
       var sx = (i * 137) % W, sy = 260 + (i * 71) % 520;
@@ -378,6 +386,11 @@ var STYLE = { bg: ['#04021a', '#160a3c'], main: ['#00eeff', '#ff2ad4', '#fff23a'
     game.draw.rect(P.x - 6, P.y - 6, P.w + 12, P.h + 12, MAG);
     game.draw.rect(P.x, P.y, P.w, P.h, '#0c0828');
     for (var r = 0; r < 6; r++) game.draw.rect(P.x, P.y + 40 + r * 70, P.w, 2, '#1a1440');
+    for (var fiber = 0; fiber < 36; fiber++) {
+      var fx = P.x + 16 + fiber * 103 % (P.w - 48);
+      var fy = P.y + 14 + fiber * 73 % (P.h - 30);
+      game.draw.line(fx, fy, fx + 13 + fiber % 5 * 3, fy + 2, '#5b4272', 2, 0.28);
+    }
     for (var s = 0; s < strokes.length; s++) strokeShape(strokes[s]);
     for (var b = 0; b < blots.length; b++) {
       var bl = blots[b];
@@ -439,6 +452,12 @@ var STYLE = { bg: ['#04021a', '#160a3c'], main: ['#00eeff', '#ff2ad4', '#fff23a'
     drawRing();
     drawPaper();
     drawPot(pressing);
+    if (state === S.PLAYING && !over) {
+      var dry = songT < coolUntil;
+      var canPaint = !dry && running && marks.some(function (m) { return !m.res && Math.abs(songT - m.t) <= GOOD_W; });
+      var cue = dry ? '墨が戻るまで待つ' : canPaint ? '今！ 一筆入れる' : '針が間の印に来たら押す';
+      txt(cue, W / 2, H - 46, 45, canPaint ? YEL : WHITE);
+    }
     if (judgeT > 0) txt(judgeW, RX, RY + 20, judgeW === 'MISS' ? 80 : 64, judgeW === 'MISS' ? MAG : (judgeW === 'NICE' ? CYAN : YEL));
   }
 

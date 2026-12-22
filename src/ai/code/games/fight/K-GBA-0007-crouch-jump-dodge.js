@@ -7,6 +7,7 @@
 // 世界観: 円形の決闘リング。相手が放つ下段の薙ぎ払いと上段の振り下ろしを、跳ぶかしゃがむかで見切り続ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + かわした回数
 // スタイル: PIXEL HD
+// @art-direction: fabric
 
 (function(game) {
   var W = game.canvas.width;

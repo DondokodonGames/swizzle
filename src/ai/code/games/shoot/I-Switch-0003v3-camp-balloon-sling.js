@@ -7,6 +7,7 @@
 // 世界観: 夏の林間学校の夕暮れ、キャンプ係の少年が手作りのゴム玩具で松ぼっくりを飛ばし、キャンプファイアの脇の枝に吊るして揺れる顔つきの紙風船の真ん中を射抜いていく
 // 残るもの: 正誤(CLEAR/GAME OVER) + 割った数・真ん中(PERFECT)数・残り松ぼっくりのスコア
 // スタイル: HD POST 3D
+// @art-direction: fabric
 
 (function (game) {
   var W = game.canvas.width, H = game.canvas.height;

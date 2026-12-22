@@ -1,12 +1,13 @@
 // GH-PS-0019-pin-drop-curve.js
 // ピンドロップカーブ — 指を弾いてボールを投げ、風を読んでピンを崩す
 // 操作: レーン奥のピンめがけ、下から上へフリック。横のブレでボールにカーブをかける
-// 終わり: 3投の合計倒本数が目標以上ならクリア。届かなければゲームオーバー
+// 終わり: 3投の合計倒本数が目標以上ならクリア。届かなければゲームオーバー。開始から26秒で時間切れ
 // @mechanic: flick_launch
 // @theme: night_lane_bowl
 // 世界観: 深夜営業のボウリングレーン。ピン精たちが並ぶ奥まで、風が吹く中で球を投げ切る一投勝負
 // 残るもの: 正誤(CLEAR/GAME OVER) + 3投合計の倒本数
 // スタイル: 2000s BILLBOARD 3D
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;   // 1080
@@ -84,7 +85,11 @@
     resultText = ''; resultTextT = 0;
   }
 
+  var ROUND_DEADLINE = 26;
+  var roundTimeLeft;
+
   function initGame() {
+    roundTimeLeft = ROUND_DEADLINE;
     throwIdx = 0; totalScore = 0; done = false; endWait = 0; finished = false;
     ready = 0.8; hitStop = 0; shake = 0; milestoneShown = false;
     startThrow();
@@ -341,6 +346,10 @@
     }
 
     // ── PLAYING ──
+    if (!done) {
+      roundTimeLeft = Math.max(0, roundTimeLeft - dt);
+      if (roundTimeLeft === 0) { ok = false; finish(); }
+    }
     if (done) {
       endWait -= dt;
       if (endWait <= 0) {
@@ -378,6 +387,8 @@
 
     txt('THROW ' + (throwIdx + 1) + ' / ' + THROWS_TOTAL, W / 2, H * 0.06, 30, C.white);
     txt(totalScore + ' PINS', W / 2, H * 0.10, 26, C.gold);
+    game.draw.rect(52, 16, W - 104, 9, '#182032', 0.6);
+    game.draw.rect(52, 16, (W - 104) * roundTimeLeft / ROUND_DEADLINE, 9, roundTimeLeft <= 5 ? '#f57377' : '#cde9e8');
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.58, 58, C.gold);
   });
 

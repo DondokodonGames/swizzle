@@ -7,6 +7,7 @@
 // 世界観: 郵便局の仕分け室で、局員がベルトで回りながら流れてくるはがきの切手の向きがお手本どおりかを見分け、次々と判を押して仕分ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 正しく押した枚数・最速の判定時間
 // スタイル: 70s MONO
+// @art-direction: fabric
 var STYLE = { bg: ['#050505', '#101010', '#1a1a1a'], main: ['#f2f2f2', '#9a9a9a'], accent: ['#ffd23c', '#3cff8a'] };
 
 (function (game) {

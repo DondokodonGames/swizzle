@@ -7,6 +7,7 @@
 // 世界観: 夜の港を出た客船の甲板で開かれる結婚披露宴。招待客たちが掛け声の山ごとに手拍子をそろえ、そろうほど席を立って歓声を上げ、拍の型が変わっても新郎新婦を盛り上げ続ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア(倍率込み)・最大倍率・PERFECT/GOOD/MISS数・そろえた手拍子の数
 // スタイル: NEO-RETRO
+// @art-direction: water
 var STYLE = { bg: ['#1b1f3b', '#3a6b7c'], main: ['#f2e6cc', '#e9a3a6', '#3a6b7c'], accent: ['#ff5e3a', '#f2c14e'] };
 
 (function(game) {
@@ -166,7 +167,7 @@ var STYLE = { bg: ['#1b1f3b', '#3a6b7c'], main: ['#f2e6cc', '#e9a3a6', '#3a6b7c'
 
   function lanternPos(b) {
     var be = beats[b], bar = bars[be.bar];
-    return { x: 140 + (be.i + 0.5) * 800 / bar.n, y: 560 };
+    return { x: 140 + (be.i + 0.5) * 800 / bar.n, y: 590 };
   }
 
   function hitAt(b, d) {
@@ -183,8 +184,7 @@ var STYLE = { bg: ['#1b1f3b', '#3a6b7c'], main: ['#f2e6cc', '#e9a3a6', '#3a6b7c'
     if (demoMode) game.fx.popup(w, lp.x, lp.y - 110, { color: GD, size: 46 });
     else game.feedback.good(lp.x, lp.y - 110, { text: w, color: w === 'PERFECT' ? GD : CR, size: w === 'PERFECT' ? 54 : 44, count: 10, volume: 0.1 });
     game.fx.burst(lp.x, lp.y, { color: GD, count: 8, speed: 240 });
-    sfx(1800, 0.03, { wave: 'square', volume: 0.06 });
-    sfx(1100, 0.04, { wave: 'square', volume: 0.04, slide: -300 });
+    sfx(1650, 0.06, { wave: 'triangle', volume: 0.15, slide: -930 });
     if (up) {
       game.fx.popup('x' + mult, W / 2, 1000, { color: CO, size: 70 + mult * 4 });
       sfx(['C5', 'D5', 'E5', 'F5', 'G5', 'A5', 'C6', 'F6'][mult - 1], 0.12, { wave: 'triangle', volume: 0.08 });
@@ -283,7 +283,7 @@ var STYLE = { bg: ['#1b1f3b', '#3a6b7c'], main: ['#f2e6cc', '#e9a3a6', '#3a6b7c'
   }
 
   // 電飾の綱: 下=今の小節(大きな提灯)、上=次の小節(小さな提灯)。光の粒が拍の頭ごとに提灯へ届く
-  function drawGarland(barIdx, y, scale, isNow) {
+  function drawGarland(barIdx, y, scale, isNow, cue) {
     var bar = bars[barIdx];
     if (!bar) return;
     var t = game.time.elapsed;
@@ -305,7 +305,8 @@ var STYLE = { bg: ['#1b1f3b', '#3a6b7c'], main: ['#f2e6cc', '#e9a3a6', '#3a6b7c'
         var px = (flash ? 22 : 18) * scale;
         if (isNow) {
           var near = clamp(1 - (be.t - songT) / (SPB * 1.2), 0, 1);
-          if (!be.res && near > 0) game.draw.circle(x, y + sway, 40 + near * 50, GD, 0.12 + near * 0.18);
+          if (!be.res && be.t > songT && near > 0) game.draw.circle(x, y + sway, 40 + near * 50, GD, 0.12 + near * 0.18);
+          if (be === cue) ringLine(x, y + sway, 75, CR, 8);
         }
         game.draw.sprite(LANTERN, pal, x, y + sway, px, { anchor: 'center', alpha: isNow ? 1 : 0.75 });
       } else {
@@ -358,7 +359,13 @@ var STYLE = { bg: ['#1b1f3b', '#3a6b7c'], main: ['#f2e6cc', '#e9a3a6', '#3a6b7c'
   }
 
   // 親指ゾーン: 自分の両手と歓声の倍率の段
-  function drawThumb() {
+  function clapCue() {
+    if (!running || over || hitStop > 0) return null;
+    var beat = beats[nearestBeat(songT)];
+    return beat && beat.clap && (beat.intro || !beat.res) && Math.abs(songT - beat.t) <= GOOD_W ? beat : null;
+  }
+
+  function drawThumb(cue) {
     game.draw.gradient(1440, H, [[0, NV], [1, '#11142a']]);
     game.draw.rect(0, 1440, W, 10, CR);
     for (var m = 0; m < MULT_MAX; m++) {
@@ -373,7 +380,11 @@ var STYLE = { bg: ['#1b1f3b', '#3a6b7c'], main: ['#f2e6cc', '#e9a3a6', '#3a6b7c'
       var pr = clamp((nextClap.t - songT) / SPB, 0, 1);
       ringLine(540, 1700, 120 + pr * 140, CR, 6);
     }
-    ringLine(540, 1700, 120, GD, 4);
+    ringLine(540, 1700, 120, GD, cue ? 12 : 4);
+    if (running && !over) {
+      var instruction = cue ? (cue.intro ? 'お手本を見る' : 'いま手拍子') : '光が花の提灯に届いたら押す';
+      label(instruction, W / 2, 1848, 42, cue ? GD : CR);
+    }
     game.draw.sprite(art, { c: CR }, 540, 1700, 22, { anchor: 'center' });
     for (var i = rings.length - 1; i >= 0; i--) {
       rings[i].t -= game.time.delta;
@@ -384,10 +395,16 @@ var STYLE = { bg: ['#1b1f3b', '#3a6b7c'], main: ['#f2e6cc', '#e9a3a6', '#3a6b7c'
 
   function drawScene() {
     drawSky();
+    var next = bars[curBar + 1];
+    if (announce && next) {
+      var meter = ['4拍子', '3拍子', '3・3・7'][next.sec];
+      label('次の拍子 · ' + meter, W / 2, 274, 38, GD);
+    }
     drawGarland(curBar + 1, 380, 0.6, false);
-    drawGarland(curBar, 590, 1, true);
+    var cue = clapCue();
+    drawGarland(curBar, 590, 1, true, cue);
     drawDeck();
-    drawThumb();
+    drawThumb(cue);
     if (switchT > 0) game.draw.rect(0, 230, W, 1210, GD, switchT * 0.25);
     for (var y = 0; y < H; y += 8) game.draw.rect(0, y, W, 2, '#000000', 0.07);
   }

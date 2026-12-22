@@ -1,12 +1,13 @@
 // K-X-0030-ring-signal-tap.js
 // リングシグナルタップ — 八方から迫る光の粒を、中央リングに触れる瞬間だけ弾く
 // 操作: 中央のリングに光の粒が重なった一瞬(判定窓)でどこでもよいのでタップする
-// 終わり: 規定8個を全て弾ければ成功。判定窓を外せば(早押し/見送り)失敗
+// 終わり: 規定8個を全て弾ければ成功。判定窓を外せば(早押し/見送り)失敗。開始から26秒で時間切れ
 // @mechanic: timing_window
 // @theme: signal_ring_operator
 // 世界観: 高台の信号塔に一人立つ通信士。八方から届く光の粒信号を、中央の受信リングに重なる瞬間だけ弾いて送り返す
 // 残るもの: 正誤(CLEAR/GAME OVER) + 弾けた個数とコンボ倍率
 // スタイル: 80s NEON
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;
@@ -31,39 +32,55 @@
   var ok = false;
 
   var caught, combo, bestCombo, done, endWait, finished;
-  var ready, hitStop, shake, note, round, noteDur, flashRing;
+  var ready, hitStop, note, round, noteDur;
 
   function txt(str, x, y, sz, color, align) {
     game.draw.text(str, x + 2, y + 3, { size: sz, color: C.ink, bold: true, align: align || 'center' });
     game.draw.text(str, x, y, { size: sz, color: color, bold: true, align: align || 'center' });
   }
 
-  var TOWER = ['..##..', '.####.', '##..##', '.####.', '.####.'];
+  var OPERATOR = ['..hhhh..', '.hhhhhh.', 'hhsssshh', 'hhskskhh', '..ssss..', '.jjjjjj.', 'jjjwwjjj', '..jjjj..'];
 
   function bg() {
-    game.draw.gradient(0, H, [[0, C.bg2], [1, C.bg]]);
-    for (var i = 0; i < 6; i++) {
-      var rr = 90 + i * 110;
-      game.draw.circle(CX, CY, rr, C.ringGlow, 0.03);
+    game.draw.gradient(0, H, [[0, '#100926'], [0.57, '#322654'], [1, '#11182b']]);
+    for (var i = 0; i < 16; i++) {
+      var x = i * 70, roof = H * 0.64 + (i * 43) % 179;
+      game.draw.rect(x, roof, 65, H - roof, '#222541');
+      for (var y = roof + 27; y < H * 0.83; y += 65) game.draw.rect(x + 18, y, 8, 18, '#c6977d', 0.75);
     }
-    game.draw.sprite(TOWER, { '#': C.gold }, CX, H * 0.86, 8, { anchor: 'center' });
+    for (var dir = -1; dir <= 1; dir += 2) {
+      game.draw.line(CX + dir * 205, H * 0.94, CX + dir * 89, CY + 160, '#1b1e3e', 26);
+      game.draw.line(CX + dir * 198, H * 0.938, CX + dir * 82, CY + 160, '#686985', 6);
+    }
+    for (var row = 0; row < 5; row++) {
+      var y = CY + 234 + row * 124, width = 200 + row * 42;
+      game.draw.rect(CX - width / 2, y, width, 12, '#343955');
+    }
+    var deck = H * 0.846;
+    game.draw.rect(CX - 164, deck, 328, 89, '#161829');
+    game.draw.rect(CX - 164, deck, 328, 10, '#997994');
+    game.draw.sprite(OPERATOR, {h:'#29233a',s:'#dda68d',k:C.ink,j:'#786aa5',w:'#bcdbee'}, CX, deck - 61, 17, { anchor: 'center' });
+    for (var k = 0; k < TOTAL; k++) game.draw.rect(CX - 136 + k * 35, deck + 38, 21, 16, k < caught ? C.note : '#363951');
   }
 
   function drawRing(active) {
-    var pulse = active ? (0.55 + 0.3 * Math.sin(game.time.elapsed * 18)) : 0.22;
-    game.draw.circle(CX, CY, R_TARGET, C.ringGlow, pulse);
-    game.draw.circle(CX, CY, R_TARGET, C.white, active ? 0.5 : 0.15);
-    game.draw.circle(CX, CY, R_TARGET - 10, C.bg, 1);
-    game.draw.circle(CX, CY, 10, C.note);
+    for (var i = 0; i < 64; i++) {
+      var a = i * Math.PI / 32, b = (i + 1) * Math.PI / 32;
+      game.draw.line(CX + Math.cos(a) * R_TARGET, CY + Math.sin(a) * R_TARGET,
+        CX + Math.cos(b) * R_TARGET, CY + Math.sin(b) * R_TARGET, '#532a66', 19);
+      game.draw.line(CX + Math.cos(a) * R_TARGET, CY + Math.sin(a) * R_TARGET,
+        CX + Math.cos(b) * R_TARGET, CY + Math.sin(b) * R_TARGET, active ? C.white : C.ringGlow, 6);
+    }
+    game.draw.circle(CX, CY, 11, active ? C.white : C.note);
   }
 
   function newNote(dur) {
     var a = game.random(0, Math.PI * 2);
-    return { angle: a, t: 0, dur: dur, resolved: false, telegraphed: false };
+    return { angle: a, t: 0, dur: dur, resolved: false };
   }
 
   function noteR(n) {
-    var p = Math.min(1, n.t / n.dur);
+    var p = n.t / n.dur;
     return R_OUTER + (R_TARGET - R_OUTER) * p;
   }
 
@@ -71,9 +88,13 @@
     return Math.abs(noteR(n) - R_TARGET) <= WINDOW_PX;
   }
 
+  var ROUND_DEADLINE = 26;
+  var roundTimeLeft;
+
   function initGame() {
+    roundTimeLeft = ROUND_DEADLINE;
     caught = 0; combo = 0; bestCombo = 0; done = false; endWait = 0; finished = false;
-    ready = 0.8; hitStop = 0; shake = 0; round = 0; noteDur = 1.3; flashRing = 0;
+    ready = 0.8; hitStop = 0; round = 0; noteDur = 1.3;
     note = newNote(noteDur);
   }
 
@@ -84,31 +105,32 @@
   }
 
   function resolveTap(x, y) {
-    if (!note || note.resolved || ready > 0 || done || finished) return;
+    if (state !== S.PLAYING || !note || note.resolved || ready > 0 || hitStop > 0 || done || finished) return;
     note.resolved = true;
     game.audio.play('se_tap', 0.15);
     if (inWindow(note)) {
       caught++; combo++; if (combo > bestCombo) bestCombo = combo;
-      hitStop = 0.1; flashRing = 0.2;
+      hitStop = 0.1;
       var nx = CX + Math.cos(note.angle) * R_TARGET, ny = CY + Math.sin(note.angle) * R_TARGET;
       game.feedback.good(nx, ny, { text: combo >= 4 ? 'PERFECT' : 'GOOD', color: C.good });
       game.fx.burst(nx, ny, { color: C.gold, count: 14, speed: 300 });
-      game.audio.play('se_good', 0.35);
+      game.audio.tone(540 + caught * 36, 0.14, { wave: 'triangle', volume: 0.19 });
       if (combo === 4) game.fx.popup('COMBO x2!', CX, CY - 260, { color: C.gold, size: 40 });
       if (caught >= TOTAL) { ok = true; finished = true; finish(); return; }
       nextRound(true);
     } else {
-      combo = 0; hitStop = 0.35; shake = 0.3;
+      combo = 0; hitStop = 0.35;
       game.feedback.bad(x, y, { text: 'MISS' });
       game.audio.play('se_bad', 0.4);
       ok = false; finished = true; finish(); return;
     }
   }
 
-  game.onTap(function(x, y) {
+  game.onPress(resolveTap);
+
+  game.onTap(function() {
     if (state === S.ATTRACT) { game.audio.play('se_coin'); state = S.PLAYING; initGame(); return; }
     if (state === S.RESULT) { state = S.ATTRACT; initGame(); demo.t = 0; return; }
-    if (state === S.PLAYING) resolveTap(x, y);
   });
 
   function finish() {
@@ -123,14 +145,11 @@
     if (!n) return;
     var r = noteR(n);
     var x = CX + Math.cos(n.angle) * r, y = CY + Math.sin(n.angle) * r;
-    var p = n.t / n.dur;
-    if (p > 0.45 && !n.telegraphed) { n.telegraphed = true; }
-    if (p > 0.45) {
-      var blink = Math.floor(game.time.elapsed * 12) % 2 === 0;
-      if (blink) game.draw.circle(x, y, 26, C.gold, 0.5);
-    }
-    game.draw.circle(x, y, 20, C.noteGlow, 0.6);
-    game.draw.circle(x, y, 15, C.note);
+    var trailR = Math.min(R_OUTER, r + 70);
+    game.draw.line(x, y, CX + Math.cos(n.angle) * trailR, CY + Math.sin(n.angle) * trailR, C.note, 5);
+    game.draw.circle(x, y, 33, C.note, 0.25);
+    game.draw.circle(x, y, 17, C.note);
+    game.draw.circle(x, y, 8, C.white);
   }
 
   var demo = { t: 0, gx: CX, gy: CY - R_TARGET - 60, press: false, n: null, dur: 1.0 };
@@ -146,23 +165,21 @@
     if (inWindow(demo.n) && !demo.n.telegraphed2) {
       demo.n.telegraphed2 = true;
       demo.press = true;
-      flashRing = 0.2;
       game.feedback.good(nx, ny, { text: 'GOOD', color: C.good });
-      game.audio.play('se_good', 0.2);
-      demo.n.t = demo.n.dur; // resolve at window
+
     }
-    if (demo.n.t >= demo.n.dur) {
+    demo.press = inWindow(demo.n);
+    if (noteR(demo.n) < R_TARGET - WINDOW_PX) {
       demo.n = null; demo.press = false;
     }
   }
 
   game.onUpdate(function(dt) {
-    if (flashRing > 0) flashRing -= dt;
-
     if (state === S.ATTRACT) {
       bg();
       stepDemo(dt);
-      drawRing(flashRing > 0);
+      drawRing(inWindow(note));
+      txt('リングが白くなったら押す', CX, H * 0.92, 38, C.white);
       if (note) drawNote(note);
       game.draw.hand(demo.gx, demo.gy, { press: demo.press, scale: 15 });
       txt(GAME_TITLE, W / 2, H * 0.08, 46, C.white);
@@ -186,6 +203,10 @@
       return;
     }
 
+    if (!done) {
+      roundTimeLeft = Math.max(0, roundTimeLeft - dt);
+      if (roundTimeLeft === 0) { ok = false; finish(); }
+    }
     if (done) {
       endWait -= dt;
       if (endWait <= 0) {
@@ -199,18 +220,19 @@
       ready -= dt;
       if (ready <= 0) game.audio.play('se_tap');
     } else if (!finished) {
+      var wasOpen = inWindow(note);
       note.t += dt;
+      if (!wasOpen && inWindow(note)) game.audio.tone(460, 0.075, { wave: 'sine', volume: 0.14 });
       if (noteR(note) < R_TARGET - WINDOW_PX && !note.resolved) {
         // 判定窓を見送った(見逃し)
         note.resolved = true;
-        combo = 0; hitStop = 0.35; shake = 0.3;
+        combo = 0; hitStop = 0.35;
         var nx = CX + Math.cos(note.angle) * R_TARGET, ny = CY + Math.sin(note.angle) * R_TARGET;
         game.feedback.bad(nx, ny, { text: 'MISS' });
         game.audio.play('se_bad', 0.4);
         ok = false; finished = true; finish();
       }
     }
-    if (shake > 0) shake -= dt;
 
     bg();
     drawRing(inWindow(note) && !finished);
@@ -220,11 +242,12 @@
     if (combo >= 2) txt('COMBO ' + combo, W / 2, H * 0.90, 26, C.gold);
     game.draw.rect(60, 150, W - 120, 16, C.ink, 0.5);
     game.draw.rect(60, 150, (W - 120) * (caught / TOTAL), 16, C.gold);
+    game.draw.rect(52, 16, W - 104, 9, '#182032', 0.6);
+    game.draw.rect(52, 16, (W - 104) * roundTimeLeft / ROUND_DEADLINE, 9, roundTimeLeft <= 5 ? '#f57377' : '#cde9e8');
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.5, 58, C.gold);
   });
 
   game.onStart(function() {
-    game.audio.melody([['E5', 0.25], ['C5', 0.25], ['G4', 0.25], ['C5', 0.25]], { tempo: 160, wave: 'square', volume: 0.05, loop: true });
     state = S.ATTRACT;
     initGame();
   });

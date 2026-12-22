@@ -7,6 +7,7 @@
 // 世界観: 雪解けの野原で、山菜採りの老人が残雪のあいだに点々と顔を出すふきのとうを一筆書きでつなぎ、雪を踏まずにまとめて籠へ摘み集めていく
 // 残るもの: 正誤(CLEAR/GAME OVER) + 摘んだ本数・最長の一筆
 // スタイル: 90s LOW POLY
+// @art-direction: ice
 var STYLE = { bg: ['#a9b8c8', '#dfe6ea', '#8a9a6a'], main: ['#6e8a3e', '#4a5e2a'], accent: ['#f2e27a', '#e8f0f8'] };
 
 (function (game) {

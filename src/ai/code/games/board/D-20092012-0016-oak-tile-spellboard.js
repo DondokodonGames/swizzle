@@ -7,6 +7,7 @@
 // 世界観: 古い書斎机の上のオーク材トレイと盤面。手持ちの文字タイルを正しい順に並べ、盤面の単語を完成させる知恵比べ
 // 残るもの: 正誤(CLEAR/GAME OVER) + 埋めた文字数
 // スタイル: SKEUOMORPH
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

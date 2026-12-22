@@ -7,6 +7,7 @@
 // 世界観: 秋の葡萄畑で、畑番が三拍子の収穫祭の楽隊に合わせて掛矢を振り上げ、葡萄棚の列に並んだ支柱の杭を一本ずつ打ち込んでいく
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・打ち込めた杭の本数・PERFECT/GOOD/MISS数・太い杭の数・最大連続
 // スタイル: 2000s ARCADE POP
+// @art-direction: foliage
 var STYLE = { bg: ['#ffd6e8', '#fff4d6', '#d8f6ff'], main: ['#ff3fa4', '#ffcc00', '#7a3cff'], accent: ['#ffffff', '#00c2ff'] };
 
 (function(game) {
@@ -489,6 +490,9 @@ var STYLE = { bg: ['#ffd6e8', '#fff4d6', '#d8f6ff'], main: ['#ff3fa4', '#ffcc00'
     game.draw.circle(PAD_X, PAD_Y, r + 36 + Math.sin(t * 5) * 8, GOLD, 0.25);
     rimDisc(PAD_X, PAD_Y + (pr ? 8 : 0), r, pr ? '#ff7cc4' : PINK, 12);
     game.draw.circle(PAD_X - 40, PAD_Y - 40 + (pr ? 8 : 0), 40, WHITE, 0.4);
+    if (state === S.PLAYING && !over) {
+      label(pr ? '一拍目の頭で指を離す' : '二拍目の頭で押して構える', W / 2, H - 46, 46, GRAPE);
+    }
     // 葡萄の房の印
     var cy = PAD_Y + (pr ? 8 : 0);
     for (var k = 0; k < 6; k++) {

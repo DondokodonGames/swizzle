@@ -7,6 +7,7 @@
 // 世界観: 道場の稽古場、円の中に立つ丸太の的を連打の勢いだけで押し倒そうとする力比べの修行
 // 残るもの: 正誤(CLEAR/GAME OVER) + 到達した勢い%
 // スタイル: 90s BIG SPRITE
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;

@@ -7,6 +7,7 @@
 // 世界観: 夜明けの相撲場で、櫓の上の呼び出しが場所入りを知らせる櫓太鼓を、だんだん速まる打ち込みのまま札の数ちょうどで打ち止める
 // 残るもの: 正誤(CLEAR/GAME OVER) + ちょうど打ち止めた札の数・PERFECT数・打った総数・スコア
 // スタイル: VOXEL BLOCK
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

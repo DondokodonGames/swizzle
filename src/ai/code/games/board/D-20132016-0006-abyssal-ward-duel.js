@@ -7,6 +7,7 @@
 // 世界観: 深海の宝物庫を守る門番との一騎打ち。門番が放つ炎・氷・雷いずれかの玉に、それを打ち消す色で撃ち返し結界を砕く潜水士
 // 残るもの: 勝敗(CLEAR/GAME OVER) + スコア(勝ち星)
 // スタイル: 2000s ARCADE POP
+// @art-direction: water
 
 (function(game) {
   var W = game.canvas.width;

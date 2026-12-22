@@ -7,6 +7,7 @@
 // 世界観: 深海探査員が、暗い海溝で散らばり逃げる発光生物の群れを制限時間内に連続タップで追い詰め、全て採集ネットに収める
 // 残るもの: 正誤(CLEAR/GAME OVER) + 捕獲した発光生物の数
 // スタイル: PIXEL HD
+// @art-direction: water
 
 (function(game) {
   var W = game.canvas.width;
@@ -35,29 +36,43 @@
     game.draw.text(str, x, y, { size: sz, color: color, bold: true, align: align || 'center' });
   }
 
-  var DIVER_SPR = ['.##.', '####', '.##.', '.##.'];
-  var GLOW_SPR = ['.#.', '###', '.#.'];
+  var DIVER = [
+    '....hhhhhh....', '..hhgggghhhh..', '..hggwwwghhh..', '..hgggggghhh..',
+    '...hhhhhhhh...', '..dddssdddd...', '.ddddssdddds..', '..dddddddd....',
+    '...dd..dd.....', '..hhh..hhh....'
+  ];
+  var DIVER_PAL = { h: '#557c9b', g: '#365c79', w: '#a0c7be', d: '#596080', s: '#9c81a4' };
+  var GLOW = [
+    '....ssssss....', '..sshhhhhsss..', '.shhhwwhhhcs..', 'shwhehheshhccs',
+    'shhhhhhhhhcccs', '.sscccccccsss.', '..scc.c.ccs...', '...sc.c.cs....',
+    '....s...s.....'
+  ];
 
   function bg(t) {
-    game.draw.gradient(0, H, [[0, C.bg], [1, C.bg2]]);
-    for (var i = 0; i < 14; i++) {
-      var px = (i * 137) % W;
-      var py = (i * 91 + t * 30) % H;
-      game.draw.circle(px, py, 3, '#5ff2ff', 0.25 + 0.2 * Math.sin(t * 2 + i));
+    game.draw.gradient(0, H, [[0, '#203d58'], [0.44, '#253b63'], [1, '#191d40']]);
+    for (var i = 0; i < 20; i++) {
+      var px = (i * 137) % W, py = (H + i * 91 - t * 30 % H) % H;
+      game.draw.circle(px, py, 2 + i % 4, '#a0d4d3', 0.25 + 0.12 * Math.sin(t * 2 + i));
     }
-    var pulse = 0.03 + 0.03 * Math.sin(t * 1.2);
-    game.draw.rect(0, 0, W, H, C.glow, pulse * 0.3);
-    game.draw.sprite(DIVER_SPR, { '#': C.diverDark }, W * 0.5, H * 0.90, 20, { anchor: 'center', alpha: 0.5 });
+    for (var k = 0; k < 9; k++) {
+      var x = k * 140 - 15, y = H * 0.88 + Math.cos(k * 1.8) * 55;
+      game.draw.circle(x, y + 147, 119, '#293558');
+      game.draw.line(x - 39, y + 97, x + 27, y + 40, '#45557a', 13);
+    }
+    game.draw.sprite(DIVER, DIVER_PAL, W * 0.5, H * 0.87, 17, { anchor: 'center' });
   }
 
   function drawCreature(cr) {
     if (cr.caught) return;
-    var frame = Math.floor(game.time.elapsed * 6 + cr.seed) % 2 === 0;
-    var pal = { '#': cr.flash > 0 ? C.hit : C.glow };
-    game.draw.sprite(GLOW_SPR, pal, cr.x, cr.y + (frame ? -4 : 4), 26, { anchor: 'center' });
-    // stamina pips
+    var bob = Math.sin(game.time.elapsed * 6 + cr.seed) * 5;
+    var lit = cr.flash > 0 ? '#f8dba3' : '#7ee0c4';
+    var pal = { s: '#356c87', h: lit, w: '#edfbdb', e: '#2d4168', c: '#56a4b1' };
+    game.draw.circle(cr.x, cr.y, CATCH_R, lit, cr.flash > 0 ? 0.26 : 0.12);
+    game.draw.sprite(GLOW, pal, cr.x, cr.y + bob, 10, { anchor: 'center' });
     for (var i = 0; i < HP_PER; i++) {
-      game.draw.circle(cr.x - 20 + i * 20, cr.y - 44, 5, i < (HP_PER - cr.hp) ? C.hit : C.glowDark);
+      var px = cr.x + (i - (HP_PER - 1) / 2) * 23;
+      game.draw.circle(px, cr.y - 64, 8, '#1f3e61');
+      if (i < cr.hp) game.draw.circle(px, cr.y - 64, 5, '#d3f0c0');
     }
   }
 
@@ -103,7 +118,7 @@
     if (nearest.hp <= 0) {
       nearest.caught = true; caughtCount++;
       game.feedback.good(nearest.x, nearest.y, { text: caughtCount >= GOAL ? 'CLEAR' : 'GOOD', color: C.good });
-      game.audio.play('se_coin', 0.4);
+      if (state === S.PLAYING) game.audio.tone(540 + caughtCount * 75, 0.18, { wave: 'sine', slide: 200, volume: 0.22 });
       game.fx.burst(nearest.x, nearest.y, { color: C.gold, count: 16, speed: 340 });
       if (!milestoneCalled && caughtCount >= Math.ceil(GOAL / 2)) {
         milestoneCalled = true;
@@ -113,7 +128,7 @@
       if (caughtCount >= GOAL) winRun();
     } else {
       game.feedback.good(nearest.x, nearest.y, { text: '', color: C.hit, count: 4 });
-      game.audio.play('se_tap', 0.25);
+      if (state === S.PLAYING) game.audio.tone(360 + (HP_PER - nearest.hp) * 105, 0.09, { wave: 'triangle', slide: 98, volume: 0.20 });
     }
   }
 
@@ -138,10 +153,13 @@
     endWait = 1.3;
   }
 
-  game.onTap(function(x, y) {
+  game.onPress(function(x, y) {
+    if (state === S.PLAYING && ready <= 0 && !finished) attemptTap(x, y);
+  });
+
+  game.onTap(function() {
     if (state === S.ATTRACT) { game.audio.play('se_coin'); state = S.PLAYING; initGame(); return; }
     if (state === S.RESULT) { state = S.ATTRACT; initGame(); demo.t = 0; return; }
-    if (state === S.PLAYING && ready <= 0 && !finished) attemptTap(x, y);
   });
 
   var demo = { t: 0, gx: W * 0.5, gy: H * 0.5, press: false, idx: 0 };
@@ -162,7 +180,7 @@
     if (target) {
       demo.gx += (target.x - demo.gx) * Math.min(1, dt * 3);
       demo.gy += (target.y - demo.gy) * Math.min(1, dt * 3);
-      if (Math.hypot(target.x - demo.gx, target.y - demo.gy) < 30 && Math.floor(cyc * 3) % 2 === 0) {
+      if (Math.hypot(target.x - demo.gx, target.y - demo.gy) < 30 && Math.floor(cyc * 4) !== Math.floor((cyc - dt) * 4)) {
         demo.press = true;
         attemptTap(demo.gx, demo.gy);
       } else demo.press = false;
@@ -176,10 +194,9 @@
       bg(game.time.elapsed);
       for (var i = 0; i < creatures.length; i++) drawCreature(creatures[i]);
       game.draw.hand(demo.gx, demo.gy, { press: demo.press, scale: 15 });
-      txt(GAME_TITLE, W / 2, H * 0.09, 40, C.ink);
+      txt(GAME_TITLE, W / 2, H * 0.09, 46, '#dceee2');
       txt('BEST ' + (game.best > 0 ? game.best : '-'), W / 2, H * 0.13, 22, C.gold);
-      if (Math.floor(game.time.elapsed * 1.8) % 2 === 0) txt('► 100円 投入 ◄', W / 2, H * 0.94, 40, C.gold);
-      else txt('TAP TO START', W / 2, H * 0.94, 28, C.ink);
+      txt('TAP TO START', W / 2, H * 0.94, 36, '#dceee2');
       return;
     }
 
@@ -188,8 +205,8 @@
       for (var j = 0; j < creatures.length; j++) drawCreature(creatures[j]);
       txt(ok ? 'CLEAR' : 'GAME OVER', W / 2, H * 0.09, 46, ok ? C.good : C.badc);
       txt(caughtCount + ' / ' + GOAL, W / 2, H * 0.14, 30, C.gold);
-      if (!ok) txt('あと' + Math.max(0, GOAL - caughtCount) + '匹!', W / 2, H * 0.18, 24, C.ink);
-      if (Math.floor(game.time.elapsed * 2) % 2 === 0) txt('TAP TO CONTINUE', W / 2, H * 0.94, 26, C.ink);
+      if (!ok) txt('あと' + Math.max(0, GOAL - caughtCount) + '匹!', W / 2, H * 0.18, 24, '#dceee2');
+      if (Math.floor(game.time.elapsed * 2) % 2 === 0) txt('TAP TO CONTINUE', W / 2, H * 0.94, 26, '#dceee2');
       return;
     }
 
@@ -225,7 +242,7 @@
     bg(game.time.elapsed);
     for (var m = 0; m < creatures.length; m++) drawCreature(creatures[m]);
 
-    txt(caughtCount + ' / ' + GOAL, W / 2, H * 0.06, 30, C.ink);
+    txt(caughtCount + ' / ' + GOAL, W / 2, H * 0.06, 34, '#dceee2');
     var tbW = W - 120;
     var lowTime = timeLeft < 4 && Math.floor(game.time.elapsed * 6) % 2 === 0;
     game.draw.rect(60, 150, tbW, 16, '#0d3350', 1);

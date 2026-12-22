@@ -7,6 +7,7 @@
 // 世界観: 山あいの収穫祭で、ぐるぐる回る果物棚から問屋の注文札どおりの実だけを籠に移す売り子が、昼の荷車が出る前に注文をそろえる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 取った数・最大連続・空振り数
 // スタイル: 2000s ARCADE POP
+// @art-direction: foliage
 
 (function(game) {
   var W = game.canvas.width;

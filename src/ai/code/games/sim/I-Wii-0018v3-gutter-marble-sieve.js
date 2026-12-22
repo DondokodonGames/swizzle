@@ -7,6 +7,7 @@
 // 世界観: 雨上がりの田舎道で、少年が道ばたの側溝にしゃがみ、指に付いてくるざるを流れに沈めたり上げたりして、流れてくるビー玉だけを受け止めて集める
 // 残るもの: 正誤(CLEAR/GAME OVER) + 受けたビー玉の数・最大コンボ・ざるを上げて見送った石の数・スコア
 // スタイル: MODERN AD-GAME
+// @art-direction: water
 
 (function(game) {
   var W = game.canvas.width;

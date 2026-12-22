@@ -7,6 +7,7 @@
 // 世界観: 夕凪の浜辺で、麦わら帽の少年が向こうのコートの影法師たちが打ち込むボールの弧を目で追い、潮風で流れる落下点を先読みして一歩目を決め、真下に入れた時だけ強打を相手の砂に叩き込む
 // 残るもの: 正誤(CLEAR/GAME OVER) + 得点・強打数・落とした球数
 // スタイル: 90s HANDHELD COLOR
+// @art-direction: stone
 
 (function (game) {
   var W = game.canvas.width;

@@ -7,6 +7,7 @@
 // 世界観: 老朽化した蒸気機関室、整備士が左手で圧力レバーを保持し続けながら右手で暴走する噴出バルブを次々閉める
 // 残るもの: 正誤(CLEAR/GAME OVER) + 閉めたバルブ数
 // スタイル: 8bit HOME
+// @art-direction: metal
 (function(game) {
   var W = game.canvas.width;
   var H = game.canvas.height;

@@ -7,6 +7,7 @@
 // 世界観: 街の地下を流れる石造りの導水路で、白いヘルメットに反射帯の雨合羽を着た水道局の点検員が、拍ごとに噴き上がる水柱の門の隙間へ体を斜めにして踏み込み、飛び石伝いに奥の水門の点検へ向かう
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・くぐった門の数・PERFECT/GOOD/MISS数・最大連続
 // スタイル: MODE7 PSEUDO
+// @art-direction: water
 var STYLE = { bg: ['#0c1a24', '#24485a'], main: ['#3f6f7c', '#8fb8c0', '#1a2e36'], accent: ['#ff7fa8', '#f2e05a'] };
 
 (function(game) {

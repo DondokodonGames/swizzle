@@ -7,6 +7,7 @@
 // 世界観: 夜の空港の手荷物場で、見習いの荷物係が上下逆向きに回る2本のベルトを流れる伏せ荷札を目で追い、同じ模様の荷札を組にして持ち主ごとの台車に乗せていく
 // 残るもの: 正誤(CLEAR/GAME OVER) + そろえた組数とめくった回数
 // スタイル: MODERN AD-GAME
+// @art-direction: metal
 
 (function (game) {
   var W = game.canvas.width;

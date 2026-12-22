@@ -7,6 +7,7 @@
 // 世界観: 早朝の公園の体操広場で、太極拳の講師が、生徒に配る前の伏せた型の絵札をめくり、鏡写しの紛らわしい型を見分けながら同じ構えの対を揃えて朝の演武の順を組む
 // 残るもの: 正誤(CLEAR/GAME OVER) + 揃えた組数・外した回数・最大連続
 // スタイル: 1BIT INK
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

@@ -7,6 +7,7 @@
 // 世界観: 夜明け前の靴下工場の仕上げ場で、新米の仕上げ係が、物干し綱に裏返しで吊るされた片方ずつの靴下を、居眠りがちな先輩ひつじと番を替わりながらめくり合い、同じ柄の左右を先輩より多く組にして自分の籠へ入れる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 自分と先輩の組数・最長の連続組・めくった回数
 // スタイル: 8bit HOME
+// @art-direction: fabric
 
 (function (game) {
   var STYLE = { bg: ['#0c1c5c', '#000000'], main: ['#fcfcfc', '#d82800', '#3cbcfc'], accent: ['#fcb800', '#58d854'] };
@@ -457,19 +458,23 @@
 
   function drawBg() {
     var t = game.time.elapsed;
-    game.draw.gradient(0, H, [[0, NAVY], [0.55, '#081448'], [1, BLACK]]);
-    // タイル反復のレンガ壁
-    for (var by = 240; by < 1400; by += 48) {
-      var off = (Math.round(by / 48) % 2) * 48;
-      for (var bx = -48; bx < W; bx += 96) game.draw.rect(bx + off, by, 88, 40, '#102070', 0.5);
-    }
-    // 高窓の夜明け
-    for (var wi = 0; wi < 3; wi++) {
-      var wx = 40 + wi * 230;
-      game.draw.rect(wx, 250, 190, 130, BLACK);
-      game.draw.rect(wx + 8, 258, 174, 114, YEL, 0.16 + 0.05 * Math.sin(t * 0.8 + wi));
-      game.draw.rect(wx + 91, 258, 8, 114, BLACK);
-      game.draw.rect(wx + 8, 312, 174, 8, BLACK);
+    if (game.draw.hasImage && game.draw.hasImage('scene')) {
+      game.draw.image('scene', 0, 0, W, H);
+    } else {
+      game.draw.gradient(0, H, [[0, NAVY], [0.55, '#081448'], [1, BLACK]]);
+      // タイル反復のレンガ壁
+      for (var by = 240; by < 1400; by += 48) {
+        var off = (Math.round(by / 48) % 2) * 48;
+        for (var bx = -48; bx < W; bx += 96) game.draw.rect(bx + off, by, 88, 40, '#102070', 0.5);
+      }
+      // 高窓の夜明け
+      for (var wi = 0; wi < 3; wi++) {
+        var wx = 40 + wi * 230;
+        game.draw.rect(wx, 250, 190, 130, BLACK);
+        game.draw.rect(wx + 8, 258, 174, 114, YEL, 0.16 + 0.05 * Math.sin(t * 0.8 + wi));
+        game.draw.rect(wx + 91, 258, 8, 114, BLACK);
+        game.draw.rect(wx + 8, 312, 174, 8, BLACK);
+      }
     }
     // 床とベルト(一方向スクロール)
     game.draw.rect(0, 1400, W, H - 1400, '#081040');

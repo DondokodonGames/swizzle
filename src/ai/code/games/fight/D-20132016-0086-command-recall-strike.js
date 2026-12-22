@@ -7,6 +7,7 @@
 // 世界観: 寄せ集めの傭兵隊を率いる若き軍師が、一瞬だけ閃いた必勝の指令順を覚え、その通りに部隊へ号令を下して敵将を討つ
 // 残るもの: 正誤(CLEAR/GAME OVER) + 正しく号令できた数
 // スタイル: 8bit HANDHELD
+// @art-direction: fabric
 
 (function(game) {
   var W = game.canvas.width;

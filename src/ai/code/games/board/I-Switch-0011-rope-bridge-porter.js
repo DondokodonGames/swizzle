@@ -1,12 +1,13 @@
 // I-Switch-0011-rope-bridge-porter.js
 // ロープブリッジ・ポーター — 荷物を担いだ運び屋が渓谷の吊り橋を渡る。指でなぞって板から落ちないよう誘導する
 // 操作: 吊り橋の板の上を、はみ出さないよう指でなぞって荷物を対岸まで運ぶ。突風が来たら押し戻されるので押し返すように動かす
-// 終わり: 対岸まで運べば成功。橋の外にはみ出せば失敗
+// 終わり: 対岸まで運べば成功。橋の外にはみ出せば失敗。開始から26秒で時間切れ
 // @mechanic: guide_path
 // @theme: canyon_rope_bridge_porter
 // 世界観: 渓谷にかかる古い吊り橋。荷物を担いだ運び屋が、突風で揺れる板の上を踏み外さずに対岸の集落まで荷物を届ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 到達した進行度%
 // スタイル: PIXEL HD
+// @art-direction: stone
 (function(game) {
   var W = game.canvas.width;
   var H = game.canvas.height;
@@ -99,7 +100,11 @@
     return { dist: best, len: bestLen };
   }
 
+  var ROUND_DEADLINE = 26;
+  var roundTimeLeft;
+
   function initGame() {
+    roundTimeLeft = ROUND_DEADLINE;
     progress = 0; cursorX = BASE_PTS[0].x; cursorY = BASE_PTS[0].y;
     done = false; endWait = 0; finished = false;
     ready = 0.8; hitStop = 0; shake = 0;
@@ -207,6 +212,10 @@
       return;
     }
 
+    if (!done) {
+      roundTimeLeft = Math.max(0, roundTimeLeft - dt);
+      if (roundTimeLeft === 0) { ok = false; finish(); }
+    }
     if (done) {
       endWait -= dt;
       if (endWait <= 0) {
@@ -229,6 +238,8 @@
     if (!finished) game.draw.sprite(PORTER, { '#': C.porter }, cursorX, cursorY, 14, { anchor: 'center' });
 
     txt(Math.round((progress / TOTAL_LEN) * 100) + ' / 100', W / 2, H * 0.06, 32, C.white);
+    game.draw.rect(52, 16, W - 104, 9, '#182032', 0.6);
+    game.draw.rect(52, 16, (W - 104) * roundTimeLeft / ROUND_DEADLINE, 9, roundTimeLeft <= 5 ? '#f57377' : '#cde9e8');
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.50, 58, C.gold);
   });
 

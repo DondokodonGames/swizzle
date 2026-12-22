@@ -1,12 +1,13 @@
 // D-20092012-0077-outpost-siege-charge.js
 // アウトポスト・シージチャージ — 投石機の腕を溜めて、最適な張力で放って砦の門を打ち破る
 // 操作: 画面下のレバーを長押しして力を溜め、緑のゾーンに入ったら指を離して発射する
-// 終わり: 規定回数以内に門の耐久を0にすれば成功。溜めすぎて自陣が壊れる/回数切れで失敗
+// 終わり: 規定回数以内に門の耐久を0にすれば成功。溜めすぎて自陣が壊れる/回数切れで失敗。開始から26秒で時間切れ
 // @mechanic: hold_charge
 // @theme: border_outpost_siege_crew
 // 世界観: 国境の小さな砦を守る投石機部隊。限られた矢弾で敵砦の門を打ち破りつつ、溜めすぎた暴発から自陣を守る
 // 残るもの: 正誤(CLEAR/GAME OVER) + 門に与えた損傷%
 // スタイル: 90s 16bit
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;
@@ -42,7 +43,11 @@
   var gateHP, attempts, charging, chargeT, projectiles, ownHP, done, endWait, finished;
   var ready, hitStop, shake, milestoneShown, flyBall;
 
+  var ROUND_DEADLINE = 26;
+  var roundTimeLeft;
+
   function initGame() {
+    roundTimeLeft = ROUND_DEADLINE;
     gateHP = 100; attempts = 0; charging = false; chargeT = 0;
     ownHP = 100; done = false; endWait = 0; finished = false;
     ready = 0.8; hitStop = 0; shake = 0; milestoneShown = false; flyBall = null;
@@ -229,6 +234,10 @@
       return;
     }
 
+    if (!done) {
+      roundTimeLeft = Math.max(0, roundTimeLeft - dt);
+      if (roundTimeLeft === 0) { ok = false; finish(); }
+    }
     if (done) {
       endWait -= dt;
       if (endWait <= 0) {
@@ -261,6 +270,8 @@
     txt(attempts + ' / ' + MAX_ATTEMPTS, W * 0.85, H * 0.06, 24, C.gold);
     game.draw.rect(60, 150, W - 120, 16, C.ink, 0.5);
     game.draw.rect(60, 150, (W - 120) * (ownHP / 100), 16, C.good);
+    game.draw.rect(52, 16, W - 104, 9, '#182032', 0.6);
+    game.draw.rect(52, 16, (W - 104) * roundTimeLeft / ROUND_DEADLINE, 9, roundTimeLeft <= 5 ? '#f57377' : '#cde9e8');
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.5, 58, C.gold);
   });
 

@@ -7,6 +7,7 @@
 // 世界観: 砂漠のオアシスの町で、モザイク職人の見習いが、隊商が着く前に噴水の欠けたタイル絵を、壁のお手本どおりの道すじで色の筋をつないで塗り直していく
 // 残るもの: 正誤(CLEAR/GAME OVER) + 仕上げた筋の数・一発で決めた数(PERFECT)・割った数
 // スタイル: 2010s FLAT MOBILE
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

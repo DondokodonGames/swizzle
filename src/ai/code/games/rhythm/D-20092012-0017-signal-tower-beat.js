@@ -7,6 +7,7 @@
 // 世界観: 夜の岬に立つ信号塔。降り注ぐ光の粒を拍に合わせて叩き、塔いっぱいに音楽の灯をともす
 // 残るもの: 正誤(CLEAR/GAME OVER) + 叩けたノーツ数
 // スタイル: 80s NEON
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;
@@ -42,6 +43,13 @@
   function bg() {
     game.draw.gradient(0, H, [[0, C.bg1], [1, C.bg2]]);
     game.draw.rect(CX - 60, H * 0.1, 120, H * 0.75, C.tower, 0.5);
+    for (var rung = 0; rung < 13; rung++) {
+      var y = H * 0.20 + rung * 99;
+      game.draw.line(CX - 84, y, CX + 84, y, '#658899', 5, 0.6);
+      game.draw.line(CX - 84, y, CX + 84, y + 86, '#51687d', 4, 0.55);
+    }
+    game.draw.line(CX - 88, H * 0.18, CX - 88, H * 0.85, '#9c8b91', 7);
+    game.draw.line(CX + 88, H * 0.18, CX + 88, H * 0.85, '#9c8b91', 7);
     var glow = 0.15 + 0.08 * Math.sin(game.time.elapsed * 3);
     game.draw.circle(CX, H * 0.15, 140, C.towerGlow, glow);
   }
@@ -56,7 +64,7 @@
   }
 
   function spawnNote() {
-    if (spawned >= TOTAL) return;
+    if (spawned >= TOTAL + MISS_LIMIT - 1) return;
     spawned++;
     notes.push({ t: 0, resolved: false });
   }
@@ -70,13 +78,13 @@
       var dist = Math.abs(ny - LINE_Y);
       if (dist < bestDist) { bestDist = dist; best = n; }
     }
-    if (!best) { game.audio.play('se_tap', 0.08); return; }
+    if (!best) { countMiss('TOO EARLY'); return; }
     if (bestDist < 130) {
       best.resolved = true;
       hit++;
       hitStop = 0.05;
       game.feedback.good(CX, LINE_Y, { text: bestDist < 55 ? 'PERFECT' : 'GOOD', color: C.good });
-      game.audio.play('se_good', 0.3);
+      game.audio.tone(bestDist < 55 ? 640 : 468, 0.13, { wave: 'triangle', volume: 0.17, slide: 90 });
       if (hit === Math.ceil(TOTAL / 2) && !milestoneDone) {
         milestoneDone = true;
         game.fx.popup('HALFWAY!', CX, H * 0.32, { color: C.gold, size: 40 });
@@ -84,17 +92,21 @@
       }
       if (hit >= TOTAL) { ok = true; finished = true; hitStop = 0.15; finish(); }
     } else {
-      game.audio.play('se_tap', 0.08);
+      countMiss('TOO EARLY');
     }
+  }
+
+  function countMiss(reason) {
+    missed++;
+    hitStop = 0.2; shake = 0.15;
+    game.feedback.bad(CX, LINE_Y, { text: reason });
+    game.audio.play('se_bad', 0.35);
+    if (missed >= MISS_LIMIT) { ok = false; finished = true; finish(); }
   }
 
   function missNote(n) {
     n.resolved = true;
-    missed++;
-    hitStop = 0.2; shake = 0.15;
-    game.feedback.bad(CX, LINE_Y, { text: 'MISS' });
-    game.audio.play('se_bad', 0.35);
-    if (missed >= MISS_LIMIT) { ok = false; finished = true; finish(); }
+    countMiss('MISS');
   }
 
   function finish() {
@@ -113,7 +125,7 @@
 
   function updateGame(dt) {
     spawnTimer -= dt;
-    if (spawnTimer <= 0 && spawned < TOTAL) { spawnNote(); spawnTimer = TEMPO_GAP; }
+    if (spawnTimer <= 0 && spawned < TOTAL + MISS_LIMIT - 1) { spawnNote(); spawnTimer = TEMPO_GAP; }
     for (var i = notes.length - 1; i >= 0; i--) {
       var n = notes[i];
       if (n.resolved) { notes.splice(i, 1); continue; }
@@ -133,7 +145,7 @@
       var n = notes[i];
       var ny = SPAWN_Y + (LINE_Y - SPAWN_Y) * Math.min(1, n.t / FALL_TIME);
       var d = Math.abs(ny - LINE_Y);
-      if (d < bd) { bd = d; target = n; }
+      if (!n.resolved && d < bd) { bd = d; target = n; }
     }
     demo.press = false;
     if (target && bd < 40) {
@@ -208,8 +220,16 @@
     for (var i = 0; i < notes.length; i++) {
       var n = notes[i];
       var ny = SPAWN_Y + (LINE_Y - SPAWN_Y) * Math.min(1, n.t / FALL_TIME);
-      game.draw.circle(CX, ny, 26, C.noteGlow, 0.6);
-      game.draw.circle(CX, ny, 18, C.note);
+      var inBand = Math.abs(ny - LINE_Y) < 130 && !n.resolved;
+      var rim = inBand ? '#f8e6aa' : C.note;
+      game.draw.line(CX, ny - 27, CX + 24, ny, rim, 6);
+      game.draw.line(CX + 24, ny, CX, ny + 27, rim, 6);
+      game.draw.line(CX, ny + 27, CX - 24, ny, rim, 6);
+      game.draw.line(CX - 24, ny, CX, ny - 27, rim, 6);
+      game.draw.circle(CX, ny, 12, C.noteGlow, 0.88);
+      if (inBand) {
+        game.draw.line(CX - 62, LINE_Y + 69, CX + 62, LINE_Y + 69, '#f8e6aa', 8);
+      }
     }
   }
 

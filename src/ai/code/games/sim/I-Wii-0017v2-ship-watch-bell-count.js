@@ -7,6 +7,7 @@
 // 世界観: 夜の帆船の甲板で、当直の水夫が航海士の掲げる石板の数だけ船鐘の引き綱を引き、2打ずつの組で時刻の鐘を打ち鳴らす
 // 残るもの: 正誤(CLEAR/GAME OVER) + ちょうど打てた回数・2打組で打てた回数・しくじり・スコア
 // スタイル: 70s MONO
+// @art-direction: water
 
 (function(game) {
   var W = game.canvas.width;

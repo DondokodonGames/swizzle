@@ -7,6 +7,7 @@
 // 世界観: 夜の巣の周りを飛ぶ一匹の蛍。自らの光跡で縄張りの輪を描きながら、闇から急襲するコウモリだけを身をかわしてやり過ごす
 // 残るもの: 正誤(CLEAR/GAME OVER) + かわした急襲の回数
 // スタイル: 80s NEON
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

@@ -7,6 +7,7 @@
 // 世界観: 豪雪の山里の薪小屋で、蓑と笠の村人が梁の上から抱えた薪を、跳ねる囃子の拍に合わせて下の三つの薪棚へ落とし、棚の壁に灯る線の高さぴったりまで冬の薪を積み上げていく
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・積んだ薪の本数・PERFECT/GOOD/MISS数・最大コンボ・ぴたり止めた棚の数
 // スタイル: SKEUOMORPH
+// @art-direction: wood
 var STYLE = { bg: ['#2a3550', '#6d7fa3'], main: ['#7a4a24', '#d9a066', '#f4f1ea'], accent: ['#ffb347', '#c0392b'] };
 
 (function(game) {

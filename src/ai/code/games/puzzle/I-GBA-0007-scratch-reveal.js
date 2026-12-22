@@ -7,6 +7,7 @@
 // 世界観: 縁日の富くじ屋台。削り師が銀色の膜に覆われた木札を、時間内にこすり切って下の紋様を当てる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 削れた割合%
 // スタイル: 2000s ARCADE POP
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;

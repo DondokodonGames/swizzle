@@ -7,6 +7,7 @@
 // 世界観: 大雪の翌朝の団地の公園で、管理人のおじいさんが子どもたちの転がしてくる雪玉をスコップで受け、てっぺんより小さいものだけを大きい順に崩さず積んで、一体の雪の像に仕上げる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 積んだ段数・PERFECT数・見送りNICE数・最大COMBOのスコア
 // スタイル: MODERN AD-GAME
+// @art-direction: ice
 var STYLE = { bg: ['#3ec8ff', '#bff0ff', '#ffffff'], main: ['#ffffff', '#1b2a4a', '#ff8a1e'], accent: ['#ffd23f', '#ff3d6e'] };
 
 (function(game) {

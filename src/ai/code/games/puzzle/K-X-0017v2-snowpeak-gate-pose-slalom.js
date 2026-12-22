@@ -7,6 +7,7 @@
 // 世界観: 雪山の滑降コースで、黄色いヘルメットのスキーヤーが、拍ごとに迫る旗門の形に合わせて跳ぶ・かがむ・横によけるの体勢を切り替え、吹雪の中もゴールの門まで滑り抜ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・抜けた旗門の数・PERFECT/GOOD/MISS数・最大連続
 // スタイル: 90s LOW POLY
+// @art-direction: ice
 var STYLE = { bg: ['#7fb8e8', '#e6f2ff'], main: ['#f2f6ff', '#2c5a8a', '#d8363a'], accent: ['#ffd23a', '#2f6a48'] };
 
 (function (game) {

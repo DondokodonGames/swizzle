@@ -7,6 +7,7 @@
 // 世界観: 夕暮れの屋根伝い。弾む一輪の器具に乗った軽業師が、跳躍の頂点を逃さず踏み込んで屋根から屋根へ渡っていく
 // 残るもの: 正誤(CLEAR/GAME OVER) + つないだ跳躍数
 // スタイル: 80s ISO
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;

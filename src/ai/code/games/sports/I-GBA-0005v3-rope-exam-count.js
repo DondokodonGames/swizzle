@@ -7,6 +7,7 @@
 // 世界観: 体育館の昇級試験で、縄跳び教室の生徒が審判の示す回数ぴったりで跳び終えて縄を止め、礼をして次の級へ進む
 // 残るもの: 正誤(CLEAR/GAME OVER) + 通過したセット数と跳んだ総回数
 // スタイル: HYPERCASUAL 3D
+// @art-direction: fabric
 
 (function (game) {
   var W = game.canvas.width, H = game.canvas.height;
@@ -19,11 +20,12 @@
   var TIME_LIMIT = 25;
   var FX = W / 2, FY = H * 0.62;
 
-  var PUPIL = ['..###..', '.#####.', '.#e#e#.', '..###..', '.#####.', '#######', '#.###.#', '..#.#..', '.##.##.'];
-  var PUPIL_BOW = ['.......', '..###..', '.#####.', '.#####.', '#######', '#.###.#', '..###..', '..#.#..', '.##.##.'];
-  var PUPIL_PAL = { '#': HUE, 'e': INK };
-  var PUPIL_HIT = { '#': '#ffffff', 'e': HUE };
-  var JUDGE = ['.###.', '#####', '#e#e#', '.###.', '#####', '#####'];
+  var PUPIL = ['....hhhh....','...hhhhhh...','...hssssh...','....ses.....','....sss.....','...rrrrr....','..rrrwrrr...', '.s.rrwr..s..','...bbbbb....','...b...b....','..cc...cc...'];
+  var PUPIL_BOW = ['............','............','...hhh......','..hhhhh.....','...hsssh....','....ssss....','...rrrrr....','..srrwr.s...','...bbbbb....','...b...b....','..cc...cc...'];
+  var PUPIL_PAL = { h: '#353b54', s: '#dba081', e: '#332937', r: '#dd6e63', w: '#e8cba8', b: '#394963', c: '#eff0d8' };
+  var PUPIL_HIT = { h: '#444254', s: '#e4a487', e: '#322431', r: '#be4e62', w: '#fff0d8', b: '#394963', c: '#eff0d8' };
+  var JUDGE = ['...hhh...','..hhhhh..','..sksks..','...sss...','..jjjjj..','.jjjjjjj.','..jjjjj..'];
+  var JUDGE_PAL = { h: '#463f52', s: '#d3a48b', k: '#322d3d', j: '#4d667b' };
   var CARD = ['#######', '#.....#', '#.....#', '#.....#', '#######'];
 
   var view = 'ATTRACT';
@@ -93,7 +95,7 @@
     } else {
       var before = X.ropeT;
       X.ropeT += dt;
-      if (before < X.period && X.ropeT >= X.period) { X.slap = 0.1; game.audio.tone('C4', 0.04, { wave: 'square', volume: 0.05 }); }
+      if (before < X.period && X.ropeT >= X.period) { X.slap = 0.1; game.audio.tone(176, 0.08, { wave: 'triangle', volume: 0.12, slide: -68 }); }
       if (X.ropeT >= X.period + WINDOW) {
         if (!X.windowUsed) { stopAndJudge(); return; }
         X.ropeT -= X.period;
@@ -119,18 +121,30 @@
 
   // ── 描画 ─────────────────────────
   function gym() {
-    var t = game.time.elapsed;
     game.draw.gradient(0, H, [[0, STYLE.bg[0]], [0.55, STYLE.bg[1]], [1, STYLE.bg[2]]]);
-    // 床の境界と柔らかい光
-    game.draw.rect(0, H * 0.5, W, 4, '#d3d9e3');
-    game.draw.circle(FX, FY + 40, 330, HUE, 0.06 + 0.02 * Math.sin(t * 2));
-    for (var l = 0; l < 5; l++) game.draw.rect(0, H * 0.5 + l * 70 + 30, W, 3, '#e4e8ef');
-    // 奥の窓と壁のライン
-    for (var w = 0; w < 5; w++) game.draw.rect(W * (0.08 + w * 0.18), H * 0.3, W * 0.12, H * 0.1, '#e9eef6');
-    // 審判台
-    game.draw.circle(W * 0.8, H * 0.49, 80, '#000000', 0.06);
-    game.draw.rect(W * 0.7, H * 0.43, W * 0.2, 60, '#cfd6e0');
-    game.draw.sprite(JUDGE, { '#': INK, 'e': '#ffffff' }, W * 0.8, H * 0.39, 14, { anchor: 'center' });
+    game.draw.gradient(H * 0.47, H, [[0, '#e4caa3'], [1, '#ba8c6d']]);
+    game.draw.rect(0, H * 0.467, W, 17, '#a89d92');
+    for (var plank = 0; plank < 12; plank++) {
+      var py = H * 0.482 + plank * plank * 8;
+      game.draw.line(0, py, W, py, '#a87962', 3, 0.6);
+      for (var joint = 0; joint < 4; joint++) {
+        var jx = 81 + joint * 273 + (plank % 3) * 51;
+        game.draw.line(jx, py, jx - 11, py + 11 + plank * 13, '#ac7c63', 4, 0.55);
+      }
+    }
+    game.draw.line(FX - 161, FY + 45, FX - 256, H * 0.9, '#f9e5cf', 10);
+    game.draw.line(FX + 161, FY + 45, FX + 256, H * 0.9, '#f9e5cf', 10);
+    for (var w = 0; w < 4; w++) {
+      var wx = W * (0.055 + w * 0.168);
+      var wy = H * 0.238;
+      game.draw.rect(wx, wy, 131, 231, '#a6aeb5');
+      game.draw.rect(wx + 9, wy + 9, 113, 211, '#c8e0de');
+      game.draw.line(wx + 63, wy + 9, wx + 63, wy + 220, '#949da9', 8);
+      game.draw.line(wx + 7, wy + 112, wx + 124, wy + 112, '#949da9', 8);
+    }
+    game.draw.rect(W * 0.69, H * 0.426, W * 0.22, 61, '#a58175');
+    game.draw.rect(W * 0.685, H * 0.422, W * 0.23, 14, '#d5b295');
+    game.draw.sprite(JUDGE, JUDGE_PAL, W * 0.8, H * 0.391, 16, { anchor: 'center' });
     var up = X.cardFlip > 0 ? 1 - X.cardFlip / 0.4 : 1;
     game.draw.sprite(CARD, { '#': HUE }, W * 0.8, H * 0.31 + (1 - up) * 60, 22, { anchor: 'center', alpha: up });
     game.draw.text(String(X.n), W * 0.8, H * 0.31 + (1 - up) * 60, { size: 64, color: INK, bold: true, align: 'center' });
@@ -149,19 +163,19 @@
     var topY = hy - 240, footY = FY + 30;
     var depthY = topY + (footY - topY) * (1 + Math.cos(ang)) * 0.5;
     function rope() {
-      var px = FX - 120, py = hy + 40;
+      var px = FX - 146, py = hy + 40;
       for (var i = 1; i <= 10; i++) {
         var s = i / 10;
-        var x = FX - 120 + 240 * s;
+        var x = FX - 146 + 292 * s;
         var y = hy + 40 + (depthY - hy - 40) * Math.sin(Math.PI * s);
-        game.draw.line(px, py, x, y, X.fail && X.halt > 0 ? '#ff3b30' : INK, 7);
+        game.draw.line(px, py, x, y, X.fail && X.halt > 0 ? '#aa3f51' : low ? '#23495e' : '#526d7a', low ? 9 : 6);
         px = x; py = y;
       }
     }
     if (!low) rope();
     var pal = X.fail && X.halt > 0 ? PUPIL_HIT : PUPIL_PAL;
     var bob = X.turning ? 0 : Math.sin(game.time.elapsed * 3) * 4;
-    game.draw.sprite(bowing ? PUPIL_BOW : PUPIL, pal, FX, FY - 110 - lift + bob, X.fail && X.halt > 0 ? 30 : 26, { anchor: 'center' });
+    game.draw.sprite(bowing ? PUPIL_BOW : PUPIL, pal, FX, FY - 111 - lift + bob, 24, { anchor: 'center' });
     if (low) rope();
     if (X.slap > 0) game.draw.circle(FX, FY + 30, 120, INK, 0.12);
     if (!X.turning && X.startIn > 0 && X.bow <= 0) game.draw.circle(FX, FY - 110, 190 * (X.startIn / 1.0) + 40, STYLE.accent[0], 0.18);
@@ -173,6 +187,7 @@
     var y = H * 0.76;
     var gap = Math.min(80, (W - 160) / X.n);
     var x0 = FX - gap * (X.n - 1) / 2;
+    if (blind) return;
     for (var i = 0; i < X.n; i++) {
       var lit = !blind && i < X.count;
       game.draw.circle(x0 + i * gap, y, 26, lit ? STYLE.accent[1] : '#d7dde6');
@@ -181,9 +196,14 @@
   }
 
   function tapPad() {
-    game.draw.circle(FX, H * 0.885, 130, '#000000', 0.06);
-    game.draw.circle(FX, H * 0.875, 125, X.air > 0 ? STYLE.accent[0] : HUE, 0.9);
-    game.draw.sprite(['..#..', '.###.', '#####'], { '#': '#ffffff' }, FX, H * 0.875, 18, { anchor: 'center' });
+    var near = X.turning && !X.windowUsed && distToArrival() <= WINDOW;
+    var blind = X.count >= SETS[X.set].blindAfter;
+    var prompt = X.bow > 0 ? '合格　礼をする' : !X.turning ? '縄が回るまで待つ' :
+      blind ? '縄が足元に来たらタップ　回数は数える' :
+      X.count >= X.n ? '次の縄は跳ばずに止まる' : near ? 'いま跳ぶ　タップ' : '縄が足元に来たらタップ';
+    game.draw.rect(W * 0.1, H * 0.814, W * 0.8, 91, '#344356');
+    label(prompt, FX, H * 0.839, blind ? 33 : 44, near ? '#ffe1a0' : '#fff2df');
+    if (blind) label('回数ランプ消灯', FX, H * 0.76, 34, '#344356');
   }
 
   function label(s, x, y, size, color) {

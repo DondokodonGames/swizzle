@@ -7,6 +7,7 @@
 // 世界観: 新しい鉄道の開通式典の日、飾りつけた一番列車の先頭の展望台に乗った楽隊の太鼓手が、沿線の駅で灯がともる小節は拍に乗せた連打で見物の人たちを盛り上げ、灯の消えるトンネルでは拍を保って手を止めながら終点のテープを目指す
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・盛り上げた駅の数・拍に乗った打数・PERFECT/GOOD数・トンネルで打った回数・最大コンボ
 // スタイル: MODE7 PSEUDO
+// @art-direction: light
 
 (function (game) {
   var STYLE = { bg: ['#7ac0f0', '#dff2ff'], main: ['#6aa85a', '#8a8a90', '#c08850'], accent: ['#ffd24a', '#e04a4a'] };
@@ -172,8 +173,8 @@
   // ---- 太鼓を打つ ----
   function strike() {
     if (!running || over) return 'none';
-    stickT = 0.1; stickSide = 1 - stickSide;
     if (stopT > 0) return 'busy';
+    stickT = 0.1; stickSide = 1 - stickSide;
     var s = Math.round(songT / HALF);
     var off = songT - s * HALF;
     var b = Math.floor(s / 8);
@@ -453,18 +454,28 @@
   function drawSlots() {
     var b = Math.floor(Math.max(0, songT) / BAR_T);
     var k = running ? kindAt(b) : 'L';
-    var inBar = running ? Math.floor((songT - b * BAR_T) / HALF) : -1;
+    var slot = Math.round(songT / HALF);
+    var slotBar = Math.floor(slot / 8);
+    var accepting = running && !over && stopT <= 0 && kindAt(slotBar) === 'L' &&
+      !used[slot] && Math.abs(songT - slot * HALF) <= GOOD_W;
+    var inBar = running && slotBar === b ? slot % 8 : -1;
+    if (running && !over) {
+      var hint = accepting ? 'いま打つ' : k === 'T' ? 'トンネル · 手を止める' :
+        k === 'P' ? '前奏の拍を聞く' : '光る拍に合わせて打つ';
+      txt(hint, W / 2, SLOT_Y + 112, 42, accepting ? C.gold : C.white);
+    }
     var x0 = 130, bw = 96;
     game.draw.rect(x0 - 24, SLOT_Y - 44, bw * 8 + 48, 88, C.ink, 0.75);
     for (var i = 0; i < 8; i++) {
       var x = x0 + i * bw;
       var filled = k === 'L' && i < gauge[b];
       var col = k === 'T' ? '#2a2a32' : filled ? C.gold : '#4a4a5a';
-      if ((k === 'L' || k === 'P') && i === inBar) col = filled ? '#fff2a0' : '#8a8aa0';
+      if (i === inBar && (accepting || k === 'P')) col = accepting ? '#fff2a0' : '#8a8aa0';
       game.draw.rect(x + 6, SLOT_Y - 30, bw - 12, 60, col);
       if (i % 2 === 0 && k !== 'T') game.draw.rect(x + 6, SLOT_Y + 32, bw - 12, 6, C.white, 0.6);
     }
     // 目標の旗(6つ目のあと)
+    if (k === 'T') return;
     game.draw.rect(x0 + QUOTA * bw - 3, SLOT_Y - 52, 6, 104, C.red);
     game.draw.sprite(FLAG, { f: C.red, r: C.white, p: C.white }, x0 + QUOTA * bw, SLOT_Y - 92, 7, { anchor: 'topleft' });
   }

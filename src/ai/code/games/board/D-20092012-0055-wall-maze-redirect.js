@@ -7,6 +7,7 @@
 // 世界観: 積み木のような掘っ立て砦。資材レーンを指でなぞって防壁を築き、まっすぐ迫る侵入者を拠点の手前で逸らす石工の仕事
 // 残るもの: 正誤(CLEAR/GAME OVER) + 築けた防壁の進捗%
 // スタイル: VOXEL BLOCK
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

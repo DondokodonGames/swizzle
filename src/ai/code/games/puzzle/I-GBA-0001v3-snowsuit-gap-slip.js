@@ -7,6 +7,7 @@
 // 世界観: 雪合戦の校庭で、雪だるまの着ぐるみを着た子どもが、上級生たちの投げる雪玉の列にできた隙間へ体の形を合わせてすり抜け、陣地の旗まで進む
 // 残るもの: 正誤(CLEAR/GAME OVER) + すり抜けた枚数とPERFECT数
 // スタイル: 90s LOW POLY
+// @art-direction: ice
 
 (function (game) {
   var W = game.canvas.width, H = game.canvas.height;

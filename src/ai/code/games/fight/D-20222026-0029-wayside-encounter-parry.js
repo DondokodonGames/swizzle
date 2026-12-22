@@ -7,6 +7,7 @@
 // 世界観: 旅の途中で不意に魔物と出くわした剣士が、得物の据わりが戻る一瞬だけを狙って斬りかかる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 当てた回数
 // スタイル: 8bit HANDHELD
+// @art-direction: fabric
 
 (function(game) {
   var W = game.canvas.width;

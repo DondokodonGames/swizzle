@@ -7,6 +7,7 @@
 // 世界観: 古いアパートの中庭で、猫探しを頼まれた少年が、窓から窓へ渡っていく猫を懐中電灯で照らし続けて見失わないように追いかける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 照らせた回数・食いの跳びを照らした数・PERFECT数・最大コンボ・スコア
 // スタイル: 2010s FLAT MOBILE
+// @art-direction: stone
 (function (game) {
   var STYLE = { bg: ['#ffd9a8', '#ffb889'], main: ['#e8705a', '#2e3a5c', '#5aa880'], accent: ['#ffe066', '#ffffff'] };
   var W = game.canvas.width;
@@ -321,9 +322,13 @@
   // ── 描画 ──
   function drawBack(r, el) {
     // ベタの2帯(空/中庭の地面)。gradient の段差で平面の帯を作る
-    game.draw.gradient(0, H, [[0, SKY], [0.12, SKY], [0.12, SKY2], [0.76, SKY2], [0.76, GROUND], [1, GROUND]]);
-    // 遠くの屋根(アイコン的な三角の代わりに段の矩形)
-    for (var i = 0; i < 6; i++) rr(i * 190 - 20, 210 + (i % 2) * 20, 160, 80, 16, '#f5a37e');
+    if (game.draw.hasImage && game.draw.hasImage('scene')) {
+      game.draw.image('scene', 0, 0, W, H);
+    } else {
+      game.draw.gradient(0, H, [[0, SKY], [0.12, SKY], [0.12, SKY2], [0.76, SKY2], [0.76, GROUND], [1, GROUND]]);
+      // 遠くの屋根(アイコン的な三角の代わりに段の矩形)
+      for (var i = 0; i < 6; i++) rr(i * 190 - 20, 210 + (i % 2) * 20, 160, 80, 16, '#f5a37e');
+    }
     // 洗濯ひもと旗
     game.draw.line(0, 270, W, 250, WHITE, 3);
     for (var f = 0; f < 9; f++) {

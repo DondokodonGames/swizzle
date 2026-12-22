@@ -7,6 +7,7 @@
 // 世界観: 日本舞踊の稽古場で、弟子頭の娘が、師匠の掛けた型の絵と姿見に映る二人の妹弟子の型を見比べ、正しく型を取れている方を即座に扇で指し示していく
 // 残るもの: 正誤(CLEAR/GAME OVER) + 見分けた型の数・最速の判断・スコア
 // スタイル: 2000s HANDHELD PASTEL
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

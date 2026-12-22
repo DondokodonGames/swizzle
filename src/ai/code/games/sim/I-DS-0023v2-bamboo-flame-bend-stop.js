@@ -7,6 +7,7 @@
 // 世界観: 竹細工の工房で、竹職人が炭火の上で竹ひごをあぶり、だんだん速く曲がっていくひごを型の角度ぴったりで火から上げて、籠の骨を6本そろえる
 // 残るもの: 正誤(CLEAR/GAME OVER) + PERFECT数・角度誤差・スコア
 // スタイル: 70s VECTOR
+// @art-direction: foliage
 
 (function(game) {
   var W = game.canvas.width;

@@ -1,12 +1,13 @@
 // D-20092012-0044-deskside-paper-toss.js
 // デスクサイド紙くず投げ — 扇風機の風向きを読み、指ではじいた紙くずをゴミ箱へ入れる
 // 操作: 紙くずを指ではじく(フリック)。飛ばす方向と強さは指の動きで決まる
-// 終わり: 規定回数ゴミ箱に入れれば成功。既定の投げ切り回数で入らなければ失敗
+// 終わり: 規定回数ゴミ箱に入れれば成功。既定の投げ切り回数で入らなければ失敗。開始から26秒で時間切れ
 // @mechanic: flick_launch
 // @theme: deskside_paper_toss
 // 世界観: 残業中のオフィスでうちわ代わりの扇風機が首を振る中、机の主が丸めた紙くずを指ではじき、風向きを読んでゴミ箱へ沈める
 // 残るもの: 正誤(CLEAR/GAME OVER) + 成功した投数
 // スタイル: 2010s FLAT MOBILE
+// @art-direction: fabric
 
 (function(game) {
   var W = game.canvas.width;
@@ -79,7 +80,11 @@
     return { x: START_X, y: START_Y, vx: 0, vy: 0, flying: false };
   }
 
+  var ROUND_DEADLINE = 26;
+  var roundTimeLeft;
+
   function initGame() {
+    roundTimeLeft = ROUND_DEADLINE;
     thrown = 0; success = 0; halfShown = false;
     windT = game.random(0, 6);
     done = false; endWait = 0; finished = false;
@@ -112,12 +117,19 @@
     paper = newPaper();
   }
 
+  game.onTap(function() {
+    if (state !== S.ATTRACT) return;
+    state = S.PLAYING;
+    initGame();
+    game.audio.play('se_coin', 0.45);
+  });
+
   game.onPress(function(x, y) {
     if (state !== S.PLAYING || ready > 0 || done || finished || !paper || paper.flying) return;
     if (Math.hypot(x - paper.x, y - paper.y) < 90) { dragging = true; dragStart = { x: x, y: y }; game.audio.play('se_tap', 0.2); }
   });
   game.onRelease(function(x, y) {
-    if (state !== S.PLAYING || !dragging || !dragStart) { dragging = false; return; }
+    if (state !== S.PLAYING || done || !dragging || !dragStart) { dragging = false; return; }
     dragging = false;
     var dx = dragStart.x - x, dy = dragStart.y - y;
     var dist = Math.hypot(dx, dy);
@@ -198,6 +210,10 @@
       return;
     }
 
+    if (!done) {
+      roundTimeLeft = Math.max(0, roundTimeLeft - dt);
+      if (roundTimeLeft === 0) { ok = false; finish(); }
+    }
     if (done) {
       endWait -= dt;
       if (endWait <= 0) {
@@ -236,6 +252,8 @@
     game.draw.sprite(WORKER, { '#': C.ink, '.': null }, START_X, H * 0.80, 18, { anchor: 'center' });
 
     txt(success + ' / ' + TOTAL, W / 2, H * 0.06, 28, C.ink);
+    game.draw.rect(52, 16, W - 104, 9, '#182032', 0.6);
+    game.draw.rect(52, 16, (W - 104) * roundTimeLeft / ROUND_DEADLINE, 9, roundTimeLeft <= 5 ? '#f57377' : '#cde9e8');
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.50, 54, C.gold);
   });
 

@@ -1,12 +1,13 @@
 // K-DS-0061-broadcast-relay-cue.js
 // 放送切替合図 — 明滅する複数の信号灯から曲の切れ目を示す本物の合図を見つけ、鐘を鳴らして切り替える
 // 操作: 並んだ信号灯がそれぞれ違う周期で明滅する中、一番外側まで満ちた「本物」の灯にタップして鳴らす
-// 終わり: 規定回数(6回)を正しく見つければ成功。3回誤った灯を鳴らせば失敗
+// 終わり: 規定回数(6回)を正しく見つければ成功。3回誤った灯を鳴らせば失敗。開始から26秒で時間切れ
 // @mechanic: spot
 // @theme: broadcast_relay_cue
 // 世界観: 放送塔の管制室。技師が、次々明滅する信号灯の中から曲の切れ目を示す本物の合図灯だけを見つけ出し、鐘を鳴らして放送を切り替える
 // 残るもの: 正誤(放送成功/誤切替)+ 見つけられた回数
 // スタイル: 8bit PC MONITOR
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;
@@ -38,12 +39,29 @@
     game.draw.text(str, x, y, { size: sz, color: color, bold: true, align: align || 'center' });
   }
 
-  var TECH = ['..##..', '.####.', '..##..', '.####.', '#.##.#'];
+  var TECH = [
+    '....hhhh....', '...hhhhhh...', '..hssssss...', '..hsissis...',
+    '..hhsssss...', '...hssss....', '..jjwwjj....', '.jjjjwjjjj..',
+    '.jjjjwjjjs..', '..jjjjjjjs..', '...jjjjjj...'
+  ];
+  var TECH_PAL = { h: '#324932', s: '#d9b17d', i: '#2c2e23', j: '#62947c', w: '#cddb9c' };
+  var SIGNAL_READY = 0.82;
 
   function bg() {
     game.draw.gradient(0, H, [[0, C.bg2], [1, C.bg]]);
     game.draw.rect(W * 0.08, H * 0.24, W * 0.84, H * 0.34, C.panel);
-    game.draw.rect(W * 0.08, H * 0.24, W * 0.84, 6, C.panelEdge);
+    game.draw.rect(W * 0.08, H * 0.24, W * 0.84, 12, C.panelEdge);
+    for (var module = 0; module < 4; module++) {
+      var x = lampX(module);
+      game.draw.rect(x - 92, ROW_Y - 130, 184, 260, '#24382b');
+      game.draw.rect(x - 82, ROW_Y - 120, 164, 240, C.ink);
+    }
+    game.draw.rect(100, H * 0.77, W - 200, 145, '#263a31');
+    for (var row = 0; row < 3; row++) {
+      for (var key = 0; key < 11; key++) {
+        game.draw.rect(127 + key * 76, H * 0.79 + row * 35, 50, 18, key % 4 ? '#526956' : '#7d9061');
+      }
+    }
     for (var i = 0; i < 10; i++) game.draw.rect(W * 0.08, H * 0.24 + i * (H * 0.34 / 10), W * 0.84, 1, '#00000030');
   }
 
@@ -62,7 +80,11 @@
     return arr;
   }
 
+  var ROUND_DEADLINE = 26;
+  var roundTimeLeft;
+
   function initGame() {
+    roundTimeLeft = ROUND_DEADLINE;
     found = 0; miss = 0; done = false; endWait = 0; finished = false;
     ready = 0.8; hitStop = 0; shake = 0;
     round = 0; lamps = newLamps(Math.floor(Math.random() * N_LAMPS));
@@ -81,14 +103,15 @@
       var d = Math.hypot(x - lampX(i), y - ROW_Y);
       if (d < bestD) { bestD = d; best = i; }
     }
-    if (best < 0 || bestD > 130) return;
+    if (best < 0 || bestD > 100) return;
     var l = lamps[best];
-    if (l.real) {
+    if (l.real && lampFill(l) >= SIGNAL_READY) {
       found++;
       hitStop = 0.1;
       game.feedback.good(lampX(best), ROW_Y, { text: 'GOOD', color: C.good });
       game.fx.burst(lampX(best), ROW_Y, { color: C.gold, count: 14, speed: 300 });
-      game.audio.play('se_milestone', 0.4);
+      game.audio.tone(784, 0.25, { wave: 'triangle', volume: 0.18 });
+      game.audio.tone(1630, 0.11, { wave: 'sine', volume: 0.10 });
       if (found === Math.ceil(TOTAL / 2)) game.fx.popup('HALFWAY!', CX, ROW_Y - 220, { color: C.gold, size: 40 });
       if (found >= TOTAL) { ok = true; finished = true; finish(); return; }
       round++; lamps = newLamps(Math.floor(Math.random() * N_LAMPS));
@@ -122,11 +145,12 @@
       var l = arr[i];
       var fill = lampFill(l);
       var x = lampX(i);
-      var col = l.real ? C.lampReal : C.lampFake;
-      // 本物は満ちきる直前(0.85〜1.0)に一段強く点滅する予告
-      var telegraph = l.real && fill > 0.8;
-      game.draw.circle(x, ROW_Y, 60, C.lampOff);
-      game.draw.circle(x, ROW_Y, 56 * fill, col, telegraph ? 0.95 : 0.55);
+      var telegraph = l.real && fill >= SIGNAL_READY;
+      var extent = l.real ? fill : fill * 0.72;
+      game.draw.circle(x, ROW_Y, 72, '#627862');
+      game.draw.circle(x, ROW_Y, 67, C.lampOff);
+      game.draw.circle(x, ROW_Y, telegraph ? 67 : 67 * extent, telegraph ? C.lampReal : C.lampFake, 0.9);
+      if (telegraph) game.draw.circle(x, ROW_Y, 30, C.white, 0.45);
       if (highlightReal && l.real) game.draw.circle(x, ROW_Y, 74, C.white, 0.15);
     }
   }
@@ -159,7 +183,8 @@
       bg();
       stepDemo(dt);
       drawLamps(lamps, false);
-      game.draw.sprite(TECH, { '#': C.white }, CX, H * 0.68, 22, { anchor: 'center' });
+      txt('外枠まで光ったランプをタップ', CX, H * 0.55, 41, C.white);
+      game.draw.sprite(TECH, TECH_PAL, CX, H * 0.68, 27, { anchor: 'center' });
       game.draw.hand(demo.gx, demo.gy, { press: demo.press, scale: 22 });
       txt(GAME_TITLE, W / 2, H * 0.1, 42, C.white);
       txt('BEST ' + (game.best > 0 ? game.best : '-'), W / 2, H * 0.14, 24, C.gold);
@@ -174,7 +199,7 @@
     if (state === S.RESULT) {
       bg();
       drawLamps(lamps, true);
-      game.draw.sprite(TECH, { '#': C.white }, CX, H * 0.68, 22, { anchor: 'center' });
+      game.draw.sprite(TECH, TECH_PAL, CX, H * 0.68, 27, { anchor: 'center' });
       txt(ok ? 'CLEAR' : 'GAME OVER', W / 2, H * 0.1, 50, ok ? C.good : C.bad);
       txt(found + ' / ' + TOTAL, W / 2, H * 0.16, 32, C.gold);
       if (!ok) txt('あと' + (TOTAL - found) + '回!', W / 2, H * 0.2, 26, C.white);
@@ -182,6 +207,10 @@
       return;
     }
 
+    if (!done) {
+      roundTimeLeft = Math.max(0, roundTimeLeft - dt);
+      if (roundTimeLeft === 0) { ok = false; finish(); }
+    }
     if (done) {
       endWait -= dt;
       if (endWait <= 0) {
@@ -201,7 +230,8 @@
 
     bg();
     drawLamps(lamps, false);
-    game.draw.sprite(TECH, { '#': C.white }, CX, H * 0.68, 22, { anchor: 'center' });
+    txt('外枠まで光ったランプをタップ', CX, H * 0.55, 41, C.white);
+    game.draw.sprite(TECH, TECH_PAL, CX, H * 0.68, 27, { anchor: 'center' });
 
     txt(found + ' / ' + TOTAL, W / 2, H * 0.1, 32, C.white);
     game.draw.rect(60, 200, W - 120, 16, C.ink, 0.5);
@@ -209,6 +239,8 @@
     for (var mi = 0; mi < MAX_MISS; mi++) {
       game.draw.circle(W - 70 - mi * 44, 150, 14, mi < miss ? C.bad : '#ffffff33');
     }
+    game.draw.rect(52, 16, W - 104, 9, '#182032', 0.6);
+    game.draw.rect(52, 16, (W - 104) * roundTimeLeft / ROUND_DEADLINE, 9, roundTimeLeft <= 5 ? '#f57377' : '#cde9e8');
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.6, 58, C.gold);
   });
 

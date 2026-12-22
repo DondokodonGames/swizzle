@@ -7,6 +7,7 @@
 // 世界観: 古代遺跡を探る斥候が、封印の間で目覚めた術者との一度きりの対峙で、詠唱が弾ける刹那を読んで割り込む
 // 残るもの: 正誤(CLEAR/GAME OVER) + 割り込めた回数
 // スタイル: TOON SHADE
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

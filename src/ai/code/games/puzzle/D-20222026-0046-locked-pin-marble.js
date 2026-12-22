@@ -7,6 +7,7 @@
 // 世界観: 封印された箱庭細工師が、玉を閉じ込める板のピンを刻まれた番号順に長押しで引き抜き、玉を転がり出させる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 抜いたピン数
 // スタイル: PIXEL HD
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

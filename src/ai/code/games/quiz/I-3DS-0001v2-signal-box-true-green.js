@@ -7,6 +7,7 @@
 // 世界観: 夜の小さな鉄道の信号所で、見習い駅員が自分の線の信号機に点いた灯を見極め、発車の青のときだけ旗を上げて待っている列車を送り出す
 // 残るもの: 正誤(CLEAR/GAME OVER) + 得点(見極めた数・反応の速さ)
 // スタイル: HD POST 3D
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;

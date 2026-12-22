@@ -7,6 +7,7 @@
 // 世界観: 夜明け前の天文台で働く糸引き蜘蛛の星図職人が、師匠の星座札に描かれた形のとおりに星と星を糸で結び、夜が明ける前に3枚の星図を仕上げる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 縫い上げた星座数・ミス数・残りタイムのスコア
 // スタイル: 70s VECTOR
+// @art-direction: light
 
 (function (game) {
   var W = game.canvas.width;

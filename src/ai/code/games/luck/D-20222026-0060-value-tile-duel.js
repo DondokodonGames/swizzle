@@ -7,6 +7,7 @@
 // 世界観: 静かな作戦卓を囲む読み合いの達人が、並んだ役値タイルから瞬時に高い方を見極め、勝機ゲージを積み上げていく
 // 残るもの: 正誤(CLEAR/GAME OVER) + 正解できた回数
 // スタイル: 70s VECTOR
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

@@ -7,6 +7,7 @@
 // 世界観: 木工房の見習いが、師匠のからくり人形が示す道具を取る順番をじっと見て記憶し、合図が出た瞬間だけ同じ順番でパネルを叩いて再現する
 // 残るもの: 正誤(CLEAR/GAME OVER) + 再現できたパネル数
 // スタイル: 1BIT INK
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;

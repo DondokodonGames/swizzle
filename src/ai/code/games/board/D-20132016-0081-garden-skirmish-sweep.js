@@ -7,6 +7,7 @@
 // 世界観: 小さな庭を守る甲虫の戦士が、害虫の群れを見渡し、一撃で最も多く巻き込めるマスを見極めて突撃する
 // 残るもの: 正誤(CLEAR/GAME OVER) + 巻き込んだ数
 // スタイル: TOON SHADE
+// @art-direction: foliage
 
 (function(game) {
   var W = game.canvas.width;

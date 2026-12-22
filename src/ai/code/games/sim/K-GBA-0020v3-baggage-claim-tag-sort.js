@@ -7,6 +7,7 @@
 // 世界観: 国際線到着ロビーの手荷物受け取り場。乗り継ぎ係が、ベルトで拍ごとに流れてくる色札つきの鞄を行き先ごとの乗り継ぎ棚へ並べていく
 // 残るもの: 正誤(CLEAR/GAME OVER) + 判定スコア(PERFECT/GOOD/MISS数・最大コンボ・到達テンポ)
 // スタイル: 80s NEON
+// @art-direction: wood
 
 (function(game) {
   var STYLE = { bg: ['#05001a', '#140040', '#2a0060'], main: ['#00f0ff', '#ff2bd6', '#ffe600'], accent: ['#ffffff', '#ff7a00'] };

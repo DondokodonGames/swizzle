@@ -7,6 +7,7 @@
 // 世界観: 建設中の送電用の鉄塔で、黄色いヘルメットに安全帯を着けた鳶職の見習いが、上を行く先輩の跳ねる号令に足並みを揃えて、脚柱のステップボルトを左右交互に踏んで登っていく
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・登った段数と高さ(m)・PERFECT/GOOD/MISS数・滑った回数・最大連続
 // スタイル: 80s ISO
+// @art-direction: metal
 var STYLE = { bg: ['#2c4a78', '#8ab4d8'], main: ['#c8ccd2', '#4e5e70', '#e8642a'], accent: ['#f2c230', '#ff3a3a'] };
 
 (function(game) {

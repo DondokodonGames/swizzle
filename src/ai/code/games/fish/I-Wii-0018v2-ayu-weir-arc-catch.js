@@ -7,6 +7,7 @@
 // 世界観: 山の渓流に組んだ竹の簗場で、鮎漁師が流れから弧を描いて跳ね上がる鮎の落ちる先を読み、長柄の受けざるを先に差し出して受け止める
 // 残るもの: 正誤(CLEAR/GAME OVER) + 受けた匹数・PERFECT数(ざるの真ん中)・早読みボーナス・スコア
 // スタイル: 8bit HOME
+// @art-direction: foliage
 
 (function(game) {
   var W = game.canvas.width;
@@ -128,6 +129,7 @@
       var pts = 100 + bonus + (perfect ? 50 : 0) + combo * 10;
       score += pts; joyT = 0.6;
       game.feedback.good(zaru.x, LAND_Y - 120, { text: perfect ? 'PERFECT' : 'GOOD', color: perfect ? C.yellow : C.white, size: 60 });
+      game.audio.tone(perfect ? 760 : 505, 0.15, { wave: 'triangle', volume: 0.18, slide: 150 });
       game.fx.popup('+' + pts, zaru.x, LAND_Y - 200, { color: C.yellow, size: 42 });
       if (caught === 4 && mode === S.PLAYING) {
         game.audio.play('se_milestone', 0.5);
@@ -268,6 +270,15 @@
       var zx = x + (zaru.x - x) * e, zy = y - 60 + (LAND_Y + 30 - (y - 60)) * e;
       game.draw.line(x + 40, y - 40, zx, zy, C.bambooDk, 16);
       game.draw.sprite(ZARU, { b: C.yellow }, zx, zy, 16, { anchor: 'center' });
+      for (var weave = -2; weave <= 2; weave++) {
+        var span = 67 - Math.abs(weave) * 14;
+        game.draw.line(zx - span, zy + weave * 9, zx + span, zy + weave * 9, C.bambooDk, 3);
+      }
+      if (zaru.on && zaru.ext >= 1) {
+        game.draw.line(zaru.x - ZW, LAND_Y + 14, zaru.x + ZW, LAND_Y + 14, C.yellow, 5);
+        game.draw.line(zaru.x - ZW, LAND_Y + 14, zaru.x - ZW, LAND_Y - 16, C.yellow, 5);
+        game.draw.line(zaru.x + ZW, LAND_Y + 14, zaru.x + ZW, LAND_Y - 16, C.yellow, 5);
+      }
       for (var i = 0; i < fishes.length; i++) if (fishes[i].inZaru > 0) game.draw.sprite(AYU_DN, AYU_PAL, zx, zy - 20, 9, { anchor: 'center' });
     }
     game.draw.sprite(fr, MAN_PAL, x, y + Math.sin(t * 2) * 4, 16, { anchor: 'center' });

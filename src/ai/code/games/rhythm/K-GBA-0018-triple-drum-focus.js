@@ -7,6 +7,7 @@
 // 世界観: 山あいの祠に並ぶ3つの太鼓。それぞれ違う速さで鳴り続ける中、灯が示す一つだけの拍を聞き分けて打つ修行
 // 残るもの: 正誤(CLEAR/GAME OVER) + 捉えた拍の回数
 // スタイル: PIXEL HD
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;
@@ -26,7 +27,11 @@
     { x: W * 0.5, y: H * 0.4, interval: 0.55, note: 'E4' },
     { x: W * 0.76, y: H * 0.46, interval: 0.9, note: 'G4' },
   ];
-  var DRUM_SPRITE = ['.####.', '######', '######', '######', '.####.'];
+  var DRUM_SPRITE = [
+    '..LLLLLLLL..', '.LHHHHHHHHL.', 'LHHHHHHHHHHL', 'LHHHHHHHHHHL',
+    'LEEEEEEEEEEL', 'LRDWDWDWDRL.', '.RDWDWDWDR..', '..RRRRRRR...',
+    '...E...E....', '..EE...EE...',
+  ];
 
   var S = { ATTRACT: 0, PLAYING: 1, RESULT: 2 };
   var state = S.ATTRACT;
@@ -39,7 +44,16 @@
 
   function bg() {
     game.draw.gradient(0, H, [[0, C.sky1], [0.7, C.sky2], [1, C.ground]]);
-    for (var i = 0; i < 5; i++) game.draw.circle(W * (i / 5), H * 0.62, 90, '#00000022');
+    game.draw.circle(W * 0.75, H * 0.24, 46, '#f5ddb0');
+    for (var hill = 0; hill < 7; hill++) {
+      game.draw.circle(hill * 190, H * 0.59, 145 + (hill % 3) * 40, '#17263a');
+    }
+    game.draw.rect(60, H * 0.32, W - 120, 22, '#5f2927');
+    game.draw.rect(84, H * 0.335, 21, H * 0.4, '#5f2927');
+    game.draw.rect(W - 105, H * 0.335, 21, H * 0.4, '#5f2927');
+    for (var board = 0; board < 8; board++) {
+      game.draw.line(0, H * 0.75 + board * 56, W, H * 0.75 + board * 56, '#52311e', 3);
+    }
     game.draw.rect(0, H * 0.75, W, H * 0.25, C.ground);
     game.draw.rect(0, H * 0.75, W, 8, C.groundEdge);
   }
@@ -51,7 +65,10 @@
   function newRound() {
     var t;
     do { t = Math.floor(game.random(0, 3)); } while (t === targ && DRUMS.length > 1);
-    targ = t; roundT = 0; targetBeatT = beatCd[targ]; tapT = null; resolved = false;
+    targ = t; roundT = 0;
+    targetBeatT = beatCd[targ];
+    if (targetBeatT < 0.37) targetBeatT += DRUMS[targ].interval;
+    tapT = null; resolved = false;
   }
 
   function initGame() {
@@ -63,7 +80,7 @@
   }
 
   function onTapPlay() {
-    if (state !== S.PLAYING || finished || done || ready > 0 || hitStop > 0 || resolved) return;
+    if (state !== S.PLAYING || finished || done || ready > 0 || hitStop > 0 || resolved || tapT !== null) return;
     game.audio.play('se_tap', 0.08);
     tapT = roundT;
   }
@@ -71,8 +88,8 @@
   game.onTap(function(x, y) {
     if (state === S.ATTRACT) { game.audio.play('se_coin'); state = S.PLAYING; initGame(); return; }
     if (state === S.RESULT) { state = S.ATTRACT; initGame(); demo.t = 0; return; }
-    onTapPlay();
   });
+  game.onPress(onTapPlay);
 
   function finish() {
     if (done) return;
@@ -131,7 +148,13 @@
       if (wrongFlash === i) game.draw.circle(d.x, d.y, 120, C.bad, 0.3);
       var glow = pulse[i] > 0 ? pulse[i] : 0;
       if (glow > 0.02) game.draw.circle(d.x, d.y, 80 + glow * 30, C.drumLit, glow * 0.4);
-      game.draw.sprite(DRUM_SPRITE, { '#': glow > 0.2 ? C.drumLit : C.drum }, d.x, d.y, 18, { anchor: 'center' });
+      game.draw.sprite(DRUM_SPRITE, {
+        L: C.drumEdge, H: glow > 0.2 ? C.drumLit : '#ead3a1', E: C.ink, R: C.drum, D: '#a75734', W: '#ead3a1',
+      }, d.x, d.y, 18, { anchor: 'center' });
+      if (isTarget) {
+        game.draw.rect(d.x - 24, d.y - 152, 48, 52, C.drumEdge);
+        game.draw.circle(d.x, d.y - 126, 19, C.gold);
+      }
     }
   }
 
@@ -202,7 +225,7 @@
     txt(hits + ' / ' + NEEDED, W / 2, H * 0.06, 32, C.white);
     game.draw.rect(60, 150, W - 120, 14, C.ink, 0.5);
     game.draw.rect(60, 150, (W - 120) * (hits / NEEDED), 14, C.gold);
-    if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.62, 58, C.gold);
+    if (!done) txt(tapT === null ? '灯のついた太鼓の拍でタップ' : '判定中', W / 2, H * 0.69, 43, C.gold);
   });
 
   game.onStart(function() {

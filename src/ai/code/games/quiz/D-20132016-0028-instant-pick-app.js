@@ -7,6 +7,7 @@
 // 世界観: スマホの判定アプリ。次々出る左右のカードを一瞬で見比べ、量・大きさ・速さの優る方を選び続ける挑戦者
 // 残るもの: 正誤(CLEAR/GAME OVER) + 正解した回数
 // スタイル: 2010s FLAT MOBILE
+// @art-direction: fabric
 
 (function(game) {
   var W = game.canvas.width;

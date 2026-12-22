@@ -7,6 +7,7 @@
 // 世界観: 影絵の鏡合わせダンス。手本は拍ごとに次のポーズへ移るが、自分は必ず1拍遅れてそれを真似る
 // 残るもの: 精度%(SCORE)。BESTと的中拍数が残る
 // スタイル: 90s HANDHELD COLOR
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;   // 1080
@@ -14,7 +15,7 @@
 
   // 90s HANDHELD COLOR: 低彩度・少色。小画面前提で太く単純な形。密度を上げない
   var C = {
-    bg1: '#7a8a72', bg2: '#5a6852', screen: '#8c9a80', frame: '#3a4234',
+    bg1: '#263431', bg2: '#101d22', screen: '#566765', frame: '#0d191c',
     up: '#c9843a', down: '#3a7a8a', left: '#a8823a', right: '#5a8a5a',
     ghost: '#c8d4c0', good: '#5a9a5a', bad: '#a84a3a', gold: '#d4b040', white: '#eef2e6', ink: '#242a1e',
   };
@@ -41,12 +42,17 @@
     game.draw.text(str, x, y, { size: sz, color: color, bold: true, align: align || 'center' });
   }
 
-  var FIG_SPRITE = ['.##.', '####', '.##.', '#.#.'];
+  var ARROWS = { up: '↑', down: '↓', left: '←', right: '→' };
 
   function screenBg() {
     game.draw.gradient(0, H, [[0, C.bg1], [1, C.bg2]]);
     game.draw.rect(30, H * 0.16, W - 60, H * 0.62, C.frame);
     game.draw.rect(50, H * 0.18, W - 100, H * 0.58, C.screen);
+    game.draw.line(58, H * 0.51, W - 58, H * 0.51, C.ghost, 10, 0.55);
+    for (var i = 0; i < 7; i++) {
+      var x = W * (i + 1) / 8;
+      game.draw.line(x, H * 0.78, W / 2 + (x - W / 2) * 0.65, H * 0.52, C.white, 4, 0.14);
+    }
     if (fever > 0) game.draw.rect(50, H * 0.18, W - 100, H * 0.58, C.gold, Math.min(0.18, fever * 0.05));
   }
 
@@ -57,6 +63,7 @@
     var x = cx + dx * RING, y = cy + dy * RING;
     var col = ghostMode ? C.ghost : DIR_COL[d];
     game.draw.circle(x, y, active ? 78 : 60, col, ghostMode ? 0.35 : (active ? 0.95 : 0.4));
+    txt(ARROWS[d], x, y + 21, 68, active ? C.white : C.ghost);
   }
 
   function drawZones(cx, cy, litDir, ghostDir) {
@@ -64,7 +71,14 @@
       panelAt(cx, cy, DIRS[i], DIRS[i] === litDir, false);
     }
     if (ghostDir) panelAt(cx, cy, ghostDir, true, true);
-    game.draw.sprite(FIG_SPRITE, { '#': C.ink }, cx, cy, 12, { anchor: 'center' });
+    var pose = DIR_DXY[litDir || ghostDir] || [0, 0];
+    var col = cy === MODEL_Y ? C.ink : C.ghost;
+    game.draw.circle(cx, cy - 73, 25, col);
+    game.draw.line(cx, cy - 42, cx, cy + 41, col, 35);
+    game.draw.line(cx, cy - 25, cx - 54 + pose[0] * 34, cy - 6 + pose[1] * 61, col, 19);
+    game.draw.line(cx, cy - 25, cx + 54 + pose[0] * 34, cy - 6 + pose[1] * 61, col, 19);
+    game.draw.line(cx, cy + 30, cx - 44, cy + 94, col, 22);
+    game.draw.line(cx, cy + 30, cx + 44, cy + 94, col, 22);
   }
 
   function initGame() {
@@ -90,18 +104,18 @@
 
   function tapZone(x, y) {
     if (done || ready > 0 || hitThisBeat || prevPose === null) return;
-    var dx = x - MX, dy = y - MIRROR_Y;
-    var d = Math.hypot(dx, dy);
-    if (d < 60 || d > RING + 90) return;
+    var picked = DIRS.find(function(dir) {
+      var delta = DIR_DXY[dir];
+      return Math.hypot(x - MX - delta[0] * RING, y - MIRROR_Y - delta[1] * RING) <= 78;
+    });
+    if (!picked) return;
     hitThisBeat = true;
-    var ang = Math.atan2(dy, dx);
-    var picked = Math.abs(ang) < Math.PI * 0.25 ? 'right' : Math.abs(ang) > Math.PI * 0.75 ? 'left' : ang < 0 ? 'up' : 'down';
     if (picked !== prevPose) {
       game.feedback.bad(MX, MIRROR_Y, { text: 'MISS' });
       shake = 0.1; fever = 0;
       return;
     }
-    var toBeat = Math.abs(clock - nextBeat);
+    var toBeat = beatDur - (nextBeat - clock);
     var judge = toBeat < 0.10 ? 'PERFECT' : 'GOOD';
     hitCount++;
     fever = Math.min(6, fever + 1);
@@ -191,7 +205,7 @@
       if (clock >= nextBeat) {
         if (!hitThisBeat) judgeMiss();
         beatIdx++;
-        if (beatIdx >= BEATS) { finish(); return; }
+        if (beatIdx > BEATS) { finish(); return; }
         beatDur = 60 / bpmNow();
         nextBeat += beatDur;
         newBeat();
@@ -203,7 +217,11 @@
 
     screenBg();
     drawZones(MX, MODEL_Y, curPose, null);
-    drawZones(MX, MIRROR_Y, null, prevPose);
+    drawZones(MX, MIRROR_Y, null, null);
+    txt('手本', MX, H * 0.20, 42, C.white);
+    txt(prevPose ? 'ひとつ前の方向をタップ' : '最初の方向を覚える', MX, H * 0.88, 47, C.white);
+    game.draw.rect(120, H * 0.91, W - 240, 12, C.frame);
+    game.draw.rect(120, H * 0.91, (W - 240) * Math.max(0, Math.min(1, (nextBeat - clock) / beatDur)), 12, C.gold);
 
     txt(hitCount + ' / ' + BEATS, W / 2, H * 0.09, 30, C.ink);
     game.draw.rect(70, 100, W - 140, 16, C.frame);

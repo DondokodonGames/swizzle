@@ -7,6 +7,7 @@
 // 世界観: サイン一つで進行するラウンジ。曲は流れ続け、分かった瞬間に手を挙げれば点が入る。遅いほど点は落ちる
 // 残るもの: 5問ぶんの点(SCORE)。各問の反応時間バー(速いほど長い緑)
 // スタイル: 2010s FLAT MOBILE
+// @art-direction: fabric
 
 (function(game) {
   var W = game.canvas.width;   // 1080

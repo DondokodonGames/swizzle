@@ -7,6 +7,7 @@
 // 世界観: 夜の宇宙港の管制塔で、ヘッドセットの若い管制官が、8つの航路から寄ってくる貨物船や連絡船の本物の応答信号だけを裏拍で捉え、港の発着台へ一隻ずつ誘導する
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・誘導した船の数・PERFECT/GOOD/MISS数・見送った偽信号の数・最大コンボ
 // スタイル: PIXEL HD
+// @art-direction: metal
 var STYLE = { bg: ['#090b26', '#211247', '#3b1d5e'], main: ['#3ee6d8', '#ffd25a', '#7d8cff'], accent: ['#ff4a6a', '#ffffff'] };
 
 (function (game) {
@@ -189,7 +190,9 @@ var STYLE = { bg: ['#090b26', '#211247', '#3b1d5e'], main: ['#3ee6d8', '#ffd25a'
     say(perfect ? 'PERFECT' : 'GOOD', x, y - 92);
     if (!demoMode) game.feedback.good(x, y, { text: '+' + pts, color: perfect ? C.gold : C.teal, count: perfect ? 14 : 8, volume: 0.5 });
     else game.fx.burst(x, y, { color: C.teal, count: 10, speed: 300 });
-    sfx(520 + Math.min(combo, 12) * 40, 0.07, { wave: 'square', volume: 0.05 });
+    var chime = 520 + Math.min(combo, 12) * 40;
+    sfx(chime, 0.12, { wave: 'triangle', volume: 0.09 });
+    sfx(chime * 1.5, 0.06, { wave: 'sine', volume: 0.04 });
     if (demoMode) return;
     if (!mile8 && locks >= 8) {
       mile8 = true;
@@ -334,6 +337,8 @@ var STYLE = { bg: ['#090b26', '#211247', '#3b1d5e'], main: ['#3ee6d8', '#ffd25a'
       var bx = ((j * 150 - t * 18) % (W + 150) + W + 150) % (W + 150) - 75, bh = 60 + (j * 37) % 70;
       game.draw.rect(bx, 1350 - bh, 90, bh + 90, C.ink);
       game.draw.rect(bx, 1350 - bh, 8, bh + 90, C.steel, 0.6);
+      game.draw.rect(bx + 9, 1353 - bh, 80, 6, C.steelLite, 0.55);
+      for (var panel = 0; panel < 3; panel++) game.draw.rect(bx + 20 + panel * 21, 1384 - bh, 12, 22, C.teal, 0.17);
       if (Math.floor(t * 2 + j) % 3 === 0) game.draw.rect(bx + 40, 1350 - bh - 14, 10, 10, C.red);
       else game.draw.rect(bx + 40, 1350 - bh - 14, 10, 10, C.gold, 0.6);
     }
@@ -407,6 +412,12 @@ var STYLE = { bg: ['#090b26', '#211247', '#3b1d5e'], main: ['#3ee6d8', '#ffd25a'
         game.draw.line(rp.x + RET_R - 14, rp.y, rp.x + RET_R + 16, rp.y, col, 5);
         game.draw.line(rp.x, rp.y - RET_R - 16, rp.x, rp.y - RET_R + 14, col, 5);
         game.draw.line(rp.x, rp.y + RET_R - 14, rp.x, rp.y + RET_R + 16, col, 5);
+        if (e.fake) {
+          game.draw.line(rp.x - 22, rp.y - 22, rp.x + 22, rp.y + 22, C.red, 8);
+          game.draw.line(rp.x + 22, rp.y - 22, rp.x - 22, rp.y + 22, C.red, 8);
+        } else if (Math.abs(toArr) <= GOOD_W) {
+          dotRing(rp.x, rp.y, RET_R + 12, 24, C.gold, 8);
+        }
         if (!e.fake && toArr > -GOOD_W) {
           // 縮む外側の輪: 裏拍でちょうど狙いの輪に重なる
           var rr = RET_R + Math.max(0, toArr) / TRAVEL * 150;
@@ -513,6 +524,7 @@ var STYLE = { bg: ['#090b26', '#211247', '#3b1d5e'], main: ['#3ee6d8', '#ffd25a'
     drawRadar();
     drawEvents();
     drawConsole();
+    if (state === S.PLAYING && !over) txt('輪が重なったら押す　× は見送る', W / 2, H - 47, 42, C.white);
     if (judgeT > 0) txt(judgeW, judgeX, judgeY, judgeW === 'MISS' ? 64 : 56, judgeW === 'MISS' ? C.red : (judgeW === 'PERFECT' ? C.gold : C.teal));
   }
 

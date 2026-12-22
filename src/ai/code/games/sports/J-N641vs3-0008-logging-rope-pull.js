@@ -7,6 +7,7 @@
 // 世界観: 山あいの木こり小屋の力自慢が、丸太を束ねた太綱の両端を握り、左右交互の踏み込みで相手を自陣へ引きずり込む
 // 残るもの: 正誤(CLEAR/GAME OVER) + 引き寄せた綱の位置
 // スタイル: NEO-RETRO
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;

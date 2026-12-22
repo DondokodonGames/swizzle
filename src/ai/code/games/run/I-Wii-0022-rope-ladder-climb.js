@@ -7,6 +7,7 @@
 // 世界観: 崩れゆく崖に垂れた縄ばしごを、登山者が左右の足場を交互に踏みながら崩落より速く登り切る
 // 残るもの: 正誤(CLEAR/GAME OVER) + 登った段数
 // スタイル: 90s 16bit
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

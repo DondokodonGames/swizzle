@@ -7,6 +7,7 @@
 // 世界観: 夏の夜の蓮池で、若い蛙が合唱団の拍に合わせて光る蓮の葉を渡る入団試験。拍を外すと葉を踏み損ねて池にどぼんと落ちる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 踏めた拍数・PERFECT数・最大コンボ
 // スタイル: HYPERCASUAL 3D
+// @art-direction: water
 
 (function (game) {
   var W = game.canvas.width;
@@ -205,7 +206,13 @@
       game.draw.circle(W / 2, 1000, rr, '#ffffff', Math.max(0, 0.18 - rr / 4000));
     }
     // 岸と合唱団(遠景)
-    game.draw.rect(0, 380, W, 60, '#bfe6c9');
+    game.draw.rect(0, 380, W, 60, '#658f7e');
+    for (var reed = 0; reed < 17; reed++) {
+      var x = reed * 68;
+      var tip = 331 - reed % 4 * 18;
+      game.draw.line(x, 421, x + Math.sin(t * 1.4 + reed) * 19, tip, '#487963', 6);
+      if (reed % 3 === 0) game.draw.circle(x, tip, 9, '#725841');
+    }
     for (var c = 0; c < 6; c++) {
       var bob = Math.abs(Math.sin(t * Math.PI * 2 + c)) * 10;
       game.draw.sprite(CHORUS, { g: '#58c47d', k: INK }, 110 + c * 172, 400 - bob, 10, { anchor: 'center' });
@@ -224,11 +231,16 @@
       var lit = false;
       if (cur >= 0 && seq[cur] === i) {
         var d = beats[cur].t - clock;
-        if (d < 0.08 && d > -WIN_GOOD) lit = true;
+        if (Math.abs(d) <= WIN_GOOD) lit = true;
       }
       game.draw.circle(p.x, p.y + sway, PAD_R, lit ? SUN : LEAF);
       game.draw.circle(p.x - 30, p.y - 30 + sway, PAD_R * 0.45, '#ffffff', 0.22);
-      game.draw.rect(p.x - 4, p.y - PAD_R + sway, 8, PAD_R, LEAF_D, 0.6);
+      game.draw.line(p.x, p.y + sway, p.x + PAD_R * 0.71, p.y + sway - PAD_R * 0.71, LEAF_D, 12);
+      for (var vein = 0; vein < 5; vein++) {
+        var a0 = vein * 1.2;
+        game.draw.line(p.x, p.y + sway, p.x + Math.cos(a0) * PAD_R * 0.72, p.y + sway + Math.sin(a0) * PAD_R * 0.72, LEAF_D, 3);
+      }
+      if (lit) game.draw.line(p.x - 34, p.y + PAD_R + 22, p.x + 34, p.y + PAD_R + 22, '#fff4ac', 11);
       if (padFlash[i] > 0) game.draw.circle(p.x, p.y + sway, PAD_R + 12, '#ffffff', padFlash[i] * 2.5);
       if (i === 2 || i === 6) game.draw.sprite(LOTUS, { p: PINK, y: SUN }, p.x + 70, p.y + 60 + sway, 9, { anchor: 'center' });
     }

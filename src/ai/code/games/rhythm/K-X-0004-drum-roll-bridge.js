@@ -7,6 +7,7 @@
 // 世界観: 谷にかかる吊り橋の太鼓仕掛け。連打が途切れると橋板が沈み、打ち手は連続する音符の間、絶え間なく太鼓を叩いて橋を張り渡す
 // 残るもの: 正誤(CLEAR/GAME OVER) + 渡り切った区間数
 // スタイル: 2000s ARCADE POP
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;
@@ -21,7 +22,7 @@
   };
 
   var GAME_TITLE = 'ROLL BRIDGE';
-  var DX = W * 0.5, DY = H * 0.58;
+  var DX = W * 0.5, DY = H * 0.84;
   var R = 170;
   var SEGMENTS = 3;
   var SEG_DUR = [1.6, 1.9, 2.2];
@@ -35,35 +36,69 @@
     game.draw.text(str, x, y, { size: sz, color: color, bold: true, align: align || 'center' });
   }
 
-  var WORKER_A = ['.##.', '####', '.##.', '#..#'];
-  var WORKER_B = ['.##.', '####', '.##.', '.##.'];
+  var WALKER = ['..HHH..','.HHHHH.','..SSS..','..SDS..','.TTTBB.','STTTBBS','..TTT..','..D.D..','.DD.DD.'];
+  var WALKER_COLORS = { H: '#e5ac57', S: '#e8ba92', D: '#142733', T: '#4cae9d', B: '#8e4638' };
 
   function bg() {
-    game.draw.gradient(0, H, [[0, C.bg1], [1, C.bg2]]);
-    game.draw.rect(0, H * 0.66, W, H * 0.1, C.canyon, 1);
-    for (var i = 0; i < SEGMENTS; i++) {
-      var x = W * (0.2 + i * 0.3);
-      game.draw.line(x, H * 0.5, x, H * 0.7, C.rope, 6);
+    game.draw.gradient(0, H, [[0, '#243246'], [0.32, '#eaad77'], [0.61, '#577e83'], [1, C.canyon]]);
+    game.draw.circle(W * 0.77, H * 0.23, 85, '#ffe6ae', 0.86);
+    for (var layer = 0; layer < 3; layer++) {
+      var color = ['#83929b', '#516c7c', '#304956'][layer];
+      for (var band = 0; band < 27; band++) {
+        var x = band * W / 27;
+        var top = H * (0.36 + layer * 0.1) + 100 * Math.sin(band * 0.41 + layer);
+        game.draw.rect(x, top, W / 27 + 1, H - top, color);
+      }
     }
-    // 常時アニメ(ATTRACTが静止して見えないようにする明滅)
-    var pulse = 0.5 + 0.5 * Math.sin(game.time.elapsed * 1.4);
-    game.draw.rect(0, 0, W, H, C.rope, 0.015 + 0.03 * pulse);
+    for (var bank = 0; bank < 4; bank++) {
+      var edge = 70 + bank * 13;
+      var y = H * 0.65 + bank * 74;
+      game.draw.rect(0, y, edge, H - y, bank % 2 ? '#34434b' : '#45535a');
+      game.draw.rect(W - edge, y, edge, H - y, bank % 2 ? '#34434b' : '#45535a');
+    }
   }
 
-  function drawBridge(planks) {
+  function drawBridge(planks, progress) {
     var segW = (W - 160) / SEGMENTS;
     for (var i = 0; i < SEGMENTS; i++) {
       var x = 80 + i * segW;
-      var sag = i < planks ? 0 : (i === planks ? (1 - gauge) * 30 : 40);
-      game.draw.rect(x, H * 0.66 + sag, segW - 10, 18, i <= planks ? C.plank : C.plankDark, 1);
+      var sag = i < planks ? 0 : (i === planks ? (1 - gauge) * 112 : 54);
+      var deck = H * 0.66;
+      for (var board = 0; board < 7; board++) {
+        var step = segW / 7;
+        var y = deck + Math.sin((board + 0.5) * Math.PI / 7) * sag;
+        game.draw.rect(x + board * step, y, step - 4, 24, board % 2 ? C.plankDark : C.plank);
+        game.draw.line(x + board * step, y + 2, x + board * step + step - 5, y + 2, '#edbd7a', 4);
+        game.draw.line(x + board * step, y - 72, x + board * step, y + 18, C.rope, 4);
+        var nextY = deck + Math.sin((board + 1.5) * Math.PI / 7) * sag;
+        game.draw.line(x + board * step, y - 72, x + (board + 1) * step, nextY - 72, C.rope, 6);
+      }
+    }
+    var travelerX = 82 + (W - 164) * progress / SEGMENTS;
+    var stride = finished ? 0 : Math.sin(game.time.elapsed * 17) * 5;
+    var travelerY = H * 0.66 - 48 + stride;
+    if (finished && !ok) travelerY += Math.min(160, (1.3 - endWait) * 170);
+    game.draw.sprite(WALKER, WALKER_COLORS, travelerX, travelerY, 11, { anchor: 'center' });
+  }
+
+  function oval(x, y, rx, ry, color, alpha) {
+    for (var row = -ry; row < ry; row += 4) {
+      var halfWidth = rx * Math.sqrt(1 - Math.pow((row + 2) / ry, 2));
+      game.draw.rect(x - halfWidth, y + row, halfWidth * 2, 4, color, alpha);
     }
   }
 
   function drawDrum(flash) {
-    game.draw.circle(DX, DY + 10, R + 16, '#00000030');
-    game.draw.circle(DX, DY, R, flash ? C.white : C.drumRim);
-    game.draw.circle(DX, DY, R - 40, flash ? C.white : C.drumBody);
-    game.draw.circle(DX, DY, R - 70, C.drumCenter);
+    var y = H * 0.84;
+    for (var stave = 0; stave < 13; stave++) {
+      var x = DX - R + stave * 26;
+      game.draw.rect(x, y, 26, 124, stave % 2 ? '#874a33' : C.drumBody);
+      game.draw.line(x + 13, y + 12, x + 22, y + 110, C.rope, 5);
+    }
+    game.draw.rect(DX - R, y + 111, R * 2, 20, C.drumCenter);
+    oval(DX, y, R, 80, C.drumRim);
+    oval(DX, y - 9, R - 18, 63, flash ? C.white : '#f5d6a4');
+    if (flash) oval(DX, y - 9, 96, 36, C.gold, 0.46);
   }
 
   var seg, gauge, taps, done, endWait, finished, active, activeT, flashT;
@@ -78,10 +113,10 @@
   function onHit(x, y) {
     if (done || ready > 0 || finished || !active) { game.audio.play('se_tap', 0.05); return; }
     taps++;
-    gauge = Math.min(1, gauge + 0.09);
+    gauge = Math.min(1, gauge + 0.15);
     flashT = 0.08;
     game.feedback.good(DX, DY, { text: null, color: C.good, count: 2 });
-    game.audio.play('se_tap', 0.15);
+    game.audio.tone(taps % 2 ? 118 : 148, 0.07, { wave: 'triangle', volume: 0.16, slide: -48 });
   }
 
   game.onPress(function(x, y) { if (state === S.PLAYING) onHit(x, y); });
@@ -115,9 +150,8 @@
       if (gauge === undefined) initGame();
       bg();
       stepDemo(dt);
-      drawBridge(1);
+      drawBridge(1, 1 + demo.t % 3.4 / 3.4);
       drawDrum(demo.press);
-      game.draw.sprite(demo.t % 0.3 < 0.15 ? WORKER_A : WORKER_B, { '#': C.white }, W * 0.5, H * 0.24, 20, { anchor: 'center' });
       game.draw.hand(demo.gx, demo.gy, { press: demo.press, scale: 22 });
       txt(GAME_TITLE, W / 2, H * 0.08, 42, C.white);
       txt('BEST ' + (game.best > 0 ? game.best : '-'), W / 2, H * 0.12, 22, C.gold);
@@ -131,10 +165,10 @@
 
     if (state === S.RESULT) {
       bg();
-      drawBridge(seg);
+      drawBridge(seg, seg);
       txt(ok ? 'CLEAR' : 'GAME OVER', W / 2, H * 0.08, 48, ok ? C.good : C.bad);
       txt(seg + ' / ' + SEGMENTS, W / 2, H * 0.13, 30, C.gold);
-      if (!ok) txt('あと少し!', W / 2, H * 0.17, 24, C.white);
+      if (!ok) txt('連打が途切れて橋が緩んだ', W / 2, H * 0.17, 36, C.white);
       if (Math.floor(game.time.elapsed * 2) % 2 === 0) txt('TAP TO CONTINUE', W / 2, H * 0.94, 24, C.white);
       return;
     }
@@ -152,7 +186,7 @@
       ready -= dt;
       if (ready <= 0) game.audio.play('se_tap');
     } else if (!finished) {
-      gauge = Math.max(0, gauge - 0.42 * dt);
+      gauge = Math.max(0, gauge - 0.68 * dt);
       activeT -= dt;
       if (gauge <= 0) {
         hitStop = 0.32; shake = 0.28;
@@ -171,12 +205,13 @@
     if (shake > 0) shake -= dt;
 
     bg();
-    drawBridge(seg);
+    drawBridge(seg, seg + (finished ? 0 : 1 - activeT / SEG_DUR[seg]));
     if (!finished) drawDrum(flashT > 0);
 
     txt(seg + ' / ' + SEGMENTS, W / 2, H * 0.06, 30, C.white);
     game.draw.rect(60, 150, W - 120, 20, C.ink, 0.4);
     game.draw.rect(60, 150, (W - 120) * gauge, 20, gauge > 0.3 ? C.good : C.bad);
+    if (!finished && ready <= 0) txt('連打して橋を張り続ける', W / 2, H * 0.74, 48, C.white);
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.34, 56, C.gold);
   });
 

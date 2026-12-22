@@ -7,6 +7,7 @@
 // 世界観: 月のない夜の庭池で、灯籠守りの見習いが蛍の飛んだ跡を覚え、暗がりの飛び石を正しい順で踏み渡る道筋を指でなぞって示す
 // 残るもの: 正誤(CLEAR/GAME OVER) + なぞった石の数・一筆で通せた道筋数
 // スタイル: 70s VECTOR
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

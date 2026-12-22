@@ -7,6 +7,7 @@
 // 世界観: 岬の灯台守が、夜ごと古い真鍮の天測儀リングを回し、示された星の角度に合わせて船の進路を導く
 // 残るもの: 正誤(CLEAR/GAME OVER) + 合わせられたラウンド数
 // スタイル: SKEUOMORPH
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

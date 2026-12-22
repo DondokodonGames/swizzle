@@ -7,6 +7,7 @@
 // 世界観: 旅の軽業師が池を渡る。水面下の大魚が尾びれで石を次々跳ね上げ、石が頂点で静止する一瞬だけ踏み込んで対岸を目指す
 // 残るもの: 正誤(CLEAR/GAME OVER) + 渡った石の数
 // スタイル: TOON SHADE
+// @art-direction: water
 
 (function(game) {
   var W = game.canvas.width;

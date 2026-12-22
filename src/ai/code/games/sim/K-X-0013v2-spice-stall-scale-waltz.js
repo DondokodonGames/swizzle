@@ -7,6 +7,7 @@
 // 世界観: 夕方の香辛料市場の露店で、口ひげの香辛料商が、客が匙で次々と落とす香辛料の重みに合わせて三拍子で真鍮の分銅を置き、天秤を水平に保ちながら量り売りを続ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・量り終えた小節数・PERFECT/GOOD/MISS数・傾きを戻した回数・水平で終えた小節数・最大コンボ
 // スタイル: SKEUOMORPH
+// @art-direction: water
 var STYLE = { bg: ['#2a170d', '#5a3420', '#8a5632'], main: ['#d9a441', '#b8442a', '#2f6a3a'], accent: ['#fff1c8', '#e8562e'] };
 
 (function (game) {
@@ -197,7 +198,8 @@ var STYLE = { bg: ['#2a170d', '#5a3420', '#8a5632'], main: ['#d9a441', '#b8442a'
   function place(side) {
     if (!running || over || stopFall) return 'none';
     if (side < 0) pressL = 0.14; else pressR = 0.14;
-    sfx(side < 0 ? 330 : 392, 0.04, { wave: 'square', volume: 0.04 });
+    sfx(side < 0 ? 330 : 392, 0.12, { wave: 'triangle', volume: 0.085 });
+    sfx(side < 0 ? 990 : 1176, 0.045, { wave: 'sine', volume: 0.035 });
     var k = Math.round(songT / SPB), off = songT - k * SPB;
     var bt = beats[k];
     if (!bt || k < 0) return 'free';
@@ -359,6 +361,13 @@ var STYLE = { bg: ['#2a170d', '#5a3420', '#8a5632'], main: ['#d9a441', '#b8442a'
       game.draw.circle(sx, sy - 6, 56, mix(cols[k], '#000000', 0.25));
       game.draw.circle(sx - 8, sy - 14, 46, cols[k]);
       game.draw.circle(sx - 22, sy - 28, 14, C.white, 0.25);
+      for (var grain = 0; grain < 14; grain++) {
+        var gx = sx - 43 + grain * 27 % 66;
+        var gy = sy - 39 + grain * 19 % 54;
+        game.draw.circle(gx, gy, 2 + grain % 4, mix(cols[k], '#ffffff', 0.3), 0.65);
+      }
+      game.draw.line(sx - 51, sy + 39, sx + 46, sy + 43, '#d3b387', 4);
+      game.draw.rect(sx - 33, sy + 45, 65, 24, '#cdb08a');
     }
     game.draw.rect(0, 560, W, 26, '#3a2010');
     bandRect(0, 560, W, 20, '#8a5632', '#4a2a14', 4);
@@ -504,17 +513,24 @@ var STYLE = { bg: ['#2a170d', '#5a3420', '#8a5632'], main: ['#d9a441', '#b8442a'
     var t = game.time.elapsed;
     bandRect(0, 1440, W, H - 1440, '#4a2a14', '#1e1008', 8);
     game.draw.rect(0, 1440, W, 6, C.cream, 0.3);
+    var beat = Math.round(songT / SPB);
+    var target = running ? beats[beat] : null;
+    var suggested = target && !target.res && target.scoop && Math.abs(songT - beat * SPB) <= GOOD_W;
     for (var side = -1; side <= 1; side += 2) {
       var bx = side < 0 ? 270 : 810, pr = side < 0 ? pressL > 0 : pressR > 0;
       var by = BTN_Y + (pr ? 8 : 0);
       var raised = tilt !== 0 && side === -(tilt > 0 ? 1 : -1);
       game.draw.circle(bx, BTN_Y + 18, BTN_R + 6, '#120804');
-      if (raised) game.draw.circle(bx, by, BTN_R + 16 + Math.sin(t * 10) * 4, C.cream, 0.35);
+      if (raised || (suggested && side === -target.scoop)) game.draw.circle(bx, by, BTN_R + 16 + Math.sin(t * 10) * 4, C.cream, 0.55);
       glossCircle(bx, by, BTN_R, pr ? C.brass : C.brassLite, C.brassDark);
       // 刻印の分銅
       bandRect(bx - 50, by - 20, 100, 70, '#6a4a14', '#3a2408', 4);
       game.draw.rect(bx - 22, by - 46, 44, 26, '#3a2408');
       game.draw.rect(bx - 50, by - 20, 100, 6, C.brassLite, 0.6);
+    }
+    if (state === S.PLAYING && !over) {
+      var cue = suggested ? (target.scoop > 0 ? '今！ 左の皿に分銅' : '今！ 右の皿に分銅') : '浮く側の皿に分銅を置く';
+      txt(cue, W / 2, H - 53, 43, suggested ? C.brassLite : C.cream);
     }
     // 三拍子の灯(1拍目は大きい)
     for (var i = 0; i < 3; i++) {

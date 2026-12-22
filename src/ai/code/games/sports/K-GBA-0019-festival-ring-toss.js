@@ -7,6 +7,7 @@
 // 世界観: 夜市の的当て屋台。灯りが灯った合図の直後だけ、ちょうど良い勢いで玉を弾き上げて輪に通す出し物
 // 残るもの: 正誤(CLEAR/GAME OVER) + 的に入れた回数
 // スタイル: 90s HANDHELD COLOR
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

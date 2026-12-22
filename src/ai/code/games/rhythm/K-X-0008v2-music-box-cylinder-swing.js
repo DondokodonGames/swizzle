@@ -7,6 +7,7 @@
 // 世界観: 古いオルゴール工房の作業台で、職人がスウィングの拍の速さでクランクを回し続け、ピンの並んだ真鍮の円筒に櫛歯を弾かせて跳ねる曲を一曲つないで鳴らし切る
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・鳴らせたピン数・PERFECT/GOOD/MISS数・最大コンボ
 // スタイル: NEO-RETRO
+// @art-direction: metal
 var STYLE = { bg: ['#24142c', '#4a2a3e'], main: ['#8c5532', '#f3e2c0', '#d9a640'], accent: ['#ff4f7b', '#58d6c0'] };
 
 (function (game) {
@@ -158,7 +159,8 @@ var STYLE = { bg: ['#24142c', '#4a2a3e'], main: ['#8c5532', '#f3e2c0', '#d9a640'
       happyT = 0.3;
       say(perfect ? 'PERFECT' : 'GOOD', x, COMB_Y - 150);
       sfx(TOOTH_HZ[pn.lane], 0.55, { wave: 'sine', volume: 0.22 });
-      sfx(TOOTH_HZ[pn.lane] * 2, 0.14, { wave: 'triangle', volume: 0.05 });
+      sfx(TOOTH_HZ[pn.lane] * 2, 0.12, { wave: 'triangle', volume: 0.05 });
+      sfx(TOOTH_HZ[pn.lane] * 3, 0.045, { wave: 'sine', volume: 0.03 });
       game.fx.burst(x, COMB_Y, { color: perfect ? C.pink : C.brass, count: perfect ? 10 : 6, speed: 260 });
       if (!demoMode) game.feedback.good(x, COMB_Y - 40, { text: null, color: C.cream, count: 4, volume: 0.06 });
       if (!demoMode && !milestone && hits >= 12) {
@@ -280,7 +282,15 @@ var STYLE = { bg: ['#24142c', '#4a2a3e'], main: ['#8c5532', '#f3e2c0', '#d9a640'
     }
     // 作業台
     game.draw.rect(0, 1188, W, 252, C.woodD);
-    for (var g = 0; g < 5; g++) game.draw.rect(0, 1212 + g * 48, W, 6, C.ink, 0.3);
+    for (var g = 0; g < 5; g++) {
+      var y = 1212 + g * 48;
+      game.draw.rect(0, y, W, 6, C.ink, 0.3);
+      for (var knot = 0; knot < 5; knot++) {
+        var x = 35 + knot * 212 + g % 2 * 38;
+        game.draw.line(x, y + 20, x + 130, y + 24, C.wood, 3, 0.54);
+        game.draw.line(x + 27, y + 26, x + 175, y + 27, C.wood, 2, 0.34);
+      }
+    }
   }
 
   function drawBox() {
@@ -289,6 +299,13 @@ var STYLE = { bg: ['#24142c', '#4a2a3e'], main: ['#8c5532', '#f3e2c0', '#d9a640'
     block(96, 420, 888, 60, C.wood);
     block(108, 432, 864, 36, C.woodD);
     block(108, 480, 864, 540, C.woodD);
+    for (var hinge = 0; hinge < 2; hinge++) {
+      var hx = 156 + hinge * 672;
+      game.draw.rect(hx, 442, 96, 52, C.brassD);
+      game.draw.rect(hx + 5, 452, 86, 22, C.brass);
+      game.draw.circle(hx + 15, 462, 5, C.ink);
+      game.draw.circle(hx + 81, 462, 5, C.ink);
+    }
     // 蓋の上の小鳥(跳ねる拍: 表で大きく、裏で小さく跳ぶ)
     var hop = beatPulse * 30 + swPulse * 14;
     var bf = (beatPulse > 0.5 || swPulse > 0.5) ? BIRD_B : BIRD_A;
@@ -421,13 +438,20 @@ var STYLE = { bg: ['#24142c', '#4a2a3e'], main: ['#8c5532', '#f3e2c0', '#d9a640'
     var sw = handlePos(SWING * TAU, WHEEL_R + 30);
     game.draw.rect(sw.x - 18, sw.y - 18, 36, 36, C.ink);
     game.draw.rect(sw.x - 12, sw.y - 12, 24, 24, swPulse > 0.5 ? '#ffffff' : swingOn ? C.mint : C.steelD);
+    if (!demoMode && !over) {
+      var cue = grabId === null ? '指を置いて時計回り' : '桃色の印を追って 1拍で1周';
+      txt(cue, W / 2, H - 33, 38, onPace ? C.mint : C.cream);
+    }
     // 今いるべき角度(桃色の影の取っ手)
     if (running && !over) {
       var ga = (sb % 1) * TAU;
       if (sb < 0) ga = 0;
       var gp = handlePos(ga, CRANK_R);
       game.draw.circle(gp.x, gp.y, 50, C.pink, 0.22);
-      game.draw.circle(gp.x, gp.y, 36, C.pink, 0.35);
+      game.draw.circle(gp.x, gp.y, 33, C.pink, 0.68);
+      game.draw.circle(gp.x, gp.y, 21, C.woodD);
+      var tail = handlePos(ga - 0.4, CRANK_R);
+      game.draw.line(tail.x, tail.y, gp.x, gp.y, C.pink, 7, 0.74);
     } else if (readyT > 0) {
       var rp = handlePos(0, CRANK_R);
       game.draw.circle(rp.x, rp.y, 50, C.pink, 0.22 + 0.2 * Math.sin(t * 10));

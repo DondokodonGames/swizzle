@@ -7,6 +7,7 @@
 // 世界観: 夜の倉庫街で、配達係のネコがサプライズの招待状を届けるため、見張り塔のフクロウの灯りを木箱の陰でやり過ごしながら、影の小道だけを伝って裏口までしのび足で進む
 // 残るもの: 正誤(CLEAR/GAME OVER) + 進んだ割合・見つかった回数
 // スタイル: 90s LOW POLY
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

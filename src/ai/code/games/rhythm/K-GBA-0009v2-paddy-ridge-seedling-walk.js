@@ -7,6 +7,7 @@
 // 世界観: 田植え前の水田のあぜ道で、苗かごを背負った苗運びの子が、跳ねる音頭の拍に乗って細い畦を一歩ずつ踏み外さずに渡り、向こうの田の植え手へ苗を届ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・PERFECT/GOOD/MISS数・残った苗束・最大コンボ
 // スタイル: 90s HANDHELD COLOR
+// @art-direction: water
 
 (function(game) {
   var STYLE = { bg: ['#cdd8b0', '#a3bd9a'], main: ['#5f8d4e', '#c4aa70', '#4d7a8e'], accent: ['#f0c24a', '#f3eedb'] };
@@ -278,7 +279,7 @@
     if (!pressing) { grip = false; warnT = 0; }
     // 拍の窓を過ぎても踏めなかった足型は MISS(子は勝手によろけて進む)
     while (!over && next < STEPS.length && clock > STEPS[next].t + GOOD_W) {
-      var lk = next; next++; moveKid(lk);
+      var lk = next; next++; sFrom = STEPS[lk].s; moveKid(lk);
       missStep(lk, STEPS[lk].x, STEPS[lk].y);
       if (STEPS[lk].goal && !over) finishRun(lives > 0);
     }
@@ -350,6 +351,14 @@
     // 田を仕切る細い畦(飾り)
     for (var y = 610; y < 1660; y += 280) game.draw.rect(0, y - 7, W, 14, C.hill2, 0.6);
     game.draw.rect(34, 380, 14, 1290, C.hill2, 0.6); game.draw.rect(W - 48, 380, 14, 1290, C.hill2, 0.6);
+    for (var row = 0; row < 4; row++) {
+      for (var col = 0; col < 9; col++) {
+        var seedX = 218 + col * 80 + (row % 2) * 20;
+        var seedY = 575 + row * 280 + (col % 3) * 11;
+        game.draw.line(seedX - 8, seedY + 7, seedX + 10, seedY + 7, C.ink, 3, 0.3);
+        game.draw.sprite(BUNDLE, BUNPAL, seedX, seedY, 3 + row, { anchor: 'center', alpha: 0.75 });
+      }
+    }
     // 手前の土手と苗箱
     game.draw.rect(0, 1668, W, H - 1668, C.mud);
     game.draw.rect(0, 1668, W, 12, C.leaf);
@@ -403,6 +412,9 @@
         var rr = s2.r + Math.max(0, lead) / SPB * 150;
         ring(s2.x, s2.y, rr, lead < GOOD_W ? C.paper : C.lamp, lead < GOOD_W ? 8 : 5);
         ring(s2.x, s2.y, s2.r, C.ink, 2);
+      }
+      if (grip && Math.abs(lead) <= GOOD_W) {
+        label('今', s2.x, s2.y - s2.r - 20, 34, C.paper);
       }
       if (next + 1 < STEPS.length) {
         var s3 = STEPS[next + 1];
@@ -570,9 +582,8 @@
 
     drawScene();
     drawHud();
-    if (clock < 0) {
-      game.draw.rect(0, H * 0.46, W, 150, C.hud, 0.8);
-      label(clock < -0.35 ? 'READY?' : 'GO!', W / 2, H * 0.5, 100, C.lamp);
+    if (!over) {
+      label(!grip ? '子どもの足元を押さえる' : '指を離さず、光る足型へ', W / 2, H * 0.92, 42, C.paper);
     }
     // 開始時お手本: 子の足元に指を置く手
     if (!over && !grip && clock < 0.6) {

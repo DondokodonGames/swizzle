@@ -7,6 +7,7 @@
 // 世界観: 山あいの棚田の朝、麦わら帽子の農夫が水口の円盤の取っ手を拍に乗って回し、田ごとに決まった段数だけ板を上げて上の田から下の田へ水を分けていく
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・水の入った田の数・PERFECT/GOOD数・空回りと失敗の数・最大連続
 // スタイル: HYPERCASUAL 3D
+// @art-direction: wood
 var STYLE = { bg: ['#fbfaf4', '#e6f2e2'], main: ['#5cc98a', '#4aa8ff', '#ffb547'], accent: ['#ff5a5f', '#ffffff'] };
 
 (function (game) {

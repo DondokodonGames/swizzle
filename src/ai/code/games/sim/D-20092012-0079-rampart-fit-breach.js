@@ -7,6 +7,7 @@
 // 世界観: 前線に急ごしらえの防壁を築く建設班。崩れた壁の欠け穴に合う建材を素早く選び、完成させた砦で敵陣を撃破する
 // 残るもの: 正誤(CLEAR/GAME OVER) + 埋めた欠け穴数
 // スタイル: VOXEL BLOCK
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

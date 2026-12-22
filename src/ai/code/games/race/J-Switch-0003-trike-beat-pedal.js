@@ -7,6 +7,7 @@
 // 世界観: 夏休みの町内三輪車レース、麦わら帽子の子が商店街の拡声器から流れる行進曲に合わせてペダルを踏み、拍に乗るほど三輪車がぐんぐん伸びて坂の上のゴールテープを目指す
 // 残るもの: 正誤(CLEAR/GAME OVER) + 走った距離・PERFECT数・最大コンボ
 // スタイル: 70s MONO
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;
@@ -79,6 +80,7 @@
       ringFx = { t: 0.25, col: perfect ? C.yellow : C.green };
       if (isDemo) { game.fx.burst(RING_X, LANE_Y, { color: perfect ? C.yellow : C.green, count: 6, speed: 180 }); return true; }
       if (perfect) perfects++; else goods++;
+      game.audio.tone(perfect ? 690 : 460, 0.1, { wave: 'triangle', volume: 0.16, slide: 110 });
       game.feedback.good(RING_X + 40, LANE_Y - 110, { text: perfect ? 'PERFECT' : 'GOOD', color: perfect ? C.yellow : C.green, count: best.gold ? 16 : 6, size: 44 });
       if (combo > 0 && combo % 8 === 0) { game.audio.play('se_powerup', 0.35); game.fx.popup('x' + combo, W * 0.3, H * 0.4, { color: C.yellow, size: 64 }); }
       return true;
@@ -205,7 +207,7 @@
     if (hl) game.draw.circle(W * 0.32, H * 0.6, 150, C.white, 0.35);
     game.draw.rect(W * 0.32 - 90, H * 0.68, 180, 10, C.dim);
     var frame = pedal > 0 ? 1 : Math.floor(t * (1 + speed * 0.5)) % 2;
-    game.draw.sprite(TRIKE[frame], { h: C.white, f: C.gray, k: C.ink, w: C.white, l: C.gray, r: C.white, o: C.white, p: C.gray }, W * 0.32 + wob, H * 0.6 + bob, 16, { anchor: 'center' });
+    game.draw.sprite(TRIKE[frame], { h: '#ffcc66', f: '#db9d83', k: C.ink, w: '#cde1d8', l: '#658e8a', r: '#db7b63', o: '#f0b46f', p: '#6997ad' }, W * 0.32 + wob, H * 0.6 + bob, 16, { anchor: 'center' });
     // 速さの流線
     for (var s = 0; s < Math.min(6, Math.floor(speed / 2)); s++) game.draw.rect(W * 0.32 - 160 - s * 30, H * 0.56 + s * 18, 60, 4, C.white, 0.6);
   }
@@ -228,6 +230,10 @@
       var x = RING_X + (n.t - songT) * NOTE_SPD;
       if (x > W + 60 || x < -60) continue;
       var near = Math.abs(n.t - songT) < 0.5;
+      if (Math.abs(n.t - songT) <= PERFECT_W) {
+        game.draw.line(RING_X - 32, LANE_Y - 105, RING_X, LANE_Y - 72, C.yellow, 7);
+        game.draw.line(RING_X, LANE_Y - 72, RING_X + 32, LANE_Y - 105, C.yellow, 7);
+      }
       game.draw.sprite(PEDAL, { w: n.gold ? C.yellow : C.white }, x, LANE_Y + (near ? Math.sin(t * 20) * 2 : 0), n.gold ? 20 : 16, { anchor: 'center' });
     }
     // カラーセロハンの横帯

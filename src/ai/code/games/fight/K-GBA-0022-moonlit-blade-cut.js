@@ -7,6 +7,7 @@
 // 世界観: 夜の道場庭で棒立ちの剣士が、四方八方から飛んでくる的板を間合いぴったりで斬り続ける修練
 // 残るもの: 正誤(CLEAR/GAME OVER) + 斬った枚数
 // スタイル: 90s BIG SPRITE
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;

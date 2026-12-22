@@ -8,6 +8,7 @@
 // 世界観: トラック競技の短距離走者が、演出付きのライバルと並走する直線コースを連打で駆け抜け、写真判定になるほどの僅差でゴールテープを狙う
 // 残るもの: 正誤(CLEAR/GAME OVER) + 到達した距離
 // スタイル: 2000s ARCADE POP
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;

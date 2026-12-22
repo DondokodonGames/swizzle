@@ -7,6 +7,7 @@
 // 世界観: 渓流の河原で、石積み職人が形も重さも違う平たい石を一つずつ積み、重心の真上に次の石を置いて倒れない石塔を仕上げる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 積んだ段数とPERFECT数
 // スタイル: 90s HANDHELD COLOR
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

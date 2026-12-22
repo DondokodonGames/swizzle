@@ -7,6 +7,7 @@
 // 世界観: 荒野の着地地点に降り立った回収班の一人が、収縮していく電磁ストームの圏内に留まりながら降り注ぐ残骸をかわし切る生存訓練
 // 残るもの: 正誤(CLEAR/GAME OVER) + 生き延びた秒数
 // スタイル: HYPERCASUAL 3D
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

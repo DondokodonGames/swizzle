@@ -7,6 +7,7 @@
 // 世界観: 冬の漁港の作業小屋で、牡蠣むき職人が木べらを連打で差し込み、殻が食い締める瞬間だけ手を止めながら固い殻を次々こじ開ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 開けた個数・連打数・最速連打のスコア
 // スタイル: 70s MONO
+// @art-direction: ice
 
 (function(game) {
   var W = game.canvas.width;

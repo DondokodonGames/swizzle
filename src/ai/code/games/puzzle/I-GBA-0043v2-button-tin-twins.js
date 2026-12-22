@@ -7,6 +7,7 @@
 // 世界観: 手芸店の作業台で、ボタン職人が回転台に載せた缶のふたに伏せたボタンを2つずつめくり、同じ形の対を見つけて台紙に縫い留めていく
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア(揃えた対の数・連続一致・残り糸)
 // スタイル: HYPERCASUAL 3D
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;

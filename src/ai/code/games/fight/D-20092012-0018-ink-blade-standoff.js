@@ -7,6 +7,7 @@
 // 世界観: 墨一色の野原に立つ二人の剣士。交互に繰り出される斬撃と突きを見切り、最後まで立っていた方が勝つ一騎討ち
 // 残るもの: 正誤(CLEAR/GAME OVER) + 凌いだ合数
 // スタイル: 1BIT INK
+// @art-direction: foliage
 
 (function(game) {
   var W = game.canvas.width;

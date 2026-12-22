@@ -7,6 +7,7 @@
 // 世界観: 夜の桟橋にある射的小屋。仕掛けを沈めて誘い出した魚が跳ねる一瞬を狙い撃ちして稼ぐ夜番の射手
 // 残るもの: 正誤(CLEAR/GAME OVER) + 撃ち落とした尾数とコンボ
 // スタイル: PIXEL HD
+// @art-direction: water
 
 (function(game) {
   var W = game.canvas.width;
@@ -36,13 +37,36 @@
     game.draw.text(str, x, y, { size: sz, color: color, bold: true, align: align || 'center' });
   }
 
-  var FISH_SPRITE = ['..##', '####', '.##.'];
+  var FISH_SPRITE = [
+    '....dddd.......', '..ddhhhhdd...d.', '.dhhAkkkkhdddhd',
+    'dkkkkkkkkkkkkhd', '.dkkkhkkkddddhd', '..ddkkkkdd...d.', '....dddd.......'
+  ];
+  function drawTarget(f, flash) {
+    var y = fishY(f);
+    var rim = f.resolved ? C.gold : '#d4efdb';
+    game.draw.sprite(FISH_SPRITE, { d: '#263a58', h: '#95d5c5', A: '#f6e8be',
+      k: flash ? C.white : f.resolved ? C.gold : '#63b9ac' },
+      f.x, y, 10, { anchor: 'center' });
+    if (!f.resolved) {
+      for (var side = -1; side <= 1; side += 2) {
+        game.draw.line(f.x + side * 76, y - 50, f.x + side * 91, y - 25, rim, 5);
+        game.draw.line(f.x + side * 91, y + 25, f.x + side * 76, y + 50, rim, 5);
+      }
+    }
+  }
   var MOON_SPRITE = ['.##.', '####', '####', '.##.'];
 
   function bg(elapsed) {
     game.draw.gradient(0, WATER_Y, [[0, C.sky1], [1, C.sky3]]);
     game.draw.sprite(MOON_SPRITE, { '#': C.moon }, W * 0.78, H * 0.14, 14, { anchor: 'center' });
     game.draw.gradient(WATER_Y, H, [[0, C.sea1], [1, C.sea2]]);
+    for (var light = 0; light < 17; light++) {
+      var lx = (light * 137 + 41) % W;
+      var ly = H * 0.19 + (light * 61) % 329;
+      game.draw.circle(lx, ly, light % 4 === 0 ? 3 : 2, '#d8e2bd', 0.37);
+      game.draw.line(W * 0.78 - (35 + light * 4), WATER_Y + 180 + light * 25,
+        W * 0.78 + 10 + (light * 31) % 100, WATER_Y + 180 + light * 25, '#87a9ab', 3, 0.3);
+    }
     for (var i = 0; i < 6; i++) {
       var yy = WATER_Y + 40 + i * 60;
       var off = Math.sin(elapsed * 1.3 + i) * 20;
@@ -51,6 +75,11 @@
     game.draw.rect(0, 0, W, H, '#ffffff', 0.02 + 0.02 * Math.sin(elapsed * 1.4));
     game.draw.rect(0, WATER_Y - 24, W, 28, C.pier);
     game.draw.rect(0, WATER_Y - 24, W, 8, C.pierHi);
+    for (var j = 0; j < 9; j++) {
+      var px = j * 132 + 33;
+      game.draw.line(px, WATER_Y, px, WATER_Y + 119 + (j % 3) * 14, '#203653', 16);
+      game.draw.line(px + 5, WATER_Y + 15, px + 5, WATER_Y + 72, '#446079', 4);
+    }
   }
 
   function newFish() {
@@ -75,6 +104,7 @@
     var fy = fishY(fish);
     if (Math.hypot(x - fish.x, y - fy) < 100) {
       fish.resolved = true; fish.shot = true;
+      game.audio.tone(490 + Math.min(combo, 6) * 75, 0.13, { wave: 'triangle', slide: 210, volume: 0.19 });
       caught++; combo++; if (combo > bestCombo) bestCombo = combo;
       hitStop = 0.12;
       game.feedback.good(fish.x, fy, { text: '', color: C.gold, count: 16, sound: 'se_break', volume: 0.35 });
@@ -83,13 +113,13 @@
     }
   }
 
-  game.onTap(function(x, y) {
+  game.onPress(function(x, y) {
+    if (state === S.PLAYING && ready <= 0) onShot(x, y);
+  });
+
+  game.onTap(function() {
     if (state === S.ATTRACT) { game.audio.play('se_coin'); state = S.PLAYING; initGame(); return; }
     if (state === S.RESULT) { game.audio.play('se_tap', 0.2); state = S.ATTRACT; initGame(); demo.t = 0; return; }
-    if (state === S.PLAYING) {
-      if (fish && fish.phase === 'air' && !fish.resolved) { onShot(x, y); }
-      else { game.audio.play('se_tap', 0.06); }
-    }
   });
 
   function finish() {
@@ -128,14 +158,14 @@
   function stepDemo(dt) {
     demo.t += dt;
     var cyc = demo.t % 3.0;
-    if (cyc < dt || demo.t <= dt) { fish = newFish(); fish.x = W * 0.55; }
+    if (cyc < dt || demo.t <= dt) { fish = newFish(); fish.x = W * 0.55; demo.press = false; }
     fish.t = cyc < TELE_T ? cyc : cyc - TELE_T;
     fish.phase = cyc < TELE_T ? 'ripple' : 'air';
     if (fish.phase === 'air' && !fish.resolved && fish.t > AIR_T * 0.4 && fish.t < AIR_T * 0.7) {
       fish.resolved = true;
       demo.gx = fish.x; demo.gy = fishY(fish); demo.press = true;
     }
-    if (cyc < dt) fish.resolved = false;
+    if (fish.resolved && fish.t > AIR_T * 0.82) demo.press = false;
   }
 
   game.onUpdate(function(dt) {
@@ -148,7 +178,7 @@
         var blink = Math.floor(el * 8) % 2 === 0;
         if (blink) game.draw.circle(fish.x, WATER_Y, 34, C.ripple, 0.5);
       } else {
-        game.draw.sprite(FISH_SPRITE, { '#': fish.resolved ? C.gold : C.fish }, fish.x, fishY(fish), 16, { anchor: 'center' });
+        drawTarget(fish, false);
       }
       game.draw.hand(demo.gx, demo.gy, { press: demo.press, scale: 15 });
       txt(GAME_TITLE, W / 2, H * 0.08, 42, C.white);
@@ -192,7 +222,7 @@
         game.draw.circle(fish.x, WATER_Y, 60 * Math.min(1, fish.t / TELE_T), C.ripple, 0.15);
       } else {
         var flash = fish.resolved && hitStop > 0 && Math.floor(hitStop * 30) % 2 === 0;
-        game.draw.sprite(FISH_SPRITE, { '#': flash ? C.white : (fish.resolved ? C.gold : C.fish) }, fish.x, fishY(fish), flash ? 20 : 16, { anchor: 'center' });
+        drawTarget(fish, flash);
       }
     }
 

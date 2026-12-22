@@ -7,6 +7,7 @@
 // 世界観: 大学の屋上の実験場で、気象部の学生が部長の旗の合図に合わせて、ばね仕掛けの打ち上げ台から光玉を吊った観測用の小さな気球を狙いの高さへ打ち上げる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 上げた気球の数・PERFECT数・最大連続・スコア
 // スタイル: 70s MONO
+// @art-direction: light
 (function (game) {
   var W = game.canvas.width;
   var H = game.canvas.height;
@@ -433,6 +434,13 @@
     if (r.padF > 0) game.draw.circle(PAD_X, PAD_Y, 150 * (1 - r.padF / 0.3) + 40, WHITE, r.padF);
     // 台の上の気球(次の1個)
     var cb = curB(r);
+    if (cb && state === S.PLAYING && readyT <= 0 && !over) {
+      var open = engaged && notch === cb.n && Math.abs(r.t - cb.tc) <= GOODW;
+      var words = open ? '今、指を離す！' : r.hold ? '目盛りを合わせて旗を待つ' : '下へ引いてばねを溜める';
+      game.draw.rect(W / 2 - 333, H - 100, 666, 78, '#211e3b', 0.87);
+      txt(words, W / 2, H - 55, 45, WHITE);
+      if (open) game.draw.line(PAD_X - 112, hy + 29, PAD_X + 112, hy + 29, BANDS[cb.n - 1].col, 9);
+    }
     if (cb) {
       game.draw.sprite(BALLOON, BAL_PALS[0], PAD_X, PAD_Y - 60 + Math.sin(tt * 3) * 4, 9, { anchor: 'center' });
       game.draw.line(PAD_X, PAD_Y - 18, PAD_X, PAD_Y, WHITE, 3);

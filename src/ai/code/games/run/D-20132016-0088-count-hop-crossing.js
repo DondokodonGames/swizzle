@@ -7,6 +7,7 @@
 // 世界観: 見知らぬ渡り鳥を追う旅人が、川面に並ぶ飛び石をちょうどN歩で渡り切り、対岸の目印にぴったり止まる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 跳んだ歩数
 // スタイル: 2000s HANDHELD PASTEL
+// @art-direction: water
 
 (function(game) {
   var W = game.canvas.width;

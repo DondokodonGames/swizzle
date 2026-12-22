@@ -7,6 +7,7 @@
 // 世界観: 鏡張りの道場。向き合う影武者が出す合図の腕振りに、寸分違わず同じ方向で応じる鏡合わせの稽古
 // 残るもの: 正誤(CLEAR/GAME OVER) + 合わせた回数
 // スタイル: TOON SHADE
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

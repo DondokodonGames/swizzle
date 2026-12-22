@@ -1,12 +1,13 @@
 // GH-PS-0018-exact-count-stop.js
 // ジャストカウント — 0〜9を行き来する数字を、指定された数でちょうど止める
 // 操作: 上に出た目標の数と、動き続けるカウンターの数字が一致した瞬間にタップして止める
-// 終わり: 規定回数ちょうど止めれば成功。2回外せば失敗
+// 終わり: 規定回数ちょうど止めれば成功。2回外せば失敗。開始から26秒で時間切れ
 // @mechanic: count_exact
 // @theme: coin_counter_booth
 // 世界観: 薄暗い両替窓口、旧式のコイン計数機。数字は0から9を行ったり来たりし続け、指定された数でちょうど止めないと硬貨がこぼれる。まれに数字の向きが急に反転する
 // 残るもの: 正誤(CLEAR/GAME OVER) + ちょうど止めた回数
 // スタイル: HD POST 3D
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;   // 1080
@@ -159,8 +160,12 @@
     demo.gx = CX; demo.gy = CY;
   }
 
+  var ROUND_DEADLINE = 26;
+  var roundTimeLeft = ROUND_DEADLINE;
+
   game.onUpdate(function(dt) {
     if (state === S.ATTRACT) {
+      roundTimeLeft = ROUND_DEADLINE;
       boothBg();
       stepDemo(dt);
       drawBooth();
@@ -187,6 +192,10 @@
     }
 
     // ── PLAYING ──
+    if (state === S.PLAYING && !done) {
+      roundTimeLeft = Math.max(0, roundTimeLeft - dt);
+      if (roundTimeLeft === 0) { ok = false; finished = true; finish(); }
+    }
     if (done) {
       endWait -= dt;
       if (endWait <= 0) {
@@ -217,6 +226,10 @@
     game.draw.rect(60, 78, W - 120, 14, '#000000', 0.5);
     game.draw.rect(60, 78, (W - 120) * progress, 14, C.gold);
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', CX, H * 0.86, 54, C.gold);
+    if (state === S.PLAYING) {
+      game.draw.rect(52, 16, W - 104, 9, '#182032', 0.6);
+      game.draw.rect(52, 16, (W - 104) * roundTimeLeft / ROUND_DEADLINE, 9, roundTimeLeft <= 5 ? '#f57377' : '#cde9e8');
+    }
   });
 
   game.onStart(function() {

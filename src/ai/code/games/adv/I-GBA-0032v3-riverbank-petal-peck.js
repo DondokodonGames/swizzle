@@ -7,6 +7,7 @@
 // 世界観: 桜並木の川べりで、巣立ったばかりのひな鳥が風に舞い散る花びらを追いかけて羽ばたき、地面に落ちる前にくちばしで一枚ずつ受け止める
 // 残るもの: 正誤(CLEAR/GAME OVER) + 受け止めた枚数・落とした枚数・最大連続・スコア
 // スタイル: PIXEL HD
+// @art-direction: water
 
 (function (game) {
   var W = game.canvas.width;

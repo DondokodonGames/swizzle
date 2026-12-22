@@ -1,12 +1,13 @@
 // I-3DS-0003-cannon-charge-release.js
 // キャノンチャージリリース — 合図と同時に発射ボタンを押し続け、示された長さでちょうど離して撃つ
 // 操作: 合図が出たら指を画面に押し続け、ゲージが示す目標の長さに達した瞬間に指を離して発射する
-// 終わり: 3発連続で目標の長さ通りに離せば成功。早すぎ/長すぎで離す、または押し忘れると失敗
+// 終わり: 3発連続で目標の長さ通りに離せば成功。早すぎ/長すぎで離す、または押し忘れると失敗。開始から26秒で時間切れ
 // @mechanic: hold_duration
 // @theme: harbor_signal_cannon
 // 世界観: 霧の港に据えられた合図砲。砲手が合図長の指示どおりに引き金を押し続け、正確な長さで離して合図弾を撃ち上げる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 規定通りに撃てた発数
 // スタイル: MODERN AD-GAME
+// @art-direction: water
 
 (function(game) {
   var W = game.canvas.width;
@@ -47,7 +48,11 @@
     return opts[r % opts.length];
   }
 
+  var ROUND_DEADLINE = 26;
+  var roundTimeLeft;
+
   function initGame() {
+    roundTimeLeft = ROUND_DEADLINE;
     round = 0; cleared = 0; done = false; endWait = 0; finished = false; holding = false;
     ready = 0.8; hitStop = 0; shake = 0;
     targetT = newTarget(0); holdT = 0;
@@ -149,6 +154,10 @@
       return;
     }
 
+    if (!done) {
+      roundTimeLeft = Math.max(0, roundTimeLeft - dt);
+      if (roundTimeLeft === 0) { ok = false; finish(); }
+    }
     if (done) {
       endWait -= dt;
       if (endWait <= 0) {
@@ -180,6 +189,8 @@
     game.draw.rect(CX - 180, H * 0.66, 360 * Math.min(1, holdT / 1.6), 28, C.gaugeFill);
 
     txt(cleared + ' / ' + ROUNDS, W / 2, H * 0.06, 32, C.white);
+    game.draw.rect(52, 16, W - 104, 9, '#182032', 0.6);
+    game.draw.rect(52, 16, (W - 104) * roundTimeLeft / ROUND_DEADLINE, 9, roundTimeLeft <= 5 ? '#f57377' : '#cde9e8');
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.28, 56, C.gold);
   });
 

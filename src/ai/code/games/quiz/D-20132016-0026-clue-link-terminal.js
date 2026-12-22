@@ -7,6 +7,7 @@
 // 世界観: 深夜の監視端末室。壁面モニターに残る手がかり印と、録画アーカイブの映像印。同じ形どうしを結び、事件の輪郭をつなげる捜査官
 // 残るもの: 正誤(CLEAR/GAME OVER) + つなげた組数
 // スタイル: 90s PRE-RENDER
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;   // 1080

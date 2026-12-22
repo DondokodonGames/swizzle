@@ -7,6 +7,7 @@
 // 世界観: 塔の最上階に据えられた色玉砲台。撃ち上げた玉は上のクラスターに積み重なり、同じ色が3つ以上つながると弾けて消える
 // 残るもの: 正誤(CLEAR/GAME OVER) + 割った回数
 // スタイル: 90s BIG SPRITE
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

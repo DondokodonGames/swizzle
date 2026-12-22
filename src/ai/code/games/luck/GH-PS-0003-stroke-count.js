@@ -7,6 +7,7 @@
 // 世界観: 紙に線が1本ずつ引かれていく。全部数え終えると、その本数から吉凶が決まる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 吉凶(ラベル)
 // スタイル: 2000s HANDHELD PASTEL
+// @art-direction: fabric
 
 (function(game) {
   var W = game.canvas.width;   // 1080

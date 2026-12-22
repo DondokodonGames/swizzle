@@ -7,6 +7,7 @@
 // 世界観: 夜祭りの櫓の上。囃子方の見習いが大太鼓の前に立ち、笛と鉦の拍に合わせて撥を打ち下ろす。ズレれば観客がどよめく
 // 残るもの: 正誤(大当たり/不揃い)+ 打てた拍数と最大連続数
 // スタイル: MODERN AD-GAME
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;
@@ -34,15 +35,25 @@
     game.draw.text(str, x, y, { size: sz, color: color, bold: true, align: align || 'center' });
   }
 
-  var DRUMMER_UP = ['.#.', '###', '.#.', '#.#'];
-  var DRUMMER_DOWN = ['.#.', '###', '###', '#.#'];
+  var DRUMMER = ['...kkk...', '..khhhk..', '..fefef..', '...fff...', '..rrrrr..', '.rrwrwrr.', '.rrwrwrr.', '..rrrrr..', '..p...p..'];
+  var PLAYER_COLORS = {k:'#592d30',h:'#fff1c7',f:'#ebae80',e:'#643836',r:'#ad4643',w:'#f8d9a6',p:'#442c40'};
 
   function bg() {
     game.draw.gradient(0, H, [[0, C.bg], [1, C.bg2]]);
-    for (var i = 0; i < 6; i++) game.draw.rect(0, H * 0.05 + i * 70, W, 6, '#ffffff18');
+    for (var post = 0; post < 6; post++) {
+      var x = 79 + post * 182;
+      var y = 230 + Math.sin(post * 0.62) * 38;
+      game.draw.line(x, y - 40, x + 180, 190 + Math.sin((post + 1) * 0.62) * 38, '#783f39', 7);
+      game.draw.circle(x, y, 49, '#f58d4f', 0.45);
+      game.draw.circle(x, y, 31, '#ffcc79');
+    }
   }
 
   function drawDrum(hit) {
+    game.draw.sprite(DRUMMER, PLAYER_COLORS, CX, CY - 344, 29, { anchor: 'center' });
+    var ly = hit ? CY - 147 : CY - 314;
+    game.draw.line(CX - 89, CY - 300, CX - 106, ly, '#e5a972', 18);
+    game.draw.line(CX + 89, CY - 300, CX + 106, ly, '#e5a972', 18);
     game.draw.circle(CX, CY, 260, C.drumRim);
     game.draw.circle(CX, CY, 220, C.drumFace);
     game.draw.circle(CX, CY, 220, hit ? C.marker : '#00000000', hit ? 0.35 : 0);
@@ -50,7 +61,7 @@
       var a = (i / 12) * Math.PI * 2;
       game.draw.circle(CX + Math.cos(a) * 236, CY + Math.sin(a) * 236, 10, C.drumBody);
     }
-    game.draw.sprite(hit ? DRUMMER_DOWN : DRUMMER_UP, { '#': C.drumBody }, CX, CY - 340, 30, { anchor: 'center' });
+
   }
 
   var beatT, hitCount, missCount, maxCombo, combo, windowOpen, resolvedThis, done, endWait, finished;
@@ -63,7 +74,15 @@
   }
 
   function hitDrum() {
-    if (resolvedThis || ready > 0 || done || finished) return;
+    if (ready > 0 || done || finished || hitStop > 0) return;
+    if (resolvedThis) {
+      if (beatT > BEAT * 0.22 && beatT < BEAT * 0.78) {
+        missCount++; combo = 0; hitStop = 0.10;
+        game.feedback.bad(CX, CY, { text: '拍を待つ' });
+        if (missCount >= MISS_LIMIT) { ok = false; finished = true; finish(); }
+      }
+      return;
+    }
     var phase = beatT / BEAT;
     var dist = Math.min(phase, 1 - phase);
     var inWindow = dist < 0.22;
@@ -72,7 +91,8 @@
       hitCount++; combo++; if (combo > maxCombo) maxCombo = combo;
       flashHit = 0.15;
       game.feedback.good(CX, CY, { text: combo >= 5 ? 'PERFECT' : 'GOOD', color: C.good });
-      game.audio.play('se_good', 0.35);
+      game.audio.tone(94, 0.21, { wave: 'sine', volume: 0.24, slide: -46 });
+      game.audio.tone(215, 0.044, { wave: 'triangle', volume: 0.09, slide: -70 });
       hitStop = 0.06;
       if (hitCount === Math.ceil(TOTAL / 2)) game.fx.popup('HALFWAY!', CX, CY - 300, { color: C.white, size: 42 });
     } else {
@@ -186,6 +206,12 @@
     var near = Math.min(phase2, 1 - phase2) < 0.3;
     if (near && !finished) game.draw.circle(CX, CY, 250, C.marker, 0.25 + 0.15 * Math.sin(game.time.elapsed * 20));
     drawDrum(flashHit > 0);
+    var canHit = ready <= 0 && !finished && !resolvedThis && Math.min(phase2, 1 - phase2) < 0.22;
+    if (canHit) {
+      game.draw.circle(CX, CY, 55, '#ffe6a4', 0.95);
+      game.draw.line(CX - 58, CY + 299, CX + 58, CY + 299, '#fff5ce', 10);
+    }
+    if (!finished && ready <= 0) txt('打点が光ったら太鼓を叩く', CX, H * 0.88, 52, C.white);
 
     txt(hitCount + ' / ' + TOTAL, W / 2, H * 0.06, 32, C.white);
     txt('x' + combo, W / 2, H * 0.115, 24, C.white);

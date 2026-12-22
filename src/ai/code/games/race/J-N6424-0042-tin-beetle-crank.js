@@ -7,6 +7,7 @@
 // 世界観: 閉店後のおもちゃ修理工房で、職人見習いが直したブリキの甲虫の走りを検品する。巻きすぎれば作業台の端から粉袋へ落ち、足りなければ旗に届かない
 // 残るもの: 正誤(CLEAR/GAME OVER) + 旗に止めた本数とPERFECT数
 // スタイル: SKEUOMORPH
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;
@@ -78,7 +79,9 @@
         var q = Math.floor(h.turns * 4);
         if (q !== h.ticks) {
           h.ticks = q;
-          game.audio.tone(q % 2 ? 'E5' : 'B4', 0.03, { wave: 'square', volume: 0.05 });
+          var inBand = Math.abs(h.turns - h.target) <= h.tol;
+          game.audio.tone(inBand ? 'A5' : q % 2 ? 'E5' : 'B4', inBand ? 0.09 : 0.035,
+            { wave: 'triangle', volume: inBand ? 0.12 : 0.065 });
           if (h.turns >= MAX_TURNS - 0.01) game.audio.play('se_powerup', 0.25);
         }
       }
@@ -221,7 +224,12 @@
     // preview ghost: where the beetle will stop with the current winding
     if (h.phase === 'wind' && h.turns > 0 && h.heat < 2) {
       var py = Math.max(EDGE_Y - 60, START_Y - h.turns * PX_PER_TURN);
-      game.draw.sprite(BEETLE_A, BEETLE_PAL, TRACK_X, py, 8, { anchor: 'center', alpha: 0.35 });
+      var match = Math.abs(h.turns - h.target) <= h.tol;
+      var rim = match ? '#b9f3af' : '#e6d39a';
+      game.draw.line(TRACK_X - 112, py, TRACK_X + 112, py, rim, 4, 0.8);
+      game.draw.line(TRACK_X - 112, py, TRACK_X - 112, py - 22, rim, 4);
+      game.draw.line(TRACK_X + 112, py, TRACK_X + 112, py - 22, rim, 4);
+      game.draw.sprite(BEETLE_A, BEETLE_PAL, TRACK_X, py, 8, { anchor: 'center', alpha: 0.55 });
     }
     var by = START_Y - h.pos;
     var art = h.phase === 'run' && Math.floor(t * 16) % 2 ? BEETLE_B : BEETLE_A;
@@ -263,7 +271,10 @@
     game.draw.circle(KX + Math.cos(ang) * 110, KY + Math.sin(ang) * 110, 42, '#c9cfd6');
     game.draw.circle(KX - Math.cos(ang) * 110, KY - Math.sin(ang) * 110, 42, '#c9cfd6');
     game.draw.circle(KX, KY, 34, STYLE.accent[0]);
-    if (active && !h.winding) game.draw.circle(KX, KY, 200 + Math.sin(t * 6) * 10, '#ffffff', 0.12);
+    if (active) {
+      var inBand = Math.abs(h.turns - h.target) <= h.tol;
+      txt(inBand ? '指をはなす' : '時計回りに巻く', KX, KY + 243, 38, inBand ? '#b9f3af' : '#e6d39a');
+    }
   }
 
   function drawHud() {

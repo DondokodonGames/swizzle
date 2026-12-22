@@ -7,6 +7,7 @@
 // 世界観: 発光床のダンスステージ。左右のパネルが交互に光り、踏み手はビートに合わせて足を踏み鳴らしステップを刻む
 // 残るもの: 正誤(CLEAR/GAME OVER) + 踏み切った歩数
 // スタイル: NEO-RETRO
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;
@@ -34,11 +35,17 @@
     game.draw.text(str, x, y, { size: sz, color: color, bold: true, align: align || 'center' });
   }
 
-  var DANCER = ['..##..', '.####.', '..##..', '.#..#.', '#....#'];
+  var DANCER = ['...hhhh...', '..hhhhhh..', '...fef....', '...fff....', '..jjjjj...', '.jjwwjjj..', '.j.jjj.j..', '...pppp...', '...p..p...', '..kk..kk..'];
+  var DANCER_PAL = {h:'#493355', f:'#eab397', e:'#522b45', j:'#74a4aa', w:'#eed0a1', p:'#493660', k:'#da7897'};
 
   function bg() {
     game.draw.gradient(0, H, [[0, C.bg2], [1, C.bg]]);
-    for (var i = 0; i < 6; i++) game.draw.rect(0, H * 0.12 + i * 40, W, 2, '#ffffff05');
+    for (var bar = 0; bar < 9; bar++) {
+      var x = bar * 136;
+      game.draw.rect(x, H * 0.16, 94, H * 0.47, '#312348', 0.65);
+      game.draw.line(x, H * 0.47, W / 2 + (x - W / 2) * 1.8, H, '#534061', 5);
+    }
+    game.draw.circle(W / 2, H * 0.28, 224, '#9981b3', 0.12);
   }
 
   var side, steps, misses, interval, beatT, litSide, glowT, done, endWait, finished;
@@ -53,6 +60,7 @@
   function tryStep(x, y) {
     if (ready > 0 || done || finished || hitStop > 0) return;
     var tappedSide = x < W * 0.5 ? -1 : 1;
+    if (Math.abs(x - (tappedSide < 0 ? LX : RX)) > PANEL_W * 0.5 || Math.abs(y - FOOT_Y) > PANEL_H * 0.5) return;
     var p = beatT / interval;
     var win = p >= 0.65 && p <= 1.05;
     game.audio.play('se_tap', 0.06);
@@ -62,7 +70,8 @@
       shake = 0.1;
       var golden = steps % 5 === 0;
       game.feedback.good(tappedSide < 0 ? LX : RX, FOOT_Y, { text: golden ? 'PERFECT' : 'GOOD', color: golden ? C.gold : C.good });
-      game.audio.play(golden ? 'se_milestone' : 'se_good', 0.3);
+      game.audio.tone(tappedSide < 0 ? 106 : 151, 0.12, {wave:'triangle', volume:0.17, slide:-57});
+      if (golden) game.audio.play('se_milestone', 0.24);
       interval = Math.max(0.55, interval - 0.015);
       if (steps >= Math.ceil(TOTAL / 2) && !milestoneShown) {
         milestoneShown = true;
@@ -100,7 +109,13 @@
     game.draw.rect(RX - PANEL_W / 2, FOOT_Y - PANEL_H / 2, PANEL_W, PANEL_H, C.panelR, litSideLocal === 1 ? 0.5 + glow * 0.5 : 0.7);
     game.draw.rect(LX - PANEL_W / 2, FOOT_Y - PANEL_H / 2, PANEL_W, 10, litSideLocal === -1 ? C.accent : '#ffffff20');
     game.draw.rect(RX - PANEL_W / 2, FOOT_Y - PANEL_H / 2, PANEL_W, 10, litSideLocal === 1 ? C.accent2 : '#ffffff20');
-    game.draw.sprite(DANCER, { '#': C.white }, W / 2, H * 0.28, 22, { anchor: 'center' });
+    game.draw.sprite(DANCER, DANCER_PAL, W / 2 + litSideLocal * Math.min(30, glow * 52), H * 0.30, 31, { anchor: 'center' });
+    txt('左', LX, FOOT_Y, 68, C.white);
+    txt('右', RX, FOOT_Y, 68, C.white);
+    if (glow >= (0.65 - 0.55) / 0.45 - 0.001) {
+      var x = litSideLocal < 0 ? LX : RX;
+      game.draw.line(x - 68, FOOT_Y + 101, x + 68, FOOT_Y + 101, C.gold, 10);
+    }
   }
 
   var demo = { t: 0, gx: LX, gy: FOOT_Y, press: false, lit: 1, bt: 0, iv: 0.85, steps: 0 };
@@ -171,6 +186,7 @@
     var p = beatT / interval;
     var glow = p >= 0.55 ? Math.min(1, (p - 0.55) / 0.45) : 0;
     drawScene(litSide, glow);
+    if (!finished && ready <= 0) txt('光ったパネルを踏む', W / 2, H * 0.82, 52, C.white);
 
     txt(steps + ' / ' + TOTAL, W / 2, H * 0.06, 32, C.white);
     game.draw.rect(60, 150, W - 120, 16, C.ink, 0.5);

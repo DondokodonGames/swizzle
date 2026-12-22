@@ -7,6 +7,7 @@
 // 世界観: 鉄板焼き店の閉店後、料理人がへらを一気に走らせて鉄板の焦げの帯を削ぎ落とし、火の残る熱だまりを避けながら翌日の鉄板に仕上げる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 削いだ帯の本数・まとめ削ぎの最大数・残り秒のスコア
 // スタイル: 8bit HOME
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;

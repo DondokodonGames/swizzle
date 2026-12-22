@@ -7,6 +7,7 @@
 // 世界観: 帆船の操舵室で、見習い航海士が舵輪を回し続け、航海長が羅針盤に示した方位ちょうどで手を放して船首を向け直す
 // 残るもの: 正誤(CLEAR/GAME OVER) + 合わせた方位の数・PERFECT数・最小誤差・スコア
 // スタイル: 90s LOW POLY
+// @art-direction: water
 
 (function (game) {
   var W = game.canvas.width, H = game.canvas.height;

@@ -7,6 +7,7 @@
 // 世界観: 木材置き場の試し切り台。切り出し職人が次々並ぶ丸太の光る切れ目を、示された向きへ素早く払って断つ
 // 残るもの: 正誤(CLEAR/GAME OVER) + 断てた本数
 // スタイル: 70s VECTOR
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;

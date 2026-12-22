@@ -7,6 +7,7 @@
 // 世界観: 雪国の庭先で、孫が祖父と交互に雪のブロックを1つずつ積み、とけかけてひびの入った段を避けながらかまくらの壁を組み上げていく
 // 残るもの: 正誤(CLEAR/GAME OVER) + 置いた個数・早置きボーナス・残った手袋
 // スタイル: 70s MONO
+// @art-direction: ice
 
 (function(game) {
   var W = game.canvas.width;

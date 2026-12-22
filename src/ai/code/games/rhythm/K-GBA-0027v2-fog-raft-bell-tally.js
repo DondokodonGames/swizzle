@@ -7,6 +7,7 @@
 // 世界観: 霧の立ちこめる入り江の牡蠣筏で、養殖漁師の娘が小舟から、自分の筏に吊った印の鐘が波で鳴った数だけを数え、小節の終わりの裏拍で潮見板の目盛りを合わせて岸の親方に知らせる
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・数え当てた回数・PERFECT/GOOD/MISS数
 // スタイル: 90s PRE-RENDER
+// @art-direction: water
 
 (function(game) {
   var STYLE = { bg: ['#0c1216', '#22303a', '#56666a'], main: ['#b08a4a', '#7c8e92', '#d6cfbb'], accent: ['#e2503a', '#f2d68a'] };
@@ -307,7 +308,10 @@
     // 遠い山影(霧に溶ける)
     for (var m = 0; m < 9; m++) {
       var mh = 40 + ((m * 37) % 70);
-      game.draw.rect(m * 130 - 20, 690 - mh, 170, mh, '#2c3a40', 0.55);
+      for (var band = 0; band < 5; band++) {
+        var width = 45 + band * 28;
+        game.draw.rect(m * 130 + 65 - width / 2, 690 - mh + band * mh / 5, width, mh / 5 + 2, '#2c3a40', 0.55);
+      }
     }
     game.draw.rect(0, 688, W, 6, C.steel, 0.25);
     // 筏の丸太(格子)
@@ -317,6 +321,12 @@
       game.draw.rect(40, ly, W - 80, 2, C.woodL, 0.6);
     }
     for (var lx = 0; lx < 6; lx++) game.draw.rect(70 + lx * 185, 790, 10, 230, C.wood, 0.6);
+    for (var tie = 0; tie < 6; tie++) {
+      var ropeX = 78 + tie * 185;
+      for (var strand = 0; strand < 3; strand++) {
+        game.draw.line(ropeX - 14 + strand * 6, 805, ropeX + strand * 6, 1009, C.brass, 2, 0.36);
+      }
+    }
     // 水面の光の筋
     for (var s = 0; s < 14; s++) game.draw.rect((s * 211 + t * 12) % (W + 200) - 100, 1060 + (s % 5) * 36, 120 + (s % 3) * 40, 3, C.steel, 0.18);
     // 粒状ノイズ
@@ -431,11 +441,15 @@
     if (open && warnOn) {
       var left = ansTime(open) - clock;
       if (left > 0) ripple(LAMP_X, LAMP_Y, 26 + left * 160, C.gold, 0.9);
-      if (Math.abs(left) < 0.08) lamp = '#ffffff';
+      if (Math.abs(left) <= GOOD_W) lamp = '#ffffff';
       else lamp = C.gold;
     }
     game.draw.circle(LAMP_X, LAMP_Y, 30, C.ink);
     game.draw.circle(LAMP_X, LAMP_Y, 22, lamp);
+    if (state === S.PLAYING && !over && open) {
+      var prompt = lamp === '#ffffff' ? '今、指を離す！' : warnOn ? '数に針を合わせ、白い灯を待つ' : '赤い灯の鐘だけ数える';
+      label(prompt, W / 2, H * 0.955, 38, lamp === '#ffffff' ? C.gold : C.bone);
+    }
   }
 
   function drawHud() {

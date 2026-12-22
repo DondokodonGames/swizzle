@@ -7,6 +7,7 @@
 // 世界観: 深海を進む小さな潜水艇。丸窓びっしりに藻が付いて外が見えない。乗員がガラスをこすって、窓の奥で光る深海魚を見つけようとする
 // 残るもの: 正誤(CLEAR/GAME OVER・TIME UP) + 窓の清掃到達度%
 // スタイル: TOON SHADE
+// @art-direction: water
 
 (function(game) {
   var W = game.canvas.width;
@@ -24,13 +25,13 @@
   var PX0 = W * 0.20, PX1 = W * 0.80, PY0 = H * 0.28, PY1 = H * 0.62;
   var COLS = 8, ROWS = 6;
   var CW = (PX1 - PX0) / COLS, CH = (PY1 - PY0) / ROWS;
-  var RUB_RADIUS = 95, WEAR_RATE = 2.6, TIME_LIMIT = 11, CLEAR_GOAL = 97;
+  var RUB_RADIUS = 115, WEAR_RATE = 8.4, TIME_LIMIT = 11, CLEAR_GOAL = 97;
 
   var S = { ATTRACT: 0, PLAYING: 1, RESULT: 2 };
   var state = S.ATTRACT;
   var ok = false, failReason = 'GAME OVER';
 
-  var cells, clearedPct, lastX, lastY, hasLast, timeLeft, done, endWait, finished, milestoneShown;
+  var cells, clearedPct, lastX, lastY, finger, hasLast, timeLeft, done, endWait, finished, milestoneShown;
   var ready, hitStop, shake, wiperDir, wiperFlash;
 
   function txt(str, x, y, sz, color, align) {
@@ -38,16 +39,20 @@
     game.draw.text(str, x, y, { size: sz, color: color, bold: true, align: align || 'center' });
   }
 
-  var FISH_A = ['..###.', '######', '..###.'];
-  var FISH_B = ['..###.', '.#####', '..###.'];
-  var WIPER_A = ['#.', '#.', '##'];
-  var WIPER_B = ['.#', '.#', '##'];
+  var FISH = [
+    '....ggggg.......', '..ggllllgg...g..', '.glwllllllggglg.', 'gldwlllllllllllg',
+    '.gllllllbbggglg.', '..ggbbbbbgg..g..', '....ggggg.......'
+  ];
+  var fishPalette = { g: '#4e5970', l: '#f0b274', w: '#ffdda1', d: '#333c57', b: '#c67f73' };
 
   function seaBg() {
-    game.draw.gradient(0, H, [[0, C.seaTop], [1, C.seaBot]]);
-    game.draw.rect(0, H * 0.10, W, H * 0.80, C.hull);
-    game.draw.rect(0, H * 0.10, W, 14, C.hullDark);
-    for (var i = 0; i < 5; i++) game.draw.circle(90 + i * 220, H * 0.14, 8, C.hullDark);
+    game.draw.gradient(0, H, [[0, '#253e57'], [0.25, '#46586b'], [0.65, '#344b60'], [1, '#26374e']]);
+    for (var i = 0; i < 10; i++) {
+      var y = H * 0.18 + i * 130;
+      game.draw.line(16, y, W - 16, y, '#4d6070', 5);
+      game.draw.circle(48, y + 21, 8, '#9aa9ab');
+      game.draw.circle(W - 48, y + 21, 8, '#9aa9ab');
+    }
   }
 
   function cellClamp(cx, cy) {
@@ -65,32 +70,47 @@
         cells[r][c] = { x: cx, y: cy, wear: cellClamp(cx, cy) ? 0 : 1 };
       }
     }
-    clearedPct = 0; hasLast = false; timeLeft = TIME_LIMIT; milestoneShown = false;
+    clearedPct = 0; hasLast = false; finger = null; timeLeft = TIME_LIMIT; milestoneShown = false;
     done = false; endWait = 0; finished = false; ready = 0.8; hitStop = 0; shake = 0;
     ok = false; failReason = 'GAME OVER'; wiperDir = 0; wiperFlash = 0;
   }
 
   function drawPorthole() {
-    game.draw.circle((PX0 + PX1) / 2, (PY0 + PY1) / 2, (PX1 - PX0) / 2 + 26, C.hullDark);
-    game.draw.circle((PX0 + PX1) / 2, (PY0 + PY1) / 2, (PX1 - PX0) / 2 + 10, C.hull);
-    game.draw.rect(PX0, PY0, PX1 - PX0, PY1 - PY0, C.glass);
-    var fb = Math.floor(game.time.elapsed * 3) % 2 === 0 ? FISH_A : FISH_B;
-    game.draw.sprite(fb, { '#': C.fishDark }, (PX0 + PX1) / 2 + 2, (PY0 + PY1) / 2 + 2, 20, { anchor: 'center' });
-    game.draw.sprite(fb, { '#': C.fish }, (PX0 + PX1) / 2, (PY0 + PY1) / 2, 20, { anchor: 'center' });
+    var cx = (PX0 + PX1) / 2, cy = (PY0 + PY1) / 2;
+    var radius = (PX1 - PX0) / 2;
+    game.draw.circle(cx, cy + 12, radius + 46, '#26354c');
+    game.draw.circle(cx, cy, radius + 35, '#ac866e');
+    game.draw.circle(cx, cy, radius + 15, '#24384e');
+    game.draw.circle(cx, cy, radius + 1, '#306878');
+    for (var bolt = 0; bolt < 12; bolt++) {
+      var a = bolt * Math.PI / 6;
+      var x = cx + Math.cos(a) * (radius + 25), y = cy + Math.sin(a) * (radius + 25);
+      game.draw.circle(x, y, 8, '#e1ba94');
+      game.draw.line(x - 4, y - 1, x + 4, y + 1, '#705a65', 2);
+    }
+    var swim = game.time.elapsed * 0.88;
+    game.draw.sprite(FISH, fishPalette, cx + Math.sin(swim) * 125, cy + Math.cos(swim) * 96,
+      15, { anchor: 'center', flipX: Math.cos(swim) > 0 });
+    for (var i = 0; i < 6; i++) {
+      var yy = cy + 168 - (i * 101 + game.time.elapsed * 33) % 340;
+      game.draw.circle(cx + (i * 87) % 180 - 90, yy, 5 + i * 2, '#adccc4', 0.45);
+    }
     for (var r = 0; r < ROWS; r++) {
       for (var c = 0; c < COLS; c++) {
         var cell = cells[r][c];
-        if (cell.wear < 0.98) {
-          game.draw.rect(cell.x - CW / 2, cell.y - CH / 2, CW - 2, CH - 2, C.algae, (1 - cell.wear) * 0.9);
-          if (cell.wear < 0.4) game.draw.rect(cell.x - CW / 2, cell.y - CH / 2, CW - 2, CH - 2, C.algaeDark, (1 - cell.wear) * 0.4);
-        }
+        if (cell.wear >= 0.98) continue;
+        var fade = 1 - cell.wear;
+        game.draw.circle(cell.x, cell.y, 42 + (c + r) % 3 * 4, '#567b62', fade * 0.84);
+        game.draw.circle(cell.x - 11, cell.y + 6, 23, '#91a57a', fade * 0.7);
+        game.draw.circle(cell.x + 15, cell.y - 12, 12, '#a9b18a', fade * 0.68);
       }
     }
   }
 
   function drawWiper(x, y, flash) {
-    var f = wiperDir >= 0 ? WIPER_A : WIPER_B;
-    game.draw.sprite(f, { '#': flash > 0 ? C.white : C.gold }, x, y, 16, { anchor: 'center' });
+    game.draw.circle(x, y, 38, '#4f435a');
+    game.draw.circle(x + wiperDir * 7, y - 5, 32, flash > 0 ? '#fff0b8' : '#e9c582');
+    game.draw.line(x - 20, y - 13, x + 18, y - 21, '#fbdfa2', 8);
   }
 
   function applyRub(x, y, dist) {
@@ -101,20 +121,34 @@
         var cell = cells[r][c];
         var d = Math.hypot(cell.x - x, cell.y - y);
         if (d < RUB_RADIUS) cell.wear = Math.min(1, cell.wear + gain * (1 - d / RUB_RADIUS));
-        sum += cell.wear; cnt++;
+        if (cellClamp(cell.x, cell.y)) { sum += cell.wear; cnt++; }
       }
     }
     clearedPct = cnt > 0 ? (sum / cnt) * 100 : 0;
   }
 
-  function onRubMove(x, y) {
-    if (done || ready > 0 || finished) return;
+  function rubStroke(x, y) {
+    var previous = clearedPct;
     if (hasLast) {
       var dist = Math.hypot(x - lastX, y - lastY);
       wiperDir = x >= lastX ? 1 : -1;
-      if (dist > 4) applyRub(x, y, dist);
+      if (dist > 4) {
+        var steps = Math.ceil(dist / 28);
+        for (var i = 1; i <= steps; i++) {
+          applyRub(lastX + (x - lastX) * i / steps, lastY + (y - lastY) * i / steps, dist / steps);
+        }
+      }
     }
     lastX = x; lastY = y; hasLast = true;
+    return clearedPct > previous + 0.1;
+  }
+
+  function onRubMove(x, y) {
+    if (done || ready > 0 || finished) return;
+    if (rubStroke(x, y) && wiperFlash <= 0) {
+      wiperFlash = 0.12;
+      game.audio.tone(185 + clearedPct * 3.4, 0.05, { wave: 'triangle', slide: 62, volume: 0.09 });
+    }
     if (!milestoneShown && clearedPct >= 50) {
       milestoneShown = true;
       game.fx.popup('50 / ' + 100, x, y - 70, { color: C.gold, size: 36 });
@@ -133,17 +167,21 @@
     if (state === S.ATTRACT) { game.audio.play('se_coin'); state = S.PLAYING; initGame(); return; }
     if (state === S.RESULT) { state = S.ATTRACT; initGame(); demo.t = 0; return; }
   });
-  game.onPress(function(x, y) {
-    if (state !== S.PLAYING || done || ready > 0 || finished) return;
+  game.onPress(function(x, y, id) {
+    if (state !== S.PLAYING || done || ready > 0 || finished || finger !== null) return;
+    finger = id;
     hasLast = false;
     game.audio.play('se_tap', 0.06);
     game.fx.burst(x, y, { color: C.white, count: 4, speed: 90 });
     lastX = x; lastY = y; hasLast = true;
   });
-  game.onMove(function(x, y) {
-    if (state !== S.PLAYING) return;
-    if (Math.random() < 0.1) game.audio.play('se_tap', 0.02);
-    onRubMove(x, y);
+  game.onMove(function(x, y, id) {
+    if (state === S.PLAYING && id === finger) onRubMove(x, y);
+  });
+  game.onRelease(function(x, y, id) {
+    if (id !== finger) return;
+    finger = null;
+    hasLast = false;
   });
 
   function finish() {
@@ -160,12 +198,10 @@
     if (cyc < dt || demo.t <= dt) { initGame(); }
     demo.press = cyc < 3.6;
     if (demo.press) {
-      var sweepY = PY0 + 20 + (cyc % 0.9) * ((PY1 - PY0 - 40) / 0.9) * 0 + Math.sin(cyc * 5) * 0;
       var rowT = Math.min(1, cyc / 3.4);
       var y = PY0 + 20 + rowT * (PY1 - PY0 - 40);
       var x = (PX0 + PX1) / 2 + Math.sin(cyc * 16) * ((PX1 - PX0) / 2 - 20);
-      if (hasLast) { var dist = Math.hypot(x - lastX, y - lastY); if (dist > 4) applyRub(x, y, dist); }
-      lastX = x; lastY = y; hasLast = true;
+      rubStroke(x, y);
       demo.gx = x; demo.gy = y;
     } else {
       hasLast = false;
@@ -187,11 +223,7 @@
       game.draw.hand(demo.gx, demo.gy, { press: demo.press, scale: 15 });
       txt(GAME_TITLE, W / 2, H * 0.10, 42, C.white);
       txt('BEST ' + (game.best > 0 ? game.best + '%' : '-'), W / 2, H * 0.145, 24, C.gold);
-      if (Math.floor(game.time.elapsed * 1.8) % 2 === 0) {
-        txt('► 100円 投入 ◄', W / 2, H * 0.90, 40, C.gold);
-      } else {
-        txt('INSERT COIN', W / 2, H * 0.90, 28, C.white);
-      }
+      txt('TAP TO START', W / 2, H * 0.91, 36, C.white);
       return;
     }
 

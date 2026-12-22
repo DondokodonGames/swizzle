@@ -7,6 +7,7 @@
 // 世界観: 節目の一日を迎えた旅人の駒が、盤上をいくつか進んだ先の岐路に立ち、示された条件を読んで正しい道へ進む
 // 残るもの: 正誤(CLEAR/GAME OVER) + 前進した歩数
 // スタイル: 2010s FLAT MOBILE
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;

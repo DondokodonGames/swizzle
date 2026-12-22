@@ -7,6 +7,7 @@
 // 世界観: 秋の銀杏並木で、散歩中の子犬が枝からぽとぽと降ってくる銀杏の実の落ちる所を見切り、わざと鼻先すれすれをかすめて歩いていく度胸試し
 // 残るもの: 正誤(CLEAR/GAME OVER) + かすめ点・最大連続かすめ・当たった回数
 // スタイル: HD POST 3D
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

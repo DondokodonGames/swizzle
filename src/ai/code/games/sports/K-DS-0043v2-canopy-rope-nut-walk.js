@@ -7,6 +7,7 @@
 // 世界観: 大木の上に家々が並ぶ樹上の村で、木の実運びの子が背負い籠をしょって、家と家をつなぐ揺れる縄の渡り廊下を、軋む板の三拍子に合わせて重心の真下へ足を踏み分けながら渡る
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・届けた木の実の数・PERFECT/GOOD/MISS数・最大連続
 // スタイル: TOON SHADE
+// @art-direction: foliage
 var STYLE = { bg: ['#9fe0d0', '#3f8f6a'], main: ['#f4c27a', '#b9783e', '#1b1410'], accent: ['#ff6f5e', '#ffe14d'] };
 
 (function(game) {

@@ -7,6 +7,7 @@
 // 世界観: 夏の海辺の砂丘で、麦わら帽子の少年が板に乗って斜面を滑り降り続け、砂に埋まった流木を跳び越え、砂のこぶを踏み切りにして流木の山を大跳びで越えながら浜まで下りきる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 越えた流木の数・大跳びの数・ぶつかった数・スコア
 // スタイル: 90s HANDHELD COLOR
+// @art-direction: stone
 
 (function (game) {
   var STYLE = { bg: ['#b8c8c0', '#d8d0b0', '#e8dcb8'], main: ['#c8aa78', '#a08458', '#6a5a48'], accent: ['#c85a48', '#4a7a8a', '#f0e8c8'] };

@@ -7,6 +7,7 @@
 // 世界観: 振り子式投球マシンのバッティングケージ。弧を描いて迫る球をジャストミートで打ち返す一発勝負
 // 残るもの: 正誤(CLEAR/GAME OVER) + 打ち返した球数
 // スタイル: 90s 16bit
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;

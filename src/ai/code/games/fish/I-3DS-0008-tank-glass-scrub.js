@@ -7,6 +7,7 @@
 // 世界観: 閉館後の水族館、夜間清掃員が大水槽の曇ったガラスをこすり、中を泳ぐ魚が見えるまで磨き上げる
 // 残るもの: 正誤(CLEAR/TIME UP) + 磨き上げた枚数
 // スタイル: 90s HANDHELD COLOR
+// @art-direction: water
 (function(game) {
   var W = game.canvas.width;
   var H = game.canvas.height;
@@ -34,7 +35,7 @@
     { x: W * 0.62, y: H * 0.62, r: 160 },
   ];
 
-  var cleared, cleanAmt, cur, timeLeft, lastX, lastY, hasLast;
+  var cleared, cleanAmt, cur, timeLeft, lastX, lastY, hasLast, finger, strokeSound;
   var done, endWait, finished;
   var ready, hitStop, shake;
 
@@ -43,40 +44,69 @@
     game.draw.text(str, x, y, { size: sz, color: color, bold: true, align: align || 'center' });
   }
 
-  var FISH_A = ['..###.', '#####.', '.####.', '..##..'];
-  var FISH_B = ['..###.', '######', '.####.', '..#...'];
+  var FISH = [
+    '......aa........', '....aahhaaa.....', '..aahhjjhhhaa..a', '.ahhjwwjhjjjaaa',
+    'ajjehjjjhjjjjsa', '.ajjhjjjssssaaa', '..aassssssaaa..a', '.....aaaaa......'
+  ];
+  var fishPalette = { a: '#794956', h: '#ffdb94', j: '#e89264', w: '#fff2d1',
+    e: '#483954', s: '#c46f64' };
 
   function bg() {
-    game.draw.gradient(0, H, [[0, C.bg2], [0.6, C.bg], [1, C.water]]);
-    for (var i = 0; i < 5; i++) {
-      var yy = ((game.time.elapsed * 40 + i * 210) % (H + 200)) - 100;
-      game.draw.circle(W * (0.15 + (i % 3) * 0.35), yy, 10 + i * 3, '#ffffff18');
+    game.draw.gradient(0, H, [[0, '#263955'], [0.15, '#214d68'], [0.38, '#3d8994'],
+      [0.68, '#226478'], [0.86, '#164357'], [1, '#263247']]);
+    game.draw.rect(35, H * 0.18, W - 70, H * 0.65, '#51979d', 0.11);
+    for (var i = 0; i < 10; i++) {
+      var yy = ((H * 4 - game.time.elapsed * (39 + i * 2) + i * 147) % (H + 160)) - 80;
+      game.draw.circle((i * 233 + 71) % W, yy, 5 + i % 4 * 4, '#b4ebe2', 0.24);
     }
+    for (var k = 0; k < 13; k++) {
+      var x = k * 103 - 60;
+      var floorY = H * 0.82 + Math.sin(k * 1.7) * 38;
+      game.draw.circle(x, floorY + 117, 118 + k % 4 * 18, '#274b60');
+      for (var blade = 0; blade < 3; blade++) {
+        var lean = (blade - 1) * 32 + Math.sin(game.time.elapsed * 2 + k) * 6;
+        game.draw.line(x, floorY, x + lean, floorY - (55 + (k + blade * 5) % 9 * 15), '#3d7b73', 11);
+      }
+    }
+    game.draw.line(34, H * 0.18, 34, H * 0.83, '#6a9eaf', 9);
+    game.draw.line(W - 34, H * 0.18, W - 34, H * 0.83, '#6a9eaf', 9);
   }
 
   function drawFish(t) {
-    var wag = Math.sin(t * 4) > 0;
-    game.draw.sprite(wag ? FISH_A : FISH_B, { '#': C.fish }, W * 0.5, H * 0.42, 22, { anchor: 'center' });
+    for (var i = 0; i < 4; i++) {
+      var angle = t * (0.37 + 0.06 * i) + i * 1.7;
+      var x = W * 0.5 + Math.sin(angle) * (280 + i * 24);
+      var y = H * (0.32 + i * 0.12) + Math.sin(angle * 2) * 28;
+      game.draw.sprite(FISH, fishPalette, x, y, 11 - i, { anchor: 'center', flipX: Math.cos(angle) > 0 });
+    }
   }
 
   function drawSpot(sp, i) {
     if (cleared[i]) return;
-    var amt = Math.min(1, cleanAmt[i] / RUB_NEED[i]);
-    var alpha = 0.75 * (1 - amt * 0.9);
-    game.draw.circle(sp.x, sp.y, sp.r, C.grimeEdge, alpha * 0.5);
-    game.draw.circle(sp.x, sp.y, sp.r * 0.86, C.grime, alpha);
-    // 進捗を横ストライプで見せる(磨けた部分ほど水面反射のストライプが透ける)
-    for (var s = 0; s < 5; s++) {
-      if (s / 5 < amt) {
-        game.draw.rect(sp.x - sp.r, sp.y - sp.r + s * (sp.r * 2 / 5), sp.r * 2, 6, '#ffffff30');
-      }
+    var target = i === cur;
+    var amount = Math.min(1, cleanAmt[i] / RUB_NEED[i]);
+    var alpha = (target ? 0.79 : 0.54) * (1 - amount * 0.94);
+    game.draw.circle(sp.x, sp.y, sp.r * 0.94, '#63796c', alpha);
+    for (var fleck = 0; fleck < 9; fleck++) {
+      var angle = fleck * 2.39;
+      var radius = sp.r * (0.23 + fleck % 4 * 0.15);
+      game.draw.circle(sp.x + Math.cos(angle) * radius, sp.y + Math.sin(angle) * radius,
+        9 + fleck % 3 * 7, '#b2ae92', alpha * 0.64);
+    }
+    if (!target) return;
+    for (var tick = 0; tick < 20; tick++) {
+      var a = tick * Math.PI / 10;
+      var b = a + 0.22;
+      game.draw.line(sp.x + Math.cos(a) * sp.r, sp.y + Math.sin(a) * sp.r,
+        sp.x + Math.cos(b) * sp.r, sp.y + Math.sin(b) * sp.r,
+        tick / 20 < amount ? '#fff0b0' : '#b9ece4', tick / 20 < amount ? 8 : 4);
     }
   }
 
   function initGame() {
     cleared = [false, false, false, false];
     cleanAmt = [0, 0, 0, 0];
-    cur = 0; timeLeft = TIME_LIMIT; hasLast = false;
+    cur = 0; timeLeft = TIME_LIMIT; hasLast = false; finger = null; strokeSound = 0;
     done = false; endWait = 0; finished = false;
     ready = 0.8; hitStop = 0; shake = 0;
   }
@@ -90,11 +120,17 @@
     if (hasLast) {
       var move = Math.hypot(x - lastX, y - lastY);
       cleanAmt[cur] += move;
+      strokeSound += move;
+      if (strokeSound >= 38) {
+        strokeSound %= 38;
+        game.audio.tone(230 + Math.min(1, cleanAmt[cur] / RUB_NEED[cur]) * 310, 0.06,
+          { wave: 'triangle', slide: 73, volume: 0.10 });
+      }
       if (cleanAmt[cur] >= RUB_NEED[cur]) {
         cleared[cur] = true;
         game.feedback.good(sp.x, sp.y, { text: 'CLEAR', color: C.good });
         game.fx.burst(sp.x, sp.y, { color: C.gold, count: 14, speed: 300 });
-        game.audio.play('se_coin', 0.4);
+        game.audio.tone(560 + cur * 95, 0.2, { wave: 'sine', slide: 120, volume: 0.23 });
         cur++;
         hasLast = false;
         if (cur === Math.ceil(TOTAL / 2)) {
@@ -113,16 +149,29 @@
   }
 
   game.onTap(function(x, y) {
-    if (state === S.ATTRACT) { game.audio.play('se_coin'); state = S.PLAYING; initGame(); return; }
+    if (state === S.ATTRACT) {
+      game.audio.play('se_coin');
+      game.audio.melody([['C5', 0.4], ['A4', 0.4], ['F4', 0.4], ['G4', 0.8]], { tempo: 140, wave: 'sine', volume: 0.06, loop: true });
+      state = S.PLAYING;
+      initGame();
+      return;
+    }
     if (state === S.RESULT) { state = S.ATTRACT; initGame(); demo.t = 0; return; }
   });
-  game.onPress(function(x, y) { if (state === S.PLAYING) { game.audio.play('se_tap', 0.04); hasLast = false; rubAt(x, y); } });
-  game.onMove(function(x, y) {
-    if (state !== S.PLAYING) return;
+  game.onPress(function(x, y, id) {
+    if (state !== S.PLAYING || finger !== null) return;
+    finger = id;
+    hasLast = false;
     rubAt(x, y);
-    if (Math.random() < 0.06) game.audio.play('se_tap', 0.02);
   });
-  game.onRelease(function() { hasLast = false; });
+  game.onMove(function(x, y, id) {
+    if (state === S.PLAYING && id === finger) rubAt(x, y);
+  });
+  game.onRelease(function(x, y, id) {
+    if (id !== finger) return;
+    finger = null;
+    hasLast = false;
+  });
 
   function finish() {
     if (done) return;
@@ -142,13 +191,13 @@
       cur = 0;
     }
     var sp = SPOTS[0];
-    var p = Math.min(1, cyc / 2.4);
+    var p = Math.min(1, cyc / 1.2);
     cleanAmt[0] = p * RUB_NEED[0];
     cleared[0] = p >= 1;
     var wob = Math.sin(cyc * 14) * sp.r * 0.55;
     demo.gx = sp.x + wob; demo.gy = sp.y + Math.cos(cyc * 6) * sp.r * 0.25;
-    demo.press = cyc < 2.4;
-    if (p >= 1 && demo.phase === 0) { demo.phase = 1; game.audio.play('se_coin', 0.2); }
+    demo.press = cyc < 1.2;
+    if (p >= 1 && demo.phase === 0) { demo.phase = 1; game.fx.burst(sp.x, sp.y, { color: C.good, count: 12, speed: 220 }); }
     if (cyc < dt) demo.phase = 0;
   }
 
@@ -162,11 +211,7 @@
       game.draw.hand(demo.gx, demo.gy, { press: demo.press, scale: 14 });
       txt(GAME_TITLE, W / 2, H * 0.08, 46, C.white);
       txt('BEST ' + (game.best > 0 ? game.best : '-'), W / 2, H * 0.12, 24, C.gold);
-      if (Math.floor(game.time.elapsed * 1.8) % 2 === 0) {
-        txt('► 100円 投入 ◄', W / 2, H * 0.94, 42, C.gold);
-      } else {
-        txt('INSERT COIN', W / 2, H * 0.94, 28, C.white);
-      }
+      txt('TAP TO START', W / 2, H * 0.92, 36, C.white);
       return;
     }
 
@@ -215,7 +260,6 @@
   });
 
   game.onStart(function() {
-    game.audio.melody([['C5', 0.4], ['A4', 0.4], ['F4', 0.4], ['G4', 0.8]], { tempo: 140, wave: 'sine', volume: 0.06, loop: true });
     state = S.ATTRACT;
     initGame();
   });

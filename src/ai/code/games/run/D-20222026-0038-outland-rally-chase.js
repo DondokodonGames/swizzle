@@ -7,6 +7,7 @@
 // 世界観: 広野を行く旗手が、散らばる仲間たちを次々呼び止めて部隊に加え、演出だけで進む対抗の隊より先に頭数を満たす
 // 残るもの: 正誤(CLEAR/GAME OVER) + 集めた人数
 // スタイル: 90s PRE-RENDER
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

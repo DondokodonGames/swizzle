@@ -7,6 +7,7 @@
 // 世界観: 滝の裏の洞窟を流れる水路で、子どものカワウソが、だんだん速まる流れに乗って流れてくる流木を跳び越えたり潜ってくぐったり手前へよけたりしながら、洞窟の奥の巣へ泳ぎ進む
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・抜けた流木の数・PERFECT/GOOD/MISS数・最大連続・届いた段
 // スタイル: 2000s ARCADE POP
+// @art-direction: stone
 var STYLE = { bg: ['#fff2fa', '#c4eeff'], main: ['#ff3c8c', '#22b4ff', '#ffd400'], accent: ['#ffffff', '#8a5a30'] };
 
 (function (game) {

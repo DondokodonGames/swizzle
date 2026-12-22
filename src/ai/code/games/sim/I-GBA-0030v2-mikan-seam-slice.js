@@ -7,6 +7,7 @@
 // 世界観: 冬の果物屋の店先で、女将が試食用の蜜柑を筋に沿ってすっすっと切り分けてむき、回る皿の上で次々と花むきに仕上げていく
 // 残るもの: 正誤(CLEAR/GAME OVER) + 切った筋の本数と最大コンボ
 // スタイル: MODERN AD-GAME
+// @art-direction: ice
 
 (function(game) {
   var W = game.canvas.width;

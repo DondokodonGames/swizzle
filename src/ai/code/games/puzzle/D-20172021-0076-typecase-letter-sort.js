@@ -7,6 +7,7 @@
 // 世界観: 活版印刷工房の見習い職人が、棚に散らばった活字ブロックを拾い、正しい語順の枠へドラッグで並べて版を組む
 // 残るもの: 正誤(CLEAR/GAME OVER) + 並べ終えた単語数
 // スタイル: 8bit PC MONITOR
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;

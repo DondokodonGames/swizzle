@@ -7,6 +7,7 @@
 // 世界観: 刈り入れの終わった夕暮れの畑で、祭りの夜に動き出した藁の大人形と村の若い農夫が一本の大綱を引き合い、大人形が藁束の足をもつれさせてよろける一瞬に溜めた力を叩きつけて畦の溝へ引き倒す
 // 残るもの: 正誤(CLEAR/GAME OVER) + 決まった大引きの回数と最大チャージ
 // スタイル: 90s BIG SPRITE
+// @art-direction: foliage
 
 (function (game) {
   var W = game.canvas.width;
@@ -91,14 +92,14 @@
   var PEBBLE = ['.oo.', 'oooo', '.oo.'];
 
   var mark, bigPulls, maxCharge, timeLeft, ready, hitStop, endWait, done, ok, why;
-  var holding, holdT, charge, powerAnnounced, giant, pullAnim, flashT;
+  var holding, holdT, charge, powerAnnounced, giant, pullAnim, flashT, pressId, wasReady;
 
   function initGame() {
     mark = 0; bigPulls = 0; maxCharge = 0; timeLeft = TIME_LIMIT;
     ready = 0.8; hitStop = 0; endWait = 0; done = false; ok = false; why = '';
     holding = false; holdT = 0; charge = 0; powerAnnounced = false;
     giant = { mode: 'idle', t: 1.6 };
-    pullAnim = 0; flashT = 0;
+    pullAnim = 0; flashT = 0; pressId = null; wasReady = false;
   }
 
   function giantStep(dt) {
@@ -162,6 +163,7 @@
   function drawStage() {
     var t = game.time.elapsed;
     game.draw.gradient(0, H * 0.4, [[0, COL.sky1], [1, COL.sky2]]);
+    game.draw.circle(W * 0.78, H * 0.19, 105, '#ffd49a');
     // 遠景の丘と藁塚(3層)
     for (var x = 0; x < W; x += 60) {
       var h1 = 120 + Math.sin(x * 0.01) * 60;
@@ -173,11 +175,20 @@
       var hx = 90 + hs * 300 + (hs % 2) * 60;
       game.draw.circle(hx, H * 0.33, 58, COL.stone2);
       game.draw.circle(hx - 10, H * 0.325, 44, COL.stone);
+      for (var straw = 0; straw < 8; straw++) {
+        var sx = hx - 34 + straw * 9;
+        game.draw.line(sx, H * 0.331, sx + 7, H * 0.307 + straw % 3 * 5, '#af7845', 3);
+      }
     }
     game.draw.gradient(H * 0.33, H, [[0, COL.ground], [1, COL.ground2]]);
     for (var r = 0; r < 8; r++) game.draw.rect(0, H * 0.36 + r * r * 16, W, 4, COL.ground2, 0.6);
     // 刈り株の列
-    for (var st = 0; st < 24; st++) game.draw.rect((st * 97) % W, H * 0.42 + ((st * 53) % 6) * 110, 6, 22, COL.stone2, 0.7);
+    for (var st = 0; st < 44; st++) {
+      var sx = (st * 97) % W;
+      var sy = H * 0.39 + ((st * 53) % 8) * 107;
+      game.draw.line(sx, sy, sx - 12, sy - 18, '#80603e', 4);
+      game.draw.line(sx, sy, sx + 9, sy - 24, '#ecd08a', 4);
+    }
     // 畦の溝(境界)と両陣の線
     game.draw.rect(W * 0.1, KNOT_MID - 6, W * 0.8, 12, COL.ink, 0.5);
     game.draw.rect(W * 0.3, KNOT_MID + KNOT_SPAN - 5, W * 0.4, 10, COL.gold);
@@ -202,12 +213,23 @@
     shadow(W / 2, H * 0.32 + mark * 60, 220, 26, 0.35);
     var gpal = { S: COL.stone, D: COL.stone2, M: COL.moss, e: warn || reel ? COL.eye : COL.stone2, h: COL.stone2 };
     if (flashT > 0) gpal = { S: COL.white, D: COL.white, M: COL.white, e: COL.white, h: COL.white };
-    game.draw.sprite(reel ? GIANT_REEL : GIANT_STAND, gpal, gx, gy, 30, { anchor: 'center' });
+    var art = reel ? GIANT_REEL : GIANT_STAND;
+    game.draw.sprite(art, gpal, gx, gy, 30, { anchor: 'center' });
+    if (flashT <= 0) for (var row = 0; row < art.length; row++) {
+      for (var col = 0; col < art[row].length; col++) {
+        if (art[row][col] !== 'S') continue;
+        var sx = gx - 180 + col * 30;
+        var sy = gy - 210 + row * 30;
+        game.draw.line(sx + 7, sy + 25, sx + 19, sy + 5, (row + col) % 2 ? '#aa7339' : '#f6d787', 3);
+      }
+    }
     if (warn) {
       for (var d = 0; d < 4; d++) game.draw.circle(W / 2 - 150 + d * 100, H * 0.32 + Math.sin(t * 20 + d) * 6, 22, COL.ground, 0.7);
     }
     // 大綱
-    var handY = gy + 80;
+    var handY = gy + 93;
+    var tension = holding ? 3 : 12;
+    game.draw.line(W / 2 + tension, handY, W / 2 + tension, H * 0.8, '#6e472b', 29);
     game.draw.line(W / 2, handY, W / 2, H * 0.8, COL.rope, 22);
     for (var s = handY; s < H * 0.8; s += 40) game.draw.line(W / 2 - 11, s, W / 2 + 11, s + 20, COL.ground2, 5);
     // 結び目(赤い布)
@@ -221,7 +243,14 @@
   }
 
   function drawCharge() {
+    if (done || state === S.RESULT) return;
     var cx = W / 2, cy = H * 0.83, R = 170;
+    var cue = !holding ? '長押しで踏ん張る'
+      : giant.mode === 'reel' && charge >= 0.6 ? 'よろけた！ いま離す'
+      : giant.mode === 'warn' ? 'もうすぐよろける' : '力をためて、よろけるのを待つ';
+    var panelY = H * 0.674;
+    game.draw.rect(W * 0.12, panelY - 34, W * 0.76, 68, '#302019', 0.82);
+    txt(cue, cx, panelY, 40, giant.mode === 'reel' && charge >= 0.6 ? COL.gold : COL.white);
     var n = 24;
     for (var i = 0; i < n; i++) {
       var a = -Math.PI / 2 + (i / n) * Math.PI * 2;
@@ -278,19 +307,20 @@
     game.fx.burst(x, y, { color: COL.rope, count: 2, speed: 80 });
   });
 
-  game.onPress(function (x, y) {
-    if (state !== S.PLAYING || done || hitStop > 0 || ready > 0) return;
-    holding = true; holdT = 0; charge = 0; powerAnnounced = false;
+  game.onPress(function (x, y, id) {
+    if (state !== S.PLAYING || done || hitStop > 0 || ready > 0 || holding) return;
+    holding = true; holdT = 0; charge = 0; powerAnnounced = false; pressId = id; wasReady = false;
     game.audio.play('se_tap', 0.3);
     game.fx.burst(W / 2, H * 0.89, { color: COL.ground, count: 6, speed: 120 });
   });
 
-  game.onRelease(function (x, y) {
-    if (state !== S.PLAYING || !holding || done || hitStop > 0) return;
+  game.onRelease(function (x, y, id) {
+    if (state !== S.PLAYING || !holding || done || hitStop > 0 || id !== pressId) return;
+    var peak = charge;
     var res = releasePull();
     if (res === 'great') {
       game.audio.play('se_jump', 0.4);
-      game.feedback.good(W / 2, knotY(), { text: maxCharge >= 0.95 ? 'PERFECT' : 'GOOD', color: COL.gold, count: 18 });
+      game.feedback.good(W / 2, knotY(), { text: peak >= 0.95 ? 'PERFECT' : 'GOOD', color: COL.gold, count: 18 });
       game.fx.shake(10, 0.2);
       if (bigPulls === NEEDED - 1) { game.audio.play('se_milestone', 0.4); game.fx.popup('あと1回!', W / 2, H * 0.62, { color: COL.white, size: 50 }); }
     } else if (res === 'weak') {
@@ -349,6 +379,9 @@
     } else {
       timeLeft -= dt;
       var r = simStep(dt);
+      var canPull = holding && charge >= 0.6 && giant.mode === 'reel';
+      if (canPull && !wasReady) game.audio.tone('A5', 0.13, { wave: 'triangle', volume: 0.17 });
+      wasReady = canPull;
       if (holding && charge >= 1 && !powerAnnounced) { powerAnnounced = true; game.audio.play('se_powerup', 0.35); }
       if (holding && holdT > OVERHOLD) {
         // 握りすぎ(3秒): 綱が手を焼いて滑る

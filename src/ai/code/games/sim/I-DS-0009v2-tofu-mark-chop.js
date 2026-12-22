@@ -7,6 +7,7 @@
 // 世界観: 朝の豆腐屋の作業場で、手ぬぐいを巻いた豆腐職人が水槽を奥から流れてくる大きな豆腐の光る目印を見て、包丁の真下に来た瞬間に刃を下ろして売り物の大きさに切り分ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 切った本数・PERFECT数・最大連続・スコア
 // スタイル: 2000s BILLBOARD 3D
+// @art-direction: wood
 
 (function (game) {
   var W = game.canvas.width;

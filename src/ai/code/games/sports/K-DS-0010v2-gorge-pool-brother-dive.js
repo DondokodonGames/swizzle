@@ -7,6 +7,7 @@
 // 世界観: 夏の渓流の岩場で、川遊びの兄弟が淵の上の岩に並び、兄の指で示された拍数だけかがんで構え続け、兄の跳ぶ拍で手を離して深い淵へ息を合わせて飛び込む
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・PERFECT/GOOD/MISS数・そろって飛べた回数
 // スタイル: 2010s FLAT MOBILE
+// @art-direction: water
 
 (function(game) {
   var STYLE = { bg: ['#c4eaf8', '#aee0f3', '#ffffff'], main: ['#27b1a1', '#1d6f93', '#97a6b2'], accent: ['#ff8a3d', '#ffd23f'] };

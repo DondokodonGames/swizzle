@@ -7,6 +7,7 @@
 // 世界観: 干上がった荒野。井戸のそばに倒れそうな旅人が水を待つ。井戸番が指で水路を掘り、水を旅人まで導く話
 // 残るもの: 正誤(CLEAR/GAME OVER) + つながった水路の割合
 // スタイル: 8bit HOME
+// @art-direction: water
 
 (function(game) {
   var W = game.canvas.width;

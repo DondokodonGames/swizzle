@@ -7,6 +7,7 @@
 // 世界観: 初夏の林道で、巣立ったばかりの若いツバメが、林道をまたぐ電線や張り出した枝・藪の縁ぎりぎりをわざとかすめて飛び、見守る親鳥を沸かせながら林の出口の明るみまで飛び抜ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 歓声スコア・PERFECT数・最大連続・飛んだ秒数
 // スタイル: 70s MONO
+// @art-direction: foliage
 
 (function(game) {
   var W = game.canvas.width;

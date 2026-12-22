@@ -7,6 +7,7 @@
 // 世界観: 老舗ホテルの宴会場で、新人の宴会係が二階通路の先輩が一脚ずつ落とす客用の丸椅子を台車で受けて崩さず積み上げ、その上に乗って天井の飾り照明の切れた電球を替える
 // 残るもの: 正誤(CLEAR/GAME OVER) + 積んだ脚数・PERFECT数・取りこぼし数のスコア
 // スタイル: 90s PRE-RENDER
+// @art-direction: light
 var STYLE = { bg: ['#140e10', '#2a1c1e', '#4a3428'], main: ['#c89850', '#8a2a2a', '#e8dcc0'], accent: ['#ffd878', '#e04a3a'] };
 
 (function(game) {

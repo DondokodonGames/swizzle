@@ -7,6 +7,7 @@
 // 世界観: 発光パネルのダンスステージ。中央レーンに矢印の光が降りてきて、踊り手はその向きへ体を弾ませ踏み込む
 // 残るもの: 正誤(CLEAR/GAME OVER) + 踏み切った歩数
 // スタイル: 80s NEON
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;   // 1080
@@ -22,6 +23,7 @@
   var GAME_TITLE = 'PULSE STEP';
   var TOTAL = 8;
   var MISS_LIMIT = 3;
+  var STEP_WINDOW = 0.75;
   var CX = W * 0.5;
   var LANE_TOP = H * 0.22, LANE_LINE = H * 0.62;
 
@@ -32,12 +34,12 @@
   var DIRS = ['up', 'down', 'left', 'right'];
   var ARROW_UP = ['...#...', '..###..', '.#####.', '...#...', '...#...'];
   var ARROW_DOWN = ['...#...', '...#...', '.#####.', '..###..', '...#...'];
-  var ARROW_LEFT = ['....#..', '...##..', '.#####.', '...##..', '....#..'];
-  var ARROW_RIGHT = ['..#....', '..##...', '.#####.', '..##...', '..#....'];
+  var ARROW_LEFT = ['..#....', '.##....', '#######', '.##....', '..#....'];
+  var ARROW_RIGHT = ['....#..', '....##.', '#######', '....##.', '....#..'];
   var ARROW_SPRITE = { up: ARROW_UP, down: ARROW_DOWN, left: ARROW_LEFT, right: ARROW_RIGHT };
 
-  var DANCER_A = ['.##.', '####', '.##.', '#..#'];
-  var DANCER_B = ['.##.', '####', '.##.', '.##.'];
+  var DANCER_A = ['...hhh...', '..hhhhh..', '..sssss..', '...sss...', '.sjjjjs..', '..jjjjj..', '...nnn...', '..nn.nn..', '.ww...ww.'];
+  var DANCER_B = ['...hhh...', '..hhhhh..', '..sssss..', '...sss...', 'ssjjjjs..', '..jjjjj..', '...nnn...', '...nn.nn.', '..ww..ww.'];
 
   function txt(str, x, y, sz, color, align) {
     game.draw.text(str, x + 2, y + 3, { size: sz, color: C.ink, bold: true, align: align || 'center' });
@@ -46,7 +48,14 @@
 
   function bg() {
     game.draw.gradient(0, H, [[0, C.bg2], [1, C.bg]]);
-    for (var i = 0; i < 6; i++) game.draw.rect(0, H * 0.15 + i * 40, W, 2, '#ffffff06');
+    for (var i = 0; i < 9; i++) {
+      var floorX = W * i / 8;
+      game.draw.line(CX + (floorX - CX) * 0.22, H * 0.68, floorX, H, '#6c4d91', 5);
+    }
+    for (var row = 0; row < 5; row++) {
+      var y = H * 0.69 + row * row * 32;
+      game.draw.line(0, y, W, y, '#6c4d91', 4);
+    }
     game.draw.rect(CX - 170, LANE_TOP - 10, 340, LANE_LINE - LANE_TOP + 40, C.floor, 0.6);
     game.draw.rect(CX - 170, LANE_LINE, 340, 10, C.arrow, 0.7);
     // 常時明滅する光の帯(ATTRACT演出が静止して見えないようにする常時アニメ。二周波合成で位相停滞を回避)
@@ -55,7 +64,7 @@
     game.draw.rect(0, 0, W, H, '#ffffff', 0.05 + 0.22 * pulse);
   }
 
-  var round, arrow, steps, misses, done, endWait, finished, hop, step, walkT;
+  var round, arrow, steps, misses, done, endWait, finished, hop, step;
   var ready, hitStop, shake, milestoneShown;
 
   function newArrow() {
@@ -65,22 +74,22 @@
 
   function initGame() {
     round = 0; steps = 0; misses = 0; done = false; endWait = 0; finished = false;
-    hop = 0; step = 0; walkT = 0;
+    hop = 0; step = 0;
     ready = 0.8; hitStop = 0; shake = 0; milestoneShown = false;
     arrow = newArrow();
   }
 
   function resolveStep(dir) {
-    if (!arrow || arrow.resolved || ready > 0 || done || finished) return;
+    if (!arrow || arrow.resolved || ready > 0 || hitStop > 0 || done || finished) return;
     arrow.resolved = true;
-    var correct = dir === arrow.dir;
+    var correct = dir === arrow.dir && arrow.t / arrow.dur >= STEP_WINDOW;
     hitStop = correct ? 0.1 : 0.3;
     if (correct) {
       steps++;
       hop = 1;
       game.feedback.good(CX, LANE_LINE, { text: 'STEP', color: C.good });
       game.fx.burst(CX, LANE_LINE, { color: C.gold, count: 14, speed: 300 });
-      game.audio.play('se_good', 0.4);
+      game.audio.tone(['C4', 'E4', 'G4', 'A4'][DIRS.indexOf(dir)], 0.15, { wave: 'triangle', volume: 0.18 });
       if (!milestoneShown && steps >= Math.ceil(TOTAL / 2)) {
         milestoneShown = true;
         game.fx.popup(steps + ' / ' + TOTAL, CX, H * 0.3, { color: C.gold, size: 38 });
@@ -120,18 +129,20 @@
     if (!k) return;
     var p = Math.min(1, k.t / k.dur);
     var y = LANE_TOP + (LANE_LINE - LANE_TOP) * p;
-    var alpha = p > 0.85 ? 1 : 0.9;
+    var cue = p >= STEP_WINDOW && !k.resolved && hitStop <= 0;
+    var alpha = cue ? 1 : 0.9;
+    if (cue) game.draw.rect(CX - 170, LANE_LINE - 36, 340, 46, C.gold, 0.4);
+    txt(cue ? 'いま矢印の向きへ' : '光る線でスワイプ', CX, LANE_LINE + 91, 42, C.white);
     game.draw.circle(CX, y, 46, C.arrowGlow, 0.6);
-    game.draw.sprite(ARROW_SPRITE[k.dir], { '#': C.arrow }, CX, y, 12, { anchor: 'center', alpha: alpha });
+    game.draw.sprite(ARROW_SPRITE[k.dir], { '#': cue ? C.gold : C.arrow }, CX, y, 12, { anchor: 'center', alpha: alpha });
   }
 
   function drawDancer() {
-    walkT += 0; // draw uses external timer
     var frame = Math.floor(game.time.elapsed * 4) % 2 === 0 ? DANCER_A : DANCER_B;
     var idleBob = Math.sin(game.time.elapsed * 3) * 26;
     var idleSway = Math.cos(game.time.elapsed * 2.1) * 60;
     var offY = (hop > 0 ? -hop * 40 : 0) + idleBob;
-    game.draw.sprite(frame, { '#': step ? C.accent : C.white }, CX + idleSway, H * 0.84 + offY, 26, { anchor: 'center' });
+    game.draw.sprite(frame, { h: '#4c296a', s: '#edb487', j: step ? C.accent : '#7859bc', n: '#3e315c', w: '#fff4da' }, CX + idleSway, H * 0.84 + offY, 26, { anchor: 'center' });
   }
 
   var demo = { t: 0, gx: CX, gy: H * 0.98, press: false };
@@ -143,7 +154,7 @@
     arrow.t += dt;
     if (hop > 0) hop -= dt * 3;
     var p = arrow.t / arrow.dur;
-    if (p > 0.62 && !arrow.resolved) {
+    if (p >= STEP_WINDOW && !arrow.resolved) {
       arrow.resolved = true;
       hop = 1;
       game.feedback.good(CX, LANE_LINE, { text: 'STEP', color: C.good });

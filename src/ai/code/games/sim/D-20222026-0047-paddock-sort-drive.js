@@ -7,6 +7,7 @@
 // 世界観: 朝の放牧場を任された若い牧童が、混ざってしまった生き物たちを柄ごとの柵へドラッグで送り分ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 送り込んだ数
 // スタイル: 2000s HANDHELD PASTEL
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;

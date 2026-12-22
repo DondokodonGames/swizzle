@@ -7,6 +7,7 @@
 // 世界観: 4隅に分かれたブロックの闘技場。連打で撃ち、当てれば相手が1体減る。残り1人になるまで、または時間切れまで
 // 残るもの: 勝者(ラベル) + 勝者の撃墜数(SCORE)
 // スタイル: VOXEL BLOCK
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;   // 1080

@@ -7,6 +7,7 @@
 // 世界観: 初夏の山奥の大滝で、岩茸採りの見習いの少年が、向こう側の岩棚で待つ親方のもとへ採りたての岩茸の籠を届けるため、滝つぼの上の岩壁に古くから垂らされた鎖に次々とぶら下がって勢いをつけて跳び移り、しぶきの舞う滝つぼを越えて渡り切る
 // 残るもの: 正誤(CLEAR/GAME OVER) + 渡った鎖の数・芯で届いた(PERFECT)数・落ちた回数
 // スタイル: 2000s ARCADE POP
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;
@@ -41,7 +42,7 @@
   var BASKET_PAL = { w: '#c98a3a', g: '#3b4a2a', m: '#6d7d4a', b: '#8a5a22' };
   var GULL = [['w...w', '.w.w.', '..w..'], ['.....', 'wwpww', '..w..']];
 
-  var chains, cur, charge, holding, mode, modeT, flyFrom, flyTo, flyOk, flyPerfect, reached, perfects, falls, timeLeft, ready, hitStop, pendingBad, finished, done, endWait, ok, timeUp, camX, idle, swingPh, milestoneShown, runT;
+  var chains, cur, charge, holding, mode, modeT, flyFrom, flyTo, flyOk, flyPerfect, reached, perfects, falls, timeLeft, ready, hitStop, pendingBad, finished, done, endWait, ok, timeUp, camX, idle, swingPh, milestoneShown, runT, inRange;
 
   function txt(str, x, y, sz, color, align) {
     game.draw.text(str, x + 4, y + 5, { size: sz, color: C.ink, bold: true, align: align || 'center' });
@@ -75,7 +76,7 @@
     flyFrom = null; flyTo = null; flyOk = false; flyPerfect = false;
     reached = 0; perfects = 0; falls = 0; timeLeft = TIME_LIMIT; ready = 0.8;
     hitStop = 0; pendingBad = null; finished = false; done = false; endWait = 0; ok = false; timeUp = false;
-    camX = chains[0].x - W * 0.25; idle = 0; swingPh = 0; milestoneShown = false; runT = 0;
+    camX = chains[0].x - W * 0.25; idle = 0; swingPh = 0; inRange = false; milestoneShown = false; runT = 0;
   }
 
   function finishRound(win) {
@@ -94,8 +95,12 @@
 
   function startCharge() {
     if (mode !== 'hang') return false;
-    mode = 'charge'; modeT = 0; charge = 0; idle = 0;
+    mode = 'charge'; modeT = 0; charge = 0; idle = 0; inRange = false;
     return true;
+  }
+
+  function throwDistance(next) {
+    return chainX(next, runT + FLY_T) - chainX(cur, runT);
   }
 
   function release() {
@@ -104,12 +109,12 @@
     var dist = charge * DMAX;
     var next = cur + 1;
     var landX = chainX(cur, runT) + dist;
-    var targetX = chainX(next, runT + FLY_T);
+    var targetX = chainX(cur, runT) + throwDistance(next);
     var err = Math.abs(landX - targetX);
     flyOk = err <= reachFor(next);
     flyPerfect = err <= 18;
     flyFrom = { x: p.x, y: p.y };
-    flyTo = { x: flyOk ? targetX : landX, y: chains[next].quay ? WATER_Y - 150 : HAND_Y, err: landX - targetX };
+    flyTo = { x: flyOk ? targetX : landX, y: !flyOk ? WATER_Y : chains[next].quay ? WATER_Y - 240 : HAND_Y, err: landX - targetX };
     mode = 'fly'; modeT = 0;
     game.audio.play('se_jump', 0.35);
   }
@@ -130,7 +135,7 @@
       cur = next; reached++;
       mode = 'hang'; modeT = 0; charge = 0; idle = 0;
       if (flyPerfect) perfects++;
-      game.feedback.good(flyTo.x, flyTo.y - 120, { text: flyPerfect ? 'PERFECT' : 'GOOD', color: flyPerfect ? C.yellow : C.green, size: flyPerfect ? 64 : 52 });
+      game.feedback.good(flyTo.x - camX, flyTo.y - 120, { text: flyPerfect ? 'PERFECT' : 'GOOD', color: flyPerfect ? C.yellow : C.green, size: flyPerfect ? 64 : 52 });
       game.audio.play(flyPerfect ? 'se_powerup' : 'se_coin', 0.35);
       if (chains[cur].quay) { if (state === S.PLAYING) { game.fx.flash('#ffffff', 0.2); finishRound(true); } mode = 'goal'; return; }
       if (state === S.PLAYING && !milestoneShown && reached >= 3) {
@@ -167,6 +172,12 @@
     } else if (mode === 'charge') {
       swingPh += dt * (4 + charge * 5);
       charge += CHARGE_RATE * dt;
+      var next = cur + 1;
+      var canCatch = Math.abs(charge * DMAX - throwDistance(next)) <= reachFor(next);
+      if (canCatch && !inRange && state === S.PLAYING) {
+        game.audio.tone('G5', 0.12, { wave: 'triangle', volume: 0.14 });
+      }
+      inRange = canCatch;
       if (charge >= OVER) slip('over');
     } else if (mode === 'fly') {
       if (modeT >= FLY_T) landed();
@@ -185,18 +196,19 @@
   function drawBack() {
     var t = game.time.elapsed;
     game.draw.gradient(0, WATER_Y, [[0, STYLE.bg[0]], [1, STYLE.bg[1]]]);
-    // 光の柱
-    for (var i = 0; i < 5; i++) {
-      var px = ((i * 260 - camX * 0.15 + t * 40) % (W + 300) + W + 300) % (W + 300) - 150;
-      game.draw.rect(px, 230, 70, WATER_Y - 230, C.white, 0.12 + 0.06 * Math.sin(t * 2 + i));
-    }
-    // 奥の岩壁(パララックス)
+    // 層ごとにずれた岩肌と苔を遠景に重ねる。
     var bo = ((-camX * 0.4) % 300 + 300) % 300;
     for (var b = -1; b < 5; b++) {
       var bx = b * 300 + bo;
-      game.draw.rect(bx, H * 0.3 + (b % 2) * 40, 280, WATER_Y - H * 0.3, b % 2 ? '#9a86b8' : '#ad9bc8');
-      game.draw.rect(bx, H * 0.3 + (b % 2) * 40, 280, 14, C.white, 0.7);
-      game.draw.rect(bx + 30, H * 0.42 + (b % 3) * 60, 60, 24, C.green);
+      var ridge = H * 0.31 + Math.cos(b * 2) * 44;
+      for (var layer = 0; layer < 8; layer++) {
+        var shoulder = Math.sin(b * 3 + layer * 1.4) * 42;
+        game.draw.rect(bx + shoulder, ridge + layer * 100, 320, 107, layer % 2 ? '#607e86' : '#748e94');
+        game.draw.rect(bx + shoulder + 8, ridge + layer * 100 + 11, 245, 5, '#abc6bf', 0.55);
+      }
+      for (var tuft = 0; tuft < 6; tuft++) {
+        game.draw.circle(bx + tuft * 31, ridge + 10, 14 + (tuft % 3) * 5, tuft % 2 ? '#597e58' : '#719666');
+      }
     }
     // 大滝
     var fx = ((W * 0.55 - camX * 0.25) % (W + 500) + W + 500) % (W + 500) - 250;
@@ -225,7 +237,12 @@
     var n = 14;
     for (var i = 0; i <= n; i++) {
       var k = i / n;
-      game.draw.circle(x0 + (x1 - x0) * k, y0 + (y1 - y0) * k, i % 2 ? 7 : 10, hot ? C.yellow : C.steel);
+      var x = x0 + (x1 - x0) * k;
+      var y = y0 + (y1 - y0) * k;
+      var radius = i % 2 ? 10 : 14;
+      game.draw.circle(x, y, radius, hot ? C.yellow : '#33465c');
+      game.draw.circle(x, y + 1, radius - 4, hot ? '#775229' : C.steel);
+      game.draw.circle(x - 3, y - 4, 3, C.white, 0.8);
     }
   }
 
@@ -271,6 +288,9 @@
     var hl = mode === 'fall' && hitStop > 0;
     if (hl) game.draw.circle(x, y, 90 + (0.4 - hitStop) * 160, '#ffffff', hitStop * 1.6);
     game.draw.sprite(f, hl ? { y: '#fff', f: '#fff', b: '#fff', o: '#fff', k: '#fff' } : BOY_PAL, x, y, 13 * (hl ? 1.2 : 1), { anchor: 'center' });
+    if (!hl && mode !== 'fall') {
+      game.draw.sprite(BASKET, BASKET_PAL, x - 36, y + 25, 7, { anchor: 'center' });
+    }
     if (mode === 'charge' && charge > 1.05) {
       game.draw.circle(x, y - 110, 16 + Math.sin(t * 40) * 5, C.red, 0.8);
     }
@@ -288,7 +308,7 @@
     // 次の鎖に届く帯(着地時の位置で予測)
     var next = cur + 1;
     if (chains[next] && (mode === 'hang' || mode === 'charge')) {
-      var need = (chainX(next, runT + FLY_T) - chainX(cur, runT)) / DMAX;
+      var need = throwDistance(next) / DMAX;
       var band = reachFor(next) / DMAX;
       var pb = 18 / DMAX;
       game.draw.rect(mx + (need - band) * sc, my, band * 2 * sc, mh, C.green, 0.85);
@@ -298,6 +318,12 @@
     var fillW = Math.min(OVER, charge) * sc;
     game.draw.rect(mx, my + mh * 0.3, fillW, mh * 0.4, mode === 'charge' ? C.blue : '#9fb0d0');
     game.draw.rect(mx + fillW - 6, my - 14, 12, mh + 28, C.ink);
+    if (state !== S.RESULT && !finished) {
+      var cue = mode === 'charge' ? (inRange ? 'いま離す！' : '緑の帯まで長押し') : '長押しでこぐ → 緑の帯で離す';
+      if (mode === 'hang' || mode === 'charge') {
+        txt(cue, W / 2, H * 0.79, 42, inRange && mode === 'charge' ? C.yellow : C.white);
+      }
+    }
     // 握りボタン
     var bx = W / 2, by = H * 0.92;
     var pr = holding;
@@ -380,8 +406,8 @@
       game.draw.rect(0, 0, W, 226, C.ink, 0.88);
       txt(TITLE, W / 2, 86, 84, C.yellow);
       txt('BEST ' + (game.best > 0 ? game.best : '-'), W / 2, 176, 36, C.white);
-      if (Math.floor(game.time.elapsed * 1.8) % 2 === 0) txt('► 100円 投入 ◄', W / 2, H * 0.78, 44, C.pink);
-      else txt('INSERT COIN', W / 2, H * 0.78, 36, C.ink);
+      if (Math.floor(game.time.elapsed * 1.8) % 2 === 0) txt('► 100円 投入 ◄', W / 2, H * 0.71, 44, C.pink);
+      else txt('INSERT COIN', W / 2, H * 0.71, 36, C.ink);
       return;
     }
 

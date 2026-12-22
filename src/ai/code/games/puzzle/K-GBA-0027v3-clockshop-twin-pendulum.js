@@ -7,6 +7,7 @@
 // 世界観: 古い時計店の壁一面に掛かった振り子時計の前で、白ひげの店主が、跳ねる拍で揺れる時計の中から同じ拍で刻む二つを探し当て、拍の頭に両手で同時に触れて揃いの札を掛ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・揃えた組の数・PERFECT/GOOD/MISS数
 // スタイル: 80s ISO
+// @art-direction: wood
 
 (function(game) {
   var STYLE = { bg: ['#2e2440', '#5a4a6a'], main: ['#c8884a', '#f0e0b0', '#6a8aa8'], accent: ['#ffd04a', '#e04848'] };

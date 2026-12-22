@@ -7,6 +7,7 @@
 // 世界観: 高原の気象観測所で、観測員が突風のたびに暴れる風速計の針を毎回違う基準線ぴったりで止め、4行の観測帳を埋める
 // 残るもの: 正誤(CLEAR/GAME OVER) + 観測精度スコアと PERFECT 回数
 // スタイル: 70s MONO
+// @art-direction: metal
 
 (function(game) {
   var STYLE = { bg: ['#0f1418', '#1b242b', '#26323a'], main: ['#f2f2ea', '#9aa4a8'], accent: ['#ffb640', '#58d68d'] };

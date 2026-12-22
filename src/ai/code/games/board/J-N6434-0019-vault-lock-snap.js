@@ -7,6 +7,7 @@
 // 世界観: 山奥の地下種子庫の見習い番人が、嵐で自動的に閉まり始めた分厚い扉の5重の錠を合図と同時に外し、閉まり切る前に中へ滑り込んで種を守る
 // 残るもの: 正誤(CLEAR/GAME OVER) + 外した錠の数と平均反応時間
 // スタイル: 70s MONO
+// @art-direction: foliage
 
 (function(game) {
   var W = game.canvas.width;

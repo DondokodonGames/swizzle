@@ -7,6 +7,7 @@
 // 世界観: 深夜の仕分け倉庫で、荷物シュートに詰まった色玉の下端を見極め、対応する留めピンだけを抜いて荷崩れなく流し切る整備士
 // 残るもの: 正誤(CLEAR/GAME OVER) + 抜いたピン数
 // スタイル: 8bit HANDHELD
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

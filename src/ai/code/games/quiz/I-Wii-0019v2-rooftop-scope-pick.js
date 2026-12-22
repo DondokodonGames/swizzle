@@ -7,6 +7,7 @@
 // 世界観: 大学の屋上観測会で、天文サークルの学生が星が昇るたびに架台の2本の望遠鏡を見比べ、目標の星により近い角度を向いている方を覗いて観測記録をつけていく
 // 残るもの: 正誤(CLEAR/GAME OVER) + 記録した星の数・最大連続・スコア
 // スタイル: 70s VECTOR
+// @art-direction: light
 
 (function (game) {
   var W = game.canvas.width;

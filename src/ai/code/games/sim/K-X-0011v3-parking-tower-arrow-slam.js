@@ -7,6 +7,7 @@
 // 世界観: 街なかの循環式立体駐車場の管理室で、制帽の係員が、窓の向こうの駐車塔を降りてくる車の台の行き先の矢印灯が床の線に重なる一瞬に出庫ボタンを叩き、停電で真っ暗になっても拍を数えて車を送り出す
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・送り出した台数・PERFECT/GOOD/MISS数・最大コンボ
 // スタイル: VOXEL BLOCK
+// @art-direction: metal
 var STYLE = { bg: ['#2a3040', '#4a5468'], main: ['#c8c8d0', '#7a8a9a', '#e0a040'], accent: ['#60e0a0', '#ff5a4a'] };
 
 (function(game) {
@@ -168,7 +169,7 @@ var STYLE = { bg: ['#2a3040', '#4a5468'], main: ['#c8c8d0', '#7a8a9a', '#e0a040'
   function slam(dir) {
     if (!running || hitStop > 0 || over) return 'none';
     slamT = 0.2; slamDir = dir; btnT[dir] = 0.18;
-    sfx(260, 0.05, { wave: 'square', volume: 0.05 });
+    sfx(190, 0.065, { wave: 'triangle', volume: 0.09, slide: -86 });
     var c = nearCar();
     if (!c) { missAt({ d: dir, col: null }, BTN_X[dir], BTN_Y - 120); return 'empty'; }
     var off = songT - c.at;
@@ -181,7 +182,7 @@ var STYLE = { bg: ['#2a3040', '#4a5468'], main: ['#c8c8d0', '#7a8a9a', '#e0a040'
     if (w === 'PERFECT') perfects++; else goods++;
     if (demoMode) game.fx.popup(w, SHAFT_X, LINE_Y - 200, { color: C.green, size: 54 });
     else game.feedback.good(SHAFT_X, LINE_Y - 200, { text: w, color: dark ? C.amber : C.green, size: w === 'PERFECT' ? 58 : 48, count: 14, volume: 0.15 });
-    sfx(dir === 'L' ? 660 : (dir === 'U' ? 880 : 990), 0.12, { wave: 'square', volume: 0.05 });
+    sfx(dir === 'L' ? 660 : (dir === 'U' ? 880 : 990), 0.17, { wave: 'triangle', volume: 0.085 });
     if (!demoMode && combo === 6 && !milestone) {
       milestone = true;
       game.audio.play('se_milestone', 0.5);
@@ -259,6 +260,11 @@ var STYLE = { bg: ['#2a3040', '#4a5468'], main: ['#c8c8d0', '#7a8a9a', '#e0a040'
   function drawTower() {
     var dark = isDark();
     var fl = flicker > 0 && Math.floor(game.time.elapsed * 14) % 3 === 0;
+    for (var rail = -1; rail <= 1; rail += 2) {
+      var rx = SHAFT_X + rail * 203;
+      game.draw.rect(rx - 11, SHAFT_TOP, 22, LINE_Y - SHAFT_TOP, '#2a3041');
+      game.draw.rect(rx - 6, SHAFT_TOP, 6, LINE_Y - SHAFT_TOP, '#768798');
+    }
     // 塔の柱(コンクリートの立方体を積む)
     for (var y = SHAFT_TOP; y < LINE_Y + 120; y += CUBE / 2) {
       cube(SHAFT_X - 300, y, CUBE, M.concrete);
@@ -280,6 +286,12 @@ var STYLE = { bg: ['#2a3040', '#4a5468'], main: ['#c8c8d0', '#7a8a9a', '#e0a040'
     if (pulse > 0) game.draw.rect(SHAFT_X - 270, LINE_Y - 12, 540, 24, C.green, pulse * 0.45);
     cube(SHAFT_X - 300, LINE_Y + 10, CUBE * 0.9, dark ? M.steel : { t: '#a0f0c0', l: '#60c090', r: '#3a8a60' });
     cube(SHAFT_X + 300, LINE_Y + 10, CUBE * 0.9, dark ? M.steel : { t: '#a0f0c0', l: '#60c090', r: '#3a8a60' });
+    if (!dark) {
+      for (var stripe = 0; stripe < 9; stripe++) {
+        var sx = SHAFT_X - 234 + stripe * 53;
+        game.draw.line(sx, LINE_Y + 36, sx + 19, LINE_Y + 17, '#d4b86a', 6, 0.73);
+      }
+    }
     // 床から下は穴(台は下を回る)
     game.draw.rect(SHAFT_X - 260, LINE_Y + 70, 520, 140, C.dark);
     // 停電: 判定線のすぐ上の1段が暗くなる
@@ -329,6 +341,12 @@ var STYLE = { bg: ['#2a3040', '#4a5468'], main: ['#c8c8d0', '#7a8a9a', '#e0a040'
       }
       if (d === 'U') game.draw.sprite(ARROW_U, { a: C.white }, x, BTN_Y + down, 11, { anchor: 'center' });
       else game.draw.sprite(ARROW_L, { a: C.white }, x, BTN_Y + down, 11, { anchor: 'center', flipX: d === 'R' });
+    }
+    if (state === S.PLAYING && !over) {
+      var blackout = isDark();
+      var car = running && !blackout ? nearCar() : null;
+      var cue = blackout ? '停電中は拍を数える' : car && Math.abs(songT - car.at) <= GOOD_W ? '今！ 矢印と同じボタン' : '車の台が線に来たら押す';
+      label(cue, W / 2, H - 52, 42, blackout ? C.amber : C.white);
     }
     // 係員
     var art = oopsT > 0 ? MAN_OOPS : (slamT > 0 ? MAN_B : MAN_A);

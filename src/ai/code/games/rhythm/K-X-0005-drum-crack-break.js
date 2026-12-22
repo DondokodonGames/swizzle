@@ -7,6 +7,7 @@
 // 世界観: 儀式の太鼓に封じられた割符の石。浮かび上がる印を、限られた刻限のうちに連打で叩き割り封を解く
 // 残るもの: 正誤(CLEAR/GAME OVER) + 叩き割った枚数
 // スタイル: TOON SHADE
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;
@@ -36,20 +37,47 @@
   }
 
   var SEAL_SPRITE = ['.#####.', '#..#..#', '###.###', '#..#..#', '.#####.'];
-  var SEAL_CRACKED = ['.#.#.#.', '#.....#', '.#...#.', '#.....#', '.#.#.#.'];
+  var STONE = ['..hhhhhh..','.hhllllhd.','hllllllldd','hllllllldd','hllllllddd','hllllllddd','hllllllddd','hllllldddd','.dddddddd.','..dddddd..'];
+  var STONE_COLORS = { h: '#b8ac86', l: '#7c7866', d: '#514c43' };
+  var FRACTURES = [
+    [[32, -119], [13, -66], [36, -37], [6, 0]],
+    [[6, 0], [-34, 21], [-13, 44], [-56, 108]],
+    [[-14, 17], [-56, -9], [-111, -18]],
+    [[22, -49], [72, -34], [109, -55]],
+    [[-13, 44], [34, 62], [71, 109]],
+    [[46, 66], [88, 40], [117, 49]]
+  ];
 
   function bg() {
-    game.draw.gradient(0, H, [[0, C.bg], [1, C.bg2]]);
-    for (var i = 0; i < 6; i++) game.draw.rect(0, H * 0.1 + i * 40, W, 3, '#00000010');
-    // 常時アニメ(ATTRACTが静止して見えないようにする明滅)
-    var pulse = 0.5 + 0.5 * Math.sin(game.time.elapsed * 1.8);
-    game.draw.rect(0, 0, W, H, C.gold, 0.015 + 0.03 * pulse);
+    game.draw.gradient(0, H, [[0, '#171b27'], [0.43, '#584334'], [1, '#17131a']]);
+    for (var row = 0; row < 8; row++) {
+      for (var block = 0; block < 6; block++) {
+        var x = (block - 0.5 * (row % 2)) * 218;
+        var y = 292 + row * 130;
+        game.draw.rect(x, y, 213, 124, '#251e25', 0.65);
+        game.draw.line(x + 2, y + 3, x + 209, y + 3, '#72584b', 3, 0.6);
+      }
+    }
+    for (var side = -1; side <= 1; side += 2) {
+      var tx = DX + side * 404;
+      var pulse = Math.sin(game.time.elapsed * 11 + side);
+      game.draw.circle(tx, DY - 386, 138 + pulse * 8, '#e58848', 0.11);
+      game.draw.rect(tx - 18, DY - 363, 36, 92, '#523128');
+      game.draw.circle(tx, DY - 385, 33 + pulse * 4, '#d37437');
+      game.draw.circle(tx - 3, DY - 396, 17 + pulse * 3, '#ffe098');
+    }
   }
 
   function drawDrum(flash) {
-    game.draw.circle(DX, DY + 14, R + 18, '#00000040');
-    game.draw.circle(DX, DY, R, flash ? C.white : C.drumBodyDark);
-    game.draw.circle(DX, DY, R - 34, flash ? C.white : C.drumBody);
+    game.draw.circle(DX, DY + 17, R + 26, C.ink, 0.65);
+    game.draw.circle(DX, DY, R, C.drumBodyDark);
+    for (var peg = 0; peg < 16; peg++) {
+      var angle = peg * Math.PI / 8;
+      game.draw.circle(DX + Math.cos(angle) * 207, DY + Math.sin(angle) * 207, 8, '#f3bf72');
+    }
+    game.draw.circle(DX, DY, R - 24, '#663f2e');
+    game.draw.circle(DX, DY, R - 32, flash ? '#ffe9bf' : '#c9a579');
+    game.draw.circle(DX, DY, R - 46, '#af8d69');
   }
 
   var markIdx, hits, needHits, markT, limit, done, endWait, finished, flashT;
@@ -66,13 +94,13 @@
   }
 
   function onHit(x, y) {
-    if (done || ready > 0 || finished) { return; }
+    if (done || ready > 0 || finished || hitStop > 0) { return; }
     var d = Math.hypot(x - DX, y - DY);
     if (d > R) { game.audio.play('se_tap', 0.05); return; }
     hits++;
     flashT = 0.08;
     game.feedback.good(DX, DY, { text: null, color: C.good, count: 3 });
-    game.audio.play('se_tap', 0.15);
+    game.audio.tone(155 + hits * 13, 0.065, { wave: 'triangle', volume: 0.16, slide: -54 });
     if (hits >= needHits) {
       hitStop = 0.14;
       game.feedback.good(DX, DY, { text: 'BREAK', color: C.gold });
@@ -102,11 +130,20 @@
   }
 
   function drawSeal() {
-    var p = hits / needHits;
-    game.draw.sprite(p > 0.5 ? SEAL_CRACKED : SEAL_SPRITE, { '#': C.seal }, DX, DY, 20, { anchor: 'center' });
+    game.draw.sprite(STONE, STONE_COLORS, DX + 6, DY + 8, 24, { anchor: 'center' });
+    game.draw.sprite(SEAL_SPRITE, { '#': C.gold }, DX, DY, 14, { anchor: 'center' });
+    var visibleCracks = Math.min(hits, FRACTURES.length);
+    for (var i = 0; i < visibleCracks; i++) {
+      var crack = FRACTURES[i];
+      for (var j = 1; j < crack.length; j++) {
+        game.draw.line(DX + crack[j - 1][0], DY + crack[j - 1][1], DX + crack[j][0], DY + crack[j][1], C.ink, 8);
+      }
+    }
     var timeP = Math.max(0, 1 - markT / limit);
-    game.draw.rect(DX - 140, DY + R + 40, 280, 14, C.sealCrack, 0.6);
-    game.draw.rect(DX - 140, DY + R + 40, 280 * timeP, 14, timeP < 0.3 ? C.bad : C.gold);
+    game.draw.rect(DX - 210, DY + R + 54, 420, 20, C.ink);
+    game.draw.rect(DX - 210, DY + R + 54, 420 * timeP, 20, timeP < 0.3 ? C.bad : C.gold);
+    if (state === S.PLAYING && hitStop <= 0) txt('石の印を連打　あと' + (needHits - hits) + '打', DX, DY + R + 139, 47, C.white);
+
   }
 
   var demo = { t: 0, gx: DX, gy: DY, press: false };
@@ -143,7 +180,7 @@
       drawDrum(false);
       txt(ok ? 'CLEAR' : 'GAME OVER', W / 2, H * 0.08, 46, ok ? C.good : C.bad);
       txt(markIdx + ' / ' + MARKS, W / 2, H * 0.13, 28, C.gold);
-      if (!ok) txt('あと少し!', W / 2, H * 0.17, 24, C.white);
+      if (!ok) txt('時間切れ', W / 2, H * 0.17, 36, C.white);
       if (Math.floor(game.time.elapsed * 2) % 2 === 0) txt('TAP TO CONTINUE', W / 2, H * 0.94, 24, C.white);
       return;
     }
@@ -173,11 +210,10 @@
     if (shake > 0) shake -= dt;
 
     bg();
-    if (!finished) drawDrum(flashT > 0);
-    if (!finished) drawSeal();
+    drawDrum(flashT > 0);
+    if (!finished && hitStop <= 0) drawSeal();
 
     txt(markIdx + ' / ' + MARKS, W / 2, H * 0.06, 30, C.white);
-    txt(hits + ' / ' + needHits, W / 2, H * 0.10, 24, C.gold);
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.24, 56, C.gold);
   });
 

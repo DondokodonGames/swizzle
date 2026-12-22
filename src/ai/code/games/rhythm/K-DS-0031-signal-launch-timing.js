@@ -1,12 +1,13 @@
 // K-DS-0031-signal-launch-timing.js
 // シグナル打ち上げ — 指で押さえて灯籠をチャージし、合図灯が光った瞬間に離して打ち上げる
 // 操作: 画面を押し続けてチャージ。合図灯(上の丸)が光ったら指を離して打ち上げる
-// 終わり: 規定回数(5回)を正しいタイミングで打ち上げれば成功。1回でも早すぎ/遅すぎれば失敗
+// 終わり: 規定回数(5回)を正しいタイミングで打ち上げれば成功。1回でも早すぎ/遅すぎれば失敗。開始から26秒で時間切れ
 // @mechanic: hold_charge
 // @theme: night_signal_launch
 // 世界観: 夜の川辺の合図係。灯籠を手元で押さえてチャージし、対岸の合図灯が光った瞬間だけ離して打ち上げる役目
 // 残るもの: 正誤(CLEAR/GAME OVER) + 正しく打ち上げた回数
 // スタイル: 80s ISO
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;
@@ -36,19 +37,34 @@
     game.draw.text(str, x, y, { size: sz, color: color, bold: true, align: align || 'center' });
   }
 
-  var LANTERN_SPRITE = ['.##.', '####', '####', '.##.'];
+  var LANTERN_SPRITE = ['..hhhh..','.hooooh.','hooyyooh','hooyyooh','hooyyooh','.hooooh.','..hhhh..','...ff...'];
+  var LAMP_PAL = {h:'#673a54',o:'#cc685d',y:'#fac17d',f:'#f9e09a'};
+  var chargeFinger = null;
 
   function bg() {
     game.draw.gradient(0, H, [[0, C.bg2], [1, C.bg]]);
     game.draw.rect(0, H * 0.72, W, H * 0.3, C.river, 0.5);
-    for (var i = 0; i < 6; i++) game.draw.line(0, H * 0.72 + i * 30, W, H * 0.72 + i * 30, C.riverLine, 2);
+    for (var i = 0; i < 13; i++) {
+      var x = (i * 155 + game.time.elapsed * 27) % W;
+      var y = H * 0.73 + i * 37;
+      game.draw.line(x, y, x + 63 + i % 3 * 37, y, C.riverLine, 3);
+    }
+    for (var post = 0; post < 5; post++) {
+      var px = 84 + post * 229;
+      game.draw.line(px, H * 0.72, px, H * 0.61, '#443950', 13);
+      game.draw.circle(px, H * 0.615, 11, '#e5a16f');
+    }
   }
 
   function newRound(delayMul) {
     holding = false; chargeT = 0; cueAt = 0.6 + game.random(0, 0.7) * delayMul; cueLit = false; roundResolved = false;
   }
 
+  var ROUND_DEADLINE = 26;
+  var roundTimeLeft;
+
   function initGame() {
+    roundTimeLeft = ROUND_DEADLINE; chargeFinger = null;
     done = false; endWait = 0; finished = false;
     ready = 0.8; hitStop = 0; shake = 0;
     hits = 0; round = 0; burstT = 0;
@@ -79,16 +95,16 @@
     }
   }
 
-  game.onPress(function(x, y) {
+  game.onPress(function(x, y, id) {
     if (state === S.ATTRACT) { game.audio.play('se_coin'); state = S.PLAYING; initGame(); return; }
     if (state === S.RESULT) { state = S.ATTRACT; initGame(); demo.t = 0; return; }
-    if (state === S.PLAYING && !holding && !roundResolved && ready <= 0 && !done && !finished) {
-      holding = true; chargeT = 0;
+    if (state === S.PLAYING && !holding && !roundResolved && ready <= 0 && hitStop <= 0 && !done && !finished) {
+      chargeFinger = id; holding = true; chargeT = 0;
       game.audio.play('se_tap', 0.05);
     }
   });
-  game.onRelease(function() {
-    if (state === S.PLAYING && holding) { holding = false; resolveRelease(); }
+  game.onRelease(function(x, y, id) {
+    if (state === S.PLAYING && holding && id === chargeFinger) { holding = false; chargeFinger = null; resolveRelease(); }
   });
 
   function finish() {
@@ -102,7 +118,10 @@
   function stepRound(dt) {
     if (roundResolved) return;
     if (holding) chargeT += dt;
-    if (!cueLit && chargeT >= cueAt) cueLit = true;
+    if (!cueLit && chargeT >= cueAt) {
+      cueLit = true;
+      game.audio.tone('F5', 0.12, {wave:'triangle',volume:0.14});
+    }
     if (holding && chargeT - cueAt > WIN + 0.35) {
       // 離さずタイミングを逃した
       roundResolved = true;
@@ -124,7 +143,10 @@
     // 灯籠(チャージ量で発光が強まる)
     var chargeP = Math.min(1, chargeT / Math.max(0.2, cueAt));
     game.draw.circle(CX, LY, 70 + chargeP * 20, C.lanternDark, 0.35 + chargeP * 0.3);
-    game.draw.sprite(LANTERN_SPRITE, { '#': holding ? C.lantern : C.lanternDark }, CX, LY, 22, { anchor: 'center' });
+    game.draw.sprite(LANTERN_SPRITE, LAMP_PAL, CX, LY, 28, { anchor: 'center', alpha: holding ? 1 : 0.82 });
+    if (state === S.PLAYING && ready <= 0 && !finished) {
+      txt(cueLit && holding ? '今、指を離す！' : holding ? '合図灯が光るまで押す' : '押して灯籠に火をためる', CX, H * 0.89, 51, C.white);
+    }
     if (burstT > 0) {
       game.draw.line(CX, LY, CX, LY - 300 * (1 - burstT / 0.3), C.gold, 6);
     }
@@ -138,7 +160,10 @@
     if (!roundResolved) {
       if (!holding && cyc > 0.15) { holding = true; chargeT = 0; demo.press = true; demo.gx = CX; demo.gy = LY; }
       if (holding) chargeT += dt;
-      if (!cueLit && chargeT >= cueAt) cueLit = true;
+      if (!cueLit && chargeT >= cueAt) {
+      cueLit = true;
+      game.audio.tone('F5', 0.12, {wave:'triangle',volume:0.14});
+    }
       if (cueLit && holding && chargeT - cueAt > 0.06) {
         holding = false; roundResolved = true; demo.press = false;
         game.feedback.good(CX, LY, { text: 'GOOD', color: C.gold });
@@ -175,6 +200,10 @@
       return;
     }
 
+    if (!done) {
+      roundTimeLeft = Math.max(0, roundTimeLeft - dt);
+      if (roundTimeLeft === 0) { ok = false; finish(); }
+    }
     if (done) {
       endWait -= dt;
       if (endWait <= 0) {
@@ -198,6 +227,8 @@
     txt(hits + ' / ' + TOTAL, W / 2, H * 0.06, 32, C.white);
     game.draw.rect(60, 150, W - 120, 16, C.ink, 0.5);
     game.draw.rect(60, 150, (W - 120) * (hits / TOTAL), 16, C.gold);
+    game.draw.rect(52, 16, W - 104, 9, '#182032', 0.6);
+    game.draw.rect(52, 16, (W - 104) * roundTimeLeft / ROUND_DEADLINE, 9, roundTimeLeft <= 5 ? '#f57377' : '#cde9e8');
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.82, 58, C.gold);
   });
 

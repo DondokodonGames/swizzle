@@ -1,12 +1,13 @@
 // D-20132016-0003-nine-cell-blocker-push.js
 // ナインセル・ブロッカープッシュ — 3x3の盤面に居座る岩ブロックへ、育てた結晶をスワイプでぶつけて押し出す
 // 操作: 盤面をスワイプすると結晶が滑って重なり合体する。中央の岩に十分育った結晶をぶつけて弾き飛ばす
-// 終わり: 規定回数以内に中央の岩を3回ぶつけて押し出せば成功。回数切れ/身動きが取れなくなれば失敗
+// 終わり: 規定回数以内に中央の岩を3回ぶつけて押し出せば成功。回数切れ/身動きが取れなくなれば失敗。開始から26秒で時間切れ
 // @mechanic: push_out
 // @theme: crystal_lab_obstacle_drill
 // 世界観: 同じ研究ラボの別区画。盤面中央に居座る頑丈な岩ブロックを、育てた結晶の衝突だけで少しずつ弾き出す
 // 残るもの: 正誤(CLEAR/GAME OVER) + 岩に与えた衝突数
 // スタイル: PIXEL HD
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;
@@ -63,7 +64,11 @@
     grid[pos[0]][pos[1]] = Math.random() < 0.85 ? 2 : 4;
   }
 
+  var ROUND_DEADLINE = 26;
+  var roundTimeLeft;
+
   function initGame() {
+    roundTimeLeft = ROUND_DEADLINE;
     grid = [[0, 0, 0], [0, 0, 0], [0, 0, 0]];
     grid[1][1] = -1;
     rockHP = ROCK_HP_MAX; moves = 0; done = false; endWait = 0; finished = false; pulse = 0;
@@ -267,6 +272,10 @@
       return;
     }
 
+    if (!done) {
+      roundTimeLeft = Math.max(0, roundTimeLeft - dt);
+      if (roundTimeLeft === 0) { ok = false; finish(); }
+    }
     if (done) {
       endWait -= dt;
       if (endWait <= 0) {
@@ -289,6 +298,8 @@
     txt(moves + ' / ' + MOVE_LIMIT, W / 2, H * 0.90, 24, C.white);
     game.draw.rect(60, 150, W - 120, 16, C.ink, 0.4);
     game.draw.rect(60, 150, (W - 120) * (1 - moves / MOVE_LIMIT), 16, C.gold);
+    game.draw.rect(52, 16, W - 104, 9, '#182032', 0.6);
+    game.draw.rect(52, 16, (W - 104) * roundTimeLeft / ROUND_DEADLINE, 9, roundTimeLeft <= 5 ? '#f57377' : '#cde9e8');
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.5, 58, C.gold);
   });
 

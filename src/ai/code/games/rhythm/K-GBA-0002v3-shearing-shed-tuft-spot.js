@@ -7,6 +7,7 @@
 // 世界観: 羊の毛刈り小屋。見習いの毛刈り職人が、食い気味に刻まれる拍に乗って羊の背の刈り残しの長い毛を探し、一本ずつ摘む
 // 残るもの: 正誤(CLEAR/GAME OVER) + 判定スコア(PERFECT/GOOD/MISS数・最大コンボ・摘んだ本数)
 // スタイル: 2010s FLAT MOBILE
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;
@@ -156,7 +157,7 @@
     for (i = 0; i < R.sets.length; i++) {
       var q = R.sets[i];
       if (q.st !== 'show') continue;
-      if (dist(x, y, q.px, q.py) < PATCH_R + 25) {
+      if (dist(x, y, q.px, q.py) < PATCH_R + 70) {
         var dT = Math.abs(R.songT - q.T);
         if (dT < bd) { bd = dT; set = q; }
       }
@@ -166,9 +167,14 @@
     var hi = 0, hd = 1e9;
     for (i = 0; i < set.hairs.length; i++) {
       var hh = set.hairs[i];
-      var dh = dist(x, y, hh.x, hh.y - hh.len * 0.5);
+      var height = hh.len * Math.max(0.2, set.open);
+      var sway = Math.sin(game.time.elapsed * 3 + hh.sway) * 4;
+      var along = Math.max(0, Math.min(1, ((x - hh.x) * sway - (y - hh.y) * height) /
+        (sway * sway + height * height)));
+      var dh = dist(x, y, hh.x + sway * along, hh.y - height * along);
       if (dh < hd) { hd = dh; hi = i; }
     }
+    if (hd > 26) return 'air';
     set.pick = hi;
     var d = R.songT - set.T;
     if (set.hairs[hi].odd && Math.abs(d) <= WIN_G) {
@@ -342,9 +348,10 @@
       if (s.st === 'show') {
         // 迫る輪: 食いの拍の頭で刈り跡のふちに重なる
         var q = Math.max(0, s.T - R.songT) / LEAD;
-        var near = q < 0.25;
+        var near = !R.over && R.stop <= 0 && Math.abs(s.T - R.songT) <= WIN_G;
         ring(s.px, s.py, PATCH_R + 8 + q * 150, near ? C.orange : C.teal, near ? 10 : 7);
         ring(s.px, s.py, PATCH_R + 4, C.white, 4);
+        if (near) txt('いま摘む', s.px, s.py + PATCH_R + 55, 36, C.white);
       }
       for (var h = 0; h < s.hairs.length; h++) {
         var hh = s.hairs[h];

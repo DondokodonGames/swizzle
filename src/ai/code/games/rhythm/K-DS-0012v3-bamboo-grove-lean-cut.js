@@ -7,6 +7,7 @@
 // 世界観: 竹林の伐採場で、竹細工の若い職人が、倒れかかる竹の傾きを見て竹挽き鋸で切り分け、細工用の竹材を揃えていく
 // 残るもの: 正誤(CLEAR/GAME OVER) + 判定スコア(PERFECT/GOOD/MISS数・食いの切り分け数・最大コンボ)
 // スタイル: HD POST 3D
+// @art-direction: foliage
 
 (function(game) {
   var STYLE = { bg: ['#6a6048', '#1c1810'], main: ['#8a9a5c', '#dccfa8', '#5e4630'], accent: ['#ffc860', '#c8583a'] };
@@ -458,7 +459,12 @@
       var a = axisOf(deg), nx = -a.y, ny = a.x;
       var px = bx + a.x * NODE_R, py = BASE_Y + a.y * NODE_R;
       bloom(px, py, 120, c.syn ? C.warm : C.white, 0.35 + R.pulse * 0.25);
+      var open = c.st === 'wait' && Math.abs((R.bp - c.b) * SPB) <= WIN_G && R.stop <= 0;
       game.draw.line(px - nx * 70, py - ny * 70, px + nx * 70, py + ny * 70, c.syn ? C.warm : C.white, 14);
+      if (open) {
+        game.draw.circle(px - nx * 94, py - ny * 94, 11, C.white);
+        game.draw.circle(px + nx * 94, py + ny * 94, 11, C.white);
+      }
       // 葉のざわめき
       var tipx = bx + a.x * STALK_LEN, tipy = BASE_Y + a.y * STALK_LEN;
       for (var k = 0; k < 5; k++) game.draw.circle(tipx + Math.sin(e * 30 + k) * 50, tipy + k * 40 + 60, 30, C.bambooL, 0.6);
@@ -563,6 +569,7 @@
   }
 
   function drawHud() {
+    if (!R.over && R.ready <= 0) txt('光る節を横切るように引く', W / 2, H * 0.951, 49, C.white);
     game.draw.rect(0, 0, W, 232, C.ink, 0.6);
     txt('SCORE ' + R.score, 50, 74, 48, C.white, 'left');
     txt('BEST ' + game.best, W - 50, 74, 34, C.warm, 'right');

@@ -7,6 +7,7 @@
 // 世界観: 山あいのダム工事現場で、クレーン操縦台に座った見習いが堤の上の教官の両腕の合図を拍ごとに見て、左右のレバーを同じ手で返し、バケットを運んで堤のブロックを積んでいく
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・PERFECT/GOOD/MISS数・返した合図の数・積んだブロック数・最大コンボ
 // スタイル: VOXEL BLOCK
+// @art-direction: metal
 var STYLE = { bg: ['#8cc8ff', '#e6f2ff'], main: ['#d8d8d0', '#ffd84a', '#ff9a3c'], accent: ['#5ce0ff', '#ff5050'] };
 
 (function(game) {
@@ -199,6 +200,10 @@ var STYLE = { bg: ['#8cc8ff', '#e6f2ff'], main: ['#d8d8d0', '#ffd84a', '#ff9a3c'
     if (Math.abs(dd) > GOOD_W) { missSig(best, side); return; }
     if (!(best.hand & side)) { missSig(best, side); return; }
     if (best.got[side]) { sfx(500, 0.02, { wave: 'square', volume: 0.02 }); return; }
+    if (best.hand === 3) {
+      if (best.firstPull != null && songT - best.firstPull > 0.10) { missSig(best, side); return; }
+      if (best.firstPull == null) best.firstPull = songT;
+    }
     best.got[side] = Math.abs(dd) + 0.0001;
     if ((best.hand & 1) && !best.got[1]) { sfx(740, 0.03, { wave: 'square', volume: 0.04 }); return; }
     if ((best.hand & 2) && !best.got[2]) { sfx(740, 0.03, { wave: 'square', volume: 0.04 }); return; }
@@ -396,7 +401,6 @@ var STYLE = { bg: ['#8cc8ff', '#e6f2ff'], main: ['#d8d8d0', '#ffd84a', '#ff9a3c'
 
   // 操縦台(親指ゾーン): 左右のレバー。中央の計器の輪が縮みきる時が返す拍
   function drawCab() {
-    var t = game.time.elapsed;
     game.draw.gradient(1300, H, [[0, '#4a5670'], [1, '#262c3c']]);
     game.draw.rect(0, 1300, W, 26, '#76808f');
     game.draw.rect(0, 1440, W, 12, YEL);
@@ -426,7 +430,14 @@ var STYLE = { bg: ['#8cc8ff', '#e6f2ff'], main: ['#d8d8d0', '#ffd84a', '#ff9a3c'
         game.draw.line(540 + Math.cos(a1) * r, 1640 + Math.sin(a1) * r, 540 + Math.cos(a2) * r, 1640 + Math.sin(a2) * r, YEL, 8);
       }
     }
-    game.draw.circle(540, 1640, 34, beatPulse > 0.5 ? YEL : '#76808f');
+    var replyNow = running && !over && hitStop <= 0 && next && Math.abs(songT - next.t) <= GOOD_W;
+    game.draw.circle(540, 1640, replyNow ? 38 : 34, replyNow ? '#fff4c4' : '#76808f');
+    label('左レバー', 270, 1840, 37, ORG);
+    label('右レバー', 810, 1840, 37, CYN);
+    if (running && !over) {
+      var hint = replyNow ? 'いま前の合図を返す' : beatN >= echoB ? '次の旗を見て前の合図を返す' : '旗の合図を次の拍で返す';
+      label(hint, W / 2, 1394, 39, replyNow ? YEL : '#f0eee0');
+    }
     for (var b = 0; b < 4; b++) {
       var on = beatN >= 0 && beatN % 4 === b;
       cube(450 + b * 60, 1790, 4, on ? (beatN >= echoB ? P_RED : P_YEL) : P_DARK);

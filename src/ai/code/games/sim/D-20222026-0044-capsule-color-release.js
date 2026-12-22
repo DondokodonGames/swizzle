@@ -7,6 +7,7 @@
 // 世界観: 定刻発車の縦型昇降カプセルを任される操作係が、詰め込まれた乗員の中から呼び出し色だけを瞬時に見極めて送り出す
 // 残るもの: 正誤(CLEAR/GAME OVER) + 降ろした人数
 // スタイル: 2000s ARCADE POP
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

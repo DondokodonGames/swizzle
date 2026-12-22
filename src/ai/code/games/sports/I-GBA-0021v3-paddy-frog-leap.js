@@ -7,6 +7,7 @@
 // 世界観: 田植え前の水を張った田んぼで、子ガエルが後ろ脚に力を溜め、流れで少しずつ漂う蓮の葉へ一枚ずつ跳び移って向こうの畦を目指す
 // 残るもの: 正誤(CLEAR/GAME OVER) + 渡った葉の数・PERFECT着地数・落水回数
 // スタイル: 90s HANDHELD COLOR
+// @art-direction: foliage
 var STYLE = { bg: ['#9fb8a0', '#6f9a86', '#46705f'], main: ['#6a8c3a', '#3d5a2a'], accent: ['#e0c060', '#c85a4a'] };
 
 (function (game) {
@@ -62,16 +63,16 @@ var STYLE = { bg: ['#9fb8a0', '#6f9a86', '#46705f'], main: ['#6a8c3a', '#3d5a2a'
       acc += GAPS[i];
       G.leaves.push({ wx: acc, r: RADII[i], drift: DRIFT[i] });
     }
-    G.on = 0; G.charge = 0; G.holding = false; G.overT = 0; G.full = false;
+    G.finger = null; G.on = 0; G.charge = 0; G.holding = false; G.overT = 0; G.full = false;
     G.hop = null; G.swim = 0; G.freeze = null; G.idle = 0;
     G.camX = 0; G.clock = TIME_LIMIT; G.count = 0; G.perfect = 0; G.splash = 0;
     G.ready = 0.8; G.over = false; G.endT = 0; G.win = false; G.score = 0; G.record = false;
     G.frogX = 0; G.frogY = 0; G.t = 0;
   }
 
-  function leafX(i) {
+  function leafX(i, ahead) {
     var L = G.leaves[i];
-    return L.wx + (L.drift ? Math.sin(G.t * 2.4 + i) * L.drift : 0);
+    return L.wx + (L.drift ? Math.sin((G.t + (ahead || 0)) * 2.4 + i) * L.drift : 0);
   }
   function scr(wx) { return wx - G.camX + FROG_SX; }
 
@@ -115,6 +116,9 @@ var STYLE = { bg: ['#9fb8a0', '#6f9a86', '#46705f'], main: ['#6a8c3a', '#3d5a2a'
       var bob = Math.sin(game.time.elapsed * 2 + i) * 4;
       game.draw.circle(x, WATER_Y + 34, L.r * 1.05, '#24382c', 0.25);
       game.draw.sprite(LEAF, { l: STYLE.main[0], L: '#a8c070' }, x, WATER_Y + 18 + bob, px, { anchor: 'center' });
+      game.draw.line(x - L.r * 0.72, WATER_Y + 17 + bob, x + L.r * 0.47, WATER_Y + 19 + bob, '#526e46', 4);
+      game.draw.line(x - L.r * 0.24, WATER_Y + 18 + bob, x - L.r * 0.46, WATER_Y + bob, '#c0ce8a', 3);
+      game.draw.line(x + L.r * 0.08, WATER_Y + 18 + bob, x + L.r * 0.33, WATER_Y + 36 + bob, '#526e46', 3);
       if (i === G.on + 1 && G.scene === 'PLAYING') {
         var a = 0.25 + 0.2 * Math.sin(game.time.elapsed * 6);
         game.draw.circle(x, WATER_Y + 18, L.r * 0.3, STYLE.accent[0], a);
@@ -152,11 +156,27 @@ var STYLE = { bg: ['#9fb8a0', '#6f9a86', '#46705f'], main: ['#6a8c3a', '#3d5a2a'
     }
   }
 
+  function flightTime(power) { return 0.35 + power * 0.25; }
+
   function paintGauge() {
     var gx = 120, gy = H * 0.85, gw = W - 240;
     game.draw.rect(gx - 8, gy - 30, gw + 16, 60, '#24382c', 0.7);
     game.draw.rect(gx, gy - 20, gw * G.charge, 40, G.full ? (Math.floor(game.time.elapsed * 12) % 2 ? STYLE.accent[1] : '#f4f0d8') : STYLE.accent[0]);
     game.draw.rect(gx + gw - 30, gy - 30, 30, 60, '#f4f0d8', 0.35);
+    if (!G.over && !G.hop && !G.freeze && G.swim <= 0 && G.on + 1 < G.leaves.length) {
+      var target = G.leaves[G.on + 1];
+      var wanted = leafX(G.on + 1, flightTime(G.charge));
+      var from = leafX(G.on);
+      var lo = Math.max(0, (wanted - from - target.r) / RANGE);
+      var hi = Math.min(1, (wanted - from + target.r) / RANGE);
+      var fit = G.charge >= lo && G.charge <= hi;
+      if (hi > lo) game.draw.rect(gx + lo * gw, gy + 22, (hi - lo) * gw, 11, '#c2e3a4');
+      if (G.holding) {
+        var landing = scr(from + G.charge * RANGE);
+        game.draw.line(landing - 22, WATER_Y - 42, landing + 22, WATER_Y - 42, fit ? '#eff6c6' : '#dcae88', 7);
+      }
+      label(G.holding && fit ? '葉に届く　指を離す' : G.holding ? '着地点を次の葉に合わせる' : '長押しで跳ぶ距離をためる', W / 2, gy - 120, 40, '#f5efd7');
+    }
     game.draw.sprite(FROG_COIL, FROG_PAL, gx + gw * G.charge, gy - 60, 4, { anchor: 'center' });
   }
 
@@ -165,8 +185,8 @@ var STYLE = { bg: ['#9fb8a0', '#6f9a86', '#46705f'], main: ['#6a8c3a', '#3d5a2a'
     if (G.hop || G.swim > 0 || G.freeze) return;
     var x0 = leafX(G.on);
     var x1 = x0 + power * RANGE;
-    G.hop = { x0: x0, x1: x1, dur: 0.35 + power * 0.25, t: 0.35 + power * 0.25, h: 80 + power * 260, real: real };
-    G.charge = 0; G.holding = false; G.full = false; G.overT = 0; G.idle = 0;
+    G.hop = { x0: x0, x1: x1, dur: flightTime(power), t: flightTime(power), h: 80 + power * 260, real: real };
+    G.finger = null; G.charge = 0; G.holding = false; G.full = false; G.overT = 0; G.idle = 0;
     game.audio.play('se_jump', 0.45);
   }
 
@@ -178,6 +198,8 @@ var STYLE = { bg: ['#9fb8a0', '#6f9a86', '#46705f'], main: ['#6a8c3a', '#3d5a2a'
     var L = G.leaves[ti];
     if (err <= L.r) {
       G.on = ti;
+      game.audio.tone(470 + ti * 48, 0.12, { wave: 'triangle', volume: 0.11 });
+      game.fx.burst(scr(leafX(ti)), WATER_Y + 8, { color: '#b9d9b3', count: 9, speed: 130 });
       var perfect = err <= L.r * 0.3;
       game.feedback.good(G.frogX, G.frogY - 60, { text: perfect ? 'PERFECT' : 'GOOD', color: perfect ? STYLE.accent[0] : '#f4f0d8' });
       if (h.real) {
@@ -263,19 +285,19 @@ var STYLE = { bg: ['#9fb8a0', '#6f9a86', '#46705f'], main: ['#6a8c3a', '#3d5a2a'
     advance(dt, false);
   }
 
-  game.onPress(function (x, y) {
-    if (G.scene !== 'PLAYING' || G.over) return;
+  game.onPress(function (x, y, id) {
+    if (G.scene !== 'PLAYING' || G.over || G.holding) return;
     if (G.ready > 0 || G.hop || G.swim > 0 || G.freeze) {
       game.audio.tone('D3', 0.04, { wave: 'square', volume: 0.04 });
       return;
     }
-    G.holding = true; G.charge = 0; G.full = false;
+    G.finger = id; G.holding = true; G.charge = 0; G.full = false;
     game.audio.play('se_tap', 0.25);
     game.fx.burst(G.frogX, G.frogY + 30, { color: '#c8dcc8', count: 4, speed: 90 });
   });
 
-  game.onRelease(function (x, y) {
-    if (G.scene !== 'PLAYING') return;
+  game.onRelease(function (x, y, id) {
+    if (G.scene !== 'PLAYING' || G.over || id !== G.finger) return;
     if (G.holding) {
       game.fx.burst(G.frogX, G.frogY + 30, { color: '#e8f4ff', count: 6, speed: 180 });
       leap(G.charge, true);

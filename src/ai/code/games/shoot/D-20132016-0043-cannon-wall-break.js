@@ -7,6 +7,7 @@
 // 世界観: 砦の最前線に据えられた水晶砲台。迫りくる結晶ブロックの壁へ玉を撃ち込み、砦の生命線を守る砲手
 // 残るもの: 正誤(CLEAR/GAME OVER) + 崩したブロック数
 // スタイル: 2000s BILLBOARD 3D
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

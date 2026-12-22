@@ -7,6 +7,7 @@
 // 世界観: 動物保護施設の芝生の遊び場で、世話係の職員が、拍の裏に食い込むフェイントを混ぜて前脚を出してくる子犬と向き合い、フェイントには身じろぎせず本気の前脚にだけ手のひらを合わせて遊んでやる
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・合わせた前脚の数・やり過ごしたフェイントの数・PERFECT/GOOD/MISS数・最大コンボ
 // スタイル: MODERN AD-GAME
+// @art-direction: foliage
 var STYLE = { bg: ['#38c8ff', '#e8fbff'], main: ['#ffb020', '#3ad06a', '#ff3d8b'], accent: ['#ffe600', '#1a1a2e'] };
 
 (function(game) {
@@ -264,6 +265,11 @@ var STYLE = { bg: ['#38c8ff', '#e8fbff'], main: ['#ffb020', '#3ad06a', '#ff3d8b'
       if (e.kind === 'feint' && d < fd) { fd = d; fe = e; }
     }
     if (best && bd <= GOOD_W && best.side === side) { hitAt(best, bd); return; }
+    if (fe && fd <= FEINT_W && fd < bd) {
+      fe.res = 'fooled';
+      missAt(side, 'move');
+      return;
+    }
     if (best && bd <= OFF_W) { best.res = 'miss'; missAt(side, 'off'); return; }
     if (fe && fd <= FEINT_W) fe.res = 'fooled';
     missAt(side, 'move');
@@ -531,6 +537,9 @@ var STYLE = { bg: ['#38c8ff', '#e8fbff'], main: ['#ffb020', '#3ad06a', '#ff3d8b'
     game.draw.line(W / 2, 1470, W / 2, H - 40, '#4a4a6a', 6);
     drawHand('L');
     drawHand('R');
+    label('左の手', HAND_X.L, H - 106, 38, WHITE);
+    label('右の手', HAND_X.R, H - 106, 38, WHITE);
+    if (!over) label('金色の肉球に同じ側の手を合わせる', W / 2, 1514, 36, WHITE);
     drawLamps();
     for (var y = 0; y < H; y += 8) game.draw.rect(0, y, W, 2, '#000000', 0.04);
   }

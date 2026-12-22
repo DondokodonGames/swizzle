@@ -7,6 +7,7 @@
 // 世界観: 日照り続きの田んぼのあぜ道、蓮の葉の舞台に立ったアマガエルが、太鼓の拍に合わせて右へ左へ跳ね踊り、決めた振りの数だけ空に雨雲を呼び寄せて夕立を降らせる
 // 残るもの: 正誤(CLEAR/GAME OVER) + そろえた振りの数・PERFECT数・最大コンボ
 // スタイル: 2010s FLAT MOBILE
+// @art-direction: water
 
 (function(game) {
   var W = game.canvas.width;
@@ -205,6 +206,12 @@
       game.draw.circle(cx, cy, 58, C.cloud); game.draw.circle(cx + 50, cy + 10, 44, C.cloud); game.draw.circle(cx - 46, cy + 12, 40, C.cloud);
     }
     if (ok && phase !== 'play') for (var r = 0; r < 30; r++) game.draw.rect((r * 97 + t * 50) % W, (t * 900 + r * 131) % H, 6, 30, C.rain, 0.7);
+    for (var hill = 0; hill < 4; hill++) {
+      var hx = hill * 310 + 40;
+      var hy = H * 0.44 + (hill % 2) * 24;
+      game.draw.circle(hx, hy, 131, '#a3bca0', 0.74);
+    }
+    game.draw.rect(0, H * 0.52, W, H * 0.48, '#9abc88', 0.40);
     // 田んぼのあぜと稲
     for (var row = 0; row < 7; row++) {
       var ry = H * 0.52 + row * 60;
@@ -217,7 +224,11 @@
   function drawCards() {
     var t = game.time.elapsed;
     // 輪
-    var rc = ringFx ? ringFx.col : C.navy;
+    var due = cards.find(function(card) { return card.st === 'wait' && Math.abs(card.t - songT) <= GOOD_W; });
+    var rc = ringFx ? ringFx.col : due ? C.coral : C.navy;
+    if (due) {
+      game.draw.line(W / 2 - 85, RING_Y + 109, W / 2 + 85, RING_Y + 109, C.coral, 10);
+    }
     game.draw.circle(W / 2, RING_Y, 100, rc, ringFx ? 0.35 : 0.12);
     game.draw.circle(W / 2, RING_Y, 86, C.sky2, 0.6);
     for (var i = 0; i < cards.length; i++) {
@@ -237,6 +248,10 @@
     // 蓮の葉の舞台
     game.draw.circle(W / 2, H * 0.66, 230, C.leaf);
     game.draw.circle(W / 2, H * 0.655, 214, C.teal, 0.5);
+    for (var vein = 0; vein < 6; vein++) {
+      var a = vein * Math.PI / 3;
+      game.draw.line(W / 2, H * 0.656, W / 2 + Math.cos(a) * 189, H * 0.656 + Math.sin(a) * 189, '#499983', 5);
+    }
     var hop = pose === 'up' ? 60 : (pose === 'down' ? -10 : Math.abs(Math.sin(t * 5.7)) * 12);
     var sx = pose === 'left' ? -40 : (pose === 'right' ? 40 : Math.sin(t * 2.8) * 8);
     game.draw.sprite(FROG[pose], { g: C.frog, w: '#e8ffd0', e: C.frogD, k: C.navy }, W / 2 + sx, H * 0.6 - hop, 26, { anchor: 'center' });
@@ -252,6 +267,7 @@
       var lit = pose === d[0] && poseT > 0;
       game.draw.sprite(ARROW[d[0]], { a: lit ? C.teal : C.cloudL }, W / 2 + d[1] * 200, H * 0.835 + d[2] * 90, 7, { anchor: 'center' });
     }
+    if (state === S.PLAYING && phase === 'play') txt('札が輪に入ったら同じ向きに払う', W / 2, H * 0.985, 39, C.navy);
     for (var m = 0; m < MAX_MISS; m++) game.draw.circle(W / 2 - 160 + m * 80, H * 0.94, 16, m < misses ? C.coral : C.cloudL);
   }
 

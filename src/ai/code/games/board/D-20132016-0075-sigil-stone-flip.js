@@ -7,6 +7,7 @@
 // 世界観: 盤上の駒使いが、小さな石盤で一度きりの手合わせに挑む。石を挟んで裏返すたび特殊効果の光が走り、最も強く光る升目を見抜けるかが勝負を分ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 見抜けた升目数
 // スタイル: VOXEL BLOCK
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

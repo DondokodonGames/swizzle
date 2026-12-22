@@ -1,12 +1,13 @@
 // D-20132016-0038-timber-side-chop.js
 // サイドチョップ木こり — 幹の枝を避け、左右交互にタップして切り倒す
 // 操作: 枝が出ていない側の画面下部(左/右)をタップして斧を振る
-// 終わり: 規定回数(8回)切れば成功。枝のある側を切れば失敗
+// 終わり: 規定回数(8回)切れば成功。枝のある側を切れば失敗。開始から26秒で時間切れ
 // @mechanic: alternate_tap
 // @theme: lumber_camp_trunk
 // 世界観: 山奥の伐採小屋。木こりが一本の丸太を根元から交互に斧で刻み、枝に当てずに切り倒す競技
 // 残るもの: 正誤(CLEAR/GAME OVER) + 切った段数
 // スタイル: 8bit HOME
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;
@@ -62,7 +63,11 @@
     return { side: side, y: BASE_Y - idx * LEVEL_H };
   }
 
+  var ROUND_DEADLINE = 26;
+  var roundTimeLeft;
+
   function initGame() {
+    roundTimeLeft = ROUND_DEADLINE;
     chops = 0; done = false; endWait = 0; finished = false;
     ready = 0.8; hitStop = 0; shake = 0;
     scrollOff = 0; chopSide = 0; chopFlash = 0; fallSide = 0;
@@ -186,6 +191,10 @@
       return;
     }
 
+    if (!done) {
+      roundTimeLeft = Math.max(0, roundTimeLeft - dt);
+      if (roundTimeLeft === 0) { ok = false; finish(); }
+    }
     if (done) {
       endWait -= dt;
       if (endWait <= 0) {
@@ -208,6 +217,8 @@
     txt(chops + ' / ' + TOTAL, W / 2, H * 0.06, 32, C.white);
     game.draw.rect(60, 150, W - 120, 16, C.ink, 0.5);
     game.draw.rect(60, 150, (W - 120) * (chops / TOTAL), 16, C.gold);
+    game.draw.rect(52, 16, W - 104, 9, '#182032', 0.6);
+    game.draw.rect(52, 16, (W - 104) * roundTimeLeft / ROUND_DEADLINE, 9, roundTimeLeft <= 5 ? '#f57377' : '#cde9e8');
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.5, 58, C.gold);
   });
 

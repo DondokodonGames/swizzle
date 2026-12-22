@@ -7,6 +7,7 @@
 // 世界観: 夜の金庫室に浮かぶ発光ダイヤル。円を描く指の動きで針を回し、示された向きにぴったり合わせて解錠していく錠前師
 // 残るもの: 正誤(CLEAR/GAME OVER) + 合わせきれた回数
 // スタイル: 80s NEON
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

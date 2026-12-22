@@ -7,6 +7,7 @@
 // 世界観: 嵐の近づく岬の灯台守が、日没の点灯までに潮しぶきで白く曇っていく大レンズを布の一拭きで次々と澄ませ、沖の漁船に光を届ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 拭き取った本数・一拭き最大本数
 // スタイル: 90s 16bit
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

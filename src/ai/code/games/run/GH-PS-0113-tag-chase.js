@@ -7,6 +7,7 @@
 // 世界観: 校庭の鬼ごっこ。安全マットの上に乗っていれば捕まらない。制限時間まで逃げ切れば勝ち
 // 残るもの: P1/P2 どちらが勝ったか(ラベル) + 経過秒数(SCORE)
 // スタイル: 8bit HANDHELD
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;   // 1080

@@ -7,6 +7,7 @@
 // 世界観: 地下鉄駅のホームの壁面緑化パネルで、夜の清掃員が長い摘み取りばさみを手に、拍ごとにプランターを渡り歩くつる草の芽を追いかけては摘み取り、壁が茂るのを食い止める
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・摘んだ芽の数・PERFECT/GOOD/MISS数・最大コンボ・到達したテンポ
 // スタイル: VOXEL BLOCK
+// @art-direction: foliage
 
 (function(game) {
   var STYLE = { bg: ['#2b3442', '#4a5568'], main: ['#a6d86e', '#62a347', '#3b6b2c'], accent: ['#ffd23f', '#f05d4e'] };

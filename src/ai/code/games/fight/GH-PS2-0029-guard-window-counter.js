@@ -7,6 +7,7 @@
 // 世界観: パステルの道場で行われる見習い同士の組手。蹴りは輪が光る一瞬だけガードできる。稽古が進むほど相手はフェイントを混ぜてくる
 // 残るもの: 正誤(CLEAR/GAME OVER) + カウンター本数
 // スタイル: 2000s HANDHELD PASTEL
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;   // 1080

@@ -1,12 +1,13 @@
 // I-DS-0027-splinter-extract.js
 // とげ抜き摘出 — 刺さったとげを指でつまみ、通路に沿ってまっすぐ引き抜く
 // 操作: 刺さったとげの頭をつまみ、表示された引き抜き経路からはみ出さないよう指でなぞって抜く
-// 終わり: 規定本数(4本)を全て抜ければ成功。経路を外れて折れれば失敗
+// 終わり: 規定本数(4本)を全て抜ければ成功。経路を外れて折れれば失敗。開始から26秒で時間切れ
 // @mechanic: guide_path
 // @theme: clinic_splinter_removal
 // 世界観: 小さな診療室。手当ての名手が、次々運ばれてくる指に刺さったとげを一本ずつ丁寧に抜き取る
 // 残るもの: 正誤(CLEAR/GAME OVER) + 抜き取れた本数
 // スタイル: SKEUOMORPH
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;
@@ -91,7 +92,11 @@
     return { pts: pts, lens: L.lens, total: L.total };
   }
 
+  var ROUND_DEADLINE = 26;
+  var roundTimeLeft;
+
   function initGame() {
+    roundTimeLeft = ROUND_DEADLINE;
     extracted = 0; done = false; endWait = 0; finished = false;
     ready = 0.8; hitStop = 0; shake = 0;
     milestoneShown = false;
@@ -217,6 +222,10 @@
       return;
     }
 
+    if (!done) {
+      roundTimeLeft = Math.max(0, roundTimeLeft - dt);
+      if (roundTimeLeft === 0) { ok = false; finish(); }
+    }
     if (done) {
       endWait -= dt;
       if (endWait <= 0) {
@@ -239,6 +248,8 @@
     txt(extracted + ' / ' + TOTAL, W / 2, H * 0.06, 30, C.white);
     game.draw.rect(60, 150, W - 120, 16, C.skinDark, 0.4);
     game.draw.rect(60, 150, (W - 120) * (extracted / TOTAL), 16, C.gold);
+    game.draw.rect(52, 16, W - 104, 9, '#182032', 0.6);
+    game.draw.rect(52, 16, (W - 104) * roundTimeLeft / ROUND_DEADLINE, 9, roundTimeLeft <= 5 ? '#f57377' : '#cde9e8');
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.42, 56, C.gold);
   });
 

@@ -7,6 +7,7 @@
 // 世界観: 霧の湖の渡し場の見張り小屋で、見張り番が霧の中から近づく渡し舟の灯の瞬きの数を読み、同じ回数だけ霧笛を鳴らして桟橋の位置を知らせる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 導いた舟の数・得点
 // スタイル: PIXEL HD
+// @art-direction: water
 
 (function(game) {
   var W = game.canvas.width;

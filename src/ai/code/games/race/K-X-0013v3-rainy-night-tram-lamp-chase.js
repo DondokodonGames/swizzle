@@ -7,6 +7,7 @@
 // 世界観: 雨の夜の港町を走る路面電車の運転士が、拍ごとに一つずつ灯っていく軌道の灯を追いかけ、だんだん速まる拍の中で停留所ごとに傘の客を乗せながら終点まで走り抜ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・灯を追えた数・PERFECT/GOOD/MISS数・乗せた客の数・最大コンボ
 // スタイル: MODERN AD-GAME
+// @art-direction: metal
 var STYLE = { bg: ['#0c0a2c', '#2a1460', '#4a1a6a'], main: ['#ffd23f', '#22e3ff', '#ff3fa4'], accent: ['#ffffff', '#3dff7a'] };
 
 (function (game) {
@@ -215,7 +216,7 @@ var STYLE = { bg: ['#0c0a2c', '#2a1460', '#4a1a6a'], main: ['#ffd23f', '#22e3ff'
     say(perfect ? 'PERFECT' : 'GOOD', L.x, L.y - 110);
     if (!demoMode) game.feedback.good(L.x, L.y, { text: '+' + pts, color: perfect ? C.yellow : C.cyan, count: perfect ? 12 : 7, volume: 0.4 });
     else game.fx.burst(L.x, L.y, { color: C.yellow, count: 8, speed: 280 });
-    sfx(440 * Math.pow(1.06, Math.min(combo, 16)), 0.06, { wave: 'square', volume: 0.05 });
+    sfx((L.stop ? 550 : 420) * Math.pow(1.045, Math.min(combo, 16)), 0.12, { wave: 'triangle', volume: 0.13, slide: 100 });
     if (L.stop) {
       stopsOk++; pax += 3;
       score += 200;
@@ -241,7 +242,10 @@ var STYLE = { bg: ['#0c0a2c', '#2a1460', '#4a1a6a'], main: ['#ffd23f', '#22e3ff'
   }
 
   // ---- 指(実入力とデモで共通) ----
-  function dragStart(x, y) { finger.on = true; finger.x = x; finger.y = y; sfx(520, 0.04, { wave: 'triangle', volume: 0.05 }); }
+  function dragStart(x, y) {
+    finger.on = true; finger.x = x; finger.y = y;
+    sfx(380, 0.09, { wave: 'triangle', volume: 0.06, slide: 80 });
+  }
   function dragMove(x, y) { if (finger.on) { finger.x = x; finger.y = y; } }
   function dragEnd() { if (finger.on) sfx(260, 0.08, { wave: 'triangle', volume: 0.04, slide: -100 }); finger.on = false; }
 
@@ -361,6 +365,9 @@ var STYLE = { bg: ['#0c0a2c', '#2a1460', '#4a1a6a'], main: ['#ffd23f', '#22e3ff'
         var blink = 0.55 + 0.45 * Math.sin(t * 3 + gx * 2 + gy);
         game.draw.rect(bx + 24, by + 60, 70, 18, nc, blink);
         game.draw.rect(bx + 120, by + 110, 60, 14, nc, blink * 0.7);
+        for (var seam = 0; seam < 4; seam++) game.draw.line(bx + 13, by + 44 + seam * 35, bx + 196, by + 44 + seam * 35, C.ink, 3, 0.52);
+        game.draw.rect(bx + 28, by + 182, 66, 12, nc, 0.29 * blink);
+        game.draw.rect(bx + 37, by + 195, 48, 5, nc, 0.19 * blink);
       }
     }
     // 水たまりの波紋
@@ -421,6 +428,17 @@ var STYLE = { bg: ['#0c0a2c', '#2a1460', '#4a1a6a'], main: ['#ffd23f', '#22e3ff'
         if (ahead === 0) {
           var toT = beatT[M.k] - songT, span = beatT[M.k] - beatT[M.k - 1];
           var rr = 40 + Math.max(0, toT / span) * 110;
+          if (toT < 0.23) {
+            var home = Math.hypot(tram.x - M.x, tram.y - M.y) <= G_R;
+            var rim = home ? '#c6edb0' : '#ffe4a2';
+            game.draw.line(M.x - 24, M.y - 84, M.x, M.y - 61, rim, 7);
+            game.draw.line(M.x, M.y - 61, M.x + 24, M.y - 84, rim, 7);
+            if (M.stop) {
+              game.draw.line(M.x - 55, M.y + 64, M.x + 55, M.y + 64, rim, 6);
+              game.draw.line(M.x - 55, M.y + 64, M.x - 55, M.y + 40, rim, 6);
+              game.draw.line(M.x + 55, M.y + 64, M.x + 55, M.y + 40, rim, 6);
+            }
+          }
           for (var q = 0; q < 18; q++) {
             var aq = q / 18 * Math.PI * 2;
             game.draw.circle(M.x + Math.cos(aq) * rr, M.y + Math.sin(aq) * rr, 7, C.ink);
@@ -518,6 +536,10 @@ var STYLE = { bg: ['#0c0a2c', '#2a1460', '#4a1a6a'], main: ['#ffd23f', '#22e3ff'
     drawCity();
     drawTrack();
     drawDash();
+    if (state === S.PLAYING && !over) {
+      var cue = finger.on ? '縮む輪に電車を合わせる' : '押したまま動かして灯りを追う';
+      txt(cue, W / 2, H - 24, 36, C.white);
+    }
     if (judgeT > 0) txt(judgeW, judgeX, judgeY, judgeW === 'MISS' ? 66 : 58, judgeW === 'MISS' ? C.red : (judgeW === 'PERFECT' ? C.yellow : C.cyan));
   }
 

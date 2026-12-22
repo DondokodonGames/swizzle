@@ -1,12 +1,13 @@
 // D-20132016-0057-comet-green-sink.js
 // コメットグリーンシンク — 指で引いて放し、光る彗星球をクレーターの穴へ沈める
 // 操作: 球を引く方向と強さをドラッグで決め、指を離して発射する。逆方向へ飛ぶ
-// 終わり: 規定打数(3打)以内に穴へ沈めれば成功。打ち尽くして沈まなければ失敗
+// 終わり: 規定打数(3打)以内に穴へ沈めれば成功。打ち尽くして沈まなければ失敗。開始から26秒で時間切れ
 // @mechanic: slingshot
 // @theme: crater_comet_green
 // 世界観: 小さな衛星の観測員が、引いて放つ光る彗星球をクレーターだらけのグリーンへ打ち、奥のホールクレーターへ沈める
 // 残るもの: 正誤(CLEAR/GAME OVER) + 使用打数
 // スタイル: 90s 16bit
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;
@@ -178,10 +179,14 @@
     }
   }
 
+  var ROUND_DEADLINE = 26;
+  var roundTimeLeft = ROUND_DEADLINE;
+
   game.onUpdate(function(dt) {
     var sway = Math.sin(game.time.elapsed * 1.8) * 4;
 
     if (state === S.ATTRACT) {
+      roundTimeLeft = ROUND_DEADLINE;
       if (ballX === undefined) initGame();
       bg();
       stepDemo(dt);
@@ -215,6 +220,10 @@
       return;
     }
 
+    if (state === S.PLAYING && !done) {
+      roundTimeLeft = Math.max(0, roundTimeLeft - dt);
+      if (roundTimeLeft === 0) { ok = false; finished = true; finish(); }
+    }
     if (done) {
       endWait -= dt;
       if (endWait <= 0) {
@@ -251,6 +260,10 @@
       game.draw.circle(W * 0.5 - (STROKES_MAX - 1) * 26 + i * 52, H * 0.06, 16, used ? C.ink : C.gold, used ? 0.5 : 1);
     }
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.5, 58, C.gold);
+    if (state === S.PLAYING) {
+      game.draw.rect(52, 16, W - 104, 9, '#182032', 0.6);
+      game.draw.rect(52, 16, (W - 104) * roundTimeLeft / ROUND_DEADLINE, 9, roundTimeLeft <= 5 ? '#f57377' : '#cde9e8');
+    }
   });
 
   game.onStart(function() {

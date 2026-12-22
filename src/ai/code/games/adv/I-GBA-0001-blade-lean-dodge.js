@@ -7,6 +7,7 @@
 // 世界観: 旅回りの見世物小屋。的板の前に立つ演者が、次々飛んでくる投げナイフを体を反らしてかわす花形芸
 // 残るもの: 正誤(CLEAR/GAME OVER) + かわした本数
 // スタイル: 80s NEON
+// @art-direction: foliage
 
 (function(game) {
   var W = game.canvas.width;

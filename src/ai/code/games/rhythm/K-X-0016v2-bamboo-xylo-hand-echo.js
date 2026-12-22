@@ -7,6 +7,7 @@
 // 世界観: 竹琴の工房で、弟子が師匠の打った左右の竹の順を覚え、打ち終わった直後に同じ順・同じ拍で自分の竹琴を打ち返して音合わせの稽古をつける
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・返せた打数・PERFECT/GOOD/MISS数・きれいに返したラウンド数・最大連続
 // スタイル: 8bit HANDHELD
+// @art-direction: foliage
 var STYLE = { bg: ['#9bbc0f', '#8bac0f'], main: ['#0f380f', '#306230', '#8bac0f'], accent: ['#9bbc0f', '#306230'] };
 
 (function (game) {
@@ -172,7 +173,7 @@ var STYLE = { bg: ['#9bbc0f', '#8bac0f'], main: ['#0f380f', '#306230', '#8bac0f'
     var v = vol || 1;
     if (side === 'B') { bamboo('L', 0.8 * v); bamboo('R', 0.8 * v); return; }
     sfx(PITCH[side], 0.16, { wave: 'triangle', volume: 0.12 * v });
-    sfx(CLICK[side], 0.03, { wave: 'square', volume: 0.03 * v });
+    sfx(CLICK[side], 0.04, { wave: 'sine', volume: 0.054 * v, slide: -270 });
   }
 
   function playBar(b) {
@@ -405,6 +406,10 @@ var STYLE = { bg: ['#9bbc0f', '#8bac0f'], main: ['#0f380f', '#306230', '#8bac0f'
     for (var i = 0; i < 11; i++) {
       var hx = 60 + i * 96, hh = 120 + ((i * 37) % 5) * 26;
       game.draw.rect(hx, 250, 30, hh, C.d2);
+      game.draw.rect(hx + 4, 257, 5, hh - 14, C.d1, 0.52);
+      for (var node = 294; node < 250 + hh - 11; node += 48) {
+        game.draw.rect(hx, node, 30, 4, C.d1, 0.64);
+      }
       game.draw.rect(hx, 250, 30, 6, C.d1);
       game.draw.rect(hx, 250 + hh - 6, 30, 6, C.d1);
       game.draw.line(hx + 15, 236, hx + 15, 250, C.d1, 3);
@@ -561,6 +566,7 @@ var STYLE = { bg: ['#9bbc0f', '#8bac0f'], main: ['#0f380f', '#306230', '#8bac0f'
       game.draw.rect(x + 20, PAD_Y + PAD_H / 2 - 10, 24, 70, C.d0);
       game.draw.rect(x + PAD_W - 44, PAD_Y + PAD_H / 2 - 10, 24, 70, C.d0);
       tube(x, PAD_Y - PAD_H / 2 + down, PAD_W, PAD_H, lit ? C.d2 : C.d1);
+      txt(sd === 'L' ? '左' : '右', x + PAD_W / 2, PAD_Y + down + 15, 51, C.d0);
     }
   }
 
@@ -626,6 +632,11 @@ var STYLE = { bg: ['#9bbc0f', '#8bac0f'], main: ['#0f380f', '#306230', '#8bac0f'
     drawPads();
     drawApprentice();
     drawStop();
+    if (state === S.PLAYING && !over) {
+      var response = respRoundAt(songT);
+      var cue = response ? '同じ順に叩く　両手は同時押し' : '師匠の手本を覚える';
+      txt(cue, W / 2, H - 45, 42, C.d0);
+    }
     if (judgeT > 0) txt(judgeW, W / 2, Math.round(H * 0.56), 78, C.d0);
   }
 

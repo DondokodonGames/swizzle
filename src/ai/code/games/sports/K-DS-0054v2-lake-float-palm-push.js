@@ -7,6 +7,7 @@
 // 世界観: 夏の湖の水泳場に浮かぶ四角い浮き台の上で、水着の子どもが向かいの友だちと手押し相撲をして、拍ごとに突き出される手のひらを押し返しながら落ちずに踏ん張る
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・PERFECT/GOOD/MISS数・真ん中を保てた割合・最大コンボ
 // スタイル: 2000s BILLBOARD 3D
+// @art-direction: water
 var STYLE = { bg: ['#8fd3f4', '#2f86bc'], main: ['#e8c890', '#e0483c', '#f2a060'], accent: ['#ffe14a', '#ffffff'] };
 
 (function(game) {

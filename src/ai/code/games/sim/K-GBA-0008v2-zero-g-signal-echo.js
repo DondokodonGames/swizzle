@@ -7,6 +7,7 @@
 // 世界観: 宇宙船の無重力ラウンジ。浮かんだ先輩乗組員が1小節ぶん手信号を出し、新人乗組員が次の小節で一拍遅れに同じ向きを返す連携訓練
 // 残るもの: 正誤(CLEAR/GAME OVER) + SCORE(PERFECT/GOOD/MISS数・最大コンボ)
 // スタイル: VOXEL BLOCK
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;

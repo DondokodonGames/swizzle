@@ -7,6 +7,7 @@
 // 世界観: 夕暮れの河川敷の草野球で、補欠の打者が拍子木の跳ねる拍に乗って投げられる緩い球の落下点を読み、弾んだ直後の拍の頭で打ち返す
 // 残るもの: 正誤(CLEAR/GAME OVER) + 打ち返した数・PERFECT数・最大コンボ・スコア
 // スタイル: 8bit HOME
+// @art-direction: water
 (function (game) {
   var W = game.canvas.width;
   var H = game.canvas.height;

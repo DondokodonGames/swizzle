@@ -7,6 +7,7 @@
 // 世界観: 雨季の市場の路地で、頭に果物かごを乗せた売り子が、路地をまたいで張られた日よけ布のたるみから落ちる雨だれを先読みしてよけ、かごを揺らさず出口の屋台まで運ぶ
 // 残るもの: 正誤(CLEAR/GAME OVER) + 残った果物の数・かすった雨だれの数・歩いた距離・スコア
 // スタイル: MODE7 PSEUDO
+// @art-direction: stone
 
 (function (game) {
   var STYLE = { bg: ['#4e5a66', '#7d8a94', '#a9b4ba'], main: ['#5a4a3e', '#2e3a44', '#e04a6a'], accent: ['#ffb43a', '#8fe0ff'] };

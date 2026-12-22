@@ -7,6 +7,7 @@
 // 世界観: 夜市の灯籠広場で、紙のお面をかぶった子どもが、次に踏むマスを光らせて迫る大きなからくり鬼人形から、石畳を一マスずつ跳んで逃げ回り、屋台の飴玉も拾っていく
 // 残るもの: 正誤(CLEAR/GAME OVER) + 逃げた秒数・拾った飴玉数・きわどいすり抜け数
 // スタイル: 70s MONO
+// @art-direction: light
 
 (function (game) {
   var W = game.canvas.width;

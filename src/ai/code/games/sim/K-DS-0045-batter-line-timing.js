@@ -7,6 +7,7 @@
 // 世界観: 厨房の下ごしらえライン。ベルトを流れる具材に、衣ゾーンを通過する一瞬だけ衣をまとわせる係
 // 残るもの: 正誤(CLEAR/GAME OVER) + 衣をつけた個数
 // スタイル: SKEUOMORPH
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;

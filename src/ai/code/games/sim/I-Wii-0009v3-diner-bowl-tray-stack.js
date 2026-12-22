@@ -7,6 +7,7 @@
 // 世界観: 昼時の大衆食堂で、三角巾の給仕係が卓のあいだを歩きながら客が差し出す空の丼や茶碗を受け取り、盆の上に崩さず積み重ねて洗い場の窓口まで運ぶ
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア(積んだ数・PERFECT数・割った数)
 // スタイル: SKEUOMORPH
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;

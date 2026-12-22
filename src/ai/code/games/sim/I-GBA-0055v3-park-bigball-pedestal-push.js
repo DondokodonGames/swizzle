@@ -7,6 +7,7 @@
 // 世界観: 公園の芝生広場で、朝番の清掃員が夜のうちに転がり出た飾りの大玉を、奥の池に落とさないよう加減して押し、石の台座の中央へ一つずつ戻していく
 // 残るもの: 正誤(CLEAR/GAME OVER) + 戻した玉の数・中心からのずれ・池ポチャ回数・スコア
 // スタイル: HYPERCASUAL 3D
+// @art-direction: foliage
 
 (function (game) {
   var W = game.canvas.width, H = game.canvas.height;

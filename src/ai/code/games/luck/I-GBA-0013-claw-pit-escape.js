@@ -7,6 +7,7 @@
 // 世界観: 景品箱の中のうさぎのぬいぐるみが主役。頭上から降りてくるクレーンのアームに掴まれる前に、山の中を逃げ回る
 // 残るもの: 正誤(CLEAR/GAME OVER) + 生き延びた秒数
 // スタイル: 2000s ARCADE POP
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;   // 1080

@@ -7,6 +7,7 @@
 // 世界観: 古い機関工房の見習い整備士が、3連の歯車レバーを引いて回し、狙った刻印図形を中央の窓にきっちりそろえて機関を目覚めさせる
 // 残るもの: 正誤(CLEAR/GAME OVER) + そろった歯車の数
 // スタイル: TOON SHADE
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;
@@ -42,9 +43,23 @@
   }
 
   function bg(t) {
-    game.draw.gradient(0, H, [[0, C.bg], [1, C.bg2]]);
-    var pulse = 0.03 + 0.03 * Math.sin(t * 1.4);
-    game.draw.rect(0, 0, W, H, C.lever, pulse * 0.15);
+    game.draw.gradient(0, H, [[0, '#283039'], [0.53, '#403539'], [1, '#1e232b']]);
+    for (var i = 0; i < 5; i++) {
+      var x = 33 + i * 251;
+      var y = H * 0.19 + (i % 2) * 80;
+      game.draw.line(x, y, x, H * 0.87, '#191b23', 43);
+      game.draw.line(x, y, x, H * 0.87, '#674d49', 29);
+      game.draw.line(x - 6, y, x - 6, H * 0.87, '#a0775b', 5);
+      for (var joint = 0; joint < 4; joint++) {
+        game.draw.rect(x - 24, y + joint * 250, 48, 28, '#805d53');
+      }
+    }
+    game.draw.rect(W * 0.23, H * 0.21, W * 0.54, H * 0.40, '#856b52');
+    game.draw.rect(W * 0.25, H * 0.225, W * 0.50, H * 0.37, '#2f2b32');
+    for (var i = 0; i < 8; i++) {
+      var lift = (t * 37 + i * 47) % 400;
+      game.draw.circle(W * 0.84 + Math.sin(i * 2 + t) * 32, H * 0.64 - lift, 3 + i % 3, '#ecb887', 1 - lift / 400);
+    }
   }
 
   function shapeIdxAt(gearIdx) {
@@ -55,34 +70,52 @@
 
   function drawGear(i, locked) {
     var x = GX[i], y = GY[i];
-    game.draw.circle(x, y, 90, C.gearDark);
-    game.draw.circle(x, y, 78, C.gearBase);
-    // spokes rotate for motion read
-    var ang = gearAngle[i];
-    for (var s = 0; s < 6; s++) {
-      var a = ang + s * Math.PI / 3;
-      game.draw.line(x, y, x + Math.cos(a) * 78, y + Math.sin(a) * 78, C.gearDark, 8);
-    }
-    game.draw.rect(x - 60, y - 42, 120, 84, C.frame);
     var idx = shapeIdxAt(i);
-    game.draw.sprite(SHAPES[idx], { '#': locked ? (idx === TARGET_SHAPE ? C.good : C.badc) : C.ink }, x, y, 22, { anchor: 'center' });
+    var active = i === lockedCount && !finished;
+    var rim = locked ? (idx === TARGET_SHAPE ? C.good : C.badc) : active ? '#edb56f' : '#947653';
+    var ang = gearAngle[i];
+    for (var tooth = 0; tooth < 12; tooth++) {
+      var a = ang + tooth * Math.PI / 6;
+      game.draw.line(x + Math.cos(a) * 78, y + Math.sin(a) * 78,
+        x + Math.cos(a) * 108, y + Math.sin(a) * 108, rim, 22);
+    }
+    game.draw.circle(x, y + 5, 95, '#14121c');
+    game.draw.circle(x, y, 93, rim);
+    game.draw.circle(x, y, 77, '#604759');
+    for (var spoke = 0; spoke < 6; spoke++) {
+      var a = ang + spoke * Math.PI / 3;
+      game.draw.line(x, y, x + Math.cos(a) * 76, y + Math.sin(a) * 76, '#c29a72', 8);
+    }
+    game.draw.rect(x - 53, y - 42, 106, 84, '#1c1b28');
+    var match = idx === TARGET_SHAPE;
+    game.draw.sprite(SHAPES[idx], { '#': locked ? rim : active && match ? C.good : C.ink }, x, y, 22, { anchor: 'center' });
+    if (active) txt('▶', x - 155, y, 46, '#edb56f');
+    if (locked && match) txt('✓', x + 159, y, 47, C.good);
   }
 
   function drawLever(charge, held) {
-    game.draw.circle(LEVER_X, LEVER_Y, 60, C.leverDark);
     var h = 60 + charge * 90;
-    game.draw.rect(LEVER_X - 12, LEVER_Y - h, 24, h, held ? C.gold : C.lever);
-    game.draw.circle(LEVER_X, LEVER_Y - h, 26, held ? C.gold : C.lever);
+    game.draw.circle(LEVER_X, LEVER_Y, 70, '#1a1722');
+    game.draw.circle(LEVER_X, LEVER_Y, 54, '#a3886c');
+    game.draw.line(LEVER_X, LEVER_Y, LEVER_X, LEVER_Y - h, '#d8c5a0', 24);
+    game.draw.circle(LEVER_X, LEVER_Y - h, 32, held ? C.gold : C.lever);
+    game.draw.circle(LEVER_X - 9, LEVER_Y - h - 8, 9, '#ffdfa5', 0.7);
+    if (finished || state === S.RESULT) return;
+    var matched = shapeIdxAt(lockedCount) === TARGET_SHAPE;
+    var cue = !held ? '長押しで歯車を回す' : matched ? 'いま離す！' : '印が出るまで長押し';
+    txt(cue, W / 2, H * 0.88, 43, matched && held ? C.good : C.ink);
+    txt('そろえる印', W / 2 - 31, H * 0.172, 34, C.ink);
+    game.draw.sprite(SHAPES[TARGET_SHAPE], { '#': C.good }, W / 2 + 103, H * 0.172, 11, { anchor: 'center' });
   }
 
   var gearAngle, gearLocked, charge, holding, lockedCount, timeLeft, milestoneCalled;
-  var done, endWait, finished, ready, hitStop, shake;
+  var done, endWait, finished, ready, hitStop, pressId;
 
   function initGame() {
     gearAngle = [0, 0.6, 1.2]; gearLocked = [false, false, false];
     charge = 0; holding = false; lockedCount = 0; timeLeft = 15; milestoneCalled = false;
     done = false; endWait = 0; finished = false;
-    ready = 0.8; hitStop = 0; shake = 0;
+    ready = 0.8; hitStop = 0; pressId = null;
   }
 
   function spinGears(dt) {
@@ -111,7 +144,7 @@
       }
       if (lockedCount >= N_GEARS) winRun();
     } else {
-      shake = 0.25; hitStop = 0.3;
+      hitStop = 0.3;
       game.feedback.bad(GX[i], GY[i], { text: 'MISS' });
       game.audio.play('se_bad', 0.4);
       loseRun();
@@ -128,7 +161,7 @@
   }
   function loseRun() {
     if (finished) return;
-    finished = true; ok = false;
+    holding = false; finished = true; ok = false;
     game.audio.play('se_failure', 0.5);
     finish();
   }
@@ -144,22 +177,22 @@
     if (state === S.ATTRACT) { game.audio.play('se_coin'); state = S.PLAYING; initGame(); return; }
     if (state === S.RESULT) { state = S.ATTRACT; initGame(); demo.t = 0; return; }
   });
-  game.onPress(function(x, y) {
-    if (state === S.PLAYING && ready <= 0 && !finished) {
-      holding = true; charge = 0;
+  game.onPress(function(x, y, id) {
+    if (state === S.PLAYING && ready <= 0 && !finished && !holding) {
+      pressId = id; holding = true; charge = 0;
       game.audio.play('se_tap', 0.2);
     }
   });
-  game.onRelease(function() { if (state === S.PLAYING) releaseLever(); });
+  game.onRelease(function(x, y, id) { if (state === S.PLAYING && id === pressId) releaseLever(); });
 
   var demo = { t: 0, gx: LEVER_X, gy: LEVER_Y, press: false };
   function stepDemo(dt) {
     demo.t += dt;
     var cyc = demo.t % 4.4;
-    if (cyc < dt || demo.t <= dt) { initGame(); demo.postFinish = 0; }
+    if (cyc < dt || demo.t <= dt) { initGame(); ready = 0; demo.postFinish = 0; }
     if (finished) {
       demo.postFinish = (demo.postFinish || 0) + dt;
-      if (demo.postFinish > 0.7) { demo.t = 0; initGame(); demo.postFinish = 0; }
+      if (demo.postFinish > 0.7) { demo.t = 0; initGame(); ready = 0; demo.postFinish = 0; }
       demo.press = false;
       return;
     } else {
@@ -215,10 +248,16 @@
       if (ready <= 0) game.audio.play('se_tap');
     } else if (!finished) {
       timeLeft -= dt;
-      if (holding) { charge = Math.min(1, charge + dt * 1.1); spinGears(dt); }
+      if (holding) {
+        var prev = shapeIdxAt(lockedCount);
+        charge = Math.min(1, charge + dt * 1.1);
+        spinGears(dt);
+        if (prev !== TARGET_SHAPE && shapeIdxAt(lockedCount) === TARGET_SHAPE) {
+          game.audio.tone('G5', 0.12, { wave: 'triangle', volume: 0.14 });
+        }
+      }
       if (timeLeft <= 0) { timeLeft = 0; loseRun(); }
     }
-    if (shake > 0) shake -= dt;
 
     bg(game.time.elapsed);
     for (var k = 0; k < N_GEARS; k++) drawGear(k, gearLocked[k]);

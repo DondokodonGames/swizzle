@@ -1,12 +1,13 @@
 // K-DS-0011-street-strum-sync.js
 // ストリートストラム — 曲の拍に合わせて、示された向きに弦をかき鳴らす大道芸
 // 操作: 拍のタイミングで、矢印が示す向き(上/下)に正しくスワイプして弦をかき鳴らす
-// 終わり: 規定回数(10回)正しくかき鳴らせば成功。3回外せば失敗
+// 終わり: 10拍のうち8回以上を正しくかき鳴らせば成功。3回外せば失敗
 // @mechanic: swipe_direction
 // @theme: street_string_busker
 // 世界観: 夜の路上で弦楽器をかき鳴らす大道芸人。曲の拍ごとに示される上下の向きに合わせて弦を弾き、通行人を沸かせる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 正しくかき鳴らせた回数
 // スタイル: NEO-RETRO
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;
@@ -22,6 +23,7 @@
   var GAME_TITLE = 'STREET STRUM';
   var TOTAL = 10;
   var MISS_LIMIT = 3;
+  var TARGET = TOTAL - MISS_LIMIT + 1;
   var INTERVAL = 0.75;
   var WIN_HALF = 0.2;
   var CX = W * 0.5, CY = H * 0.42;
@@ -35,13 +37,18 @@
     game.draw.text(str, x, y, { size: sz, color: color, bold: true, align: align || 'center' });
   }
 
-  var BUSKER_UP = ['..##..', '.####.', '..##..', '.#..#.'];
-  var BUSKER_DOWN = ['..##..', '.####.', '..##..', '.#.#..'];
+  var BUSKER = ['...hhhh...', '..hhhhhh..', '...fef....', '...fff....', '..cccccc..', '.ccccc.fc.', '.c.ccccc..', '...pppp...', '...p..p...', '..hh..hh..'];
+  var BUSKER_PAL = {h:'#392239', f:'#eeb08b', e:'#3b2234', c:'#3b737e', p:'#241e3e'};
 
   function bg() {
     game.draw.gradient(0, H, [[0, C.bg2], [1, C.bg]]);
     for (var i = 0; i < 4; i++) game.draw.rect(W * (0.1 + i * 0.24), H * 0.16, 30, H * 0.4, C.wallEdge, 0.5);
-    for (var j = 0; j < 4; j++) game.draw.line(CX - 140, CY + 60 + j * 20, CX + 140, CY + 60 + j * 20, C.string, 3);
+    for (var row = 0; row < 12; row++) {
+      var y = 335 + row * 65;
+      game.draw.line(0, y, W, y, '#372c49', 4);
+      for (var x = row % 2 * 77; x <= W; x += 154) game.draw.line(x, y, x, y + 65, '#372c49', 3);
+    }
+    game.draw.circle(CX, CY - 50, 340, '#9c527b', 0.18);
   }
 
   var round, hits, misses, clock, beatIdx, dir, resolved, strumFlash, done, endWait, finished, readyIn, hitStop, shake;
@@ -58,14 +65,15 @@
   function nextDir() { dir = Math.random() < 0.5 ? 'up' : 'down'; }
 
   function tryStrum(sw) {
-    if (readyIn > 0 || done || finished || hitStop > 0 || beatIdx >= TOTAL) return;
+    if (readyIn > 0 || done || finished || hitStop > 0 || beatIdx >= TOTAL || resolved) return;
     var bt = beatTime(beatIdx);
     var open = Math.abs(clock - bt) <= WIN_HALF;
     if (open && !resolved && sw === dir) {
       resolved = true; hits++;
       hitStop = 0.08; strumFlash = 0.15;
       game.feedback.good(CX, CY, { text: 'GOOD' });
-      game.audio.play('se_tap', 0.2);
+      var chord = sw === 'up' ? [220, 329.63, 440] : [196, 293.66, 392];
+      for (var note = 0; note < chord.length; note++) game.audio.tone(chord[note], 0.18, { wave: 'triangle', volume: 0.09 });
       if (hits === Math.floor(TOTAL / 2)) { game.fx.popup(hits + ' / ' + TOTAL, CX, CY - 220, { color: C.gold, size: 36 }); game.audio.play('se_milestone', 0.3); }
       if (hits >= TOTAL) { ok = true; finished = true; finish(); }
     } else {
@@ -132,10 +140,19 @@
 
   function drawScene(strumUp) {
     bg();
-    game.draw.sprite(strumUp ? BUSKER_UP : BUSKER_DOWN, { '#': C.accent }, CX, CY - 80, 18, { anchor: 'center' });
+    game.draw.sprite(BUSKER, BUSKER_PAL, CX - 54, CY - 46, 25, { anchor: 'center' });
+    game.draw.circle(CX - 29, CY + 31, 67, '#ba7253');
+    game.draw.circle(CX - 16, CY + 13, 22, '#422640');
+    game.draw.line(CX - 26, CY + 34, CX + 164, CY - 57, '#e5b17e', 25);
+    for (var i = 0; i < 4; i++) game.draw.line(CX - 66, CY + 43 + i * 4, CX + 160, CY - 64 + i * 4, '#f6d99b', 2);
+    var handY = strumUp ? CY - 15 : CY + 36;
+    game.draw.line(CX - 129, CY - 25, CX - 41, handY, '#eeb08b', 19);
     var arrowY = CY + 170;
     game.draw.line(CX, arrowY - (dir === 'up' ? 40 : -40), CX, arrowY + (dir === 'up' ? 40 : -40), C.gold, 10);
-    game.draw.circle(CX, arrowY + (dir === 'up' ? -40 : 40), 16, C.gold);
+    var open = Math.abs(clock - beatTime(beatIdx)) <= WIN_HALF && (state === S.ATTRACT || !resolved);
+    txt(dir === 'up' ? '↑' : '↓', CX, arrowY + 125, 100, open ? '#fff2aa' : '#bf8b9e');
+    if (open) game.draw.line(CX - 54, arrowY + 200, CX + 54, arrowY + 200, '#fff2aa', 10);
+    if (state === S.PLAYING && !finished) txt('矢印が光ったら同じ向きへ', CX, H * 0.85, 49, C.white);
   }
 
   game.onUpdate(function(dt) {
@@ -157,7 +174,7 @@
       drawScene(false);
       txt(ok ? 'CLEAR' : 'GAME OVER', W / 2, H * 0.08, 50, ok ? C.good : C.bad);
       txt(hits + ' / ' + TOTAL, W / 2, H * 0.13, 32, C.gold);
-      if (!ok && TOTAL - hits <= 3) txt('あと' + (TOTAL - hits) + '回!', W / 2, H * 0.18, 26, C.white);
+      if (!ok && TARGET - hits <= 3) txt('あと' + Math.max(1, TARGET - hits) + '回!', W / 2, H * 0.18, 26, C.white);
       if (Math.floor(game.time.elapsed * 2) % 2 === 0) txt('TAP TO CONTINUE', W / 2, H * 0.92, 26, C.white);
       return;
     }

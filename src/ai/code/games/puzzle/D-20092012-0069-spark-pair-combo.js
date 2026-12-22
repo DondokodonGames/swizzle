@@ -7,6 +7,7 @@
 // 世界観: 小さな祭壇に並ぶ4色の光石。隣り合う同色をつなげて消すたび光が弾け、間を置かず消し続けるほど倍率が高まっていく
 // 残るもの: 正誤(CLEAR/GAME OVER) + 消せた回数と最高コンボ倍率
 // スタイル: 8bit HOME
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

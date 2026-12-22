@@ -7,6 +7,7 @@
 // 世界観: 霧の朝の古い城跡、刈りそろえた中庭の芝生の下に眠る昔の古銭や飾りボタンを、見習いの学芸員が探知機の輪を滑らせて聞き分け、開館の鐘までに錆びた空き缶を避けて5つ掘り当てる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 掘り当てた品の数・空き缶を掘った回数・芯で当てた(PERFECT)数
 // スタイル: 90s PRE-RENDER
+// @art-direction: foliage
 
 (function(game) {
   var W = game.canvas.width;

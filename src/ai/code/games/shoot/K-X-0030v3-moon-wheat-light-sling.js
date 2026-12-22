@@ -7,6 +7,7 @@
 // 世界観: 月夜の麦畑で、見回りの少年が杭に据えたおもちゃのゴム投てき器を引き絞り、拍ごとに漂い寄る影の綿雲へ光の球を返して、ほどけた綿雲を蛍の光に変えていく
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・返せた綿雲の数・PERFECT/GOOD/MISS数・最大連続・残りの月明かり
 // スタイル: 70s VECTOR
+// @art-direction: light
 var STYLE = { bg: ['#000000', '#03140c'], main: ['#7dffb0', '#ffe27a', '#b4a8ff'], accent: ['#ff5a7a', '#ffffff'] };
 
 (function (game) {

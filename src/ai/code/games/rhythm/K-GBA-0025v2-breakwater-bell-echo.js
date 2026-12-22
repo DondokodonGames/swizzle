@@ -7,6 +7,7 @@
 // 世界観: 夜明け前の漁村の防波堤で、若い漁師が沖の船の打つ鐘の並びを覚え、浜の鐘で同じ並びを打ち返して帰り船に港の口を知らせる
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・PERFECT/GOOD/MISS数・きれいに返せたラウンド数・最大連続
 // スタイル: 70s MONO
+// @art-direction: water
 
 (function(game) {
   var STYLE = { bg: ['#000000', '#0c0c0c'], main: ['#ffffff', '#b4b4b4', '#5c5c5c'], accent: ['#3cd2ff', '#ffaa2a'] };
@@ -304,6 +305,11 @@
       var sx = (i * 197 + 61) % W, sy = 250 + (i * 83) % (HORIZON - 290);
       game.draw.rect(sx, sy, 6, 6, ink(sy, Math.sin(t * 2.2 + i * 1.3) > 0.2 ? 1 : 2));
     }
+    for (var bluff = 0; bluff < 7; bluff++) {
+      var coastX = 39 + bluff * 49;
+      var crest = HORIZON - 52 + bluff * 5 - (bluff % 3) * 9;
+      game.draw.rect(coastX - 50, crest, 61, HORIZON - crest, '#121b23');
+    }
     // 欠けた月
     game.draw.circle(960, 450, 40, ink(450, 1));
     game.draw.circle(978, 438, 36, STYLE.bg[0]);
@@ -398,6 +404,11 @@
       for (var bx = (row % 2) * 40 - 40; bx < W; bx += 80) game.draw.rect(bx, wy, 66, 18, ink(wy, 2));
     }
     for (var k = 0; k < 7; k++) game.draw.sprite(TETRA, { w: ink(QUAY_Y + 150, 1) }, 70 + k * 160, QUAY_Y + 150 + (k % 2) * 10, 10, { anchor: 'center' });
+    for (var foam = 0; foam < 8; foam++) {
+      var foamX = (foam * 151 + t * 42) % (W + 90) - 45;
+      var foamY = QUAY_Y - 12 - (foam % 3) * 8;
+      game.draw.line(foamX, foamY, foamX + 41, foamY - 3, ink(foamY, 1), 3, 0.48);
+    }
     // 灯台(1拍目で光る)
     var lx = 930, ly = QUAY_Y - 54;
     game.draw.sprite(LIGHT, { l: lightT > 0 ? '#ffffff' : ink(ly, 2), w: ink(ly, 0), g: ink(ly, 2) }, lx, ly, 12, { anchor: 'center' });
@@ -489,6 +500,10 @@
     drawMarks();
     drawBell();
     drawHitFlash();
+    if (state === S.PLAYING && !over && ph.bar < BARS) {
+      label(respOn ? '同じ拍で浜の鐘を打つ' : ph.r >= 2 ? '船の灯りと鐘で拍を覚える' : '沖の鐘が鳴る拍を覚える',
+        W / 2, H * 0.96, 38, '#ffffff');
+    }
   }
 
   function drawResult(showTap) {

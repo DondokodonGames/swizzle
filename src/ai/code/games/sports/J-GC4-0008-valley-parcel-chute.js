@@ -7,6 +7,7 @@
 // 世界観: 山あいの郵便局の見習いが、横風の吹き抜ける谷へ落下傘付きの小包を降ろし、村の広場に白く描かれた受け取り印のど真ん中へ届ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 印の中心からの距離・しのいだ突風数のスコア
 // スタイル: 90s LOW POLY
+// @art-direction: stone
 
 (function (game) {
   var W = game.canvas.width;

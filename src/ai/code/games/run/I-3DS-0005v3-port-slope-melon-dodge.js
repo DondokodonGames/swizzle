@@ -7,6 +7,7 @@
 // 世界観: 坂の多い港町の石畳の急坂で、買い物帰りの少女が、八百屋の荷車からこぼれて跳ねながら転がり落ちてくる西瓜をよけつつ、坂の上の家まで上っていく
 // 残るもの: 正誤(CLEAR/GAME OVER) + 上った段数・かすめた数・残った買い物
 // スタイル: MODERN AD-GAME
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

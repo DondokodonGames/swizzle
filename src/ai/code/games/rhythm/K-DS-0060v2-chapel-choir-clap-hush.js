@@ -7,6 +7,7 @@
 // 世界観: 石造りの教会の聖歌隊の最後列で、いちばん小柄な少年が周りの手拍子に合わせて打ち続け、指揮者の静止の合図にぴたりと止まって、響きが戻る拍で再び手を合わせる
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・PERFECT/GOOD/MISS数・止まり切った回数・戻りの拍を合わせた数
 // スタイル: 90s PRE-RENDER
+// @art-direction: stone
 var STYLE = { bg: ['#0d0a11', '#211924', '#3b2d31'], main: ['#c9a45a', '#8d8895', '#5e1f2c'], accent: ['#ffdf9a', '#ff5a3c'] };
 
 (function(game) {
@@ -463,6 +464,14 @@ var STYLE = { bg: ['#0d0a11', '#211924', '#3b2d31'], main: ['#c9a45a', '#8d8895'
     game.draw.sprite(HAND, pal, 540 - gap + sway, HANDS_Y, sc, { anchor: 'center', flipX: true });
     game.draw.sprite(HAND, pal, 540 + gap + sway, HANDS_Y, sc, { anchor: 'center' });
     if (shut && !stop) game.draw.circle(540, HANDS_Y - 80, 90, C.light, 0.25);
+    if (running && !over) {
+      var beat = Math.floor(songT / SPB);
+      var hush = stopOf(beat) >= 0;
+      var cue = !hush && beat >= 0 && beat < END_BEAT && !res[beat] &&
+        songT - beat * SPB <= GOOD_W && hitStop <= 0;
+      label(hush ? '響きが戻るまで待つ' : cue ? 'いま手拍子' : '歌の拍に合わせてタップ',
+        540, HANDS_Y + 230, 42, cue ? C.light : C.white);
+    }
   }
 
   function drawScene(t) {

@@ -7,6 +7,7 @@
 // 世界観: 夜市の灯り番のコウモリ。灯籠の明るさが揺れ動く中、光の窓に重なった瞬間だけ鐘綱を振り上げて鳴らす
 // 残るもの: 正誤(CLEAR/GAME OVER) + 鳴らせた回数
 // スタイル: 2000s HANDHELD PASTEL
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;
@@ -14,7 +15,7 @@
 
   // 2000s HANDHELD PASTEL: パステル、白縁の丸い形
   var C = {
-    bg: '#ffe9d6', bg2: '#ffd3e8', lantern: '#ffb85c', lanternDark: '#e08a2e',
+    bg: '#292142', bg2: '#754a66', lantern: '#ffb85c', lanternDark: '#e08a2e',
     bat: '#8a6cff', batDark: '#5a42c4', bell: '#ff6ea8', window: '#8effc0', windowDim: '#c8ffe0',
     bad: '#ff5577', good: '#4de89a', gold: '#ffd23d', white: '#ffffff', ink: '#3a1a2a',
   };
@@ -37,12 +38,29 @@
     game.draw.text(str, x, y, { size: sz, color: color, bold: true, align: align || 'center' });
   }
 
-  var BAT_SPRITE = ['#.##.#', '######', '.####.', '..##..'];
+  var BAT_SPRITE = [
+    '......d..d......','.....dbddbd.....','d....dbbbbd....d','ddb..dbebbd..bdd',
+    'dbbbddbbbbddbbbd','dbppbdbbbbdppbbd','..ddd.bbbb.ddd..','......dbbd......',
+    '......p..p......'
+  ];
 
   function bg() {
     game.draw.gradient(0, H, [[0, C.bg], [1, C.bg2]]);
-    game.draw.circle(W * 0.15, H * 0.14, 40, C.lantern, 0.7);
-    game.draw.circle(W * 0.85, H * 0.14, 40, C.lantern, 0.7);
+    game.draw.line(0, 295, W, 295, '#1b172f', 9);
+    for (var lamp = 0; lamp < 7; lamp++) {
+      var x = 72 + lamp * 157;
+      game.draw.line(x, 295, x, 333, C.ink, 6);
+      game.draw.circle(x, 362, 65, C.lantern, 0.11);
+      game.draw.circle(x, 362, 31, C.lantern);
+      game.draw.line(x - 11, 340, x - 11, 384, C.lanternDark, 4);
+    }
+    for (var stall = 0; stall < 5; stall++) {
+      var sx = stall * 245 - 56, sy = 1230 + (stall % 2) * 50;
+      game.draw.rect(sx, sy, 205, 260, '#372742');
+      game.draw.rect(sx - 20, sy, 245, 36, stall % 2 ? '#985a73' : '#a46a68');
+      game.draw.rect(sx + 35, sy + 85, 135, 88, '#d59e79', 0.67);
+    }
+    game.draw.rect(0, 1500, W, 420, '#30263e');
   }
 
   function newRound() {
@@ -62,18 +80,19 @@
   }
 
   function resolveSwipe() {
-    if (!rnd || rnd.resolved || ready > 0 || done || finished) return;
+    if (!rnd || rnd.resolved || ready > 0 || hitStop > 0 || done || finished) return;
     var m = markerPos(rnd.t);
     var inWindow = Math.abs(m - rnd.center) <= rnd.half;
     rnd.resolved = true;
     var y = GAUGE_Y0 + (GAUGE_Y1 - GAUGE_Y0) * m;
     hitStop = inWindow ? 0.12 : 0.3;
-    batLift = -40;
+    batLift = -92;
     if (inWindow) {
       rung++;
       game.feedback.good(CX, y, { text: 'RING', color: C.good });
       game.fx.burst(CX, y, { color: C.gold, count: 16, speed: 320 });
-      game.audio.play('se_good', 0.4);
+      game.audio.tone(523 + rung * 46, 0.40, { wave: 'sine', volume: 0.23 });
+      game.audio.tone(1051 + rung * 98, 0.20, { wave: 'triangle', volume: 0.12 });
       if (rung === Math.ceil(TOTAL / 2)) {
         game.fx.popup('HALFWAY!', CX, H * 0.2, { color: C.gold, size: 40 });
         game.audio.play('se_milestone', 0.5);
@@ -111,15 +130,18 @@
     game.draw.line(CX, GAUGE_Y0, CX, GAUGE_Y1, C.windowDim, 22);
     var wy0 = GAUGE_Y0 + (GAUGE_Y1 - GAUGE_Y0) * (r.center - r.half);
     var wy1 = GAUGE_Y0 + (GAUGE_Y1 - GAUGE_Y0) * (r.center + r.half);
-    game.draw.line(CX, wy0, CX, wy1, C.window, 26);
+    game.draw.rect(CX - 70, wy1, 140, wy0 - wy1, '#315a50', 0.85);
+    game.draw.line(CX - 70, wy1, CX + 70, wy1, C.window, 8);
+    game.draw.line(CX - 70, wy0, CX + 70, wy0, C.window, 8);
     var m = markerPos(r.t);
     var my = GAUGE_Y0 + (GAUGE_Y1 - GAUGE_Y0) * m;
-    game.draw.circle(CX, my, 22, C.bell);
+    game.draw.circle(CX, my, 28, Math.abs(m - r.center) <= r.half ? C.window : C.bell);
     game.draw.circle(CX, my, 14, C.white);
   }
 
   function drawBat(lift) {
-    game.draw.sprite(BAT_SPRITE, { '#': C.bat }, CX, H * 0.82 + lift, 22, { anchor: 'center' });
+    game.draw.line(CX + 145, GAUGE_Y0 + 32, CX + 145, H * 0.82 - 31 + lift, '#efbb81', 11);
+    game.draw.sprite(BAT_SPRITE, { d: '#221b3b', b: '#a294e9', e: '#fff4e1', p: '#d37ba8' }, CX, H * 0.82 + lift, 24, { anchor: 'center' });
   }
 
   var demo = { t: 0, gx: CX, gy: H * 0.82, press: false, r: null };
@@ -149,7 +171,7 @@
       drawGauge(rnd);
       drawBat(0);
       game.draw.hand(demo.gx, demo.gy, { press: demo.press, scale: 15 });
-      txt(GAME_TITLE, W / 2, H * 0.08, 42, C.ink);
+      txt(GAME_TITLE, W / 2, H * 0.08, 42, C.white);
       txt('BEST ' + (game.best > 0 ? game.best : '-'), W / 2, H * 0.12, 24, C.bat);
       if (Math.floor(game.time.elapsed * 1.8) % 2 === 0) {
         txt('► 100円 投入 ◄', W / 2, H * 0.94, 38, C.bat);
@@ -197,8 +219,9 @@
     bg();
     if (!finished) drawGauge(rnd);
     drawBat(batLift);
+    if (!finished && ready <= 0) txt('光が枠に入ったら上へスワイプ', CX, H * 0.94, 48, C.white);
 
-    txt(rung + ' / ' + TOTAL, W / 2, H * 0.06, 32, C.ink);
+    txt(rung + ' / ' + TOTAL, W / 2, H * 0.06, 48, C.white);
     game.draw.rect(60, 150, W - 120, 16, C.ink, 0.2);
     game.draw.rect(60, 150, (W - 120) * (rung / TOTAL), 16, C.bat);
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.45, 56, C.bat);

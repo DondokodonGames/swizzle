@@ -1,12 +1,13 @@
 // I-Wii-0002-crosswind-arrow-judge.js
 // 横風矢読み — 横に構えた弓を風向きの合図で判断し、正しい的ゾーンをタップして射る
 // 操作: 吹き流しが示す風向きを見て、風上側にずれた的ゾーン(左/中/右)を選んでタップする
-// 終わり: 規定本数(5本)全てで正しいゾーンを選べれば成功。1本でも外せば失敗
+// 終わり: 規定本数(5本)全てで正しいゾーンを選べれば成功。1本でも外せば失敗。開始から26秒で時間切れ
 // @mechanic: judge
 // @theme: cliffside_archery_range
 // 世界観: 崖の上の弓場。弓を横に構えた射手が、揺れる吹き流しで風向きを読み、狙うべき的を瞬時に判断する
 // 残るもの: 正誤(CLEAR/GAME OVER) + 命中本数
 // スタイル: 70s VECTOR
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;
@@ -58,7 +59,11 @@
     return { wind: w, answerZone: windToZone(w) };
   }
 
+  var ROUND_DEADLINE = 26;
+  var roundTimeLeft;
+
   function initGame() {
+    roundTimeLeft = ROUND_DEADLINE;
     hits = 0; done = false; endWait = 0; finished = false;
     ready = 0.8; hitStop = 0; shake = 0; milestoneShown = false;
     var r = newRound(); wind = r.wind; answerZone = r.answerZone;
@@ -173,6 +178,10 @@
       return;
     }
 
+    if (!done) {
+      roundTimeLeft = Math.max(0, roundTimeLeft - dt);
+      if (roundTimeLeft === 0) { ok = false; finish(); }
+    }
     if (done) {
       endWait -= dt;
       if (endWait <= 0) {
@@ -199,6 +208,8 @@
     txt(hits + ' / ' + TOTAL, W / 2, H * 0.06, 32, C.white);
     game.draw.rect(60, 150, W - 120, 16, C.cliff, 0.4);
     game.draw.rect(60, 150, (W - 120) * (hits / TOTAL), 16, C.gold);
+    game.draw.rect(52, 16, W - 104, 9, '#182032', 0.6);
+    game.draw.rect(52, 16, (W - 104) * roundTimeLeft / ROUND_DEADLINE, 9, roundTimeLeft <= 5 ? '#f57377' : '#cde9e8');
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.36, 56, C.gold);
   });
 

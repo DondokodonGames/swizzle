@@ -7,6 +7,7 @@
 // 世界観: 冬の牧場の朝、凍った水桶の縁に降りたカラスが、三拍子の一拍目ごとにくちばしで氷をつつき、縁のつららの数ぴったりで氷を割って水を飲み、隣の桶へ渡っていく
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・ぴったり割った桶の数・PERFECT/GOOD/MISS数・最大連続
 // スタイル: PIXEL HD
+// @art-direction: ice
 var STYLE = { bg: ['#9ec9ef', '#f7d9c4'], main: ['#1d1b2e', '#a7e3ff', '#8a5a3a'], accent: ['#ffd860', '#ff6a4a'] };
 
 (function(game) {
@@ -314,13 +315,13 @@ var STYLE = { bg: ['#9ec9ef', '#f7d9c4'], main: ['#1d1b2e', '#a7e3ff', '#8a5a3a'
   }
 
   // ---- 入力: 押す=振りかぶる / 離す=打ち付ける ----
-  game.onPress(function(x, y) {
-    if (state !== S.PLAYING || over || y < 230) return;
-    pressing = true; pressT = songT;
+  game.onPress(function(x, y, id) {
+    if (state !== S.PLAYING || over || pressing || y < 230) return;
+    pressing = { id: id }; pressT = songT;
     if (readyT <= 0) game.audio.tone(440, 0.04, { wave: 'triangle', volume: 0.03, slide: 200 });
   });
-  game.onRelease(function(x, y) {
-    if (state !== S.PLAYING || !pressing) return;
+  game.onRelease(function(x, y, id) {
+    if (state !== S.PLAYING || !pressing || pressing.id !== id) return;
     pressing = false;
     if (over || readyT > 0 || !running) return;
     var t = songT - pressT < TAP_MAX ? pressT : songT;
@@ -498,11 +499,13 @@ var STYLE = { bg: ['#9ec9ef', '#f7d9c4'], main: ['#1d1b2e', '#a7e3ff', '#8a5a3a'
     var pos = songT / SPB - bar * 3;
     var k = curTrough(bar), tr = k >= 0 ? troughs[k] : null;
     var xs = [300, 610, 820], rs = [96, 52, 52];
-    var nextBar = songT - bar * BAR > OFF_W ? bar + 1 : bar;
+    var nextBar = songT - bar * BAR > GOOD_W ? bar + 1 : bar;
+    var slot = slots.find(function(s) { return Math.abs(songT - s.t) <= GOOD_W; });
+    var peck = running && !over && hitStop <= 0 && slot && !slot.res && !troughs[slot.k].broken;
     var kn = curTrough(nextBar), trn = kn >= 0 ? troughs[kn] : null;
     var danger = !!(trn && trn.broken);
     for (var i = 0; i < 3; i++) {
-      var now = running && beatN === bar * 3 + i;
+      var now = running && (i === 0 && peck || beatN === bar * 3 + i);
       var col = i === 0 ? (danger ? WARN : SUN) : ICE;
       game.draw.circle(xs[i] + 6, LAMP_Y + 8, rs[i], '#7a8aa8', 0.5);
       game.draw.circle(xs[i], LAMP_Y, rs[i], INK);
@@ -512,7 +515,7 @@ var STYLE = { bg: ['#9ec9ef', '#f7d9c4'], main: ['#1d1b2e', '#a7e3ff', '#8a5a3a'
     }
     // 次の一拍目へ閉じていく輪
     if (running) {
-      var lead = (bar + 1) * BAR - songT;
+      var lead = peck ? 0 : nextBar * BAR - songT;
       var lk = clamp(lead / BAR, 0, 1);
       ring(xs[0], LAMP_Y, rs[0] + lk * 180, danger ? WARN : SUN, 6);
     }
@@ -526,6 +529,11 @@ var STYLE = { bg: ['#9ec9ef', '#f7d9c4'], main: ['#1d1b2e', '#a7e3ff', '#8a5a3a'
     if (running && pos >= 0 && pos < 3) {
       var px = pos < 1 ? lerp(xs[0], xs[1], pos) : (pos < 2 ? lerp(xs[1], xs[2], pos - 1) : lerp(xs[2], 1000, pos - 2));
       game.draw.rect(px - 4, LAMP_Y + 120, 8, 40, INK);
+    }
+    if (running && !over) {
+      var hint = danger ? '氷が割れた · 水を飲む間は待つ' :
+        peck ? 'いまつつく' : '三拍子の1拍目にだけつつく';
+      label(hint, W / 2, 1830, 41, peck ? INK : '#334260');
     }
     if (tr) for (var f = 0; f < tr.n; f++) game.draw.sprite(ICICLE, f < tr.rem ? ICI_PAL : { h: '#7a8aa8', i: '#7a8aa8' }, 140 + f * 50, 1860, 6, { anchor: 'center' });
   }

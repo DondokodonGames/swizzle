@@ -7,6 +7,7 @@
 // 世界観: 霧の晴れた高原のベリー摘み農園で、麦わら帽子の摘み手が、裏拍ごとに茂みからこぼれ落ちる5種の実を、拾い上げては種類ごとの5つのかごへ振り分けていく
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・PERFECT/GOOD/MISS数・最大コンボ・かごごとの粒数
 // スタイル: 8bit HANDHELD
+// @art-direction: wood
 var STYLE = { bg: ['#9bbc0f', '#8bac0f'], main: ['#0f380f', '#306230', '#8bac0f'], accent: ['#9bbc0f', '#0f380f'] };
 
 (function(game) {
@@ -211,7 +212,8 @@ var STYLE = { bg: ['#9bbc0f', '#8bac0f'], main: ['#0f380f', '#306230', '#8bac0f'
     if (w === 'PERFECT') perfects++; else goods++;
     if (demoMode) game.fx.popup(w, BX(c), MOUTH_Y - 160, { color: D0, size: 50 });
     else game.feedback.good(BX(c), MOUTH_Y - 160, { text: w, color: D0, size: w === 'PERFECT' ? 56 : 46, count: 12, volume: 0.15 });
-    sfx(['G5', 'A5', 'B5', 'D6', 'E6'][c], 0.16, { wave: 'square', volume: 0.06 });
+    sfx(['G5', 'A5', 'B5', 'D6', 'E6'][c], 0.19, { wave: 'triangle', volume: 0.09 });
+    sfx(210, 0.065, { wave: 'sine', volume: 0.08, slide: -98 });
     if (!demoMode && combo === 5 && !milestone) {
       milestone = true;
       game.audio.play('se_milestone', 0.5);
@@ -310,6 +312,13 @@ var STYLE = { bg: ['#9bbc0f', '#8bac0f'], main: ['#0f380f', '#306230', '#8bac0f'
       for (var l = 0; l < 6; l++) game.draw.rect(bx - 110 + l * 40 + sway, BUSH_Y - 120 + (l % 3) * 40, 16, 8, D2);
       game.draw.rect(bx - 12, BUSH_Y + 60, 24, 70, D0);
     }
+    for (var stalk = 0; stalk < 24; stalk++) {
+      var gx = (stalk * 127) % W;
+      var gy = 615 + (stalk * 167) % 415;
+      var bend = Math.sin(t * 1.8 + stalk) * 9;
+      game.draw.line(gx, gy, gx + bend, gy - 40, D1, 3, 0.6);
+      game.draw.circle(gx + bend, gy - 40, 5, D3, 0.7);
+    }
     // 布
     game.draw.rect(70, LAND_Y - 40, W - 140, 130, D3);
     for (var c = 0; c < 9; c++) game.draw.rect(90 + c * 104, LAND_Y - 40, 6, 130, D2, 0.6);
@@ -372,7 +381,12 @@ var STYLE = { bg: ['#9bbc0f', '#8bac0f'], main: ['#0f380f', '#306230', '#8bac0f'
       var glow = held && hoverC === i;
       game.draw.rect(x - hw, MOUTH_Y, BASKET_W, 200, D1);
       for (var r = 0; r < 5; r++) game.draw.rect(x - hw, MOUTH_Y + 20 + r * 38, BASKET_W, 6, D0, 0.7);
-      for (var c = 0; c < 4; c++) game.draw.rect(x - hw + 22 + c * 46, MOUTH_Y, 6, 200, D0, 0.4);
+      for (var row = 0; row < 5; row++) {
+        for (var strand = 0; strand < 7; strand++) {
+          var sx = x - hw + strand * 26 + row % 2 * 12;
+          game.draw.line(sx, MOUTH_Y + row * 39 + 8, sx + 8, MOUTH_Y + row * 39 + 26, D0, 4, 0.52);
+        }
+      }
       // 札(このかごに入れる実)
       game.draw.rect(x - 56, MOUTH_Y + 46, 112, 112, D3);
       game.draw.rect(x - 56, MOUTH_Y + 46, 112, 6, D0);
@@ -417,6 +431,11 @@ var STYLE = { bg: ['#9bbc0f', '#8bac0f'], main: ['#0f380f', '#306230', '#8bac0f'
     drawBeatLamps();
     drawBaskets();
     drawBerries();
+    if (state === S.PLAYING && !over) {
+      var inTime = held && Math.abs(songT - held.dueT) <= GOOD_W;
+      var cue = !held ? '実をつまんで 同じ札のかごへ' : inTime ? '今！ 指を離す' : 'ふたが開くまで待つ';
+      label(cue, W / 2, H - 52, 40, inTime ? D3 : D0);
+    }
   }
 
   function drawHud() {

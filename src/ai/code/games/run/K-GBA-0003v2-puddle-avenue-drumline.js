@@ -7,6 +7,7 @@
 // 世界観: 雨上がりの並木道を行進する鼓笛隊の最後尾で、小太鼓を抱えた新入りが拍ごとに一歩ずつ進み、水たまりを跳び越えて列から遅れずについて行く
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・PERFECT/GOOD/MISS数・最大コンボ
 // スタイル: NEO-RETRO
+// @art-direction: water
 
 (function (game) {
   var W = game.canvas.width;

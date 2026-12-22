@@ -1,12 +1,13 @@
 // GH-PS-0123-runway-land.js
 // ランウェイランド — 滑走路にまっすぐ降りる。速度と高度を合わせる
 // 操作: 押して高度を上げる、離すと下がる。速度は一定。ゲージ2本を着地帯に収めてタップで着陸
-// 終わり: 2本とも帯の中で着陸すれば成功。外れれば失敗
+// 終わり: 2本とも帯の中で着陸すれば成功。外れれば失敗。開始から26秒で時間切れ
 // @mechanic: hold_duration
 // @theme: dusk_runway
 // 世界観: 夕暮れの滑走路。高度計と速度計、2本のゲージが揺れる。両方が帯の中に収まった時だけ着陸できる
 // 残るもの: 正誤(CLEAR/GAME OVER) + どれだけずれたか
 // スタイル: HD POST 3D
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;   // 1080
@@ -61,7 +62,11 @@
   }
 
   var zonePopped = false;
+  var ROUND_DEADLINE = 26;
+  var roundTimeLeft;
+
   function initGame() {
+    roundTimeLeft = ROUND_DEADLINE;
     altitude = 0.5; pressing = false; landed = false; zonePopped = false;
     done = false; endWait = 0; finished = false;
     ready = 0.8; hitStop = 0; shake = 0;
@@ -130,6 +135,10 @@
     }
 
     // ── PLAYING ──
+    if (!done) {
+      roundTimeLeft = Math.max(0, roundTimeLeft - dt);
+      if (roundTimeLeft === 0) { ok = false; finish(); }
+    }
     if (done) {
       endWait -= dt;
       if (endWait <= 0) {
@@ -155,6 +164,8 @@
     drawGauge();
 
     txt(Math.round(altitude * 100) + ' / ' + 100, W / 2, H * 0.24, 34, C.white);
+    game.draw.rect(52, 16, W - 104, 9, '#182032', 0.6);
+    game.draw.rect(52, 16, (W - 104) * roundTimeLeft / ROUND_DEADLINE, 9, roundTimeLeft <= 5 ? '#f57377' : '#cde9e8');
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.90, 54, C.gold);
   });
 

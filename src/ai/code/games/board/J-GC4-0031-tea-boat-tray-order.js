@@ -7,6 +7,7 @@
 // 世界観: 朝の水上市場で、茶舟の看板娘が岸から次々差し出される注文札を読み、団子や饅頭を漆のお盆の枠に札の順どおり並べて、竿の先の客へ手早く届ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 届けた注文数・置いた菓子の数・置き間違い数
 // スタイル: SKEUOMORPH
+// @art-direction: water
 
 (function (game) {
   var W = game.canvas.width;

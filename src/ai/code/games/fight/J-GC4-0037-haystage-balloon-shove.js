@@ -7,6 +7,7 @@
 // 世界観: 春祭りの夜明け、丘の丸い干し草台で眠る子羊の上に祭りの巨大紙風船がふわふわ降りてくる。見張り番は風船を突いて落下点をずらし、台の外の草地へ流し続ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 押し出した風船の数・残りハート
 // スタイル: 2000s HANDHELD PASTEL
+// @art-direction: water
 
 (function(game) {
   var W = game.canvas.width;

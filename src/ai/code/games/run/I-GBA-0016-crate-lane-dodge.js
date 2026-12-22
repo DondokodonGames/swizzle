@@ -7,6 +7,7 @@
 // 世界観: 倉庫の搬入通路。頭上のコンベアから木箱が連続で落ちてくる中、台車係が轢かれないようレーンを渡り歩く
 // 残るもの: 正誤(CLEAR/GAME OVER) + かわした個数
 // スタイル: 8bit HANDHELD
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;

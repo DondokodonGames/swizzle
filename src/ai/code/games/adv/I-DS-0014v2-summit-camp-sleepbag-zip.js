@@ -7,6 +7,7 @@
 // 世界観: 冬山の稜線のテント場で、登山者がかじかんだ指で寝袋のジッパーを連打で引き上げ、吹き込む寒気から身を守る
 // 残るもの: 正誤(CLEAR/GAME OVER) + 閉じた割合%・連打数・最高連打速度
 // スタイル: 90s BIG SPRITE
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

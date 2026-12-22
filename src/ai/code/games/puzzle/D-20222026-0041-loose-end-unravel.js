@@ -7,6 +7,7 @@
 // 世界観: 荷造り場で絡んだ結び目を任された係が、今だけ緩んでいる端をその都度見つけ出し、順につまんで引き抜いてほどく
 // 残るもの: 正誤(CLEAR/GAME OVER) + 引き抜いた数
 // スタイル: 8bit HOME
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

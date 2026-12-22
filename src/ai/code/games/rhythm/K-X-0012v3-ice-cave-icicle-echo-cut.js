@@ -7,6 +7,7 @@
 // 世界観: 青く凍った洞窟の奥の作業場で、見習いのつらら職人が、天井と壁と床から8方向に伸びるつららを、親方が一小節で見せた氷挽き鋸の向きどおりに次の小節で切り落とし、氷細工の材料を集める
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・切り落とした本数・PERFECT/GOOD/MISS数・向き違いの数・最大コンボ
 // スタイル: TOON SHADE
+// @art-direction: ice
 var STYLE = { bg: ['#14234a', '#1f3c74', '#2f5e9e'], main: ['#d6f6ff', '#6cbfe6', '#ffc94a'], accent: ['#ff6a4a', '#101828'] };
 
 (function (game) {
@@ -171,6 +172,7 @@ var STYLE = { bg: ['#14234a', '#1f3c74', '#2f5e9e'], main: ['#d6f6ff', '#6cbfe6'
     if (!demoMode) game.feedback.good(p.x, p.y, { text: '+' + pts, color: perfect ? C.gold : C.ice, count: perfect ? 14 : 8, volume: 0.45 });
     else game.fx.burst(p.x, p.y, { color: C.ice, count: 10, speed: 320 });
     sfx(ORI_NOTE[c.ori], 0.18, { wave: 'triangle', volume: 0.12 });
+    sfx(2160, 0.09, { wave: 'sine', volume: 0.065, slide: -740 });
     if (!demoMode && !mile && cutOk >= 5) {
       mile = true;
       game.audio.play('se_milestone', 0.45);
@@ -376,6 +378,14 @@ var STYLE = { bg: ['#14234a', '#1f3c74', '#2f5e9e'], main: ['#d6f6ff', '#6cbfe6'
     game.draw.circle(CX, CY, R_WALL + 6, C.ink);
     game.draw.circle(CX, CY, R_WALL, C.floor);
     game.draw.circle(CX + 60, CY + 60, R_WALL - 70, C.floorShade);
+    for (var facet = 0; facet < 16; facet++) {
+      var fa = facet * Math.PI / 8 + 0.08;
+      var fb = fa + 0.17;
+      var inner = R_WALL + 15;
+      var outer = R_WALL + 58;
+      game.draw.line(CX + Math.cos(fa) * inner, CY + Math.sin(fa) * inner, CX + Math.cos(fb) * outer, CY + Math.sin(fb) * outer, C.ice, 7, 0.45);
+      game.draw.line(CX + Math.cos(fb) * outer, CY + Math.sin(fb) * outer, CX + Math.cos(fb + 0.14) * (outer - 12), CY + Math.sin(fb + 0.14) * (outer - 12), C.white, 4, 0.42);
+    }
     // 切り口の輪(拍で脈打つ)
     var rp = R_CUT + beatPulse * 8;
     for (var k = 0; k < 56; k++) {
@@ -480,7 +490,7 @@ var STYLE = { bg: ['#14234a', '#1f3c74', '#2f5e9e'], main: ['#d6f6ff', '#6cbfe6'
         var hide = lastPair && !isCall;
         var ra = ORI_ANG[c.ori] * Math.PI / 180, dx = Math.cos(ra) * 44, dy = Math.sin(ra) * 44;
         if (hide) {
-          game.draw.line(x - dx, y - dy, x + dx, y + dy, C.master, 4);
+          game.draw.rect(x - 42, y - 25, 84, 50, C.white, 0.75);
           for (var f = 0; f < 6; f++) game.draw.circle(x - 40 + f * 16, y - 20 + (f % 2) * 30, 14, C.white);
         } else {
           game.draw.line(x - dx, y - dy, x + dx, y + dy, C.ink, 22);
@@ -552,6 +562,11 @@ var STYLE = { bg: ['#14234a', '#1f3c74', '#2f5e9e'], main: ['#d6f6ff', '#6cbfe6'
     drawIcicles();
     drawTop();
     drawBottom();
+    if (state === S.PLAYING && !over) {
+      var bar = curBarOf(songT);
+      var cue = bar % 2 === 0 ? '親方の線を覚える' : '輪が閉じたら同じ向きになぞる';
+      txt(cue, W / 2, H - 45, 42, bar % 2 === 0 ? C.ice : C.gold);
+    }
     if (judgeT > 0) txt(judgeW, judgeX, judgeY, judgeW === 'MISS' ? 66 : 58, judgeW === 'MISS' ? C.red : (judgeW === 'PERFECT' ? C.gold : C.ice));
   }
 

@@ -7,6 +7,7 @@
 // 世界観: 光の届かない深海を行く潜水士。ガイドが打つソナーの拍だけを頼りに、姿は見えぬまま歩調を合わせて進む
 // 残るもの: 正誤(CLEAR/GAME OVER) + ズレずに合わせられた拍数
 // スタイル: SKEUOMORPH
+// @art-direction: water
 
 (function(game) {
   var W = game.canvas.width;
@@ -29,58 +30,82 @@
   var state = S.ATTRACT;
   var ok = false;
 
-  var solved, done, endWait, finished, beatT, beatIdx, waitingTap, resolvedThisBeat;
-  var ready, hitStop, shake;
+  var solved, done, endWait, finished, beatT, resolvedThisBeat;
+  var ready, echoT;
 
   function txt(str, x, y, sz, color, align) {
     game.draw.text(str, x + 2, y + 3, { size: sz, color: C.ink, bold: true, align: align || 'center' });
     game.draw.text(str, x, y, { size: sz, color: color, bold: true, align: align || 'center' });
   }
 
-  var DIVER = ['.####.', '######', '.####.', '..##..', '.#..#.'];
+  var DIVER = ['...hhhh...', '..hggggh..', '..hggggh..', '...hhhh...', '..jjjjjj..', '.jjjjjjjj.', 'jj.jjjj.jj', '...jjjj...', '..jj..jj..', '.bbb..bbb.'];
 
   function bg() {
-    game.draw.gradient(0, H, [[0, C.bg2], [1, C.bg]]);
-    game.draw.circle(CX, CY, 300, C.panel, 0.5);
-    game.draw.circle(CX, CY, 300, C.panelEdge, 0.9);
-    game.draw.circle(CX, CY, 260, C.dial, 0.9);
+    game.draw.gradient(0, H, [[0, '#111e2a'], [0.55, '#082633'], [1, '#080f15']]);
+    for (var i = 0; i < 24; i++) {
+      var x = i * 46, y = H * 0.70 + Math.sin(i * 0.91) * 61 + (i * 21) % 112;
+      game.draw.rect(x, y, 47, H - y, '#132930');
+      game.draw.rect(x, y, 47, 8, '#263d42');
+    }
+    game.draw.circle(CX, CY, 309, '#101921');
+    game.draw.circle(CX, CY, 299, '#485964');
+    game.draw.circle(CX, CY, 280, '#0a1823');
+    game.draw.circle(CX, CY, 255, '#143b45');
+    game.draw.circle(CX, CY, 248, C.dial);
+    for (var tick = 0; tick < 12; tick++) {
+      var a = tick * Math.PI / 6;
+      game.draw.line(CX + 233 * Math.cos(a), CY + 233 * Math.sin(a), CX + 249 * Math.cos(a), CY + 249 * Math.sin(a), '#41616b', 4);
+    }
+    game.draw.line(CX - 235, CY, CX + 235, CY, '#204550', 3);
+    game.draw.line(CX, CY - 235, CX, CY + 235, '#204550', 3);
     var bob = Math.sin(game.time.elapsed * 2.4) * 10;
-    game.draw.sprite(DIVER, { '#': C.glow }, CX, CY + 420 + bob, 16, { anchor: 'center' });
+    var dy = CY + 470 + bob;
+    game.draw.line(CX - 106, dy - 82, CX - 58, dy - 62, '#324953', 23);
+    game.draw.sprite(DIVER, {h:'#775a46',g:'#4c8993',j:'#454f56',b:'#293842'}, CX, dy, 20, { anchor: 'center' });
+    for (var bubble = 0; bubble < 5; bubble++) {
+      var rise = (game.time.elapsed * 54 + bubble * 44) % 221;
+      game.draw.circle(CX + 66 + rise * 0.34, dy - 75 - rise, 6 + bubble % 3 * 3, '#536c7a', 0.30);
+    }
+  }
+
+  function drawEcho() {
+    if (echoT <= 0) return;
+    var age = 1 - echoT / 0.38;
+    game.draw.circle(CX, CY, 18 + age * 216, C.glow, 0.14 * (1 - age));
+    game.draw.circle(CX, CY, 18 + age * 128, C.glow, 0.20 * (1 - age));
   }
 
   function pulseBeat() {
-    game.audio.tone(520, 0.15, { wave: 'sine', volume: 0.3 });
-    game.fx.flash('#0a2030', 0.06);
+    echoT = 0.38;
+    if (state !== S.PLAYING) return;
+    game.audio.tone(540, 0.15, { wave: 'sine', volume: 0.30 });
+    game.audio.tone(1080, 0.05, { wave: 'sine', volume: 0.08 });
   }
 
   function initGame() {
     solved = 0; done = false; endWait = 0; finished = false;
-    ready = 0.8; hitStop = 0; shake = 0; beatT = 0; beatIdx = 0; waitingTap = false; resolvedThisBeat = false;
+    ready = 0.8; echoT = 0; beatT = -BEAT_INTERVAL / 2; resolvedThisBeat = false;
+  }
+
+  function miss() {
+    game.feedback.bad(CX, CY, { text: 'MISS' });
+    ok = false; finished = true; finish();
   }
 
   function resolveTap() {
-    if (ready > 0 || done || finished || !waitingTap || resolvedThisBeat) return;
+    if (state !== S.PLAYING || ready > 0 || done || finished) return;
+    if (Math.abs(beatT) > WINDOW_SEC) { miss(); return; }
+    if (resolvedThisBeat) return;
     resolvedThisBeat = true;
-    var dist = Math.abs(beatT);
-    if (dist <= WINDOW_SEC) {
-      solved++; hitStop = 0.06;
-      game.feedback.good(CX, CY, { text: 'GOOD', color: C.good });
-      game.fx.burst(CX, CY, { color: C.gold, count: 12, speed: 260 });
-      game.audio.play('se_good', 0.3);
-      if (solved === Math.ceil(TOTAL / 2)) game.fx.popup('HALFWAY!', CX, CY - 340, { color: C.gold, size: 40 });
-      if (solved >= TOTAL) { ok = true; finished = true; finish(); }
-    } else {
-      hitStop = 0.35; shake = 0.3;
-      game.feedback.bad(CX, CY, { text: 'MISS' });
-      game.audio.play('se_bad', 0.4);
-      ok = false; finished = true; finish();
-    }
+    solved++;
+    game.feedback.good(CX, CY, { text: 'GOOD', color: C.good, volume: 0.12 });
+    game.audio.tone(245, 0.11, { wave: 'triangle', volume: 0.16 });
   }
 
-  game.onTap(function(x, y) {
+  game.onPress(resolveTap);
+  game.onTap(function() {
     if (state === S.ATTRACT) { game.audio.play('se_coin'); state = S.PLAYING; initGame(); return; }
-    if (state === S.RESULT) { state = S.ATTRACT; initGame(); demo.t = 0; return; }
-    if (state === S.PLAYING) resolveTap();
+    if (state === S.RESULT) { state = S.ATTRACT; initGame(); demo.nt = 0; }
   });
 
   function finish() {
@@ -100,19 +125,21 @@
       pulseBeat();
       demo.press = true;
       game.feedback.good(CX, CY, { text: 'GOOD', color: C.good });
-      game.audio.play('se_good', 0.18);
     } else if (demo.nt < BEAT_INTERVAL - 0.15) {
       demo.press = false;
     }
   }
 
   game.onUpdate(function(dt) {
+    echoT = Math.max(0, echoT - dt);
     if (state === S.ATTRACT) {
       bg();
       stepDemo(dt);
+      drawEcho();
       var needleAng = -Math.PI / 2 + (1 - Math.min(1, demo.nt / BEAT_INTERVAL)) * Math.PI * 1.6 - Math.PI * 0.8;
       game.draw.line(CX, CY, CX + Math.cos(needleAng) * 180, CY + Math.sin(needleAng) * 180, C.needle, 8);
       game.draw.hand(demo.gx, demo.gy, { press: demo.press, scale: 15 });
+      txt('ソナーの音に合わせて押す', CX, H * 0.88, 40, C.white);
       txt(GAME_TITLE, W / 2, H * 0.08, 42, C.white);
       txt('BEST ' + (game.best > 0 ? game.best : '-'), W / 2, H * 0.12, 24, C.gold);
       if (Math.floor(game.time.elapsed * 1.8) % 2 === 0) {
@@ -139,34 +166,21 @@
         if (ok) game.end.success(solved * 15, { solved: solved, total: TOTAL });
         else game.end.failure({ solved: solved, total: TOTAL });
       }
-    } else if (hitStop > 0) {
-      hitStop -= dt;
     } else if (ready > 0) {
       ready -= dt;
-      if (ready <= 0) { beatT = -BEAT_INTERVAL / 2; }
     } else if (!finished) {
+      var prior = beatT;
       beatT += dt;
-      if (!waitingTap && beatT >= -WINDOW_SEC) { waitingTap = true; resolvedThisBeat = false; }
-      if (beatT >= 0 && beatT - dt < 0) pulseBeat();
-      if (waitingTap && beatT > WINDOW_SEC && !resolvedThisBeat) {
-        // このビートに一度もタップしなかった(見送り)
-        resolvedThisBeat = true;
-        hitStop = 0.35; shake = 0.3;
-        game.feedback.bad(CX, CY, { text: 'MISS' });
-        game.audio.play('se_bad', 0.4);
-        ok = false; finished = true; finish();
-      }
-      if (beatT > WINDOW_SEC + 0.05) {
-        beatT = -(BEAT_INTERVAL - WINDOW_SEC - 0.05);
-        waitingTap = false;
-        beatIdx++;
+      if (beatT >= 0 && prior < 0) pulseBeat();
+      if (beatT > WINDOW_SEC) {
+        if (!resolvedThisBeat) miss();
+        else if (solved >= TOTAL) { ok = true; finished = true; finish(); }
+        else { beatT -= BEAT_INTERVAL; resolvedThisBeat = false; }
       }
     }
-    if (shake > 0) shake -= dt;
 
     bg();
-    var pulse = waitingTap ? Math.max(0, 1 - Math.abs(beatT) / WINDOW_SEC) : 0;
-    game.draw.circle(CX, CY, 60 + pulse * 140, C.glow, 0.12 + pulse * 0.2);
+    drawEcho();
     txt(solved + ' / ' + TOTAL, W / 2, H * 0.06, 32, C.white);
     game.draw.rect(60, 150, W - 120, 16, C.ink, 0.5);
     game.draw.rect(60, 150, (W - 120) * (solved / TOTAL), 16, C.gold);
@@ -174,7 +188,6 @@
   });
 
   game.onStart(function() {
-    game.audio.bgm('bgm_dark', 0.03);
     state = S.ATTRACT;
     initGame();
   });

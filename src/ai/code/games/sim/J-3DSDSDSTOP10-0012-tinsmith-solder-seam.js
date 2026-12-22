@@ -7,6 +7,7 @@
 // 世界観: 港町のブリキ工房で、見習い職人が親方フクロウの見ている前で、ランタンの胴に引かれたチョークの継ぎ目線をはんだごてでなぞり、光が漏れない一本の継ぎ目に仕上げる
 // 残るもの: 正誤(CLEAR/GAME OVER) + なぞり精度%・仕上げた継ぎ目数・ぴったり区間数
 // スタイル: HD POST 3D
+// @art-direction: light
 
 (function (game) {
   var W = game.canvas.width;

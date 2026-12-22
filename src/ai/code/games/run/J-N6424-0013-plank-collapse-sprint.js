@@ -7,6 +7,7 @@
 // 世界観: 峡谷にかかる古い吊り橋の配達人が、背後から迫る崩落波と足元で突然抜ける弱った板を交わしながら左右交互のステップで対岸まで駆け抜ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 到達距離
 // スタイル: VOXEL BLOCK
+// @art-direction: water
 
 (function(game) {
   var W = game.canvas.width;

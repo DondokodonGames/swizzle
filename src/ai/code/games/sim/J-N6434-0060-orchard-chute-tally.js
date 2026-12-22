@@ -7,6 +7,7 @@
 // 世界観: 丘の果樹園の出荷小屋で、樋番の見習いが荷馬車の注文札を見ながら、坂の樋から転がる林檎を押し加減だけで3つの木箱に流し分け、合計を注文どおりに揃える
 // 残るもの: 正誤(CLEAR/GAME OVER) + 注文との差・PERFECT数
 // スタイル: 2000s BILLBOARD 3D
+// @art-direction: foliage
 
 (function(game) {
   var W = game.canvas.width;

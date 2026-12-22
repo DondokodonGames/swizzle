@@ -7,6 +7,7 @@
 // 世界観: 仕立て工房の裁断台。裁断ロボットが、生地に引かれた型紙のチョークラインを正確になぞって裁つ
 // 残るもの: 正誤(CLEAR/GAME OVER) + 裁ち終えた進行度%
 // スタイル: 2010s FLAT MOBILE
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;

@@ -7,6 +7,7 @@
 // 世界観: 地下通信基地の暗号手が、浮遊する文字玉の群れから指定の暗号語を正しい順に指でつなぎ、回線へ送信する
 // 残るもの: 正誤(CLEAR/GAME OVER) + つなぎ終えた語数
 // スタイル: 80s NEON
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;

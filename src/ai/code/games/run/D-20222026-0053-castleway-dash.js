@@ -7,6 +7,7 @@
 // 世界観: 建設中の新しい王城を背に、使者の若者が足場が続く城下道を駆け抜け、切れ目を跳び越えて城門を目指す
 // 残るもの: 正誤(CLEAR/GAME OVER) + 跳び越えた回数
 // スタイル: TOON SHADE
+// @art-direction: stone
 
 (function(game) {
   var W = game.canvas.width;

@@ -7,6 +7,7 @@
 // 世界観: 水車小屋の屋根裏で、粉屋が床の落とし口の下を三拍子で往復する臼を見下ろし、真上に来る拍に合わせて中央用か縁用かの杵を落として麦を搗き分ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・搗けた臼の数・PERFECT/GOOD/MISS数・見送れた粉袋の数・最大連続
 // スタイル: 8bit HOME
+// @art-direction: water
 var STYLE = { bg: ['#000000', '#2c1404'], main: ['#a0501c', '#f0b860', '#fcfcfc'], accent: ['#d82800', '#3cbcfc'] };
 
 (function (game) {
@@ -391,6 +392,11 @@ var STYLE = { bg: ['#000000', '#2c1404'], main: ['#a0501c', '#f0b860', '#fcfcfc'
     var t = game.time.elapsed;
     tile(BRICK, 8, 0, 902, W, 520);
     game.draw.rect(0, 902, W, 520, K, 0.35);
+    for (var beam = 0; beam < 3; beam++) {
+      var bx = 28 + beam * 500;
+      game.draw.rect(bx, 902, 24, 423, BR);
+      game.draw.rect(bx + 4, 902, 4, 422, TAN, 0.5);
+    }
     // 漏斗(左右の端の真上)。次に入れる中身を窓に見せる
     for (var sd = -1; sd <= 1; sd += 2) {
       var hx = SLOT_X + sd * AMP;
@@ -399,6 +405,8 @@ var STYLE = { bg: ['#000000', '#2c1404'], main: ['#a0501c', '#f0b860', '#fcfcfc'
       game.draw.rect(hx - 110, HOP_Y, 220, 90, flash ? RED : BR);
       game.draw.rect(hx - 80, HOP_Y + 90, 160, 30, flash ? RED : BR);
       game.draw.rect(hx - 40, HOP_Y + 120, 80, 30, flash ? RED : MID);
+      game.draw.line(hx - 100, HOP_Y + 8, hx - 72, HOP_Y + 112, TAN, 4);
+      game.draw.line(hx + 100, HOP_Y + 8, hx + 72, HOP_Y + 112, K, 4);
       game.draw.rect(hx - 80, HOP_Y + 12, 160, 66, K);
       if (hb && tgs[hb]) drawIcon(tgs[hb].kind, hx, HOP_Y + 46, 6);
       // 注ぐ瞬間の粒
@@ -460,6 +468,7 @@ var STYLE = { bg: ['#000000', '#2c1404'], main: ['#a0501c', '#f0b860', '#fcfcfc'
       if (d.k === 'c') game.draw.sprite(ROUND_HEAD, PAL, cx, 1600, 12, { anchor: 'center' });
       else game.draw.sprite(FORK_HEAD, PAL, cx, 1600, 14, { anchor: 'center' });
       drawIcon(d.k, cx, 1740, 8);
+      txt(d.k === 'c' ? '丸い杵' : '二股の杵', cx, 1802, 36, WH);
     }
   }
 
@@ -504,6 +513,12 @@ var STYLE = { bg: ['#000000', '#2c1404'], main: ['#a0501c', '#f0b860', '#fcfcfc'
     drawFloor();
     drawPestles();
     drawPads();
+    if (state === S.PLAYING && !over) {
+      var target = tgs[Math.round((songT + FALL) / BAR)];
+      var now = target && !target.res && Math.abs(songT + FALL - target.t) <= GOOD_W;
+      var prompt = now && target.kind === 's' ? '粉袋は見送る' : now ? '今、中身に合う杵を落とす' : '臼の中身を見て、落とす拍を待つ';
+      txt(prompt, W / 2, H * 0.957, 36, now ? TAN : WH);
+    }
     if (judgeT > 0) txt(judgeW, judgeX, judgeY, judgeW === 'MISS' ? 76 : 64, judgeW === 'MISS' ? RED : (judgeW === 'NICE' ? SKY : WH));
   }
 

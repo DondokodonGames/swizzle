@@ -7,6 +7,7 @@
 // 世界観: 町の動物病院の受付で、看護師が次々運ばれてくる犬・猫・小鳥のキャリーを問診票の絵で見分け、診察中のランプと部屋替えに気を配りながらそれぞれの診察室へ振り分ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 診察室へ通した数・急患数・最大連続
 // スタイル: 2000s ARCADE POP
+// @art-direction: wood
 
 (function(game) {
   var W = game.canvas.width;

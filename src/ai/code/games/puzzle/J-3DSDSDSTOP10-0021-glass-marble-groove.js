@@ -7,6 +7,7 @@
 // 世界観: 丘の上のガラス玉工房の見習いが、窯から転がり出す玉のために芝の斜面へ指で溝を先回りして描き、谷底の受け皿まで3個届ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 届けた玉の数と残り時間
 // スタイル: HYPERCASUAL 3D
+// @art-direction: stone
 
 (function (game) {
   var W = game.canvas.width;

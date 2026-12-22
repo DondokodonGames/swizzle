@@ -7,6 +7,7 @@
 // 世界観: 吹雪の雪山の山岳無線小屋で、ヘッドホンをかけた無線係が、雑音まじりに明滅する回線の灯がいちばん強くなる瞬間だけ送信キーを叩き、尾根伝いの中継塔を一つずつともして麓の村へ連絡を届ける
 // 残るもの: 正誤(CLEAR/GAME OVER) + 送信できた回数・PERFECT数・スコア
 // スタイル: 8bit HANDHELD
+// @art-direction: ice
 
 (function(game) {
   var STYLE = { bg: ['#0f380f', '#306230'], main: ['#8bac0f', '#9bbc0f', '#306230'], accent: ['#9bbc0f', '#0f380f'] };

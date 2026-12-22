@@ -7,6 +7,7 @@
 // 世界観: 前線の奪還作戦に単独で加わった突撃兵が、過熱するライフルの冷却を待ちながら出現する敵影を撃ち抜き、拠点の制圧ゲージを押し上げる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 押し上げた制圧率
 // スタイル: MODERN AD-GAME
+// @art-direction: ice
 
 (function(game) {
   var W = game.canvas.width;

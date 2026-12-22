@@ -7,6 +7,7 @@
 // 世界観: 夜祭りの裏手で、豆だぬきの軽業師見習いが跳ね板の沈み具合だけで跳ぶ高さを合わせ、高さの違う提灯へ灯し棒を届けて参道を明るくする
 // 残るもの: 正誤(CLEAR/GAME OVER) + 灯した提灯の数と金提灯の数
 // スタイル: 2000s HANDHELD PASTEL
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;
@@ -47,8 +48,8 @@
   var ROOF = ['....pp....', '..pppppp..', 'pppppppppp', '.w......w.', '.w......w.'];
   var ROOF_PAL = { p: '#5a5290', w: '#7a6fb0' };
 
-  var phase, ready, charge, pressing, idleT, jumpY, jumpV, peakY, lanternY, lanternGold, band;
-  var lit, golds, misses, timeLeft, stopT, ok, ended, resultT, flashT, judged, landT, lastNear, pops;
+  var phase, ready, charge, pressing, idleT, jumpY, jumpV, jumpT, peakY, lanternY, lanternGold, band;
+  var lit, golds, misses, timeLeft, stopT, ok, ended, resultT, flashT, judged, landT, pops, pressId, wasAligned;
 
   function txt(str, x, y, sz, color, align) {
     game.draw.text(str, x + 3, y + 3, { size: sz, color: C.ink, bold: true, align: align || 'center' });
@@ -66,8 +67,8 @@
 
   function initGame() {
     phase = 'ready'; ready = 0.8; charge = 0; pressing = false; idleT = 0;
-    jumpY = 0; jumpV = 0; peakY = 0; lit = 0; golds = 0; misses = 0; timeLeft = TIME_LIMIT;
-    stopT = 0; ok = false; ended = false; resultT = 0; flashT = 0; judged = false; landT = 0; lastNear = 0; pops = [];
+    jumpY = 0; jumpV = 0; jumpT = 0; peakY = 0; lit = 0; golds = 0; misses = 0; timeLeft = TIME_LIMIT;
+    stopT = 0; ok = false; ended = false; resultT = 0; flashT = 0; judged = false; landT = 0; pops = []; pressId = null; wasAligned = false;
     newLantern();
   }
 
@@ -76,7 +77,7 @@
 
   function startCharge(live) {
     if (phase !== 'land') return;
-    phase = 'charge'; charge = 0; pressing = true;
+    phase = 'charge'; charge = 0; pressing = true; wasAligned = false;
     if (live) game.audio.play('se_tap', 0.3);
   }
 
@@ -85,8 +86,8 @@
     pressing = false;
     phase = 'fly'; judged = false;
     peakY = peakFor(charge);
-    var h = charge * RANGE + 20;
-    jumpV = -Math.sqrt(2 * GRAV * h); jumpY = 0;
+    var h = charge * RANGE;
+    jumpV = -Math.sqrt(2 * GRAV * h); jumpY = 0; jumpT = 0;
     if (live) {
       game.audio.play('se_jump', 0.45);
       game.fx.burst(W / 2, TRAMP_Y, { color: C.mint, count: 10, speed: 300 });
@@ -96,7 +97,6 @@
   function judgeAtPeak(live) {
     judged = true;
     var d = peakY - lanternY;  // 正: 届かない / 負: 行き過ぎ
-    lastNear = d;
     if (Math.abs(d) <= band) {
       lit++; if (lanternGold) golds++;
       pops.push({ y: lanternY, gold: lanternGold, t: 0 });
@@ -139,14 +139,22 @@
       if (idleT > 2.5) autoBounceMiss(live);
     } else if (phase === 'charge') {
       charge = Math.min(1, charge + dt * (0.85 + lit * 0.06));
-      if (live && charge >= 1 && Math.floor(game.time.elapsed * 10) % 3 === 0) game.audio.tone('C6', 0.03, { wave: 'square', volume: 0.03 });
+      var aligned = Math.abs(peakFor(charge) - lanternY) <= band;
+      if (live && aligned && !wasAligned) {
+        game.audio.tone('E6', 0.13, { wave: 'triangle', volume: 0.15 });
+      }
+      wasAligned = aligned;
     } else if (phase === 'fly') {
-      jumpV += GRAV * dt;
-      jumpY += jumpV * dt;
-      if (!judged && jumpV >= 0) judgeAtPeak(live);
-      if (jumpY >= 0 && jumpV > 0) {
+      jumpT += dt;
+      var apexTime = -jumpV / GRAV;
+      jumpY = jumpV * jumpT + 0.5 * GRAV * jumpT * jumpT;
+      if (!judged && jumpT >= apexTime) {
+        judgeAtPeak(live);
+        if (phase === 'stop') jumpY = peakY - peakFor(0);
+      }
+      if (phase === 'fly' && jumpT >= apexTime * 2) {
         jumpY = 0; jumpV = 0;
-        if (phase === 'fly') { phase = 'land'; idleT = 0; landT = 0; charge = 0; }
+        phase = 'land'; idleT = 0; landT = 0; charge = 0;
       }
     }
   }
@@ -158,9 +166,22 @@
       var sx = (s * 197) % W, sy = (s * 331) % (H * 0.45) + 40;
       game.draw.circle(sx, sy, 3 + (s % 3), C.white, 0.3 + 0.3 * Math.sin(t * 2 + s));
     }
-    // 屋台の屋根と電飾
+    game.draw.circle(W * 0.78, H * 0.17, 86, '#ffdcc7', 0.24);
+    game.draw.circle(W * 0.78, H * 0.17, 56, '#fff0d0');
     for (var r = 0; r < 4; r++) {
-      game.draw.sprite(ROOF, ROOF_PAL, 130 + r * 270, H * 0.66 + Math.sin(t + r) * 2, 18, { anchor: 'center' });
+      var x = 130 + r * 270;
+      game.draw.sprite(ROOF, ROOF_PAL, x, H * 0.66, 25, { anchor: 'center' });
+      game.draw.rect(x - 92, H * 0.679, 184, 150, '#473158');
+      for (var panel = 0; panel < 3; panel++) {
+        game.draw.rect(x - 79 + panel * 56, H * 0.692, 48, 65, panel % 2 ? '#bc789e' : '#e9a6ab');
+        game.draw.line(x - 76 + panel * 56, H * 0.71, x - 34 + panel * 56, H * 0.71, '#774c77', 4);
+      }
+    }
+    game.draw.gradient(TRAMP_Y + 130, H, [[0, '#653d61'], [1, '#362641']]);
+    for (var stone = 0; stone < 12; stone++) {
+      var sy = H * 0.83 + stone * 26;
+      var span = 160 + stone * 23;
+      game.draw.line(W / 2 - span, sy, W / 2 + span, sy, '#a57585', 5);
     }
     for (var b = 0; b < 12; b++) {
       var bx = 40 + b * 92, by = H * 0.26 + Math.sin(b * 0.7) * 30;
@@ -214,12 +235,13 @@
 
   function drawTanuki() {
     var sag = phase === 'charge' ? charge * 90 : 0;
-    var y = TRAMP_Y - 90 + sag + jumpY;
+    var y = TRAMP_Y - 73 + sag + jumpY;
     var f = phase === 'fly' ? 1 : (phase === 'charge' ? 2 : Math.floor(game.time.elapsed * 3) % 2 ? 0 : 1);
     var shake = (phase === 'charge' && charge >= 1) ? Math.sin(game.time.elapsed * 60) * 5 : 0;
-    var sc = 14 + (flashT > 0 && phase === 'stop' ? 6 : 0);
+    var sc = 14;
     game.draw.circle(W / 2, TRAMP_Y + 12, 60 - Math.min(40, -jumpY * 0.05), C.ink, 0.25);
     game.draw.sprite(TANUKI[f], TANUKI_PAL, W / 2 + shake, y, sc, { anchor: 'center' });
+    game.draw.circle(W / 2 - 7 + shake, y - 77, 13, C.gold, 0.32);
     if (flashT > 0 && Math.floor(flashT * 20) % 2 === 0) game.draw.circle(W / 2, y, 100, C.white, 0.5);
   }
 
@@ -236,6 +258,11 @@
     var py = H * 0.88;
     game.draw.circle(W / 2, py, 110, press ? C.pink : C.dim, 0.55);
     game.draw.circle(W / 2, py, 70, C.white, press ? 0.9 : 0.35);
+    if (phase === 'land' || phase === 'charge') {
+      var cue = phase !== 'charge' ? '長押しで跳ね板を沈める'
+        : wasAligned ? 'いま離す！' : peakFor(charge) < lanternY ? '高すぎる！' : '高さの線を提灯に合わせる';
+      txt(cue, W / 2, H * 0.82, 42, wasAligned && press ? C.gold : C.white);
+    }
   }
 
   var demo = { t: 0, gx: W / 2, gy: H * 0.88, press: false, goal: 0.5, n: 0 };
@@ -262,17 +289,15 @@
       state = S.PLAYING; initGame(); demo.t = 0;
       return;
     }
-    if (state === S.RESULT) { state = S.ATTRACT; initGame(); demo.t = 0; return; }
+    if (state === S.RESULT) return;
   });
-  game.onPress(function(x, y) {
+  game.onPress(function(x, y, id) {
     if (state !== S.PLAYING) return;
-    if (phase === 'land') startCharge(true);
-    else game.audio.play('se_tap', 0.08);
+    if (phase === 'land') { pressId = id; startCharge(true); }
   });
-  game.onRelease(function(x, y) {
+  game.onRelease(function(x, y, id) {
     if (state !== S.PLAYING) return;
-    if (phase === 'charge') launch(true);
-    else if (phase === 'fly') game.fx.burst(x, y, { color: C.white, count: 3, speed: 120 });
+    if (phase === 'charge' && id === pressId) launch(true);
   });
 
   game.onUpdate(function(dt) {
@@ -299,7 +324,6 @@
       if (ok && score > (game.best || 0)) txt('NEW RECORD', W / 2, H * 0.54, 50, C.mint);
       else if (!ok) txt('あと' + (NEEDED - lit) + '個!', W / 2, H * 0.54, 50, C.gold);
       else txt('BEST ' + (game.best || 0), W / 2, H * 0.54, 40, C.white);
-      if (Math.floor(game.time.elapsed * 2) % 2 === 0) txt('TAP TO CONTINUE', W / 2, H * 0.93, 42, C.white);
       if (!ended && resultT > 1.3) {
         ended = true;
         if (ok) game.end.success(score, { lanterns: lit, gold: golds, misses: misses });

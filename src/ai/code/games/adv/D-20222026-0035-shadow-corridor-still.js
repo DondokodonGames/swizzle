@@ -7,6 +7,7 @@
 // 世界観: 薄暗い回廊を抜けたい侵入者が、番人が振り返る一瞬だけ息を止め、背を向けた隙にだけ忍び足を進める
 // 残るもの: 正誤(CLEAR/GAME OVER) + 進んだ歩数
 // スタイル: 70s MONO
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

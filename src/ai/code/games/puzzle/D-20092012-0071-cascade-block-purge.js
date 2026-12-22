@@ -7,6 +7,7 @@
 // 世界観: 貯水塔の内壁に張り付いた色ブロック。消すたびに上のブロックが崩れ落ちてきて隙間を埋める。塔守りは崩落を読みながら同色ブロックを指でなぞってつなぎ、まとめて消していく
 // 残るもの: 正誤(CLEAR/GAME OVER) + 消せた回数
 // スタイル: TOON SHADE
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

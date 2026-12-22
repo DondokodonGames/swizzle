@@ -7,6 +7,7 @@
 // 世界観: 遺跡の記録官が、一瞬だけ光る遺物の紋様を記憶し、光が消えたあとも順番を違えず指し示して回収する
 // 残るもの: 正誤(CLEAR/GAME OVER) + 正解した順目数
 // スタイル: PIXEL HD
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

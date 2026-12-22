@@ -7,6 +7,7 @@
 // 世界観: 夜明け前のパン工房で、見習いがオーブンミトンの拳で膨らみすぎた生地の親玉を叩き続け、鉢からあふれる前にガスを抜いて焼き窯に間に合わせる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 叩いた回数・割った気泡の数・残り膨らみ%
 // スタイル: 90s BIG SPRITE
+// @art-direction: metal
 
 (function (game) {
   var W = game.canvas.width;

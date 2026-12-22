@@ -7,6 +7,7 @@
 // 世界観: 七夕の夜の商店街の笹飾りの下で、浴衣の子どもが紙の輪をつけた短冊を指で弾き上げ、提灯の灯りがともった高い枝に一枚ずつ引っ掛けていく
 // 残るもの: 正誤(CLEAR/GAME OVER) + 掛けた枚数・PERFECT数・得点
 // スタイル: PIXEL HD
+// @art-direction: light
 
 (function(game) {
   var W = game.canvas.width;

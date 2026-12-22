@@ -7,6 +7,7 @@
 // 世界観: 夕暮れの蓮池で行われるカエルの跳び出し競走で、若いカエルの選手が、審判のカエルが放った紅葉が水面に触れる瞬間を読んで、誰よりもぴたりと蓮の葉を蹴って飛び出す
 // 残るもの: 正誤(CLEAR/GAME OVER) + 反応のズレ(ミリ秒)・PERFECT数・フライング数
 // スタイル: 90s PRE-RENDER
+// @art-direction: water
 
 (function (game) {
   var W = game.canvas.width;

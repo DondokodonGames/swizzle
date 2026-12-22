@@ -7,6 +7,7 @@
 // 世界観: 午後のホテルのロビーで、蝶ネクタイのピアノ弾きが、ピアノの蓋から二つずつ跳んでくる音の玉を受けて、表拍ごとに二本指で二つの鍵を同時に押さえて和音を鳴らし、待合の客をくつろがせる
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・鳴らした和音の数・PERFECT/GOOD/MISS数・最大連続
 // スタイル: HYPERCASUAL 3D
+// @art-direction: light
 var STYLE = { bg: ['#fbf8f2', '#ece3d4'], main: ['#ff7a6a', '#3a3a48', '#fffaf0'], accent: ['#4ac0b0', '#ffc04a'] };
 
 (function (game) {
@@ -143,7 +144,8 @@ var STYLE = { bg: ['#fbf8f2', '#ece3d4'], main: ['#ff7a6a', '#3a3a48', '#fffaf0'
   function press(k, id) {
     if (!running || over) return 'none';
     keyDown[k] = 0.14;
-    sfx(PITCH[k], 0.18, { wave: 'triangle', volume: 0.06 });
+    sfx(PITCH[k], 0.22, { wave: 'triangle', volume: 0.08 });
+    sfx(PITCH[k] * 2, 0.06, { wave: 'sine', volume: 0.024 });
     if (pend && pend.id !== id && pend.k !== k && songT - pend.t <= PAIR_T) {
       var p = pend; pend = null;
       return chord(p.k, k, (p.t + songT) / 2);
@@ -270,7 +272,10 @@ var STYLE = { bg: ['#fbf8f2', '#ece3d4'], main: ['#ff7a6a', '#3a3a48', '#fffaf0'
     // 奥の回転扉と窓
     for (var w = 0; w < 3; w++) {
       var wx = 120 + w * 330;
-      blob(wx, 330, 180, 330, 40, '#dfeef4');
+      blob(wx - 11, 319, 202, 352, 44, '#9b7858');
+      blob(wx, 330, 180, 330, 40, '#b1cddd');
+      game.draw.line(wx + 16, 538, wx + 164, 538, '#e6eff2', 7);
+      game.draw.line(wx + 12, 465, wx + 166, 383, '#e6eff2', 4, 0.6);
       game.draw.rect(wx + 86, 340, 8, 310, '#ffffff', 0.8);
     }
     // シャンデリア(拍できらめく)
@@ -281,6 +286,11 @@ var STYLE = { bg: ['#fbf8f2', '#ece3d4'], main: ['#ff7a6a', '#3a3a48', '#fffaf0'
       game.draw.circle(cx, cy, 30, '#fff4c8', 0.15 + beatPulse * 0.2);
     }
     blob(W / 2 - 170, 300, 340, 26, 13, C.gold);
+    for (var tile = 0; tile < 8; tile++) {
+      var tileY = 1030 + tile * 58;
+      game.draw.line(0, tileY, W, tileY, '#c8b393', 3, 0.55);
+      game.draw.line(tile * 137 % W, tileY, tile * 137 % W - 20, tileY + 58, '#c8b393', 3, 0.55);
+    }
     // 鉢植え
     softShadow(70, 1010, 70, 18, 0.5); softShadow(W - 70, 1010, 70, 18, 0.5);
     blob(30, 900, 80, 110, 20, C.pot); blob(W - 110, 900, 80, 110, 20, C.pot);
@@ -310,6 +320,10 @@ var STYLE = { bg: ['#fbf8f2', '#ece3d4'], main: ['#ff7a6a', '#3a3a48', '#fffaf0'
     blob(W / 2 - 300, 860, 600, 250, 80, C.piano);
     blob(W / 2 - 250, 1100, 30, 50, 12, C.piano); blob(W / 2 + 220, 1100, 30, 50, 12, C.piano);
     blob(W / 2 - 280, 790, 560, 90, 45, '#4a4a5a');
+    for (var lid = 0; lid < 19; lid++) {
+      game.draw.rect(W / 2 - 274, 792 - lid * 7, 546 - lid * 22, 8, lid % 3 ? '#272631' : '#343440');
+    }
+    game.draw.line(W / 2 + 180, 855, W / 2 + 116, 707, '#b99261', 6);
     game.draw.rect(W / 2 - 240, 806, 480, 10, '#ffffff', 0.18);
     // 譜面台の小さな鍵盤(拍で光る)
     blob(W / 2 - 220, 900, 440, 60, 20, C.key);
@@ -371,12 +385,14 @@ var STYLE = { bg: ['#fbf8f2', '#ece3d4'], main: ['#ff7a6a', '#3a3a48', '#fffaf0'
       var lead = c.t - songT;
       if (lead > SPB || lead < -GOOD_W) continue;
       var k = Math.max(0, lead / SPB);
+      var inTime = Math.abs(lead) <= GOOD_W;
       var ya = keyY(c.a) - 120, yb = keyY(c.b) - 120;
       var bandY = Math.max(ya, yb) + 150;
       blob(KX[c.a] - 20, bandY, KX[c.b] - KX[c.a] + 40, 24, 12, c.col, 0.55);
       for (var j = 0; j < 2; j++) {
         var kx = j ? KX[c.b] : KX[c.a], ky = j ? yb : ya;
         var r = 70 + 90 * k;
+        if (inTime) ellipse(kx, ky + 40, r + 11, r * 0.6 + 8, c.col, 0.26);
         for (var a = 0; a < 24; a++) {
           var an = (a / 24) * Math.PI * 2;
           game.draw.circle(kx + Math.cos(an) * r, ky + 40 + Math.sin(an) * r * 0.6, 6, c.col, 0.9);
@@ -395,6 +411,7 @@ var STYLE = { bg: ['#fbf8f2', '#ece3d4'], main: ['#ff7a6a', '#3a3a48', '#fffaf0'
       blob(x, y + down, KW, KH - 6, 36, keyLit[k] > 0 ? C.gold : down ? '#fff2d8' : C.key);
       game.draw.circle(x + 44, y + down + 40, 16, '#ffffff', 0.8);
     }
+    if (state === S.PLAYING && !over) txt('玉が着いたら二本指で同時に押す', W / 2, H * 0.967, 44, C.ink);
     // 置いている指(二本そろうと二つの指あとが結ばれて光る)
     var tc = state === S.PLAYING ? game.touches : [];
     var on = [];

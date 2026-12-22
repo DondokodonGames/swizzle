@@ -7,6 +7,7 @@
 // 世界観: 初夏の田んぼのほとりで、農夫が足踏み水車の踏み板に乗り、村の囃子の拍に合わせて踏み板を踏み続けて、用水から田へ水をくみ上げる
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア(くみ上げた水の量・PERFECT数・最長連続)
 // スタイル: 2000s BILLBOARD 3D
+// @art-direction: water
 
 (function(game) {
   var W = game.canvas.width;
@@ -182,6 +183,13 @@
     // 用水から田への樋
     game.draw.rect(60, Math.round(H * 0.44), 280, 26, C.wood);
     game.draw.rect(60, Math.round(H * 0.44) + 6, 280, 10, C.water, 0.6 + Math.sin(t * 6) * 0.2);
+    var flow = stepT > 0 && stumbleT <= 0;
+    if (flow) {
+      for (var d = 0; d < 9; d++) {
+        var age = (t * 3 + d / 9) % 1;
+        game.draw.circle(300 - age * 220, H * 0.44 - Math.sin(age * Math.PI) * 59, 5 + d % 4, '#a9dded', 0.85);
+      }
+    }
     // 手前の用水路と土手
     game.draw.gradient(Math.round(H * 0.44), H, [[0, '#8a7a50'], [0.2, C.mud], [0.62, '#3a6a8a'], [1, '#2a4a6a']]);
     var off = (t * 120) % 140;
@@ -216,8 +224,13 @@
     game.draw.circle(WHEEL_X, WHEEL_Y, 20, C.woodDk);
     // てっぺんの判定位置(三角)と手すり
     var ty = WHEEL_Y - WHEEL_R - 96;
-    game.draw.line(WHEEL_X - 40, ty - 60, WHEEL_X, ty - 20, C.gold, 10);
-    game.draw.line(WHEEL_X + 40, ty - 60, WHEEL_X, ty - 20, C.gold, 10);
+    var open = beats.some(function(b) { return b.mark && !b.done && Math.abs(songT - b.t) <= GOOD_W; });
+    var arrow = open ? '#fffab8' : '#8d6462';
+    game.draw.line(WHEEL_X - 42, ty - 60, WHEEL_X, ty - 20, arrow, 13);
+    game.draw.line(WHEEL_X + 42, ty - 60, WHEEL_X, ty - 20, arrow, 13);
+    if (state === S.PLAYING && !over) {
+      game.draw.text('印の板がてっぺんに来たらタップ', W / 2, H * 0.93, { size: 47, color: '#fff5d0', bold: true });
+    }
     game.draw.line(WHEEL_X - 260, ty - 230, WHEEL_X + 260, ty - 230, C.woodDk, 14);
     game.draw.line(WHEEL_X - 250, ty - 230, WHEEL_X - 250, WHEEL_Y + WHEEL_R + 80, C.woodDk, 12);
     game.draw.line(WHEEL_X + 250, ty - 230, WHEEL_X + 250, WHEEL_Y + WHEEL_R + 80, C.woodDk, 12);

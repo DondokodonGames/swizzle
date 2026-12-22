@@ -7,6 +7,7 @@
 // 世界観: 夜なべの機織り小屋で、頭巾の紡ぎ手が大きな糸車の前に座り、三拍子の拍ごとに決まった長さだけ車をぐるりと回して、毛のかたまりを一本の糸につないで糸巻きに巻き取っていく
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・つないだ拍の数・PERFECT/GOOD/MISS数・最大連続・残りの糸
 // スタイル: 90s LOW POLY
+// @art-direction: fabric
 var STYLE = { bg: ['#2a2440', '#5a4648'], main: ['#c8925a', '#e8d8b0', '#6a9ac8'], accent: ['#ff6a4a', '#ffe066'] };
 
 (function (game) {
@@ -149,6 +150,7 @@ var STYLE = { bg: ['#2a2440', '#5a4648'], main: ['#c8925a', '#e8d8b0', '#6a9ac8'
       miss(b.x, b.y);
       base = dtime === null ? Math.round(theta / PEG) * PEG : reach;   // 遅れたら今いる釘から数え直し
     }
+    if (!demoMode && misses >= SNAP_MAX) { finish(false); return; }
     if (k % BEATS === BEATS - 1) {
       if (barOk === 3 && !demoMode) { game.audio.play('se_powerup', 0.3); game.fx.popup('x3', CX, CY, { color: C.yarn, size: 64 }); }
       barOk = 0;
@@ -278,6 +280,21 @@ var STYLE = { bg: ['#2a2440', '#5a4648'], main: ['#c8925a', '#e8d8b0', '#6a9ac8'
     fillPoly([[880, 360], [930, 352], [944, 400], [900, 420], [866, 398]], '#e8e0b0', 3);
     outline(win, C.woodD, 8);
     game.draw.line(882, 295, 884, 565, C.woodD, 6);
+    // Folded cloth and hanging dye skeins place the wheel in a working room.
+    fillPoly([[46, 382], [309, 369], [322, 605], [58, 623]], '#332939', 4);
+    for (var roll = 0; roll < 4; roll++) {
+      var rx = 77 + roll * 57, ry = 432 + (roll % 2) * 28;
+      var col = [C.cloth, '#a36565', '#90a58d', C.yarn][roll];
+      game.draw.line(rx, 383, rx, ry, C.woodD, 5);
+      for (var strand = 0; strand < 5; strand++) {
+        game.draw.line(rx - 18 + strand * 8, ry, rx - 12 + strand * 6, ry + 92, shade(col, 0.76 + strand * 0.07), 9);
+      }
+      game.draw.line(rx - 17, ry + 48, rx + 16, ry + 48, C.woodD, 5);
+    }
+    game.draw.rect(54, 596, 269, 19, '#78524a');
+    for (var fold = 0; fold < 3; fold++) {
+      game.draw.rect(87 + fold * 60, 550 + (fold % 2) * 15, 80, 27, [C.cloth, '#a87072', C.yarn][fold]);
+    }
     // 梁
     fillPoly([[0, 236], [W, 236], [W, 282], [0, 290]], C.woodD, 4);
     // 床(奥ほどフォグ色)
@@ -401,7 +418,13 @@ var STYLE = { bg: ['#2a2440', '#5a4648'], main: ['#c8925a', '#e8d8b0', '#6a9ac8'
     fillPoly([[bx - 46, by - 70], [bx + 46, by - 70], [bx + 40, by - 58], [bx - 40, by - 58]], shade(C.wood, 1.1), 2);
     fillPoly([[bx - 46, by + 58], [bx + 46, by + 58], [bx + 40, by + 70], [bx - 40, by + 70]], shade(C.wood, 0.8), 2);
     // 紡ぎ手の手元から糸巻きへの糸
-    game.draw.line(300, 1450, bx - 30, by + 50, C.white, 3);
+    if (snapT <= 0) {
+      var jitter = holding ? Math.sin(theta * 12) * 5 : 0;
+      game.draw.line(300, 1450, bx - 30, by + 50 + jitter, C.white, 3);
+    } else {
+      game.draw.line(300, 1450, 500, 1380 + snapT * 22, C.yarn, 3);
+      game.draw.line(670, 1347 + snapT * 16, bx - 30, by + 50, C.yarn, 3);
+    }
   }
 
   function drawSpinner() {
@@ -456,6 +479,10 @@ var STYLE = { bg: ['#2a2440', '#5a4648'], main: ['#c8925a', '#e8d8b0', '#6a9ac8'
     drawSpiral();
     drawSpinner();
     drawBeatDots();
+    if (!over && judged < NB) {
+      var amount = SWEEPS[judged];
+      txt('時計回り · ' + (amount === 3 ? '1周' : amount + '目盛り'), CX + 83, H * 0.895, 39, amount === 3 ? C.bad : C.yarn);
+    }
     if (judgeT > 0) txt(judgeW, CX, CY + 4, judgeW === 'MISS' ? 70 : 56, judgeC);
   }
 
@@ -482,21 +509,23 @@ var STYLE = { bg: ['#2a2440', '#5a4648'], main: ['#c8925a', '#e8d8b0', '#6a9ac8'
     tickWorld(dt);
   }
 
-  game.onPress(function (x, y) {
-    if (state !== S.PLAYING || over || readyT > 0) return;
+  var spinFinger = null;
+  game.onPress(function (x, y, id) {
+    if (state !== S.PLAYING || over || readyT > 0 || holding) return;
+    spinFinger = id;
     holding = true; lastA = null;
     var r = turnTo(x, y);
     if (r === 'center') game.audio.tone('C3', 0.06, { wave: 'triangle', volume: 0.06 });
     else game.audio.tone('E4', 0.04, { wave: 'square', volume: 0.04 });
   });
-  game.onMove(function (x, y) {
-    if (state !== S.PLAYING || !holding || over || readyT > 0) return;
+  game.onMove(function (x, y, id) {
+    if (state !== S.PLAYING || !holding || id !== spinFinger || over || readyT > 0) return;
     var r = turnTo(x, y);
-    if (r === 'peg' || r === 'hit') game.audio.tone('A4', 0.04, { wave: 'triangle', volume: 0.06 });   // 釘を通るコトッ
+    if (r === 'peg' || r === 'hit') game.audio.tone(r === 'hit' ? 540 : 225, 0.07, { wave: 'triangle', volume: 0.09, slide: -40 });   // 釘を通るコトッ
     else if (r === 'back') game.audio.tone(140, 0.05, { wave: 'square', volume: 0.04 });               // 歯止めのカチッ
   });
-  game.onRelease(function () {
-    if (state !== S.PLAYING || !holding) return;
+  game.onRelease(function (x, y, id) {
+    if (state !== S.PLAYING || !holding || id !== spinFinger) return;
     holding = false; lastA = null;
     if (!over) game.audio.tone('D4', 0.04, { wave: 'triangle', volume: 0.03 });
   });

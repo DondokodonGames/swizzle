@@ -7,6 +7,7 @@
 // 世界観: 秋の栗林の風船合戦で、背中に3つの風船を結んだイノシシの子が、三方の木陰から投げ込まれる栗のイガを葉うちわで打ち返し、木の枝に結ばれた風船を全部割って最後まで自分の風船を守り切る
 // 残るもの: 正誤(CLEAR/GAME OVER) + 割った風船の数・打ち返し数・残った自分の風船
 // スタイル: MODERN AD-GAME
+// @art-direction: water
 
 (function(game) {
   var W = game.canvas.width;

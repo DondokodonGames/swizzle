@@ -7,6 +7,7 @@
 // 世界観: ガラス玉工房の冷まし棚で、玉職人が段々の棚を拍ごとに転げ落ちてくるビー玉を、ゴム張りの受け台で打ち返して上の受け箱へ戻していく
 // 残るもの: 正誤(CLEAR/GAME OVER) + 判定スコア(PERFECT/GOOD/MISS数・最大コンボ・到達テンポ)
 // スタイル: 90s HANDHELD COLOR
+// @art-direction: stone
 
 (function(game) {
   var STYLE = { bg: ['#34423a', '#5d6b52', '#9c9a70'], main: ['#e2d6a8', '#86a596', '#c98a58'], accent: ['#dc6448', '#f0cf68'] };
@@ -539,6 +540,10 @@
       var col = R.armed ? C.good : C.cream;
       game.draw.line(PAD.x - 60, cy - 24, PAD.x, cy + 12, col, 10);
       game.draw.line(PAD.x, cy + 12, PAD.x + 60, cy - 24, col, 10);
+    }
+    if (state === S.PLAYING && !R.over) {
+      var cue = R.ms.find(function(m) { return (m.st === 'wait' || m.st === 'run') && Math.abs(m.L - R.bp) <= 0.16; });
+      txt(R.armed && cue ? '今、指を離す！' : R.armed ? '玉が台に触れるまで待つ' : '下へ引いてゴムを伸ばす', W / 2, H - 55, 46, C.cream);
     }
     var hy = PAD.y + (R.pull ? R.depth : 0);
     game.draw.circle(PAD.x, hy, 46, C.ink);

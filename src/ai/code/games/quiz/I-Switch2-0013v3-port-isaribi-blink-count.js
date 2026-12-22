@@ -7,6 +7,7 @@
 // 世界観: 夏の夜の漁港で、漁協の見張りの老人が防波堤から、沖を漂う漁船の漁火が合図に点滅した回数を数え、港に浮かべた番号ブイを指して仲間に知らせる
 // 残るもの: 正誤(CLEAR/GAME OVER) + 言い当てた回数・PERFECT数・スコア
 // スタイル: 80s NEON
+// @art-direction: water
 
 (function(game) {
   var STYLE = { bg: ['#02020e', '#0a0a2e', '#14083a'], main: ['#00f0ff', '#ff2ad4', '#ffe62a'], accent: ['#ffffff', '#ff4060'] };

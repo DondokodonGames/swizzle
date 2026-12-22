@@ -7,6 +7,7 @@
 // 世界観: 気球係留検査員が、離陸前の一斉点検で、見た目が同じ気球の群れの中からひもの外れた1つだけを瞬時に見つけ出す
 // 残るもの: 正誤(CLEAR/GAME OVER) + 見つけた回数
 // スタイル: SKEUOMORPH
+// @art-direction: fabric
 
 (function(game) {
   var W = game.canvas.width;

@@ -7,6 +7,7 @@
 // 世界観: 夜の熱帯の森の調査隊で、地上の隊員が発光する石を拍に乗ってこすり、樹上の足場で仲間が吊り上げたランタンの高さまで、太いつるに沿って光を登らせて合図を返す
 // 残るもの: 正誤(CLEAR/GAME OVER) + スコア・ランタンに届いた組の数・PERFECT/GOOD/MISS数・あふれた数・最大連続
 // スタイル: 8bit HANDHELD
+// @art-direction: foliage
 var STYLE = { bg: ['#0f380f', '#1d4a1d'], main: ['#306230', '#8bac0f', '#9bbc0f'], accent: ['#c8dc78', '#082608'] };
 
 (function (game) {
@@ -248,7 +249,9 @@ var STYLE = { bg: ['#0f380f', '#1d4a1d'], main: ['#306230', '#8bac0f', '#9bbc0f'
       game.fx.burst(VINE_X, ny, { color: C.k3, count: perfect ? 12 : 7, speed: 280 });
     } else {
       game.feedback.good(VINE_X, ny, { text: null, color: C.k3, count: perfect ? 14 : 8, volume: 0.35 });
-      game.audio.tone(CALL[Math.min(CALL.length - 1, h - 1)], 0.14, { wave: 'triangle', volume: 0.09 });
+      var pitch = CALL[Math.min(CALL.length - 1, h - 1)];
+      game.audio.tone(pitch, 0.18, { wave: 'sine', volume: 0.14 });
+      game.audio.tone(pitch, 0.045, { wave: 'triangle', volume: 0.035 });
       if (combo > 0 && combo % 6 === 0) game.fx.popup('COMBO ' + combo, W / 2, H * 0.45, { color: C.hi, size: 64 });
     }
   }
@@ -333,6 +336,14 @@ var STYLE = { bg: ['#0f380f', '#1d4a1d'], main: ['#306230', '#8bac0f', '#9bbc0f'
       ell(L[0] + sw, L[1], L[2], L[2] * 0.45, C.k1, 0.75, 8);
       game.draw.line(L[0] + sw - L[2], L[1], L[0] + sw + L[2], L[1], C.k0, 3);
     }
+    for (var stalk = 0; stalk < 8; stalk++) {
+      var sx = 48 + stalk * 149, sy = 510 + (stalk * 73) % 280;
+      game.draw.line(sx - 58, 1510, sx, sy, '#213829', 24);
+      game.draw.line(sx - 14, sy + 196, sx + 69, sy + 132, '#243d2b', 13);
+      for (var leaf = 0; leaf < 4; leaf++) {
+        ell(sx - 71 + leaf * 39, sy + 80 + leaf % 2 * 40, 40, 15, '#314932', 0.76, 6);
+      }
+    }
     // 地面
     game.draw.rect(0, Math.round(H * 0.79), W, H - Math.round(H * 0.79), C.k0);
     for (var g = 0; g < 18; g++) game.draw.rect(30 + g * 60, Math.round(H * 0.79) - 10 - (g % 3) * 6, 10, 20 + (g % 3) * 6, C.k1);
@@ -350,6 +361,9 @@ var STYLE = { bg: ['#0f380f', '#1d4a1d'], main: ['#306230', '#8bac0f', '#9bbc0f'
     for (var b = 0; b < 12; b++) game.draw.rect(856 + (b % 3) * 30, Math.round(H * 0.18) + b * 100, 8, 54, C.k0);
     ell(900, Math.round(H * 0.15), 230, 90, C.k1, 1, 8);
     ell(760, Math.round(H * 0.135), 150, 60, C.k1, 1, 8);
+    game.draw.line(872, PLAT_Y + 188, 666, PLAT_Y + 16, '#342e26', 21);
+    game.draw.line(876, PLAT_Y + 181, 666, PLAT_Y + 16, '#75634b', 5);
+    game.draw.line(914, PLAT_Y + 194, 776, PLAT_Y + 16, '#342e26', 18);
     // 足場の板
     game.draw.rect(600, PLAT_Y, 260, 22, C.k2);
     game.draw.rect(600, PLAT_Y + 22, 260, 8, C.k0);
@@ -426,6 +440,11 @@ var STYLE = { bg: ['#0f380f', '#1d4a1d'], main: ['#306230', '#8bac0f', '#9bbc0f'
     ell(STONE_X, STONE_Y, STONE_RX, STONE_RY, C.k1, 1, 6);
     ell(STONE_X - 40, STONE_Y - 40, STONE_RX * 0.7, STONE_RY * 0.45, C.k2, 0.55, 6);
     if (stoneGlow > 0) ell(STONE_X, STONE_Y, STONE_RX * (0.6 + stoneGlow * 0.4), STONE_RY * (0.6 + stoneGlow * 0.4), C.k3, stoneGlow * 0.5, 6);
+    for (var facet = -2; facet <= 2; facet++) {
+      var x = STONE_X + facet * 105;
+      game.draw.line(x - 35, STONE_Y - 53, x + 23, STONE_Y + 44, C.hi, stoneGlow > 0 ? 6 : 3);
+      game.draw.circle(x + 18, STONE_Y - 38, 8, C.k3, 0.45 + stoneGlow * 0.45);
+    }
     // まん中の筋 + 両端の印
     game.draw.line(STONE_X, STONE_Y - STONE_RY + 10, STONE_X, STONE_Y + STONE_RY - 10, rubT > 0 ? C.hi : C.k0, rubT > 0 ? 12 : 6);
     game.draw.rect(STONE_X - SIDE - 10, STONE_Y - 10, 20, 20, C.k0);
@@ -503,6 +522,10 @@ var STYLE = { bg: ['#0f380f', '#1d4a1d'], main: ['#306230', '#8bac0f', '#9bbc0f'
     drawTree();
     drawVine();
     drawStone();
+    if (!over && songT >= 0) {
+      var model = isModel(songT);
+      txt(model ? '見る · ランタンが上がる拍を覚える' : '返す · 同じ拍で石の中心を横切る', STONE_X, STONE_Y - STONE_RY - 54, 39, model ? C.k3 : C.hi);
+    }
   }
 
   // ---- ATTRACT: 1組目はお手本どおりの拍でこすって届かせ、2組目は休みの拍までこすって光をあふれさせる ----
@@ -545,24 +568,27 @@ var STYLE = { bg: ['#0f380f', '#1d4a1d'], main: ['#306230', '#8bac0f', '#9bbc0f'
     }
   }
 
-  game.onPress(function (x, y) {
-    if (state !== S.PLAYING || over || readyT > 0) return;
+  var stoneFinger = null;
+  game.onPress(function (x, y, id) {
+    if (state !== S.PLAYING || over || readyT > 0 || fingerOn) return;
     if (y < H * 0.6) {
       game.audio.tone('C4', 0.04, { wave: 'square', volume: 0.03 });
       return;
     }
     fingerOn = true;
+    stoneFinger = id;
     fingerX = x; fingerY = y;
     armed = x < STONE_X - HYS ? -1 : (x > STONE_X + HYS ? 1 : 0);
     game.audio.tone(armed === 0 ? 'G4' : 'D5', 0.03, { wave: 'square', volume: 0.035 });
   });
-  game.onMove(function (x, y) {
-    if (state !== S.PLAYING || over || !fingerOn || readyT > 0) return;
+  game.onMove(function (x, y, id) {
+    if (state !== S.PLAYING || over || !fingerOn || id !== stoneFinger || readyT > 0) return;
     var r = feed(x, y);
     if (r === 'free') game.audio.play('se_tap', 0.12);
   });
-  game.onRelease(function () {
-    if (state !== S.PLAYING) return;
+  game.onRelease(function (x, y, id) {
+    if (state !== S.PLAYING || id !== stoneFinger) return;
+    stoneFinger = null;
     if (fingerOn) game.audio.tone('A3', 0.04, { wave: 'triangle', volume: 0.03 });
     fingerOn = false;
     armed = 0;

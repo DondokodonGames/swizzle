@@ -7,6 +7,7 @@
 // 世界観: 山間の遭難信号を受ける通信基地。届く状況に対し3つの指示を瞬時に選び打ち返し、相手の生還を導く
 // 残るもの: 正誤(CLEAR/GAME OVER) + 正答数
 // スタイル: 8bit PC MONITOR
+// @art-direction: metal
 
 (function(game) {
   var W = game.canvas.width;
