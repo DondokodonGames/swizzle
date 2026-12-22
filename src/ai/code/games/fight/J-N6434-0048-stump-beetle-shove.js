@@ -61,12 +61,12 @@ var STYLE = { bg: ['#10243a', '#2e5a4a'], main: ['#b07a44', '#7a4e26', '#d8a868'
   var KID = ['..hhhh..', '.hhhhhh.', '.hffffh.', '..fkfk..', '..ffff..', '.rrrrrr.', 'r.rrrr.r'];
 
   var pos, charge, holding, timeLeft, ready, hitStop, focus, pendingEnd, finished, ok, endWait;
-  var oppPhase, oppT, shoves, recoil, oppKnock, score, dust;
+  var oppPhase, oppT, shoves, recoil, oppKnock, score, dust, pressId;
 
   function initGame() {
     pos = 0; charge = 0; holding = false;
     timeLeft = TIME_LIMIT; ready = 0.8; hitStop = 0; focus = null; pendingEnd = null; finished = false; ok = false; endWait = 0;
-    oppPhase = 'push'; oppT = 1.5; shoves = 0; recoil = 0; oppKnock = 0; score = 0; dust = [];
+    oppPhase = 'push'; oppT = 1.5; shoves = 0; recoil = 0; oppKnock = 0; score = 0; dust = []; pressId = null;
   }
 
   function txt(str, x, y, sz, color) {
@@ -134,35 +134,55 @@ var STYLE = { bg: ['#10243a', '#2e5a4a'], main: ['#b07a44', '#7a4e26', '#d8a868'
     }
   }
 
-  // 菱形の土俵(横1pxストリップ走査で塗る代わりに 6px 帯で)
-  function diamond(cx, cy, rx, ry, color, alpha) {
-    for (var y = -ry; y <= ry; y += 6) {
-      var w = rx * (1 - Math.abs(y) / ry);
-      game.draw.rect(cx - w, cy + y, w * 2, 6, color, alpha);
+  function stumpTop(cx, cy, rx, ry, color) {
+    for (var y = -ry; y < ry; y += 6) {
+      var ratio = (y + 3) / ry;
+      var w = rx * Math.sqrt(Math.max(0, 1 - ratio * ratio));
+      game.draw.rect(cx - w, cy + y, w * 2, 6, color);
+    }
+  }
+
+  function grainRing(rx, ry, thickness, color) {
+    for (var i = 0; i < 48; i++) {
+      var a = i * Math.PI / 24, b = (i + 1) * Math.PI / 24;
+      var r1 = 1 + Math.sin(a * 5) * 0.047, r2 = 1 + Math.sin(b * 5) * 0.047;
+      game.draw.line(CX + Math.cos(a) * rx * r1, CY + Math.sin(a) * ry * r1,
+        CX + Math.cos(b) * rx * r2, CY + Math.sin(b) * ry * r2, color, thickness);
     }
   }
 
   function drawBg(pulse) {
-    game.draw.gradient(0, H, [[0, C.bg1], [0.6, C.bg2], [1, C.bg1]]);
-    game.draw.rect(0, 0, W, H, C.gold, pulse);
-    // 境内の等角グリッド(地面)
-    for (var gx = -8; gx < 16; gx++) {
-      var x0 = gx * 140;
-      game.draw.line(x0, H * 0.62, x0 + 560, H * 0.9, C.leaf, 2);
-      game.draw.line(x0 + 560, H * 0.62, x0, H * 0.9, C.leaf, 2);
+    game.draw.gradient(0, H, [[0, '#162740'], [0.39, '#3e5c59'], [1, '#203434']]);
+    game.draw.circle(W * 0.83, H * 0.21, 83, '#dac690');
+    for (var tree = 0; tree < 12; tree++) {
+      var x = tree * 99 - 30;
+      var y = H * 0.27 + Math.sin(tree * 2) * 68;
+      game.draw.line(x, y, x + 46, H * 0.66, tree % 2 ? '#293f3c' : '#344943', 37);
+      for (var crown = 0; crown < 3; crown++) {
+        game.draw.circle(x + (crown - 1) * 42, y + crown % 2 * 47, 72, '#2f4944');
+      }
     }
+    for (var leaf = 0; leaf < 28; leaf++) {
+      var lx = leaf * 183 % W;
+      var ly = H * 0.6 + leaf * 61 % (H * 0.4);
+      game.draw.line(lx, ly, lx + 16, ly - 17, '#6c7352', 4);
+    }
+    game.draw.rect(0, 0, W, H, C.gold, pulse);
     // 提灯
     for (var l = 0; l < 5; l++) {
       var lx = W * (0.1 + l * 0.2), sw = Math.sin(game.time.elapsed * 1.5 + l) * 8;
       game.draw.line(lx, H * 0.12, lx + sw, H * 0.16, C.side, 3);
       game.draw.circle(lx + sw, H * 0.17, 26, C.red, 0.85 + 0.15 * Math.sin(game.time.elapsed * 3 + l));
     }
-    // 切り株 (側面→上面)
-    diamond(CX, CY + 70, RX, RY, C.sideD);
-    for (var s = 0; s < 70; s += 6) diamond(CX, CY + 70 - s, RX, RY, s % 12 ? C.side : C.sideD);
-    diamond(CX, CY, RX, RY, C.ring);
-    diamond(CX, CY, RX - 40, RY - 20, C.top);
-    for (var r = 1; r < 4; r++) diamond(CX, CY, (RX - 40) * r / 4, (RY - 20) * r / 4, C.ring, 0.35);
+    stumpTop(CX, CY + 79, RX, RY, C.sideD);
+    for (var bark = -10; bark <= 10; bark++) {
+      var x = bark * 40;
+      var surface = CY + RY * Math.sqrt(1 - (x / RX) * (x / RX));
+      game.draw.line(CX + x, surface - 6, CX + x + bark * 0.5, surface + 68, bark % 2 ? '#805339' : '#684331', 18);
+    }
+    stumpTop(CX, CY, RX, RY, C.ring);
+    stumpTop(CX, CY, RX - 20, RY - 15, C.top);
+    for (var r = 1; r < 7; r++) grainRing((RX - 34) * r / 7, (RY - 18) * r / 7, 4, '#be8d5a');
     // 縁のしるし
     game.draw.circle(CX - SPAN - 60, CY, 14, C.red);
     game.draw.circle(CX + SPAN + 60, CY, 14, C.red);
@@ -208,6 +228,11 @@ var STYLE = { bg: ['#10243a', '#2e5a4a'], main: ['#b07a44', '#7a4e26', '#d8a868'
     game.draw.circle(bx, by, 150 * charge, C.red, 0.85);
     game.draw.circle(bx, by, 60, C.top);
     game.draw.sprite(KABUTO, { h: C.ink, b: C.ink, B: C.blue, k: C.white, l: C.ink }, bx, by, 8, { anchor: 'center' });
+    if (active) {
+      var cue = !holding ? '長押しで踏ん張る'
+        : oppPhase === 'lift' ? '前脚が浮いた！ 離す' : oppPhase === 'rear' ? 'もうすぐ前脚が浮く' : '前脚が浮くまで待つ';
+      txt(cue, bx, H * 0.70, 44, holding && oppPhase === 'lift' ? '#a9f5aa' : C.white);
+    }
     if (charge >= 1 && Math.floor(game.time.elapsed * 10) % 2 === 0) game.draw.circle(bx, by, 170, C.white, 0.3);
   }
 
@@ -244,15 +269,15 @@ var STYLE = { bg: ['#10243a', '#2e5a4a'], main: ['#b07a44', '#7a4e26', '#d8a868'
     demo.gy = H * 0.84;
   }
 
-  game.onPress(function(x, y) {
+  game.onPress(function(x, y, id) {
     if (state !== S.PLAYING || finished || ready > 0.2) return;
     if (!holding) {
-      holding = true;
+      pressId = id; holding = true;
       game.audio.play('se_tap', 0.15);
     }
   });
-  game.onRelease(function(x, y) {
-    if (state !== S.PLAYING || finished || !holding) return;
+  game.onRelease(function(x, y, id) {
+    if (state !== S.PLAYING || finished || !holding || id !== pressId) return;
     game.audio.tone('A4', 0.05, { wave: 'square', volume: 0.05 });
     release(false);
   });
@@ -273,6 +298,7 @@ var STYLE = { bg: ['#10243a', '#2e5a4a'], main: ['#b07a44', '#7a4e26', '#d8a868'
       game.feedback.bad(contactX() - 120, CY - 150, { text: pendingEnd === 'time' ? 'TIME UP' : 'MISS' });
       game.audio.play('se_failure', 0.6);
     }
+    game.audio.stopBgm();
     endWait = 1.2; pendingEnd = null;
   }
 
