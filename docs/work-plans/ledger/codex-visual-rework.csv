@@ -401,3 +401,4 @@ sports/J-Switch-0020-waterfall-chain-swing.js,needs_review,岩肌と苔と鉄の
 sports/I-DS-0022-snowball-pack-size.js,needs_review,雪祭りの林と旗と手袋と雪の粒を描き直し・規格の内外径を表示・解放タイミングを文字と音で案内・初球から長押しが必要な設定に変更,固定サイズ3球の短編で単体5800円は未達・100円は実プレイヤー未評価,Chromiumで3球クリアと早離しと過圧縮と時間切れを検証・短縮スモーク合格,unverified
 sports/I-DS-0007-festival-candle-blowout.js,needs_review,夜の出店と提灯と法被姿と蝋燭を描き直し・届く炎を予告表示・風の到達距離を解放後も保持・満充填付近の合図音と残り時間を追加,一息で完結する腕試しで単体5800円は未達・100円は実プレイヤー未評価,Chromiumで3灯消灯クリアと2灯消灯の時間切れと無操作失敗を確認・短縮スモーク合格,unverified
 sports/J-N6434-0010-lantern-trampoline.js,needs_review,月夜の屋台と石畳を描き足し・灯し棒の到達点を予測線と一致させ・離す合図を文字と音で表示,5跳躍の単一課題で単体5800円は未達・100円は実プレイヤー未評価,Chromiumで5灯と金提灯1灯でクリア・早離しと無操作で各3ミス・短縮スモーク合格,unverified
+sports/K-DS-0010-sync-dive-release.js,needs_review,屋内プールとペアのスプライトを描き直し・入力の早遅を飛び込みと水しぶきの時間差で表示・許容帯の合図音と指IDを追加,固定1試技のため単体5800円は未達・100円は実プレイヤー未評価,ChromiumでPERFECTとGOODおよび早離しと溜め過ぎのMISSと無操作のTIME UPを確認・短縮スモーク合格,unverified
