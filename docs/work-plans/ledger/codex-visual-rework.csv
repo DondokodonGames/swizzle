@@ -404,3 +404,4 @@ sports/J-N6434-0010-lantern-trampoline.js,needs_review,月夜の屋台と石畳�
 sports/K-DS-0010-sync-dive-release.js,needs_review,屋内プールとペアのスプライトを描き直し・入力の早遅を飛び込みと水しぶきの時間差で表示・許容帯の合図音と指IDを追加,固定1試技のため単体5800円は未達・100円は実プレイヤー未評価,ChromiumでPERFECTとGOODおよび早離しと溜め過ぎのMISSと無操作のTIME UPを確認・短縮スモーク合格,unverified
 sports/GH-PS-0090-golf-charge-power.js,needs_review,段差のあるコースと池とバンカーと選手を描き直し・着地点の予告と弾道および判定を一致・最終打の追い風と解放音を追加,3打の距離合わせに限られるため単体5800円は未達・100円は実プレイヤー未評価,Chromiumで9点クリアと早離しと溜めすぎと無操作の失敗を確認・短縮スモーク合格,unverified
 sports/K-DS-0036-forge-hammer-swing.js,needs_review,炉と金床と職人を描き直し・溜め量に合わせた槌の振り上げと振り下ろしを描画・火花と打撃音を接触に合わせる・帯の合図音と指IDを追加,5打の単一操作で単体5800円は未達・100円は実プレイヤー未評価,Chromiumで5打クリアと早離しと溜めすぎと無操作の失敗を確認・短縮スモーク合格,unverified
+sports/J-3DSDSDSTOP10-0013-rooftop-robot-penalty.js,needs_review,夕暮れの街並みと屋上コートとロボを描き直し・次に守るコースと解放の合図を表示・キーパー正面では適正パワーでもセーブされるよう判定を統一,単一のPK勝負で単体5800円は未達・100円は実プレイヤー未評価,Chromiumで4球4得点と正面への連続シュートの7球消費と溜めすぎと無操作の失敗を確認・短縮スモーク合格,unverified

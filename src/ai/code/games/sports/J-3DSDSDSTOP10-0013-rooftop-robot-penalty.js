@@ -13,12 +13,6 @@
   var W = game.canvas.width;
   var H = game.canvas.height;
 
-  // MODERN AD-GAME: 高彩度・高コントラスト、太い縁取り、飛ぶ数字
-  var STYLE = {
-    bg: ['#4b1fd1', '#ff6fb5', '#1a0b52'],
-    main: ['#ffffff', '#00c8ff', '#2ee07a'],
-    accent: ['#ffe100', '#ff2d55'],
-  };
   var INK = '#12051f', WHITE = '#ffffff', CYAN = '#00c8ff', LIME = '#2ee07a', YEL = '#ffe100', RED = '#ff2d55', PUR = '#4b1fd1';
 
   var GAME_TITLE = 'ROBO PK';
@@ -34,12 +28,12 @@
   var PERFECT_BAND = [0.8, 0.92];
   var AIM_WAIT = 3;
 
-  var KICKER_A = ['..yy..', '.yyyy.', 'yywwyy', '.yyyy.', 'cc..cc', '.cccc.', '.c..c.', 'cc..cc'];
-  var KICKER_B = ['..yy..', '.yyyy.', 'yywwyy', '.yyyy.', 'cc..cc', '.cccc.', '.c...c', 'cc...c'];
-  var KICKER_PAL = { y: YEL, w: INK, c: CYAN };
-  var KEEPER_A = ['..rrrr..', '.rrrrrr.', 'rrwwwwrr', 'rrwkkwrr', '.rrrrrr.', 'gg.rr.gg', 'gg.rr.gg', '..r..r..', '.rr..rr.'];
-  var KEEPER_B = ['..rrrr..', '.rrrrrr.', 'rrwwwwrr', 'rrkwwkrr', '.rrrrrr.', 'gg.rr.gg', '.g.rr.g.', '..r..r..', '.rr..rr.'];
-  var KEEPER_PAL = { r: RED, w: WHITE, k: INK, g: LIME };
+  var KICKER_A = ['...yy...', '..yyyy..', '.ydwwdy.', '.yyyyyy.', 'c.dddd.c', 'c.cyyc.c', '..cccc..', '..d..d..', '.cc..cc.'];
+  var KICKER_B = ['...yy...', '..yyyy..', '.ydwwdy.', '.yyyyyy.', 'c.dddd.c', '.ccyycc.', '..cccc..', '..d...d.', '.cc...cc'];
+  var KICKER_PAL = { y: '#f4ae48', w: '#fff4bb', c: '#3dbfd3', d: '#334976' };
+  var KEEPER_A = ['...rr....', '..rrrrr..', '.rrwwwrr.', '.rwbkwrr.', '.rrrrrrr.', 'g.brrrb.g', 'g.brrrb.g', '..bb.bb..', '.ggg.ggg.'];
+  var KEEPER_B = ['...rr....', '..rrrrr..', '.rrwwwrr.', '.rwkbwrr.', '.rrrrrrr.', 'g.brrrb.g', '.gbrrrbg.', '..bb.bb..', '.ggg.ggg.'];
+  var KEEPER_PAL = { r: '#df635b', w: '#fbdbc1', k: INK, g: '#8a9ac4', b: '#57466f' };
   var BALL = ['.www.', 'wwkww', 'wkkkw', 'wwkww', '.www.'];
   var BALL_PAL = { w: WHITE, k: INK };
 
@@ -58,7 +52,7 @@
 
   function initGame() {
     m = {
-      phase: 'aim', aimT: AIM_WAIT, lane: 1, power: 0, charging: false,
+      phase: 'aim', aimT: AIM_WAIT, lane: 1, power: 0, pressId: null,
       ball: { x: W / 2, y: BALL_Y, s: 1, t: 0, tx: 0, ty: 0, over: false },
       keeper: { lane: 1, x: LANES[1], target: 1, lean: 0, moveCd: 1.1, dive: 0 },
       goals: 0, used: 0, perfect: 0, streak: 0, outcome: '', afterT: 0,
@@ -69,20 +63,19 @@
 
   function laneFromX(x) { return x < W * 0.39 ? 0 : x > W * 0.61 ? 2 : 1; }
 
-  function beginCharge(x) {
+  function beginCharge(x, id) {
     if (m.phase !== 'aim' || m.finished) return;
-    m.phase = 'charge'; m.charging = true; m.power = 0; m.lane = laneFromX(x);
+    m.phase = 'charge'; m.pressId = id; m.power = 0; m.lane = laneFromX(x);
     game.audio.tone('C4', 0.08, { wave: 'square', volume: 0.05 });
   }
 
   function kick() {
     if (m.phase !== 'charge') return;
-    m.charging = false;
     m.used++;
     m.phase = 'fly';
     var p = m.power;
     var b = m.ball;
-    b.t = 0; b.tx = LANES[m.lane] + (m.lane - 1) * 40; b.ty = GOAL_Y + 70 - Math.min(1, p) * 60;
+    b.t = 0; b.tx = LANES[m.lane]; b.ty = GOAL_Y + 70 - Math.min(1, p) * 60;
     b.over = p > SWEET[1];
     b.dur = 0.75 - Math.min(1, p) * 0.4;
     game.audio.play('se_jump', 0.5);
@@ -93,6 +86,8 @@
     k.dive = p < SWEET[0] ? 1 : 0.55;
     if (k.lean === 0) k.target = k.lane;
     if (p < SWEET[0]) k.target = m.lane;
+    b.saved = !b.over && k.target === m.lane;
+    if (b.saved) b.ty = GOAL_Y - 6;
     k.lean = 0;
   }
 
@@ -100,20 +95,21 @@
     var b = m.ball, k = m.keeper, p = m.power;
     m.phase = 'after'; m.afterT = 0.75;
     var perfect = p >= PERFECT_BAND[0] && p <= PERFECT_BAND[1];
-    var saved = !b.over && (p < SWEET[0] || (k.lane === m.lane && !perfect));
+    var saved = b.saved;
     if (b.over) {
       m.outcome = 'over'; m.streak = 0;
       m.hl = { x: b.x, y: b.y }; m.hitStop = 0.35;
-      game.feedback.bad(b.x, GOAL_Y - 60, { text: 'MISS' });
+      game.feedback.bad(b.x, GOAL_Y - 60, { text: 'OVER' });
     } else if (saved) {
       m.outcome = 'save'; m.streak = 0;
       m.hl = { x: k.x, y: GOAL_Y + 40 }; m.hitStop = 0.35;
-      game.feedback.bad(k.x, GOAL_Y - 40, { text: 'MISS', color: RED });
+      game.feedback.bad(k.x, GOAL_Y - 40, { text: 'SAVE', color: RED });
     } else {
       m.outcome = 'goal'; m.goals++; m.streak++;
       if (perfect) m.perfect++;
       m.hl = { x: b.x, y: b.y }; m.hitStop = 0.25;
       game.feedback.good(b.x, b.y, { text: perfect ? 'PERFECT' : 'GOOD', color: perfect ? YEL : LIME, count: 22 });
+      game.audio.play('se_coin', 0.25);
       game.fx.shake(10, 0.2);
       if (m.goals === 2) {
         game.audio.play('se_milestone', 0.5);
@@ -189,22 +185,33 @@
 
   // ── 描画 ─────────────────────────────────────────
   function drawCourt() {
-    var t = game.time.elapsed;
-    game.draw.gradient(0, H, [[0, '#1a0b52'], [0.35, PUR], [0.62, '#ff6fb5'], [1, '#ffb36b']]);
-    game.draw.rect(0, 0, W, H, WHITE, 0.03 + 0.03 * Math.sin(t * 1.5));
-    // ビル群
-    for (var i = 0; i < 8; i++) {
-      var bh = 180 + ((i * 97) % 160);
-      game.draw.rect(i * 140 - 20, GOAL_Y - 40 - bh, 120, bh, '#2a1070');
-      if (Math.floor(t * 2 + i) % 3 === 0) game.draw.rect(i * 140 + 20, GOAL_Y - bh, 22, 22, YEL);
+    game.draw.gradient(0, H, [[0, '#242052'], [0.30, '#e78a78'], [1, '#644c88']]);
+    game.draw.circle(W * 0.79, GOAL_Y * 0.45, 88, '#ffd5a4', 0.77);
+    for (var i = 0; i < 11; i++) {
+      var bx = i * 106 - 19;
+      var bh = 88 + (i * 97) % 190;
+      var top = GOAL_Y - 41 - bh;
+      game.draw.rect(bx, top, 96, bh, i % 2 ? '#473568' : '#382d57');
+      game.draw.line(bx + 10, top + 13, bx + 81, top + 13, '#836487', 5);
+      for (var row = 0; row < Math.floor(bh / 35); row++) {
+        for (var col = 0; col < 3; col++) {
+          game.draw.rect(bx + 12 + col * 24, top + 23 + row * 35, 11, 16,
+            (row * 7 + i + col) % 5 ? '#776087' : '#ffd39e');
+        }
+      }
     }
-    // コート
-    game.draw.rect(0, GOAL_Y - 40, W, H - GOAL_Y + 40, '#2b7a4b');
-    for (var s = 0; s < 6; s++) game.draw.rect(0, GOAL_Y - 40 + s * 200, W, 100, '#2f8653');
-    game.draw.line(0, GOAL_Y + 150, W, GOAL_Y + 150, WHITE, 8);
-    game.draw.circle(W / 2, BALL_Y, 16, WHITE);
-    // フェンス
-    for (var f = 0; f < 12; f++) game.draw.line(f * 100, GOAL_Y - 120, f * 100 + 60, GOAL_Y - 40, '#8f7cff', 3);
+    game.draw.gradient(GOAL_Y - 40, H, [[0, '#38726b'], [1, '#164953']]);
+    for (var s = 0; s < 10; s++) {
+      game.draw.rect(0, GOAL_Y - 39 + s * 147, W, 69, '#6da497', 0.16);
+    }
+    game.draw.line(0, GOAL_Y + 150, W, GOAL_Y + 150, '#eaf0d3', 8);
+    game.draw.line(W * 0.28, GOAL_Y + 150, W * 0.12, BALL_Y + 95, '#eaf0d3', 6);
+    game.draw.line(W * 0.72, GOAL_Y + 150, W * 0.88, BALL_Y + 95, '#eaf0d3', 6);
+    game.draw.line(W * 0.12, BALL_Y + 95, W * 0.88, BALL_Y + 95, '#eaf0d3', 6);
+    for (var f = 0; f <= 12; f++) {
+      game.draw.line(f * 90, GOAL_Y - 102, f * 90, GOAL_Y - 36, '#ae8cae', 4);
+    }
+    game.draw.line(0, GOAL_Y - 102, W, GOAL_Y - 102, '#ae8cae', 5);
     // ゴール(太い縁取り)
     game.draw.rect(GOAL_L - 14, GOAL_Y - 150, 28, 200, INK);
     game.draw.rect(GOAL_R - 14, GOAL_Y - 150, 28, 200, INK);
@@ -212,6 +219,9 @@
     game.draw.rect(GOAL_L - 6, GOAL_Y - 150, 12, 196, WHITE);
     game.draw.rect(GOAL_R - 6, GOAL_Y - 150, 12, 196, WHITE);
     game.draw.rect(GOAL_L - 6, GOAL_Y - 156, GOAL_R - GOAL_L + 12, 12, WHITE);
+    for (var mesh = 0; mesh < 6; mesh++) {
+      game.draw.line(GOAL_L, GOAL_Y - 136 + mesh * 34, GOAL_R, GOAL_Y - 136 + mesh * 34, '#baafb9', 2);
+    }
     for (var n = 1; n < 9; n++) game.draw.line(GOAL_L + n * (GOAL_R - GOAL_L) / 9, GOAL_Y - 140, GOAL_L + n * (GOAL_R - GOAL_L) / 9, GOAL_Y + 40, 'rgba(255,255,255,0.35)', 2);
   }
 
@@ -223,7 +233,7 @@
     game.draw.circle(lx, GOAL_Y + 56, 60, INK, 0.3);
     var sc = m.hl && m.outcome === 'save' && m.hitStop > 0 ? 17 : 14;
     game.draw.sprite(art, KEEPER_PAL, lx, ly, sc, { anchor: 'center' });
-    if (k.lean !== 0 && Math.floor(t * 10) % 2 === 0) {
+    if (k.lean !== 0) {
       // 移る側への予告矢印
       var ax = lx + k.lean * 110;
       game.draw.line(lx + k.lean * 70, ly - 80, ax, ly - 80, YEL, 12);
@@ -255,12 +265,21 @@
   function drawMeter() {
     // 親指ゾーン: 3列の押し場所 + パワー計
     var y0 = H * 0.8;
+    var blocked = m.keeper.lean ? m.keeper.target : m.keeper.lane;
+    if (m.phase === 'aim' || m.phase === 'charge') {
+      var cue = m.phase !== 'charge' ? '空いた側を長押し'
+        : m.power > SWEET[1] ? '溜めすぎ！' : m.lane === blocked ? '空いた側にスライド'
+        : m.power >= SWEET[0] ? 'いま離す！' : '緑の帯まで溜める';
+      pop(cue, W / 2, H * 0.955, 41, m.power > SWEET[1] ? '#ff839a' : WHITE);
+    }
     for (var i = 0; i < 3; i++) {
       var cx = LANES[i];
       var on = m.phase === 'charge' && m.lane === i;
       game.draw.circle(cx, y0 + 60, 70, INK);
       game.draw.circle(cx, y0 + 60, 60, on ? YEL : '#6a3cff');
-      game.draw.sprite(BALL, BALL_PAL, cx, y0 + 60, 8, { anchor: 'center' });
+      var label = ['左', '中', '右'][i];
+      var covered = (m.phase === 'aim' || m.phase === 'charge') && i === blocked;
+      pop(covered ? '×' : label, cx, y0 + 60, 44, covered ? '#ff9aad' : WHITE);
     }
     var bx = 110, bw = W - 220, by = H * 0.9;
     box(bx, by, bw, 50, '#2a1070');
@@ -315,13 +334,16 @@
     var cyc = demo.t % 5.6;
     if (cyc < dt || demo.t <= dt) { initGame(); m.ready = 0; m.keeper.moveCd = 1.4; demo.n = 0; }
     if (m.phase === 'aim' && m.aimT < AIM_WAIT - 0.5 && !m.finished) {
-      var free = m.keeper.lane === 0 ? 2 : 0;
-      if (m.keeper.lean !== 0) free = m.keeper.lane;
+      var blocked = m.keeper.lean ? m.keeper.target : m.keeper.lane;
+      var free = blocked === 0 ? 2 : 0;
       demo.goalPower = demo.n % 2 === 0 ? 0.86 : 1.2;
       demo.gx = LANES[free]; demo.gy = H * 0.8 + 60;
       beginCharge(demo.gx);
       demo.n++;
     } else if (m.phase === 'charge') {
+      var covered = m.keeper.lean ? m.keeper.target : m.keeper.lane;
+      m.lane = covered === 0 ? 2 : 0;
+      demo.gx = LANES[m.lane];
       if (m.power >= demo.goalPower) kick();
     }
     demo.press = m.phase === 'charge';
@@ -337,18 +359,18 @@
     }
     if (state === S.RESULT) { state = S.ATTRACT; initGame(); demo.t = 0; return; }
   });
-  game.onPress(function (x, y) {
+  game.onPress(function (x, y, id) {
     if (state !== S.PLAYING || m.ready > 0 || m.done) return;
     game.audio.play('se_tap', 0.3);
-    beginCharge(x);
+    beginCharge(x, id);
   });
-  game.onMove(function (x, y) {
-    if (state !== S.PLAYING || m.phase !== 'charge') return;
+  game.onMove(function (x, y, id) {
+    if (state !== S.PLAYING || m.phase !== 'charge' || m.done || id !== m.pressId) return;
     var ln = laneFromX(x);
     if (ln !== m.lane) { m.lane = ln; game.audio.tone('E5', 0.04, { wave: 'square', volume: 0.04 }); }
   });
-  game.onRelease(function (x, y) {
-    if (state !== S.PLAYING || m.phase !== 'charge') return;
+  game.onRelease(function (x, y, id) {
+    if (state !== S.PLAYING || m.phase !== 'charge' || m.done || id !== m.pressId) return;
     game.fx.burst(m.ball.x, m.ball.y, { color: WHITE, count: 8, speed: 200 });
     kick();
   });
