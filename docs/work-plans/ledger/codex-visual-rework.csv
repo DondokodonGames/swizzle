@@ -408,3 +408,4 @@ sports/J-3DSDSDSTOP10-0013-rooftop-robot-penalty.js,needs_review,夕暮れの街
 sports/K-GBA-0028v3-shipyard-trenail-echo.js,needs_review,夕暮れの港と船体外板を描き直し・槌の打点を木釘の高さに合わせ・押す拍と離す拍を操作欄に表示し指IDを追加,3組の見本を再現する短編で単体5800円は未達・100円は実プレイヤー未評価,Chromiumで木釘3本とPERFECT6回でクリア・早離しと無操作で各3ミス・短縮スモーク合格,unverified
 sports/GH-PS-0079-dart-throw.js,needs_review,木張りの会場と的と矢を描き直し・矢の飛行と着弾点での表示を追加・長押しごとのゲージ始点と中心帯および音を統一,3投の単一課題で単体5800円は未達・100円は実プレイヤー未評価,Chromiumで3投すべて中心の150点と早離しおよび無操作の0点を記録・短縮スモーク合格,unverified
 sports/K-GBA-0005v3-night-gym-break-swing.js,needs_review,月明かりの高窓と練習ネットと打者配色を改修・投球時だけ到達までの拍数を表示・暗転中の操作案内と打球音を追加,固定8球の短編で単体5800円は未達・100円は実プレイヤー未評価,Chromiumで暗転ボーナス4球を含む8球PERFECT・早離しと無操作で各3ミス・短縮スモーク合格,unverified
+sports/K-GBA-0021-archer-draw-flow.js,needs_review,森の稽古場と射手と弓と的を描き直し・弦の引きと矢の飛行を描画・帯に入る音と着弾音を追加,4射の単一課題で単体5800円は未達・100円は実プレイヤー未評価,Chromiumで4射クリアと早離しと弦切れと無操作時間切れを確認・短縮スモーク合格,unverified
