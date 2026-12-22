@@ -414,3 +414,4 @@ adv/J-N641-0006-gearworks-alignment.js,needs_review,機関工房と配管と回�
 adv/J-N6434-0007-harvest-straw-giant-tug.js,needs_review,夕暮れの収穫跡と藁束を描き直し・綱の張りとよろけ時の文字と音を追加・指IDと一回ごとの力判定を修正,綱引き3回の短編で単体5800円は未達・100円は実プレイヤー未評価,Chromiumで3回引いてクリア・早離し連打と無操作で失敗・短縮スモーク合格,unverified
 adv/K-DS-0017-trapdoor-pop-burst.js,needs_review,幕と舞台とバネと演者を描き直し・合図灯に文字を追加・扉の開閉と跳躍およびバネ音を追加・最終試技で演出が止まる問題を修正,合図待ち5回の短編で単体5800円は未達・100円は実プレイヤー未評価,Chromiumで5回成功・早離しと無操作で各3ミス・短縮スモーク合格,unverified
 fight/J-N6434-0048-stump-beetle-shove.js,needs_review,夕暮れの境内と切り株の樹皮と年輪を描き直し・前脚を上げる予兆と離す瞬間を別々に表示・押した指IDを保持,単一の押し合いで単体5800円は未達・100円は実プレイヤー未評価,Chromiumで3回突き上げてクリア・早離しと無操作と押し続けの失敗を確認・短縮スモーク合格,unverified
+sim/D-20172021-0022-tincture-decant-line.js,needs_review,香水工房と棚と瓶を描き直し・上澄みが減る量と流れと液面を描画・成功範囲を帯と音で示す,同じ比率で3本注ぐ短編で単体5800円は未達・100円は実プレイヤー未評価,Chromiumで3本クリアと早離しと注ぎすぎと無操作の失敗を確認・短縮スモーク合格,unverified

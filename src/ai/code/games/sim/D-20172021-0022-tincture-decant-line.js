@@ -35,59 +35,91 @@
     game.draw.text(str, x, y, { size: sz, color: color, bold: true, align: align || 'center' });
   }
 
-  var BOTTLE_SPRITE = ['.##.', '####', '####', '####'];
-
   var BOTTLE_X = W * 0.32, BOTTLE_Y = H * 0.42, BOTTLE_W = 200, BOTTLE_H = 360;
   var DISH_X = W * 0.68, DISH_Y = H * 0.55, DISH_W = 260, DISH_H = 220;
 
-  var round, targetFrac, pouredFrac, phase, wasPressing, done, endWait, finished, ready, hitStop, shake, timeLeft, halfCalled, roundTimer;
-  var ROUND_TIMEOUT = 3.5;
+  var round, targetFrac, pouredFrac, phase, wasPressing, done, endWait, finished, ready, hitStop, timeLeft, halfCalled, roundTimer, wasInBand;
+  var ROUND_TIMEOUT = 3.5, MIN_FILL = 0.86;
 
   function bg() {
-    var pulse = 0.03 + 0.03 * Math.sin(game.time.elapsed * 1.3);
-    game.draw.gradient(0, H, [[0, C.bg], [1, C.bg2]]);
-    game.draw.rect(0, 0, W, H, '#ffffff', pulse);
+    game.draw.gradient(0, H, [[0, '#b9a2b4'], [0.49, '#eed1c6'], [1, '#bd8e9e']]);
+    var shelfY = H * 0.27;
+    for (var shelf = 0; shelf < 2; shelf++) {
+      for (var jar = 0; jar < 9; jar++) {
+        var x = 56 + jar * 118;
+        var y = shelfY + shelf * 173;
+        var h = 60 + (shelf + jar * 7) % 5 * 14;
+        var hue = ['#995f82', '#769d9a', '#c38a63'][jar % 3];
+        game.draw.rect(x + 14, y - h - 15, 28, 20, '#6c5060');
+        game.draw.circle(x + 28, y - h + 18, 31, hue);
+        game.draw.rect(x, y - h + 18, 56, h - 18, hue);
+        game.draw.rect(x + 8, y - 42, 40, 20, '#e9d5c6', 0.8);
+      }
+      game.draw.line(21, shelfY + shelf * 173, W - 21, shelfY + shelf * 173, '#7f5a64', 18);
+    }
+    game.draw.gradient(H * 0.52, H, [[0, '#e4b9aa'], [1, '#80647e']]);
+    for (var tile = 0; tile < 8; tile++) {
+      game.draw.line(W * 0.17 + tile * 102, H * 0.52, tile * W / 7, H, '#a57982', 4);
+    }
   }
 
   function newRound() {
     targetFrac = 0.35 + Math.random() * 0.4;
     pouredFrac = 0;
     phase = 'top'; // 'top' = contaminant draining, 'base' = pure liquid overflow
-    roundTimer = ROUND_TIMEOUT;
+    roundTimer = ROUND_TIMEOUT; wasInBand = false;
   }
 
   function drawScene() {
-    var topCol = TOP_COLORS[round % TOP_COLORS.length];
-    var baseCol = BASE_COLORS[round % BASE_COLORS.length];
+    var idx = Math.min(round, NEEDED - 1);
+    var topCol = TOP_COLORS[idx], baseCol = BASE_COLORS[idx];
+    var bottom = DISH_Y + DISH_H / 2 - 10;
+    var fluidHeight = DISH_H - 50;
+    var ratio = pouredFrac / targetFrac;
+    var aligned = ratio >= MIN_FILL && phase === 'top';
+    var pouring = !done && (state === S.ATTRACT ? demo.press : wasPressing);
+    var neckX = BOTTLE_X + (pouring ? 110 : 0), neckY = BOTTLE_Y - BOTTLE_H / 2 - 24 + (pouring ? 65 : 0);
+    game.draw.circle(BOTTLE_X, BOTTLE_Y - BOTTLE_H / 2 + 53, BOTTLE_W / 2, '#ecd5d8');
+    game.draw.rect(BOTTLE_X - BOTTLE_W / 2, BOTTLE_Y - BOTTLE_H / 2 + 54, BOTTLE_W, BOTTLE_H - 54, '#dfbac7');
+    game.draw.rect(BOTTLE_X - BOTTLE_W / 2 + 10, BOTTLE_Y - BOTTLE_H / 2 + 57, BOTTLE_W - 20, BOTTLE_H - 67, '#fff2e9');
+    game.draw.line(BOTTLE_X, BOTTLE_Y - BOTTLE_H / 2 + 42, neckX, neckY, '#ffe6d9', 53);
+    game.draw.line(neckX - 29, neckY, neckX + 29, neckY, '#95677d', 14);
+    var baseH = Math.max(0, (1 - Math.max(targetFrac, pouredFrac)) * (BOTTLE_H - 88));
+    var topH = Math.max(0, targetFrac - pouredFrac) * (BOTTLE_H - 88);
+    var sourceBottom = BOTTLE_Y + BOTTLE_H / 2 - 12;
+    game.draw.rect(BOTTLE_X - 87, sourceBottom - baseH, 174, baseH, baseCol);
+    game.draw.rect(BOTTLE_X - 87, sourceBottom - baseH - topH, 174, topH, topCol);
+    game.draw.line(BOTTLE_X - 66, sourceBottom - 13, BOTTLE_X - 66, sourceBottom - 235, '#fffaf2', 7);
+    game.draw.rect(BOTTLE_X - 61, sourceBottom - 118, 122, 67, '#f6e6d3', 0.88);
+    game.draw.line(BOTTLE_X - 37, sourceBottom - 85, BOTTLE_X + 37, sourceBottom - 85, '#b28190', 5);
 
-    // source bottle: remaining top-layer shrinks as it pours
-    game.draw.rect(BOTTLE_X - BOTTLE_W / 2, BOTTLE_Y - BOTTLE_H / 2, BOTTLE_W, BOTTLE_H, C.glassEdge);
-    game.draw.rect(BOTTLE_X - BOTTLE_W / 2 + 8, BOTTLE_Y - BOTTLE_H / 2 + 8, BOTTLE_W - 16, BOTTLE_H - 16, C.glass);
-    var remTop = Math.max(0, targetFrac - pouredFrac);
-    var topH = remTop * BOTTLE_H * 0.9;
-    game.draw.rect(BOTTLE_X - BOTTLE_W / 2 + 8, BOTTLE_Y - BOTTLE_H / 2 + 8, BOTTLE_W - 16, topH, topCol);
-    game.draw.rect(BOTTLE_X - BOTTLE_W / 2 + 8, BOTTLE_Y - BOTTLE_H / 2 + 8 + topH, BOTTLE_W - 16, BOTTLE_H * 0.9 - topH, baseCol);
-    var capBob = Math.sin(game.time.elapsed * 2.6) * 5;
-    game.draw.sprite(BOTTLE_SPRITE, { '#': C.glassEdge }, BOTTLE_X + capBob, BOTTLE_Y - BOTTLE_H / 2 - 30, 8, { anchor: 'center' });
-
-    // dish
-    game.draw.rect(DISH_X - DISH_W / 2, DISH_Y - DISH_H / 2, DISH_W, DISH_H, C.dishEdge);
-    game.draw.rect(DISH_X - DISH_W / 2 + 8, DISH_Y - DISH_H / 2 + 8, DISH_W - 16, DISH_H - 16, C.dish);
-    var fillH = Math.min(1, pouredFrac / targetFrac) * (DISH_H - 16);
-    var fillCol = phase === 'base' ? baseCol : topCol;
-    game.draw.rect(DISH_X - DISH_W / 2 + 8, DISH_Y + DISH_H / 2 - 8 - fillH, DISH_W - 16, fillH, fillCol);
-    var lineY = DISH_Y + DISH_H / 2 - 8 - (DISH_H - 16);
-    game.draw.line(DISH_X - DISH_W / 2, lineY, DISH_X + DISH_W / 2, lineY, C.mark, 6);
+    var left = DISH_X - DISH_W / 2, right = DISH_X + DISH_W / 2;
+    game.draw.rect(left, DISH_Y - DISH_H / 2, DISH_W, DISH_H, '#ad8093');
+    game.draw.rect(left + 9, DISH_Y - DISH_H / 2 + 9, DISH_W - 18, DISH_H - 18, '#fff1e7');
+    var fillH = Math.min(1.16, ratio) * fluidHeight;
+    game.draw.rect(left + 12, bottom - fillH, DISH_W - 24, fillH, phase === 'base' ? baseCol : topCol);
+    game.draw.rect(left + 1, bottom - fluidHeight, DISH_W - 2, fluidHeight * (1 - MIN_FILL), '#429468', 0.28);
+    game.draw.line(left - 16, bottom - fluidHeight, right + 16, bottom - fluidHeight, aligned ? '#2b7958' : '#955d77', 7);
+    if (pouring) {
+      var color = phase === 'base' ? baseCol : topCol;
+      var endY = bottom - fillH;
+      var bendX = neckX + (DISH_X - neckX) * 0.68;
+      game.draw.line(neckX, neckY + 8, bendX, neckY + 65, color, 14);
+      game.draw.line(bendX, neckY + 65, DISH_X, endY, color, 12);
+      game.draw.circle(DISH_X, endY, 18 + Math.sin(game.time.elapsed * 31) * 5, '#fff7e8', 0.5);
+    }
+    if (!done && state !== S.RESULT) {
+      var cue = phase === 'base' ? '注ぎすぎ！' : aligned ? 'いま離す！' : '長押しして、液面を緑の帯へ';
+      txt(cue, W / 2, H * 0.75, 45, aligned ? '#caffd1' : '#fff6eb');
+    }
   }
 
   function initGame() {
     round = 0; halfCalled = false;
     newRound();
-    done = false; endWait = 0; finished = false; ready = 0.8; hitStop = 0; shake = 0;
+    done = false; endWait = 0; finished = false; ready = 0.8; hitStop = 0; wasInBand = false;
     timeLeft = TIME_LIMIT; wasPressing = false;
   }
-
-  var POUR_RATE = 0.55; // fraction of target per second while overpouring reference
 
   function updatePour(dt) {
     if (ready > 0 || finished) return;
@@ -95,19 +127,21 @@
     if (pressing && !wasPressing) game.audio.play('se_tap', 0.1);
     if (pressing) {
       pouredFrac += dt * (targetFrac / 1.1);
+      var aligned = pouredFrac >= targetFrac * MIN_FILL && pouredFrac <= targetFrac;
+      if (aligned && !wasInBand) game.audio.tone('F6', 0.12, { wave: 'triangle', volume: 0.14 });
+      wasInBand = aligned;
       if (pouredFrac > targetFrac && phase === 'top') {
         phase = 'base';
       }
       if (phase === 'base' && pouredFrac > targetFrac * 1.18) {
-        finished = true; ok = false; hitStop = 0.3; shake = 0.25;
+        finished = true; ok = false; hitStop = 0.3;
         game.feedback.bad(DISH_X, DISH_Y, { text: 'MISS' });
         game.audio.play('se_bad', 0.4);
         finish();
       }
     } else if (wasPressing) {
       // released
-      var tol = targetFrac * 0.14;
-      if (Math.abs(pouredFrac - targetFrac) <= tol && phase === 'top') {
+      if (pouredFrac >= targetFrac * MIN_FILL && phase === 'top') {
         round++;
         game.feedback.good(DISH_X, DISH_Y, { text: 'GOOD', color: C.good });
         game.audio.play('se_powerup', 0.35);
@@ -126,7 +160,7 @@
           newRound();
         }
       } else {
-        finished = true; ok = false; hitStop = 0.3; shake = 0.25;
+        finished = true; ok = false; hitStop = 0.3;
         game.feedback.bad(DISH_X, DISH_Y, { text: 'MISS' });
         game.audio.play('se_bad', 0.4);
         finish();
@@ -166,10 +200,7 @@
       demo.press = false;
       if (!demo.resolved) {
         demo.resolved = true;
-        round++;
         game.feedback.good(DISH_X, DISH_Y, { text: 'GOOD', color: C.good });
-        game.audio.play('se_good', 0.25);
-        if (round < NEEDED) newRound(); else { round = 0; }
       }
     }
   }
@@ -219,20 +250,19 @@
       if (!finished) {
         roundTimer -= dt;
         if (roundTimer <= 0) {
-          finished = true; ok = false; hitStop = 0.3; shake = 0.25;
+          finished = true; ok = false; hitStop = 0.3;
           game.feedback.bad(DISH_X, DISH_Y, { text: 'MISS' });
           game.audio.play('se_bad', 0.4);
           finish();
         }
       }
       if (!finished && timeLeft <= 0) {
-        timeLeft = 0; finished = true; ok = false; hitStop = 0.3; shake = 0.2;
+        timeLeft = 0; finished = true; ok = false; hitStop = 0.3;
         game.feedback.bad(DISH_X, DISH_Y, { text: 'MISS' });
         game.audio.play('se_bad', 0.4);
         finish();
       }
     }
-    if (shake > 0) shake -= dt;
 
     bg();
     drawScene();
