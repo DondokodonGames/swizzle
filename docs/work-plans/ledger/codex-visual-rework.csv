@@ -397,3 +397,4 @@ shoot/D-20172021-0047-flagship-charge-volley.js,needs_review,旗艦と僚艦の�
 sim/D-20132016-0083-line-push-charge.js,needs_review,丘と地面と両陣営の人物を描き直し・前線が動く演出・緑帯に達した合図音と離す指示と指IDを追加,長押し1回の単一課題で単体5800円は未達・100円は実プレイヤー未評価,Chromiumで65％の解放成功・30％での早離しと無操作で失敗・短縮スモーク合格,unverified
 sim/D-20132016-0091-spore-gust-dash.js,needs_review,牧草地と鳥影と胞子の精を描き直し・充填ゲージと離しどきの音と指IDを追加・本番で予告が点かず成功できない不具合を修正,3回の単一課題で単体5800円は未達・100円は実プレイヤー未評価,Chromiumで3回回避・早離しと無操作で失敗・短縮スモーク合格,unverified
 sports/I-GBA-0021v3-paddy-frog-leap.js,needs_review,葉脈と着地の水しぶきと音を追加・漂う次の葉の位置から着地可能な範囲を表示し指IDを追跡,固定5跳躍で単体5800円は未達・100円は実プレイヤー未評価,Chromiumで5枚すべてPERFECT・早離しと無操作で各3ミス・短縮スモーク合格,unverified
+sports/J-Switch-0020-waterfall-chain-swing.js,needs_review,岩肌と苔と鉄の鎖を描き直し・籠の持ち運びと落水を描画・揺れる鎖に届くタイミングを文字と音で合図,単一操作で6回渡る短編のため単体5800円は未達・100円は実プレイヤー未評価,Chromiumで6回PERFECTでクリア・早離しと無操作で各3ミス・短縮スモーク合格,unverified
