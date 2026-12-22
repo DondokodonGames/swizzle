@@ -28,8 +28,8 @@
   var state = S.ATTRACT;
   var ok = false;
 
-  var shotIdx, totalScore, charging, chargeT, ballFrac, flying, flyT, lastPts, wind;
-  var done, endWait, finished, ready, hitStop, shake;
+  var shotIdx, totalScore, charging, chargeT, flying, flyT, wind, pressId, inBand;
+  var done, endWait, finished, ready, hitStop;
 
   function txt(str, x, y, sz, color, align) {
     game.draw.text(str, x + 3, y + 3, { size: sz, color: C.ink, bold: true, align: align || 'center' });
@@ -37,7 +37,9 @@
   }
 
   var CHARGE_MAX = 1.1; // これを超えて溜めるとオーバーチャージ
-  var TEE_Y = H * 0.62, CUP_Y = H * 0.24;
+  var TEE_Y = H * 0.66, CUP_Y = H * 0.30;
+  var TEE_X = CX - 110;
+  var DISTANCES = [0.72, 0.89, 0.82];
 
   function voxelStrip(x, y, w, h, top, left) {
     game.draw.rect(x, y, w, h * 0.5, top);
@@ -45,38 +47,85 @@
   }
 
   function courseBg() {
-    game.draw.gradient(0, H, [[0, C.sky1], [0.35, C.sky2], [0.36, C.fairwayLight], [1, C.fairwayDark]]);
-    for (var i = 0; i < 10; i++) voxelStrip(i * (W / 10), H * 0.36, W / 10 - 2, H * 0.62, C.fairwayLight, C.fairway);
-    game.draw.circle(CX, CUP_Y, 26, C.cup);
-    game.draw.rect(CX + 22, CUP_Y - 110, 6, 110, '#8a6a3a');
-    game.draw.rect(CX + 28, CUP_Y - 108, 44, 30, C.flag);
+    game.draw.gradient(0, H, [[0, '#77badd'], [0.24, C.sky2], [0.25, '#659865'], [1, '#28674a']]);
+    for (var hill = 0; hill < 11; hill++) {
+      var x = hill * W / 10;
+      var height = 40 + (hill * 97) % 120;
+      voxelStrip(x - 70, H * 0.24 - height, 144, height + 60, '#82a875', '#598469');
+    }
+    for (var lane = 0; lane < 24; lane++) {
+      var y = H * 0.26 + lane * H * 0.024;
+      var half = 95 + lane * 18;
+      var x = CX - half - lane * 6;
+      game.draw.rect(x, y, half * 2, H * 0.024 + 1, lane % 2 ? '#73b967' : '#88c777');
+    }
+    for (var block = 0; block < 5; block++) {
+      voxelStrip(W * 0.72 - block * 20, H * 0.41 + block * 23, 126 + block * 14, 34, '#e9d49a', '#b89968');
+      voxelStrip(W * 0.03 + block * 8, H * 0.34 + block * 33, 142 + block * 10, 44, '#69bfcb', '#318ba8');
+    }
+    game.draw.circle(CX, CUP_Y, 23, C.cup);
+    game.draw.line(CX, CUP_Y, CX, CUP_Y - 132, '#fff0cf', 7);
+    var flagEnd = CX + 74 + Math.sin(game.time.elapsed * 10) * 9;
+    game.draw.line(CX + 2, CUP_Y - 127, flagEnd, CUP_Y - 114, C.flag, 25);
   }
 
-  var GOLFER_BACK = ['.##.', '####', '.##.', '#..#'];
-  var GOLFER_SWING = ['.##.', '####', '.##.', '..##'];
+  var GOLFER = [
+    '...gggg...', '..gggggg..', '..gssss...', '...ssss...',
+    '..bbbss...', '.bbbbss...', 'bbbbb.ss..', '.bbbb..ss.',
+    '..kkkk....', '..kk.kk...', '..kk..kk..', '.www..www.'
+  ];
+  var CLOTHES = { g: '#f5c95c', s: '#df9967', b: '#385785', k: '#273749', w: '#ffefce' };
 
   function drawGolfer(swinging) {
-    game.draw.sprite(swinging ? GOLFER_SWING : GOLFER_BACK, { '#': C.golfer }, CX - 140, TEE_Y, 24, { anchor: 'center' });
+    var x = TEE_X - 130;
+    game.draw.sprite(GOLFER, CLOTHES, x, TEE_Y - 80, 18, { anchor: 'center' });
+    var grip = swinging ? Math.min(1, chargeT / CHARGE_MAX) : 0;
+    var headX = x + 124 - grip * 156;
+    var headY = TEE_Y - grip * 192;
+    game.draw.line(x + 55, TEE_Y - 79, headX, headY, '#e9e6d4', 8);
+    game.draw.line(headX - 16, headY, headX + 17, headY, '#223a42', 13);
   }
 
-  function drawBall(px, py) {
-    game.draw.circle(px, py, 14, C.white);
+  function landing(power) {
+    var ratio = (power + wind) / DISTANCES[Math.min(shotIdx, SHOTS - 1)];
+    return {
+      x: TEE_X + (CX - TEE_X) * ratio,
+      y: TEE_Y - (TEE_Y - CUP_Y) * ratio,
+    };
+  }
+
+  function drawPower() {
+    var x = W * 0.14, y = H * 0.85, width = W * 0.72;
+    var target = DISTANCES[Math.min(shotIdx, SHOTS - 1)] - wind;
+    var power = chargeT / CHARGE_MAX;
+    var near = Math.abs(power - target) <= 0.075;
+    game.draw.rect(x, y, width, 34, '#153a3e');
+    game.draw.rect(x + width * (target - 0.075), y, width * 0.15, 34, '#c1e38b');
+    game.draw.rect(x + width * Math.min(1, power) - 4, y - 8, 8, 50, power > 1 ? C.bad : C.white);
+    var cue = !charging ? '長押しで距離を合わせる' : power > 1 ? '溜めすぎ！' : near ? 'いま離す！' : '目印の帯で離す';
+    if (!done) txt(cue, CX, y - 44, 43, power > 1 ? C.bad : near ? C.gold : C.white);
+    if (charging && power <= 1) {
+      var spot = landing(power);
+      game.draw.circle(spot.x, spot.y, 24, near ? C.gold : C.white, 0.85);
+      game.draw.circle(spot.x, spot.y, 13, '#315848');
+    }
   }
 
   function newShot() {
-    charging = false; chargeT = 0; flying = false; flyT = 0; lastPts = 0;
-    wind = shotIdx === SHOTS - 1 ? (Math.random() < 0.5 ? -1 : 1) * (0.15 + Math.random() * 0.1) : 0;
+    charging = false; chargeT = 0; flying = false; flyT = 0; pressId = null; inBand = false;
+    wind = shotIdx === SHOTS - 1 ? (0.15 + Math.random() * 0.1) : 0;
   }
 
   function initGame() {
     shotIdx = 0; totalScore = 0; finished = false; done = false; endWait = 0;
-    ready = 0.8; hitStop = 0; shake = 0;
+    ready = 0.8; hitStop = 0; roundTimeLeft = ROUND_DEADLINE;
     newShot();
   }
 
-  function startCharge() {
-    if (done || ready > 0 || hitStop > 0 || finished || flying) return;
-    charging = true; chargeT = 0;
+  function startCharge(id) {
+    if (done || ready > 0 || hitStop > 0 || finished || flying || charging) return;
+    charging = true; chargeT = 0; pressId = id;
+    game.audio.play('se_tap', 0.08);
   }
 
   function releaseCharge() {
@@ -86,21 +135,19 @@
     var power = over ? Math.max(0.15, 1 - (chargeT - CHARGE_MAX) * 1.4) : Math.min(1, chargeT / CHARGE_MAX);
     hitStop = 0.14;
     game.audio.play('se_jump', 0.35);
-    flying = true; flyT = 0; ballFrac = 0;
-    flying = { power: power, over: over };
+    flyT = 0;
+    flying = { spot: landing(power), power: power, over: over };
   }
 
   function landShot() {
     var res = flying;
     flying = false;
-    var dist = res.power; // 0..1 目安
-    var accuracy = 1 - Math.abs(dist - 0.82) * 2.2 + wind;
-    accuracy = Math.max(0, Math.min(1, accuracy));
+    var miss = Math.abs(res.power + wind - DISTANCES[shotIdx]);
+    var accuracy = Math.max(0, 1 - miss * 2.2);
     var pts = res.over ? 0 : Math.round(accuracy * 3);
-    lastPts = pts;
     totalScore += pts;
-    var landX = CX - 140 + (CX + 140 - (CX - 140)) * dist + wind * 200;
-    var landY = TEE_Y - (TEE_Y - CUP_Y) * dist;
+    var landX = res.spot.x;
+    var landY = res.spot.y;
     hitStop = 0.2;
     if (pts >= 3) {
       game.feedback.good(landX, landY, { text: shotIdx === SHOTS - 1 ? 'GOLDEN!' : 'PERFECT', color: C.good });
@@ -112,7 +159,6 @@
       game.audio.play('se_good', 0.35);
     } else {
       game.feedback.bad(landX, landY, { text: res.over ? 'OVER CHARGE' : 'MISS' });
-      shake = 0.2;
       game.audio.play('se_bad', 0.35);
     }
     if (shotIdx === Math.floor(SHOTS / 2)) { game.fx.popup(totalScore + ' PT', CX, H * 0.14, { color: C.gold, size: 40 }); game.audio.play('se_milestone', 0.4); }
@@ -138,32 +184,39 @@
     if (state === S.ATTRACT) { game.audio.play('se_coin'); state = S.PLAYING; initGame(); return; }
     if (state === S.RESULT) { state = S.ATTRACT; initGame(); demo.t = 0; demo.press = false; return; }
   });
-  game.onPress(function() { if (state === S.PLAYING) { game.audio.play('se_tap', 0.05); startCharge(); } });
-  game.onRelease(function() { if (state === S.PLAYING) { game.audio.play('se_tap', 0.03); releaseCharge(); } });
+  game.onPress(function(x, y, id) { if (state === S.PLAYING) startCharge(id); });
+  game.onRelease(function(x, y, id) { if (state === S.PLAYING && !done && pressId === id) releaseCharge(); });
 
   function stepPlay(dt) {
-    if (charging) chargeT += dt;
-    if (flying && typeof flying === 'object') {
+    if (charging) {
+      chargeT += dt;
+      var near = Math.abs(chargeT / CHARGE_MAX + wind - DISTANCES[shotIdx]) <= 0.075;
+      if (near && !inBand) game.audio.tone('G5', 0.11, { wave: 'triangle', volume: 0.15 });
+      inBand = near;
+    }
+    if (flying) {
       flyT += dt;
       if (flyT > 0.5) landShot();
     }
   }
 
-  // ── ATTRACT ゴースト実演: ちょうどよく溜めて放つ成功例1回、溜めすぎるオーバーチャージ失敗例1回 ──
-  var demo = { t: 0, gx: CX - 140, gy: TEE_Y + 260, press: false };
+  function drawFlight(spot, fraction) {
+    var x = TEE_X + (spot.x - TEE_X) * fraction;
+    var y = TEE_Y + (spot.y - TEE_Y) * fraction - Math.sin(fraction * Math.PI) * 150;
+    game.draw.circle(x, y, 14, C.white);
+  }
+
+  var demo = { t: 0, press: false };
   function stepDemo(dt) {
     demo.t += dt;
-    var cyc = demo.t % 4.0;
-    wind = 0;
-    if (cyc < 0.15) { charging = false; chargeT = 0; demo.press = false; }
-    else if (cyc < 1.10) { charging = true; chargeT = cyc - 0.15; demo.press = true; }
-    else if (cyc < 1.6) { charging = false; demo.press = false; }
-    else if (cyc < 2.15) { charging = false; demo.press = false; }
-    else if (cyc < 3.45) { charging = true; chargeT = cyc - 2.15; demo.press = true; }
-    else { charging = false; demo.press = false; }
-
-    if (cyc >= 1.09 && cyc < 1.11) { game.feedback.good(CX + 60, H * 0.40, { text: 'PERFECT', color: C.good }); game.fx.burst(CX + 60, H * 0.40, { color: C.gold, count: 14, speed: 340 }); }
-    if (cyc >= 3.44 && cyc < 3.46) { game.feedback.bad(CX + 120, TEE_Y - 20, { text: 'OVER CHARGE' }); }
+    var cycle = demo.t % 2.7;
+    var hold = CHARGE_MAX * DISTANCES[0];
+    charging = cycle >= 0.25 && cycle < 0.25 + hold;
+    chargeT = charging ? cycle - 0.25 : 0;
+    demo.press = charging;
+    var flight = (cycle - 0.25 - hold) / 0.5;
+    if (flight >= 0) drawFlight(landing(DISTANCES[0]), Math.min(1, flight));
+    else game.draw.circle(TEE_X, TEE_Y, 14, C.white);
   }
 
   var ROUND_DEADLINE = 26;
@@ -176,10 +229,8 @@
       courseBg();
       stepDemo(dt);
       drawGolfer(charging);
-      var gf = charging ? Math.min(1.4, chargeT / CHARGE_MAX) : 0;
-      game.draw.rect(CX - 200, H * 0.86, 400, 26, C.white, 0.5);
-      game.draw.rect(CX - 200, H * 0.86, 400 * Math.min(1, gf), 26, gf > 1 ? C.bad : C.gold);
-      game.draw.hand(demo.gx + Math.cos(game.time.elapsed * 2.5) * 34, demo.gy + Math.sin(game.time.elapsed * 2.5) * 34, { press: demo.press, scale: 15 });
+      drawPower();
+      game.draw.hand(TEE_X, H * 0.91, { press: demo.press, scale: 15 });
       txt(GAME_TITLE, CX, H * 0.06, 42, C.ink);
       txt('BEST ' + (game.best > 0 ? game.best + ' PT' : '-'), CX, H * 0.10, 24, C.gold);
       if (Math.floor(game.time.elapsed * 1.8) % 2 === 0) {
@@ -210,7 +261,7 @@
       endWait -= dt;
       if (endWait <= 0) {
         state = S.RESULT;
-        if (ok) game.end.success({ score: totalScore }); else game.end.failure({ score: totalScore });
+        if (ok) game.end.success(totalScore, { score: totalScore }); else game.end.failure({ score: totalScore });
       }
     } else if (hitStop > 0) {
       hitStop -= dt;
@@ -220,19 +271,16 @@
     } else if (!finished) {
       stepPlay(dt);
     }
-    if (shake > 0) shake -= dt;
 
     courseBg();
     drawGolfer(charging);
-    if (flying && typeof flying === 'object') {
-      var f = Math.min(1, flyT / 0.5);
-      var bx = CX - 140 + ((CX + 140) - (CX - 140)) * flying.power * f;
-      var by = TEE_Y - (TEE_Y - CUP_Y) * flying.power * f - Math.sin(f * Math.PI) * 120;
-      drawBall(bx, by);
+    if (flying) {
+      drawFlight(flying.spot, Math.min(1, flyT / 0.5));
+    } else if (!done) {
+      game.draw.circle(TEE_X, TEE_Y, 14, C.white);
     }
-    var gfrac = charging ? Math.min(1.4, chargeT / CHARGE_MAX) : 0;
-    game.draw.rect(CX - 200, H * 0.86, 400, 28, C.white, 0.6);
-    game.draw.rect(CX - 200, H * 0.86, 400 * Math.min(1, gfrac), 28, gfrac > 1 ? C.bad : C.gold);
+    drawPower();
+    if (wind > 0 && !done) txt('追い風', W * 0.82, H * 0.14, 39, C.ink);
 
     txt(shotIdx + ' / ' + SHOTS, CX, H * 0.06, 32, C.ink);
     txt(totalScore + ' PT', CX, H * 0.10, 26, C.gold);
