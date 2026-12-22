@@ -411,3 +411,4 @@ sports/K-GBA-0005v3-night-gym-break-swing.js,needs_review,月明かりの高窓�
 sports/K-GBA-0021-archer-draw-flow.js,needs_review,森の稽古場と射手と弓と的を描き直し・弦の引きと矢の飛行を描画・帯に入る音と着弾音を追加,4射の単一課題で単体5800円は未達・100円は実プレイヤー未評価,Chromiumで4射クリアと早離しと弦切れと無操作時間切れを確認・短縮スモーク合格,unverified
 luck/GH-PS-0030-flipper-knock.js,needs_review,ピンボール台と側面ライトとフリッパーと3つの的を描き直し・弾く前の到達点と目標帯を同じ計算で表示・合図音と指IDを追加,高さ合わせ3投の短編で単体5800円は未達・100円は実プレイヤー未評価,Chromiumで3的300点と早離しおよび無操作の0点を記録・短縮スモーク合格,unverified
 adv/J-N641-0006-gearworks-alignment.js,needs_review,機関工房と配管と回る歯車の歯とレバーを描き直し・対象の歯車と刻印と解放合図を表示・実演が歯車を止められない問題を修正,同じ印を3回合わせる短編で単体5800円は未達・100円は実プレイヤー未評価,Chromiumで歯車3個をロックしてクリア・違う印と無操作で失敗・短縮スモーク合格,unverified
+adv/J-N6434-0007-harvest-straw-giant-tug.js,needs_review,夕暮れの収穫跡と藁束を描き直し・綱の張りとよろけ時の文字と音を追加・指IDと一回ごとの力判定を修正,綱引き3回の短編で単体5800円は未達・100円は実プレイヤー未評価,Chromiumで3回引いてクリア・早離し連打と無操作で失敗・短縮スモーク合格,unverified
