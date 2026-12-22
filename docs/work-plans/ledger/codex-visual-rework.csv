@@ -399,3 +399,4 @@ sim/D-20132016-0091-spore-gust-dash.js,needs_review,牧草地と鳥影と胞子�
 sports/I-GBA-0021v3-paddy-frog-leap.js,needs_review,葉脈と着地の水しぶきと音を追加・漂う次の葉の位置から着地可能な範囲を表示し指IDを追跡,固定5跳躍で単体5800円は未達・100円は実プレイヤー未評価,Chromiumで5枚すべてPERFECT・早離しと無操作で各3ミス・短縮スモーク合格,unverified
 sports/J-Switch-0020-waterfall-chain-swing.js,needs_review,岩肌と苔と鉄の鎖を描き直し・籠の持ち運びと落水を描画・揺れる鎖に届くタイミングを文字と音で合図,単一操作で6回渡る短編のため単体5800円は未達・100円は実プレイヤー未評価,Chromiumで6回PERFECTでクリア・早離しと無操作で各3ミス・短縮スモーク合格,unverified
 sports/I-DS-0022-snowball-pack-size.js,needs_review,雪祭りの林と旗と手袋と雪の粒を描き直し・規格の内外径を表示・解放タイミングを文字と音で案内・初球から長押しが必要な設定に変更,固定サイズ3球の短編で単体5800円は未達・100円は実プレイヤー未評価,Chromiumで3球クリアと早離しと過圧縮と時間切れを検証・短縮スモーク合格,unverified
+sports/I-DS-0007-festival-candle-blowout.js,needs_review,夜の出店と提灯と法被姿と蝋燭を描き直し・届く炎を予告表示・風の到達距離を解放後も保持・満充填付近の合図音と残り時間を追加,一息で完結する腕試しで単体5800円は未達・100円は実プレイヤー未評価,Chromiumで3灯消灯クリアと2灯消灯の時間切れと無操作失敗を確認・短縮スモーク合格,unverified

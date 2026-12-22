@@ -37,42 +37,98 @@
   var ok = false;
 
   var charge, holding, out, lit, timeLeft, milestoneShown, gustAnim;
-  var done, endWait, finished, ready, hitStop, shake;
+  var done, endWait, finished, ready, pressId, gustReach, fullCue;
 
   function txt(str, x, y, sz, color, align) {
     game.draw.text(str, x + 2, y + 3, { size: sz, color: C.ink, bold: true, align: align || 'center' });
     game.draw.text(str, x, y, { size: sz, color: color, bold: true, align: align || 'center' });
   }
 
-  var PERFORMER = ['.##.', '####', '.##.', '#.#.'];
+  var PERFORMER = [
+    '....hhhh....', '...hhhhhh...', '..hhsssshh..', '..hsseeesh..',
+    '..hssssssh..', '...ssooss...', '...sssss....', '..jjssssjj..',
+    '.jjjjjjjjjj.', 'jjwjwjjwjwjj', 'jjwjwjjwjwjj', 'jjjjjbbjjjjj'
+  ];
+  var COSTUME = { h: '#23142b', s: '#f2ab78', o: '#77334e', e: '#421c32', j: '#253d78', w: '#acc8fe', b: '#f4b75c' };
 
   function bg() {
     game.draw.gradient(0, H, [[0, C.sky], [1, C.sky2]]);
-    game.draw.circle(W * 0.5, H * 0.86, 340, C.hillFar, 0.35);
-    game.draw.rect(0, H * 0.78, W, H * 0.22, C.hillNear);
+    for (var i = 0; i < 34; i++) {
+      game.draw.circle((i * 167 + 77) % W, H * 0.14 + (i * 53) % (H * 0.54), 2 + i % 3, '#e4c8ff', 0.45);
+    }
+    for (var side = 0; side < 2; side++) {
+      var x = side ? W - 65 : 65;
+      game.draw.rect(x - 16, H * 0.19, 32, H * 0.66, '#7a373c');
+      for (var row = 0; row < 5; row++) {
+        var y = H * (0.19 + row * 0.12);
+        game.draw.circle(x, y, 47, '#ef6b4c', 0.13);
+        game.draw.circle(x, y, 25, '#a83d45');
+        game.draw.circle(x, y - 3, 17, '#ffc37b');
+        game.draw.line(x - 19, y, x + 19, y, '#ac4650', 3);
+      }
+    }
+    for (var plank = 0; plank < 15; plank++) {
+      var y = H * 0.23 + plank * H * 0.047;
+      var half = W * (0.16 + plank * 0.02);
+      game.draw.rect(W / 2 - half, y, half * 2, H * 0.046, plank % 2 ? '#43283b' : '#533241');
+      game.draw.line(W / 2 - half, y, W / 2 + half, y, '#754753', 3);
+    }
   }
 
   function drawCandle(c, isOut) {
-    game.draw.rect(c.x - 14, c.y, 28, 90, C.stallDark);
-    game.draw.rect(c.x - 10, c.y, 20, 80, C.stall);
+    var t = game.time.elapsed;
+    var sway = Math.sin(t * 14 + c.x) * 5;
+    var target = !isOut && charge * MAX_REACH >= MOUTH_Y - c.y;
+    game.draw.line(c.x - 52, c.y + 76, c.x + 52, c.y + 76, '#a4684b', 11);
+    game.draw.rect(c.x - 28, c.y, 56, 72, '#c98561');
+    game.draw.rect(c.x - 20, c.y, 34, 66, '#f6cf9e');
+    game.draw.rect(c.x - 24, c.y, 8, 44, '#fae5c7');
+    game.draw.line(c.x, c.y, c.x, c.y - 15, C.wick, 6);
     if (!isOut) {
-      game.draw.circle(c.x, c.y - 22, 22, C.flame);
-      game.draw.circle(c.x, c.y - 26, 12, C.flameCore);
-    } else {
-      game.draw.line(c.x - 8, c.y - 20, c.x + 8, c.y - 4, C.wick, 5);
+      game.draw.circle(c.x, c.y - 29, 72, C.flame, target ? 0.28 : 0.12);
+      game.draw.line(c.x, c.y - 12, c.x + sway, c.y - 49, '#ff7842', 26);
+      game.draw.circle(c.x + sway * 0.6, c.y - 23, 14, C.flameCore);
+      if (target) txt('▼', c.x, c.y - 88, 33, C.good);
+    } else if (gustAnim > 0) {
+      game.draw.circle(c.x + (1 - gustAnim) * 44, c.y - 24 - (1 - gustAnim) * 80, 11, '#c9bbd1', gustAnim * 0.7);
     }
+  }
+
+  function drawPerformer() {
+    game.draw.sprite(PERFORMER, COSTUME, MOUTH_X, H * 0.92, 23, { anchor: 'center' });
+    if (gustAnim <= 0 || gustReach <= 0) return;
+    var progress = Math.min(1, (1 - gustAnim) * 3);
+    for (var i = 0; i < 15; i++) {
+      var travel = progress * i / 15;
+      var x = MOUTH_X + Math.sin(i * 2.4) * travel * W * 0.28;
+      var y = MOUTH_Y - gustReach * travel;
+      game.draw.circle(x, y, 9 + i % 4 * 4, C.gust, gustAnim * (0.7 - travel * 0.4));
+    }
+  }
+
+  function drawCharge() {
+    var x = W * 0.22, y = H * 0.77, width = W * 0.56;
+    game.draw.rect(x, y, width, 30, C.ink, 0.85);
+    game.draw.rect(x + 5, y + 5, (width - 10) * charge, 20, C.gust);
+    for (var i = 0; i < CANDLES.length; i++) {
+      var mark = x + width * (MOUTH_Y - CANDLES[i].y) / MAX_REACH;
+      game.draw.line(mark, y - 5, mark, y + 35, out[i] ? '#72627f' : C.gold, 6);
+    }
+    if (!finished) txt(charge >= (MOUTH_Y - CANDLES[2].y) / MAX_REACH ? '離して吹く！' : '長押しで息をためる', W / 2, y - 33, 41, C.white);
   }
 
   function initGame() {
     charge = 0; holding = false; out = [false, false, false];
     lit = 0; timeLeft = DUR; milestoneShown = false; gustAnim = 0;
     done = false; endWait = 0; finished = false;
-    ready = 0.8; hitStop = 0; shake = 0;
+    ready = 0.8; gustReach = 0; pressId = null; fullCue = false;
   }
 
   function doBlow() {
     var reach = charge * MAX_REACH;
+    gustReach = reach;
     gustAnim = 1;
+    if (state === S.PLAYING) game.audio.play('se_jump', 0.22);
     var hitAny = false;
     for (var i = 0; i < CANDLES.length; i++) {
       if (out[i]) continue;
@@ -95,16 +151,18 @@
     } else {
       game.audio.play('se_powerup', 0.3);
     }
-    if (lit >= CANDLES.length) { ok = true; finished = true; finish(); }
+    if (state === S.PLAYING && lit >= CANDLES.length) { ok = true; finished = true; finish(); }
   }
 
-  game.onPress(function(x, y) {
-    if (state !== S.PLAYING || ready > 0 || finished) return;
+  game.onPress(function(x, y, id) {
+    if (state !== S.PLAYING || ready > 0 || finished || holding) return;
+    pressId = id;
+    fullCue = false;
     holding = true;
     game.audio.play('se_tap', 0.08);
   });
-  game.onRelease(function(x, y) {
-    if (state !== S.PLAYING || !holding || finished) { holding = false; return; }
+  game.onRelease(function(x, y, id) {
+    if (state !== S.PLAYING || !holding || finished || id !== pressId) return;
     holding = false;
     doBlow();
     charge = 0;
@@ -129,10 +187,9 @@
       bg();
       stepDemo(dt);
       for (var i = 0; i < CANDLES.length; i++) drawCandle(CANDLES[i], out[i]);
-      if (gustAnim > 0) { game.draw.circle(MOUTH_X, MOUTH_Y - charge * MAX_REACH * 0.5, charge * MAX_REACH * 0.5, C.gust, gustAnim * 0.25); gustAnim -= dt * 1.6; }
-      game.draw.rect(MOUTH_X - 70, H * 0.90, 140, 22, C.ink, 0.4);
-      game.draw.rect(MOUTH_X - 66, H * 0.905, 132 * charge, 14, C.gust);
-      game.draw.sprite(PERFORMER, { '#': C.white }, MOUTH_X, H * 0.94, 14, { anchor: 'center' });
+      if (gustAnim > 0) gustAnim = Math.max(0, gustAnim - dt * 1.6);
+      drawPerformer();
+      drawCharge();
       game.draw.hand(demo.gx, demo.gy, { press: demo.press, scale: 15 });
       txt(GAME_TITLE, W / 2, H * 0.08, 40, C.white);
       txt('BEST ' + (game.best > 0 ? game.best : '-'), W / 2, H * 0.12, 22, C.gold);
@@ -160,32 +217,34 @@
         state = S.RESULT;
         if (ok) game.end.success(lit, { lit: lit, total: CANDLES.length }); else game.end.failure({ lit: lit, total: CANDLES.length });
       }
-    } else if (hitStop > 0) {
-      hitStop -= dt;
     } else if (ready > 0) {
       ready -= dt;
       if (ready <= 0) game.audio.play('se_tap');
     } else if (!finished) {
       timeLeft -= dt;
-      if (holding) charge = Math.min(1, charge + dt / CHARGE_TIME);
+      if (holding) {
+        charge = Math.min(1, charge + dt / CHARGE_TIME);
+        if (!fullCue && charge * MAX_REACH >= MOUTH_Y - CANDLES[2].y) {
+          fullCue = true;
+          game.audio.tone('A5', 0.13, { wave: 'triangle', volume: 0.16 });
+        }
+      }
       if (timeLeft <= 0) {
-        ok = false; finished = true; hitStop = 0.3;
+        ok = false; finished = true; holding = false;
         game.feedback.bad(MOUTH_X, MOUTH_Y - 100, { text: 'MISS' });
-        shake = 0.25;
         finish();
       }
     }
     if (gustAnim > 0) gustAnim -= dt * 1.6;
-    if (shake > 0) shake -= dt;
 
     bg();
     for (var k = 0; k < CANDLES.length; k++) drawCandle(CANDLES[k], out[k]);
-    if (gustAnim > 0) game.draw.circle(MOUTH_X, MOUTH_Y - charge * MAX_REACH * 0.5, Math.max(10, charge * MAX_REACH * 0.5), C.gust, gustAnim * 0.3);
-    game.draw.sprite(PERFORMER, { '#': C.white }, MOUTH_X, H * 0.94, 14, { anchor: 'center' });
+    drawPerformer();
+    drawCharge();
 
-    txt(lit + ' / ' + CANDLES.length, W / 2, H * 0.06, 30, C.white);
-    game.draw.rect(MOUTH_X - 140, H * 0.90, 280, 26, C.ink, 0.4);
-    game.draw.rect(MOUTH_X - 134, H * 0.905, 268 * charge, 14, C.gust);
+    txt(lit + ' / ' + CANDLES.length, W / 2, H * 0.06, 43, C.white);
+    game.draw.rect(W * 0.19, H * 0.12, W * 0.62, 14, '#543958');
+    game.draw.rect(W * 0.19, H * 0.12, W * 0.62 * Math.max(0, timeLeft / DUR), 14, timeLeft < 3 ? C.bad : C.gold);
     if (ready > 0) txt(ready > 0.35 ? 'READY?' : 'GO!', W / 2, H * 0.46, 56, C.gold);
   });
 
@@ -193,7 +252,7 @@
   function stepDemo(dt) {
     demo.t += dt;
     var cyc = demo.t % 4.4;
-    if (cyc < dt || demo.t <= dt) { out = [false, false, false]; lit = 0; milestoneShown = false; charge = 0; }
+    if (cyc < dt || demo.t <= dt) { out = [false, false, false]; lit = 0; milestoneShown = false; charge = 0; gustAnim = 0; }
     if (cyc < 1.6) {
       charge = Math.min(1, cyc / 1.4);
       demo.press = true;
