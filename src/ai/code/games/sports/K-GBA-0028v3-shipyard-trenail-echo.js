@@ -60,7 +60,7 @@
   var state = S.ATTRACT;
 
   var phases, clock, prevClock, lastBeat, cuedBar, lives, score, driven, nP, nG, nM;
-  var over, won, outroT, hitStop, demoMode, prevBest, nearText, pressing, pressT, appR, masR, missFlash, appHit, masHit, lastCharge, warnedTurn;
+  var over, won, outroT, hitStop, demoMode, prevBest, nearText, pressing, pressT, appR, masR, missFlash, appHit, masHit, lastCharge, warnedTurn, pressId;
   var beatPulse = 0;
 
   function pickIdx(n) { var i = Math.floor(game.random(0, n)); return i >= n ? n - 1 : i; }
@@ -76,7 +76,7 @@
     clock = -READY_T; prevClock = clock; lastBeat = -99; cuedBar = -99;
     lives = LIVES; score = 0; driven = 0; nP = 0; nG = 0; nM = 0;
     over = false; won = false; outroT = 0; hitStop = 0; prevBest = game.best; nearText = '';
-    pressing = false; pressT = 0; appR = 0; masR = 0; missFlash = 0; appHit = 0; masHit = 0; lastCharge = 0; warnedTurn = -1;
+    pressing = false; pressId = null; pressT = 0; appR = 0; masR = 0; missFlash = 0; appHit = 0; masHit = 0; lastCharge = 0; warnedTurn = -1;
   }
 
   function sfx(id, v) { if (!demoMode) game.audio.play(id, v); }
@@ -230,13 +230,13 @@
     if (state === S.ATTRACT) { game.audio.play('se_coin', 0.5); state = S.PLAYING; initRun(false); return; }
     if (state === S.RESULT) { game.audio.play('se_tap', 0.3); state = S.ATTRACT; initRun(true); demo.t = 0; return; }
   });
-  game.onPress(function(x, y) {
-    if (state !== S.PLAYING || over || hitStop > 0 || clock < 0) return;
-    pressing = true; pressT = clock;
+  game.onPress(function(x, y, id) {
+    if (state !== S.PLAYING || over || hitStop > 0 || clock < 0 || pressing) return;
+    pressId = id; pressing = true; pressT = clock;
     game.audio.tone(196, 0.06, { wave: 'square', volume: 0.08, slide: 120 });
   });
-  game.onRelease(function(x, y) {
-    if (state !== S.PLAYING || !pressing) return;
+  game.onRelease(function(x, y, id) {
+    if (state !== S.PLAYING || !pressing || id !== pressId) return;
     if (over || hitStop > 0) { pressing = false; return; }
     var r = release();
     if (r === 'hit') game.fx.burst(PEG_X + 40, PLANK_Y - 60, { color: C.white, count: 6, speed: 220 });
@@ -261,17 +261,34 @@
   }
 
   function drawYard() {
-    game.draw.gradient(0, H, [[0, C.black], [0.2, C.blue], [0.45, C.black], [1, C.black]]);
-    // 船体の肋材(細線の弧)と外板
-    for (var r = 0; r < 7; r++) {
-      var rx = 120 + r * 140, prevX = rx, prevY = 300;
-      for (var s = 1; s <= 8; s++) {
-        var yy = 300 + s * 100, xx = rx + Math.sin(s / 8 * Math.PI * 0.5) * (rx < 540 ? -40 : 40);
-        game.draw.line(prevX, prevY, xx, yy, C.dcyan, 2);
-        prevX = xx; prevY = yy;
+    game.draw.gradient(0, H, [[0, '#20354a'], [0.45, '#8f6970'], [0.61, '#446b70'], [1, '#172730']]);
+    game.draw.circle(W * 0.78, H * 0.31, 108, '#f7bd86');
+    for (var crane = 0; crane < 3; crane++) {
+      var x = 75 + crane * 430;
+      var y = H * (0.35 + crane % 2 * 0.045);
+      game.draw.line(x, y, x, H * 0.61, '#304958', 16);
+      game.draw.line(x, y, x + 245, y + 80, '#304958', 10);
+      game.draw.line(x + 195, y + 62, x + 195, y + 177, '#304958', 6);
+      game.draw.line(x, y + 160, x + 195, y + 62, '#304958', 6);
+    }
+    var t = game.time.elapsed;
+    for (var wave = 0; wave < 28; wave++) {
+      var wx = (wave * 167 + t * (19 + wave % 4)) % W;
+      var wy = H * 0.61 + (wave * 43) % 380;
+      game.draw.line(wx, wy, wx + 40 + wave % 5 * 19, wy, '#79a8a3', 3);
+    }
+    for (var plank = 0; plank < 12; plank++) {
+      var h = 39;
+      var left = 42 + plank * plank * 2;
+      var right = W - 106 - plank * plank * 1.2;
+      var y = H * 0.34 + plank * h;
+      game.draw.rect(left, y, right - left, h, plank % 2 ? '#875440' : '#a56d4d');
+      game.draw.line(left + 9, y + h - 3, right - 8, y + h - 3, '#513f43', 6);
+      for (var bolt = 1; bolt < 6; bolt++) {
+        game.draw.circle(left + (right - left) * bolt / 6, y + 14, 5, '#d6a276');
       }
     }
-    for (var k = 0; k < 5; k++) game.draw.line(40, 330 + k * 34, W - 40, 330 + k * 34 + (k % 2) * 6, C.cyan, 2);
+    game.draw.line(48, H * 0.341, W - 100, H * 0.341, '#cf9865', 11);
     // 船底の板(打ち込む面)
     game.draw.rect(60, PLANK_Y, W - 120, 70, C.brown);
     dither(60, PLANK_Y + 34, W - 120, 36, C.black, 8, 4);
@@ -283,10 +300,13 @@
     dither(60, PLANK_Y + 140, W - 120, 120, C.gray, 10, 5);
   }
 
+  function pegTop(ph) {
+    return PLANK_Y - 110 + Math.min(1, ph.peg / (ph.sw.length * 1.5)) * 90;
+  }
+
   function drawPeg() {
     var ph = curPhase();
-    var depthPx = Math.min(1, ph.peg / (ph.sw.length * 1.5)) * 90;
-    var top = PLANK_Y - 110 + depthPx;
+    var top = pegTop(ph);
     var white = missFlash > 0;
     game.draw.rect(PEG_X - 22, top, 44, PLANK_Y - top, white ? C.white : C.brown);
     game.draw.rect(PEG_X - 22, top, 8, PLANK_Y - top, C.yellow, 0.5);
@@ -296,9 +316,12 @@
 
   // 大槌: r = 振り上げ量(0=木釘の上、1=頭の後ろ)
   function drawMallet(P, side, r, white) {
-    var strikeAng = side < 0 ? 0.5 : Math.PI - 0.5, sweep = 2.6;
-    var ang = side < 0 ? strikeAng - r * sweep : strikeAng + r * sweep;
-    var hx = P.x + Math.cos(ang) * 230, hy = P.y + Math.sin(ang) * 230;
+    var dy = pegTop(curPhase()) - 30 - P.y;
+    var dx = PEG_X - P.x;
+    var strikeAng = Math.atan2(dy, dx);
+    var radius = Math.hypot(dx, dy);
+    var ang = strikeAng + side * r * 2.6;
+    var hx = P.x + Math.cos(ang) * radius, hy = P.y + Math.sin(ang) * radius;
     game.draw.line(P.x, P.y, hx, hy, white ? C.white : C.brown, 10);
     game.draw.line(P.x, P.y, hx, hy, C.yellow, 2);
     game.draw.rect(hx - 40, hy - 30, 80, 60, white ? C.white : C.brown);
@@ -322,9 +345,9 @@
     var mr = masterRaise();
     // 構えの位置(少し上げて木釘が見えるように)。打った直後だけ木釘の上まで下ろす
     var restM = masHit > 0 ? 0 : 0.14, restA = appHit > 0 ? 0 : 0.14;
-    masR = mr > 0 ? Math.max(restM, mr) : Math.max(restM, masR - dt * 8);
+    masR = masHit > 0 ? 0 : mr > 0 ? Math.max(restM, mr) : Math.max(restM, masR - dt * 8);
     var ar = pressing ? Math.min(1.15, heldBeats() / 3) : 0;
-    appR = pressing ? Math.max(restA, ar) : Math.max(restA, appR - dt * 8);
+    appR = pressing ? Math.max(restA, ar) : appHit > 0 && missFlash <= 0 ? 0 : Math.max(restA, appR - dt * 8);
     var bob = Math.floor(Math.max(0, clock) / SPB) % 2;
     game.draw.sprite(bob ? MAS_A : MAS_B, PAL_M, MAS_P.x - 60, MAS_P.y + 70, 11, { anchor: 'center' });
     drawMallet(MAS_P, -1, masR, false);
@@ -366,7 +389,17 @@
     if (turn) dither(120, PAD_Y + 20, W - 240, PAD_H - 40, blink ? C.yellow : C.blue, 16, 8);
     var fill = pressing ? Math.min(1, heldBeats() / 3) : 0;
     if (fill > 0) game.draw.rect(120, PAD_Y + PAD_H - 20 - fill * (PAD_H - 40), W - 240, fill * (PAD_H - 40), C.yellow, 0.35);
-    game.draw.sprite(HEAD_A, PAL_A, 540, PAD_Y + PAD_H / 2, 16, { anchor: 'center' });
+    var cue = '親方の振りを見て覚える';
+    if (bt >= ph.rs && !over) {
+      var next = ph.sw.find(function(sw) { return !sw.res; });
+      if (!next) cue = '次のお手本を待つ';
+      else if (pressing) {
+        var nearBeat = Math.abs(clock - (ph.rs + next.b) * SPB) <= GOOD_W;
+        var nearHold = Math.abs(heldBeats() - (next.b - next.a)) <= CHARGE_TOL;
+        cue = nearBeat && nearHold ? 'いま離す！' : '打つ拍まで長押し';
+      } else cue = bt >= ph.rs + next.a - 0.08 ? '押して槌を上げる' : '押し始めの拍を待つ';
+    }
+    label(cue, PEG_X, PAD_Y + PAD_H / 2, 40, pressing ? C.yellow : C.white);
   }
 
   // 上の帯: 親方の小節(上段)と自分の小節(下段)の型
